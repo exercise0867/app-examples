@@ -3,54 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>앱 기획 예시 5종</title>
+<title>앱 기획 예시 10종</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root { --bg: #ECEFF3; --panel: #FFFFFF; --fg: #141B24; --muted: #5A6675; --line: #D5DBE3; --hl: #2B59C3;
+/* 10종 앱 소개·바로가기 페이지 (2026-11-23). 이전 미니 프로토타입 5종 페이지는 web.bak-new10-done/index-before10.html */
+:root { --bg: #ECEFF3; --panel: #FFFFFF; --fg: #141B24; --muted: #56616F; --line: #D5DBE3; --hl: #2B59C3; --chip: #E3E8EE;
   --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0F141A; --panel: #171E26; --fg: #E5EAF0; --muted: #93A0AE; --line: #2A3540; --hl: #7FA3F0; color-scheme: dark; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0F141A; --panel: #171E26; --fg: #E5EAF0; --muted: #9AA6B4; --line: #2A3540; --hl: #8DAEF2; --chip: #222C37; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0F141A; --panel: #171E26; --fg: #E5EAF0; --muted: #9AA6B4; --line: #2A3540; --hl: #8DAEF2; --chip: #222C37; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 64px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; padding-block: 48px 64px; }
+@media (min-width: 640px) { .wrap { padding-inline: 24px; } }
 h1 { font-size: 30px; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-.lead { color: var(--muted); max-width: 64ch; margin: 8px 0 32px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-a.app { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.lead { color: var(--muted); max-width: 66ch; margin: 8px 0 0; }
+h2 { font-size: 17px; margin: 40px 0 4px; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+a.app { position: relative; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; min-width: 0; }
 a.app:hover, a.app:focus-visible { border-color: var(--hl); transform: translateY(-2px); outline: none; }
+a.app:focus-visible { box-shadow: 0 0 0 2px var(--hl); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sw { width: 28px; height: 6px; border-radius: 3px; }
+.no { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .app b { font-size: 19px; }
-.gnb { font-family: var(--mono); font-size: 12px; color: var(--hl); }
-.app span { color: var(--muted); font-size: 14px; }
+.kind { font-size: 13px; font-weight: 600; color: var(--hl); }
+.app span.d { color: var(--muted); font-size: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.meta em { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.new { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--hl); color: var(--panel); }
 .go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--hl); }
-h2 { font-size: 16px; margin: 40px 0 12px; }
-.cc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.cc div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.common { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.common li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; background: var(--panel); }
+.common li strong { display: block; font-size: 14px; }
+.common li span { color: var(--muted); font-size: 13px; }
+.cc { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.cc div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
 .cc small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
 footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { a.app { transition: none; } a.app:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { a.app { transition: none; } a.app:hover, a.app:focus-visible { transform: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>앱 기획 예시 5종</h1>
-  <p class="lead">GNB 구조가 서로 다른 다섯 가지 앱입니다. PC에서는 웹 레이아웃, 휴대폰에서는 앱 레이아웃으로 바뀌고, 화면의 "디자인" 버튼으로 6가지 디자인 컨셉을 바꿔 볼 수 있습니다. 제품명, 사람, 금액은 모두 예시입니다.</p>
+<main class="wrap">
+  <h1>앱 기획 예시 10종</h1>
+  <p class="lead">분야가 서로 다른 열 가지 앱 프로토타입입니다. 모두 같은 틀로 만들어, PC에서는 웹 레이아웃·태블릿에서는 아이콘 레일·휴대폰에서는 아래 탭바 앱 레이아웃으로 바뀌고, 화면 오른쪽 위 "디자인" 버튼으로 15가지 디자인 컨셉을 바꿔 볼 수 있습니다. 고른 디자인은 10개 앱이 함께 기억합니다. 사람·회사·금액은 모두 예시입니다.</p>
+
+  <h2>기존 5종 <small>29차까지 고도화</small></h2>
+  <p class="sub">케어 IoT·생활 금융 분야. 차수마다 기능을 더해 온 앱입니다.</p>
   <div class="grid">
-    <a class="app" href="commerce.html"><i class="sw" style="background:#FF4F2E"></i><b>마켓온</b><em class="gnb">하단 탭 바</em><span>커머스 · 검색, 옵션, 장바구니, 주문까지</span><span class="go">열기 →</span></a>
-    <a class="app" href="smarthome.html"><i class="sw" style="background:#F2B544"></i><b>하우스</b><em class="gnb">사이드 드로어</em><span>스마트홈 · 기기 제어, 장면, 자동화, 에너지</span><span class="go">열기 →</span></a>
-    <a class="app" href="community.html"><i class="sw" style="background:#2C6B4E"></i><b>동네생활</b><em class="gnb">상단 탭 + 중앙 작성 버튼</em><span>커뮤니티 · 피드, 댓글, 글쓰기, 알림</span><span class="go">열기 →</span></a>
-    <a class="app" href="finance.html"><i class="sw" style="background:#3D46D6"></i><b>머니로그</b><em class="gnb">플로팅 필 내비</em><span>금융 · 송금, 내역, 예산, 카드 설정</span><span class="go">열기 →</span></a>
-    <a class="app" href="superapp.html"><i class="sw" style="background:#0A5CFF"></i><b>올인원</b><em class="gnb">전체메뉴 + 바텀시트</em><span>생활 슈퍼앱 · 퀵메뉴 편집, 공과금, 혜택</span><span class="go">열기 →</span></a>
+    <a class="app" href="commerce.html"><div class="top"><i class="sw" style="background:#0A6E7A" aria-hidden="true"></i><span class="no">01</span></div><b>케어온</b><span class="kind">렌탈 가전 케어</span><span class="d">정수기·공기청정기 상태, 필터 교체, 방문 관리 일정, 원격 제어</span><span class="go">열기 →</span></a>
+    <a class="app" href="community.html"><div class="top"><i class="sw" style="background:#2C6B4E" aria-hidden="true"></i><span class="no">02</span></div><b>코디노트</b><span class="kind">방문 관리사 업무</span><span class="d">오늘 방문 동선, 점검·교체 기록, 고객 연락, 견적·수납</span><span class="go">열기 →</span></a>
+    <a class="app" href="finance.html"><div class="top"><i class="sw" style="background:#3D46D6" aria-hidden="true"></i><span class="no">03</span></div><b>머니로그</b><span class="kind">가계부·자산</span><span class="d">송금, 내역, 예산, 카드, 저축 목표, 투자 포트폴리오</span><span class="go">열기 →</span></a>
+    <a class="app" href="smarthome.html"><div class="top"><i class="sw" style="background:#F2B544" aria-hidden="true"></i><span class="no">04</span></div><b>하우스</b><span class="kind">스마트홈</span><span class="d">기기 제어, 장면, 자동화 규칙, 에너지, 방문 차량</span><span class="go">열기 →</span></a>
+    <a class="app" href="superapp.html"><div class="top"><i class="sw" style="background:#0A5CFF" aria-hidden="true"></i><span class="no">05</span></div><b>올인원</b><span class="kind">결제·생활 슈퍼앱</span><span class="d">퀵메뉴 편집, 공과금, 혜택, 장보기, 택배, 모임 통장</span><span class="go">열기 →</span></a>
   </div>
-  <h2>디자인 컨셉 6종</h2>
+
+  <h2>새 5종 <small>1차 · 2026-11-23</small></h2>
+  <p class="sub">기존 5종과 겹치지 않는 분야로 새로 만든 앱입니다. 앱마다 핵심 화면 12~14개.</p>
+  <div class="grid">
+    <a class="app" href="fitness.html"><div class="top"><i class="sw" style="background:#C2410C" aria-hidden="true"></i><span class="new">NEW</span></div><b>핏로그</b><span class="kind">운동·식단·수면</span><span class="d">세트별 운동 기록과 휴식 타이머, 루틴, 끼니·영양소, 수면, 체중 그래프, 챌린지</span><div class="meta"><em>화면 12</em><em>직장인 이서준</em></div><span class="go">열기 →</span></a>
+    <a class="app" href="study.html"><div class="top"><i class="sw" style="background:#5B3FD9" aria-hidden="true"></i><span class="new">NEW</span></div><b>스터디</b><span class="kind">외국어 학습</span><span class="d">영어·일본어 레슨 퀴즈, 단어장 카드 복습(간격 반복), 듣기·말하기, 오답 노트, 레벨 테스트</span><div class="meta"><em>화면 12</em><em>대학생 정민아</em></div><span class="go">열기 →</span></a>
+    <a class="app" href="travel.html"><div class="top"><i class="sw" style="background:#0A7A73" aria-hidden="true"></i><span class="new">NEW</span></div><b>트립</b><span class="kind">여행 계획·예약</span><span class="d">일자별 일정, 장소·지도, 예약 바우처, 경비와 동행자 정산, 짐 체크리스트, 여행 기록</span><div class="meta"><em>화면 13</em><em>가족 여행 한도윤</em></div><span class="go">열기 →</span></a>
+    <a class="app" href="pet.html"><div class="top"><i class="sw" style="background:#B8441C" aria-hidden="true"></i><span class="new">NEW</span></div><b>펫케어</b><span class="kind">반려동물 돌봄</span><span class="d">건강·체중 기록, 산책 타이머, 급여와 사료 재고, 접종 일정, 병원 예약, 가족 돌봄 공유</span><div class="meta"><em>화면 12</em><em>반려인 오세린</em></div><span class="go">열기 →</span></a>
+    <a class="app" href="work.html"><div class="top"><i class="sw" style="background:#0A6F65" aria-hidden="true"></i><span class="new">NEW</span></div><b>워크톡</b><span class="kind">사내 협업</span><span class="d">메신저·스레드, 할 일 보드, 전자결재, 일정·회의실 예약, 공지, 근태·휴가</span><div class="meta"><em>화면 14</em><em>팀장 강태호</em></div><span class="go">열기 →</span></a>
+  </div>
+
+  <h2>10종 공통</h2>
+  <ul class="common">
+    <li><strong>반응형 레이아웃</strong><span>1280 PC 웹 · 820 태블릿 · 390 휴대폰 앱</span></li>
+    <li><strong>위젯 홈 · 홈 편집</strong><span>위젯 켜기·끄기, 순서 바꾸기</span></li>
+    <li><strong>⌘K 검색 · 전체 메뉴</strong><span>화면·기능 바로가기</span></li>
+    <li><strong>알림 센터</strong><span>분류별 보기, 눌러서 해당 화면으로</span></li>
+    <li><strong>첫 실행 안내</strong><span>페르소나 인사, 건너뛰기</span></li>
+    <li><strong>라이트 · 다크</strong><span>시스템 설정을 따르고 컨셉마다 그 컨셉다운 다크</span></li>
+    <li><strong>접근성</strong><span>대비 4.5:1, 터치 영역, 키보드 조작, 동작 줄이기</span></li>
+    <li><strong>앱 초기화</strong><span>설정에서 저장한 데이터 지우기(디자인 선택은 유지)</span></li>
+  </ul>
+
+  <h2>디자인 컨셉 15종</h2>
   <div class="cc">
-    <div><small>현재</small>기본</div>
-    <div><small>2025 트렌드</small>리퀴드 글래스</div>
+    <div><small>기본 · 2025</small>리퀴드 글래스</div>
+    <div><small>9차까지의 기본</small>클래식</div>
+    <div><small>2021 트렌드</small>글래스모피즘</div>
     <div><small>2023 트렌드</small>네오 브루탈리즘</div>
     <div><small>2024 트렌드</small>벤토 다크 미니멀</div>
     <div><small>2011 레트로</small>스큐어모피즘</div>
     <div><small>Y2K 레트로</small>윈도우 98</div>
+    <div><small>2022 트렌드</small>클레이모피즘</div>
+    <div><small>2025 트렌드</small>머티리얼 3 익스프레시브</div>
+    <div><small>2020 트렌드</small>뉴모피즘</div>
+    <div><small>1957 모더니즘</small>스위스 타이포그래피</div>
+    <div><small>2000 레트로</small>Y2K 크롬</div>
+    <div><small>한국 전통</small>한지</div>
+    <div><small>근미래 SF</small>네온 사이버펑크</div>
+    <div><small>1980 포스트모던</small>멤피스</div>
   </div>
-  <footer>기획 참고용 예시 페이지입니다. 실제로 판매, 결제, 송금하지 않습니다.</footer>
-</div>
+  <footer>기획 참고용 예시 페이지입니다. 실제로 판매·결제·송금·예약하지 않습니다.</footer>
+</main>
 </body>
 </html>
