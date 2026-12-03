@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Silkscreen:wght@400;700&display=swap">
 <!-- 10종7차: 에디토리얼(Playfair Display 영문 제목·큰 숫자 + Noto Serif KR 한글 제목) 컨셉용 웹폰트 · 청사진은 기존 IBM Plex Mono -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<!-- 10종13차: 스크랩북(Gaegu 손글씨 — 제목·히어로 큰 글자·섹션 머리·큰 숫자, 15px 이상에만) 컨셉용 웹폰트 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 /* ===== 트립 · 공통 토큰 (컨셉이 덮어쓴다) =====
@@ -1738,6 +1740,175 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 [data-concept="bento"] :is(.sec-t, .ch h2, .ch h3, h2.t, .stat3 span, .vch .info span, .hero .k, .grp, .tag, .legend) { font-family: var(--font); letter-spacing: .03em; }
 [data-concept="cyber"] :is(.ch h2, .ch h3, h2.t, .sec-t) { font-family: var(--font); letter-spacing: .03em; }
 [data-concept="cyber"] :is(.chip, .tag) { font-family: var(--font); }
+/* 10종13차: 스크랩북 — 컨셉 20 · 2015 다꾸
+   손으로 꾸민 여행 다이어리: 크라프트·아이보리 종이 바탕(옅은 종이결), 흰 종이 카드(모서리 3px·종이 그림자)와 모눈 노트 카드 번갈아,
+   히어로·홈 위젯·화면 첫 카드 위 가장자리에 반투명 마스킹테이프(민트·분홍·겨자 돌려 씀), 히어로·홈 위젯만 살짝 기울임,
+   손글씨 Gaegu 제목(15px 이상만) + 형광펜 밑줄, 스티커 배지·칩(흰 테두리), 테라코타 색종이 주버튼(아래 2px 그림자) · 점선(재단선) 보조 버튼,
+   줄 노트 입력칸, 색연필 단색 막대, 폴라로이드 여행 표지. 다크 = '밤 다이어리' 짙은 갈색 종이 */
+[data-concept="scrap"] { --sc-hand: "Gaegu", "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --sc-tape1: rgba(143,193,181,.8); --sc-tape2: rgba(233,166,166,.8); --sc-tape3: rgba(226,184,75,.75); --sc-hl: rgba(255,208,74,.62); --sc-pencil: rgba(43,33,24,.5);
+  --sc-grid: rgba(70,112,150,.14); --sc-edge: #5A2314; --sc-st: #FFFFFF; --sc-st-sh: 0 1px 2px rgba(60,40,20,.28); --sc-grain: rgba(110,80,40,.08); --sc-grain2: rgba(255,255,255,.35);
+  --sc-mint: #DCEFE8; --sc-mint-ink: #1E5A4C; --sc-pink: #F9DEDB; --sc-pink-ink: #8E2218; --sc-mus: #FBEBC0; --sc-mus-ink: #684300; --sc-sky: #DDE9F5; --sc-sky-ink: #24496E;
+  --bg: #EFE6D6; --sf: #FFFDF8; --sf2: #F6EEDF; --ink: #2B2118; --mut: #5C4F41; --ac: #A8432B; --on-ac: #FFF8EC; --act: #963821; --ac2: rgba(168,67,43,.12); --ln: rgba(60,40,20,.16);
+  --bc: transparent; --bw: 0px; --r: 3px; --rs: 3px; --rb: 6px; --sh: 0 1px 0 rgba(0,0,0,.06), 0 6px 14px rgba(60,40,20,.14);
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "IBM Plex Sans KR", "Malgun Gothic", system-ui, sans-serif; --disp: var(--sc-hand); --num: var(--font);
+  --nav: #E6DAC5; --hd: #EFE6D6; --nav-ink: #4A3E31; --nav-on: transparent; --nav-on-ink: #2B2118; --pos: #2D6A33; --neg: #B0261C; --warn: #714800; --focus: #A8432B;
+  --hero: #FFFDF8; --hero-c: #FFFDF8; --on-hero: #2B2118; --b1: #A8432B; --b2: #4F8C7C; --b3: #D2A030; --b4: #C77B7B; --b5: #6E8FB3; --dur: .2s; --ease: ease-out; }
+[data-concept="scrap"] body { background-color: var(--bg);
+  background-image: radial-gradient(var(--sc-grain) .8px, transparent 1.2px), radial-gradient(var(--sc-grain2) .8px, transparent 1.2px), repeating-linear-gradient(17deg, transparent 0 5px, rgba(110,80,40,.025) 5px 6px);
+  background-size: 7px 7px, 11px 11px, auto; background-position: 0 0, 3px 5px, 0 0; }
+/* 종이 카드 · 모눈 노트 카드(홈 위젯 3장마다 한 장) */
+[data-concept="scrap"] :is(.card, .bk, .tcard, .mgrid > *) { background-color: var(--sf); border: 0; border-radius: var(--r); box-shadow: var(--sh); }
+[data-concept="scrap"] :is(.wgrid > .card:nth-child(3n+2), .scr > .card:nth-of-type(4n+3), .scr > .grid2 > .stack:last-child > .card:nth-child(2)) { background-image: linear-gradient(var(--sc-grid) 1px, transparent 1px), linear-gradient(90deg, var(--sc-grid) 1px, transparent 1px); background-size: 18px 18px; background-position: -1px -1px; }
+/* 마스킹테이프: 히어로·홈 위젯·화면 맨 앞 카드 위 가장자리(카드 밖으로 반쯤) — 글자 위에 오지 않음, 누를 수 없음 */
+[data-concept="scrap"] :is(.wgrid > .card, .scr > .card, .scr > .grid2 > :first-child > .card:first-child, .scr > .grid2 > .card:first-child) { position: relative; }
+[data-concept="scrap"] .hero { overflow: visible; }
+[data-concept="scrap"] :is(.hero, .wgrid > .card, .scr > .card:first-of-type, .scr > .grid2 > :first-child > .card:first-child, .scr > .grid2 > .card:first-child)::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 50%; width: 76px; height: 21px; margin-left: -38px; pointer-events: none;
+  background: var(--sc-tape3); transform: rotate(-2deg); box-shadow: 0 1px 1px rgba(60,40,20,.08);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%); }
+[data-concept="scrap"] .wgrid > .card:nth-child(3n+1)::before, [data-concept="scrap"] .hero::before { left: 26px; margin-left: 0; background: var(--sc-tape1); transform: rotate(-4deg); }
+[data-concept="scrap"] .wgrid > .card:nth-child(3n+2)::before { left: auto; right: 22px; margin-left: 0; background: var(--sc-tape2); transform: rotate(3deg); }
+[data-concept="scrap"] .hero::after { content: ""; position: absolute; z-index: 2; top: -9px; right: 30px; width: 60px; height: 20px; pointer-events: none; background: var(--sc-tape2); transform: rotate(5deg);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%); }
+/* 살짝 기울임: 히어로·홈 위젯만(목록·폼·시트·⌘K 제외) */
+[data-concept="scrap"] .wgrid > .hero { transform: rotate(-.5deg); }
+[data-concept="scrap"] .wgrid > .card:nth-child(odd) { transform: rotate(.4deg); }
+[data-concept="scrap"] .wgrid > .card:nth-child(4n) { transform: rotate(-.45deg); }
+[data-concept="scrap"] .wgrid > .card:nth-child(4n+2) { transform: rotate(-.2deg); }
+/* 손글씨 제목 + 형광펜 밑줄(글자 뒤에 줄마다) */
+[data-concept="scrap"] :is(.ch h2, .ch h3, h2.t, .md-h h2, .hello, .hero h2, .onb h2, .vch .top h2) { text-decoration: underline var(--sc-hl); text-decoration-thickness: .42em; text-underline-offset: -.2em; text-decoration-skip-ink: none; }
+[data-concept="scrap"] :is(.ch h2, .ch h3, h2.t) { font: 700 21px/1.25 var(--sc-hand); letter-spacing: -.02em; }
+[data-concept="scrap"] .hello { font: 700 31px/1.25 var(--sc-hand); letter-spacing: -.02em; word-break: keep-all; }
+[data-concept="scrap"] .hello-s { font-size: 14.5px; }
+[data-concept="scrap"] .sec-t { font: 700 18px/1.3 var(--sc-hand); color: var(--ink); letter-spacing: 0; padding-bottom: 4px; margin-top: 10px;
+  background: linear-gradient(var(--sc-pencil), var(--sc-pencil)) left bottom / 2.6em 2px no-repeat; }
+[data-concept="scrap"] .hd { background: var(--hd); border-bottom: 1px solid var(--ln); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 2px 6px rgba(60,40,20,.08); }
+[data-concept="scrap"] .hd h1 { font: 700 23px/1.2 var(--sc-hand); letter-spacing: 0; }
+[data-concept="scrap"] .hd .sub { font-family: var(--font); }
+[data-concept="scrap"] :is(.big, .hero .dd) { font-family: var(--sc-hand); font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+[data-concept="scrap"] .big { font-size: 36px; }
+[data-concept="scrap"] :is(.nowc b, .vq, .ps-big) { font-family: var(--font); letter-spacing: -.01em; }   /* 10종13차: 문장으로 된 큰 글(지금 할 일·투표 질문·현지어 문장)은 손글씨 대신 본문 글꼴(가독성) */
+[data-concept="scrap"] .jn h3 { font-size: 20px; letter-spacing: 0; }
+[data-concept="scrap"] .ch .link { white-space: nowrap; }
+[data-concept="scrap"] .md-h h2 { font-size: 23px; letter-spacing: 0; }
+[data-concept="scrap"] .onb h2 { font-size: 26px; }
+/* 사이드·탭바: 공책 표지 크라프트, 현재 항목은 글자 뒤 형광펜 */
+[data-concept="scrap"] .sb { background: var(--nav); border-right: 1px solid var(--ln); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset -6px 0 10px -8px rgba(60,40,20,.25); }
+[data-concept="scrap"] .sb .brand { font: 700 25px/1 var(--sc-hand); letter-spacing: 0; }
+[data-concept="scrap"] .sb .brand .lg { border-radius: 50%; border: 2px solid var(--sc-st); box-shadow: var(--sc-st-sh); }
+[data-concept="scrap"] .sb .grp { border-top: 1px dashed var(--sc-pencil); margin-top: 8px; color: var(--mut); }
+[data-concept="scrap"] .trip-sw, [data-concept="scrap"] .sb .trip-sw { background: var(--sf); border: 0; border-radius: var(--r); box-shadow: var(--sh); }
+[data-concept="scrap"] .tb { background: var(--nav); border-top: 1px solid var(--ln); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -2px 8px rgba(60,40,20,.08); }
+[data-concept="scrap"] :is(.tb button, .sb button) { border-radius: 4px; }
+[data-concept="scrap"] :is(.tb button[aria-current="page"], .sb button[aria-current="page"]) { background: transparent; color: var(--nav-on-ink); font-weight: 800;
+  text-decoration: underline var(--sc-hl); text-decoration-thickness: .5em; text-underline-offset: -.28em; text-decoration-skip-ink: none; }
+[data-concept="scrap"] .ib { border-radius: 50%; }
+/* 히어로: 흰 종이 한 장(테이프 두 조각) — 손글씨 제목·큰 D-day */
+[data-concept="scrap"] .hero { background: var(--sf); color: var(--ink); border: 0; border-radius: var(--r); box-shadow: var(--sh); padding: 24px 20px 20px; }
+[data-concept="scrap"] .hero .hz { display: none; }
+[data-concept="scrap"] .hero .k { color: var(--act); opacity: 1; }
+[data-concept="scrap"] .hero h2 { font: 700 30px/1.22 var(--sc-hand); letter-spacing: -.02em; word-break: keep-all; }
+[data-concept="scrap"] .hero .dd { font-size: 58px; color: var(--act); }
+[data-concept="scrap"] .hero .meta { color: var(--mut); opacity: 1; }
+[data-concept="scrap"] .hero :focus-visible { outline-color: var(--focus); }
+/* 버튼: 주버튼 = 테라코타 색종이 + 진한 테두리 + 아래 2px 그림자(누르면 0) · 보조 = 흰 종이 + 점선(재단선) */
+[data-concept="scrap"] :is(.btn, .hero .btn) { background: var(--ac); color: var(--on-ac); border: 2px solid var(--sc-edge); border-radius: var(--rb); box-shadow: 0 2px 0 var(--sc-edge); }
+[data-concept="scrap"] .btn:hover { filter: brightness(1.06); }
+[data-concept="scrap"] .btn:active:not([disabled]) { box-shadow: none; transform: translateY(2px); }
+[data-concept="scrap"] :is(.btn.sec, .hero .btn.sec) { background: var(--sf); color: var(--ink); border: 2px dashed var(--sc-pencil); box-shadow: none; }
+[data-concept="scrap"] .btn.sec:hover { filter: none; background: var(--sf2); }
+[data-concept="scrap"] .btn.ghost { background: transparent; border: 0; box-shadow: none; color: var(--act); text-decoration: underline; text-underline-offset: 3px; }
+[data-concept="scrap"] .btn.danger { background: var(--neg); color: #FFF8EC; border-color: #5E120C; box-shadow: 0 2px 0 #5E120C; }
+[data-concept="scrap"] .link { text-decoration: underline; text-decoration-color: var(--sc-pencil); text-underline-offset: 3px; }
+/* 스티커: 칩·배지·아이콘(흰 테두리 + 작은 그림자, 연한 색종이 채움) */
+[data-concept="scrap"] :is(.chip, .day, .ck, .ibtn, .qgrid button, :is(.tl, .wp-ck) .ckb) { background: var(--sf2); border: 2px solid var(--sc-st); border-radius: 8px; box-shadow: var(--sc-st-sh); }   /* 10종13차: 일정·마무리 체크 단추(.ckb)도 스티커 */
+[data-concept="scrap"] :is(.chip[aria-pressed="true"], .chip[aria-selected="true"], .day[aria-pressed="true"], :is(.tl, .wp-ck) .ckb[aria-pressed="true"]) { background: var(--ac); color: var(--on-ac); border-color: var(--sc-st); }
+[data-concept="scrap"] .day[aria-pressed="true"] span { color: var(--on-ac); }
+[data-concept="scrap"] .tag { background: var(--sc-mint); color: var(--sc-mint-ink); border: 2px solid var(--sc-st); border-radius: 7px; box-shadow: var(--sc-st-sh); }
+[data-concept="scrap"] .tag.warn { background: var(--sc-mus); color: var(--sc-mus-ink); }
+[data-concept="scrap"] .tag.neg { background: var(--sc-pink); color: var(--sc-pink-ink); }
+[data-concept="scrap"] .tag.mutd { background: var(--sf2); color: var(--mut); }
+[data-concept="scrap"] :is(.ico, .ico[class*="c"]) { border-radius: 50%; background: var(--sc-mint); color: var(--sc-mint-ink); border: 2px solid var(--sc-st); box-shadow: var(--sc-st-sh); }
+[data-concept="scrap"] .ico.c1 { background: var(--sc-pink); color: var(--sc-pink-ink); } [data-concept="scrap"] .ico.c2 { background: var(--sc-mus); color: var(--sc-mus-ink); } [data-concept="scrap"] .ico.c3 { background: var(--sc-sky); color: var(--sc-sky-ink); }
+[data-concept="scrap"] .av { border: 2px solid var(--sc-st); box-shadow: var(--sc-st-sh); }
+[data-concept="scrap"] .al .udot { background: var(--ac); }
+/* 진행 막대·차트: 색연필 단색, 끝 둥글게 */
+[data-concept="scrap"] .prog { height: 10px; border-radius: 99px; background: rgba(60,40,20,.12); }
+[data-concept="scrap"] .prog > i { border-radius: 99px; background: var(--ac); }
+[data-concept="scrap"] .prog.over > i { background: var(--neg); }
+[data-concept="scrap"] .catbar { border-radius: 99px; }
+[data-concept="scrap"] .sw { background: rgba(60,40,20,.22); }
+[data-concept="scrap"] .sw[aria-checked="true"] { background: var(--ac); }
+[data-concept="scrap"] .sw::after { background: var(--sc-st); }
+/* 입력칸: 줄 노트(아래 실선 + 옅은 바탕), 포커스 테라코타 2px 링 */
+[data-concept="scrap"] .inp { background: var(--sf2); border: 0; border-bottom: 2px solid var(--mut); border-radius: 3px 3px 0 0; }
+[data-concept="scrap"] .inp:focus { border-color: var(--ac); box-shadow: 0 0 0 2px var(--ac); }
+[data-concept="scrap"] .inp[aria-invalid="true"] { border-bottom-color: var(--neg); }
+[data-concept="scrap"] .kbd { border-radius: 4px; }
+/* 안쪽 칸: 옅은 종이 */
+[data-concept="scrap"] :is(.stat3 > div, .weather div, .xfer, .wedit, .st-room > div, .ap-grp, .tl .it, .st-msg, .lu-buy) { background: var(--sf2); border-radius: 3px; }
+[data-concept="scrap"] .dp-hd { background: var(--sf2); border-radius: 3px; border-left: 4px solid var(--ac); }
+[data-concept="scrap"] :is(.dp-hd .k, .nowc .k) { color: var(--act); }
+[data-concept="scrap"] .nowc { border-left: 0; }
+[data-concept="scrap"] .di-card { border-radius: 3px; }
+[data-concept="scrap"] .rtban { border-radius: 3px; border: 2px dashed var(--neg); }
+[data-concept="scrap"] .cx-tl li.on { background: var(--sf2); box-shadow: inset 3px 0 0 var(--ac); }
+/* 여행 표지: 폴라로이드(흰 테두리, 아래쪽 두껍게) · 바우처 */
+[data-concept="scrap"] .tcard { padding: 8px 8px 0; }
+[data-concept="scrap"] .tcard .cv { border-radius: 2px; color: #FFFDF8; }
+[data-concept="scrap"] .tcard .cv:not([class*=" c"]) { background: linear-gradient(140deg, #3F7F73, #2C5560); background-color: #356A6A; }   /* 10종13차: 기본 표지는 히어로(흰 종이) 대신 사진처럼 진한 청록 — 폴라로이드 안 사진 */
+[data-concept="scrap"] .tcard .cv b { font-size: 24px; letter-spacing: -.02em; }
+[data-concept="scrap"] .tcard .cv .dtag { border: 2px solid var(--sc-st); }
+[data-concept="scrap"] .tcard .bd { padding: 12px 8px 14px; }
+[data-concept="scrap"] .vch { border-radius: 3px; box-shadow: var(--sh); }
+[data-concept="scrap"] .vch .top h2 { font-size: 24px; letter-spacing: 0; }
+[data-concept="scrap"] :is(.map, .ph) { border-radius: 3px; border: 6px solid var(--sc-st); border-bottom-width: 18px; box-shadow: var(--sh); }
+/* 시트·⌘K·토스트·AI·온보딩 */
+[data-concept="scrap"] .md { background: var(--sf); border: 0; border-radius: 8px 8px 0 0; box-shadow: 0 -6px 26px rgba(40,25,10,.28); }
+[data-concept="scrap"] .md.alert { border-radius: 6px; }
+[data-concept="scrap"] .md-h { padding-bottom: 8px; border-bottom: 1px dashed var(--sc-pencil); }
+[data-concept="scrap"] .pal { background: var(--sf); border: 0; border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 18px 44px rgba(40,25,10,.32); }
+[data-concept="scrap"] .pal .pin-in { border-bottom: 1px dashed var(--sc-pencil); }
+[data-concept="scrap"] .pal li.o { border-radius: 4px; }
+[data-concept="scrap"] .pal li.o[aria-selected="true"] { background: var(--sc-hl); color: var(--ink); }
+[data-concept="scrap"] .pal li.o[aria-selected="true"] .s { color: var(--ink); }
+[data-concept="scrap"] .toast { background: #3A2C22; color: #FFF6E6; border-radius: 4px; box-shadow: 0 1px 0 rgba(0,0,0,.1), 0 10px 24px rgba(40,25,10,.3); }
+[data-concept="scrap"] .toast button { background: rgba(255,246,230,.14); color: #FFD38A; border-radius: 4px; }
+[data-concept="scrap"] .aiq { background: var(--sc-mus); color: var(--ink); border-radius: 8px 8px 2px 8px; }
+[data-concept="scrap"] .aia { background: var(--sf2); border-radius: 8px 8px 8px 2px; }
+[data-concept="scrap"] .onb .art { background-color: var(--sf2); border-radius: 3px; border: 6px solid var(--sc-st); border-bottom-width: 18px; box-shadow: var(--sh); }
+[data-concept="scrap"] .dots i { border-radius: 99px; }
+@media (max-width: 480px) {
+  [data-concept="scrap"] .wgrid > .hero { transform: rotate(-.3deg); }
+  [data-concept="scrap"] .wgrid > .card:nth-child(odd) { transform: rotate(.25deg); }
+  [data-concept="scrap"] .wgrid > .card:nth-child(4n) { transform: rotate(-.3deg); }
+  [data-concept="scrap"] .wgrid > .card:nth-child(4n+2) { transform: rotate(-.15deg); }
+  [data-concept="scrap"] .hero h2 { font-size: 26px; }
+  [data-concept="scrap"] .hero .dd { font-size: 48px; }
+  [data-concept="scrap"] .hello { font-size: 26px; }
+  [data-concept="scrap"] .hd h1 { font-size: 21px; }
+  [data-concept="scrap"] :is(.ch h2, .ch h3, h2.t) { font-size: 20px; }
+}
+@media (prefers-color-scheme: dark) {
+  [data-concept="scrap"] { --sc-tape1: rgba(120,160,150,.5); --sc-tape2: rgba(190,140,140,.48); --sc-tape3: rgba(190,160,90,.45); --sc-hl: rgba(226,184,75,.3); --sc-pencil: rgba(241,231,214,.45);
+    --sc-grid: rgba(160,190,220,.08); --sc-edge: #1A0F0A; --sc-st: #F1E7D6; --sc-st-sh: 0 1px 2px rgba(0,0,0,.5); --sc-grain: rgba(255,235,200,.05); --sc-grain2: rgba(0,0,0,.18);
+    --sc-mint: #2F4A43; --sc-mint-ink: #CDEFE4; --sc-pink: #553231; --sc-pink-ink: #FFD8D2; --sc-mus: #4F4022; --sc-mus-ink: #FBE4A6; --sc-sky: #2E4157; --sc-sky-ink: #D6E6F7;
+    --bg: #211C18; --sf: #2E2823; --sf2: #3A332C; --ink: #F1E7D6; --mut: #CDBEA8; --ac: #F0A285; --on-ac: #2A1710; --act: #F0A285; --ac2: rgba(240,162,133,.14); --ln: rgba(241,231,214,.16);
+    --sh: 0 1px 0 rgba(0,0,0,.3), 0 8px 18px rgba(0,0,0,.45); --nav: #1A1612; --hd: #211C18; --nav-ink: #D9CBB5; --nav-on-ink: #F1E7D6;
+    --pos: #9CD39A; --neg: #FF9C8C; --warn: #F2C66B; --focus: #F0A285; --hero: #2E2823; --hero-c: #2E2823; --on-hero: #F1E7D6;
+    --b1: #F0A285; --b2: #8FC1B5; --b3: #E2B84B; --b4: #E9A6A6; --b5: #9DB8D8; color-scheme: dark; }
+  [data-concept="scrap"] .btn.sec { border-color: rgba(241,231,214,.55); }
+  [data-concept="scrap"] .btn.danger { background: #FF9C8C; color: #2A0E08; border-color: #1A0F0A; box-shadow: 0 2px 0 #1A0F0A; }
+  [data-concept="scrap"] .prog { background: rgba(241,231,214,.14); }
+  [data-concept="scrap"] .sw { background: rgba(241,231,214,.25); }
+  [data-concept="scrap"] .sw::after { background: #F1E7D6; }
+  [data-concept="scrap"] .toast { background: #F1E7D6; color: #2A1F17; }
+  [data-concept="scrap"] .toast button { background: rgba(42,31,23,.08); color: #8A3520; }
+  [data-concept="scrap"] .aiq { color: var(--sc-mus-ink); }
+  [data-concept="scrap"] .tag { border-color: rgba(241,231,214,.7); }
+  [data-concept="scrap"] :is(.chip, .day, .ck, .ibtn, .qgrid button, :is(.tl, .wp-ck) .ckb, .ico, .av) { border-color: rgba(241,231,214,.55); }
+  [data-concept="scrap"] :is(.map, .ph, .onb .art) { border-color: #E9DFCC; }
+}
 /* 10종12차 마무리: 좁은 폭(390)에서 화면 제목이 말줄임으로 잘리던 것("돌아와서 마무리"·deco "예약 열리는 날"·"운영 시간 점검") → 부제목 없는 제목은 낱말 단위 2줄까지 */
 @media (max-width: 480px) { .hd h1:not(:has(.sub)) { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .hd h1:has(.sub) { font-size: 16px; }   /* 10종12차 마무리: 부제목(여행 이름)이 있는 제목은 2줄 대신 글자를 조금 줄여 한 줄에 */
@@ -2777,7 +2948,7 @@ document.addEventListener('keydown', e => {
 });
 mqWide.addEventListener('change', render); mqTab.addEventListener('change', render);
 
-/* ===== 디자인 컨셉 19종 (localStorage 'design-concept' 를 다른 앱과 공유) ===== */   // 10종4차: 15종 → 17종 · 10종7차: 17종 → 19종
+/* ===== 디자인 컨셉 20종 (localStorage 'design-concept' 를 다른 앱과 공유) ===== */   // 10종4차: 15종 → 17종 · 10종7차: 17종 → 19종 · 10종13차: 19종 → 20종
 const CONCEPTS = [
   ['lg', '리퀴드 글래스', '10차 기본 · 2025', '콘텐츠는 밝은 불투명 카드, 탭바·상단 바·시트만 떠 있는 유리. 스프링처럼 반응하는 알약 버튼'],
   ['base', '클래식', '9차까지의 기본 디자인', '딥 틸 히어로와 촘촘한 숫자의 차분한 여행 플래너'],
@@ -2799,7 +2970,9 @@ const CONCEPTS = [
   ['pixel', '8비트 픽셀', '1985 8비트', '옛 게임기 화면처럼: 계단 모양 픽셀 테두리, 또렷한 원색 팔레트, 픽셀 글꼴 숫자, 체력 바 같은 진행 막대, 눌리는 버튼.'],
   // 10종7차: 새 컨셉 2종(에디토리얼·청사진)
   ['editorial', '매거진 에디토리얼', '2010 매거진', '잘 만든 잡지 지면처럼: 큰 세리프 제목, 가는 괘선과 굵은 괘선, 넉넉한 여백, 번호 붙은 꼭지, 한 가지 강조색.'],
-  ['blueprint', '청사진 설계도', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.']];
+  ['blueprint', '청사진 설계도', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.'],
+  // 10종13차: 새 컨셉(스크랩북)
+  ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.']];
 let concept = 'lg', dswOpen = false;
 try { const c = localStorage.getItem('design-concept'); if (CONCEPTS.some(x => x[0] === c)) concept = c; } catch (e) {}
 /* 처음 한 번은 새 기본(lg)으로 — 이후엔 사용자가 고른 값을 존중 (다른 앱과 같은 규칙) */
