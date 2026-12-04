@@ -518,7 +518,7 @@ html[data-concept="skeuo"] body { background: repeating-linear-gradient(90deg, #
 html[data-concept="win98"] { --face: #C0C0C0; --well: #FFFFFF; --dith: #FFFFFF; --lt: #FFFFFF; --hi: #DFDFDF; --sel: #000080; --selt: #000080; --dis: #808080; --bg: #008080; --side: #C0C0C0; --card: #C0C0C0; --card2: #C0C0C0; --line: #808080; --fg: #000000; --mut: #303030; --c: #000080; --on-c: #FFFFFF; --c-dim: #000080; --cool: #000080; --good: #006400; --font: Tahoma, Gulim, "굴림", "Malgun Gothic", sans-serif;
   --raise: inset -1px -1px #0A0A0A, inset 1px 1px #FFFFFF, inset -2px -2px #808080, inset 2px 2px #DFDFDF; --sink: inset -1px -1px #FFFFFF, inset 1px 1px #808080, inset -2px -2px #DFDFDF, inset 2px 2px #0A0A0A; color-scheme: light; }
 html[data-concept="win98"] body { background: var(--bg); font-size: 13px; }
-[data-concept="win98"] :is(.app, .drawer, .w98task) *, [data-concept="win98"] .toast { border-radius: 0 !important; }
+[data-concept="win98"] :is(.app, .drawer, .w98task) *:where(:not(.csw, .csw *)), [data-concept="win98"] .toast { border-radius: 0 !important; }   /* 10종14차: 견본(.csw)은 제외 */
 [data-concept="win98"] .main { background: var(--face); box-shadow: var(--raise); padding: 3px; }
 [data-concept="win98"] .bar { background: linear-gradient(90deg, #000080, #1084D0); color: #fff; padding: 3px 3px 3px 8px; gap: 4px; }
 [data-concept="win98"] .bar .t { font-size: 13px; font-weight: 700; }
@@ -727,7 +727,7 @@ html[data-concept="base"] body { background: radial-gradient(70% 40% at 100% 0%,
 [data-concept="win98"] .steps i { height: 12px; background: var(--well); box-shadow: var(--sink); }
 [data-concept="win98"] .steps i.on { background: var(--sel); }
 [data-concept="win98"] .nrow.read { opacity: 1; color: var(--mut); }
-[data-concept="win98"] .modal *, [data-concept="win98"] .skel i { border-radius: 0 !important; }
+[data-concept="win98"] .modal *:where(:not(.csw, .csw *)), [data-concept="win98"] .skel i { border-radius: 0 !important; }   /* 10종14차: 견본(.csw)은 제외 */
 [data-concept="win98"] .modal .shade { background: transparent; }
 [data-concept="win98"] .cta.warn { background: var(--face); color: var(--warn); }
 [data-concept="win98"] .nrow.sel { background: var(--sel); color: #fff; box-shadow: none; }
@@ -1696,7 +1696,8 @@ html[data-concept="swiss"] { --sx-bg: #FFFFFF; --sx-ink: #111111; --sx-mut: #6B6
   --font: "Inter Tight", "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif; --dur: .12s; --ease: linear; color-scheme: light; }
 html[data-concept="swiss"] body { background: var(--sx-bg); color: var(--sx-ink); font-family: var(--font); font-variant-numeric: tabular-nums; }
 /* 스위스: 원칙 — 둥근 모서리 · 그림자 · 흐림은 어디에도 없어요 (선과 면, 글자만으로 나눔) */
-html[data-concept="swiss"] *, html[data-concept="swiss"] *::before, html[data-concept="swiss"] *::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* 10종14차: 견본(.csw)은 제외 */
+html[data-concept="swiss"] *:where(:not(.csw, .csw *)), html[data-concept="swiss"] *:where(:not(.csw *))::before, html[data-concept="swiss"] *:where(:not(.csw *))::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* 스위스: 글자 — 제목 · 핵심 숫자는 크고 굵게(700, 자간 좁게, 행간 1.05), 왼쪽 정렬 · 포커스 링은 빨강 2px (2px 띄움) */
 [data-concept="swiss"] :is(.bar .t, .brand, .sec-h h2, .dhead .t, .scene b, .mbox > b, .empty b, .fl > b, .crd > b, .env b, .dial b, .pm b, .pin span, .home-sw b, .tile .op b, .warnbox > b) { font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
 [data-concept="swiss"] :is(.bar .t small, .dhead .t small) { font-weight: 400; letter-spacing: 0; color: var(--sx-mut); line-height: 1.4; margin-top: 4px; }
@@ -4903,6 +4904,61 @@ html[data-concept="scrap"] .dzt i { color: var(--c-ink); }
   html[data-concept="scrap"] .bar { flex-wrap: wrap; row-gap: 2px; }
   html[data-concept="scrap"] .bar .t { order: 9; flex: 1 0 100%; padding: 2px 4px 4px; white-space: normal; overflow: visible; text-overflow: clip; }
 }
+/* 10종14차: 컨셉 견본 */
+.csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
+  position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
+  background: var(--b); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); isolation: isolate; font: 0/0 a; color: transparent; }
+.csw i { position: absolute; display: block; }
+.csw .k { left: 6px; top: 6px; width: 24px; height: 20px; background: var(--c); border-radius: var(--r); box-shadow: var(--bd), var(--sh); }
+.csw .l1 { left: 10px; top: 11px; width: 14px; height: 3px; border-radius: 2px; background: var(--i); }
+.csw .l2 { left: 10px; top: 17px; width: 9px; height: 3px; border-radius: 2px; background: var(--i); opacity: .45; }
+.csw .p { right: 5px; bottom: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--a); }
+.csw[data-p="lg"] { --b: linear-gradient(135deg, #E9E6FF, #F6F1FF 55%, #E3F1FF); --c: rgba(255,255,255,.92); --a: #5B3DF5; --r: 8px; --bd: 0 0 0 1px rgba(255,255,255,.9); }
+.csw[data-p="base"] { --b: #F4F5F9; --a: #3D46D6; --r: 6px; }
+.csw[data-p="base"]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 13px; background: #23286B; }
+.csw[data-p="glass"] { --b: linear-gradient(135deg, #7B6CF6, #E36CB4 60%, #F6B36C); --c: rgba(255,255,255,.38); --i: #fff; --a: #fff; --r: 7px; --bd: 0 0 0 1px rgba(255,255,255,.6); --sh: none; }
+.csw[data-p="brutal"] { --b: #FFE94D; --c: #fff; --i: #000; --a: #FF4D8D; --r: 0; --bd: 0 0 0 2px #000; --sh: 3px 3px 0 #000; }
+.csw[data-p="brutal"] .p { border-radius: 0; box-shadow: 0 0 0 2px #000; }
+.csw[data-p="bento"] { --b: #0B0B0D; --c: #1C1C21; --i: #F2F2F4; --a: #C8FF3D; --r: 6px; --bd: 0 0 0 1px #2A2A31; --sh: none; }
+.csw[data-p="skeuo"] { --b: repeating-linear-gradient(45deg, #8A5A36 0 2px, #7D5030 2px 4px); --c: linear-gradient(#FBF7EE, #E9E1CF); --i: #3B2A1A; --a: radial-gradient(circle at 35% 30%, #9FD3FF, #2C77C9); --r: 5px; --bd: 0 0 0 1px #6B4527; --sh: 0 2px 3px rgba(0,0,0,.5); }
+.csw[data-p="win98"] { --b: #008080; --c: #C0C0C0; --i: #000; --a: #C0C0C0; --r: 0; --bd: inset -1px -1px #404040, inset 1px 1px #fff; --sh: none; }
+.csw[data-p="win98"] .k::before { content: ""; position: absolute; inset: 1px 1px auto 1px; height: 4px; background: #000080; }
+.csw[data-p="win98"] .p { border-radius: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff; }
+.csw[data-p="clay"] { --b: #F3E8FF; --c: #FFFFFF; --a: #FF9EC4; --r: 10px; --bd: inset -2px -2px 4px rgba(150,110,200,.25); --sh: 2px 4px 8px rgba(150,110,200,.35); }
+.csw[data-p="m3x"] { --b: #F7F0FF; --c: #E9DDFF; --i: #21005D; --a: #6A3DE8; --r: 11px; --bd: none; --sh: none; }
+.csw[data-p="m3x"] .p { width: 15px; border-radius: 4px 9px 4px 9px; }
+.csw[data-p="neu"] { --b: #E4E8EF; --c: #E4E8EF; --i: #4A5468; --a: #E4E8EF; --r: 7px; --bd: none; --sh: 3px 3px 6px #B8C0CE, -3px -3px 6px #fff; }
+.csw[data-p="neu"] .p { box-shadow: inset 2px 2px 3px #B8C0CE, inset -2px -2px 3px #fff; }
+.csw[data-p="swiss"] { --b: #FFFFFF; --c: #FFFFFF; --i: #000; --a: #E30613; --r: 0; --bd: inset 0 2px 0 #000; --sh: none; }
+.csw[data-p="swiss"] .p { border-radius: 0; }
+.csw[data-p="y2k"] { --b: linear-gradient(#DDE6F0, #A9B9CB 50%, #E9EEF4); --c: linear-gradient(#FFFFFF, #C9D6E4); --i: #0A2A55; --a: radial-gradient(circle at 40% 30%, #E6FFB0, #6BD02B); --r: 9px; --bd: 0 0 0 1px #7F93AA; }
+.csw[data-p="hanji"] { --b: radial-gradient(circle at 30% 40%, rgba(160,130,90,.12) 0 1px, transparent 1px) 0 0/5px 5px, #F4EEDD; --c: #FBF7EC; --i: #222; --a: #C8372D; --r: 2px; --bd: 0 0 0 1px #C9B993; --sh: none; }
+.csw[data-p="hanji"] .p { border-radius: 2px; }
+.csw[data-p="cyber"] { --b: #07040F; --c: #120A24; --i: #39F3FF; --a: #FF2BD6; --r: 0; --bd: 0 0 0 1px #39F3FF; --sh: 0 0 6px #39F3FF; }
+.csw[data-p="cyber"] .k { clip-path: polygon(0 0, 80% 0, 100% 25%, 100% 100%, 0 100%); }
+.csw[data-p="cyber"] .p { box-shadow: 0 0 6px #FF2BD6; }
+.csw[data-p="memphis"] { --b: radial-gradient(#000 0.8px, transparent 1px) 0 0/6px 6px, #FFF5E6; --c: #fff; --i: #000; --a: #FFCC00; --r: 0; --bd: 0 0 0 1.5px #000; --sh: 2px 2px 0 #FF5FA2; }
+.csw[data-p="memphis"] .p { box-shadow: 0 0 0 1.5px #000; }
+.csw[data-p="memphis"] .k { transform: rotate(-4deg); }
+.csw[data-p="deco"] { --b: #111; --c: #1A1A1A; --i: #D4AF37; --a: conic-gradient(from 200deg at 50% 100%, #D4AF37 0 25%, #8C7224 0 50%, #D4AF37 0 75%, #8C7224 0); --r: 0; --bd: 0 0 0 1px #D4AF37, inset 0 0 0 2px #1A1A1A, inset 0 0 0 3px #D4AF37; --sh: none; }
+.csw[data-p="deco"] .p { border-radius: 11px 11px 0 0; }
+.csw[data-p="pixel"] { --b: #1D2B53; --c: #FFF1E8; --i: #1D2B53; --a: #FF004D; --r: 0; --bd: 0 0 0 2px #000; --sh: 2px 2px 0 #000; }
+.csw[data-p="pixel"] .p { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 30%, 100% 30%, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%, 0 30%, 30% 30%); }
+.csw[data-p="editorial"] { --b: #FAF8F3; --c: #FAF8F3; --i: #111; --a: #B3261E; --r: 0; --bd: inset 0 2px 0 #111, inset 0 -1px 0 #111; --sh: none; }
+.csw[data-p="editorial"] .l1 { height: 5px; border-radius: 0; }
+.csw[data-p="editorial"] .p { width: 4px; height: 12px; border-radius: 0; }
+.csw[data-p="blueprint"] { --b: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, #12468E; --c: transparent; --i: #EAF3FF; --a: transparent; --r: 0; --bd: 0 0 0 1px #EAF3FF; --sh: none; }
+.csw[data-p="blueprint"] .p { box-shadow: 0 0 0 1px #EAF3FF; }
+.csw[data-p="scrap"] { --b: radial-gradient(rgba(120,90,50,.18) .7px, transparent 1px) 0 0/4px 4px, #EFE6D6; --c: #FFFDF8; --i: #2B2420; --a: #A8432B; --r: 2px; --bd: 0 0 0 1px rgba(60,40,20,.12); --sh: 1px 2px 3px rgba(60,40,20,.25); }
+.csw[data-p="scrap"] .k { transform: rotate(-3deg); }
+.csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
+.csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종14차: 디자인 패널 항목 = 견본(46×32) + 이름·시대·설명 · ⌘K 컨셉 항목 */
+.dzp { width: min(356px, calc(100vw - 24px)); }
+.dzp .dzi { flex-direction: row; align-items: flex-start; gap: 10px; }
+.dzp .dzi > .csw { margin-top: 1px; }
+.dzx { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.cmdl .nrow > .csw { margin: 2px 0; }
 </style>
 
 <div id="root"></div>
@@ -6349,12 +6405,14 @@ function cmdItems(q) {
   const L = [];
   TABS.concat(PAGES.filter(p => p[3])).forEach(([k, n, i, up]) => L.push({ g: '화면', l: up ? `${PG[up][1]} › ${n}` : n, d: up ? '' : '탭', i, a: 'page', v: k }));
   AT.forEach(([k, n]) => L.push({ g: '화면', l: `자동화 › ${n}`, d: '', i: 'flow', a: 'page', v: 'auto:' + k }));
-  HUB.forEach(([g, I]) => I.forEach(it => { if (it[3] !== 'page') L.push({ g: '기능', l: it[0], d: it[1], i: it[2], a: it[3], v: it[4], k: it[5] }); }));
+  HUB.forEach(([g, I]) => I.forEach(it => { if (it[3] !== 'page') L.push({ g: '기능', l: it[0], d: it[1], i: it[2], a: it[3], v: it[4], k: it[3] === 'dz' ? '디자인 테마 컨셉' : it[5] }); }));   /* 10종14차: '디자인 컨셉'(패널 열기)은 공통 낱말로만 — 컨셉 이름은 아래 컨셉 항목이 맡아 중복 없이 */
   S.dev.forEach(d => L.push({ g: '기기', l: d.n, d: `${d.room} · ${dStat(d)}`, i: DIC[d.k], a: 'cdev', v: d.id, k: KN[d.k] }));
   S.rooms.forEach(r => L.push({ g: '방', l: r, d: `기기 ${S.dev.filter(d => d.room === r).length}대`, i: 'grid', a: 'croom', v: r }));
   scnList().forEach((c, i) => L.push({ g: '장면', l: `${c.n} 장면 실행`, d: c.d.replace(/<[^>]+>/g, ''), i: 'scene', a: 'scene', v: i }));
   S.autos.forEach((x, i) => L.push({ g: '자동화', l: x.i, d: x.t, i: 'flow', a: 'cauto', v: i }));
   S.mem.forEach(m => L.push({ g: '구성원', l: m.n, d: roleTxt(m), i: 'users', a: 'cmem', v: m.id }));
+  /* 10종14차: 디자인 컨셉 20개 — 이름·시대·디자인/컨셉/테마로 찾고, 고르면 바로 바꾼다 (검색어가 있을 때만) */
+  if (String(q || '').trim()) CONCEPTS.forEach(([id, n, era]) => L.push({ g: '디자인', l: `디자인: ${n}`, d: id === concept ? `${era} · 사용 중` : era, sw: id, a: 'cconcept', v: id, k: `컨셉 테마 디자인 ${n} ${n.replace(/\s+/g, '')}` }));
   const t = String(q || '').trim().toLowerCase();
   /* 12차: AI에게 묻기 — 빈 검색이면 맨 위 'AI 홈 비서 열기', 입력이 있으면 맨 아래에 입력한 문장 그대로 (결과가 없으면 Enter로 바로 AI에게) */
   const qq = String(q || '').trim(), AIr = S.aiOn ? [qq ? { g: 'AI', l: `AI에게 묻기: “${qq}”`, d: '입력한 문장을 그대로 AI 홈 비서에게 보내요', i: 'spark', a: 'aiask', v: qq } : { g: 'AI', l: 'AI 홈 비서 열기', d: '말로 루틴 만들기 · 절약 제안 · 고장 진단', i: 'spark', a: 'aiopen', v: '' }] : [];
@@ -6365,7 +6423,7 @@ function cmdHtml() {
   const c = S.cmd; CMDL = cmdItems(c.q); if (c.i >= CMDL.length) c.i = Math.max(0, CMDL.length - 1);
   let last = '';
   const rows = CMDL.map((x, i) => { const h = x.g !== last ? `<div class="cmdg mut" role="presentation">${x.g}</div>` : ''; last = x.g;
-    return `${h}<button class="mem nrow ${i === c.i ? 'sel' : ''}" id="cmd-${i}" role="option" aria-selected="${i === c.i}" tabindex="-1" data-a="cmdgo" data-v="${i}"><div class="av hub-av">${ic(x.i, 16)}</div><div style="min-width:0"><b style="font-size:14px">${esc(x.l)}</b>${x.d ? `<div class="mut">${esc(x.d)}</div>` : ''}</div></button>`; }).join('');
+    return `${h}<button class="mem nrow ${i === c.i ? 'sel' : ''}" id="cmd-${i}" role="option" aria-selected="${i === c.i}" tabindex="-1" data-a="cmdgo" data-v="${i}">${x.sw ? cswatch(x.sw) : `<div class="av hub-av">${ic(x.i, 16)}</div>`}<div style="min-width:0"><b style="font-size:14px">${esc(x.l)}</b>${x.d ? `<div class="mut">${esc(x.d)}</div>` : ''}</div></button>`; }).join('');
   return `<div class="modal cmdm" role="dialog" aria-modal="true" aria-label="검색과 바로 실행"><button class="shade" data-a="cmd" aria-label="닫기" tabindex="-1"></button><div class="crd mbox cmdbox">
     <div class="irow">${ic('search', 20)}<input class="inp" type="search" data-in="cq" value="${esc(c.q)}" placeholder="화면 · 기능 · 기기 · 방 · 장면 찾기" aria-label="검색어" role="combobox" aria-expanded="true" aria-controls="cmdl" aria-autocomplete="list" aria-activedescendant="${CMDL.length ? 'cmd-' + c.i : ''}"></div>
     <div class="cmdl" id="cmdl" role="listbox" aria-label="검색 결과">${rows || `<div class="empty"><b>‘${esc(c.q)}’ 결과가 없어요</b><span class="mut">기기 이름, 방, ‘필터’, ‘초대’처럼 찾아 보세요.</span></div>`}</div>
@@ -6420,9 +6478,11 @@ function setConcept(id) {
   S.dz = false; render();
 }
 window.setConcept = setConcept;
+/* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
+function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
 const dzBtn = cls => `<button class="dz dzbtn ${cls}" data-a="dz" aria-expanded="${!!S.dz}" aria-haspopup="true" aria-label="디자인 컨셉">${ic('scene', 14, 2)}<span class="dzl">디자인</span></button>`; /* 13차: 스크롤하면 글자를 접어요(.dzl) */
 const dzPanel = () => `<div class="dz dzp" role="dialog" aria-modal="true" aria-label="디자인 컨셉 선택"><div class="dzh">디자인 컨셉 <span>${CONCEPTS.length}종</span></div>
-  ${CONCEPTS.map(([id, n, era, d]) => `<button class="dzi ${concept === id ? 'on' : ''}" data-a="concept" data-v="${id}" aria-pressed="${concept === id}"><span class="dzt"><b>${n}</b><em>${era}</em>${id === 'lg' ? '<span class="dznew">새 기본</span>' : ''}${concept === id ? '<i>사용 중</i>' : ''}</span><span class="dzd">${d}</span></button>`).join('')}</div>`;
+  ${CONCEPTS.map(([id, n, era, d]) => `<button class="dzi ${concept === id ? 'on' : ''}" data-a="concept" data-v="${id}" aria-pressed="${concept === id}">${cswatch(id) /* 10종14차 */}<span class="dzx"><span class="dzt"><b>${n}</b><em>${era}</em>${id === 'lg' ? '<span class="dznew">새 기본</span>' : ''}${concept === id ? '<i>사용 중</i>' : ''}</span><span class="dzd">${d}</span></span></button>`).join('')}</div>`;
 
 /* ---------- 렌더 ---------- */
 let lastView = '', lastAf = '';
@@ -6745,6 +6805,7 @@ const ACT = {
     const o = d.n; d.n = n; d.mute = !f.al; if (o !== n) dlog(d, 'app', `이름 변경 · ${o} → ${n}`); closeFlow(); toast(o !== n ? `‘${n}’${__jo(n, '(으)로')} 이름을 바꿨어요` : '기기 설정을 저장했어요'); },
   dz: () => S.dz = !S.dz,
   concept: v => setConcept(v),
+  cconcept: v => { const c = CONCEPTS.find(x => x[0] === v); if (!c) return; toast(`디자인을 ${c[1]}${__jo(c[1], '(으)로')} 바꿨어요`); setConcept(v); },   /* 10종14차: ⌘K에서 컨셉 바로 바꾸기 */
   /* 10차: 허브 · 팔레트에서 새 화면으로 */
   go10: v => ACT.page(v),
   /* 16차: 온보딩 */

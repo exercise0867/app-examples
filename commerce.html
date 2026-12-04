@@ -825,7 +825,7 @@ footer.nobar { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 :root[data-concept="win98"] { --c: #000080; --c-soft: #DCDCF0; --ink: #000000; --g: var(--face); --g2: #333333; --ln: var(--sd); --paper: var(--face); --face: #C0C0C0; --hi: #FFFFFF; --lt: #DFDFDF; --sd: #808080; --dk: #0A0A0A; --win: #FFFFFF; --txt: #000000; --sel: #000080; --selt: #000080; --tip: #FFFFE1; --desk: #008080; --red: #FF0000; --mut: #333333; --sans: Tahoma, "MS Sans Serif", Gulim, "굴림", Dotum, sans-serif; --out: inset -1px -1px var(--dk), inset 1px 1px var(--hi), inset -2px -2px var(--sd), inset 2px 2px var(--lt); --in: inset -1px -1px var(--hi), inset 1px 1px var(--sd), inset -2px -2px var(--lt), inset 2px 2px var(--dk); --dither: repeating-conic-gradient(var(--face) 0 25%, var(--hi) 0 50%) 0 0 / 2px 2px; }
 [data-concept="win98"], [data-concept="win98"] body { background: var(--desk); }
 [data-concept="win98"] body { font-size: 13px; line-height: 1.45; }
-[data-concept="win98"] #app * { border-radius: 0 !important; }
+[data-concept="win98"] #app *:not(:where(.csw, .csw *)) { border-radius: 0 !important; } /* 10종14차: 컨셉 견본은 제외 */
 [data-concept="win98"] #app :is(button, input):focus-visible { outline: 1px dotted var(--txt); outline-offset: -4px; }
 [data-concept="win98"] .dh { background: var(--face); border-bottom: 0; box-shadow: var(--out); }
 [data-concept="win98"] .dh .top { height: 60px; }
@@ -1730,7 +1730,7 @@ footer.nobar { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 [data-concept="swiss"] body { letter-spacing: -.005em; }
 [data-concept="swiss"] #app :is(.num, .price, .ptot, .sum, .ord, .boxes, .cprice, .inf b, .timer, .rank b, .cpv, .ptbal, .ptr, .rvsum, .badge, .hnav) { font-variant-numeric: tabular-nums; }
 /* 스위스: 둥근 모서리·그림자·글자 그림자·흐림을 한 번에 걷어내요 (코치마크 링은 바깥 어둠막이 그림자라 빼요) */
-[data-concept="swiss"] #app *:not(.coachring), [data-concept="swiss"] #app *::before, [data-concept="swiss"] #app *::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+[data-concept="swiss"] #app *:not(.coachring):not(:where(.csw, .csw *)), [data-concept="swiss"] #app *:not(:where(.csw *))::before, [data-concept="swiss"] #app *:not(:where(.csw *))::after { /* 10종14차: 컨셉 견본은 제외 */ border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* 스위스: 제목 위계 — 굵게(700), 좁은 자간, 줄 간격 1.05~1.15 */
 [data-concept="swiss"] :is(.sec h3, .catmain h2, .cartp h1, .pg > h1, .mymenu h4, .authh, .cshead b, .pdname, .sh2, .searchp h1, .done > b, .empty b, .mh .t, .cosec h3, .htxt h2, .mega h4, .trkhd b, .dlg b, .coachtip b, .gcard b) { font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
 /* 스위스: 작은 레이블 — 11~12px, 600, 자간을 벌려 대문자 레이블처럼 */
@@ -3919,7 +3919,7 @@ details.bill[open] summary { margin-bottom: 8px; }
   --disp: "Silkscreen", "Do Hyeon", var(--sans); --numf: "Silkscreen", ui-monospace, var(--sans);
 }
 /* 10종4차: 픽셀은 모든 모서리가 각져요(동그라미·알약 없음) */
-[data-concept="pixel"] body :not(svg, svg *) { border-radius: 0 !important; }
+[data-concept="pixel"] body :not(svg, svg *):not(:where(.csw, .csw *)) { border-radius: 0 !important; } /* 10종14차: 컨셉 견본은 제외 */
 [data-concept="pixel"], [data-concept="pixel"] body { background-color: var(--px-bg); color: var(--px-ink); }
 [data-concept="pixel"] :is(.sh2, .sec h3, .qah, .ctxh b, .pg > h1, .mh .t, .ht, .stt, .obtx h2, .dlg b, .aiph b, .empty b, .done > b, .mymenu h4, .awt, .cosec h3, .logo .lgw) { font-family: var(--disp); font-weight: 400; letter-spacing: 0; }
 [data-concept="pixel"] :is(.hst b, .bnum, .aqm b, .boxes b, .ord b, .repsc b, .stbig b, .wqk b, .rfcode b, .badge, .ncn, .rteta) { font-family: var(--numf); font-weight: 400; letter-spacing: 0; }
@@ -5487,6 +5487,65 @@ details.bill[open] summary { margin-bottom: 8px; }
 /* 10종12차: 자주 쓰는 기능 칸(.pzfq) — '소프트웨어 업데이트'처럼 긴 이름이 nowrap으로 칸 밖으로 3~8px 넘침 → 낱말 단위로 줄바꿈 */
 .pzfq .qt { max-width: 100%; }
 .pzfq .qt b { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+/* 10종14차: 컨셉 견본 */
+.csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
+  position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
+  background: var(--b); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); isolation: isolate; font: 0/0 a; color: transparent; }
+.csw i { position: absolute; display: block; }
+.csw .k { left: 6px; top: 6px; width: 24px; height: 20px; background: var(--c); border-radius: var(--r); box-shadow: var(--bd), var(--sh); }
+.csw .l1 { left: 10px; top: 11px; width: 14px; height: 3px; border-radius: 2px; background: var(--i); }
+.csw .l2 { left: 10px; top: 17px; width: 9px; height: 3px; border-radius: 2px; background: var(--i); opacity: .45; }
+.csw .p { right: 5px; bottom: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--a); }
+.csw[data-p="lg"] { --b: linear-gradient(135deg, #E9E6FF, #F6F1FF 55%, #E3F1FF); --c: rgba(255,255,255,.92); --a: #5B3DF5; --r: 8px; --bd: 0 0 0 1px rgba(255,255,255,.9); }
+.csw[data-p="base"] { --b: #F4F5F9; --a: #3D46D6; --r: 6px; }
+.csw[data-p="base"]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 13px; background: #23286B; }
+.csw[data-p="glass"] { --b: linear-gradient(135deg, #7B6CF6, #E36CB4 60%, #F6B36C); --c: rgba(255,255,255,.38); --i: #fff; --a: #fff; --r: 7px; --bd: 0 0 0 1px rgba(255,255,255,.6); --sh: none; }
+.csw[data-p="brutal"] { --b: #FFE94D; --c: #fff; --i: #000; --a: #FF4D8D; --r: 0; --bd: 0 0 0 2px #000; --sh: 3px 3px 0 #000; }
+.csw[data-p="brutal"] .p { border-radius: 0; box-shadow: 0 0 0 2px #000; }
+.csw[data-p="bento"] { --b: #0B0B0D; --c: #1C1C21; --i: #F2F2F4; --a: #C8FF3D; --r: 6px; --bd: 0 0 0 1px #2A2A31; --sh: none; }
+.csw[data-p="skeuo"] { --b: repeating-linear-gradient(45deg, #8A5A36 0 2px, #7D5030 2px 4px); --c: linear-gradient(#FBF7EE, #E9E1CF); --i: #3B2A1A; --a: radial-gradient(circle at 35% 30%, #9FD3FF, #2C77C9); --r: 5px; --bd: 0 0 0 1px #6B4527; --sh: 0 2px 3px rgba(0,0,0,.5); }
+.csw[data-p="win98"] { --b: #008080; --c: #C0C0C0; --i: #000; --a: #C0C0C0; --r: 0; --bd: inset -1px -1px #404040, inset 1px 1px #fff; --sh: none; }
+.csw[data-p="win98"] .k::before { content: ""; position: absolute; inset: 1px 1px auto 1px; height: 4px; background: #000080; }
+.csw[data-p="win98"] .p { border-radius: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff; }
+.csw[data-p="clay"] { --b: #F3E8FF; --c: #FFFFFF; --a: #FF9EC4; --r: 10px; --bd: inset -2px -2px 4px rgba(150,110,200,.25); --sh: 2px 4px 8px rgba(150,110,200,.35); }
+.csw[data-p="m3x"] { --b: #F7F0FF; --c: #E9DDFF; --i: #21005D; --a: #6A3DE8; --r: 11px; --bd: none; --sh: none; }
+.csw[data-p="m3x"] .p { width: 15px; border-radius: 4px 9px 4px 9px; }
+.csw[data-p="neu"] { --b: #E4E8EF; --c: #E4E8EF; --i: #4A5468; --a: #E4E8EF; --r: 7px; --bd: none; --sh: 3px 3px 6px #B8C0CE, -3px -3px 6px #fff; }
+.csw[data-p="neu"] .p { box-shadow: inset 2px 2px 3px #B8C0CE, inset -2px -2px 3px #fff; }
+.csw[data-p="swiss"] { --b: #FFFFFF; --c: #FFFFFF; --i: #000; --a: #E30613; --r: 0; --bd: inset 0 2px 0 #000; --sh: none; }
+.csw[data-p="swiss"] .p { border-radius: 0; }
+.csw[data-p="y2k"] { --b: linear-gradient(#DDE6F0, #A9B9CB 50%, #E9EEF4); --c: linear-gradient(#FFFFFF, #C9D6E4); --i: #0A2A55; --a: radial-gradient(circle at 40% 30%, #E6FFB0, #6BD02B); --r: 9px; --bd: 0 0 0 1px #7F93AA; }
+.csw[data-p="hanji"] { --b: radial-gradient(circle at 30% 40%, rgba(160,130,90,.12) 0 1px, transparent 1px) 0 0/5px 5px, #F4EEDD; --c: #FBF7EC; --i: #222; --a: #C8372D; --r: 2px; --bd: 0 0 0 1px #C9B993; --sh: none; }
+.csw[data-p="hanji"] .p { border-radius: 2px; }
+.csw[data-p="cyber"] { --b: #07040F; --c: #120A24; --i: #39F3FF; --a: #FF2BD6; --r: 0; --bd: 0 0 0 1px #39F3FF; --sh: 0 0 6px #39F3FF; }
+.csw[data-p="cyber"] .k { clip-path: polygon(0 0, 80% 0, 100% 25%, 100% 100%, 0 100%); }
+.csw[data-p="cyber"] .p { box-shadow: 0 0 6px #FF2BD6; }
+.csw[data-p="memphis"] { --b: radial-gradient(#000 0.8px, transparent 1px) 0 0/6px 6px, #FFF5E6; --c: #fff; --i: #000; --a: #FFCC00; --r: 0; --bd: 0 0 0 1.5px #000; --sh: 2px 2px 0 #FF5FA2; }
+.csw[data-p="memphis"] .p { box-shadow: 0 0 0 1.5px #000; }
+.csw[data-p="memphis"] .k { transform: rotate(-4deg); }
+.csw[data-p="deco"] { --b: #111; --c: #1A1A1A; --i: #D4AF37; --a: conic-gradient(from 200deg at 50% 100%, #D4AF37 0 25%, #8C7224 0 50%, #D4AF37 0 75%, #8C7224 0); --r: 0; --bd: 0 0 0 1px #D4AF37, inset 0 0 0 2px #1A1A1A, inset 0 0 0 3px #D4AF37; --sh: none; }
+.csw[data-p="deco"] .p { border-radius: 11px 11px 0 0; }
+.csw[data-p="pixel"] { --b: #1D2B53; --c: #FFF1E8; --i: #1D2B53; --a: #FF004D; --r: 0; --bd: 0 0 0 2px #000; --sh: 2px 2px 0 #000; }
+.csw[data-p="pixel"] .p { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 30%, 100% 30%, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%, 0 30%, 30% 30%); }
+.csw[data-p="editorial"] { --b: #FAF8F3; --c: #FAF8F3; --i: #111; --a: #B3261E; --r: 0; --bd: inset 0 2px 0 #111, inset 0 -1px 0 #111; --sh: none; }
+.csw[data-p="editorial"] .l1 { height: 5px; border-radius: 0; }
+.csw[data-p="editorial"] .p { width: 4px; height: 12px; border-radius: 0; }
+.csw[data-p="blueprint"] { --b: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, #12468E; --c: transparent; --i: #EAF3FF; --a: transparent; --r: 0; --bd: 0 0 0 1px #EAF3FF; --sh: none; }
+.csw[data-p="blueprint"] .p { box-shadow: 0 0 0 1px #EAF3FF; }
+.csw[data-p="scrap"] { --b: radial-gradient(rgba(120,90,50,.18) .7px, transparent 1px) 0 0/4px 4px, #EFE6D6; --c: #FFFDF8; --i: #2B2420; --a: #A8432B; --r: 2px; --bd: 0 0 0 1px rgba(60,40,20,.12); --sh: 1px 2px 3px rgba(60,40,20,.25); }
+.csw[data-p="scrap"] .k { transform: rotate(-3deg); }
+.csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
+.csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종14차: 견본 자리 — 패널(#dz)·⌘K 목록에서 견본 칸을 고정하고 앱·컨셉 규칙(.pall button > span 등)이 견본을 늘이거나 바꾸지 않게 */
+#dz .dz-item { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 2px 10px; align-items: start; }
+#dz .dz-item > .csw { grid-row: 1 / span 2; grid-column: 1; margin-top: 2px; }
+#dz .dz-item > .dz-n { grid-column: 2; }
+#dz .dz-item > .dz-ck { grid-column: 3; }
+#dz .dz-item > .dz-d { grid-column: 2 / -1; }
+#dz .dz-panel { width: min(372px, calc(100vw - 40px)); } /* 스크롤 막대가 있는 창에서도 화면 안에 */
+#dz .dz-nb { background: #0064D2; } /* 10종14차: '새 기본' 흰 글자 대비 3.6 → 5.8:1 */
+[data-concept="lg"] #app .pall button:is(.on, :hover) :is(small, em) { color: var(--ink2); } /* 10종14차: 고른 줄 보조 글 대비 4.2 → 4.5:1 이상 */
+#app .pall button > .csw, #dz .dz-item > .csw { flex: none; display: inline-block; position: relative; width: 46px; height: 32px; min-width: 0; padding: 0; margin-left: 0; margin-right: 0; border: 0; transform: none; filter: none; opacity: 1; }
 </style>
 
 <!-- 14차: 본문 바로가기(키보드 첫 Tab) · 공용 알림 영역(토스트·되돌리기·기기 제어·AI 응답을 한 곳에서 읽어 줘요) · 15차: 케어온(렌탈 가전 케어) -->
@@ -6291,6 +6350,8 @@ function palItems(q) {
   q = (q || '').trim(); const L = [];
   MENU().forEach(([g, M]) => M.forEach(x => { if (menuHit(q, x, g)) L.push({ k: g, n: x[0], d: x[1], a: x[2], v: x[3], i: x[2] === 'dev' ? KI[(devBy(x[3]) || {}).k] || 'grid' : 'chev' }); }));
   if (q) {
+    /* 10종14차: 디자인 컨셉 20가지 — 이름·시대 표기·'디자인/컨셉/테마'로 찾고, 고르면 바로 바꿔요 */
+    CONCEPTS.forEach(([id, n, tag]) => { const h = `디자인 컨셉 테마 ${n} ${tag}`.toLowerCase(); if (q.toLowerCase().split(/\s+/).every(w => h.includes(w))) L.push({ k: '디자인', n: `디자인: ${n}`, d: id === concept ? `사용 중 · ${tag}` : tag, a: 'dzset', v: id, sw: id }); });
     Object.entries(GUIDES).forEach(([id, g]) => { if (g.n.includes(q)) L.push({ k: '셀프 가이드', n: g.n, d: `${g.steps.length}단계 · 약 ${g.min}분`, a: 'guide', v: id, i: 'wrench' }); });
     /* 12차: 입력한 문장을 그대로 AI에게 */
     if (aiOn()) L.push({ k: 'AI', n: `AI에게 묻기 · ‘${q}’`, d: '입력한 문장 그대로 AI 케어 비서에게', a: 'ai', v: q, i: 'spark' });
@@ -6299,7 +6360,7 @@ function palItems(q) {
   return L;
 }
 const palList = () => { const L = palItems(s.pal.q), i = Math.min(s.pal.i, L.length - 1);
-  return L.length ? L.map((x, j) => `<button type="button" role="option" id="po-${j}" class="${j === i ? 'on' : ''}" aria-selected="${j === i}" data-a="${x.a}" data-v="${esc(x.v)}">${ic(x.i, 16, 2)}<span><b>${esc(x.n)}</b>${x.d ? `<small class="mut">${x.d}</small>` : ''}</span><em>${x.k}</em></button>`).join('') : '<div class="ach">찾는 화면이 없어요</div>'; };
+  return L.length ? L.map((x, j) => `<button type="button" role="option" id="po-${j}" class="${j === i ? 'on' : ''}" aria-selected="${j === i}" data-a="${x.a}" data-v="${esc(x.v)}">${x.sw ? cswatch(x.sw) : ic(x.i, 16, 2)}<span><b>${esc(x.n)}</b>${x.d ? `<small class="mut">${x.d}</small>` : ''}</span><em>${x.k}</em></button>`).join('') : '<div class="ach">찾는 화면이 없어요</div>'; };
 const palHtml = () => s.pal ? `<div class="scrim" data-a="palx"></div><div class="dlg pal" role="dialog" aria-modal="true" aria-label="검색 · 바로가기">
   <div class="palh">${ic('search', 20, 2)}<input id="palq" type="text" aria-label="화면·기능·기기 찾기" role="combobox" aria-expanded="true" aria-controls="pallist" aria-activedescendant="po-${s.pal.i}" aria-autocomplete="list" value="${esc(s.pal.q)}" placeholder="화면·기능·기기 찾기 (예: 필터, 방문, 정수기)" autocomplete="off"><button class="ib" data-a="palx" aria-label="닫기">${ic('x', 18)}</button></div>
   <div class="pall" id="pallist" role="listbox" aria-label="검색 결과">${palList()}</div><div class="palf mut">↑↓ 이동 · Enter 열기 · Esc 닫기 · Ctrl/⌘+K 어디서든</div></div>` : '';
@@ -6542,6 +6603,7 @@ const ACT = {
   faq: v => s.faqOpen = s.faqOpen === +v ? -1 : +v,
   fset: v => { const i = v.indexOf(','), k = v.slice(0, i), x = v.slice(i + 1); s.f[k] = x === '-' ? '' : /^\d+$/.test(x) ? +x : x; delete s.fErr[k]; },
   pref: v => { s.prefs[v] = !s.prefs[v]; toast(s.prefs[v] ? '알림을 켰어요' : '알림을 껐어요'); },
+  dzset: id => { const c = CONCEPTS.find(x => x[0] === id); if (!c) return; setConcept(id); toast(`디자인을 ${pzJo(c[1], '으로', '로')} 바꿨어요`); }, /* 10종14차: ⌘K에서 컨셉 바꾸기 */
   dzopen: () => { dzOpen = true; renderDz(); setTimeout(() => { const el = $('#dz .dz-item.on'); if (el) el.focus(); }); },
   obagain: () => { s.stack = []; s.tab = 'home'; s.hEdit = false; s.coach = null; s.intro = 0; /* 16차: 환영 카드부터 */ },
   coachn: () => { if (s.coach < COACH.length - 1) s.coach++; else { s.coach = null; s.ob = true; toast('케어온에 오신 걸 환영해요!'); } },
@@ -6894,11 +6956,13 @@ const onMq = () => render();
 mqLg.addEventListener ? mqLg.addEventListener('change', onMq) : mqLg.addListener(onMq);
 
 /* ---------- 디자인 전환 ---------- */
+/* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
+function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
 function renderDz() {
   const cur = CONCEPTS.find(x => x[0] === concept);
   $('#dz').innerHTML = `<button class="dz-btn" data-dz="toggle" aria-expanded="${dzOpen}" aria-controls="dz-panel"><span class="dz-dot" aria-hidden="true"></span>디자인<span class="dz-cur">${cur[1]}</span></button>
     ${dzOpen ? `<div class="dz-panel" id="dz-panel" role="dialog" aria-label="디자인 컨셉 선택"><div class="dz-h">디자인 컨셉 ${CONCEPTS.length}종</div>
-      ${CONCEPTS.map(([id, n, tag, d]) => `<button class="dz-item ${id === concept ? 'on' : ''} ${id === 'lg' ? 'dz-new' : ''}" data-dz="${id}" aria-pressed="${id === concept}"><span class="dz-n">${n}<em>${tag}</em>${id === 'lg' ? '<i class="dz-nb">새 기본</i>' : ''}</span>${id === concept ? '<span class="dz-ck">현재</span>' : ''}<span class="dz-d">${d}</span></button>`).join('')}</div>` : ''}`;
+      ${CONCEPTS.map(([id, n, tag, d]) => `<button class="dz-item ${id === concept ? 'on' : ''} ${id === 'lg' ? 'dz-new' : ''}" data-dz="${id}" aria-pressed="${id === concept}">${cswatch(id) /* 10종14차: 견본 */}<span class="dz-n">${n}<em>${tag}</em>${id === 'lg' ? '<i class="dz-nb">새 기본</i>' : ''}</span>${id === concept ? '<span class="dz-ck">현재</span>' : ''}<span class="dz-d">${d}</span></button>`).join('')}</div>` : ''}`;
   scApply(); /* 13차: 열리면 접힌 버튼을 펼쳐요 */
 }
 function setConcept(id) {

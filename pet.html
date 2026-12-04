@@ -447,15 +447,17 @@ main { flex: 1; min-width: 0; }
 .ov-open #dsw { display: none; }
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px 7px 10px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 300px; max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; /* 10종14차: 견본 자리만큼 넓힘 */ max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
-#dsw .dsw-panel button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; min-height: 44px; }
+#dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; min-height: 44px; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
 #dsw .dsw-panel button.on { background: #E9ECF4; }
 #dsw .dsw-n { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
 #dsw .dsw-n em { font-style: normal; font-size: 11px; font-weight: 500; color: #5B6070; white-space: nowrap; }
 #dsw .dsw-panel button.on .dsw-n em { color: #2B4BC8; }
 #dsw .dsw-new { font-size: 10.5px; background: #2B4BC8; color: #fff; border-radius: 6px; padding: 1px 5px; margin-left: 6px; }
+#dsw .dsw-tx { flex: 1; min-width: 0; } /* 10종14차 */
+#dsw .dsw-panel .csw { margin-top: 2px; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
 #dsw button:focus-visible { outline: 2px solid #2B4BC8; outline-offset: 2px; }
 
@@ -1565,6 +1567,55 @@ main { flex: 1; min-width: 0; }
 /* 10종11차: bento·cyber 글꼴 기준 맞춤(워크톡·스터디와 같은 기준) — 사이버 숫자 글꼴(--fn)에 한글 글꼴이 없어 '마리'·'회' 같은 한글이 시스템 고정폭으로 나오던 것 → IBM Plex Sans KR 추가(숫자·영문은 고정폭, 한글 글자만).
    큰 숫자 옆 단위(.big small '/ 30분'·'kg')는 숫자+단위라 고정폭 유지 */
 [data-concept="cyber"] { --fn: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, monospace; }
+/* 10종14차: 컨셉 견본 */
+.csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
+  position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
+  background: var(--b); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); isolation: isolate; font: 0/0 a; color: transparent; }
+.csw i { position: absolute; display: block; }
+.csw .k { left: 6px; top: 6px; width: 24px; height: 20px; background: var(--c); border-radius: var(--r); box-shadow: var(--bd), var(--sh); }
+.csw .l1 { left: 10px; top: 11px; width: 14px; height: 3px; border-radius: 2px; background: var(--i); }
+.csw .l2 { left: 10px; top: 17px; width: 9px; height: 3px; border-radius: 2px; background: var(--i); opacity: .45; }
+.csw .p { right: 5px; bottom: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--a); }
+.csw[data-p="lg"] { --b: linear-gradient(135deg, #E9E6FF, #F6F1FF 55%, #E3F1FF); --c: rgba(255,255,255,.92); --a: #5B3DF5; --r: 8px; --bd: 0 0 0 1px rgba(255,255,255,.9); }
+.csw[data-p="base"] { --b: #F4F5F9; --a: #3D46D6; --r: 6px; }
+.csw[data-p="base"]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 13px; background: #23286B; }
+.csw[data-p="glass"] { --b: linear-gradient(135deg, #7B6CF6, #E36CB4 60%, #F6B36C); --c: rgba(255,255,255,.38); --i: #fff; --a: #fff; --r: 7px; --bd: 0 0 0 1px rgba(255,255,255,.6); --sh: none; }
+.csw[data-p="brutal"] { --b: #FFE94D; --c: #fff; --i: #000; --a: #FF4D8D; --r: 0; --bd: 0 0 0 2px #000; --sh: 3px 3px 0 #000; }
+.csw[data-p="brutal"] .p { border-radius: 0; box-shadow: 0 0 0 2px #000; }
+.csw[data-p="bento"] { --b: #0B0B0D; --c: #1C1C21; --i: #F2F2F4; --a: #C8FF3D; --r: 6px; --bd: 0 0 0 1px #2A2A31; --sh: none; }
+.csw[data-p="skeuo"] { --b: repeating-linear-gradient(45deg, #8A5A36 0 2px, #7D5030 2px 4px); --c: linear-gradient(#FBF7EE, #E9E1CF); --i: #3B2A1A; --a: radial-gradient(circle at 35% 30%, #9FD3FF, #2C77C9); --r: 5px; --bd: 0 0 0 1px #6B4527; --sh: 0 2px 3px rgba(0,0,0,.5); }
+.csw[data-p="win98"] { --b: #008080; --c: #C0C0C0; --i: #000; --a: #C0C0C0; --r: 0; --bd: inset -1px -1px #404040, inset 1px 1px #fff; --sh: none; }
+.csw[data-p="win98"] .k::before { content: ""; position: absolute; inset: 1px 1px auto 1px; height: 4px; background: #000080; }
+.csw[data-p="win98"] .p { border-radius: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff; }
+.csw[data-p="clay"] { --b: #F3E8FF; --c: #FFFFFF; --a: #FF9EC4; --r: 10px; --bd: inset -2px -2px 4px rgba(150,110,200,.25); --sh: 2px 4px 8px rgba(150,110,200,.35); }
+.csw[data-p="m3x"] { --b: #F7F0FF; --c: #E9DDFF; --i: #21005D; --a: #6A3DE8; --r: 11px; --bd: none; --sh: none; }
+.csw[data-p="m3x"] .p { width: 15px; border-radius: 4px 9px 4px 9px; }
+.csw[data-p="neu"] { --b: #E4E8EF; --c: #E4E8EF; --i: #4A5468; --a: #E4E8EF; --r: 7px; --bd: none; --sh: 3px 3px 6px #B8C0CE, -3px -3px 6px #fff; }
+.csw[data-p="neu"] .p { box-shadow: inset 2px 2px 3px #B8C0CE, inset -2px -2px 3px #fff; }
+.csw[data-p="swiss"] { --b: #FFFFFF; --c: #FFFFFF; --i: #000; --a: #E30613; --r: 0; --bd: inset 0 2px 0 #000; --sh: none; }
+.csw[data-p="swiss"] .p { border-radius: 0; }
+.csw[data-p="y2k"] { --b: linear-gradient(#DDE6F0, #A9B9CB 50%, #E9EEF4); --c: linear-gradient(#FFFFFF, #C9D6E4); --i: #0A2A55; --a: radial-gradient(circle at 40% 30%, #E6FFB0, #6BD02B); --r: 9px; --bd: 0 0 0 1px #7F93AA; }
+.csw[data-p="hanji"] { --b: radial-gradient(circle at 30% 40%, rgba(160,130,90,.12) 0 1px, transparent 1px) 0 0/5px 5px, #F4EEDD; --c: #FBF7EC; --i: #222; --a: #C8372D; --r: 2px; --bd: 0 0 0 1px #C9B993; --sh: none; }
+.csw[data-p="hanji"] .p { border-radius: 2px; }
+.csw[data-p="cyber"] { --b: #07040F; --c: #120A24; --i: #39F3FF; --a: #FF2BD6; --r: 0; --bd: 0 0 0 1px #39F3FF; --sh: 0 0 6px #39F3FF; }
+.csw[data-p="cyber"] .k { clip-path: polygon(0 0, 80% 0, 100% 25%, 100% 100%, 0 100%); }
+.csw[data-p="cyber"] .p { box-shadow: 0 0 6px #FF2BD6; }
+.csw[data-p="memphis"] { --b: radial-gradient(#000 0.8px, transparent 1px) 0 0/6px 6px, #FFF5E6; --c: #fff; --i: #000; --a: #FFCC00; --r: 0; --bd: 0 0 0 1.5px #000; --sh: 2px 2px 0 #FF5FA2; }
+.csw[data-p="memphis"] .p { box-shadow: 0 0 0 1.5px #000; }
+.csw[data-p="memphis"] .k { transform: rotate(-4deg); }
+.csw[data-p="deco"] { --b: #111; --c: #1A1A1A; --i: #D4AF37; --a: conic-gradient(from 200deg at 50% 100%, #D4AF37 0 25%, #8C7224 0 50%, #D4AF37 0 75%, #8C7224 0); --r: 0; --bd: 0 0 0 1px #D4AF37, inset 0 0 0 2px #1A1A1A, inset 0 0 0 3px #D4AF37; --sh: none; }
+.csw[data-p="deco"] .p { border-radius: 11px 11px 0 0; }
+.csw[data-p="pixel"] { --b: #1D2B53; --c: #FFF1E8; --i: #1D2B53; --a: #FF004D; --r: 0; --bd: 0 0 0 2px #000; --sh: 2px 2px 0 #000; }
+.csw[data-p="pixel"] .p { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 30%, 100% 30%, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%, 0 30%, 30% 30%); }
+.csw[data-p="editorial"] { --b: #FAF8F3; --c: #FAF8F3; --i: #111; --a: #B3261E; --r: 0; --bd: inset 0 2px 0 #111, inset 0 -1px 0 #111; --sh: none; }
+.csw[data-p="editorial"] .l1 { height: 5px; border-radius: 0; }
+.csw[data-p="editorial"] .p { width: 4px; height: 12px; border-radius: 0; }
+.csw[data-p="blueprint"] { --b: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, #12468E; --c: transparent; --i: #EAF3FF; --a: transparent; --r: 0; --bd: 0 0 0 1px #EAF3FF; --sh: none; }
+.csw[data-p="blueprint"] .p { box-shadow: 0 0 0 1px #EAF3FF; }
+.csw[data-p="scrap"] { --b: radial-gradient(rgba(120,90,50,.18) .7px, transparent 1px) 0 0/4px 4px, #EFE6D6; --c: #FFFDF8; --i: #2B2420; --a: #A8432B; --r: 2px; --bd: 0 0 0 1px rgba(60,40,20,.12); --sh: 1px 2px 3px rgba(60,40,20,.25); }
+.csw[data-p="scrap"] .k { transform: rotate(-3deg); }
+.csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
+.csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
 </style>
 <div id="app"></div><div id="ov"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -2191,7 +2242,10 @@ function cmdItems() {
     ...D.pets.filter(x => x.id !== D.cur).map(x => ({ t: `${x.name}${__jo(x.name, '(으)로')} 바꾸기`, k: '반려동물 전환 ' + x.breed, i: 'paw', run: () => A.petto(x.id) }))].map(x => ({ ...x, g: '바로 실행' }));
   const q = S.q.replace(/\s/g, '').toLowerCase();
   const rec = q ? [] : recents().slice(0, 3).map(x => ({ t: x.l, k: '', i: SICON[x.r.scr] || 'clock', g: '최근 사용', run: () => A.rgo(x.i) })); // 10종1차: 최근 사용
-  return [...rec, ...act, ...scr].filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q));
+  // 10종14차: 디자인 컨셉 20종 — 검색어가 있을 때만(이름·시대·디자인/컨셉/테마)
+  const dz = q ? CONCEPTS.map(([id, n, era]) => ({ t: '디자인: ' + n, k: era + '디자인컨셉테마' + id, sw: id, g: era + (id === concept ? ' · 사용 중' : ''),
+    run: () => { const r = S.ovRet; S.ovRet = null; window.setConcept(id); focusKey(r) || focusH1(); toast(`디자인을 ${n}${__jo(n, '(으)로')} 바꿨어요`); } })) : [];
+  return [...rec, ...act, ...scr, ...dz].filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q));
 }
 function ovHTML() {
   const o = S.ov; if (!o) return '';
@@ -2201,7 +2255,7 @@ function ovHTML() {
   if (o.k === 'cmdk') { const it = cmdItems(); S.qi = Math.min(S.qi, Math.max(0, it.length - 1));
     return `<div class="scrim" data-a="scrim" style="align-items:flex-start;padding-top:10vh"><div class="dlg wide cmdk" role="dialog" aria-modal="true" aria-labelledby="ck-t">${head('검색 · 바로 가기', 'ck-t')}
       <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-l" aria-autocomplete="list" aria-activedescendant="${it.length ? 'ck-' + S.qi : ''}" aria-label="화면이나 기능 검색" placeholder="예: 체중, 병원, 산책" value="${esc(S.q)}" autocomplete="off">
-      <ul id="cmdk-l" role="listbox" aria-label="검색 결과">${it.map((x, i) => `<li id="ck-${i}" role="option" aria-selected="${i === S.qi}" data-a="cmdrun" data-v="${i}">${ic(x.i)}<span class="bd sp"><b>${esc(x.t)}</b><small>${x.g}</small></span>${i === S.qi ? '<kbd aria-hidden="true">Enter</kbd>' : ''}</li>`).join('') || `<li role="option" aria-selected="false" aria-disabled="true" class="mut">‘${esc(S.q)}’에 맞는 결과가 없어요</li>`}</ul></div></div>`; }
+      <ul id="cmdk-l" role="listbox" aria-label="검색 결과">${it.map((x, i) => `<li id="ck-${i}" role="option" aria-selected="${i === S.qi}" data-a="cmdrun" data-v="${i}">${x.sw ? cswatch(x.sw) : ic(x.i)}<span class="bd sp"><b>${esc(x.t)}</b><small>${x.g}</small></span>${i === S.qi ? '<kbd aria-hidden="true">Enter</kbd>' : ''}</li>`).join('') || `<li role="option" aria-selected="false" aria-disabled="true" class="mut">‘${esc(S.q)}’에 맞는 결과가 없어요</li>`}</ul></div></div>`; }
   if (o.k === 'menu') {
     const b = (id, n, i) => `<button data-a="mgo" data-v="${id}">${ic(i)}${n}</button>`;
     return `<div class="scrim sheet" data-a="scrim"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="mn-t">${head('전체 메뉴', 'mn-t')}
@@ -6122,6 +6176,8 @@ const CONCEPTS = [
   ['blueprint', '청사진', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.'],
   // 10종13차: 컨셉 20 스크랩북
   ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.']];
+/* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
+function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
 let concept = 'lg', dswOpen = false;
 try { const c = localStorage.getItem('design-concept'); if (CONCEPTS.some(x => x[0] === c)) concept = c; } catch (e) {}
 try { if (!localStorage.getItem('design-r10')) { concept = 'lg'; localStorage.setItem('design-concept', 'lg'); localStorage.setItem('design-r10', '1'); } } catch (e) {}
@@ -6131,7 +6187,7 @@ const dswEl = document.createElement('div'); dswEl.id = 'dsw'; document.body.app
 function renderDsw() {
   dswEl.innerHTML = `<button class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인</button>
     ${dswOpen ? `<div class="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h">디자인 컨셉 ${CONCEPTS.length}가지</div>
-      ${CONCEPTS.map(([id, n, era, d]) => `<button role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></button>`).join('')}</div>` : ''}`;
+      ${CONCEPTS.map(([id, n, era, d]) => `<button role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}">${cswatch(id) /* 10종14차: 견본 */}<span class="dsw-tx"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
 window.setConcept = id => {
   if (!CONCEPTS.some(x => x[0] === id)) return;

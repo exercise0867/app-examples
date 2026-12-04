@@ -577,15 +577,16 @@ kbd { font: 600 12px/1 var(--fn); padding: 4px 6px; border-radius: 6px; backgrou
 body:has(.layer .side-sheet) #dsw { visibility: hidden; }
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 0 14px 0 11px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 300px; max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
-#dsw .dsw-panel button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; }
+#dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
 #dsw .dsw-panel button.on { background: #ECE8FD; }
 #dsw .dsw-n { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
 #dsw .dsw-n em { font-style: normal; font-size: 11px; font-weight: 500; color: #5B6070; white-space: nowrap; }
 #dsw .dsw-panel button.on .dsw-n em { color: #4B30C6; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
+#dsw .dsw-tx { flex: 1; min-width: 0; } #dsw .dsw-panel .csw { margin-top: 2px; } /* 10종14차: 견본(46×32) + 이름·시대·설명 */
 #dsw button:focus-visible { outline: 3px solid #4B30C6; outline-offset: 2px; }
 @media (max-width: 767px) { #dsw { top: 12px; right: 12px; } #dsw .dsw-btn { min-height: 36px; padding: 0 12px 0 9px; } }
 .srow > .mut, .srow > .badge { white-space: nowrap; flex: none; }
@@ -1914,6 +1915,57 @@ body:has(.layer .side-sheet) #dsw { visibility: hidden; }
 /* 10종12차: 컨셉 예외 — 윈98·픽셀은 각진 칸, 브루탈은 굵은 테두리 */
 :is([data-concept="win98"], [data-concept="pixel"], [data-concept="brutal"], [data-concept="swiss"], [data-concept="blueprint"]) .t12-gap { border-radius: 0; }
 [data-concept="brutal"] .t12-gap.on { box-shadow: inset 0 0 0 2px #000; }
+/* 10종14차: 컨셉 견본 */
+.csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
+  position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
+  background: var(--b); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); isolation: isolate; font: 0/0 a; color: transparent; }
+.csw i { position: absolute; display: block; }
+.csw .k { left: 6px; top: 6px; width: 24px; height: 20px; background: var(--c); border-radius: var(--r); box-shadow: var(--bd), var(--sh); }
+.csw .l1 { left: 10px; top: 11px; width: 14px; height: 3px; border-radius: 2px; background: var(--i); }
+.csw .l2 { left: 10px; top: 17px; width: 9px; height: 3px; border-radius: 2px; background: var(--i); opacity: .45; }
+.csw .p { right: 5px; bottom: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--a); }
+.csw[data-p="lg"] { --b: linear-gradient(135deg, #E9E6FF, #F6F1FF 55%, #E3F1FF); --c: rgba(255,255,255,.92); --a: #5B3DF5; --r: 8px; --bd: 0 0 0 1px rgba(255,255,255,.9); }
+.csw[data-p="base"] { --b: #F4F5F9; --a: #3D46D6; --r: 6px; }
+.csw[data-p="base"]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 13px; background: #23286B; }
+.csw[data-p="glass"] { --b: linear-gradient(135deg, #7B6CF6, #E36CB4 60%, #F6B36C); --c: rgba(255,255,255,.38); --i: #fff; --a: #fff; --r: 7px; --bd: 0 0 0 1px rgba(255,255,255,.6); --sh: none; }
+.csw[data-p="brutal"] { --b: #FFE94D; --c: #fff; --i: #000; --a: #FF4D8D; --r: 0; --bd: 0 0 0 2px #000; --sh: 3px 3px 0 #000; }
+.csw[data-p="brutal"] .p { border-radius: 0; box-shadow: 0 0 0 2px #000; }
+.csw[data-p="bento"] { --b: #0B0B0D; --c: #1C1C21; --i: #F2F2F4; --a: #C8FF3D; --r: 6px; --bd: 0 0 0 1px #2A2A31; --sh: none; }
+.csw[data-p="skeuo"] { --b: repeating-linear-gradient(45deg, #8A5A36 0 2px, #7D5030 2px 4px); --c: linear-gradient(#FBF7EE, #E9E1CF); --i: #3B2A1A; --a: radial-gradient(circle at 35% 30%, #9FD3FF, #2C77C9); --r: 5px; --bd: 0 0 0 1px #6B4527; --sh: 0 2px 3px rgba(0,0,0,.5); }
+.csw[data-p="win98"] { --b: #008080; --c: #C0C0C0; --i: #000; --a: #C0C0C0; --r: 0; --bd: inset -1px -1px #404040, inset 1px 1px #fff; --sh: none; }
+.csw[data-p="win98"] .k::before { content: ""; position: absolute; inset: 1px 1px auto 1px; height: 4px; background: #000080; }
+.csw[data-p="win98"] .p { border-radius: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff; }
+.csw[data-p="clay"] { --b: #F3E8FF; --c: #FFFFFF; --a: #FF9EC4; --r: 10px; --bd: inset -2px -2px 4px rgba(150,110,200,.25); --sh: 2px 4px 8px rgba(150,110,200,.35); }
+.csw[data-p="m3x"] { --b: #F7F0FF; --c: #E9DDFF; --i: #21005D; --a: #6A3DE8; --r: 11px; --bd: none; --sh: none; }
+.csw[data-p="m3x"] .p { width: 15px; border-radius: 4px 9px 4px 9px; }
+.csw[data-p="neu"] { --b: #E4E8EF; --c: #E4E8EF; --i: #4A5468; --a: #E4E8EF; --r: 7px; --bd: none; --sh: 3px 3px 6px #B8C0CE, -3px -3px 6px #fff; }
+.csw[data-p="neu"] .p { box-shadow: inset 2px 2px 3px #B8C0CE, inset -2px -2px 3px #fff; }
+.csw[data-p="swiss"] { --b: #FFFFFF; --c: #FFFFFF; --i: #000; --a: #E30613; --r: 0; --bd: inset 0 2px 0 #000; --sh: none; }
+.csw[data-p="swiss"] .p { border-radius: 0; }
+.csw[data-p="y2k"] { --b: linear-gradient(#DDE6F0, #A9B9CB 50%, #E9EEF4); --c: linear-gradient(#FFFFFF, #C9D6E4); --i: #0A2A55; --a: radial-gradient(circle at 40% 30%, #E6FFB0, #6BD02B); --r: 9px; --bd: 0 0 0 1px #7F93AA; }
+.csw[data-p="hanji"] { --b: radial-gradient(circle at 30% 40%, rgba(160,130,90,.12) 0 1px, transparent 1px) 0 0/5px 5px, #F4EEDD; --c: #FBF7EC; --i: #222; --a: #C8372D; --r: 2px; --bd: 0 0 0 1px #C9B993; --sh: none; }
+.csw[data-p="hanji"] .p { border-radius: 2px; }
+.csw[data-p="cyber"] { --b: #07040F; --c: #120A24; --i: #39F3FF; --a: #FF2BD6; --r: 0; --bd: 0 0 0 1px #39F3FF; --sh: 0 0 6px #39F3FF; }
+.csw[data-p="cyber"] .k { clip-path: polygon(0 0, 80% 0, 100% 25%, 100% 100%, 0 100%); }
+.csw[data-p="cyber"] .p { box-shadow: 0 0 6px #FF2BD6; }
+.csw[data-p="memphis"] { --b: radial-gradient(#000 0.8px, transparent 1px) 0 0/6px 6px, #FFF5E6; --c: #fff; --i: #000; --a: #FFCC00; --r: 0; --bd: 0 0 0 1.5px #000; --sh: 2px 2px 0 #FF5FA2; }
+.csw[data-p="memphis"] .p { box-shadow: 0 0 0 1.5px #000; }
+.csw[data-p="memphis"] .k { transform: rotate(-4deg); }
+.csw[data-p="deco"] { --b: #111; --c: #1A1A1A; --i: #D4AF37; --a: conic-gradient(from 200deg at 50% 100%, #D4AF37 0 25%, #8C7224 0 50%, #D4AF37 0 75%, #8C7224 0); --r: 0; --bd: 0 0 0 1px #D4AF37, inset 0 0 0 2px #1A1A1A, inset 0 0 0 3px #D4AF37; --sh: none; }
+.csw[data-p="deco"] .p { border-radius: 11px 11px 0 0; }
+.csw[data-p="pixel"] { --b: #1D2B53; --c: #FFF1E8; --i: #1D2B53; --a: #FF004D; --r: 0; --bd: 0 0 0 2px #000; --sh: 2px 2px 0 #000; }
+.csw[data-p="pixel"] .p { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 30%, 100% 30%, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%, 0 30%, 30% 30%); }
+.csw[data-p="editorial"] { --b: #FAF8F3; --c: #FAF8F3; --i: #111; --a: #B3261E; --r: 0; --bd: inset 0 2px 0 #111, inset 0 -1px 0 #111; --sh: none; }
+.csw[data-p="editorial"] .l1 { height: 5px; border-radius: 0; }
+.csw[data-p="editorial"] .p { width: 4px; height: 12px; border-radius: 0; }
+.csw[data-p="blueprint"] { --b: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0/6px 6px, #12468E; --c: transparent; --i: #EAF3FF; --a: transparent; --r: 0; --bd: 0 0 0 1px #EAF3FF; --sh: none; }
+.csw[data-p="blueprint"] .p { box-shadow: 0 0 0 1px #EAF3FF; }
+.csw[data-p="scrap"] { --b: radial-gradient(rgba(120,90,50,.18) .7px, transparent 1px) 0 0/4px 4px, #EFE6D6; --c: #FFFDF8; --i: #2B2420; --a: #A8432B; --r: 2px; --bd: 0 0 0 1px rgba(60,40,20,.12); --sh: 1px 2px 3px rgba(60,40,20,.25); }
+.csw[data-p="scrap"] .k { transform: rotate(-3deg); }
+.csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
+.csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종14차: ⌘K 디자인 컨셉 항목 — 아이콘 자리에 견본 */
+.pal-it .csw { flex: none; } /* .pal-it span { flex: 1 } 이 견본을 늘이지 않게 */
 </style>
 <div id="app"></div>
 <div id="dsw"></div>
@@ -1998,6 +2050,8 @@ const CONCEPTS = [
   ['blueprint', '청사진 설계도', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.'],
   // 10종13차: 컨셉 20 추가
   ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.']];
+/* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
+function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
 let concept = 'lg', dswOpen = false;
 try { const c = localStorage.getItem('design-concept'); if (CONCEPTS.some(x => x[0] === c)) concept = c; } catch (e) {}
 /* 이전에 저장된 컨셉이 있어도 한 번은 기본(lg)으로 — 다른 앱과 같은 design-r10 처리 */
@@ -2654,7 +2708,7 @@ function cmds() {
   return [['홈', '화면', 'go:home', 'home'], ['학습 코스', '화면', 'go:learn', 'book'], ['이어서 학습', '기능', 'next', 'play'], ['단어장', '화면', 'go:words', 'cards'], ['단어 추가', '기능', 'go:wordform', 'plus'],
     ['카드 복습 시작', '기능', 'go:review', 'flip'], ['듣기·말하기', '화면', 'go:speak', 'mic'], ['학습 기록·통계', '화면', 'go:stats', 'chart'], ['오답 노트', '화면', 'go:wrong', 'note'], ['오답 다시 풀기', '기능', 'wrongquiz', 'undo'],
     ['레벨 테스트', '화면', 'go:level', 'target'], ['설정', '화면', 'go:settings', 'gear'], ['알림 센터', '기능', 'ov:noti', 'bell'], ['홈 편집', '기능', 'ov:edit', 'grid'], ['전체 메뉴', '기능', 'ov:menu', 'menu'],
-    [`학습 언어를 ${COURSE[other].name}${__jo(COURSE[other].name, '(으)로')} 바꾸기`, '기능', 'lang', 'globe'], ['디자인 바꾸기', '기능', 'design', 'spark'], ['앱 초기화', '기능', 'reset', 'trash'],
+    [`학습 언어를 ${COURSE[other].name}${__jo(COURSE[other].name, '(으)로')} 바꾸기`, '기능', 'lang', 'globe'], ['앱 초기화', '기능', 'reset', 'trash'],
     // 10종1차: 새 기능·공통 기능 바로가기
     ['AI 튜터에게 묻기', '기능', 'go:tutor', 'spark'], ['받아쓰기', '화면', 'go:dict', 'ear'], ['읽기 지문', '화면', 'go:read', 'read'], ['시험 플래너 · D-day', '화면', 'go:exam', 'cal'], ['시험 추가', '기능', 'examadd', 'plus'],
     // 10종2차: 상황 회화·문법 노트·집중 타이머
@@ -2676,9 +2730,11 @@ function cmds() {
     [RT.off ? '네트워크 다시 연결 (데모)' : '네트워크 연결 끊기 (데모)', '기능', 't1net', 'wifi'], ['실시간 데모 이벤트 보내기', '기능', 't1ev', 'bell'],
     ...Object.entries(PERSONAS).filter(([id]) => id !== PID).map(([id, p]) => [`사용자 전환 · ${p.name} (${p.role})`, '기능', 'persona:' + id, 'user'])];
 }
+/* 10종14차: ⌘K 디자인 컨셉 20개 — 검색어가 있을 때만(이름·시대·디자인·컨셉·테마), 아이콘 자리에 견본 */
+function palConcepts(q) { return q ? CONCEPTS.filter(([id, n, era]) => norm(`디자인 컨셉 테마 ${n} ${era} ${id}`).includes(q)).map(([id, n, era]) => [`디자인: ${n}`, era + (id === concept ? ' · 사용 중' : ''), 'cpt:' + id, '', id]) : []; }
 function palItems() {
   const q = norm(U.pal.q);
-  const cs = cmds().filter(c => !q || norm(c[0]).includes(q) || norm(c[1]).includes(q));
+  const cs = cmds().filter(c => !q || norm(c[0]).includes(q) || norm(c[1]).includes(q)).concat(palConcepts(q));
   const rc = q ? [] : recentList().map(id => [SCR[id].t, '최근', 'go:' + id, SICON[id]]); // 10종1차: 빈 검색이면 최근 사용 먼저
   const ws = q ? L().words.filter(w => norm(w.w + ' ' + w.m + ' ' + w.r).includes(q)).slice(0, 5).map(w => [`${w.w} — ${w.m}`, '단어', 'word:' + w.w, 'word']) : [];
   return rc.concat(cs, ws);
@@ -2686,7 +2742,7 @@ function palItems() {
 function palList() {
   const it = palItems(); if (U.pal.i >= it.length) U.pal.i = Math.max(0, it.length - 1);
   if (!it.length) return `<p class="pal-empty mut">‘${esc(U.pal.q)}’에 맞는 화면·기능·단어가 없어요</p>`;
-  return it.map((c, k) => `<div class="pal-it${k === U.pal.i ? ' on' : ''}" role="option" id="pal-${k}" aria-selected="${k === U.pal.i}" data-a="run" data-v="${esc(c[2])}">${ic(c[3])}<span class="clip">${esc(c[0])}</span><em>${c[1]}</em></div>`).join('');
+  return it.map((c, k) => `<div class="pal-it${k === U.pal.i ? ' on' : ''}" role="option" id="pal-${k}" aria-selected="${k === U.pal.i}" data-a="run" data-v="${esc(c[2])}">${c[4] ? cswatch(c[4]) : ic(c[3])}<span class="clip">${esc(c[0])}</span><em>${c[1]}</em></div>`).join('');
 }
 function ovPal() {
   const it = palItems();
@@ -2701,6 +2757,7 @@ function runCmd(c) {
   if (k === 'ov') { U.ov = v; U.ovAnim = true; render(); return; }
   if (k === 'word') { U.wf = 'all'; return go('words', { q: v }); }
   if (k === 'design') { render(); dswOpen = true; renderDsw(); const on = $('#dsw .on'); if (on) on.focus(); return; }
+  if (k === 'cpt') { const x = CONCEPTS.find(z => z[0] === v); if (!x) return render(); toast(`디자인을 ${x[1]}${__jo(x[1], '(으)로')} 바꿨어요`); window.setConcept(v); return; } // 10종14차: ⌘K에서 컨셉 바로 바꾸기
   if (act[k]) act[k](v); // 10종1차: 값 넘기기(persona:·aiask: 등)
   else render();
 }
@@ -2948,7 +3005,7 @@ const dswEl = document.getElementById('dsw');
 function renderDsw() {
   dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true" aria-controls="dsw-panel"><i aria-hidden="true"></i>디자인</button>
     ${dswOpen ? `<div class="dsw-panel" id="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h" aria-hidden="true">디자인 컨셉 ${CONCEPTS.length}가지</div>
-      ${CONCEPTS.map(([id, n, era, d]) => `<button type="button" role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}" tabindex="${id === concept ? 0 : -1}"><span class="dsw-n"><span>${n}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></button>`).join('')}</div>` : ''}`;
+      ${CONCEPTS.map(([id, n, era, d]) => `<button type="button" role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}" tabindex="${id === concept ? 0 : -1}">${cswatch(id)}<span class="dsw-tx"><span class="dsw-n"><span>${n}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
 window.setConcept = id => {
   if (!CONCEPTS.some(x => x[0] === id)) return;
