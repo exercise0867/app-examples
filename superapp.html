@@ -5756,6 +5756,30 @@ html[data-concept="cyber"] :is(.tag, .hz-k, .rt-ago, .nd-h):not(.gnav .lk .cnt) 
 .csw[data-p="scrap"] .k { transform: rotate(-3deg); }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* ===== 10종15차: 디자인 버튼 공통 규칙 — 오른쪽 아래 고정 · 어두운 중립 알약(컨셉 영향 없음) · 덮는 화면이 열리면 숨김 ===== */
+#ds { --dz-bo: calc(16px + env(safe-area-inset-bottom, 0px) + var(--dz-lift, 0px)); right: 16px; bottom: var(--dz-bo); z-index: 25; }
+@media (max-width: 767px) { #ds { --dz-bo: calc(var(--dz-tb, 78px) + 12px + var(--dz-lift, 0px)); right: 12px; } } /* 탭바 바로 위 (탭바 높이는 JS가 실제 값으로) */
+#ds.dz-hide { visibility: hidden; }
+html[data-concept] body #ds > .ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; min-height: 40px; padding: 0 16px 0 13px; margin: 0; background: #15171C; color: #FFFFFF; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; corner-shape: round; box-shadow: 0 8px 20px -8px rgba(0,0,0,.55); font: 700 14px/1 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: 0; transform: none; opacity: 1; text-shadow: none; filter: none; }
+html[data-concept] body #ds > .ds-btn:hover { background: #2A2E37; }
+html[data-concept] body #ds > .ds-btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { html[data-concept] body #ds > .ds-btn { border-color: rgba(255,255,255,.34); } html[data-concept] body #ds > .ds-btn:focus-visible { outline-color: #8AB4FF; } }
+#ds .ds-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF5F5F, #FFB23F, #FFE15A, #4FD18B, #3FA9FF, #8E7CFF, #FF5FC8, #FF5F5F); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+html[data-concept] body #ds .ds-lb { display: inline-flex; align-items: baseline; gap: 0; font: inherit; color: #FFFFFF; }
+html[data-concept] body #ds .ds-lb span { display: none; font-weight: 400; font-size: 13px; color: rgba(255,255,255,.72); }
+@media (min-width: 1024px) { html[data-concept] body #ds .ds-lb span { display: inline; } html[data-concept] body #ds .ds-lb span::before { content: " · "; white-space: pre; } }
+html[data-concept] body #ds.ds-mini > .ds-btn { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; transform: none; opacity: 1; }
+#ds.ds-mini .ds-lb { max-width: 0; opacity: 0; }
+#ds .ds-panel { right: 0; bottom: calc(100% + 8px); max-height: min(74vh, calc(100vh - var(--dz-bo) - 64px)); max-height: min(74dvh, calc(100dvh - var(--dz-bo) - 64px)); }
+.drop .row.hq-more { font-weight: 700; font-size: 13px; } /* 10종15차: ⌘K 묶음 더 보기 줄 */
+@media (max-width: 767px) { html[data-concept] body .m-pad { padding-bottom: calc(var(--dz-tb, 78px) + 12px + 40px + 24px); } } /* 맨 아래 콘텐츠가 디자인 버튼에 가리지 않게 */
+/* 토스트는 디자인 버튼 위로 */
+html[data-concept] body .toast { bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--dz-lift, 0px) + 52px); }
+@media (max-width: 767px) { html[data-concept] body .toast { bottom: calc(var(--dz-tb, 78px) + 12px + var(--dz-lift, 0px) + 52px); } }
+/* 모바일 엄지 버튼(hz-fab)은 디자인 버튼 위 8px */
+@media (max-width: 767px) { html[data-concept] body .hz-fab { bottom: calc(var(--dz-tb, 78px) + 12px + var(--dz-lift, 0px) + 48px); } }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 
 <!-- 14차: 본문 바로가기 · 공용 알림 낭독 영역(토스트·AI 답변 완료 등) -->
@@ -5940,7 +5964,7 @@ const saveQ = () => { try { localStorage.setItem('allinone-quick', JSON.stringif
 /* 9차: 홈 위젯 — id · 이름 · 기본 크기(s = 1칸, l = 2칸, 데스크톱 3열 격자 기준) · 그리는 함수 */
 const WG = [['aibrief', 'AI 오늘의 브리핑', 'l'] /* 12차 */, ['todo', '오늘 챙길 일', 'l'], ['pts', '포인트·출석', 's'], ['quick', '자주 쓰는 서비스', 'l'], ['taxi', '택시 호출', 's'],
   ['bills', '납부할 공과금', 's'], ['budget', '이번 달 예산', 's'] /* 10차 */, ['parcel', '배송 중 택배', 's'], ['tix', '예매 티켓', 's'], ['perk', '이번 달 혜택', 's'], ['mis', '오늘의 미션', 'l'],
-  ['wallet', '카드 지갑', 's'], ['rsv', '동네 예약', 's'], ['trip', '여행 모드', 's'] /* 16차 */, ['food', '배달 주문', 's'], ['used', '중고거래', 's'], ['tcard', '교통카드', 's'] /* 18차 */, ['usage', '이어서 하기 · 자주 쓴 기능', 'l'], ['fit', '나에게 맞춘 추천', 's'] /* 20차 */, ['live', '실시간 현황', 'l'] /* 21차 */, ['gift', '기프티콘함', 's'], ['park', '주차·주유', 's'], ['med', '복약 알림', 's'], ['ins', '보험 한눈에', 's'] /* 22차 */, ['trn', '대중교통 도착', 's'], ['wtg', '식당 줄서기', 's'], ['ptall', '포인트 모아보기', 's'] /* 24차 */, ['ev', '전기차 충전', 's'], ['doc', '전자 서류', 's'], ['walk', '걷기 챌린지', 's'] /* 25차 */, ['laun', '세탁 예약', 's'], ['chk', '건강검진', 's'], ['crd', '신용 점수', 's'] /* 26차 */, ['mtk', '장보기', 's'], ['rnt', '렌터카', 's'], ['jar', '잔돈 저금통', 's'] /* 27차 */, ['cb', '모임 통장', 's'], ['shp', '택배 보내기', 's'], ['lat', '나중결제', 's'] /* 28차 */, ['env', '경조사 봉투', 's'], ['hmw', '숨은 돈 찾기', 's'], ['kck', '킥보드·자전거', 's'] /* 29차 */, ['lcw', '동네 상품권', 's'], ['wzw', '대형 폐기물', 's'], ['pfw', '과태료 납부', 's'] /* 10종1차: 동네 상품권·대형 폐기물·과태료 위젯 */, ['rlw', '기차·고속버스', 's'], ['lfw', '분실물 찾기', 's'], ['cww', '세차 예약', 's'] /* 10종2차: 기차·고속버스·분실물·세차 위젯 */, ['oww', '해외 송금', 's'], ['vlw', '봉사 활동', 's'], ['hkw', '학원비 결제', 's'] /* 10종3차: 해외 송금·봉사 활동·학원비 위젯 */, ['bdw', '헌혈 예약', 's'], ['lbw', '동네 도서관', 's'], ['mpw', '휴대폰 요금제', 's'] /* 10종5차: 헌혈 예약·동네 도서관·휴대폰 요금제 위젯 */, ['spw', '체육시설 예약', 's'], ['ciw', '자동차 검사', 's'], ['pbw', '보조배터리 대여', 's'] /* 10종6차: 체육시설·자동차 검사·보조배터리 위젯 */, ['cvw', '생활 불편 신고', 's'], ['clw', '청소 도우미', 's'], ['gbw', '동네 공동구매', 's'] /* 10종8차: 생활 불편 신고·청소 도우미·공동구매 위젯 */, ['csw', '동네 문화 강좌', 's'], ['srw', '물품 대여소', 's'], ['cuw', '해외 직구 통관', 's'] /* 10종9차: 문화 강좌·물품 대여소·직구 통관 위젯 */, ['sgw', '분리배출 도우미', 's'], ['ksw', '내 차 팔기', 's'], ['axw', '주소 한 번에 바꾸기', 's'] /* 10종10차: 분리배출·내 차 팔기·주소 변경 위젯 */, ['drw', '대리운전', 's'], ['rpw', '등기·우편 받기', 's'], ['sfw', '안심 귀가', 's'] /* 10종12차: 대리운전·등기·우편·안심 귀가 위젯 */].map(([id, n, z]) => ({ id, n, z }));
+  ['wallet', '카드 지갑', 's'], ['rsv', '동네 예약', 's'], ['trip', '여행 모드', 's'] /* 16차 */, ['food', '배달 주문', 's'], ['used', '중고거래', 's'], ['tcard', '교통카드', 's'] /* 18차 */, ['usage', '이어서 하기 · 자주 쓴 기능', 'l'], ['fit', '나에게 맞춘 추천', 's'] /* 20차 */, ['live', '실시간 현황', 'l'] /* 21차 */, ['gift', '기프티콘함', 's'], ['park', '주차·주유', 's'], ['med', '복약 알림', 's'], ['ins', '보험 한눈에', 's'] /* 22차 */, ['trn', '대중교통 도착', 's'], ['wtg', '식당 줄서기', 's'], ['ptall', '포인트 모아보기', 's'] /* 24차 */, ['ev', '전기차 충전', 's'], ['doc', '전자 서류', 's'], ['walk', '걷기 챌린지', 's'] /* 25차 */, ['laun', '세탁 예약', 's'], ['chk', '건강검진', 's'], ['crd', '신용 점수', 's'] /* 26차 */, ['mtk', '장보기', 's'], ['rnt', '렌터카', 's'], ['jar', '잔돈 저금통', 's'] /* 27차 */, ['cb', '모임 통장', 's'], ['shp', '택배 보내기', 's'], ['lat', '나중결제', 's'] /* 28차 */, ['env', '경조사 봉투', 's'], ['hmw', '숨은 돈 찾기', 's'], ['kck', '킥보드·자전거', 's'] /* 29차 */, ['lcw', '동네 상품권', 's'], ['wzw', '대형 폐기물', 's'], ['pfw', '과태료 납부', 's'] /* 10종1차: 동네 상품권·대형 폐기물·과태료 위젯 */, ['rlw', '기차·고속버스', 's'], ['lfw', '분실물 찾기', 's'], ['cww', '세차 예약', 's'] /* 10종2차: 기차·고속버스·분실물·세차 위젯 */, ['oww', '해외 송금', 's'], ['vlw', '봉사 활동', 's'], ['hkw', '학원비 결제', 's'] /* 10종3차: 해외 송금·봉사 활동·학원비 위젯 */, ['bdw', '헌혈 예약', 's'], ['lbw', '동네 도서관', 's'], ['mpw', '휴대폰 요금제', 's'] /* 10종5차: 헌혈 예약·동네 도서관·휴대폰 요금제 위젯 */, ['spw', '체육시설 예약', 's'], ['ciw', '자동차 검사', 's'], ['pbw', '보조배터리 대여', 's'] /* 10종6차: 체육시설·자동차 검사·보조배터리 위젯 */, ['cvw', '생활 불편 신고', 's'], ['clw', '청소 도우미', 's'], ['gbw', '동네 공동구매', 's'] /* 10종8차: 생활 불편 신고·청소 도우미·공동구매 위젯 */, ['csw', '동네 문화 강좌', 's'], ['srw', '물품 대여소', 's'], ['cuw', '해외 직구 통관', 's'] /* 10종9차: 문화 강좌·물품 대여소·직구 통관 위젯 */, ['sgw', '분리배출 도우미', 's'], ['ksw', '내 차 팔기', 's'], ['axw', '주소 한 번에 바꾸기', 's'] /* 10종10차: 분리배출·내 차 팔기·주소 변경 위젯 */, ['drw', '대리운전', 's'], ['rpw', '등기·우편 받기', 's'], ['sfw', '안심 귀가', 's'] /* 10종12차: 대리운전·등기·우편·안심 귀가 위젯 */, ['tmw', '비대면 진료', 's'], ['wrw', '산 물건 보증서', 's'], ['kcw', '아이 돌봄', 's'] /* 10종16차: 비대면 진료·보증서·아이 돌봄 위젯 */, ['ntw', '창구 번호표', 's'], ['rfw', '생활용품 정기 배송', 's'], ['vxw', '예방접종', 's'] /* 10종17차: 번호표·정기 배송·예방접종 위젯 */].map(([id, n, z]) => ({ id, n, z }));
 /* 16차: 새 기본 배치 — 할 일·돈(넓게) → 새 기능 3개(작게, 한 줄) → 생활·혜택. 크기: s = 1칸 · l = 2칸 (데스크톱 3열 · 태블릿 2열 · 모바일 1열) */
 const WORD16 = ['live' /* 21차: 실시간 현황 */, 'todo', 'budget', 'food', 'used', 'tcard' /* 18차: 새 기능 3개 */, 'rsv', 'wallet', 'trip', 'aibrief', 'bills', 'taxi', 'pts', 'parcel', 'tix', 'quick', 'perk', 'mis'];
 const wgOf = id => WG.find(w => w.id === id);
@@ -6034,7 +6058,7 @@ const match = q => SV.filter(x => !q || x.n.replace(/\s/g, '').includes(q.replac
 
 /* 전체 서비스 목록 (모바일 그리드 / 데스크톱 컬럼) */
 function allList(wide) {
-  const list = match(st.aq).filter(x => st.allSec === '전체' || x.sec === st.allSec), ex = st.aq ? gsRows(st.aq) : '';
+  const list = match(st.aq).filter(x => st.allSec === '전체' || x.sec === st.allSec), ex = st.aq ? gsRows(st.aq, false) : '';
   if (st.aq && ex) return (list.length ? allCols(list, wide) : `<div class="cap gcap">‘${esc(st.aq)}’ 서비스는 없지만 다른 결과가 있어요</div>`) + `<div class="gsx">${ex}</div>`;
   if (!list.length) return `<div class="empty"><span class="e-ic">${ic('search', 22, 2.2)}</span>‘${esc(st.aq)}’ 서비스를 찾지 못했어요.<br>다른 단어로 검색해 보세요.</div>`;
   if (!st.aq) return recentRow('aq') + allCols(list, wide);
@@ -6057,11 +6081,35 @@ function hqResults(q) {
   const r = match(q), ex = gsRows(q);
   /* 12차: 입력한 문장을 그대로 AI에게 */
   const aiR = st.aiOn ? `<div class="cap">AI</div><button class="row ai-row" data-a="aiask" data-v="${esc(q)}"><i>${ic('spark', 16, 2)}</i><span class="ai-rq">AI에게 묻기 · ‘${esc(q)}’</span><small>Enter</small></button>` : '';
-  return aiR + (r.length ? `<div class="cap">서비스 ${r.length}</div>${r.map(x => hqRow(x, q)).join('')}` : '') + ex + dcnRows(q) || `<div class="cap">‘${esc(q)}’ 검색 결과가 없어요</div>`;
+  /* 10종15차: 묶음마다 5개 + "더 보기 (+N)" · 결과 수 = 전체 일치 수 */
+  if (q !== hqMoreQ) { hqMore = new Set(); hqMoreQ = q; }
+  const dl = dcnMatch(q); hqN = r.length + gsAll(q).reduce((n, g) => n + g[1].length, 0) + dl.length;
+  return aiR + (hqN ? `<div class="cap hq-n">검색 결과 ${hqN}개</div>` : '') + (r.length ? hqGrp('서비스', r.map(x => hqRow(x, q))) : '') + ex + dcnRows(q) || `<div class="cap">‘${esc(q)}’ 검색 결과가 없어요</div>`;
 }
+/* 10종15차: ⌘K 묶음 — 처음 5개, 더 있으면 묶음 끝에 "더 보기 (+N)" 줄(누르거나 Enter = 그 묶음만 펼침) */
+const HQ_N = 5; let hqMore = new Set(), hqMoreQ = '', hqN = 0, hqSayT = 0;
+const hqGrp = (g, rows, lim = true) => { if (!lim) return `<div class="cap">${g} ${rows.length}</div>${rows.join('')}`; const open = hqMore.has(g), n = rows.length, more = !open && n > HQ_N;
+  return `<div class="hq-g" role="group" aria-label="${esc(g)} ${n}개" data-g="${esc(g)}"><div class="cap" aria-hidden="true">${g} ${n}</div>${(more ? rows.slice(0, HQ_N) : rows).join('')}${more ? `<button class="row hq-more" data-g="${esc(g)}" aria-label="${esc(g)} 더 보기, ${n - HQ_N}개 더">${ic('down', 16)}더 보기 (+${n - HQ_N})</button>` : ''}</div>`; };
+function hqExpand(g) {
+  const h = $('#hq'), res = $('#hqres'); if (!h || !res) return; hqMore.add(g);
+  h.focus({ preventScroll: true }); /* 데스크톱 드롭다운은 :focus-within 으로 보이므로 먼저 입력칸으로 */
+  const top = res.scrollTop; res.innerHTML = hqResults(h.value); res.scrollTop = top;
+  const grp = [...res.querySelectorAll('.hq-g')].find(x => x.dataset.g === g), f = grp && grp.querySelectorAll('.row')[HQ_N];
+  if (f) f.focus(); say(`${g} ${grp.querySelectorAll('.row').length}개를 모두 보여요`);
+}
+document.addEventListener('click', e => { const m = e.target.closest && e.target.closest('#hqres .hq-more'); if (!m) return; e.preventDefault(); e.stopPropagation(); hqExpand(m.dataset.g); }, true);
+/* 10종15차: ⌘K 결과 ↑↓ 이동("더 보기" 줄 포함) · 결과 줄에서 Esc = 닫기 */
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t || !(t.id === 'hq' || (t.closest && t.closest('#hqres')))) return;
+  if (e.key === 'Escape' && t.id !== 'hq' && mqWide.matches) { e.preventDefault(); e.stopPropagation(); const h = $('#hq'); h.value = ''; $('#hqres').innerHTML = hqResults(''); t.blur && t.blur(); h.blur(); return; }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const rows = [...document.querySelectorAll('#hqres .row')].filter(x => x.getClientRects().length); if (!rows.length) return;
+  e.preventDefault(); const i = rows.indexOf(t);
+  if (e.key === 'ArrowDown') (rows[i + 1] || rows[0]).focus(); else if (i <= 0) $('#hq').focus(); else rows[i - 1].focus();
+}, true);
 /* 10종14차: ⌘K에서 디자인 컨셉 바꾸기 — 이름·시대 표기·공통 낱말(디자인·컨셉·테마)로 찾고, 고르면 setConcept + 토스트 */
 const dcnMatch = q => { const n = norm(q); return n ? CONCEPTS.filter(c => norm(c.n + c.era + '디자인컨셉테마').includes(n)) : []; };
-const dcnRows = q => { const l = dcnMatch(q); return l.length ? `<div class="cap">디자인 ${l.length}</div>${l.map(c => `<button class="row gs dcn" data-a="dcon" data-v="${c.id}" data-q="${esc(q.trim())}">${cswatch(c.id)}<span>디자인: ${hl(c.n, q)}<small>${c.id === concept ? '사용 중' : esc(c.era)}</small></span>${ic('chev', 16)}</button>`).join('')}` : ''; };
+const dcnRows = q => { const l = dcnMatch(q); return l.length ? hqGrp('디자인', l.map(c => `<button class="row gs dcn" data-a="dcon" data-v="${c.id}" data-q="${esc(q.trim())}">${cswatch(c.id)}<span>디자인: ${hl(c.n, q)}<small>${c.id === concept ? '사용 중' : esc(c.era)}</small></span>${ic('chev', 16)}</button>`)) : ''; };
 const hqRow = (x, q = '') => `<button class="row" data-a="svc" data-v="${x.id}"><i style="background:${SEC[x.sec]}" aria-hidden="true">${svIc(x) /* 16차 */}</i>${hl(x.n, q)}<small>${x.sec}</small></button>`;
 /* 통합 검색: 서비스 밖의 쿠폰 · 공과금 · 영화 · 기부 · 알림까지 / 일치한 글자는 <mark> 로 강조 */
 const norm = t => String(t).replace(/\s/g, '').toLowerCase();
@@ -6074,13 +6122,13 @@ function gsearch(q) { const n = norm(q); if (!n) return []; const has = t => nor
     ['기부', st.camps.filter(c => has(c.n) || has(c.org)).map(c => ({ a: 'givego', v: c.id, t: c.n, s: c.org }))],
     ['알림', st.nts.map((x, i) => [x, i]).filter(([x]) => has(x.t)).map(([x, i]) => ({ a: 'nt', v: i, t: x.t, s: `${x.k} · ${x.d}` }))],
     /* 4차: 이용 내역도 검색 (누르면 그 분류로 이용 내역 열기) */
-    ['이용 내역', histAll().filter(h => has(h.t)).slice(0, 5).map(h => ({ a: 'tohist', v: h.k, t: h.t, s: `${h.k} · ${h.d} · ${hAmt(h)}` }))]].filter(g => g[1].length); }
+    ['이용 내역', histAll().filter(h => has(h.t)) /* 10종15차: 5개 자르기는 묶음 규칙(더 보기)으로 */.map(h => ({ a: 'tohist', v: h.k, t: h.t, s: `${h.k} · ${h.d} · ${hAmt(h)}` }))]].filter(g => g[1].length); }
 /* 9차: 화면·기능 검색 (탭 이름 + FEAT) — 통합 검색 맨 앞에 붙임 */
 const featMatch = q => { const n = norm(q); if (!n) return [];
   return [...TABS.filter(t => norm(t[1]).includes(n)).map(t => ({ a: 'tab', v: t[0], t: `${t[1]} 탭`, s: '메뉴로 이동' })),
     ...FEAT.filter(f => norm(f.n + f.k + f.g).includes(n)).map(f => ({ a: f.a, v: f.v, t: f.n, s: f.g }))]; };
 const gsAll = q => { const f = featMatch(q); return [...(f.length ? [['화면·기능', f]] : []), ...gsearch(q)]; };
-const gsRows = q => gsAll(q).map(([g, l]) => `<div class="cap">${g} ${l.length}</div>${l.map(r => `<button class="row gs" data-a="${r.a}" ${r.v != null ? `data-v="${r.v}"` : ''} data-q="${esc(q.trim())}"><span>${hl(r.t, q)}<small>${esc(r.s)}</small></span>${ic('chev', 16)}</button>`).join('')}`).join('');
+const gsRows = (q, lim = true) => gsAll(q).map(([g, l]) => hqGrp(g, (lim || g !== '이용 내역' ? l : l.slice(0, 5)).map(r => `<button class="row gs" data-a="${r.a}" ${r.v != null ? `data-v="${r.v}"` : ''} data-q="${esc(q.trim())}"><span>${hl(r.t, q)}<small>${esc(r.s)}</small></span>${ic('chev', 16)}</button>`), lim)).join(''); /* 10종15차: ⌘K는 묶음 5개 규칙, 서비스 탭 검색(lim=false)은 예전대로 */
 
 /* ---------- 마이 탭 카드 (등급 · 메뉴 · 예매 · 기부 · 데모 초기화) ---------- */
 const memberCard = () => { const x = st.xp, i = tierOf(x), t = TIERS[i], nx = TIERS[i + 1], pct = nx ? Math.round((x - t.min) / (nx.min - t.min) * 100) : 100;
@@ -6818,7 +6866,7 @@ const ACT = {
     if (!st.mis[2].got) { st.mis[2].ok = true; st.mis[2].d = '친구 가입 완료'; } toast(`${nm} 님이 가입했어요 · 1,000P 적립`); },
   /* 데모 초기화: 저장 데이터를 지우고 새로 불러옴 (디자인 컨셉은 유지) */
   reset: () => ask('데모 데이터를 초기화할까요?', '포인트, 납부·예매·기부 기록, 쿠폰, 알림, 퀵메뉴 순서, 홈 위젯 구성, 기프티콘·주차·복약·보험·교통 즐겨찾기·식당 줄서기·제휴 포인트·세탁·건강검진·신용 점수·장보기·렌터카·잔돈 저금통·모임 통장·보내는 택배·나중결제·경조사 봉투·숨은 돈·킥보드·승차권·분실물·세차·해외 송금·봉사·학원비·헌혈 예약·도서관·요금제·체육시설·자동차 검사·보조배터리 기록이 처음 상태로 돌아가요.' /* 10종6차 */ /* 10종2차 */ /* 10종3차 */ /* 10종5차 */ /* 22차 · 24차 · 26차 · 27차 · 28차 · 29차 */, '초기화', () => {
-    noSave = true; try { localStorage.removeItem(SKEY); localStorage.removeItem('allinone-quick'); localStorage.removeItem('allinone-home'); /* 9차 */ localStorage.removeItem('allinone-use-log'); localStorage.removeItem('allinone-pers'); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차: 기프티콘·주차·복약·보험 기록도 함께 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차: 교통·줄서기·포인트도 함께 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차: 전기차 충전·공공 서류·걷기 챌린지도 함께 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차: 세탁·건강검진·신용 점수도 함께 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차: 장보기·렌터카·잔돈 저금통도 함께 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차: 모임 통장·택배 보내기·나중결제도 함께 */ if (typeof K29 !== 'undefined') Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차: 경조사 봉투·숨은 돈 찾기·킥보드도 함께 */ if (typeof K1T !== 'undefined') Object.values(K1T).forEach(k => localStorage.removeItem(k)); /* 10종1차: 동네 상품권·대형 폐기물·과태료도 함께 */ if (typeof K2T !== 'undefined') Object.values(K2T).forEach(k => localStorage.removeItem(k)); /* 10종2차: 승차권·분실물·세차도 함께 */ if (typeof K3T !== 'undefined') Object.values(K3T).forEach(k => localStorage.removeItem(k)); /* 10종3차: 해외 송금·봉사·학원비도 함께 */ if (typeof K5T !== 'undefined') Object.values(K5T).forEach(k => localStorage.removeItem(k)); /* 10종5차: 헌혈 예약·도서관·요금제도 함께 */ if (typeof K6T !== 'undefined') Object.values(K6T).forEach(k => localStorage.removeItem(k)); /* 10종6차: 체육시설·자동차 검사·보조배터리도 함께 */ if (typeof K8T !== 'undefined') Object.values(K8T).forEach(k => localStorage.removeItem(k)); /* 10종8차: 생활 신고·청소 도우미·공동구매도 함께 */ if (typeof K9T !== 'undefined') Object.values(K9T).forEach(k => localStorage.removeItem(k)); /* 10종9차: 문화 강좌·물품 대여·직구 통관도 함께 */ if (typeof K10T !== 'undefined') Object.values(K10T).forEach(k => localStorage.removeItem(k)); /* 10종10차: 분리배출·내 차 팔기·주소 변경도 함께 */ if (typeof K12T !== 'undefined') Object.values(K12T).forEach(k => localStorage.removeItem(k)); /* 10종12차: 대리운전·등기·우편·안심 귀가도 함께 */ } catch (_) {} location.reload(); }),
+    noSave = true; try { localStorage.removeItem(SKEY); localStorage.removeItem('allinone-quick'); localStorage.removeItem('allinone-home'); /* 9차 */ localStorage.removeItem('allinone-use-log'); localStorage.removeItem('allinone-pers'); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차: 기프티콘·주차·복약·보험 기록도 함께 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차: 교통·줄서기·포인트도 함께 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차: 전기차 충전·공공 서류·걷기 챌린지도 함께 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차: 세탁·건강검진·신용 점수도 함께 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차: 장보기·렌터카·잔돈 저금통도 함께 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차: 모임 통장·택배 보내기·나중결제도 함께 */ if (typeof K29 !== 'undefined') Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차: 경조사 봉투·숨은 돈 찾기·킥보드도 함께 */ if (typeof K1T !== 'undefined') Object.values(K1T).forEach(k => localStorage.removeItem(k)); /* 10종1차: 동네 상품권·대형 폐기물·과태료도 함께 */ if (typeof K2T !== 'undefined') Object.values(K2T).forEach(k => localStorage.removeItem(k)); /* 10종2차: 승차권·분실물·세차도 함께 */ if (typeof K3T !== 'undefined') Object.values(K3T).forEach(k => localStorage.removeItem(k)); /* 10종3차: 해외 송금·봉사·학원비도 함께 */ if (typeof K5T !== 'undefined') Object.values(K5T).forEach(k => localStorage.removeItem(k)); /* 10종5차: 헌혈 예약·도서관·요금제도 함께 */ if (typeof K6T !== 'undefined') Object.values(K6T).forEach(k => localStorage.removeItem(k)); /* 10종6차: 체육시설·자동차 검사·보조배터리도 함께 */ if (typeof K8T !== 'undefined') Object.values(K8T).forEach(k => localStorage.removeItem(k)); /* 10종8차: 생활 신고·청소 도우미·공동구매도 함께 */ if (typeof K9T !== 'undefined') Object.values(K9T).forEach(k => localStorage.removeItem(k)); /* 10종9차: 문화 강좌·물품 대여·직구 통관도 함께 */ if (typeof K10T !== 'undefined') Object.values(K10T).forEach(k => localStorage.removeItem(k)); /* 10종10차: 분리배출·내 차 팔기·주소 변경도 함께 */ if (typeof K12T !== 'undefined') Object.values(K12T).forEach(k => localStorage.removeItem(k)); /* 10종12차: 대리운전·등기·우편·안심 귀가도 함께 */ if (typeof K16T !== 'undefined') Object.values(K16T).forEach(k => localStorage.removeItem(k)); /* 10종16차: 비대면 진료·보증서·아이 돌봄도 함께 */ if (typeof K17T !== 'undefined') Object.values(K17T).forEach(k => localStorage.removeItem(k)); /* 10종17차: 번호표·정기 배송·예방접종도 함께 */ } catch (_) {} location.reload(); }),
   /* ---------- 4차: QR·바코드 결제 ---------- */
   qrgo: () => { Object.assign(st.qr, { no: newNo(), exp: Date.now() + 180000 }); if (st.qr.pt && !st.pts) st.qr.pt = false; st.sheet = 'qr'; st.all = false; st.noti = false; },
   qrm: v => st.qr.m = v,
@@ -7060,6 +7108,12 @@ function aiAnswer(m) {
   if (/대리 ?(운전|기사)|대리 ?(불러|부르|부를)/.test(q)) return aiDr(); // 10종12차: 대리운전
   if (/등기|재배달|부재 ?안내|우체국|우편 ?(소포|못|받|왔)/.test(q)) return aiRp(); // 10종12차: 등기·우편 받기
   if (/안심 ?귀가|밤길|밤 ?늦게|귀갓길|혼자 ?집|늦게 ?(집|귀가)/.test(q)) return aiSf(); // 10종12차: 안심 귀가
+  if (/비대면|원격 ?진료|화상 ?진료|병원 ?갈 ?(시간|틈)|처방전/.test(q)) return aiTm(); // 10종16차: 비대면 진료
+  if (/보증 ?(서|기간)|무상 ?수리|고장 ?났|A\/S|AS 접수|반품 ?기한/.test(q)) return aiWr(); // 10종16차: 산 물건 보증서
+  if (/아이 ?돌봄|하원|등원|돌봄 ?선생님|시터/.test(q)) return aiKc(); // 10종16차: 아이 돌봄
+  if (/번호표|창구|은행 ?(가|줄)|주민센터 ?(가|줄)|줄 ?서기 싫/.test(q)) return aiNt(); // 10종17차: 창구 번호표
+  if (/정기 ?배송|생수|화장지|떨어질 ?때마다|구독 ?배송/.test(q)) return aiRf(); // 10종17차: 생활용품 정기 배송
+  if (/예방 ?접종|독감 ?주사|백신|대상포진|폐렴구균|파상풍/.test(q)) return aiVx(); // 10종17차: 예방접종
   if (/문화 ?강좌|주민센터 ?강좌|강좌|수강 ?신청|추첨|대기 ?순번/.test(q)) return aiCs(); // 10종9차: 동네 문화 강좌
   if (/물품 ?대여|대여소|(드릴|텐트|공구|캠핑|카시트|세척기|테이블).*(빌|대여|반납)|빌려 ?쓰/.test(q)) return aiSr(); // 10종9차: 이웃 물품 대여소
   if (/직구|통관|관세|관부가세|합산 ?과세/.test(q)) return aiCu(); // 10종9차: 해외 직구 통관
@@ -7281,7 +7335,8 @@ document.addEventListener('input', e => {
   if (k === 'aq') { st.aq = e.target.value.trim(); if (st.aq) st.allSec = '전체'; const r = $('#allres'); if (r) r.innerHTML = allList(mqWide.matches);
     document.querySelectorAll('.secs button[data-a="sec"]').forEach(x => { x.classList.toggle('on', x.dataset.v === st.allSec); x.setAttribute('aria-pressed', x.dataset.v === st.allSec); }); /* 14차: aria-pressed */
     const x = $('#svx'); if (x) x.hidden = !!st.aq || st.allSec !== '전체'; /* 9차: 검색 중엔 즐겨찾기·최근 사용 숨김 */ }
-  if (k === 'hq') $('#hqres').innerHTML = hqResults(e.target.value);
+  if (k === 'hq') { $('#hqres').innerHTML = hqResults(e.target.value); const q = e.target.value.trim(); clearTimeout(hqSayT); /* 10종15차: 입력이 멈춘 뒤 결과 수를 한 번 읽음 */
+    if (q) hqSayT = setTimeout(() => say(hqN ? `검색 결과 ${hqN}개` : `‘${q}’ 검색 결과가 없어요`), 700); }
   if (k === 'aiq') st.ai.draft = e.target.value; /* 12차 */
 });
 document.addEventListener('keydown', e => {
@@ -7373,9 +7428,10 @@ window.setConcept = setConcept;
 ACT.dcon = v => { const c = CONCEPTS.find(x => x.id === v); if (!c) return; setConcept(v); toast(`디자인을 ${c.n}${__jo(c.n, '(으)로')} 바꿨어요`); };
 function renderDs() {
   const c = CONCEPTS.find(x => x.id === concept);
-  $('#ds').innerHTML = `<button class="ds-btn" data-ds="toggle" aria-expanded="${dsOpen}" aria-controls="ds-panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.9 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><em class="ds-lb">디자인<span>${c.n}</span></em></button>` /* 13차: 접힐 때 글자만 숨김 */
+  $('#ds').innerHTML = `<button class="ds-btn" data-ds="toggle" aria-expanded="${dsOpen}" aria-controls="ds-panel"><i class="ds-dot" aria-hidden="true"></i><em class="ds-lb">디자인<span>${c.n}</span></em></button>` /* 13차: 접힐 때 글자만 숨김 */
     + (dsOpen ? `<div class="ds-panel" id="ds-panel" role="dialog" aria-label="디자인 컨셉 선택"><div class="ds-h">디자인 컨셉 <small>${CONCEPTS.length}종 · 기능은 모두 같아요</small></div>
       ${CONCEPTS.map(x => `<button class="ds-it ${x.id === concept ? 'on' : ''}" data-ds="${x.id}" aria-pressed="${x.id === concept}">${cswatch(x.id) /* 10종14차: 견본 */}<span class="ds-r"><b>${x.n}</b>${x.isNew ? '<em class="ds-new">새 기본</em>' : ''}<em>${x.era}</em>${x.id === concept ? '<i>사용 중</i>' : ''}</span><span class="ds-d">${x.d}</span></button>`).join('')}${a11yViewH() /* 14차: 보기 설정 */}</div>` : '');
+  dzSync(); /* 10종15차 */
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-ds]');
@@ -7385,6 +7441,17 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (dsOpen && e.key === 'Escape') { e.stopPropagation(); dsOpen = false; renderDs(); const b = document.querySelector('.ds-btn'); if (b) b.focus(); }
 }, true);
+/* 10종15차: 디자인 버튼 — 탭바 실제 높이(--dz-tb)를 재고, 시트·모달·⌘K·온보딩·전체 화면이 열리면 숨김(패널이 열려 있으면 보임) */
+function dzSync() {
+  const ds = $('#ds'); if (!ds) return; const h = document.documentElement;
+  const bt = !mqWide.matches && document.querySelector('#app .m-bt');
+  if (bt && bt.getClientRects().length) h.style.setProperty('--dz-tb', Math.max(0, Math.round(innerHeight - bt.offsetTop)) + 'px'); else h.style.removeProperty('--dz-tb');
+  const ov = !!document.querySelector('#app [role="dialog"], #app .scrim, #app .ai-scrim') || (mqWide.matches && !!document.querySelector('.gsearch:focus-within'));
+  ds.classList.toggle('dz-hide', ov && !dsOpen);
+}
+new MutationObserver(() => dzSync()).observe($('#app'), { childList: true });
+document.addEventListener('focusin', () => dzSync()); document.addEventListener('focusout', () => setTimeout(dzSync, 0));
+addEventListener('resize', () => dzSync());
 rtEvery(() => { const c = document.querySelector('.w98bar .clock'); if (c) c.textContent = clockHM(); }, 30000) /* 21차: 스케줄러로 */;
 /* 4차: 결제 코드 남은 시간 — 1초마다 글자만 바꾸고, 시간이 다 되면 만료 화면으로 다시 그림 */
 rtEvery(() => { if (st.sheet !== 'qr') return; /* 21차: 스케줄러로 */ const n = qrLeft(), el = document.querySelector('.pc-tm b.num');
@@ -15379,5 +15446,833 @@ const aiRp = () => { const L = rpLive();
 const aiSf = () => { const o = sfOn(), H = st.sh12t;
   return { text: `${o ? `켜져 있어요: ${PLACES[o.to][0]}까지 · ${sfStT(o)} · ${sfGT(o.g)}에게 공유 중\n` : ''}안심 귀가를 켜면:\n• 알릴 사람(${H.g.length ? H.g.map(g => g.n).join('·') : '아직 없음'})에게 내 위치를 보여 줘요\n• 도착 예정이 지나면 먼저 나에게 묻고, ${H.late}분 더 지나면 알릴 사람에게 위치를 보내요\n• 위급하면 '도움 요청'과 112 전화\n• 큰길·밝은 길로 가고, 택시는 내리기 전 번호를 공유해요`,
     src: [o ? { t: '지금 안심 귀가', a: 'sfgo', v: 'on' } : { t: '안심 귀가 켜기', a: 'sfgo', v: null }, { t: '대리운전', a: 'drgo', v: null }], chips: ['등기 못 받았는데 어떻게 해?'] }; };
+/* ---------- 10종16차: 비대면 진료 · 산 물건 보증서 · 아이 돌봄 (새 타일 3개 · 기존 시트·목록·칩·타임라인·증서 판 재사용, CSS 추가 없음) ---------- */
+// 10종16차: 아이콘 (영수증+체크 · 아이) · 서비스 타일 · 알림 분류(비대면 진료·아이 돌봄=중요, 보증·수리=활동)
+Object.assign(I, { wr16: 'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 11l2 2 4-4', kid16: 'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 22v-5H7l2-6h6l2 6h-2v5' });
+SV.push({ id: 'telemed', n: '비대면 진료', sec: '건강' }, { id: 'warranty', n: '산 물건 보증서', sec: '쇼핑' }, { id: 'kidcare', n: '아이 돌봄', sec: '생활' });
+Object.assign(SVI, { telemed: 'steth', warranty: 'wr16', kidcare: 'kid16' });
+NGRP.중요.push('비대면 진료', '아이 돌봄'); NGRP.활동.push('보증·수리'); Object.assign(NIC, { '비대면 진료': 'steth', '보증·수리': 'wr16', '아이 돌봄': 'kid16' });
+// 10종16차: 기능마다 따로 저장 (allinone-t16-tele · t16-warranty · t16-kid) — 페르소나 데모 중엔 저장 안 함 · 데모 초기화 때 함께 지움
+const K16T = { tm: 'allinone-t16-tele', wr: 'allinone-t16-warranty', kc: 'allinone-t16-kid' };
+const ld16t = (k, d) => { try { const o = JSON.parse(localStorage.getItem(K16T[k]) || 'null');
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(d).forEach(x => { const v = o[x]; if (v === undefined) return; if (v === null || d[x] === null || (typeof v === typeof d[x] && Array.isArray(v) === Array.isArray(d[x]))) d[x] = v; }); } catch (_) {} return d; };
+const sv16tc = {};
+const sv16t = () => { if (noSave || st.pers) return; Object.keys(K16T).forEach(k => { const s = JSON.stringify(st[k + '16t']); if (sv16tc[k] === s) return; sv16tc[k] = s; lsSet(K16T[k], s); }); };
+{ const r0 = render; render = function () { r0(); sv16t(); }; }
+const err16 = (id, e) => e ? `<p class="fd-err" id="${id}" role="alert">${e}</p>` : '';
+const bad16 = (e, re, id) => e && re.test(e) ? `aria-invalid="true" aria-describedby="${id}"` : '';
+
+/* ---------- 10종16차: 비대면 진료 (불편한 곳 → 의원·진료 방식 → 접수 → 대기 순번 → 진료실 → 처방전 → 약국으로 보내기 → 약 받기) ---------- */
+// 의원·진료비·약은 모두 예시 — 처음 가는 의원은 영상 진료만, 접수·처방전 보내기는 연결이 없으면 보낼 예정에 담아요
+const TM16S = ['기침·가래', '콧물·코막힘', '목 아픔', '열', '두드러기·가려움', '배탈·설사'];
+const TM16C = [{ x: 'C1', n: '성수 바른내과 (예시)', dep: '내과', doc: '정해윤', wait: 3, fee: 6500, seen: true, open: '21:00까지' },
+  { x: 'C2', n: '서울숲 이비인후과 (예시)', dep: '이비인후과', doc: '한서진', wait: 5, fee: 7200, seen: false, open: '19:00까지' },
+  { x: 'C3', n: '뚝섬 맑은피부과 (예시)', dep: '피부과', doc: '오세린', wait: 1, fee: 6800, seen: false, open: '18:30까지' }];
+const TM16M = [['video', '영상 진료', '얼굴을 보며 진료해요'], ['call', '전화 진료', '이 의원에 다녀간 적이 있을 때만']];
+const TM16P = [['P1', '성수 온누리약국 (예시)', '도보 4분 · 21:00까지'], ['P2', '서울숲 하나약국 (예시)', '도보 9분 · 19:00까지']];
+const TM16R = { C1: ['기침 가래약 3일분', '해열진통제 3일분'], C2: ['비염약 5일분', '코 스프레이 1개'], C3: ['가려움 먹는 약 5일분', '바르는 연고 1개'] };
+st.tm16t = ld16t('tm', { l: [{ id: 'T0', c: 'C1', sy: ['열', '목 아픔'], memo: '', m: 'video', st: 'done', d: md22(d22(-24)), ts: d22(-24), n: 0, rx: TM16R.C1, code: '2611-0388', ph: 'P1', fee: 6500, pm: 'card', star: 5 }], pm: 'card' });
+st.s16a = { sy: [], memo: '', c: null, m: 'video', pm: st.tm16t.pm, ph: null, err: '', perr: '' };
+const tmC = x => TM16C.find(c => c.x === x) || TM16C[0];
+const tmOf = id => st.tm16t.l.find(y => y.id === id);
+const tmAct = () => st.tm16t.l.find(y => /^(q|wait|call|room|rx|pq|sent|ready)$/.test(y.st));
+const tmStT = y => ({ q: '보낼 예정', wait: `대기 ${y.n}명`, call: '내 차례예요', room: '진료 중', rx: '약국 고르기', pq: '처방전 보낼 예정', sent: '약 짓는 중', ready: '약 준비됨', done: '진료 끝', cx: '취소함' })[y.st] || '';
+const tmStep = y => ({ q: 0, wait: 0, call: 1, room: 1, rx: 2, pq: 2, sent: 2, ready: 3, done: 3 })[y.st] || 0;
+const tmMN = m => (TM16M.find(x => x[0] === m) || TM16M[0])[1];
+const tmPN = p => nm6t((TM16P.find(x => x[0] === p) || TM16P[0])[1]);
+const tmRow = y => `<button class="mrow" data-a="tmgo" data-v="${y.id}"><i>${ic('steth', 18)}</i><span>${esc(nm6t(tmC(y.c).n))}<small><span class="num">${y.d}</span> · ${y.sy.slice(0, 2).join('·')} · ${tmMN(y.m)}</small></span><em class="tag${/^(done|cx)$/.test(y.st) ? ' ok' : ''}">${tmStT(y)}</em>${ic('chev', 16)}</button>`;
+const tmWCard = () => { const y = tmAct();
+  return `<div class="blk tm-card"><div class="sh"><b>비대면 진료</b><button data-a="tmgo" data-v="${y ? y.id : ''}">${y ? `${tmStT(y)} ›` : '접수 ›'}</button></div>
+  <button class="mrow" data-a="tmgo" data-v="${y ? y.id : ''}"><i>${ic('steth', 18)}</i><span>${y ? esc(nm6t(tmC(y.c).n)) : '병원 갈 틈이 없을 때'}<small>${y ? (y.st === 'wait' ? `앞에 <span class="num">${y.n}</span>명 · 차례가 되면 알려 드려요` : y.st === 'ready' ? `${tmPN(y.ph)}에서 약 받기` : tmStT(y)) : `집에서 영상·전화로 진료 · 대기 가장 짧은 곳 <span class="num">${Math.min(...TM16C.map(c => c.wait))}</span>명`}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종16차: 산 물건 보증서 (결제 내역에서 불러오기·직접 넣기 → 보증·반품 기한 → 끝나기 30일 전 알림 → 고장 나면 무상/유상 수리 접수 → 받음·수리·끝) ---------- */
+// 가게·값·보증 기간은 모두 예시 — 떨어뜨려 부서진 건 보증 안이어도 유상, 보증이 끝나면 진단 뒤 견적
+const WR16H = [{ x: 'H1', n: '에어 프라이어 5L', shop: '모아마트 성수점 (예시)', ago: 5, price: 89000, mon: 12, ret: 7 },
+  { x: 'H2', n: '전동 칫솔', shop: '올인원 쇼핑 (예시)', ago: 18, price: 59000, mon: 12, ret: 7 },
+  { x: 'H3', n: '블루투스 스피커', shop: '하늘전자 성수점 (예시)', ago: 95, price: 129000, mon: 12, ret: 14 }];
+const WR16D = [[0, '오늘'], [7, '1주 전'], [30, '1달 전'], [90, '3달 전'], [365, '1년 전']];
+const WR16M = [6, 12, 24];
+const WR16Y = ['전원이 안 켜져요', '충전이 안 돼요', '소리·화면이 이상해요', '소음·떨림이 있어요', '떨어뜨려 부서졌어요'];
+const WR16W = [['center', '서비스센터에 가져가기', '가까운 센터 · 바로 진단'], ['parcel', '택배로 보내기', '상자에 담아 보내면 고쳐서 돌려줘요 · 왕복 무료'], ['visit', '기사 방문', '큰 가전만 · 집으로 와요']];
+st.wr16t = ld16t('wr', { l: [{ id: 'W1', n: '무선 청소기', shop: '하늘전자 성수점 (예시)', buy: d22(-350), price: 389000, mon: 12, ret: 14, src: 'hist', al: true, nt: false, fx: null },
+  { id: 'W2', n: '무선 이어폰 (화이트)', shop: '올인원 쇼핑 (예시)', buy: d22(-40), price: 179000, mon: 12, ret: 7, src: 'hist', al: true, nt: false, fx: null },
+  { id: 'W3', n: '노트북 14인치', shop: '모아전자 (예시)', buy: d22(-560), price: 1290000, mon: 24, ret: 14, src: 'self', al: true, nt: false, fx: { st: 'done', how: 'center', sy: '충전이 안 돼요', free: true, cost: 0, d: md22(d22(-120)), ts: d22(-120), code: 'R-40213' } }], imp: [] });
+st.s16b = { n: '', shop: '', ago: 0, mon: 12, sy: null, how: null, err: '', aerr: '' };
+const ymd16 = t => { const y = new Date(t).getFullYear(); return y === new Date().getFullYear() ? md22(t) : `${y}.${md22(t)}`; }; // 10종16차: 해가 다르면 연도까지
+const wyOf = id => st.wr16t.l.find(y => y.id === id);
+const wyEnd = y => { const d = new Date(y.buy); d.setMonth(d.getMonth() + y.mon); return d.getTime(); };
+const wyLeft = y => dL5t(wyEnd(y));
+const wyRetL = y => dL5t(y.buy + y.ret * 864e5);
+const wyFxOn = y => y.fx && /^(q|rcv|fix)$/.test(y.fx.st) ? y.fx : null;
+const wyStT = y => { const f = wyFxOn(y); if (f) return ({ q: '접수 보낼 예정', rcv: '수리 접수됨', fix: '수리 중' })[f.st]; const k = wyLeft(y); return k < 0 ? '보증 끝남' : k <= 30 ? `보증 D-${k}` : '보증 중'; };
+const wyFree = (y, sy) => wyLeft(y) >= 0 && sy !== WR16Y[4];
+const wyCost = y => Math.max(30000, Math.round(y.price * 0.15 / 1000) * 1000);
+const wySort = () => st.wr16t.l.slice().sort((a, b) => (wyFxOn(b) ? 1 : 0) - (wyFxOn(a) ? 1 : 0) || (wyLeft(a) < 0) - (wyLeft(b) < 0) || wyEnd(a) - wyEnd(b));
+const wyRow = y => `<button class="mrow" data-a="wrgo" data-v="${y.id}"><i>${ic('wr16', 18)}</i><span>${esc(y.n)}<small>${esc(nm6t(y.shop || '산 곳 없음'))} · <span class="num">${ymd16(y.buy)}</span> 삼 · ${wyLeft(y) < 0 ? '보증 끝남' : `<span class="num">${ymd16(wyEnd(y))}</span>까지`}</small></span><em class="tag${wyLeft(y) < 0 && !wyFxOn(y) ? ' ok' : ''}">${wyStT(y)}</em>${ic('chev', 16)}</button>`;
+const wySoon = () => wySort().find(y => wyFxOn(y)) || wySort().find(y => wyLeft(y) >= 0);
+const wyWCard = () => { const y = wySoon(), n = st.wr16t.l.length;
+  return `<div class="blk wr-card"><div class="sh"><b>산 물건 보증서</b><button data-a="wrgo" data-v="${y ? y.id : ''}">${y ? `${wyStT(y)} ›` : '보기 ›'}</button></div>
+  <button class="mrow" data-a="wrgo" data-v="${y ? y.id : ''}"><i>${ic('wr16', 18)}</i><span>${y ? esc(y.n) : '보관한 보증서가 없어요'}<small>${y ? (wyFxOn(y) ? `${WR16W.find(w => w[0] === y.fx.how)[1]} · ${y.fx.free ? '무상 수리' : '유상 수리'}` : `보증 <span class="num">${ymd16(wyEnd(y))}</span>까지 · 보관 중 <span class="num">${n}</span>개`) : '결제 내역에서 산 물건을 불러와요'}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종16차: 아이 돌봄 (아이 등록 → 등원·하원·시간제 → 날·시간 → 선생님 고르기 → 신청 → 선생님 수락 → 만나서 돌봄 → 돌봄 일지·결제·평가) ---------- */
+// 선생님·시급·일지는 모두 예시 — 하루 전까지는 무료 취소, 그 뒤엔 요금의 절반
+const KC16K = [['pick', '하원 돌봄', '원·학교에서 데려와 집에서 돌봐요', ['15:00', '16:00', '17:00']], ['drop', '등원 돌봄', '아침 준비부터 원·학교까지', ['07:30', '08:00', '08:30']], ['hour', '시간제 돌봄', '집에서 필요한 만큼', ['10:00', '14:00', '19:00']]];
+const KC16H = [2, 3, 4];
+const KC16T = [{ x: 'T1', n: '김수아', yr: 6, d: '아동학 전공 · 응급처치 수료', star: 4.9, w: 13000, ok: ['pick', 'hour'] },
+  { x: 'T2', n: '박민정', yr: 3, d: '보육교사 2급', star: 4.8, w: 12000, ok: ['pick', 'drop', 'hour'] },
+  { x: 'T3', n: '최영숙', yr: 11, d: '등·하원 전문 · 형제 함께 돌봄', star: 5.0, w: 14000, ok: ['drop', 'pick'] }];
+const KC16A = [3, 4, 5, 6, 7, 8, 9, 10];
+const KC16L = { pick: [['간식', '바나나·우유'], ['놀이', '블록 쌓기·그림책 2권'], ['숙제', '받아쓰기 연습']], drop: [['아침', '토스트 반쪽·우유'], ['준비', '세수·옷 입기'], ['등원', '원 선생님께 인계']], hour: [['간식', '사과·요거트'], ['놀이', '공원 산책 30분'], ['낮잠', '1시간']] };
+st.kc16t = ld16t('kc', { kids: [{ id: 'K1', n: '하린', age: 6, note: '땅콩 알레르기' }], l: [{ id: 'B0', kid: 'K1', k: 'pick', day: d22(-7), t: '16:00', h: 3, tch: 'T2', fee: 36000, pm: 'card', st: 'done', d: md22(d22(-7)), ts: d22(-7), star: 5, cxf: 0 }], pm: 'card' });
+st.s16c = { kid: null, k: 'pick', day: 1, t: '16:00', h: 3, tch: null, pm: st.kc16t.pm, err: '', kn: '', ka: 6, kno: '', kerr: '' };
+const kcK = k => KC16K.find(x => x[0] === k) || KC16K[0];
+const kcT = x => KC16T.find(t => t.x === x) || KC16T[0];
+const kcKid = id => st.kc16t.kids.find(c => c.id === id);
+const kcKN = id => { const c = kcKid(id); return c ? c.n : '아이'; };
+const kcOf = id => st.kc16t.l.find(b => b.id === id);
+const kcAct = () => st.kc16t.l.find(b => /^(q|ask|ok|on)$/.test(b.st));
+const kcAt = b => { const [h, m] = b.t.split(':').map(Number); return b.day + (h * 60 + m) * 60000; };
+const kcStT = b => ({ q: '보낼 예정', ask: '선생님 확인 중', ok: `확정 · ${md22(b.day)}`, on: '돌봄 중', done: '돌봄 끝', cx: '취소함' })[b.st] || '';
+const kcStep = b => ({ q: 0, ask: 0, ok: 1, on: 2, done: 3 })[b.st] || 0;
+const kcCxFee = b => b.st === 'ok' && kcAt(b) - Date.now() < 864e5 ? Math.round(b.fee / 2) : 0;
+const kcRow = b => `<button class="mrow" data-a="kcgo" data-v="${b.id}"><i>${ic('kid16', 18)}</i><span>${esc(kcKN(b.kid))} · ${kcK(b.k)[1]}<small>${dW28(b.day)} <span class="num">${b.t}</span> · <span class="num">${b.h}</span>시간 · ${kcT(b.tch).n} 선생님</small></span><em class="tag${/^(done|cx)$/.test(b.st) ? ' ok' : ''}">${kcStT(b)}</em>${ic('chev', 16)}</button>`;
+const kcWCard = () => { const b = kcAct();
+  return `<div class="blk kc-card"><div class="sh"><b>아이 돌봄</b><button data-a="kcgo" data-v="${b ? b.id : ''}">${b ? `${kcStT(b)} ›` : '신청 ›'}</button></div>
+  <button class="mrow" data-a="kcgo" data-v="${b ? b.id : ''}"><i>${ic('kid16', 18)}</i><span>${b ? `${esc(kcKN(b.kid))} · ${kcK(b.k)[1]}` : '하원 시간에 못 갈 때'}<small>${b ? `${dW28(b.day)} <span class="num">${b.t}</span> · ${kcT(b.tch).n} 선생님` : `신원 확인된 돌봄 선생님 · 시간당 <span class="num">${Math.min(...KC16T.map(t => t.w)).toLocaleString('ko-KR')}</span>원부터`}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종16차: 시트 ---------- */
+Object.assign(SHT, { telemed: '비대면 진료', tmd: '진료 진행', warranty: '산 물건 보증서', wrd: '보증서', kidcare: '아이 돌봄', kcd: '돌봄 진행' });
+Object.assign(SHEETS, {
+  /* 비대면 진료 1: 진행 중 진료 · 불편한 곳 · 메모 · 의원 · 진료 방식 · 결제 · 진료비 · 지난 진료 */
+  telemed: () => { const s = st.s16a, y = tmAct(), C = s.c ? tmC(s.c) : null, past = st.tm16t.l.filter(z => /^(done|cx)$/.test(z.st));
+    return `${shHd('비대면 진료')}
+      <div class="bhero"><small class="mut">집에서 영상·전화로 진료받고, 처방전은 가까운 약국으로 보내요 (예시)</small><b>${y ? `${esc(nm6t(tmC(y.c).n))} · ${tmStT(y)}` : C ? `${esc(nm6t(C.n))} · 대기 ${C.wait}명` : '어디가 불편하세요?'}</b><span class="mut">${y ? `${y.sy.join('·')} · ${tmMN(y.m)}` : '증상을 고르고 진료받을 의원을 골라 주세요'}</span></div>
+      ${offBan27('연결이 없어요', '접수는 보낼 예정에 담았다가 연결되면 보내요 · 진료는 연결이 있어야 해요.')}
+      ${y ? `${tl2t(['접수', '진료', '처방·약국', '약 받기'], tmStep(y), false, '비대면 진료 단계')}${tmRow(y)}`
+      : `<div class="sub" id="tms-h">어디가 불편하세요? (여러 개)</div><div class="secs wrap" role="group" aria-labelledby="tms-h" ${bad16(s.err, /불편한/, 'tm-err')}>${TM16S.map((n, i) => ch2t(s.sy.includes(n), 'tmsy', i, n)).join('')}</div>
+      <div class="ud-f"><label for="tmmemo">의사 선생님께 남길 말 (선택)</label><input id="tmmemo" data-live="tmmemo" maxlength="60" autocomplete="off" placeholder="예: 어젯밤부터 38도, 마른기침" value="${esc(s.memo)}"></div>
+      <div class="sub" id="tmc-h">진료받을 의원</div><div role="radiogroup" aria-labelledby="tmc-h" ${bad16(s.err, /의원을/, 'tm-err')}>${TM16C.map(c => radioRow(s.c === c.x, 'tmc', c.x, `<span>${esc(nm6t(c.n))}<small class="mut">${c.dep} · 대기 <span class="num">${c.wait}</span>명 · ${c.open}${c.seen ? ' · 다녀간 적 있어요' : ''}</small></span>`)).join('')}</div>
+      <div class="sub" id="tmm-h">진료 방식</div><div role="radiogroup" aria-labelledby="tmm-h" ${bad16(s.err, /영상 진료/, 'tm-err')}>${TM16M.map(m => radioRow(s.m === m[0], 'tmm', m[0], `<span>${m[1]}<small class="mut">${m[0] === 'call' && C && !C.seen ? '이 의원은 처음이라 영상 진료만 돼요' : m[2]}</small></span>`)).join('')}</div>
+      <div class="sub" id="tmp-h">진료비 결제수단 · 진료가 끝나면 자동 결제</div><div role="radiogroup" aria-labelledby="tmp-h">${PM.map(([id, n, d]) => radioRow(s.pm === id, 'tmpm', id, `<span>${n}<small class="mut">${d}</small></span>`)).join('')}</div>
+      ${C ? `<dl class="kv"><dt>진료비 (본인 부담)</dt><dd>${wn10(C.fee)}</dd><dt>약값</dt><dd>약국에서 따로</dd></dl>` : ''}
+      ${err16('tm-err', s.err)}
+      <button class="btn" data-a="tmreq" style="margin-top:12px">진료 접수하기</button>`}
+      <div class="sub">지난 진료</div>${past.length ? past.slice(0, 4).map(tmRow).join('') : emptyBox('아직 진료받은 적이 없어요', '처음 가는 의원은 영상 진료로 시작해요')}
+      ${mrow('rsvgo', null, 'cross', '병원 예약', '직접 가서 진료받을 땐 · 동네 예약')}
+      <p class="mut tr-note">${ic('warn', 14, 2)} 숨쉬기 힘들거나 39도가 넘는 열이 계속되면 바로 응급실·119 · 의원·진료비·약은 예시예요</p>
+      ${aiCtx('aiask', '병원 갈 시간이 없어', '비대면 진료 AI 요약')}`; },
+  /* 비대면 진료 2: 보낼 예정 / 대기 순번 / 내 차례(진료실 들어가기) / 진료 중 / 처방전·약국 고르기 / 약 짓는 중 / 약 준비 / 끝·평가 / 취소 */
+  tmd: () => { const s = st.s16a, y = tmOf(s.id) || tmAct() || st.tm16t.l[0];
+    if (!y) return `${shHd('진료 진행', 'telemed')}${emptyArt('done', '진행 중인 진료가 없어요', '불편한 곳을 골라 접수해 보세요', 'tmgo', null, '비대면 진료로')}`;
+    const C = tmC(y.c), rxOn = /^(rx|pq|sent|ready|done)$/.test(y.st) && y.rx;
+    return `${shHd(esc(nm6t(C.n)), 'telemed')}
+      ${offBan27('연결이 없어 진료 상태가 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${C.dep} · ${tmMN(y.m)} · <span class="num">${y.d}</span></small><b>${y.st === 'wait' ? `앞에 <span class="num">${y.n}</span>명 · 약 <span class="num">${y.n * 3}</span>분` : y.st === 'done' ? `${wn10(y.fee)} 결제됐어요` : ({ q: '보낼 예정', call: '내 차례예요', room: '진료 중이에요', rx: '처방전이 나왔어요', pq: '처방전 보낼 예정', sent: '약을 짓고 있어요', ready: '약이 준비됐어요', cx: '접수를 취소했어요' })[y.st]}</b><span class="mut">${y.sy.join('·')}${y.memo ? ` · ${esc(y.memo)}` : ''}</span></div>
+      ${y.st === 'q' ? qb2t('연결되면 진료 접수를 보내요') : y.st === 'pq' ? qb2t(`연결되면 ${tmPN(y.ph)}${__jo(tmPN(y.ph), '(으)로')} 처방전을 보내요`) : ''}
+      ${y.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>접수를 취소했어요</b><small>${y.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '진료비는 나가지 않았어요'}</small></span></div>` : tl2t(['접수', '진료', '처방·약국', '약 받기'], tmStep(y), y.st === 'done', '비대면 진료 단계')}
+      ${y.st === 'call' ? `<div class="ud-pay" role="status">${ic('steth', 18, 2.2)}<span><b>${C.doc} 원장님이 기다려요</b><small>${y.m === 'video' ? '들어가면 카메라와 마이크가 켜져요 · 밝고 조용한 곳에서' : '들어가면 의원에서 전화가 와요'}</small></span></div><button class="btn" data-a="tmroom" style="margin-top:12px">진료실 들어가기</button>` : ''}
+      ${y.st === 'room' ? `<div class="drv"><span class="av2">${ic('steth', 24)}</span><div><b>${C.doc} 원장 (예시)</b><small>${C.dep} · ${tmMN(y.m)} 연결됨</small></div></div><div class="proc" role="status"><span class="spin" aria-hidden="true"></span><b>진료 중이에요</b><span class="mut">진료가 끝나면 처방전이 바로 와요</span></div>` : ''}
+      ${rxOn ? `<div class="vl-cert" role="group" aria-label="전자 처방전"><small class="mut">전자 처방전 (예시)</small><b class="num">${y.code}</b><span>${y.rx.join(' · ')}</span></div>` : ''}
+      ${y.st === 'rx' ? `<div class="sub" id="tmph-h">처방전을 보낼 약국</div><div role="radiogroup" aria-labelledby="tmph-h" ${bad16(s.perr, /약국/, 'tm-perr')}>${TM16P.map(p => radioRow(s.ph === p[0], 'tmph', p[0], `<span>${esc(nm6t(p[1]))}<small class="mut">${p[2]}</small></span>`)).join('')}</div>${err16('tm-perr', s.perr)}<button class="btn" data-a="tmsend" style="margin-top:12px">이 약국으로 처방전 보내기</button><p class="mut tr-note">${ic('pill', 14, 2)} 약은 약국에 가서 받아요 · 약 배송은 정해진 경우에만 돼요 (예시)</p>` : ''}
+      ${y.st === 'sent' ? `<div class="proc" role="status"><span class="spin" aria-hidden="true"></span><b>${tmPN(y.ph)}에서 약을 짓고 있어요</b><span class="mut">보통 15분 · 준비되면 알려 드려요</span></div>` : ''}
+      ${y.st === 'ready' ? `<div class="ud-pay" role="status">${ic('pill', 18, 2.2)}<span><b>약이 준비됐어요</b><small>${tmPN(y.ph)} · 처방전 번호 <span class="num">${y.code}</span>를 말해 주세요</small></span></div><button class="btn" data-a="tmgot" style="margin-top:12px">약 받았어요</button>` : ''}
+      ${/^(rx|pq|sent|ready|done)$/.test(y.st) ? `<dl class="kv"><dt>진료비 (본인 부담)</dt><dd>${wn10(y.fee)}</dd><dt>결제수단</dt><dd>${pmName(y.pm)}</dd>${y.ph ? `<dt>약국</dt><dd>${tmPN(y.ph)}</dd>` : ''}</dl>` : ''}
+      ${y.st === 'done' ? `<div class="sub" id="tmst-h">진료는 어떠셨나요?</div><div class="secs wrap" role="radiogroup" aria-labelledby="tmst-h">${[1, 2, 3, 4, 5].map(n => `<button class="${y.star === n ? 'on' : ''}" role="radio" aria-checked="${y.star === n}" aria-label="${n}점" data-a="tmstar" data-v="${n}">${'★'.repeat(n)}</button>`).join('')}</div>` : ''}
+      ${/^(q|wait|call)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="tmcx" data-v="${y.id}">${y.st === 'q' ? '보내지 않기' : '접수 취소'}</button></div>` : ''}
+      ${/^(done|cx)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="tmgo">비대면 진료</button><button class="btn y" data-a="svc" data-v="pharm">약국 찾기</button></div>` : ''}`; },
+
+  /* 보증서 1: 보관 중 · 결제 내역에서 불러오기 · 직접 넣기 */
+  warranty: () => { const s = st.s16b, L = wySort(), soon = L.filter(y => !wyFxOn(y) && wyLeft(y) >= 0 && wyLeft(y) <= 30), H = WR16H.filter(h => !st.wr16t.imp.includes(h.x));
+    return `${shHd('산 물건 보증서')}
+      <div class="bhero"><small class="mut">영수증과 보증 기간을 한곳에 · 끝나기 30일 전에 알려 드려요</small><b>${L.length ? `보관 중 ${L.length}개` : '보관한 보증서가 없어요'}</b><span class="mut">${soon.length ? `${esc(soon[0].n)} 보증이 <span class="num">${wyLeft(soon[0])}</span>일 남았어요` : L.length ? '곧 끝나는 보증은 없어요' : '결제 내역에서 산 물건을 불러와 보세요'}</span></div>
+      ${offBan27('연결이 없어요', '수리 접수는 보낼 예정에 담았다가 연결되면 보내요.')}
+      <div class="sub">보관 중</div>${L.length ? L.map(wyRow).join('') : emptyBox('보관한 보증서가 없어요', '아래에서 결제 내역을 불러오거나 직접 넣어요')}
+      <div class="sub">결제 내역에서 불러오기</div>${H.length ? H.map(h => `<div class="ln-it"><div><b>${h.n}</b><small>${esc(nm6t(h.shop))} · <span class="num">${ymd16(d22(-h.ago))}</span> · ${wn10(h.price)}</small></div><button class="btn y sh-del" data-a="wrimp" data-v="${h.x}" aria-label="${h.n} 보관함에 넣기">넣기</button></div>`).join('') : emptyBox('불러올 결제 내역이 없어요', '가전·전자제품을 사면 여기 떠요')}
+      <div class="sub">직접 넣기</div>
+      <div class="ud-f"><label for="wrn">물건 이름</label><input id="wrn" data-live="wrn" maxlength="20" autocomplete="off" placeholder="예: 전기밥솥" value="${esc(s.n)}" ${bad16(s.aerr, /이름/, 'wr-aerr')}></div>
+      <div class="ud-f"><label for="wrs">산 곳 (선택)</label><input id="wrs" data-live="wrs" maxlength="20" autocomplete="off" placeholder="예: 동네 전자 가게" value="${esc(s.shop)}"></div>
+      <div class="sub" id="wrd-h">산 날</div><div class="secs wrap" role="group" aria-labelledby="wrd-h">${WR16D.map(d => ch2t(s.ago === d[0], 'wrago', d[0], d[1])).join('')}</div>
+      <div class="sub" id="wrm-h">보증 기간</div><div class="secs wrap" role="group" aria-labelledby="wrm-h">${WR16M.map(m => ch2t(s.mon === m, 'wrmon', m, `<span class="num">${m}</span>개월`, `aria-label="${m}개월"`)).join('')}</div>
+      ${err16('wr-aerr', s.aerr)}
+      <div class="cfb"><button class="btn y" data-a="wradd">보관함에 넣기</button></div>
+      ${mrow('svc', 'ship', 'box', '택배 보내기 · 반품', '반품 기한 안이면 택배로 돌려보내요')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 가게·값·보증 기간은 예시예요 · 보증서 사진이 없으면 결제 내역이 영수증을 대신해요</p>
+      ${aiCtx('aiask', '산 지 1년 안 된 게 고장 났어', '보증서 AI 요약')}`; },
+  /* 보증서 2: 물건 하나 — 보증·반품 기한 · 영수증 · 알림 · 수리 접수(증상·방법·무상/유상) · 진행 · 빼기 */
+  wrd: () => { const s = st.s16b, y = wyOf(s.id); if (!y) return `${shHd('보증서', 'warranty')}${emptyArt('done', '고른 물건이 없어요', '보관함에서 골라 주세요', 'wrgo', null, '보증서 보관함으로')}`;
+    const k = wyLeft(y), rl = wyRetL(y), f = y.fx, on = wyFxOn(y), free = s.sy ? wyFree(y, s.sy) : null;
+    return `${shHd(esc(y.n), 'warranty')}
+      ${offBan27('연결이 없어요', '수리 접수는 보낼 예정에 담았다가 연결되면 보내요.')}
+      <div class="bhero"><small class="mut">${esc(nm6t(y.shop || '산 곳 없음'))} · <span class="num">${ymd16(y.buy)}</span>에 삼</small><b>${on ? wyStT(y) : k < 0 ? '보증이 끝났어요' : `보증 <span class="num">${k}</span>일 남음`}</b><span class="mut">보증 <span class="num">${ymd16(wyEnd(y))}</span>까지 · ${rl >= 0 ? `반품 <span class="num">${ymd16(y.buy + y.ret * 864e5)}</span>까지` : '반품 기한 지남'}</span></div>
+      <dl class="kv"><dt>금액</dt><dd>${wn10(y.price)}</dd><dt>보증 기간</dt><dd><span class="num">${y.mon}</span>개월</dd><dt>영수증</dt><dd>${y.src === 'hist' ? '결제 내역에 있어요' : '직접 넣음'}</dd></dl>
+      <div role="group" aria-label="보증 알림" style="margin-top:8px">${ckBox(!!y.al, 'wral', y.id, '<span>보증 끝나기 30일 전 알림<small class="mut">무상 수리를 놓치지 않게 알려 드려요</small></span>', `role="checkbox" aria-checked="${!!y.al}"`)}</div>
+      ${f ? `<div class="sub">수리</div>${f.st === 'cx' ? '' : tl2t(['접수', '받음', '수리', '끝'], ({ q: 0, rcv: 1, fix: 2, done: 3 })[f.st] || 0, f.st === 'done', '수리 단계')}
+        ${f.st === 'q' ? qb2t('연결되면 수리 접수를 보내요') : ''}
+        ${on ? `<div class="vl-cert" role="group" aria-label="수리 접수"><small class="mut">접수 번호</small><b class="num">${f.code}</b><span>${f.sy} · ${WR16W.find(w => w[0] === f.how)[1]} · ${f.free ? '무상 수리' : `예상 ${won(f.cost)} (진단 뒤 확정)`}</span></div>` : ''}
+        ${f.st === 'done' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>수리가 끝났어요 · <span class="num">${f.d}</span></b><small>${f.sy} · ${f.free ? '보증 안이라 무상' : `수리비 ${won(f.cost)} 결제`}</small></span></div>` : ''}
+        ${f.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>수리 접수를 취소했어요</b><small>${f.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '다시 접수할 수 있어요'}</small></span></div>` : ''}
+        ${/^(q|rcv)$/.test(f.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="wrfxcx" data-v="${y.id}">${f.st === 'q' ? '보내지 않기' : '접수 취소'}</button></div>` : ''}` : ''}
+      ${on ? '' : `<div class="sub" id="wry-h">고장 났나요?</div><div class="secs wrap" role="group" aria-labelledby="wry-h" ${bad16(s.err, /증상/, 'wr-err')}>${WR16Y.map((n, i) => ch2t(s.sy === n, 'wrsy', i, n)).join('')}</div>
+        ${s.sy ? `<div class="sub" id="wrw-h">어떻게 맡길까요?</div><div role="radiogroup" aria-labelledby="wrw-h" ${bad16(s.err, /맡길/, 'wr-err')}>${WR16W.map(w => radioRow(s.how === w[0], 'wrhow', w[0], `<span>${w[1]}<small class="mut">${w[2]}</small></span>`)).join('')}</div>
+        <dl class="kv"><dt>수리비</dt><dd>${free ? '무상 (보증 안)' : `예상 ${wn10(wyCost(y))}`}</dd></dl><p class="mut tr-note">${ic('clock', 14, 2)} ${free ? '보증 기간 안의 고장이라 무상이에요' : k < 0 ? '보증이 끝나 유상이에요 · 진단 뒤 확정돼요' : '떨어뜨리거나 부서진 건 보증 안이어도 유상이에요'}</p>
+        ${err16('wr-err', s.err)}<button class="btn" data-a="wrfix" style="margin-top:12px">수리 접수</button>` : err16('wr-err', s.err)}`}
+      ${rl >= 0 && !on ? mrow('svc', 'ship', 'box', '반품하기', `반품 기한 <span class="num">${rl}</span>일 남음 · 택배 보내기`) : ''}
+      <div class="cfb" style="margin-top:12px"><button class="btn y" data-a="wrdel" data-v="${y.id}">보관함에서 빼기</button><button class="btn y" data-a="wrgo">보증서 보관함</button></div>`; },
+
+  /* 아이 돌봄 1: 진행 중 돌봄 · 아이 · 돌봄 종류 · 날·시간·길이 · 선생님 · 결제 · 요금 · 우리 아이 관리 · 지난 돌봄 */
+  kidcare: () => { const s = st.s16c, K = st.kc16t.kids, b = kcAct(), ki = kcK(s.k), T = KC16T.filter(t => t.ok.includes(s.k)), tc = s.tch && T.some(t => t.x === s.tch) ? kcT(s.tch) : null, past = st.kc16t.l.filter(x => /^(done|cx)$/.test(x.st));
+    return `${shHd('아이 돌봄')}
+      <div class="bhero"><small class="mut">신원·건강 확인을 마친 돌봄 선생님이 등원·하원·집 돌봄을 도와요 (예시)</small><b>${b ? `${esc(kcKN(b.kid))} · ${kcStT(b)}` : tc ? `${tc.n} 선생님 · ${wn10(tc.w * s.h)}` : '언제 돌봄이 필요하세요?'}</b><span class="mut">${b ? `${kcK(b.k)[1]} · ${dW28(b.day)} <span class="num">${b.t}</span>` : `${ki[1]} · ${dW28(d22(s.day))} <span class="num">${s.t}</span> · <span class="num">${s.h}</span>시간`}</span></div>
+      ${offBan27('연결이 없어요', '신청은 보낼 예정에 담았다가 연결되면 보내요.')}
+      ${b ? `${tl2t(['신청', '선생님 수락', '돌봄', '끝'], kcStep(b), false, '아이 돌봄 단계')}${kcRow(b)}`
+      : `<div class="sub" id="kck-h">누구를 돌봐 드릴까요?</div>${K.length ? `<div role="radiogroup" aria-labelledby="kck-h" ${bad16(s.err, /아이를/, 'kc-err')}>${K.map(c => radioRow(s.kid === c.id, 'kckid', c.id, `<span>${esc(c.n)}<small class="mut"><span class="num">${c.age}</span>살${c.note ? ` · ${esc(c.note)}` : ''}</small></span>`)).join('')}</div>` : emptyBox('등록한 아이가 없어요', '아래 우리 아이에서 먼저 넣어 주세요')}
+      <div class="sub" id="kct-h">돌봄 종류</div><div role="radiogroup" aria-labelledby="kct-h">${KC16K.map(k => radioRow(s.k === k[0], 'kckind', k[0], `<span>${k[1]}<small class="mut">${k[2]}</small></span>`)).join('')}</div>
+      <div class="sub" id="kcd-h">날</div><div class="secs wrap" role="group" aria-labelledby="kcd-h">${[0, 1, 2, 3, 4, 5].map(k => ch2t(s.day === k, 'kcday', k, k ? dW28(d22(k)) : `오늘 ${dW28(d22(0))}`)).join('')}</div>
+      <div class="sub" id="kcs-h">시작 시간</div><div class="secs wrap" role="group" aria-labelledby="kcs-h" ${bad16(s.err, /시간/, 'kc-err')}>${ki[3].map(t => ch2t(s.t === t, 'kctime', t, `<span class="num">${t}</span>`, `aria-label="${t}"`)).join('')}</div>
+      <div class="sub" id="kch-h">얼마나</div><div class="secs wrap" role="group" aria-labelledby="kch-h">${KC16H.map(h => ch2t(s.h === h, 'kchour', h, `<span class="num">${h}</span>시간`, `aria-label="${h}시간"`)).join('')}</div>
+      <div class="sub" id="kcc-h">돌봄 선생님</div><div role="radiogroup" aria-labelledby="kcc-h" ${bad16(s.err, /선생님/, 'kc-err')}>${T.map(t => radioRow(s.tch === t.x, 'kctch', t.x, `<span>${t.n} 선생님 · ★ <span class="num">${t.star.toFixed(1)}</span><small class="mut">경력 <span class="num">${t.yr}</span>년 · ${t.d} · 시간당 ${wn10(t.w)}</small></span>`)).join('')}</div>
+      <div class="sub" id="kcp-h">결제수단 · 돌봄이 끝나면 결제</div><div role="radiogroup" aria-labelledby="kcp-h">${PM.map(([id, n, d]) => radioRow(s.pm === id, 'kcpm', id, `<span>${n}<small class="mut">${d}</small></span>`)).join('')}</div>
+      ${tc ? `<dl class="kv"><dt>시간당</dt><dd>${wn10(tc.w)}</dd><dt>돌봄 시간</dt><dd><span class="num">${s.h}</span>시간</dd><dt>예상 요금</dt><dd>${wn10(tc.w * s.h)}</dd></dl>` : ''}
+      ${err16('kc-err', s.err)}
+      <button class="btn" data-a="kcreq" style="margin-top:12px">돌봄 신청하기</button>`}
+      <div class="sub">우리 아이 <span class="mut">(최대 <span class="num">3</span>명)</span></div>
+      ${K.map(c => `<div class="ln-it"><div><b>${esc(c.n)}</b><small><span class="num">${c.age}</span>살${c.note ? ` · ${esc(c.note)}` : ' · 주의할 점 없음'}</small></div><button class="btn y sh-del" data-a="kcdel" data-v="${c.id}" aria-label="${esc(c.n)} 빼기">빼기</button></div>`).join('')}
+      ${K.length < 3 ? `<div class="ud-f"><label for="kcn">아이 이름</label><input id="kcn" data-live="kcn" maxlength="6" autocomplete="off" placeholder="예: 서우" value="${esc(s.kn)}" ${bad16(s.kerr, /이름/, 'kc-kerr')}></div>
+      <div class="sub" id="kca-h">나이</div><div class="secs wrap" role="group" aria-labelledby="kca-h">${KC16A.map(a => ch2t(s.ka === a, 'kcage', a, `<span class="num">${a}</span>살`, `aria-label="${a}살"`)).join('')}</div>
+      <div class="ud-f"><label for="kcno">선생님이 알아야 할 점 (선택)</label><input id="kcno" data-live="kcno" maxlength="30" autocomplete="off" placeholder="예: 우유 알레르기, 낮잠 1시간" value="${esc(s.kno)}"></div>
+      ${err16('kc-kerr', s.kerr)}<div class="cfb"><button class="btn y" data-a="kcadd">아이 넣기</button></div>` : ''}
+      <div class="sub">지난 돌봄</div>${past.length ? past.slice(0, 4).map(kcRow).join('') : emptyBox('아직 돌봄을 신청한 적이 없어요', '하원 시간에 못 갈 때 불러 보세요')}
+      ${mrow('svc', 'tuition', 'book', '학원비 결제', '돌봄 뒤 학원에 가는 날엔')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 선생님·요금은 예시예요 · 하루 전까지 무료 취소, 그 뒤엔 요금의 절반</p>
+      ${aiCtx('aiask', '하원 시간에 못 가', '아이 돌봄 AI 요약')}`; },
+  /* 아이 돌봄 2: 보낼 예정 / 선생님 확인 중 / 확정 / 돌봄 중 / 끝(돌봄 일지·결제·평가) / 취소 */
+  kcd: () => { const b = kcOf(st.s16c.id) || kcAct() || st.kc16t.l[0];
+    if (!b) return `${shHd('돌봄 진행', 'kidcare')}${emptyArt('done', '진행 중인 돌봄이 없어요', '날과 선생님을 골라 신청해 보세요', 'kcgo', null, '아이 돌봄으로')}`;
+    const T = kcT(b.tch), n = kcKN(b.kid), c = kcKid(b.kid), cf = kcCxFee(b);
+    return `${shHd(`${esc(n)} · ${kcK(b.k)[1]}`, 'kidcare')}
+      ${offBan27('연결이 없어 돌봄 소식이 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${dW28(b.day)} <span class="num">${b.t}</span> · <span class="num">${b.h}</span>시간</small><b>${b.st === 'done' ? `${wn10(b.fee)} 결제됐어요` : b.st === 'on' ? `${T.n} 선생님과 함께 있어요` : b.st === 'cx' ? '돌봄을 취소했어요' : kcStT(b)}</b><span class="mut">${kcK(b.k)[2]}${c && c.note ? ` · ${esc(c.note)}` : ''}</span></div>
+      ${b.st === 'q' ? qb2t('연결되면 돌봄 신청을 보내요') : b.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>돌봄을 취소했어요</b><small>${b.qx ? '보내기 전에 보낼 예정에서 뺐어요' : b.cxf ? `하루 안에 취소해서 ${won(b.cxf)}이 결제됐어요` : '수수료 없이 취소했어요'}</small></span></div>` : tl2t(['신청', '선생님 수락', '돌봄', '끝'], kcStep(b), b.st === 'done', '아이 돌봄 단계')}
+      <div class="drv"><span class="av2">${ic('kid16', 24)}</span><div><b>${T.n} 선생님</b><small>신원·건강 확인 (예시) · ★ <span class="num">${T.star.toFixed(1)}</span> · 경력 <span class="num">${T.yr}</span>년</small></div></div>
+      ${b.st === 'ask' ? `<div class="proc" role="status"><span class="spin" aria-hidden="true"></span><b>${T.n} 선생님이 확인하고 있어요</b><span class="mut">보통 10분 안에 답해요</span></div>` : ''}
+      ${b.st === 'ok' ? `<div class="vl-cert" role="group" aria-label="돌봄 확정"><small class="mut">확정됐어요</small><b>${dW28(b.day)} <span class="num">${b.t}</span></b><span>${b.k === 'pick' ? `선생님이 원·학교에 ${esc(n)}${__jo(n, '을(를)')} 데리러 가요 · 원에 미리 알려 주세요` : b.k === 'drop' ? '선생님이 집으로 와요 · 준비물을 현관에 두세요' : '선생님이 집으로 와요'}</span></div>` : ''}
+      ${b.st === 'on' ? `<div class="ud-pay" role="status">${ic('kid16', 18, 2.2)}<span><b>${esc(n)}${__jo(n, '와(과)')} 잘 만났어요</b><small>${T.n} 선생님이 사진과 소식을 보내요 · 끝나는 시간 <span class="num">${hm12(kcAt(b) + b.h * 3600000)}</span></small></span></div>` : ''}
+      ${b.st === 'done' ? `<div class="sub">돌봄 일지</div><dl class="kv">${(KC16L[b.k] || []).map(t => `<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl>
+        <dl class="kv"><dt>돌봄 시간</dt><dd><span class="num">${b.h}</span>시간</dd><dt>요금</dt><dd>${wn10(b.fee)}</dd><dt>결제수단</dt><dd>${pmName(b.pm)}</dd></dl>
+        <div class="sub" id="kcst-h">선생님은 어떠셨나요?</div><div class="secs wrap" role="radiogroup" aria-labelledby="kcst-h">${[1, 2, 3, 4, 5].map(k => `<button class="${b.star === k ? 'on' : ''}" role="radio" aria-checked="${b.star === k}" aria-label="${k}점" data-a="kcstar" data-v="${k}">${'★'.repeat(k)}</button>`).join('')}</div>
+        <button class="btn" data-a="kcagain" data-v="${b.id}" style="margin-top:12px">같은 선생님으로 다시 신청</button>` : ''}
+      ${/^(ok|on)$/.test(b.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="kcmsg">선생님께 메시지</button>${b.st === 'ok' ? `<button class="btn y" data-a="kccx" data-v="${b.id}">${cf ? `취소 (${won(cf)})` : '무료 취소'}</button>` : ''}</div>` : ''}
+      ${/^(q|ask)$/.test(b.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="kccx" data-v="${b.id}">${b.st === 'q' ? '보내지 않기' : '신청 취소'}</button></div>` : ''}
+      ${b.st === 'cx' ? `<div class="cfb" style="margin-top:12px"><button class="btn" data-a="kcgo">아이 돌봄</button></div>` : ''}`; }
+});
+Object.assign(WFN, { tmw: tmWCard, wrw: wyWCard, kcw: kcWCard });
+// 10종16차: 입력 칸 (다시 그리지 않고 값·오류만 바꿈 — 입력 중 포커스 유지)
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.live; if (!k || !/^(tmmemo|wrn|wrs|kcn|kcno)$/.test(k)) return; const v = e.target.value;
+  const clr = id => { const m = $('#' + id); if (m) m.remove(); document.querySelectorAll(`[aria-describedby="${id}"]`).forEach(el => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }); };
+  if (k === 'tmmemo') { st.s16a.memo = v.slice(0, 60); return; }
+  if (k === 'wrn') { st.s16b.n = v.slice(0, 20); if (st.s16b.aerr) { st.s16b.aerr = ''; clr('wr-aerr'); } return; }
+  if (k === 'wrs') { st.s16b.shop = v.slice(0, 20); return; }
+  if (k === 'kcn') { st.s16c.kn = v.slice(0, 6); if (st.s16c.kerr) { st.s16c.kerr = ''; clr('kc-kerr'); } return; }
+  st.s16c.kno = v.slice(0, 30); });
+
+/* ---------- 10종16차: 동작 ---------- */
+const tmRxCode = () => `${String(new Date().getFullYear()).slice(2)}${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+Object.assign(ACT, {
+  tmgo: v => { v = v == null ? '' : String(v);
+    if (tmOf(v)) return openSh('tmd', () => { st.s16a.id = v; st.s16a.perr = ''; });
+    if (v === 'd' && tmAct()) return openSh('tmd', () => { st.s16a.id = tmAct().id; st.s16a.perr = ''; });
+    openSh('telemed', () => { st.s16a.err = ''; }); },
+  tmsy: v => { const n = TM16S[+v]; if (!n) return; const s = st.s16a; s.sy = s.sy.includes(n) ? s.sy.filter(x => x !== n) : [...s.sy, n]; if (/불편한/.test(s.err)) s.err = ''; },
+  tmc: v => { const c = TM16C.find(x => x.x === v); if (!c) return; const s = st.s16a; s.c = v; if (!c.seen && s.m === 'call') s.m = 'video'; if (/의원을|영상 진료/.test(s.err)) s.err = ''; },
+  tmm: v => { if (!TM16M.some(m => m[0] === v)) return; const s = st.s16a; if (v === 'call' && s.c && !tmC(s.c).seen) { s.err = '이 의원은 처음이라 영상 진료만 돼요. 영상 진료를 골라 주세요.'; say(s.err); return; } s.m = v; if (/영상 진료/.test(s.err)) s.err = ''; },
+  tmpm: v => { if (PM.some(p => p[0] === v)) st.s16a.pm = v; },
+  tmreq: () => { const s = st.s16a; let er = '';
+    if (tmAct()) er = '진행 중인 진료가 있어요. 끝나거나 취소한 뒤 다시 접수해 주세요.';
+    else if (!s.sy.length) er = '불편한 곳을 하나 이상 골라 주세요.';
+    else if (!s.c) er = '진료받을 의원을 골라 주세요.';
+    else if (s.m === 'call' && !tmC(s.c).seen) er = '이 의원은 처음이라 영상 진료만 돼요. 영상 진료를 골라 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const C = tmC(s.c);
+    ask('진료를 접수할까요?', `${esc(nm6t(C.n))} · ${tmMN(s.m)}<br>${s.sy.join('·')} · 앞에 ${C.wait}명<br>진료비 ${won(C.fee)}은 진료가 끝나면 ${pmName(s.pm)}로 결제돼요`, '접수하기', () => {
+      st.tm16t.pm = s.pm;
+      const y = { id: id5t('T'), c: C.x, sy: s.sy.slice(), memo: s.memo.trim(), m: s.m, st: 'wait', d: today(), ts: Date.now(), n: C.wait, rx: null, code: '', ph: null, fee: C.fee, pm: s.pm, star: 0 };
+      st.tm16t.l.unshift(y); st.tm16t.l = st.tm16t.l.slice(0, 20); Object.assign(s, { id: y.id, sy: [], memo: '', ph: null, perr: '' }); st.sheet = 'tmd';
+      if (off27()) { y.st = 'q'; q27('tmreq16t', { id: y.id }, `비대면 진료 접수 · ${nm6t(C.n)}`); return; }
+      toast(`접수했어요 · 앞에 ${y.n}명`); rtNoti('비대면 진료', `${nm6t(C.n)} 접수 · 앞에 ${y.n}명 · 차례가 되면 알려 드려요`, `do:tmgo:${y.id}`); }, 'telemed'); },
+  tmroom: () => { const y = tmOf(st.s16a.id) || tmAct(); if (!y || y.st !== 'call') return; if (off27()) { toast('연결이 없어 진료실에 들어갈 수 없어요 · 연결되면 다시 눌러 주세요'); return; } y.st = 'room'; y.ts = Date.now(); st.s16a.id = y.id; toast(`${tmC(y.c).doc} 원장님과 연결됐어요`); },
+  tmph: v => { if (TM16P.some(p => p[0] === v)) { st.s16a.ph = v; st.s16a.perr = ''; } },
+  tmsend: () => { const s = st.s16a, y = tmOf(s.id) || tmAct(); if (!y || y.st !== 'rx') return;
+    if (!s.ph) { s.perr = '처방전을 보낼 약국을 골라 주세요.'; say(s.perr); return; } s.perr = ''; y.ph = s.ph;
+    if (off27()) { y.st = 'pq'; q27('tmsend16t', { id: y.id }, `처방전 보내기 · ${tmPN(y.ph)}`); return; }
+    y.st = 'sent'; y.ts = Date.now(); toast(`${tmPN(y.ph)}${__jo(tmPN(y.ph), '(으)로')} 처방전을 보냈어요`); rtNoti('비대면 진료', `${tmPN(y.ph)}${__jo(tmPN(y.ph), '(으)로')} 처방전을 보냈어요 · 약이 준비되면 알려 드려요`, `do:tmgo:${y.id}`); },
+  tmgot: () => { const y = tmOf(st.s16a.id) || tmAct(); if (!y || y.st !== 'ready') return; y.st = 'done'; y.ts = Date.now(); toast('약을 받았어요 · 빨리 나으세요'); },
+  tmstar: v => { const y = tmOf(st.s16a.id), n = +v; if (!y || y.st !== 'done' || !(n >= 1 && n <= 5)) return; y.star = n; toast(`${n}점을 남겼어요 · 고마워요`); },
+  tmcx: v => { const y = tmOf(v) || tmAct(); if (!y || !/^(q|wait|call)$/.test(y.st)) return; const s0 = y.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '접수를 취소할까요?', `${esc(nm6t(tmC(y.c).n))}<br>${s0 === 'q' ? '아직 보내지 않은 접수예요.' : '진료 전이라 진료비는 나가지 않아요.'}`, s0 === 'q' ? '보내지 않기' : '접수 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'tmreq16t' && q.v.id === y.id)); y.qx = true; }
+      y.st = 'cx'; st.s16a.id = y.id; st.sheet = 'tmd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('접수를 취소했어요', () => { if (y.st === 'cx' && !tmAct()) { y.st = s0; toast('접수를 되돌렸어요'); } }); }, 'tmd'); },
+
+  wrgo: v => { v = v == null ? '' : String(v);
+    if (wyOf(v)) return openSh('wrd', () => Object.assign(st.s16b, { id: v, sy: null, how: null, err: '' }));
+    openSh('warranty', () => { st.s16b.aerr = ''; }); },
+  wrimp: v => { const h = WR16H.find(x => x.x === v); if (!h || st.wr16t.imp.includes(v)) return;
+    const y = { id: id5t('W'), n: h.n, shop: h.shop, buy: d22(-h.ago), price: h.price, mon: h.mon, ret: h.ret, src: 'hist', al: true, nt: false, fx: null };
+    st.wr16t.l.unshift(y); st.wr16t.imp.push(v);
+    undoToast(`${h.n}${__jo(h.n, '을(를)')} 보관함에 넣었어요`, () => { st.wr16t.l = st.wr16t.l.filter(x => x.id !== y.id); st.wr16t.imp = st.wr16t.imp.filter(x => x !== v); toast('되돌렸어요'); }); },
+  wrago: v => { const k = +v; if (WR16D.some(d => d[0] === k)) st.s16b.ago = k; },
+  wrmon: v => { const m = +v; if (WR16M.includes(m)) st.s16b.mon = m; },
+  wradd: () => { const s = st.s16b, n = s.n.trim(); let er = '';
+    if (!n) er = '물건 이름을 넣어 주세요.';
+    else if (st.wr16t.l.length >= 30) er = '보관함은 30개까지예요. 안 쓰는 보증서를 먼저 빼 주세요.';
+    if (er) { s.aerr = er; say(er); return; } s.aerr = '';
+    const y = { id: id5t('W'), n, shop: s.shop.trim(), buy: d22(-s.ago), price: 0, mon: s.mon, ret: 7, src: 'self', al: true, nt: false, fx: null };
+    st.wr16t.l.unshift(y); Object.assign(s, { n: '', shop: '' });
+    undoToast(`${n}${__jo(n, '을(를)')} 보관함에 넣었어요`, () => { st.wr16t.l = st.wr16t.l.filter(x => x.id !== y.id); toast('되돌렸어요'); }); },
+  wral: v => { const y = wyOf(v); if (!y) return; y.al = !y.al; toast(y.al ? '보증 끝나기 30일 전에 알려 드려요' : '보증 알림을 껐어요'); },
+  wrsy: v => { const n = WR16Y[+v]; if (!n) return; const s = st.s16b; s.sy = n; if (/증상/.test(s.err)) s.err = ''; },
+  wrhow: v => { if (WR16W.some(w => w[0] === v)) { st.s16b.how = v; if (/맡길/.test(st.s16b.err)) st.s16b.err = ''; } },
+  wrfix: () => { const s = st.s16b, y = wyOf(s.id); if (!y || wyFxOn(y)) return; let er = '';
+    if (!s.sy) er = '고장 증상을 골라 주세요.';
+    else if (!s.how) er = '어떻게 맡길지 골라 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const free = wyFree(y, s.sy), cost = free ? 0 : wyCost(y), w = WR16W.find(x => x[0] === s.how);
+    ask('수리를 접수할까요?', `${esc(y.n)} · ${s.sy}<br>${w[1]} · ${free ? '보증 안이라 무상' : `예상 ${won(cost)} (진단 뒤 확정)`}`, '접수하기', () => {
+      y.fx = { st: 'rcv', how: s.how, sy: s.sy, free, cost, d: today(), ts: Date.now(), code: `R-${String(Date.now()).slice(-5)}` }; Object.assign(s, { sy: null, how: null }); st.sheet = 'wrd';
+      if (off27()) { y.fx.st = 'q'; q27('wrfix16t', { id: y.id }, `수리 접수 · ${y.n}`); return; }
+      toast(`수리를 접수했어요 · ${y.fx.code}`); rtNoti('보증·수리', `${y.n} 수리 접수 · ${w[1]} · ${free ? '무상' : '유상'}`, `do:wrgo:${y.id}`); }, 'wrd'); },
+  wrfxcx: v => { const y = wyOf(v); if (!y || !y.fx || !/^(q|rcv)$/.test(y.fx.st)) return; const f = y.fx, s0 = f.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '수리 접수를 취소할까요?', `${esc(y.n)} · ${f.sy}`, s0 === 'q' ? '보내지 않기' : '접수 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'wrfix16t' && q.v.id === y.id)); f.qx = true; }
+      f.st = 'cx'; st.sheet = 'wrd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('수리 접수를 취소했어요', () => { if (f.st === 'cx' && y.fx === f) { f.st = s0; toast('접수를 되돌렸어요'); } }); }, 'wrd'); },
+  wrdel: v => { const y = wyOf(v); if (!y) return;
+    if (wyFxOn(y)) { toast('수리 중인 물건은 뺄 수 없어요'); return; }
+    ask(`${esc(y.n)}${__jo(y.n, '을(를)')} 뺄까요?`, '보증서와 수리 기록이 보관함에서 사라져요.', '빼기', () => { const i = st.wr16t.l.indexOf(y); st.wr16t.l = st.wr16t.l.filter(x => x.id !== v); const h = WR16H.find(x => x.n === y.n); if (h) st.wr16t.imp = st.wr16t.imp.filter(x => x !== h.x); st.sheet = 'warranty';
+      undoToast(`${y.n}${__jo(y.n, '을(를)')} 뺐어요`, () => { if (!wyOf(y.id)) { st.wr16t.l.splice(i, 0, y); if (h && !st.wr16t.imp.includes(h.x)) st.wr16t.imp.push(h.x); toast('되돌렸어요'); } }); }, 'wrd'); },
+
+  kcgo: v => { v = v == null ? '' : String(v);
+    if (kcOf(v)) return openSh('kcd', () => { st.s16c.id = v; });
+    if (v === 'd' && kcAct()) return openSh('kcd', () => { st.s16c.id = kcAct().id; });
+    openSh('kidcare', () => { const s = st.s16c; s.err = ''; s.kerr = ''; if (!s.kid || !kcKid(s.kid)) s.kid = st.kc16t.kids.length === 1 ? st.kc16t.kids[0].id : null; }); },
+  kckid: v => { if (kcKid(v)) { st.s16c.kid = v; if (/아이를/.test(st.s16c.err)) st.s16c.err = ''; } },
+  kckind: v => { const k = KC16K.find(x => x[0] === v); if (!k) return; const s = st.s16c; s.k = v; if (!k[3].includes(s.t)) s.t = k[3][1]; if (s.tch && !kcT(s.tch).ok.includes(v)) s.tch = null; s.err = ''; },
+  kcday: v => { const k = +v; if (k >= 0 && k <= 5) { st.s16c.day = k; if (/시간/.test(st.s16c.err)) st.s16c.err = ''; } },
+  kctime: v => { if (kcK(st.s16c.k)[3].includes(v)) { st.s16c.t = v; if (/시간/.test(st.s16c.err)) st.s16c.err = ''; } },
+  kchour: v => { const h = +v; if (KC16H.includes(h)) st.s16c.h = h; },
+  kctch: v => { const t = KC16T.find(x => x.x === v); if (t && t.ok.includes(st.s16c.k)) { st.s16c.tch = v; if (/선생님/.test(st.s16c.err)) st.s16c.err = ''; } },
+  kcpm: v => { if (PM.some(p => p[0] === v)) st.s16c.pm = v; },
+  kcreq: () => { const s = st.s16c; let er = '';
+    const at = (() => { const [h, m] = s.t.split(':').map(Number); return d22(s.day) + (h * 60 + m) * 60000; })();
+    if (kcAct()) er = '진행 중인 돌봄이 있어요. 끝나거나 취소한 뒤 다시 신청해 주세요.';
+    else if (!s.kid || !kcKid(s.kid)) er = '돌봐 드릴 아이를 골라 주세요.';
+    else if (at - Date.now() < 3600000) er = '시작 1시간 전까지만 신청할 수 있어요. 다른 날이나 시간을 골라 주세요.';
+    else if (!s.tch || !kcT(s.tch).ok.includes(s.k)) er = '돌봄 선생님을 골라 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const T = kcT(s.tch), n = kcKN(s.kid), fee = T.w * s.h;
+    ask('돌봄을 신청할까요?', `${esc(n)} · ${kcK(s.k)[1]} · ${dW28(d22(s.day))} ${s.t} · ${s.h}시간<br>${T.n} 선생님 · ${won(fee)} (끝나면 ${pmName(s.pm)}로 결제)`, '신청하기', () => {
+      st.kc16t.pm = s.pm;
+      const b = { id: id5t('B'), kid: s.kid, k: s.k, day: d22(s.day), t: s.t, h: s.h, tch: s.tch, fee, pm: s.pm, st: 'ask', d: today(), ts: Date.now(), star: 0, cxf: 0 };
+      st.kc16t.l.unshift(b); st.kc16t.l = st.kc16t.l.slice(0, 20); s.id = b.id; st.sheet = 'kcd';
+      if (off27()) { b.st = 'q'; q27('kcreq16t', { id: b.id }, `아이 돌봄 신청 · ${n} ${s.t}`); return; }
+      toast(`${T.n} 선생님께 신청했어요`); rtNoti('아이 돌봄', `${n} ${kcK(b.k)[1]} 신청 · ${T.n} 선생님이 확인하고 있어요`, `do:kcgo:${b.id}`); }, 'kidcare'); },
+  kccx: v => { const b = kcOf(v) || kcAct(); if (!b || !/^(q|ask|ok)$/.test(b.st)) return; const s0 = b.st, fee = kcCxFee(b);
+    ask(s0 === 'q' ? '보내지 않을까요?' : '돌봄을 취소할까요?', `${esc(kcKN(b.kid))} · ${dW28(b.day)} ${b.t}<br>${s0 === 'q' ? '아직 보내지 않은 신청이에요.' : fee ? `시작까지 하루가 안 남아 요금의 절반 ${won(fee)}이 결제돼요.` : '하루 전이라 수수료가 없어요.'}`, s0 === 'q' ? '보내지 않기' : fee ? `${won(fee)} 내고 취소` : '무료 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'kcreq16t' && q.v.id === b.id)); b.qx = true; }
+      b.st = 'cx'; b.cxf = fee; st.s16c.id = b.id; st.sheet = 'kcd';
+      if (s0 === 'q' || fee) { toast(fee ? `취소했어요 · ${won(fee)} 결제` : '보내지 않았어요'); return; }
+      undoToast('돌봄을 취소했어요', () => { if (b.st === 'cx' && !kcAct()) { b.st = s0; toast('돌봄을 되돌렸어요'); } }); }, 'kcd'); },
+  kcmsg: () => { toast('데모: 선생님과 안심 번호로 메시지를 주고받아요'); },
+  kcstar: v => { const b = kcOf(st.s16c.id), n = +v; if (!b || b.st !== 'done' || !(n >= 1 && n <= 5)) return; b.star = n; toast(`${n}점을 남겼어요 · 고마워요`); },
+  kcagain: v => { const b = kcOf(v); if (!b) return; openSh('kidcare', () => Object.assign(st.s16c, { kid: kcKid(b.kid) ? b.kid : null, k: b.k, t: b.t, h: b.h, tch: b.tch, day: 1, err: '' })); },
+  kcage: v => { const a = +v; if (KC16A.includes(a)) st.s16c.ka = a; },
+  kcadd: () => { const s = st.s16c, K = st.kc16t.kids, n = s.kn.trim(); let er = '';
+    if (K.length >= 3) er = '아이는 3명까지 넣을 수 있어요.';
+    else if (!n) er = '아이 이름을 넣어 주세요.';
+    else if (K.some(c => c.n === n)) er = '이미 있는 이름이에요. 다른 이름을 넣어 주세요.';
+    if (er) { s.kerr = er; say(er); return; } s.kerr = '';
+    const c = { id: id5t('K'), n, age: s.ka, note: s.kno.trim() }; K.push(c); if (!s.kid) s.kid = c.id; Object.assign(s, { kn: '', kno: '' });
+    undoToast(`${n}${__jo(n, '을(를)')} 넣었어요`, () => { st.kc16t.kids = st.kc16t.kids.filter(x => x.id !== c.id); if (s.kid === c.id) s.kid = null; toast('되돌렸어요'); }); },
+  kcdel: v => { const K = st.kc16t.kids, c = K.find(x => x.id === v); if (!c) return;
+    if (kcAct() && kcAct().kid === v) { toast('돌봄이 진행 중인 아이는 뺄 수 없어요'); return; }
+    ask(`${esc(c.n)}${__jo(c.n, '을(를)')} 뺄까요?`, '지난 돌봄 기록은 남아요.', '빼기', () => { const i = K.indexOf(c); st.kc16t.kids = K.filter(x => x.id !== v); if (st.s16c.kid === v) st.s16c.kid = null; st.sheet = 'kidcare';
+      undoToast(`${c.n}${__jo(c.n, '을(를)')} 뺐어요`, () => { if (!kcKid(c.id)) { st.kc16t.kids.splice(i, 0, c); toast('되돌렸어요'); } }); }, 'kidcare'); }
+});
+// 10종16차: 진료 대기 줄기 · 진료 끝 → 처방전 · 약 준비 (데모 이벤트와 시간 흐름이 함께 씀)
+function tmNext(y) { const C = tmC(y.c), now = Date.now();
+  if (y.st === 'wait') { if (y.n > 1) { y.n -= 1; y.ts = now; if (y.n === 1) rtNoti('비대면 진료', `${nm6t(C.n)} · 다음이 내 차례예요 · 준비해 주세요`, `do:tmgo:${y.id}`); return true; } y.n = 0; y.st = 'call'; y.ts = now; rtNoti('비대면 진료', `${nm6t(C.n)} · 내 차례예요 · 진료실에 들어가 주세요`, `do:tmgo:${y.id}`); return true; }
+  if (y.st === 'call') { y.st = 'room'; y.ts = now; rtNoti('비대면 진료', `${C.doc} 원장님과 연결됐어요`, `do:tmgo:${y.id}`); return true; }
+  if (y.st === 'room') { y.st = 'rx'; y.ts = now; y.rx = TM16R[y.c] || TM16R.C1; y.code = tmRxCode(); rtNoti('비대면 진료', `진료 끝 · 진료비 ${won(y.fee)} ${pmName(y.pm)}로 결제 · 처방전을 보낼 약국을 골라 주세요`, `do:tmgo:${y.id}`); return true; }
+  if (y.st === 'sent') { y.st = 'ready'; y.ts = now; rtNoti('비대면 진료', `${tmPN(y.ph)}에 약이 준비됐어요 · 처방전 번호 ${y.code}`, `do:tmgo:${y.id}`); return true; }
+  return false; }
+// 10종16차: 수리 받음 → 수리 중 → 끝 · 보증 끝나기 30일 전 알림
+function wyNext(y) { const f = wyFxOn(y); if (!f || f.st === 'q') return false; const now = Date.now();
+  if (f.st === 'rcv') { f.st = 'fix'; f.ts = now; rtNoti('보증·수리', `${y.n} · ${f.how === 'parcel' ? '센터에 도착해' : f.how === 'visit' ? '기사님이 살펴보고' : '진단을 마치고'} 수리를 시작했어요`, `do:wrgo:${y.id}`); return true; }
+  if (f.st === 'fix') { f.st = 'done'; f.ts = now; f.d = today(); rtNoti('보증·수리', `${y.n} 수리 끝 · ${f.free ? '무상' : `${won(f.cost)} 결제`} · ${f.how === 'parcel' ? '택배로 돌려보내요' : f.how === 'visit' ? '집에서 바로 확인하세요' : '센터에서 찾아가세요'}`, `do:wrgo:${y.id}`); return true; }
+  return false; }
+function wyWarn(force) { const y = wySort().find(x => x.al && !x.nt && !wyFxOn(x) && wyLeft(x) >= 0 && wyLeft(x) <= 30); if (!y) return false; y.nt = true;
+  rtNoti('보증·수리', `${y.n} 보증이 ${wyLeft(y)}일 남았어요 · 고장 난 곳이 있으면 무상 수리를 받아요`, `do:wrgo:${y.id}`); return true; }
+// 10종16차: 돌봄 — 선생님 수락 → 시작 시간 되면 돌봄 중 → 끝·결제·일지
+function kcNext(b, force) { const T = kcT(b.tch), n = kcKN(b.kid), now = Date.now();
+  if (b.st === 'ask') { b.st = 'ok'; b.ts = now; rtNoti('아이 돌봄', `${T.n} 선생님이 수락했어요 · ${md22(b.day)} ${b.t} ${n} ${kcK(b.k)[1]}`, `do:kcgo:${b.id}`); return true; }
+  if (b.st === 'ok' && (force || now >= kcAt(b))) { b.st = 'on'; b.ts = now; rtNoti('아이 돌봄', `${T.n} 선생님이 ${n}${__jo(n, '와(과)')} 만났어요 · 사진 1장`, `do:kcgo:${b.id}`); return true; }
+  if (b.st === 'on') { b.st = 'done'; b.ts = now; rtNoti('아이 돌봄', `돌봄 끝 · ${n} 돌봄 일지가 왔어요 · ${won(b.fee)} ${pmName(b.pm)}로 결제`, `do:kcgo:${b.id}`); return true; }
+  return false; }
+Object.entries({ tmgo: 'telemed', wrgo: 'warranty', kcgo: 'kidcare' }).forEach(([a, id]) => { const f = ACT[a]; ACT[a] = (...x) => { useSv(id); return f(...x); }; });
+// 10종16차: 오프라인 대기열 — 연결되면 보냄 (21차 rtFlush 가 RTQ0[a](v) 로 부름)
+RTQ0.tmreq16t = v => { const y = tmOf(v.id); if (!y || y.st !== 'q') return; y.st = 'wait'; y.ts = Date.now(); rtNoti('비대면 진료', `접수를 보냈어요 · ${nm6t(tmC(y.c).n)} 앞에 ${y.n}명`, `do:tmgo:${y.id}`); };
+RTQ0.tmsend16t = v => { const y = tmOf(v.id); if (!y || y.st !== 'pq') return; y.st = 'sent'; y.ts = Date.now(); rtNoti('비대면 진료', `${tmPN(y.ph)}${__jo(tmPN(y.ph), '(으)로')} 처방전을 보냈어요`, `do:tmgo:${y.id}`); };
+RTQ0.wrfix16t = v => { const y = wyOf(v.id); if (!y || !y.fx || y.fx.st !== 'q') return; y.fx.st = 'rcv'; y.fx.ts = Date.now(); rtNoti('보증·수리', `${y.n} 수리 접수를 보냈어요 · ${y.fx.code}`, `do:wrgo:${y.id}`); };
+RTQ0.kcreq16t = v => { const b = kcOf(v.id); if (!b || b.st !== 'q') return; b.st = 'ask'; b.ts = Date.now(); rtNoti('아이 돌봄', `돌봄 신청을 보냈어요 · ${kcT(b.tch).n} 선생님이 확인하고 있어요`, `do:kcgo:${b.id}`); };
+// 10종16차: 대기열에서 '취소'한 항목은 보낼 예정 표시도 치움
+rtEvery(() => { const q = st.rt.q, inq = (a, id) => q.some(y => y.a === a && y.v.id === id); let ch = false;
+  st.tm16t.l.forEach(y => { if (y.st === 'q' && !inq('tmreq16t', y.id)) { y.st = 'cx'; y.qx = true; ch = true; } if (y.st === 'pq' && !inq('tmsend16t', y.id)) { y.st = 'rx'; ch = true; } });
+  st.wr16t.l.forEach(y => { if (y.fx && y.fx.st === 'q' && !inq('wrfix16t', y.id)) { y.fx.st = 'cx'; y.fx.qx = true; ch = true; } });
+  st.kc16t.l.forEach(b => { if (b.st === 'q' && !inq('kcreq16t', b.id)) { b.st = 'cx'; b.qx = true; ch = true; } });
+  if (ch) { sv16t(); rtSoft(); } }, 1000);
+// 10종16차: 실시간 — 진료: 8초마다 대기 줄고 · 진료 20초 뒤 처방전 · 약 20초 뒤 준비 / 수리: 20초 뒤 수리 중 · 25초 뒤 끝 · 보증 30일 전 알림 / 돌봄: 10초 뒤 수락 · 시작 시간에 돌봄 중
+rtEvery(() => { let ch = false; const now = Date.now();
+  const y = tmAct(); if (y && /^(wait|room|sent)$/.test(y.st) && now - (y.ts || 0) > ({ wait: 8000, room: 20000, sent: 20000 })[y.st]) ch = tmNext(y) || ch;
+  st.wr16t.l.forEach(x => { const f = wyFxOn(x); if (f && f.st !== 'q' && now - (f.ts || 0) > (f.st === 'rcv' ? 20000 : 25000)) ch = wyNext(x) || ch; });
+  if (wyWarn()) ch = true;
+  const b = kcAct(); if (b && ((b.st === 'ask' && now - (b.ts || 0) > 10000) || (b.st === 'ok' && now >= kcAt(b)))) ch = kcNext(b) || ch;
+  if (ch) { sv16t(); if (/^(telemed|tmd|warranty|wrd|kidcare|kcd)$/.test(st.sheet)) rtSoft(); } }, 5000);
+// 10종16차: 실시간 데모 이벤트 3개 (진료 다음 단계 · 수리 진행/보증 알림 · 돌봄 다음 단계)
+Object.assign(RTEV, { tm16t: ['비대면 진료 진행', 'steth'], wr16t: ['수리 진행·보증 알림', 'wr16'], kc16t: ['아이 돌봄 진행', 'kid16'] });
+Object.assign(RTES, { tm16t: () => { const y = tmAct(); return !y || /^(q|pq|rx|ready)$/.test(y.st) ? '진행할 진료 단계가 없어요' : ({ wait: '대기 순번이 줄어요', call: '진료실에 연결돼요', room: '진료가 끝나고 처방전이 와요', sent: '약이 준비돼요' })[y.st]; },
+  wr16t: () => { const y = st.wr16t.l.find(x => wyFxOn(x) && x.fx.st !== 'q'); return y ? (y.fx.st === 'rcv' ? '수리를 시작해요' : '수리가 끝나요') : st.wr16t.l.some(x => x.al && !x.nt && !wyFxOn(x) && wyLeft(x) >= 0 && wyLeft(x) <= 30) ? '보증 끝나기 전 알림이 와요' : '알릴 게 없어요'; },
+  kc16t: () => { const b = kcAct(); return !b || b.st === 'q' ? '진행 중인 돌봄이 없어요' : ({ ask: '선생님이 수락해요', ok: '선생님이 아이를 만나요', on: '돌봄이 끝나고 일지가 와요' })[b.st]; } });
+{ const e0 = rtEmit; rtEmit = function (t, auto) {
+  if (t === 'tm16t') { const y = tmAct(); if (!y || !/^(wait|call|room|sent)$/.test(y.st)) { if (!auto) toast('진행할 진료 단계가 없어요'); return; } if (y.st === 'wait') y.n = 1; tmNext(y); sv16t(); if (/^(telemed|tmd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'wr16t') { const y = st.wr16t.l.find(x => wyFxOn(x) && x.fx.st !== 'q'); if (!(y ? wyNext(y) : wyWarn(true)) && !auto) toast('알릴 게 없어요'); sv16t(); if (/^(warranty|wrd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'kc16t') { const b = kcAct(); if (!b || b.st === 'q') { if (!auto) toast('진행 중인 돌봄이 없어요'); return; } kcNext(b, true); sv16t(); if (/^(kidcare|kcd)$/.test(st.sheet)) rtSoft(); return; }
+  return e0(t, auto); }; }
+Object.keys(K16T).forEach(k => { if (sv16tc[k] == null && localStorage.getItem(K16T[k]) == null) sv16tc[k] = JSON.stringify(st[k + '16t']); });
+// 10종16차: 기존 화면에서 들어가는 길 — 약국 찾기 → 비대면 진료 / 택배 보내기 → 보증서(반품·수리) / 학원비 결제 → 아이 돌봄
+{ const f0 = SHEETS.pharm; if (f0) SHEETS.pharm = () => f0() + mrow('tmgo', null, 'steth', '비대면 진료', '병원 갈 틈이 없으면 · 처방전을 이 약국으로'); }
+{ const f0 = SHEETS.ship; if (f0) SHEETS.ship = () => f0() + mrow('wrgo', null, 'wr16', '산 물건 보증서', '반품 기한·보증 기간 확인 · 고장 나면 수리 접수'); }
+{ const f0 = SHEETS.tuition; if (f0) SHEETS.tuition = () => f0() + mrow('kcgo', null, 'kid16', '아이 돌봄', '하원 시간에 못 갈 땐 · 돌봄 선생님'); }
+// 10종16차: 이어서 하기 · 자주 쓴 기능 / 바로가기로 연 것도 '최근 사용한 서비스'에
+Object.assign(USE, { telemed: ['비대면 진료', 'steth', 'tmgo'], warranty: ['산 물건 보증서', 'wr16', 'wrgo'], kidcare: ['아이 돌봄', 'kid16', 'kcgo'] });
+Object.assign(USF, { telemed: 'telemed', tmd: 'telemed', warranty: 'warranty', wrd: 'warranty', kidcare: 'kidcare', kcd: 'kidcare' });
+// 10종16차: 명령 팔레트 · 서비스 탭 '기능 전체'
+FEAT.splice(FEAT.findIndex(f => f.a === 'onb'), 0, ...[['생활·이동', '비대면 진료', '비대면 진료 원격 화상 영상 전화 진료 감기 처방전 약국 병원 아파', 'tmgo', null, 'steth'], ['생활·이동', '진료 진행 보기 · 비대면 진료', '대기 순번 진료실 처방전 약 준비', 'tmgo', 'd', 'steth'],
+  ['결제·납부', '산 물건 보증서', '보증서 보증 기간 영수증 무상 수리 고장 AS 반품 기한 가전', 'wrgo', null, 'wr16'],
+  ['생활·이동', '아이 돌봄', '아이 돌봄 하원 등원 시터 돌봄 선생님 맞벌이 육아', 'kcgo', null, 'kid16'], ['생활·이동', '돌봄 진행 보기 · 아이 돌봄', '선생님 수락 돌봄 일지', 'kcgo', 'd', 'kid16']].map(([g, n, k, a, v, i]) => ({ g, n, k, a, v, i })));
+// 10종16차: AI 예시 질문 · 답변
+AI_EX.push('병원 갈 시간이 없어', '산 지 1년 안 된 게 고장 났어', '하원 시간에 못 가');
+const aiTm = () => { const y = tmAct(), c = TM16C.slice().sort((a, b) => a.wait - b.wait)[0];
+  return { text: `${y ? `진행 중: ${nm6t(tmC(y.c).n)} · ${tmStT(y)}\n` : ''}비대면 진료는 집에서 영상·전화로 진료받는 거예요 (예시)\n• 지금 대기가 가장 짧은 곳: ${nm6t(c.n)} ${c.wait}명\n• 처음 가는 의원은 영상 진료만 · 다녀간 곳은 전화도 돼요\n• 처방전은 고른 약국으로 보내고 약은 직접 받아요\n• 숨쉬기 힘들거나 고열이 계속되면 바로 응급실·119`,
+    src: [y ? { t: '진료 진행', a: 'tmgo', v: y.id } : { t: '비대면 진료 접수', a: 'tmgo', v: null }, { t: '약국 찾기', a: 'svc', v: 'pharm' }], chips: ['하원 시간에 못 가'] }; };
+const aiWr = () => { const L = wySort(), soon = L.filter(y => !wyFxOn(y) && wyLeft(y) >= 0 && wyLeft(y) <= 30), on = L.filter(wyFxOn);
+  return { text: `보관 중 ${L.length}개${on.length ? ` · 수리 중 ${on.length}개` : ''}\n${soon.length ? `곧 끝나는 보증: ${soon.map(y => `${y.n} D-${wyLeft(y)}`).join(', ')}\n` : ''}• 보증 기간 안의 고장은 무상 수리 (떨어뜨려 부서진 건 유상)\n• 보증서가 없으면 결제 내역이 영수증을 대신해요\n• 센터에 가져가기·택배·기사 방문 중 골라 접수해요`,
+    src: [soon[0] ? { t: `${soon[0].n} 보증서`, a: 'wrgo', v: soon[0].id } : { t: '보증서 보관함', a: 'wrgo', v: null }, { t: '택배 보내기 · 반품', a: 'svc', v: 'ship' }], chips: ['병원 갈 시간이 없어'] }; };
+const aiKc = () => { const b = kcAct(), K = st.kc16t.kids;
+  return { text: `${b ? `진행 중: ${kcKN(b.kid)} · ${kcK(b.k)[1]} · ${kcStT(b)}\n` : ''}아이 돌봄 (예시)\n• 등원·하원·시간제 중 골라요 · 시간당 ${won(Math.min(...KC16T.map(t => t.w)))}부터\n• 선생님은 신원·건강 확인을 마쳤어요\n• 우리 아이: ${K.length ? K.map(c => `${c.n} ${c.age}살${c.note ? `(${c.note})` : ''}`).join(', ') : '아직 없음'}\n• 하루 전까지 무료 취소 · 끝나면 돌봄 일지가 와요`,
+    src: [b ? { t: '돌봄 진행', a: 'kcgo', v: b.id } : { t: '아이 돌봄 신청', a: 'kcgo', v: null }, { t: '학원비 결제', a: 'svc', v: 'tuition' }], chips: ['산 지 1년 안 된 게 고장 났어'] }; };
+/* ---------- 10종17차: 창구 번호표 · 생활용품 정기 배송 · 예방접종 (새 타일 3개 · 기존 시트·목록·칩·타임라인·증서 판 재사용, CSS 추가 없음) ---------- */
+// 10종17차: 아이콘 (번호표 · 다시 채우기 · 주사기) · 서비스 타일 · 알림 분류(번호표·예방접종=중요, 정기 배송=활동)
+Object.assign(I, { tk17: 'M4 3h16v18H4zM8 8h8M9 12h1M14 12h1M8 16h8', rf17: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4M9 12l2 2 4-4', vx17: 'M18 2l4 4M17 7l3-3M19 9l-8.5 8.5a2.1 2.1 0 0 1-3 0l-2-2a2.1 2.1 0 0 1 0-3L14 4M9 11l4 4M6 18l-4 4' });
+SV.push({ id: 'numtk', n: '창구 번호표', sec: '생활' }, { id: 'refill', n: '생활용품 정기 배송', sec: '쇼핑' }, { id: 'vax', n: '예방접종', sec: '건강' });
+Object.assign(SVI, { numtk: 'tk17', refill: 'rf17', vax: 'vx17' });
+NGRP.중요.push('창구 번호표', '예방접종'); NGRP.활동.push('정기 배송'); Object.assign(NIC, { '창구 번호표': 'tk17', '정기 배송': 'rf17', '예방접종': 'vx17' });
+// 10종17차: 기능마다 따로 저장 (allinone-t17-ticket · t17-refill · t17-vax) — 페르소나 데모 중엔 저장 안 함 · 데모 초기화 때 함께 지움
+const K17T = { nt: 'allinone-t17-ticket', rf: 'allinone-t17-refill', vx: 'allinone-t17-vax' };
+const ld17t = (k, d) => { try { const o = JSON.parse(localStorage.getItem(K17T[k]) || 'null');
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(d).forEach(x => { const v = o[x]; if (v === undefined) return; if (v === null || d[x] === null || (typeof v === typeof d[x] && Array.isArray(v) === Array.isArray(d[x]))) d[x] = v; }); } catch (_) {} return d; };
+const sv17tc = {};
+const sv17t = () => { if (noSave || st.pers) return; Object.keys(K17T).forEach(k => { const s = JSON.stringify(st[k + '17t']); if (sv17tc[k] === s) return; sv17tc[k] = s; lsSet(K17T[k], s); }); };
+{ const r0 = render; render = function () { r0(); sv17t(); }; }
+const err17 = (id, e) => e ? `<p class="fd-err" id="${id}" role="alert">${e}</p>` : '';
+const bad17 = (e, re, id) => e && re.test(e) ? `aria-invalid="true" aria-describedby="${id}"` : '';
+
+/* ---------- 10종17차: 창구 번호표 (곳 → 업무 → 대기 확인 → 원격 번호표 → 순번 줄어듦 → 곧 차례 알림 → 내 차례 → 창구 도착 / 지나감 / 미루기 · 취소) ---------- */
+// 곳·업무·대기는 모두 예시 — 한 사람 번호표는 하나만, 미루기는 한 번만(5명 뒤로), 내 차례가 되고 3분 안에 안 오면 지나가요
+const NT17P = [{ x: 'B1', n: '한결은행 성수역지점 (예시)', k: '은행', dist: '도보 6분', close: '16:00', w: [['dep', '예금·통장', 6, ['신분증', '통장 또는 카드']], ['loan', '대출 상담', 3, ['신분증', '재직·소득 서류']], ['card', '카드 발급·분실', 4, ['신분증']]] },
+  { x: 'G1', n: '성수1가 주민센터 (예시)', k: '주민센터', dist: '도보 9분', close: '18:00', w: [['cert', '증명서 발급', 2, ['신분증']], ['move', '전입 신고', 5, ['신분증', '임대차 계약서']], ['seal', '인감 증명', 3, ['신분증', '인감 도장']]] },
+  { x: 'P1', n: '성수2가 우체국 (예시)', k: '우체국', dist: '도보 4분', close: '18:00', w: [['parcel', '소포·등기 보내기', 8, ['보낼 물건', '받는 분 주소·전화']], ['fin', '우체국 예금', 0, ['신분증'], '오늘 금융 창구는 마감했어요']] }];
+st.nt17t = ld17t('nt', { l: [{ id: 'N0', p: 'G1', w: 'cert', no: '0212', n: 0, st: 'done', d: md22(d22(-12)), ts: d22(-12), ck: [0], late: 0 }], fav: 'B1' });
+st.s17a = { p: st.nt17t.fav, w: null, err: '', id: null };
+const ntP = x => NT17P.find(p => p.x === x) || NT17P[0];
+const ntW = (p, w) => ntP(p).w.find(z => z[0] === w) || ntP(p).w[0];
+const ntOf = id => st.nt17t.l.find(y => y.id === id);
+const ntAct = () => st.nt17t.l.find(y => /^(q|wait|near|call)$/.test(y.st));
+const ntStT = y => ({ q: '보낼 예정', wait: `앞에 ${y.n}명`, near: '곧 차례', call: '내 차례예요', done: '창구 다녀옴', miss: '차례 지나감', cx: '취소함' })[y.st] || '';
+const ntStep = y => ({ q: 0, wait: 1, near: 2, call: 3, done: 3 })[y.st] || 0;
+const ntNo = () => String(Math.floor(100 + Math.random() * 800)).padStart(4, '0');
+const ntRow = y => `<button class="mrow" data-a="ntgo" data-v="${y.id}"><i>${ic('tk17', 18)}</i><span>${esc(nm6t(ntP(y.p).n))}<small>${y.no ? `<span class="num">${y.no}</span>번 · ` : ''}${ntW(y.p, y.w)[1]} · <span class="num">${y.d}</span></small></span><em class="tag${/^(done|cx|miss)$/.test(y.st) ? ' ok' : ''}">${ntStT(y)}</em>${ic('chev', 16)}</button>`;
+const ntWCard = () => { const y = ntAct();
+  return `<div class="blk nt-card"><div class="sh"><b>창구 번호표</b><button data-a="ntgo" data-v="${y ? y.id : ''}">${y ? `${ntStT(y)} ›` : '받기 ›'}</button></div>
+  <button class="mrow" data-a="ntgo" data-v="${y ? y.id : ''}"><i>${ic('tk17', 18)}</i><span>${y ? `${esc(nm6t(ntP(y.p).n))}${y.no ? ` · <span class="num">${y.no}</span>번` : ''}` : '은행·주민센터 줄을 미리 서요'}<small>${y ? (y.st === 'call' ? '창구로 와 주세요' : y.st === 'q' ? '연결되면 번호표를 받아요' : `약 <span class="num">${y.n * 3}</span>분 · ${ntW(y.p, y.w)[1]}`) : `가서 기다리지 않게 · 지금 대기 가장 적은 곳 <span class="num">${Math.min(...NT17P.flatMap(p => p.w.filter(w => !w[4]).map(w => w[2])))}</span>명`}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종17차: 생활용품 정기 배송 (상품 → 수량·주기·첫 배송 → 신청 → 배송 이틀 전 알림 → 건너뛰기·당겨 받기·주기/수량 바꾸기·쉬기 → 상품 준비·배송 중·도착 → 해지) ---------- */
+// 상품·값은 모두 예시 — 한 번에 2만 원 이상이면 배송비 무료, 아니면 3,000원 · 쉬는 동안엔 결제되지 않아요
+const RF17I = [{ x: 'I1', n: '생수 2L × 12병', p: 6900 }, { x: 'I2', n: '3겹 화장지 30롤', p: 15900 }, { x: 'I3', n: '세탁 세제 2.5L', p: 12900 },
+  { x: 'I4', n: '주방 세제 1L', p: 4900 }, { x: 'I5', n: '쌀 10kg', p: 32900 }, { x: 'I6', n: '물티슈 100매 × 10', p: 11900 }];
+const RF17C = [1, 2, 4, 8];
+const RF17F = [[1, '내일'], [3, '3일 뒤'], [7, '다음 주']];
+const RF17Z = [2, 4];
+st.rf17t = ld17t('rf', { l: [{ id: 'R1', it: 'I1', q: 2, cyc: 2, next: d22(2), pm: 'card', st: 'on', pz: 0, dv: null, nt: false, h: [{ d: md22(d22(-12)), a: 13800 }, { d: md22(d22(-26)), a: 13800 }] },
+  { id: 'R2', it: 'I2', q: 1, cyc: 8, next: d22(19), pm: 'card', st: 'on', pz: 0, dv: null, nt: false, h: [{ d: md22(d22(-37)), a: 18900 }] }], pm: 'card' });
+st.s17b = { it: null, q: 1, cyc: 4, first: 1, pm: st.rf17t.pm, err: '', id: null, pz: 2 };
+const rfI = x => RF17I.find(i => i.x === x) || RF17I[0];
+const rfOf = id => st.rf17t.l.find(r => r.id === id);
+const rfLive = () => st.rf17t.l.filter(r => /^(on|pause|q)$/.test(r.st));
+const rfSub = r => rfI(r.it).p * r.q;
+const rfFee = r => rfSub(r) >= 20000 ? 0 : 3000;
+const rfAmt = r => rfSub(r) + rfFee(r);
+const rfMon = () => Math.round(rfLive().filter(r => r.st === 'on').reduce((a, r) => a + rfAmt(r) * 4.345 / r.cyc, 0) / 100) * 100;
+const rfLeft = r => dL5t(r.next);
+const rfStT = r => r.st === 'q' ? '보낼 예정' : r.st === 'stop' ? '해지함' : r.st === 'pause' ? `${md22(r.pz)}까지 쉼` : r.dv ? ({ prep: '상품 준비 중', ship: '배송 중' })[r.dv] : rfLeft(r) <= 0 ? '오늘 배송' : `D-${rfLeft(r)}`;
+const rfSort = () => st.rf17t.l.slice().sort((a, b) => (a.st === 'stop') - (b.st === 'stop') || (b.dv ? 1 : 0) - (a.dv ? 1 : 0) || (a.st === 'pause') - (b.st === 'pause') || a.next - b.next);
+const rfSoon = () => rfSort().find(r => r.st !== 'stop');
+const rfRow = r => `<button class="mrow" data-a="rfgo" data-v="${r.id}"><i>${ic('rf17', 18)}</i><span>${rfI(r.it).n} · <span class="num">${r.q}</span>개<small><span class="num">${r.cyc}</span>주마다 · ${wn10(rfAmt(r))}${r.st === 'on' && !r.dv ? ` · 다음 ${dW28(r.next)}` : ''}</small></span><em class="tag${r.st === 'stop' ? ' ok' : ''}">${rfStT(r)}</em>${ic('chev', 16)}</button>`;
+const rfWCard = () => { const r = rfSoon(), n = rfLive().length;
+  return `<div class="blk rf-card"><div class="sh"><b>생활용품 정기 배송</b><button data-a="rfgo" data-v="${r ? r.id : ''}">${r ? `${rfStT(r)} ›` : '신청 ›'}</button></div>
+  <button class="mrow" data-a="rfgo" data-v="${r ? r.id : ''}"><i>${ic('rf17', 18)}</i><span>${r ? `${rfI(r.it).n}` : '떨어지기 전에 알아서 와요'}<small>${r ? (r.dv ? `${rfStT(r)} · 오늘 도착 예정` : r.st === 'pause' ? '쉬는 동안엔 결제되지 않아요' : `${dW28(r.next)} 배송 · 받는 중 <span class="num">${n}</span>개`) : '생수·화장지·세제를 정해 둔 주기마다'}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종17차: 예방접종 (가족 → 맞을 때가 된 접종 · 무료 대상 확인 → 병원(남은 백신) → 날·시간 → 예약 → 접종 → 이상 반응 확인 → 접종 증명서 · 다음 접종) ---------- */
+// 병원·백신·값은 모두 예시 — 나이에 따라 무료(국가 지원) · 대상포진은 50세부터 · 병원에 백신이 없으면 고를 수 없어요
+const VX17V = [{ x: 'flu', n: '독감', min: 0, max: 120, fk: 13, fo: 65, p: 35000, nx: 365, cy: '해마다 10~12월' },
+  { x: 'pcv', n: '폐렴구균', min: 65, max: 120, fk: -1, fo: 65, p: 0, nx: 0, cy: '65세 이상 한 번' },
+  { x: 'zos', n: '대상포진', min: 50, max: 120, fk: -1, fo: 999, p: 160000, nx: 0, cy: '50세부터 한 번' },
+  { x: 'td', n: '파상풍 (Td)', min: 11, max: 120, fk: -1, fo: 999, p: 25000, nx: 3650, cy: '10년마다' },
+  { x: 'kid', n: 'DTaP 추가 접종', min: 4, max: 6, fk: 12, fo: 999, p: 0, nx: 0, cy: '4~6세 한 번' }];
+const VX17C = [{ x: 'V1', n: '성수 바른내과 (예시)', d: '도보 5분 · 내과', has: { flu: 12, pcv: 5, zos: 3, td: 4, kid: 0 } },
+  { x: 'V2', n: '서울숲 소아청소년과 (예시)', d: '도보 8분 · 소아과', has: { flu: 20, pcv: 0, zos: 0, td: 0, kid: 6 } },
+  { x: 'V3', n: '뚝섬 가정의학과 (예시)', d: '도보 11분 · 가정의학과', has: { flu: 0, pcv: 3, zos: 2, td: 2, kid: 2 } }];
+const VX17D = [[1, '내일'], [2, '모레'], [3, '사흘 뒤']];
+const VX17T = ['09:30', '11:00', '14:00', '16:30'];
+const VX17R = [['fine', '괜찮아요', ''], ['sore', '맞은 곳이 붓고 아파요', '찬 수건으로 식히면 2~3일 안에 나아져요'], ['fever', '열이 나요', '38도가 넘으면 병원에 연락하세요'], ['bad', '숨쉬기 힘들어요', '지금 바로 119에 연락하세요']];
+st.vx17t = ld17t('vx', { fam: [{ id: 'M', n: '나', age: 34 }, { id: 'P', n: '엄마', age: 67 }, { id: 'C', n: '하린', age: 6 }],
+  l: [{ id: 'X1', who: 'P', v: 'flu', cl: 'V1', day: d22(-400), t: '11:00', st: 'done', fee: 0, lot: 'FL-2511', rx: 'fine', ts: d22(-400) },
+    { id: 'X2', who: 'M', v: 'td', cl: 'V1', day: d22(-3000), t: '14:00', st: 'done', fee: 25000, lot: 'TD-0917', rx: 'fine', ts: d22(-3000) },
+    { id: 'X3', who: 'C', v: 'flu', cl: 'V2', day: d22(-30), t: '16:30', st: 'done', fee: 0, lot: 'FL-2611', rx: 'sore', ts: d22(-30) }] });
+st.s17c = { who: 'M', v: null, cl: null, day: 1, t: null, err: '', id: null, fn: '', fa: '', ferr: '' };
+const vxV = x => VX17V.find(v => v.x === x) || VX17V[0];
+const vxC = x => VX17C.find(c => c.x === x) || VX17C[0];
+const vxF = id => st.vx17t.fam.find(f => f.id === id);
+const vxFN = id => { const f = vxF(id); return f ? f.n : '가족'; };
+const vxOf = id => st.vx17t.l.find(y => y.id === id);
+const vxOk = (f, v) => f && f.age >= v.min && f.age <= v.max;
+const vxFree = (f, v) => v.p === 0 || f.age <= v.fk || f.age >= v.fo;
+const vxFee = (f, v) => vxFree(f, v) ? 0 : v.p;
+const vxLast = (who, v) => st.vx17t.l.filter(y => y.who === who && y.v === v && y.st === 'done').sort((a, b) => b.day - a.day)[0];
+const vxPend = (who, v) => st.vx17t.l.find(y => y.who === who && y.v === v && /^(q|rsv)$/.test(y.st));
+const vxNextAt = (who, v) => { const V = vxV(v), L = vxLast(who, v); return !L ? 0 : V.nx ? L.day + V.nx * 864e5 : Infinity; };
+const vxDue = () => st.vx17t.fam.flatMap(f => VX17V.filter(v => vxOk(f, v) && !vxPend(f.id, v.x) && vxNextAt(f.id, v.x) <= d22(30)).map(v => ({ f, v })));
+const vxAct = () => st.vx17t.l.filter(y => /^(q|rsv)$/.test(y.st)).sort((a, b) => a.day - b.day)[0];
+const vxAt = y => { const [h, m] = y.t.split(':').map(Number); return y.day + (h * 60 + m) * 60000; };
+const vxStT = y => ({ q: '보낼 예정', rsv: `예약 · ${md22(y.day)}`, done: y.rx ? '접종 끝' : '반응 확인 전', cx: '취소함' })[y.st] || '';
+const vxRow = y => `<button class="mrow" data-a="vxgo" data-v="${y.id}"><i>${ic('vx17', 18)}</i><span>${esc(vxFN(y.who))} · ${vxV(y.v).n}<small>${ymd16(y.day)} <span class="num">${y.t}</span> · ${esc(nm6t(vxC(y.cl).n))}</small></span><em class="tag${/^(done|cx)$/.test(y.st) && (y.st === 'cx' || y.rx) ? ' ok' : ''}">${vxStT(y)}</em>${ic('chev', 16)}</button>`;
+const vxWCard = () => { const y = vxAct(), D = vxDue();
+  return `<div class="blk vx-card"><div class="sh"><b>예방접종</b><button data-a="vxgo" data-v="${y ? y.id : ''}">${y ? `${vxStT(y)} ›` : D.length ? `맞을 때 ${D.length}개 ›` : '보기 ›'}</button></div>
+  <button class="mrow" data-a="vxgo" data-v="${y ? y.id : ''}"><i>${ic('vx17', 18)}</i><span>${y ? `${esc(vxFN(y.who))} · ${vxV(y.v).n}` : D.length ? `${esc(D[0].f.n)} · ${D[0].v.n}` : '가족 접종을 한곳에'}<small>${y ? `${dW28(y.day)} <span class="num">${y.t}</span> · ${esc(nm6t(vxC(y.cl).n))}` : D.length ? `${vxFree(D[0].f, D[0].v) ? '무료 대상' : wn10(D[0].v.p)} · ${D[0].v.cy}` : '맞을 때가 된 접종이 없어요'}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종17차: 시트 ---------- */
+Object.assign(SHT, { numtk: '창구 번호표', ntd: '내 번호표', refill: '생활용품 정기 배송', rfd: '정기 배송', vax: '예방접종', vxd: '접종 예약' });
+Object.assign(SHEETS, {
+  /* 번호표 1: 받은 번호표 · 곳 · 업무(대기·준비물) · 받기 · 지난 번호표 */
+  numtk: () => { const s = st.s17a, y = ntAct(), P = ntP(s.p), W = s.w ? P.w.find(w => w[0] === s.w) : null, past = st.nt17t.l.filter(z => /^(done|cx|miss)$/.test(z.st));
+    return `${shHd('창구 번호표')}
+      <div class="bhero"><small class="mut">은행·주민센터·우체국 번호표를 미리 받고, 차례가 가까워지면 출발해요 (예시)</small><b>${y ? `${y.no ? `${y.no}번 · ` : ''}${ntStT(y)}` : W ? `${W[1]} · 앞에 ${W[2]}명` : '어디에 가세요?'}</b><span class="mut">${y ? `${esc(nm6t(ntP(y.p).n))} · ${ntW(y.p, y.w)[1]}` : W ? `약 ${W[2] * 3}분 · ${P.dist} · ${P.close} 마감` : '곳과 업무를 고르면 지금 대기를 알려 드려요'}</span></div>
+      ${offBan27('연결이 없어요', '번호표는 보낼 예정에 담았다가 연결되면 받아요.')}
+      ${y ? `${tl2t(['번호표', '기다리기', '곧 차례', '창구'], ntStep(y), false, '번호표 단계')}${ntRow(y)}`
+      : `<div class="sub" id="ntp-h">갈 곳</div><div role="radiogroup" aria-labelledby="ntp-h">${NT17P.map(p => radioRow(s.p === p.x, 'ntp', p.x, `<span>${esc(nm6t(p.n))}<small class="mut">${p.k} · ${p.dist} · ${p.close} 마감</small></span>`)).join('')}</div>
+      <div class="sub" id="ntw-h">볼 일</div><div role="radiogroup" aria-labelledby="ntw-h" ${bad17(s.err, /볼 일|마감/, 'nt-err')}>${P.w.map(w => radioRow(s.w === w[0], 'ntw', w[0], `<span>${w[1]}<small class="mut">${w[4] ? w[4] : `대기 <span class="num">${w[2]}</span>명 · 약 <span class="num">${w[2] * 3}</span>분`}</small></span>`)).join('')}</div>
+      ${W && !W[4] ? `<dl class="kv"><dt>챙길 것</dt><dd>${W[3].join(' · ')}</dd><dt>내 차례가 되면</dt><dd>3분 안에 창구로</dd></dl>` : ''}
+      ${err17('nt-err', s.err)}
+      <button class="btn" data-a="ntreq" style="margin-top:12px">번호표 받기</button>`}
+      <div class="sub">지난 번호표</div>${past.length ? past.slice(0, 4).map(ntRow).join('') : emptyBox('아직 받은 번호표가 없어요', '한 번에 하나씩 받을 수 있어요')}
+      ${mrow('svc', 'doc', 'doc', '공공 서류', '창구 안 가고 앱에서 떼는 서류는 여기서')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 곳·대기 인원은 예시예요 · 미루기는 한 번만 · 차례가 지나면 다시 받아야 해요</p>
+      ${aiCtx('aiask', '은행 가서 줄 서기 싫어', '번호표 AI 요약')}`; },
+  /* 번호표 2: 보낼 예정 / 기다리는 중 / 곧 차례 / 내 차례(창구 도착) / 다녀옴 / 지나감 / 취소 */
+  ntd: () => { const s = st.s17a, y = ntOf(s.id) || ntAct() || st.nt17t.l[0];
+    if (!y) return `${shHd('내 번호표', 'numtk')}${emptyArt('done', '받은 번호표가 없어요', '갈 곳과 볼 일을 골라 받아 보세요', 'ntgo', null, '번호표 받으러')}`;
+    const P = ntP(y.p), W = ntW(y.p, y.w);
+    return `${shHd(esc(nm6t(P.n)), 'numtk')}
+      ${offBan27('연결이 없어 순번이 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${W[1]} · <span class="num">${y.d}</span></small><b>${y.no ? `<span class="num">${y.no}</span>번` : '번호표 받기 전'}</b><span class="mut">${({ q: '연결되면 번호표를 받아요', wait: `앞에 ${y.n}명 · 약 ${y.n * 3}분`, near: `앞에 ${y.n}명 · 지금 출발하면 맞춰 가요`, call: '내 차례예요 · 3분 안에 창구로 와 주세요', done: '창구에서 볼 일을 마쳤어요', miss: '차례가 지나갔어요', cx: '번호표를 취소했어요' })[y.st]}</span></div>
+      ${y.st === 'q' ? qb2t('연결되면 번호표를 받아요') : ''}
+      ${/^(cx|miss)$/.test(y.st) ? `<div class="ud-pay${y.st === 'miss' ? ' bad' : ''}" role="status">${ic(y.st === 'miss' ? 'warn' : 'check', 18, 2.2)}<span><b>${y.st === 'miss' ? '차례가 지나갔어요' : '번호표를 취소했어요'}</b><small>${y.st === 'miss' ? '다시 받으면 맨 뒤에 서요' : y.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '다음 분께 순서가 넘어갔어요'}</small></span></div>` : tl2t(['번호표', '기다리기', '곧 차례', '창구'], ntStep(y), y.st === 'done', '번호표 단계')}
+      ${y.st === 'call' ? `<div class="ud-pay" role="status">${ic('tk17', 18, 2.2)}<span><b>${y.no}번 고객님, 창구로 와 주세요</b><small>${P.k} 창구 앞에서 이 화면을 보여 주세요</small></span></div><button class="btn" data-a="ntarr" style="margin-top:12px">창구에 왔어요</button>` : ''}
+      ${y.st === 'near' ? `<div class="ud-pay" role="status">${ic('clock', 18, 2.2)}<span><b>곧 차례예요</b><small>${P.dist} · 지금 출발하세요</small></span></div>` : ''}
+      ${/^(q|wait|near|call)$/.test(y.st) ? `<div class="sub" id="ntck-h">챙길 것</div><div role="group" aria-labelledby="ntck-h">${W[3].map((c, i) => ckBox(y.ck.includes(i), 'ntck', i, `<span>${c}</span>`, `aria-pressed="${y.ck.includes(i)}"`)).join('')}</div>` : ''}
+      <dl class="kv"><dt>곳</dt><dd>${esc(nm6t(P.n))}</dd><dt>오늘 마감</dt><dd><span class="num">${P.close}</span></dd>${y.late ? '<dt>미루기</dt><dd>한 번 미뤘어요</dd>' : ''}</dl>
+      ${/^(wait|near)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px">${y.late ? '' : `<button class="btn y" data-a="ntlate" data-v="${y.id}">5명 뒤로 미루기</button>`}<button class="btn y" data-a="ntcx" data-v="${y.id}">번호표 취소</button></div>` : ''}
+      ${y.st === 'q' ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="ntcx" data-v="${y.id}">보내지 않기</button></div>` : ''}
+      ${/^(done|cx|miss)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn${y.st === 'miss' ? '' : ' y'}" data-a="ntagain" data-v="${y.id}">같은 곳 다시 받기</button><button class="btn y" data-a="ntgo">다른 곳</button></div>` : ''}`; },
+
+  /* 정기 배송 1: 받는 중 · 한 달 예상 · 새로 신청(상품·수량·주기·첫 배송·결제) · 해지한 것 */
+  refill: () => { const s = st.s17b, L = rfSort(), on = L.filter(r => r.st !== 'stop'), off = L.filter(r => r.st === 'stop'), I0 = s.it ? rfI(s.it) : null;
+    return `${shHd('생활용품 정기 배송')}
+      <div class="bhero"><small class="mut">떨어지기 전에 정해 둔 주기마다 와요 · 배송 이틀 전에 알려 드려요</small><b>${on.length ? `받는 중 ${on.length}개 · 한 달 약 ${wn10(rfMon())}` : '받는 상품이 없어요'}</b><span class="mut">${on.length && rfSoon() ? `다음 배송 ${rfI(rfSoon().it).n} · ${rfStT(rfSoon())}` : '생수·화장지·세제부터 시작해 보세요'}</span></div>
+      ${offBan27('연결이 없어요', '새 신청은 보낼 예정에 담았다가 연결되면 보내요.')}
+      <div class="sub">받는 중</div>${on.length ? on.map(rfRow).join('') : emptyBox('받는 상품이 없어요', '아래에서 상품을 골라 신청해요')}
+      <div class="sub" id="rfi-h">새로 신청</div><div role="radiogroup" aria-labelledby="rfi-h" ${bad17(s.err, /상품|이미/, 'rf-err')}>${RF17I.map(i => radioRow(s.it === i.x, 'rfit', i.x, `<span>${i.n}<small class="mut">${wn10(i.p)}${rfLive().some(r => r.it === i.x) ? ' · 받는 중' : ''}</small></span>`)).join('')}</div>
+      <div class="sub">수량</div><div class="fd-q"><button class="ib" data-a="rfq" data-v="-1" aria-label="수량 하나 줄이기" ${s.q <= 1 ? 'disabled' : ''}>−</button><b aria-live="polite"><span class="num">${s.q}</span>개</b><button class="ib" data-a="rfq" data-v="1" aria-label="수량 하나 늘리기" ${s.q >= 9 ? 'disabled' : ''}>+</button></div>
+      <div class="sub" id="rfc-h">받는 주기</div><div class="secs wrap" role="group" aria-labelledby="rfc-h">${RF17C.map(c => ch2t(s.cyc === c, 'rfcyc', c, `<span class="num">${c}</span>주마다`, `aria-label="${c}주마다"`)).join('')}</div>
+      <div class="sub" id="rff-h">첫 배송</div><div class="secs wrap" role="group" aria-labelledby="rff-h">${RF17F.map(f => ch2t(s.first === f[0], 'rffirst', f[0], f[1])).join('')}</div>
+      <div class="sub" id="rfp-h">결제수단 · 배송 전날 자동 결제</div><div role="radiogroup" aria-labelledby="rfp-h">${PM.map(([id, n, d]) => radioRow(s.pm === id, 'rfpm', id, `<span>${n}<small class="mut">${d}</small></span>`)).join('')}</div>
+      ${I0 ? `<dl class="kv"><dt>한 번에</dt><dd>${wn10(I0.p * s.q)}</dd><dt>배송비</dt><dd>${I0.p * s.q >= 20000 ? '무료' : wn10(3000)}</dd><dt>첫 배송</dt><dd>${dW28(d22(s.first))}</dd></dl>` : ''}
+      ${err17('rf-err', s.err)}
+      <button class="btn" data-a="rfadd" style="margin-top:12px">정기 배송 신청</button>
+      ${off.length ? `<div class="sub">해지한 것</div>${off.slice(0, 3).map(rfRow).join('')}` : ''}
+      ${mrow('svc', 'mart', 'cart', '장보기', '한 번만 살 땐 · 오늘 도착')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 상품·값은 예시예요 · 2만 원 이상 무료 배송 · 언제든 건너뛰기·쉬기·해지</p>
+      ${aiCtx('aiask', '생수 떨어질 때마다 주문하기 귀찮아', '정기 배송 AI 요약')}`; },
+  /* 정기 배송 2: 하나 — 다음 배송 · 배송 진행 · 건너뛰기 · 당겨 받기 · 주기·수량 · 쉬기 · 받은 기록 · 해지 */
+  rfd: () => { const s = st.s17b, r = rfOf(s.id); if (!r) return `${shHd('정기 배송', 'refill')}${emptyArt('done', '고른 정기 배송이 없어요', '받는 중 목록에서 골라 주세요', 'rfgo', null, '정기 배송으로')}`;
+    const I0 = rfI(r.it), live = r.st === 'on';
+    return `${shHd(I0.n, 'refill')}
+      ${offBan27('연결이 없어 바꾼 내용은 연결되면 반영돼요', '배송 소식도 잠시 멈춰요.')}
+      <div class="bhero"><small class="mut"><span class="num">${r.q}</span>개 · <span class="num">${r.cyc}</span>주마다 · ${pmName(r.pm)}</small><b>${r.st === 'q' ? '신청 보낼 예정' : r.st === 'stop' ? '해지했어요' : r.st === 'pause' ? `${md22(r.pz)}까지 쉬어요` : r.dv ? rfStT(r) : `${dW28(r.next)} 배송`}</b><span class="mut">${wn10(rfAmt(r))}${rfFee(r) ? ' (배송비 포함)' : ' · 배송비 무료'}</span></div>
+      ${r.st === 'q' ? qb2t('연결되면 정기 배송 신청을 보내요') : ''}
+      ${r.dv ? tl2t(['결제', '상품 준비', '배송 중', '도착'], r.dv === 'prep' ? 1 : 2, false, '배송 단계') : ''}
+      ${r.st === 'stop' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>해지했어요</b><small>${r.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '더는 결제되지 않아요'}</small></span></div>` : ''}
+      ${live && !r.dv ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="rfskip" data-v="${r.id}">이번 건너뛰기</button>${rfLeft(r) > 1 ? `<button class="btn y" data-a="rfpull" data-v="${r.id}">내일 받기</button>` : ''}</div>` : ''}
+      ${live || r.st === 'pause' ? `<div class="sub" id="rfdc-h">받는 주기</div><div class="secs wrap" role="group" aria-labelledby="rfdc-h">${RF17C.map(c => ch2t(r.cyc === c, 'rfdcyc', c, `<span class="num">${c}</span>주마다`, `aria-label="${c}주마다"`)).join('')}</div>
+      <div class="sub">수량</div><div class="fd-q"><button class="ib" data-a="rfdq" data-v="-1" aria-label="수량 하나 줄이기" ${r.q <= 1 ? 'disabled' : ''}>−</button><b aria-live="polite"><span class="num">${r.q}</span>개</b><button class="ib" data-a="rfdq" data-v="1" aria-label="수량 하나 늘리기" ${r.q >= 9 ? 'disabled' : ''}>+</button></div>` : ''}
+      ${live && !r.dv ? `<div class="sub" id="rfz-h">집을 비울 땐 쉬기</div><div class="secs wrap" role="group" aria-labelledby="rfz-h">${RF17Z.map(w => ch2t(s.pz === w, 'rfpzw', w, `<span class="num">${w}</span>주`, `aria-label="${w}주 쉬기"`)).join('')}</div><div class="cfb"><button class="btn y" data-a="rfpause" data-v="${r.id}">${s.pz}주 쉬기</button></div>` : ''}
+      ${r.st === 'pause' ? `<div class="cfb" style="margin-top:12px"><button class="btn" data-a="rfresume" data-v="${r.id}">지금 다시 받기</button></div>` : ''}
+      <div class="sub">받은 기록</div>${r.h.length ? `<dl class="kv">${r.h.slice(0, 4).map(h => `<dt><span class="num">${h.d}</span> 도착</dt><dd>${wn10(h.a)}</dd>`).join('')}</dl>` : emptyBox('아직 받은 적이 없어요', '첫 배송이 오면 여기 남아요')}
+      ${/^(on|pause|q)$/.test(r.st) && !r.dv ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="rfstop" data-v="${r.id}">${r.st === 'q' ? '보내지 않기' : '정기 배송 해지'}</button></div>` : ''}
+      ${r.st === 'stop' ? `<div class="cfb" style="margin-top:12px"><button class="btn" data-a="rfgo">정기 배송</button></div>` : ''}`; },
+
+  /* 예방접종 1: 다가오는 예약 · 맞을 때가 된 접종 · 예약(누구·백신·병원·날·시간) · 가족 · 지난 접종 */
+  vax: () => { const s = st.s17c, y = vxAct(), D = vxDue(), F = vxF(s.who) || st.vx17t.fam[0], V = s.v ? vxV(s.v) : null, past = st.vx17t.l.filter(z => z.st === 'done').sort((a, b) => b.day - a.day);
+    const VL = F ? VX17V.filter(v => vxOk(F, v)) : [];
+    return `${shHd('예방접종')}
+      <div class="bhero"><small class="mut">가족 접종 시기와 무료 대상을 한곳에서 · 남은 백신이 있는 병원으로 예약해요 (예시)</small><b>${y ? `${esc(vxFN(y.who))} · ${vxV(y.v).n} ${vxStT(y)}` : D.length ? `맞을 때가 된 접종 ${D.length}개` : '지금 맞을 접종은 없어요'}</b><span class="mut">${y ? `${dW28(y.day)} ${y.t} · ${esc(nm6t(vxC(y.cl).n))}` : D.length ? D.slice(0, 3).map(d => `${esc(d.f.n)} ${d.v.n}`).join(' · ') : '다음 시기가 되면 알려 드려요'}</span></div>
+      ${offBan27('연결이 없어요', '예약은 보낼 예정에 담았다가 연결되면 보내요.')}
+      ${y ? `<div class="sub">다가오는 예약</div>${st.vx17t.l.filter(z => /^(q|rsv)$/.test(z.st)).map(vxRow).join('')}` : ''}
+      <div class="sub">맞을 때가 된 접종</div>${D.length ? D.map(d => `<div class="ln-it"><div><b>${esc(d.f.n)} · ${d.v.n}</b><small>${vxFree(d.f, d.v) ? '무료 대상' : wn10(d.v.p)} · ${d.v.cy}${vxLast(d.f.id, d.v.x) ? ` · 지난 접종 <span class="num">${ymd16(vxLast(d.f.id, d.v.x).day)}</span>` : ''}</small></div><button class="btn y sh-del" data-a="vxpick" data-v="${d.f.id}:${d.v.x}" aria-label="${esc(d.f.n)} ${d.v.n} 예약하기">예약</button></div>`).join('') : emptyBox('지금 맞을 접종은 없어요', '시기가 되면 한 달 전에 알려 드려요')}
+      <div class="sub" id="vxw-h">누가 맞나요?</div><div class="secs wrap" role="group" aria-labelledby="vxw-h">${st.vx17t.fam.map(f => ch2t(s.who === f.id, 'vxwho', f.id, `${esc(f.n)} <span class="num">${f.age}</span>세`)).join('')}</div>
+      <div class="sub" id="vxv-h">백신</div><div role="radiogroup" aria-labelledby="vxv-h" ${bad17(s.err, /백신을|나이/, 'vx-err')}>${VL.length ? VL.map(v => radioRow(s.v === v.x, 'vxv', v.x, `<span>${v.n}<small class="mut">${vxFree(F, v) ? '무료 대상' : wn10(v.p)} · ${v.cy}</small></span>`)).join('') : emptyBox('이 나이에 맞는 백신이 없어요', '')}</div>
+      ${V ? `<div class="sub" id="vxc-h">병원 · 남은 백신</div><div role="radiogroup" aria-labelledby="vxc-h" ${bad17(s.err, /병원/, 'vx-err')}>${VX17C.map(c => radioRow(s.cl === c.x, 'vxcl', c.x, `<span>${esc(nm6t(c.n))}<small class="mut">${c.d} · ${c.has[V.x] ? `남은 백신 <span class="num">${c.has[V.x]}</span>개` : '백신이 다 떨어졌어요'}</small></span>`)).join('')}</div>` : ''}
+      <div class="sub" id="vxd-h">날</div><div class="secs wrap" role="group" aria-labelledby="vxd-h">${VX17D.map(d => ch2t(s.day === d[0], 'vxday', d[0], `${d[1]} <span class="num">${md22(d22(d[0]))}</span>`)).join('')}</div>
+      <div class="sub" id="vxt-h">시간</div><div class="secs wrap" role="group" aria-labelledby="vxt-h" ${bad17(s.err, /시간을/, 'vx-err')}>${VX17T.map(t => ch2t(s.t === t, 'vxt', t, `<span class="num">${t}</span>`, `aria-label="${t}"`)).join('')}</div>
+      ${V && F ? `<dl class="kv"><dt>접종비</dt><dd>${vxFee(F, V) ? `${wn10(vxFee(F, V))} · 병원에서 결제` : '무료 (국가 지원)'}</dd></dl>` : ''}
+      ${err17('vx-err', s.err)}
+      <button class="btn" data-a="vxreq" style="margin-top:12px">접종 예약하기</button>
+      <div class="sub">가족</div>${st.vx17t.fam.map(f => `<div class="ln-it"><div><b>${esc(f.n)}</b><small><span class="num">${f.age}</span>세 · 맞은 접종 <span class="num">${st.vx17t.l.filter(z => z.who === f.id && z.st === 'done').length}</span>개</small></div>${f.id === 'M' ? '' : `<button class="btn y sh-del" data-a="vxfdel" data-v="${f.id}" aria-label="${esc(f.n)} 빼기">빼기</button>`}</div>`).join('')}
+      <div class="ud-f"><label for="vxfn">가족 이름</label><input id="vxfn" data-live="vxfn" maxlength="6" autocomplete="off" placeholder="예: 아빠" value="${esc(s.fn)}" ${bad17(s.ferr, /이름/, 'vx-ferr')}></div>
+      <div class="ud-f"><label for="vxfa">나이</label><input id="vxfa" data-live="vxfa" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 70" value="${esc(s.fa)}" ${bad17(s.ferr, /나이/, 'vx-ferr')}></div>
+      ${err17('vx-ferr', s.ferr)}
+      <div class="cfb"><button class="btn y" data-a="vxfadd">가족 더하기</button></div>
+      <div class="sub">지난 접종</div>${past.length ? past.slice(0, 5).map(vxRow).join('') : emptyBox('아직 기록이 없어요', '접종하면 증명서가 여기 남아요')}
+      ${mrow('svc', 'check', 'steth', '건강검진', '접종과 함께 · 검진 예약')}
+      <p class="mut tr-note">${ic('warn', 14, 2)} 병원·백신·값·무료 대상은 예시예요 · 열이 있는 날은 접종을 미루세요</p>
+      ${aiCtx('aiask', '독감 주사 어디서 맞아?', '예방접종 AI 요약')}`; },
+  /* 예방접종 2: 보낼 예정 / 예약(챙길 것·취소) / 접종 끝(이상 반응·증명서·다음 접종) / 취소 */
+  vxd: () => { const s = st.s17c, y = vxOf(s.id) || vxAct();
+    if (!y) return `${shHd('접종 예약', 'vax')}${emptyArt('done', '고른 접종이 없어요', '맞을 때가 된 접종에서 예약해 보세요', 'vxgo', null, '예방접종으로')}`;
+    const V = vxV(y.v), C = vxC(y.cl), n = vxFN(y.who), F = vxF(y.who), nx = V.nx && y.st === 'done' ? y.day + V.nx * 864e5 : 0, R = VX17R.find(r => r[0] === y.rx);
+    return `${shHd(`${esc(n)} · ${V.n}`, 'vax')}
+      ${offBan27('연결이 없어 예약 상태가 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${esc(nm6t(C.n))} · ${dW28(y.day)} <span class="num">${y.t}</span></small><b>${({ q: '예약 보낼 예정', rsv: '예약했어요', done: '접종했어요', cx: '예약을 취소했어요' })[y.st]}</b><span class="mut">${y.fee ? `접종비 ${wn10(y.fee)} · 병원에서 결제` : '무료 접종 (국가 지원)'}</span></div>
+      ${y.st === 'q' ? qb2t('연결되면 접종 예약을 보내요') : ''}
+      ${y.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>예약을 취소했어요</b><small>${y.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '남은 백신은 다른 분께 돌아가요'}</small></span></div>` : tl2t(['예약', '접종', '반응 확인'], y.st === 'done' ? 2 : y.st === 'rsv' ? 1 : 0, y.st === 'done' && !!y.rx, '예방접종 단계')}
+      ${y.st === 'rsv' ? `<div class="vl-cert" role="group" aria-label="접종 예약"><small class="mut">예약 (예시)</small><b>${dW28(y.day)} <span class="num">${y.t}</span></b><span>챙길 것: 신분증${F && F.age <= 12 ? ' · 아이 접종 수첩' : ''} · 열이 있으면 병원에 먼저 알려 주세요</span></div><button class="btn" data-a="vxdone" data-v="${y.id}" style="margin-top:12px">접종했어요</button>` : ''}
+      ${y.st === 'done' ? `<div class="sub" id="vxr-h">접종 뒤 괜찮으세요?</div><div role="radiogroup" aria-labelledby="vxr-h">${VX17R.map(r => radioRow(y.rx === r[0], 'vxrx', r[0], `<span>${r[1]}${r[2] ? `<small class="mut">${r[2]}</small>` : ''}</span>`)).join('')}</div>
+        ${y.rx === 'bad' ? `<div class="ud-pay bad" role="alert">${ic('warn', 18, 2.2)}<span><b>지금 바로 119에 연락하세요</b><small>접종한 병원에도 알려 주세요</small></span></div>` : R && R[2] ? `<p class="mut tr-note">${ic('warn', 14, 2)} ${R[2]}</p>` : ''}
+        <div class="vl-cert" role="group" aria-label="접종 증명서"><small class="mut">접종 증명서 (예시)</small><b class="num">${y.lot}</b><span>${esc(n)} · ${V.n} · ${ymd16(y.day)} · ${esc(nm6t(C.n))}</span></div>
+        <dl class="kv"><dt>다음 접종</dt><dd>${nx ? `<span class="num">${ymd16(nx)}</span> 무렵 · 한 달 전에 알려 드려요` : '더 맞지 않아도 돼요'}</dd></dl>` : ''}
+      ${/^(q|rsv)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="vxcx" data-v="${y.id}">${y.st === 'q' ? '보내지 않기' : '예약 취소'}</button></div>` : ''}
+      ${/^(done|cx)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="vxgo">예방접종</button></div>` : ''}`; }
+});
+Object.assign(WFN, { ntw: ntWCard, rfw: rfWCard, vxw: vxWCard });
+// 10종17차: 입력 칸 (다시 그리지 않고 값·오류만 바꿈 — 입력 중 포커스 유지)
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.live; if (!k || !/^(vxfn|vxfa)$/.test(k)) return; const v = e.target.value;
+  const clr = id => { const m = $('#' + id); if (m) m.remove(); document.querySelectorAll(`[aria-describedby="${id}"]`).forEach(el => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }); };
+  if (k === 'vxfn') st.s17c.fn = v.slice(0, 6); else st.s17c.fa = v.replace(/\D/g, '').slice(0, 3);
+  if (st.s17c.ferr) { st.s17c.ferr = ''; clr('vx-ferr'); } });
+
+/* ---------- 10종17차: 동작 ---------- */
+Object.assign(ACT, {
+  ntgo: v => { v = v == null ? '' : String(v);
+    if (ntOf(v)) return openSh('ntd', () => { st.s17a.id = v; });
+    if (v === 'd' && ntAct()) return openSh('ntd', () => { st.s17a.id = ntAct().id; });
+    openSh('numtk', () => { st.s17a.err = ''; }); },
+  ntp: v => { if (!NT17P.some(p => p.x === v)) return; const s = st.s17a; if (s.p !== v) s.w = null; s.p = v; s.err = ''; },
+  ntw: v => { const s = st.s17a, W = ntP(s.p).w.find(w => w[0] === v); if (!W) return; s.w = v; s.err = W[4] ? `${W[4]}. 다른 볼 일이나 곳을 골라 주세요.` : ''; if (W[4]) say(s.err); },
+  ntreq: () => { const s = st.s17a, P = ntP(s.p), W = s.w ? P.w.find(w => w[0] === s.w) : null; let er = '';
+    if (ntAct()) er = '이미 받은 번호표가 있어요. 다녀오거나 취소한 뒤 다시 받아 주세요.';
+    else if (!W) er = '볼 일을 골라 주세요.';
+    else if (W[4]) er = `${W[4]}. 다른 볼 일이나 곳을 골라 주세요.`;
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    ask('번호표를 받을까요?', `${esc(nm6t(P.n))} · ${W[1]}<br>앞에 ${W[2]}명 · 약 ${W[2] * 3}분<br>차례가 가까워지면 알려 드려요`, '번호표 받기', () => {
+      st.nt17t.fav = P.x;
+      const y = { id: id5t('N'), p: P.x, w: W[0], no: '', n: W[2], st: 'wait', d: today(), ts: Date.now(), ck: [], late: 0 };
+      st.nt17t.l.unshift(y); st.nt17t.l = st.nt17t.l.slice(0, 20); s.id = y.id; s.w = null; st.sheet = 'ntd';
+      if (off27()) { y.st = 'q'; q27('ntreq17t', { id: y.id }, `번호표 · ${nm6t(P.n)}`); return; }
+      y.no = ntNo(); toast(`${y.no}번 · 앞에 ${y.n}명`); rtNoti('창구 번호표', `${nm6t(P.n)} ${y.no}번 · 앞에 ${y.n}명 · 곧 차례가 되면 알려 드려요`, `do:ntgo:${y.id}`); }, 'numtk'); },
+  ntck: v => { const y = ntOf(st.s17a.id) || ntAct(), i = +v; if (!y || !(i >= 0)) return; y.ck = y.ck.includes(i) ? y.ck.filter(x => x !== i) : [...y.ck, i]; },
+  ntarr: () => { const y = ntOf(st.s17a.id) || ntAct(); if (!y || y.st !== 'call') return; y.st = 'done'; y.ts = Date.now(); toast('창구에 왔어요 · 볼 일 잘 보세요'); },
+  ntlate: v => { const y = ntOf(v); if (!y || !/^(wait|near)$/.test(y.st) || y.late) return;
+    ask('5명 뒤로 미룰까요?', `${y.no}번 · 앞에 ${y.n}명 → ${y.n + 5}명<br>미루기는 한 번만 돼요`, '미루기', () => { y.n += 5; y.late = 1; y.st = 'wait'; y.ts = Date.now(); st.s17a.id = y.id; st.sheet = 'ntd'; toast(`5명 뒤로 미뤘어요 · 앞에 ${y.n}명`); }, 'ntd'); },
+  ntcx: v => { const y = ntOf(v); if (!y || !/^(q|wait|near)$/.test(y.st)) return; const s0 = y.st, n0 = y.n;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '번호표를 취소할까요?', `${esc(nm6t(ntP(y.p).n))}${y.no ? ` · ${y.no}번` : ''}<br>${s0 === 'q' ? '아직 받지 않은 번호표예요.' : '취소하면 순서가 다음 분께 넘어가요.'}`, s0 === 'q' ? '보내지 않기' : '번호표 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'ntreq17t' && q.v.id === y.id)); y.qx = true; }
+      y.st = 'cx'; st.s17a.id = y.id; st.sheet = 'ntd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('번호표를 취소했어요', () => { if (y.st === 'cx' && !ntAct()) { y.st = s0; y.n = n0; y.ts = Date.now(); toast('번호표를 되돌렸어요'); } }); }, 'ntd'); },
+  ntagain: v => { const y = ntOf(v); if (!y) return; if (ntAct()) { toast('이미 받은 번호표가 있어요'); return; } Object.assign(st.s17a, { p: y.p, w: y.w, err: '' }); openSh('numtk'); },
+
+  rfgo: v => { v = v == null ? '' : String(v);
+    if (rfOf(v)) return openSh('rfd', () => { st.s17b.id = v; });
+    openSh('refill', () => { st.s17b.err = ''; }); },
+  rfit: v => { if (!RF17I.some(i => i.x === v)) return; const s = st.s17b; s.it = v; s.err = rfLive().some(r => r.it === v) ? '이미 받고 있는 상품이에요. 받는 중 목록에서 수량이나 주기를 바꿔 주세요.' : ''; if (s.err) say(s.err); },
+  rfq: v => { const s = st.s17b; s.q = Math.max(1, Math.min(9, s.q + (+v || 0))); },
+  rfcyc: v => { const c = +v; if (RF17C.includes(c)) st.s17b.cyc = c; },
+  rffirst: v => { const f = +v; if (RF17F.some(x => x[0] === f)) st.s17b.first = f; },
+  rfpm: v => { if (PM.some(p => p[0] === v)) st.s17b.pm = v; },
+  rfadd: () => { const s = st.s17b; let er = '';
+    if (!s.it) er = '받을 상품을 골라 주세요.';
+    else if (rfLive().some(r => r.it === s.it)) er = '이미 받고 있는 상품이에요. 받는 중 목록에서 수량이나 주기를 바꿔 주세요.';
+    else if (rfLive().length >= 8) er = '정기 배송은 8개까지예요. 안 쓰는 것을 먼저 해지해 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const I0 = rfI(s.it), r0 = { it: I0.x, q: s.q };
+    ask('정기 배송을 신청할까요?', `${I0.n} · ${s.q}개 · ${s.cyc}주마다<br>첫 배송 ${dW28(d22(s.first))} · 한 번에 ${won(rfAmt(r0))}<br>배송 전날 ${pmName(s.pm)}로 결제돼요`, '신청하기', () => {
+      st.rf17t.pm = s.pm;
+      const r = { id: id5t('R'), it: I0.x, q: s.q, cyc: s.cyc, next: d22(s.first), pm: s.pm, st: 'on', pz: 0, dv: null, nt: false, h: [] };
+      st.rf17t.l.unshift(r); st.rf17t.l = st.rf17t.l.slice(0, 20); Object.assign(s, { id: r.id, it: null, q: 1 }); st.sheet = 'rfd';
+      if (off27()) { r.st = 'q'; q27('rfadd17t', { id: r.id }, `정기 배송 신청 · ${I0.n}`); return; }
+      toast(`신청했어요 · 첫 배송 ${md22(r.next)}`); rtNoti('정기 배송', `${I0.n} 정기 배송 신청 · ${r.cyc}주마다 · 첫 배송 ${md22(r.next)}`, `do:rfgo:${r.id}`); }, 'refill'); },
+  rfskip: v => { const r = rfOf(v); if (!r || r.st !== 'on' || r.dv) return; const n0 = r.next, nt0 = r.nt; r.next += r.cyc * 7 * 864e5; r.nt = false; st.s17b.id = r.id;
+    undoToast(`이번 배송을 건너뛰었어요 · 다음 ${md22(r.next)}`, () => { r.next = n0; r.nt = nt0; toast('되돌렸어요'); }); },
+  rfpull: v => { const r = rfOf(v); if (!r || r.st !== 'on' || r.dv || rfLeft(r) <= 1) return; const n0 = r.next; r.next = d22(1); r.nt = true; st.s17b.id = r.id;
+    undoToast(`내일 받아요 · 그다음은 ${md22(r.next + r.cyc * 7 * 864e5)}`, () => { r.next = n0; r.nt = false; toast('되돌렸어요'); }); },
+  rfdcyc: v => { const r = rfOf(st.s17b.id), c = +v; if (!r || !RF17C.includes(c) || r.cyc === c) return; r.cyc = c; toast(`${c}주마다 받아요`); },
+  rfdq: v => { const r = rfOf(st.s17b.id); if (!r) return; const q = Math.max(1, Math.min(9, r.q + (+v || 0))); if (q === r.q) return; r.q = q; },
+  rfpzw: v => { const w = +v; if (RF17Z.includes(w)) st.s17b.pz = w; },
+  rfpause: v => { const r = rfOf(v); if (!r || r.st !== 'on' || r.dv) return; const w = st.s17b.pz, until = d22(w * 7);
+    ask(`${w}주 쉴까요?`, `${rfI(r.it).n}<br>${md22(until)}까지 배송·결제가 없어요 · 그 뒤 자동으로 다시 와요`, '쉬기', () => { const n0 = r.next; r.st = 'pause'; r.pz = until; r.n0 = n0; r.next = Math.max(r.next, until); st.s17b.id = r.id; st.sheet = 'rfd';
+      undoToast(`${md22(until)}까지 쉬어요`, () => { if (r.st === 'pause') { r.st = 'on'; r.pz = 0; r.next = n0; toast('되돌렸어요'); } }); }, 'rfd'); },
+  rfresume: v => { const r = rfOf(v); if (!r || r.st !== 'pause') return; r.st = 'on'; r.pz = 0; if (r.n0) r.next = r.n0; if (r.next < d22(1)) r.next = d22(1); toast(`다시 받아요 · 다음 ${md22(r.next)}`); },
+  rfstop: v => { const r = rfOf(v); if (!r || !/^(on|pause|q)$/.test(r.st) || r.dv) return; const s0 = r.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '정기 배송을 해지할까요?', `${rfI(r.it).n}<br>${s0 === 'q' ? '아직 보내지 않은 신청이에요.' : '다음 배송부터 결제되지 않아요.'}`, s0 === 'q' ? '보내지 않기' : '해지하기', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'rfadd17t' && q.v.id === r.id)); r.qx = true; }
+      r.st = 'stop'; st.s17b.id = r.id; st.sheet = 'rfd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('정기 배송을 해지했어요', () => { if (r.st === 'stop') { r.st = s0; toast('되돌렸어요'); } }); }, 'rfd'); },
+
+  vxgo: v => { v = v == null ? '' : String(v);
+    if (vxOf(v)) return openSh('vxd', () => { st.s17c.id = v; });
+    if (v === 'd' && vxAct()) return openSh('vxd', () => { st.s17c.id = vxAct().id; });
+    openSh('vax', () => { st.s17c.err = ''; st.s17c.ferr = ''; }); },
+  vxpick: v => { const [w, x] = String(v).split(':'); const f = vxF(w), V = VX17V.find(z => z.x === x); if (!f || !V) return; Object.assign(st.s17c, { who: w, v: x, cl: null, t: null, err: '' }); say(`${f.n} ${V.n}${__jo(V.n, '을(를)')} 골랐어요 · 병원과 시간을 골라 주세요`); },
+  vxwho: v => { const f = vxF(v); if (!f) return; const s = st.s17c; s.who = v; if (s.v && !vxOk(f, vxV(s.v))) { s.v = null; s.cl = null; } s.err = ''; },
+  vxv: v => { const s = st.s17c, V = VX17V.find(z => z.x === v), f = vxF(s.who); if (!V) return; if (!vxOk(f, V)) { s.err = `${V.n}${__jo(V.n, '은(는)')} 이 나이에 맞지 않아요.`; say(s.err); return; } if (s.v !== v) s.cl = null; s.v = v; s.err = ''; },
+  vxcl: v => { const s = st.s17c, C = VX17C.find(c => c.x === v); if (!C || !s.v) return; if (!C.has[s.v]) { s.cl = null; s.err = '이 병원은 백신이 다 떨어졌어요. 다른 병원을 골라 주세요.'; say(s.err); return; } s.cl = v; s.err = ''; },
+  vxday: v => { const d = +v; if (VX17D.some(x => x[0] === d)) st.s17c.day = d; },
+  vxt: v => { if (VX17T.includes(v)) { st.s17c.t = v; if (/시간을/.test(st.s17c.err)) st.s17c.err = ''; } },
+  vxreq: () => { const s = st.s17c, f = vxF(s.who), V = s.v ? vxV(s.v) : null; let er = '';
+    if (!V) er = '맞을 백신을 골라 주세요.';
+    else if (!vxOk(f, V)) er = `${V.n}${__jo(V.n, '은(는)')} 이 나이에 맞지 않아요.`;
+    else if (vxPend(f.id, V.x)) er = `${f.n} ${V.n} 예약이 이미 있어요.`;
+    else if (!s.cl) er = '접종할 병원을 골라 주세요.';
+    else if (!s.t) er = '시간을 골라 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const C = vxC(s.cl), fee = vxFee(f, V);
+    ask('접종을 예약할까요?', `${esc(f.n)} · ${V.n}<br>${esc(nm6t(C.n))} · ${dW28(d22(s.day))} ${s.t}<br>${fee ? `접종비 ${won(fee)}은 병원에서 결제해요` : '무료 대상이에요'}`, '예약하기', () => {
+      const y = { id: id5t('X'), who: f.id, v: V.x, cl: C.x, day: d22(s.day), t: s.t, st: 'rsv', fee, lot: '', rx: null, ts: Date.now() };
+      st.vx17t.l.unshift(y); st.vx17t.l = st.vx17t.l.slice(0, 40); C.has[V.x] = Math.max(0, C.has[V.x] - 1); Object.assign(s, { id: y.id, v: null, cl: null, t: null }); st.sheet = 'vxd';
+      if (off27()) { y.st = 'q'; q27('vxreq17t', { id: y.id }, `접종 예약 · ${f.n} ${V.n}`); return; }
+      toast(`예약했어요 · ${md22(y.day)} ${y.t}`); rtNoti('예방접종', `${f.n} ${V.n} 예약 · ${nm6t(C.n)} ${md22(y.day)} ${y.t}`, `do:vxgo:${y.id}`); }, 'vax'); },
+  vxdone: v => { const y = vxOf(v); if (!y || y.st !== 'rsv') return; vxNext(y); },
+  vxrx: v => { const y = vxOf(st.s17c.id) || vxOf(v); const R = VX17R.find(r => r[0] === v); if (!y || y.st !== 'done' || !R) return; y.rx = v; if (v === 'bad') say('지금 바로 119에 연락하세요'); else toast(v === 'fine' ? '다행이에요 · 오늘은 무리하지 마세요' : R[2]); },
+  vxcx: v => { const y = vxOf(v); if (!y || !/^(q|rsv)$/.test(y.st)) return; const s0 = y.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '예약을 취소할까요?', `${esc(vxFN(y.who))} · ${vxV(y.v).n}<br>${dW28(y.day)} ${y.t}`, s0 === 'q' ? '보내지 않기' : '예약 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'vxreq17t' && q.v.id === y.id)); y.qx = true; }
+      y.st = 'cx'; vxC(y.cl).has[y.v] += 1; st.s17c.id = y.id; st.sheet = 'vxd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('예약을 취소했어요', () => { if (y.st === 'cx' && !vxPend(y.who, y.v)) { y.st = s0; vxC(y.cl).has[y.v] = Math.max(0, vxC(y.cl).has[y.v] - 1); toast('예약을 되돌렸어요'); } }); }, 'vxd'); },
+  vxfadd: () => { const s = st.s17c, n = s.fn.trim(), a = s.fa === '' ? NaN : +s.fa; let er = '';
+    if (!n) er = '가족 이름을 넣어 주세요.';
+    else if (st.vx17t.fam.some(f => f.n === n)) er = '같은 이름이 있어요. 다른 이름을 넣어 주세요.';
+    else if (!(a >= 0 && a <= 110)) er = '나이를 0~110 사이 숫자로 넣어 주세요.';
+    else if (st.vx17t.fam.length >= 8) er = '가족은 8명까지예요.';
+    if (er) { s.ferr = er; say(er); return; } s.ferr = '';
+    const f = { id: id5t('F'), n, age: a }; st.vx17t.fam.push(f); Object.assign(s, { fn: '', fa: '', who: f.id, v: null, cl: null });
+    undoToast(`${n}${__jo(n, '을(를)')} 더했어요`, () => { st.vx17t.fam = st.vx17t.fam.filter(x => x.id !== f.id); if (st.s17c.who === f.id) st.s17c.who = 'M'; toast('되돌렸어요'); }); },
+  vxfdel: v => { const F = st.vx17t.fam, f = F.find(x => x.id === v); if (!f || v === 'M') return;
+    if (st.vx17t.l.some(y => y.who === v && /^(q|rsv)$/.test(y.st))) { toast('예약이 있는 가족은 뺄 수 없어요'); return; }
+    ask(`${esc(f.n)}${__jo(f.n, '을(를)')} 뺄까요?`, '지난 접종 기록은 남아요.', '빼기', () => { const i = F.indexOf(f); st.vx17t.fam = F.filter(x => x.id !== v); if (st.s17c.who === v) st.s17c.who = 'M'; st.sheet = 'vax';
+      undoToast(`${f.n}${__jo(f.n, '을(를)')} 뺐어요`, () => { if (!vxF(f.id)) { st.vx17t.fam.splice(i, 0, f); toast('되돌렸어요'); } }); }, 'vax'); }
+});
+// 10종17차: 순번 줄기 → 곧 차례(3명) → 내 차례 → 3분 지나면 지나감 (데모 이벤트와 시간 흐름이 함께 씀)
+function ntNext(y, force) { const P = ntP(y.p), now = Date.now();
+  if (y.st === 'wait' || y.st === 'near') { if (y.n > 1) { y.n -= 1; y.ts = now; if (y.st === 'wait' && y.n <= 3) { y.st = 'near'; rtNoti('창구 번호표', `${nm6t(P.n)} ${y.no}번 · 앞에 ${y.n}명 · 지금 출발하세요`, `do:ntgo:${y.id}`); } return true; }
+    y.n = 0; y.st = 'call'; y.ts = now; rtNoti('창구 번호표', `${y.no}번 · 내 차례예요 · 3분 안에 ${P.k} 창구로 와 주세요`, `do:ntgo:${y.id}`); return true; }
+  if (y.st === 'call' && (force || now - (y.ts || 0) > 180000)) { y.st = 'miss'; y.ts = now; rtNoti('창구 번호표', `${y.no}번 차례가 지나갔어요 · 다시 받으면 맨 뒤에 서요`, `do:ntgo:${y.id}`); return true; }
+  return false; }
+// 10종17차: 배송 이틀 전 알림 · 배송 날 상품 준비 → 배송 중 → 도착(기록·다음 배송) · 쉬기 끝나면 다시 받기
+function rfWarn() { const r = rfSort().find(x => x.st === 'on' && !x.dv && !x.nt && rfLeft(x) <= 2 && rfLeft(x) >= 1); if (!r) return false; r.nt = true;
+  rtNoti('정기 배송', `${md22(r.next)} ${rfI(r.it).n} 배송 · ${won(rfAmt(r))} · 필요 없으면 건너뛰세요`, `do:rfgo:${r.id}`); return true; }
+function rfNext(r) { const I0 = rfI(r.it), now = Date.now();
+  if (!r.dv) { r.dv = 'prep'; r.ts = now; rtNoti('정기 배송', `${I0.n} ${won(rfAmt(r))} ${pmName(r.pm)}로 결제 · 상품을 준비해요`, `do:rfgo:${r.id}`); return true; }
+  if (r.dv === 'prep') { r.dv = 'ship'; r.ts = now; rtNoti('정기 배송', `${I0.n} 배송 출발 · 오늘 도착해요`, `do:rfgo:${r.id}`); return true; }
+  r.dv = null; r.h.unshift({ d: today(), a: rfAmt(r) }); r.h = r.h.slice(0, 12); r.next = Math.max(d22(0), r.next) + r.cyc * 7 * 864e5; r.nt = false; r.ts = now;
+  rtNoti('정기 배송', `${I0.n} 도착 · 다음 배송 ${md22(r.next)}`, `do:rfgo:${r.id}`); return true; }
+// 10종17차: 접종 → 증명서 번호 · 다음 날 반응 확인 알림
+function vxNext(y) { const V = vxV(y.v), n = vxFN(y.who), now = Date.now();
+  if (y.st === 'rsv') { y.st = 'done'; y.ts = now; y.lot = `${y.v.toUpperCase().slice(0, 2)}-${String(Date.now()).slice(-4)}`; st.s17c.id = y.id; rtNoti('예방접종', `${n} ${V.n} 접종 기록이 올라왔어요 · 30분은 병원에서 쉬고 가세요`, `do:vxgo:${y.id}`); return true; }
+  if (y.st === 'done' && !y.rx && !y.ask) { y.ask = true; rtNoti('예방접종', `${n} ${V.n} 접종 뒤 괜찮으세요? · 몸 상태를 남겨 주세요`, `do:vxgo:${y.id}`); return true; }
+  return false; }
+Object.entries({ ntgo: 'numtk', rfgo: 'refill', vxgo: 'vax' }).forEach(([a, id]) => { const f = ACT[a]; ACT[a] = (...x) => { useSv(id); return f(...x); }; });
+// 10종17차: 오프라인 대기열 — 연결되면 보냄 (21차 rtFlush 가 RTQ0[a](v) 로 부름)
+RTQ0.ntreq17t = v => { const y = ntOf(v.id); if (!y || y.st !== 'q') return; y.st = 'wait'; y.no = ntNo(); y.ts = Date.now(); rtNoti('창구 번호표', `번호표를 받았어요 · ${nm6t(ntP(y.p).n)} ${y.no}번 · 앞에 ${y.n}명`, `do:ntgo:${y.id}`); };
+RTQ0.rfadd17t = v => { const r = rfOf(v.id); if (!r || r.st !== 'q') return; r.st = 'on'; r.ts = Date.now(); rtNoti('정기 배송', `${rfI(r.it).n} 정기 배송 신청을 보냈어요 · 첫 배송 ${md22(r.next)}`, `do:rfgo:${r.id}`); };
+RTQ0.vxreq17t = v => { const y = vxOf(v.id); if (!y || y.st !== 'q') return; y.st = 'rsv'; y.ts = Date.now(); rtNoti('예방접종', `${vxFN(y.who)} ${vxV(y.v).n} 예약을 보냈어요 · ${md22(y.day)} ${y.t}`, `do:vxgo:${y.id}`); };
+// 10종17차: 대기열에서 '취소'한 항목은 보낼 예정 표시도 치움
+rtEvery(() => { const q = st.rt.q, inq = (a, id) => q.some(y => y.a === a && y.v.id === id); let ch = false;
+  st.nt17t.l.forEach(y => { if (y.st === 'q' && !inq('ntreq17t', y.id)) { y.st = 'cx'; y.qx = true; ch = true; } });
+  st.rf17t.l.forEach(r => { if (r.st === 'q' && !inq('rfadd17t', r.id)) { r.st = 'stop'; r.qx = true; ch = true; } });
+  st.vx17t.l.forEach(y => { if (y.st === 'q' && !inq('vxreq17t', y.id)) { y.st = 'cx'; y.qx = true; ch = true; } });
+  if (ch) { sv17t(); rtSoft(); } }, 1000);
+// 10종17차: 실시간 — 번호표: 8초마다 한 명씩 · 차례 뒤 3분 지나면 지나감 / 정기 배송: 이틀 전 알림 · 쉬기 끝 / 접종: 예약 시간 지나면 기록
+rtEvery(() => { let ch = false; const now = Date.now();
+  const y = ntAct(); if (y && /^(wait|near|call)$/.test(y.st) && now - (y.ts || 0) > (y.st === 'call' ? 180000 : 8000)) ch = ntNext(y) || ch;
+  if (rfWarn()) ch = true;
+  st.rf17t.l.forEach(r => { if (r.st === 'pause' && r.pz <= d22(0)) { r.st = 'on'; r.pz = 0; ch = true; } });
+  st.vx17t.l.forEach(x => { if (x.st === 'rsv' && now > vxAt(x) + 3600000) ch = vxNext(x) || ch; });
+  if (ch) { sv17t(); if (/^(numtk|ntd|refill|rfd|vax|vxd)$/.test(st.sheet)) rtSoft(); } }, 5000);
+// 10종17차: 실시간 데모 이벤트 3개 (번호표 다음 단계 · 정기 배송 진행/알림 · 접종 기록/반응 확인)
+Object.assign(RTEV, { nt17t: ['창구 번호표 진행', 'tk17'], rf17t: ['정기 배송 진행', 'rf17'], vx17t: ['예방접종 기록·반응 확인', 'vx17'] });
+Object.assign(RTES, { nt17t: () => { const y = ntAct(); return !y || y.st === 'q' ? '받은 번호표가 없어요' : ({ wait: '곧 차례가 돼요', near: '내 차례가 돼요', call: '차례가 지나가요' })[y.st]; },
+  rf17t: () => { const r = rfSort().find(x => x.st === 'on'); return r ? (r.dv === 'prep' ? '배송이 출발해요' : r.dv === 'ship' ? '상품이 도착해요' : '다음 배송이 시작돼요') : '받는 정기 배송이 없어요'; },
+  vx17t: () => { const y = vxAct(); if (y && y.st === 'rsv') return '접종 기록이 올라와요'; return st.vx17t.l.some(x => x.st === 'done' && !x.rx && !x.ask) ? '반응 확인 알림이 와요' : '알릴 접종이 없어요'; } });
+{ const e0 = rtEmit; rtEmit = function (t, auto) {
+  if (t === 'nt17t') { const y = ntAct(); if (!y || y.st === 'q') { if (!auto) toast('받은 번호표가 없어요'); return; } if (y.st === 'wait') { y.n = Math.min(y.n, 4); } else if (y.st === 'near') y.n = 1; ntNext(y, true); sv17t(); if (/^(numtk|ntd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'rf17t') { const r = rfSort().find(x => x.st === 'on' && x.dv) || rfSort().find(x => x.st === 'on'); if (!r) { if (!auto) toast('받는 정기 배송이 없어요'); return; } rfNext(r); sv17t(); if (/^(refill|rfd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'vx17t') { const y = st.vx17t.l.filter(x => x.st === 'rsv').sort((a, b) => a.day - b.day)[0] || st.vx17t.l.find(x => x.st === 'done' && !x.rx && !x.ask); if (!y) { if (!auto) toast('알릴 접종이 없어요'); return; } vxNext(y); sv17t(); if (/^(vax|vxd)$/.test(st.sheet)) rtSoft(); return; }
+  return e0(t, auto); }; }
+Object.keys(K17T).forEach(k => { if (sv17tc[k] == null && localStorage.getItem(K17T[k]) == null) sv17tc[k] = JSON.stringify(st[k + '17t']); });
+// 10종17차: 기존 화면에서 들어가는 길 — 공공 서류 → 창구 번호표 / 장보기 → 정기 배송 / 건강검진 → 예방접종
+{ const f0 = SHEETS.doc; if (f0) SHEETS.doc = () => f0() + mrow('ntgo', null, 'tk17', '창구 번호표', '창구에 꼭 가야 하면 · 주민센터 번호표 미리 받기'); }
+{ const f0 = SHEETS.mart; if (f0) SHEETS.mart = () => f0() + mrow('rfgo', null, 'rf17', '생활용품 정기 배송', '생수·화장지는 주기마다 알아서'); }
+{ const f0 = SHEETS.check; if (f0) SHEETS.check = () => f0() + mrow('vxgo', null, 'vx17', '예방접종', '독감·대상포진 · 가족 접종 시기와 무료 대상'); }
+// 10종17차: 이어서 하기 · 자주 쓴 기능 / 바로가기로 연 것도 '최근 사용한 서비스'에
+Object.assign(USE, { numtk: ['창구 번호표', 'tk17', 'ntgo'], refill: ['생활용품 정기 배송', 'rf17', 'rfgo'], vax: ['예방접종', 'vx17', 'vxgo'] });
+Object.assign(USF, { numtk: 'numtk', ntd: 'numtk', refill: 'refill', rfd: 'refill', vax: 'vax', vxd: 'vax' });
+// 10종17차: 명령 팔레트 · 서비스 탭 '기능 전체'
+FEAT.splice(FEAT.findIndex(f => f.a === 'onb'), 0, ...[['생활·이동', '창구 번호표', '번호표 은행 주민센터 우체국 창구 대기 줄 순번 원격', 'ntgo', null, 'tk17'], ['생활·이동', '내 번호표 보기 · 창구 번호표', '앞에 몇 명 차례 미루기', 'ntgo', 'd', 'tk17'],
+  ['결제·납부', '생활용품 정기 배송', '정기 배송 구독 생수 화장지 세제 쌀 물티슈 주기 건너뛰기', 'rfgo', null, 'rf17'],
+  ['생활·이동', '예방접종', '예방접종 독감 대상포진 폐렴구균 파상풍 백신 주사 무료 접종 증명서', 'vxgo', null, 'vx17'], ['생활·이동', '접종 예약 보기 · 예방접종', '예약 접종 반응', 'vxgo', 'd', 'vx17']].map(([g, n, k, a, v, i]) => ({ g, n, k, a, v, i })));
+// 10종17차: AI 예시 질문 · 답변
+AI_EX.push('은행 가서 줄 서기 싫어', '생수 떨어질 때마다 주문하기 귀찮아', '독감 주사 어디서 맞아?');
+const aiNt = () => { const y = ntAct(), F = NT17P.flatMap(p => p.w.filter(w => !w[4]).map(w => ({ p, w }))).sort((a, b) => a.w[2] - b.w[2])[0];
+  return { text: `${y ? `받은 번호표: ${nm6t(ntP(y.p).n)} ${y.no || ''}번 · ${ntStT(y)}\n` : ''}창구 번호표를 미리 받으면 가서 기다리지 않아요 (예시)\n• 지금 대기 가장 적은 곳: ${nm6t(F.p.n)} ${F.w[1]} ${F.w[2]}명\n• 앞에 3명이 남으면 출발하라고 알려 드려요\n• 내 차례 뒤 3분 안에 안 오면 지나가요 · 미루기는 한 번만`,
+    src: [y ? { t: '내 번호표', a: 'ntgo', v: y.id } : { t: '번호표 받기', a: 'ntgo', v: null }, { t: '공공 서류', a: 'svc', v: 'doc' }], chips: ['독감 주사 어디서 맞아?'] }; };
+const aiRf = () => { const L = rfLive().filter(r => r.st !== 'q'), r = rfSoon();
+  return { text: `받는 중 ${L.length}개 · 한 달 약 ${won(rfMon())}\n${r ? `다음 배송: ${rfI(r.it).n} · ${rfStT(r)}\n` : ''}• 주기는 1·2·4·8주 중에서 골라요\n• 배송 이틀 전에 알려 드려요 · 필요 없으면 건너뛰기\n• 집을 비울 땐 2주·4주 쉬기 · 쉬는 동안엔 결제되지 않아요\n• 한 번에 2만 원 이상이면 배송비 무료`,
+    src: [r ? { t: `${rfI(r.it).n} 정기 배송`, a: 'rfgo', v: r.id } : { t: '정기 배송 신청', a: 'rfgo', v: null }, { t: '장보기', a: 'svc', v: 'mart' }], chips: ['은행 가서 줄 서기 싫어'] }; };
+const aiVx = () => { const D = vxDue(), y = vxAct(), c = VX17C.slice().sort((a, b) => b.has.flu - a.has.flu)[0];
+  return { text: `${y ? `예약: ${vxFN(y.who)} ${vxV(y.v).n} · ${md22(y.day)} ${y.t}\n` : ''}${D.length ? `맞을 때가 된 접종: ${D.map(d => `${d.f.n} ${d.v.n}${vxFree(d.f, d.v) ? '(무료)' : ''}`).join(', ')}\n` : ''}• 독감 백신이 가장 많이 남은 곳: ${nm6t(c.n)} ${c.has.flu}개\n• 13세 이하·65세 이상은 독감 무료 대상 (예시)\n• 열이 있는 날은 미루고, 접종 뒤 30분은 병원에서 쉬어요`,
+    src: [y ? { t: '접종 예약', a: 'vxgo', v: y.id } : { t: '예방접종', a: 'vxgo', v: null }, { t: '건강검진', a: 'svc', v: 'check' }], chips: ['생수 떨어질 때마다 주문하기 귀찮아'] }; };
 render(); renderDs();
 </script>

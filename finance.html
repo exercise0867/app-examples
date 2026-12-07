@@ -231,7 +231,7 @@ button.ac:hover > div:first-child { color: var(--c); }
 .w98start, .w98clock { display: none; }
 #dsw { position: fixed; z-index: 80; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px;
   font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
-.flow-open #dsw { display: none; }
+.flow-open #dsw { visibility: hidden; }   /* 10종15차: 시트·⌘K·온보딩이 열리면 숨김(자리는 유지) */
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px 7px 10px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
 #dsw .dsw-panel { width: 288px; max-width: calc(100vw - 24px); max-height: 72vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
@@ -244,10 +244,6 @@ button.ac:hover > div:first-child { color: var(--c); }
 #dsw .dsw-panel button.on .dsw-n em { color: #2B4BC8; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
 #dsw button:focus-visible { outline: 2px solid #2B4BC8; outline-offset: 2px; }
-@media (max-width: 767px) {
-  #dsw { bottom: auto; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; flex-direction: column; }
-  /* 13차: 디자인 버튼을 아래로 옮겨 머리줄 오른쪽 여백(76px)은 없앴다 */
-}
 
 /* ================= 컨셉 1 · 기본 (리디자인: 프리미엄 핀테크) =================
    딥 인디고 히어로 + 촘촘한 산세리프 탭룰러 숫자(Inter Tight) + 헤어라인 구분선 + 반투명 필 내비. 시스템 다크 모드 지원 */
@@ -4475,18 +4471,7 @@ html.wdragging, html.wdragging * { cursor: grabbing !important; -webkit-user-sel
   [data-concept="lg"] .rail button, [data-concept="lg"].lg-mini .rail button { height: 54px; }
   [data-concept="lg"] .rail button .t, [data-concept="lg"].lg-mini .rail button .t { max-height: 16px; opacity: calc(1 - var(--m, 0) * 1.8); transition: none; }
   [data-concept="lg"] .rail button svg { transform: translateY(calc(var(--m, 0) * 7px)); }
-  /* 13차: ⑦ 디자인 전환 버튼 — 아래로 스크롤하면 위로 접혀 숨고, 위로 스크롤하면 다시 나타난다 */
-  #dsw { transform: translateY(calc(var(--dm, 0) * -64px)); opacity: calc(1 - var(--dm, 0) * 1.4); }
-  html.dsw-off #dsw { pointer-events: none; }
-  [data-concept="win98"] #dsw { transform: none; opacity: 1; }
-  html[data-concept="win98"].dsw-off #dsw { visibility: hidden; }
-}
-/* 13차: 모바일 디자인 전환 버튼 — 머리줄(제목 자리)을 차지하지 않게 오른쪽 아래 탭바 위의 작은 동그라미로. 아래로 스크롤하면 오른쪽으로 빠져 숨는다 */
-@media (max-width: 767px) {
-  #dsw { top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); right: 12px; flex-direction: column-reverse;
-    transform: translateX(calc(var(--dm, 0) * 72px)); }
-  #dsw .dsw-btn { font-size: 0; gap: 0; width: 40px; height: 40px; padding: 0; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
-  #dsw .dsw-btn i { width: 18px; height: 18px; }
+  /* 10종15차: ⑦ 디자인 버튼은 숨기지 않고 아래로 스크롤하면 점만 남는 44px 동그라미로 접힌다(아래 10종15차 블록) */
 }
 /* 13차: 다시 그려도 이미 보인 토스트는 등장 애니메이션을 되풀이하지 않는다 */
 .toast.m13seen, [data-concept] .toast.m13seen { animation: none; }
@@ -4625,14 +4610,7 @@ html[data-concept="swiss"][data-vt]::view-transition-old(root) { animation: m13o
 [data-concept="swiss"] .wk button.today.on:not(:focus-visible) { outline: 2px solid var(--sw-bg); outline-offset: -4px; }
 /* 14차: 터치 대상 최소 24px (작은 링크·토스트 되돌리기) */
 #app button.link, .toast .toast-undo { min-height: 24px; }
-/* 14차: 모바일 디자인 동그라미 — 맨 위에서 카드 오른쪽 글자를 가리던 것: 오른쪽 가장자리에 붙는 작은 손잡이로 (포커스·열림이면 커진다) */
-@media (max-width: 767px) {
-  #dsw { right: 0; }
-  #dsw .dsw-btn { width: 30px; height: 44px; border-radius: 22px 0 0 22px; border-right: 0; justify-content: flex-start; padding-left: 8px; transition: width .2s var(--ease); }
-  #dsw .dsw-btn i { width: 16px; height: 16px; }
-  #dsw .dsw-btn[aria-expanded="true"], #dsw .dsw-btn:focus-visible { width: 48px; padding-left: 14px; }
-  #dsw .dsw-panel { margin-right: 12px; }
-}
+/* 10종15차: 14차 모바일 손잡이(30×44)는 공통 알약으로 바꿨다 */
 /* 14차: 보기 설정 — 글자 크기 단계(본문 전체 확대: 레이아웃이 함께 다시 흐른다) */
 html[data-fs="1"] #app { zoom: 1.15; }
 html[data-fs="2"] #app { zoom: 1.3; }
@@ -4881,12 +4859,7 @@ html.a11y-rm *, html.a11y-rm *::before, html.a11y-rm *::after { transition: none
   html[data-fs="1"] #app .hero16 .h16-num { font-size: 34px; }
   html[data-fs="2"] #app .hero16 .h16-num { font-size: 30px; }
 }
-/* 17차: 태블릿·데스크톱 디자인 버튼 — 오른쪽 아래 알약(약 80px)이 카드 오른쪽 아래 링크(총자산 '금액 숨기기' 등)를 가리던 것
-   → 본문 오른쪽 여백(32~40px) 안에 들어가는 28px 동그라미. 마우스를 올리거나 포커스·열림이면 원래 알약으로 펼친다 */
-@media (min-width: 768px) {
-  #dsw { right: 2px; }
-  #dsw .dsw-btn:not([aria-expanded="true"]):not(:hover):not(:focus-visible) { font-size: 0; gap: 0; width: 28px; height: 28px; padding: 0; justify-content: center; }
-}
+/* 10종15차: 17차 28px 동그라미는 공통 알약(40px)으로 — 가림은 본문 아래 여백·버튼 올림으로 푼다 */
 /* ================= 18차: 투자 포트폴리오 · 함께 쓰는 가계부 · 고정비 절감 진단 — 기존 토큰(--c, --c2, --ink, --mut, --ln, --b1~b4, --pos, --neg)만 사용 ================= */
 .ml18-err { color: var(--neg); font-size: 13px; font-weight: 600; }
 #app .fbtn.ml18-cta { margin: 8px 0 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 20px; font-size: 15px; }
@@ -5559,6 +5532,38 @@ html[data-concept="scrap"] #dsw button:focus-visible { outline: 3px solid var(--
 #dsw .dsw-panel button[data-c] > .csw { margin-top: 2px; }
 #dsw .dsw-tx { display: block; flex: 1; min-width: 0; }
 .cmdres .rcp > .csw { margin: 4px 0; }
+/* 10종15차: ⌘K 묶음 */
+.cmdres .cmdg { display: flex; flex-direction: column; gap: 8px; }
+.cmdres .cmdgh { margin: 6px 2px 0; font-weight: 700; }
+.cmdres .cmdgh small { font-weight: 500; margin-left: 4px; }
+.cmdres .cmdmore { justify-content: center; min-height: 44px; font-weight: 600; color: var(--c); }
+/* 10종15차: 디자인 버튼 공통 규칙 — 화면 오른쪽 아래 고정 알약(데스크톱 40px · 모바일 44px), 모든 컨셉에서 같은 중립 스타일
+   --dz-b = 화면 아래에서 버튼까지 거리(JS dswPlace: 모바일은 탭바·엄지 버튼 위), --dz-lift = 0 고정(비켜서기 없음),
+   --dz-top = 버튼 윗변 + 8px(토스트를 그 위로) */
+html #dsw#dsw { position: fixed; top: auto; left: auto; right: 16px; bottom: calc(var(--dz-b, 16px) + var(--dz-lift, 0px) + env(safe-area-inset-bottom, 0px)); z-index: 80; transition: bottom .18s ease;
+  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; transform: none; opacity: 1; pointer-events: auto; }
+html[data-concept] #dsw#dsw .dsw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: auto; min-width: 40px; height: 40px; margin: 0;
+  padding: 0 16px 0 13px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: #15171C; color: #FFFFFF; text-shadow: none; letter-spacing: normal; transform: none; transition: none;
+  font: 600 14px/1 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; white-space: nowrap; }
+html[data-concept] #dsw#dsw .dsw-btn:hover { background: #262A33; }
+html[data-concept] #dsw#dsw .dsw-btn > i { flex: none; width: 14px; height: 14px; border: 0; border-radius: 50%; box-shadow: none; transform: none; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); }
+html[data-concept] #dsw#dsw .dsw-btn .dsw-cn { display: none; font-weight: 500; color: rgba(255,255,255,.74); }
+html[data-concept] #dsw#dsw .dsw-btn:focus-visible { outline: 3px solid #2B4BC8; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF, 0 6px 18px rgba(0,0,0,.28); }
+html #dsw#dsw .dsw-panel { margin: 0; max-width: calc(100vw - 24px); max-height: min(74vh, calc(100vh - var(--dz-b, 16px) - var(--dz-lift, 0px) - 72px - env(safe-area-inset-bottom, 0px))); max-height: min(74dvh, calc(100dvh - var(--dz-b, 16px) - var(--dz-lift, 0px) - 72px - env(safe-area-inset-bottom, 0px))); overflow-y: auto; }
+@media (min-width: 1024px) { html[data-concept] #dsw#dsw .dsw-btn .dsw-cn { display: inline; } }
+@media (max-width: 767px) {
+  html #dsw#dsw { right: 12px; }
+  html[data-concept] #dsw#dsw .dsw-btn { height: 44px; min-width: 44px; padding: 0 16px 0 14px; }
+  /* 아래로 스크롤하면 점만 남는 44px 동그라미로 접힌다(13차 --dm) · 열려 있거나 포커스면 펼친 그대로 */
+  html.dsw-off[data-concept] #dsw#dsw .dsw-btn:not([aria-expanded="true"]):not(:focus-visible) { width: 44px; padding: 0; gap: 0; font-size: 0; }
+  html.dsw-off[data-concept] #dsw#dsw .dsw-btn:not([aria-expanded="true"]):not(:focus-visible) > i { width: 16px; height: 16px; }
+  #app > .toast { bottom: max(calc(92px + env(safe-area-inset-bottom, 0px)), var(--dz-top, 0px)); }
+}
+/* 본문 맨 아래 콘텐츠가 버튼에 가리지 않게: 버튼 높이 + 24px */
+#app > .main { padding-bottom: max(48px, calc(var(--dz-b, 16px) + 68px + env(safe-area-inset-bottom, 0px))); }
+@media (forced-colors: active) { html[data-concept] #dsw#dsw .dsw-btn { border: 1px solid ButtonText; } html[data-concept] #dsw#dsw .dsw-btn:focus-visible { outline-color: Highlight; } }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 
 <div id="app"></div>
@@ -6194,30 +6199,38 @@ function allPage() {
     <section class="card span2"><h3>내 이용 현황</h3>${kv([['예약 이체', `${S.sched.length}건`], ['연결한 계좌', `${S.acc.length}개`], ['이체 한도', `1회 ${manW(S.lim.once)} · 1일 ${manW(S.lim.day)}`], ['간편 비밀번호', locked() ? '<span class="badge neg">잠김</span>' : '사용 중'], ['데이터 저장', canSave ? '이 브라우저에 자동 저장' : '저장할 수 없는 환경']])}</section></div>`;
 }
 /* 9차: 명령 팔레트 (헤더 검색 · Ctrl/⌘+K) — 화면·기능 + 내역·계좌·정기 결제·예산을 한 번에 찾는다 */
-let cmdCnt = '', cmdSayT;   /* 10종14차: 검색 결과 수 알림 */
+let cmdCnt = '', cmdSayT, cmdEx = new Set(), cmdExQ = '';   /* 10종15차: 펼친 묶음 */   /* 10종14차: 검색 결과 수 알림 */
 function cmdList(raw) {
   const q = raw.trim().toLowerCase(), it = [];
   /* 검색어가 없으면 자주 쓰는 순서(송금·내역·예산…)로 */
   const POP = ['송금하기', '거래 내역', /* 16차 */ '영수증 기록', '예산', '정기 결제', '정기결제 달력', '소비 캘린더', '월간 리포트', '저축 목표', '목표 저축 시뮬레이터', /* 18차 */ '투자 포트폴리오', '함께 쓰는 가계부', '고정비 절감 진단', '신용점수', '내 카드', '이체 한도', /* 20차 */ '맞춤 설정', '페르소나 전환 (데모)'];
   const ord = q ? REG.map((r, i) => i) : [...POP.map(n => REG.findIndex(r => r[1] === n)), ...REG.map((r, i) => i).filter(i => !POP.includes(REG[i][1]))];
-  ord.forEach(i => { const r = REG[i]; if (r && regHit(q, r)) it.push([`r:${i}`, r[2], r[1], r[0]]); });
-  if (q) it.push(...cmdConcepts(q));   /* 10종14차: 디자인 컨셉 20개 */
+  /* 10종15차: 검색어가 있으면 묶음(화면·기능 · 디자인 · 계좌·결제·예산 · 내역)별로 — 묶음마다 5개 + "더 보기 (+N)", 전체 상한 없음. 순서는 기존 그대로 */
+  const G = q ? [['fn', '화면·기능', []], ['dz', '디자인', []], ['ac', '계좌·결제·예산', []], ['tx', '내역', []]] : null, gi = k => G.find(g => g[0] === k)[2];
+  ord.forEach(i => { const r = REG[i]; if (r && regHit(q, r)) (q ? gi('fn') : it).push([`r:${i}`, r[2], r[1], r[0]]); });
   if (q) {
-    S.acc.forEach((a, i) => { if ((a.n + ' ' + a.b).toLowerCase().includes(q)) it.push([`a:${i}`, 'bank', esc(a.n), '계좌 · ' + hid(won(a.v))]); });
-    S.subs.forEach((x, i) => { if (x.n.toLowerCase().includes(q)) it.push([`s:${i}`, 'card', esc(x.n), `정기 결제 · ${won(x.a)}`]); });
-    S.bud.forEach(b => { if (b.c.includes(q)) it.push([`b:${b.c}`, 'pie', `${b.c} 예산`, `${won(b.u)} / ${won(b.b)}`]); });
-    [10, 9].forEach(m => TX[m].forEach((x, i) => { if ((x.n + ' ' + x.c + ' ' + (x.m || '')).toLowerCase().includes(q)) it.push([`t:${m}:${i}`, 'list', esc(x.n), `내역 · ${m}월 ${x.d}일 · ${sgn(x.a)}원`]); }));
+    gi('dz').push(...cmdConcepts(q));   /* 10종14차: 디자인 컨셉 20개 */
+    S.acc.forEach((a, i) => { if ((a.n + ' ' + a.b).toLowerCase().includes(q)) gi('ac').push([`a:${i}`, 'bank', esc(a.n), '계좌 · ' + hid(won(a.v))]); });
+    S.subs.forEach((x, i) => { if (x.n.toLowerCase().includes(q)) gi('ac').push([`s:${i}`, 'card', esc(x.n), `정기 결제 · ${won(x.a)}`]); });
+    S.bud.forEach(b => { if (b.c.includes(q)) gi('ac').push([`b:${b.c}`, 'pie', `${b.c} 예산`, `${won(b.u)} / ${won(b.b)}`]); });
+    [10, 9].forEach(m => TX[m].forEach((x, i) => { if ((x.n + ' ' + x.c + ' ' + (x.m || '')).toLowerCase().includes(q)) gi('tx').push([`t:${m}:${i}`, 'list', esc(x.n), `내역 · ${m}월 ${x.d}일 · ${sgn(x.a)}원`]); }));
+    G.forEach(g => it.push(...g[2]));
   }
-  const L = it.slice(0, q ? 14 : 22);
-  /* 12차: 입력한 문장을 그대로 AI에게 — 결과가 없거나 질문 같으면 맨 위, 아니면 맨 아래 */
+  if (raw !== cmdExQ) { cmdEx = new Set(); cmdExQ = raw; }   /* 검색어가 바뀌면 펼침을 되돌린다 */
+  const L = q ? [] : it.slice(0, 22);
+  /* 12차: 입력한 문장을 그대로 AI에게 — 결과가 없거나 질문 같으면 맨 위, 아니면 맨 아래 (묶음 규칙 밖) */
+  let aiTop = '', aiBot = '';
   if (S.aiOn) { const r = [`ai:${esc(raw.trim())}`, 'spark', q ? `AI에게 묻기 · ‘${esc(raw.trim())}’` : 'AI에게 묻기', q ? '입력한 문장을 그대로 AI에게 보내요' : '지출 질문 · 월간 리포트 · 이상 거래'];
-    if (q && (!L.length || /\?|얼마|어디|왜|뭐|있어|알려|보여|어때|했어/.test(q))) L.unshift(r); else L.push(r); }
-  /* 10종14차: 개수 제한에 걸리면 보이는 수와 전체 수를 함께 — 화면 글과 스크린리더 알림(cmdCnt)이 같은 문구 */
-  const shown = Math.min(it.length, q ? 14 : 22);
-  cmdCnt = q ? (it.length ? (shown < it.length ? `검색 결과 ${it.length}개 중 ${shown}개` : `검색 결과 ${it.length}개`) : '맞는 결과가 없어요') : '';
-  return `<span class="lbl">${q ? (shown < it.length ? `검색 결과 ${it.length}개 중 ${shown}개` : `검색 결과 ${it.length}개`) : '자주 찾는 화면·기능'} · ↑↓로 이동, Enter로 열기</span>` + (L.length ? L.map(([v, i, t, d]) => `<button class="rcp" data-a="cmdgo" data-v="${v}">${i[0] === '<' ? i : `<span class="av">${ic(i, 18)}</span>`}<div style="flex:1;min-width:0">${t}<small>${d}</small></div>${ic('chev', 14)}</button>`).join('')
-    : `<div class="empty" style="padding:24px 8px"><div class="emp-ic">${ic('search', 26)}</div>‘${esc(raw.trim())}’${__jo(esc(raw.trim()), '을(를)')} 찾지 못했어요</div>`);
+    if (q && (!it.length || /\?|얼마|어디|왜|뭐|있어|알려|보여|어때|했어/.test(q))) aiTop = cmdBtn(r); else aiBot = cmdBtn(r); }
+  /* 결과 수 = 실제 일치 전체(펼치지 않은 것 포함) — 화면 글과 스크린리더 알림(cmdCnt)이 같은 문구 */
+  cmdCnt = q ? (it.length ? `검색 결과 ${it.length}개` : '맞는 결과가 없어요') : '';
+  const body = q ? G.filter(g => g[2].length).map(([k, n, A]) => { const ex = cmdEx.has(k) || A.length <= 5, V = ex ? A : A.slice(0, 5);
+      return `<div class="cmdg" role="group" aria-labelledby="cmdg-${k}"><div class="lbl cmdgh" id="cmdg-${k}">${n} <small>${A.length}개</small></div>${V.map((r, j) => cmdBtn(r, k + ':' + j)).join('')}${ex ? '' : `<button class="rcp cmdmore" data-a="cmdmore" data-v="${k}" aria-label="${n} 더 보기, ${A.length - 5}개 더">더 보기 (+${A.length - 5})</button>`}</div>`; }).join('')
+    : L.map(r => cmdBtn(r)).join('');
+  return `<span class="lbl">${q ? `검색 결과 ${it.length}개` : '자주 찾는 화면·기능'} · ↑↓로 이동, Enter로 열기</span>` + ((it.length || L.length) ? aiTop + body + aiBot
+    : (aiTop || aiBot) || `<div class="empty" style="padding:24px 8px"><div class="emp-ic">${ic('search', 26)}</div>‘${esc(raw.trim())}’${__jo(esc(raw.trim()), '을(를)')} 찾지 못했어요</div>`);
 }
+const cmdBtn = ([v, i, t, d], g) => `<button class="rcp" data-a="cmdgo" data-v="${v}"${g ? ` data-gi="${g}"` : ''}>${i[0] === '<' ? i : `<span class="av">${ic(i, 18)}</span>`}<div style="flex:1;min-width:0">${t}<small>${d}</small></div>${ic('chev', 14)}</button>`;
 function cmdSheet() {
   return fhd('검색') + `<div class="fb"><input class="inp" id="cmdq" type="search" data-in="cmdq" data-enter="cmdfirst" value="${esc(S.flow.q || '')}" placeholder="화면·기능·내역 검색 (예: 송금, 카페, 한도)" aria-label="앱 검색" aria-controls="cmdres" autocomplete="off">
     <div id="cmdres" class="cmdres" role="group" aria-label="검색 결과">${cmdList(S.flow.q || '')}</div></div>`;
@@ -6332,7 +6345,7 @@ function flowHtml() {
     /* 16차 */ paycal: [paycalSheet, '정기결제 달력'], sim: [simSheet, '목표 저축 시뮬레이터'], ocr: [ocrSheet, '영수증 기록'], onb: [onbSheet, '머니로그 시작하기'],
     /* 18차 */ pf: [pfSheet, '투자 포트폴리오'], share: [shareSheet, '함께 쓰는 가계부'], fixc: [fixcSheet, '고정비 절감 진단'], /* 20차 */ pz: [pzSheet, '맞춤 설정'], persona: [personaSheet, '페르소나 전환'], /* 21차 */ rtdemo: [rtDemoSheet, '실시간 시뮬레이션'],
     /* 22차 */ loan: [loanSheet, '대출 상환 계획'], recap: [recapSheet, '2026 소비 회고'], gift: [giftSheet, '경조사 장부'], fxr: [fxrSheet, '해외 결제·환율'],
-    /* 24차 */ asv: [asvSheet, '저축 자동 규칙'], rfd: [rfdSheet, '환불 추적'], nw: [nwSheet, '순자산'], /* 25차 */ cbn: [cbnSheet, '카드 혜택 추천'], trp: [trpSheet, '여행 경비'], txc: [txcSheet, '세금·공과 달력'], kid: [kidSheet, '자녀 용돈'], /* 26차 */ utl: [utlSheet, '공과금 비교·절약'], wsh: [wshSheet, '사고 싶은 것'], mat: [matSheet, '예·적금 만기'], /* 27차 */ frl: [frlSheet, '프리랜서 수입'], rul: [rulSheet, '자동 분류 규칙'], clm: [clmSheet, '실손 보험 청구'], /* 28차 */ efd: [efdSheet, '비상금 진단'], iou: [iouSheet, '빌려준 돈·빌린 돈'], car: [carSheet, '자동차 유지비'], pen: [penSheet, '연금·노후 준비'], /* 29차 */ pet: [petSheet, '반려동물 지출'], hou: [houSheet, '전·월세 계약'], vch: [vchSheet, '기프티콘·상품권'], /* 10종1차 */ psl: [pslSheet, '월급 명세서'], scm: [scmSheet, '금융 사기 점검'], myh: [myhSheet, '내 집 마련'], /* 10종2차 */ ins: [insSheet, '카드 할부'], cls: [clsSheet, '월 마감'], dor: [dorSheet, '잠자는 돈 찾기'], /* 10종3차 */ cov: [covSheet, '보험 보장 분석'], gvt: [gvtSheet, '자녀 증여 기록'], lgc: [lgcSheet, '비상 금융 노트'], /* 10종5차 */ prt: [prtSheet, '부모님 생활비 분담'], snk: [snkSheet, '연간 큰 지출'], rvw: [rvwSheet, '소비 만족 돌아보기'], /* 10종6차 */ prc: [prcSheet, '나만의 물가 노트'], bnf: [bnfSheet, '받을 수 있는 지원금'], urg: [urgSheet, '급할 때 돈 마련'], /* 10종8차 */ rcut: [rcSheet, '금리 인하 요구'], fee: [feeSheet, '카드 연회비 점검'], job: [jobSheet, '퇴직·이직 돈 정리'], /* 10종9차 */ lowbal: [lbSheet, '잔액 부족 미리 막기'], duty: [dtSheet, '해외 직구 관세'], wdr: [wdSheet, '가입 철회 기한'], /* 10종10차 */ mvacc: [mvaSheet, '주거래 통장 옮기기'], revo: [rvoSheet, '리볼빙 빠져나오기'], trial: [ftrSheet, '무료 체험 끝나는 날'], /* 10종12차 */ cyc: [cycSheet, '카드 결제일 맞추기'], mpay: [mpSheet, '휴대폰 소액결제'], wnd: [wndSheet, '목돈 나눠 담기'] }[f.k];
+    /* 24차 */ asv: [asvSheet, '저축 자동 규칙'], rfd: [rfdSheet, '환불 추적'], nw: [nwSheet, '순자산'], /* 25차 */ cbn: [cbnSheet, '카드 혜택 추천'], trp: [trpSheet, '여행 경비'], txc: [txcSheet, '세금·공과 달력'], kid: [kidSheet, '자녀 용돈'], /* 26차 */ utl: [utlSheet, '공과금 비교·절약'], wsh: [wshSheet, '사고 싶은 것'], mat: [matSheet, '예·적금 만기'], /* 27차 */ frl: [frlSheet, '프리랜서 수입'], rul: [rulSheet, '자동 분류 규칙'], clm: [clmSheet, '실손 보험 청구'], /* 28차 */ efd: [efdSheet, '비상금 진단'], iou: [iouSheet, '빌려준 돈·빌린 돈'], car: [carSheet, '자동차 유지비'], pen: [penSheet, '연금·노후 준비'], /* 29차 */ pet: [petSheet, '반려동물 지출'], hou: [houSheet, '전·월세 계약'], vch: [vchSheet, '기프티콘·상품권'], /* 10종1차 */ psl: [pslSheet, '월급 명세서'], scm: [scmSheet, '금융 사기 점검'], myh: [myhSheet, '내 집 마련'], /* 10종2차 */ ins: [insSheet, '카드 할부'], cls: [clsSheet, '월 마감'], dor: [dorSheet, '잠자는 돈 찾기'], /* 10종3차 */ cov: [covSheet, '보험 보장 분석'], gvt: [gvtSheet, '자녀 증여 기록'], lgc: [lgcSheet, '비상 금융 노트'], /* 10종5차 */ prt: [prtSheet, '부모님 생활비 분담'], snk: [snkSheet, '연간 큰 지출'], rvw: [rvwSheet, '소비 만족 돌아보기'], /* 10종6차 */ prc: [prcSheet, '나만의 물가 노트'], bnf: [bnfSheet, '받을 수 있는 지원금'], urg: [urgSheet, '급할 때 돈 마련'], /* 10종8차 */ rcut: [rcSheet, '금리 인하 요구'], fee: [feeSheet, '카드 연회비 점검'], job: [jobSheet, '퇴직·이직 돈 정리'], /* 10종9차 */ lowbal: [lbSheet, '잔액 부족 미리 막기'], duty: [dtSheet, '해외 직구 관세'], wdr: [wdSheet, '가입 철회 기한'], /* 10종10차 */ mvacc: [mvaSheet, '주거래 통장 옮기기'], revo: [rvoSheet, '리볼빙 빠져나오기'], trial: [ftrSheet, '무료 체험 끝나는 날'], /* 10종12차 */ cyc: [cycSheet, '카드 결제일 맞추기'], mpay: [mpSheet, '휴대폰 소액결제'], wnd: [wndSheet, '목돈 나눠 담기'], /* 10종16차 */ mis: [misSheet, '잘못 보낸 돈 되찾기'], wed: [wedSheet, '결혼 준비 돈'], est: [estSheet, '가족이 떠난 뒤 금융 정리'], /* 10종17차 */ don: [donSheet, '기부·후원 관리'], itx: [itxSheet, '투자 소득 세금 미리 보기'], acc: [accSheet, '자동차 사고 돈 처리'] }[f.k];
   if (SH) return fwrap(SH[0](), SH[1]);
   const hd = t => fhd(t, f.step > 0 && f.step < 4) + `<div class="steps" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= f.step ? 'on' : ''}"></i>`).join('')}</div>`;
   let h;
@@ -6562,6 +6575,7 @@ const ACT = {
   /* 9차: 전체 메뉴 · 명령 팔레트 실행 */
   reg: v => { const r = REG[+v]; if (!r) return; S.flow = null; ACT[r[3]](r[4] == null ? undefined : r[4]); },
   cmd: () => { if (S.flow && S.flow.k === 'cmd') S.flow = null; else S.flow = { k: 'cmd', q: '' }; },
+  cmdmore: v => { cmdEx.add(v); setTimeout(() => { const e = document.querySelector(`#cmdres [data-gi="${v}:5"]`); if (e) e.focus(); }, 0); },   /* 10종15차: 묶음 더 보기 → 펼친 첫 새 항목으로 */
   cmdfirst: () => { const b = $('#cmdres [data-a="cmdgo"]'); if (b) ACT.cmdgo(b.dataset.v); },
   cmdgo: v => { if (v.startsWith('ai:')) { const t = v.slice(3); S.flow = null; if (t) aiAsk(t); else aiOpen(); return; } /* 12차 */ const [k, a, b] = v.split(':'); S.flow = null;
     if (k === 'c') { const c = CONCEPTS.find(x => x[0] === a); if (!c) return; window.setConcept(a); toast(`디자인을 ${c[1]}${__jo(c[1], '(으)로')} 바꿨어요`); return; }   /* 10종14차 */
@@ -7105,15 +7119,35 @@ function cmdConcepts(q) {
     .map(([id, n, era]) => [`c:${id}`, cswatch(id), `디자인: ${n}`, id === concept ? `${era} · 사용 중` : era]);
 }
 function renderDsw() {
-  dswEl.innerHTML = `<button class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인</button>
+  dswEl.innerHTML = `<button class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인<span class="dsw-cn">· ${(CONCEPTS.find(x => x[0] === concept) || ['', ''])[1] /* 10종15차: 1024px 이상에서만 보임 */}</span></button>
     ${dswOpen ? `<div class="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h">디자인 컨셉 ${CONCEPTS.length}가지</div>
       ${CONCEPTS.map(([id, n, era, d]) => `<button role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}">${cswatch(id) /* 10종14차 */}<span class="dsw-tx"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">새 기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
+/* 10종15차: 디자인 버튼 자리 — 모바일은 아래 탭바(+12px)·엄지 버튼(+8px) 위, 데스크톱은 오른쪽 아래 16px (늘 같은 자리).
+   탭바의 스크롤 축소(transform)에 흔들리지 않게 계산된 bottom + offsetHeight로 잰다(글자 크게 보기 zoom 반영).
+   --dz-top(버튼 윗변 + 8px)은 토스트를 버튼 위로 올리는 데 쓴다 */
+function dswPlace() {
+  const R = document.documentElement, mob = innerWidth < 768, z = parseFloat(getComputedStyle($('#app')).zoom) || 1;
+  const up = el => { if (!el || !el.offsetParent && getComputedStyle(el).position !== 'fixed') return 0; const c = getComputedStyle(el); if (c.display === 'none' || c.visibility === 'hidden' || c.position !== 'fixed') return 0;
+    const b = parseFloat(c.bottom); return isFinite(b) && b < innerHeight / 2 ? (b + el.offsetHeight) * z : 0; };
+  let b = 16;
+  if (mob) { b = 12; const rl = up($('#app > .rail')); if (rl) b = rl + 12; const fb = up($('#app > .fab16')); if (fb) b = Math.max(b, fb + 8); }
+  R.style.setProperty('--dz-b', Math.round(b) + 'px');
+  const bt = dswEl.querySelector('.dsw-btn'); if (!bt) return;
+  const lift = 0;   /* 10종15차 조정: 비켜서기 없음 — 버튼은 늘 같은 자리(고정된 탭바·엄지 버튼 위로만 올림), 스크롤되는 콘텐츠는 본문 아래 여백으로 */
+  R.style.setProperty('--dz-lift', Math.round(lift) + 'px');
+  if (bt.offsetHeight) R.style.setProperty('--dz-top', Math.round(b + lift + bt.offsetHeight + 8) + 'px');
+}
+/* 스크롤이 멈추면(160ms) · 화면 전환 애니메이션이 끝나면 다시 잰다 */
+let dswT = 0, dswDue = 0; const dswLater = ms => { const t = performance.now(), d = Math.max(t + ms, dswT ? dswDue : 0); clearTimeout(dswT); dswDue = d; dswT = setTimeout(() => { dswT = 0; dswPlace(); }, d - t); };   /* 먼저 잡힌 더 늦은 때는 당기지 않는다 */
+addEventListener('scroll', () => dswLater(160), { passive: true });
+new MutationObserver(() => dswLater(300)).observe($('#app'), { childList: true, subtree: true, characterData: true });   /* 늦게 채워지는 내용(불러오기·숫자 올라가기)에도 */
+$('#app').addEventListener('animationend', () => dswLater(60));   /* 화면 등장 애니메이션(위로 살짝 올라옴)이 끝난 자리로 */
 window.setConcept = id => {
   if (!CONCEPTS.some(x => x[0] === id)) return;
   concept = id; document.documentElement.dataset.concept = id;
   try { localStorage.setItem('design-concept', id); } catch (e) {}
-  render(); renderDsw();
+  render(); renderDsw(); dswPlace();
 };
 dswEl.addEventListener('click', e => {
   const b = e.target.closest('[data-c]'); if (!b) return;
@@ -7126,6 +7160,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && dswOpen) { dswOpen = false; renderDsw(); const t = dswEl.querySelector('.dsw-btn'); if (t) t.focus(); e.stopImmediatePropagation(); e.preventDefault(); }
 }, true);
 renderDsw();
+window.addEventListener('resize', () => dswPlace());   /* 10종15차 */
 /* =====================================================================
    13차: 모션·인터랙션 — 새 기능 없이 움직임만 다듬는다
    ① 홈 위젯 끌어서 순서 바꾸기(Pointer Events + FLIP) · 줄 빈칸 없는 칸 배치  ② 스크롤 연동 연속 축소(상단 바 --p · 탭바 --m)
@@ -7336,7 +7371,7 @@ let vtFlowTx = false, vtTxV = '';
 /* 그린 뒤: 거래 상세 위치 기억(닫을 때 그 줄로 되돌아가는 공유 요소) · 머리줄 재기 · 스크롤 값 · 카운트업 · 마이크로 인터랙션 · AI 등장 · 스와이프 초기화 */
 function m13After() {
   if (S.flow && S.flow.k === 'tx') vtTxV = S.flow.m + ':' + TX[S.flow.m].indexOf(S.flow.x);
-  swOpen = null; scMeasure(); scApply(); cuAfter(); tapAfter(); aiAfter();
+  swOpen = null; scMeasure(); scApply(); cuAfter(); tapAfter(); aiAfter(); dswPlace(); dswLater(480);   /* 10종15차: 등장 애니메이션(.main.enter ~0.4s)이 끝난 뒤 한 번 더 */
 }
 
 /* ---------- ④ AI 아래 시트(모바일): 손잡이·머리줄을 끌어 내리면 닫힘 ----------
@@ -15731,6 +15766,913 @@ const rtEventT12 = rtEvent; rtEvent = type => {
   RT.lastHM = nowHM(); if (n) rtPush(n); rtRender(); return n ? 1 : 0;
 };
 
+/* =====================================================================
+   10종16차: 새 기능 3종 — 잘못 보낸 돈 되찾기(mis) · 결혼 준비 돈(wed) · 가족이 떠난 뒤 금융 정리(est)
+   - 고정 후보 없이 사용자 하루·한 달·인생 사건에서 직접 찾음(근거는 progress.md 표): ‘착오’·‘잘못 보낸’·‘예식’·‘혼수’·‘상속’은 10개 앱 모든 차수에 없음
+   - 잘못 보낸 돈 되찾기: 계좌·금액을 잘못 보냈을 때 은행 반환 요청 → 받는 사람 동의 기다리기 → 공적 반환 지원 신청(예시 조건) → 돌려받음 확인
+   - 결혼 준비 돈: 예식일·총예산 · 항목별 예산/계약 금액/낸 돈/잔금 날짜 · 나·예비 배우자·양가 도움 분담 · 잔금 보내기
+   - 가족이 떠난 뒤 금융 정리: 돌아가신 날 기준 기한 있는 일(사망 신고·상속 결정·상속세 신고·보험금 청구) · 찾은 재산·빚 · 기관마다 정리 요청
+   - 모두 기존 시트(S.flow) 틀 → 포커스 가두기 · Esc · 뒤로 가기 · 끌어 닫기 그대로 · 12차와 같은 도우미(t6Home·t8Dd·t8DL·f24Err·f28Del·t3Done·t9Name·t9Clr·t10Flow) · 새 CSS 없음
+   - 저장: moneylog-t16-misdirect · moneylog-t16-wedding · moneylog-t16-estate · 데모 초기화 때 기본값으로
+   - 오프라인이면 보내는 동작(반환 요청 · 공적 반환 지원 신청 · 잔금 보내기 · 정리 요청)은 22차 ml22Q로 ‘보낼 예정’에 담는다 · 오늘 = 2026.10.07(수) · 이름·금액·기한·조건은 모두 예시
+   ===================================================================== */
+// 10종16차: 아이콘 (24px 격자 · 1.8 선)
+Object.assign(I, { mis16: 'M3 12h12M11 8l4 4-4 4M21 5v14M19 19a6 6 0 0 1-6-6',
+  wed16: 'M9 14a5 5 0 1 0 0 .01M15 14a5 5 0 1 0 0 .01M10 4l2 3 2-3',
+  est16: 'M4 21h16M6 21V10l6-5 6 5v11M10 21v-5h4v5M12 10v2' });
+
+/* ---------- 10종16차: 데이터 (예시) ---------- */
+// 10종16차: 잘못 보낸 돈 — it(to 받은 사람 · bk 은행 · a 되찾을 돈 · d 보낸 날 · w 무엇을 잘못 · st new/bank/pub/back · rd 은행 요청한 날 · pd 지원 신청한 날 · bd 돌려받은 날)
+const MIS_W = [['acct', '계좌를 잘못 골랐어요'], ['amt', '금액을 잘못 적었어요'], ['dup', '두 번 보냈어요']];
+const MIS_ST = { new: ['반환 요청 전', 'alert', 'late'], bank: ['은행이 연락 중', 'clock', ''], pub: ['반환 지원 신청함', 'clock', ''], back: ['돌려받았어요', 'check', 'ok'] };
+const MIS_SEED = { nid: 10, it: [
+  { id: 1, to: '김*진', bk: '별빛은행', a: 300000, d: '2026-10-06', w: 'acct', st: 'new' },
+  { id: 2, to: '박*수', bk: '온길은행', a: 1200000, d: '2026-09-08', w: 'amt', st: 'bank', rd: '2026-09-08' },
+  { id: 3, to: '이*민', bk: '하루은행', a: 50000, d: '2026-06-02', w: 'dup', st: 'back', rd: '2026-06-02', bd: '2026-06-05' }] };
+// 10종16차: 결혼 준비 돈 — dt 예식일 · bud 총예산 · it(n · c 종류 · e 예산 · a 계약 금액(0 = 아직) · p 낸 돈 · due 잔금 날짜 · who 누가)
+const WED_C = [['hall', '예식', 'users'], ['home', '신혼집', 'home'], ['gear', '가전·가구', 'grid'], ['gift', '예물·예단', 'gift'], ['trip', '신혼여행', 'flag'], ['etc', '그 밖', 'coin']];
+const WED_WHO = [['me', '나'], ['pt', '예비 배우자'], ['fam', '양가 도움']];
+const WED_SEED = { dt: '2027-04-17', bud: 30000000, nid: 10, it: [
+  { id: 1, n: '예식장 대관·식대', c: 'hall', e: 12000000, a: 11500000, p: 1000000, due: '2027-03-17', who: 'fam' },
+  { id: 2, n: '스튜디오·드레스·메이크업', c: 'hall', e: 3000000, a: 2800000, p: 300000, due: '2026-10-20', who: 'me' },
+  { id: 3, n: '가전·가구', c: 'gear', e: 8000000, a: 0, p: 0, due: '', who: 'pt' },
+  { id: 4, n: '신혼여행', c: 'trip', e: 5000000, a: 0, p: 0, due: '', who: 'pt' },
+  { id: 5, n: '예물 반지', c: 'gift', e: 2000000, a: 1800000, p: 1800000, due: '2026-09-26', who: 'me' }] };
+// 10종16차: 가족이 떠난 뒤 금융 정리 — rel 관계 · dd 돌아가신 날 · ck(단계 id → 마친 날) · it(n · k 종류 · a 금액 · st ''/req 정리 요청함/done 정리 끝)
+const EST_REL = ['아버지', '어머니', '배우자', '그 밖 가족'];
+const EST_STEP = [['cert', '사망 신고', 30, '주민센터·시청·구청 · 신고하면서 금융 재산 조회도 함께 신청할 수 있어요'],
+  ['look', '금융 재산 한꺼번에 조회', 0, '은행·카드·보험·대출·연금을 한 번에 조회해요 · 결과는 보통 2~3주 걸려요'],
+  ['auto', '자동이체·정기결제 멈추기', 0, '통신·구독·보험료가 계속 빠져나가지 않게 기관마다 알려요'],
+  ['dec', '상속 받을지 정하기', 90, '빚이 더 많으면 포기나 한정 승인을 검토해요 · 기한이 지나면 그대로 받은 것으로 봐요'],
+  ['tax', '상속세 신고', 182, '신고가 필요한지 세무 상담으로 먼저 확인해요'],
+  ['ins', '사망 보험금 청구', 1095, '보통 3년 안에 청구해요 · 보험사마다 서류가 달라요']];
+const EST_K = [['bank', '예금·통장', 'bank', 1], ['ins', '보험', 'shield', 1], ['inv', '투자·연금', 'trend', 1], ['card', '카드', 'card', 0], ['loan', '대출', 'alert', -1]];
+const EST_DO = { bank: '상속인 명의로 찾거나 옮겨요', ins: '보험금을 청구해요', inv: '명의를 바꾸거나 해지해요', card: '해지하고 남은 대금을 확인해요', loan: '상속을 정한 뒤 갚거나 정리해요' };
+const EST_SEED = { rel: '아버지', dd: '2026-09-20', nid: 10, ck: { cert: '2026-09-24' }, it: [
+  { id: 1, n: '별빛은행 보통예금', k: 'bank', a: 4200000, st: '' },
+  { id: 2, n: '온길 신용카드', k: 'card', a: 0, st: '' },
+  { id: 3, n: '하루생명 종신보험', k: 'ins', a: 20000000, st: 'req' },
+  { id: 4, n: '별빛은행 신용대출', k: 'loan', a: 6500000, st: '' }] };
+
+/* ---------- 10종16차: 상태 · 저장(기능마다 따로) · 데모 초기화 ---------- */
+const MLT16K = { mis: 'moneylog-t16-misdirect', wed: 'moneylog-t16-wedding', est: 'moneylog-t16-estate' };
+const MLT16_SEED = { mis: () => cp25(MIS_SEED), wed: () => cp25(WED_SEED), est: () => cp25(EST_SEED) };
+const MLT16_OK = {
+  mis: o => Number.isInteger(o.nid) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.to === 'string' && typeof x.bk === 'string' && Number.isInteger(x.a) && x.a > 0 && dRe8.test(x.d) && MIS_W.some(w => w[0] === x.w) && !!MIS_ST[x.st]),
+  wed: o => dRe8.test(o.dt) && Number.isInteger(o.bud) && o.bud > 0 && Number.isInteger(o.nid) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.n === 'string' && WED_C.some(c => c[0] === x.c) && [x.e, x.a, x.p].every(v => Number.isInteger(v) && v >= 0) && (x.due === '' || dRe8.test(x.due)) && WED_WHO.some(w => w[0] === x.who)),
+  est: o => EST_REL.includes(o.rel) && dRe8.test(o.dd) && Number.isInteger(o.nid) && o.ck && typeof o.ck === 'object' && !Array.isArray(o.ck) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.n === 'string' && EST_K.some(k => k[0] === x.k) && Number.isInteger(x.a) && x.a >= 0 && ['', 'req', 'done'].includes(x.st)) };
+const MT16 = {};
+Object.keys(MLT16K).forEach(k => { const d = MLT16_SEED[k](), o = pzRead(MLT16K[k], null), v = o && typeof o === 'object' && !Array.isArray(o) ? Object.assign(d, o) : d; let ok = false; try { ok = MLT16_OK[k](v); } catch (_) {} MT16[k] = ok ? v : MLT16_SEED[k](); });
+const mlT16Last = {};
+const mlT16Save = () => Object.keys(MLT16K).forEach(k => { const j = JSON.stringify(MT16[k]); if (mlT16Last[k] !== j) { mlT16Last[k] = j; lsSet(MLT16K[k], j); } });
+const saveStateT16 = saveState; saveState = () => { saveStateT16(); mlT16Save(); };   // 10종16차: 그릴 때마다 저장(바뀐 것만)
+const mlT16Reset0 = ACT.resetok; ACT.resetok = () => { Object.keys(MLT16K).forEach(k => { MT16[k] = MLT16_SEED[k](); }); mlT16Reset0(); };   // 10종16차: 데모 초기화 = 기본값
+const t16Ago = s => { const n = -t8Dd(s); return n <= 0 ? '오늘' : n === 1 ? '어제' : `${n}일 전`; };
+
+/* ---------- 10종16차: 잘못 보낸 돈 — 계산 (예시 규칙: 공적 반환 지원은 5만~5천만 원 · 보낸 지 1년 안 · 은행 요청 뒤 14일 넘게 소식 없으면 권함) ---------- */
+const misGet = id => MT16.mis.it.find(x => x.id === +id);
+const misOpen = () => MT16.mis.it.filter(x => x.st !== 'back').sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+const misSum = () => misOpen().reduce((t, x) => t + x.a, 0);
+const misWl = w => (MIS_W.find(x => x[0] === w) || MIS_W[0])[1];
+const misPubWhy = x => x.a < 50000 ? '5만 원보다 적어 반환 지원 대상이 아니에요' : x.a > 50000000 ? '5천만 원보다 많아 반환 지원 대상이 아니에요' : t8Dd(x.d) < -365 ? '보낸 지 1년이 넘어 반환 지원 대상이 아니에요' : '';
+const misLong = x => x.st === 'bank' && x.rd && -t8Dd(x.rd) >= 14;
+const misNext = x => x.st === 'new' ? '은행에 반환 요청' : misLong(x) ? '공적 반환 지원 신청' : x.st === 'back' ? '끝났어요' : '돌려받으면 확인';
+const misRow = x => { const S0 = MIS_ST[x.st];
+  return `<button class="ac" data-a="misit" data-v="${x.id}"><span class="f24-ic ${S0[2]}" aria-hidden="true">${ic(S0[1], 16)}</span><div style="flex:1;min-width:0">${esc(x.to)} · ${esc(x.bk)}<small>${ymd25(x.d)} 보냄 · ${misWl(x.w)}</small></div><span class="f24-amt"><span class="n">${hid(won(x.a))}</span><small class="${x.st === 'new' || misLong(x) ? 'f24-late' : ''}">${misLong(x) ? '지원 신청 가능' : S0[0]}</small></span></button>`; };
+function misForm(f) {
+  const w = f.w || 'acct';
+  return fhd('잘못 보낸 돈 적기', true) + `<div class="fb">
+    <div class="f25-two"><div><label class="lbl" for="misn">받은 사람</label><input class="inp" id="misn" data-in="misn" maxlength="12" value="${esc(f.n || '')}" placeholder="예: 김*진" autocomplete="off" aria-describedby="mis-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="misb">받은 은행</label><input class="inp" id="misb" data-in="misb" maxlength="12" value="${esc(f.b || '')}" placeholder="예: 별빛은행" autocomplete="off" aria-describedby="mis-e" ${f.ef === 'b' ? 'aria-invalid="true"' : ''}></div></div>
+    <div class="f25-two"><div><label class="lbl" for="misa">되찾을 돈 (원)</label><input class="inp n" id="misa" data-in="misa" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="예: 300,000" autocomplete="off" aria-describedby="mis-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="misd">보낸 날</label><input class="inp" id="misd" type="date" data-in="misd" value="${esc(f.d || '')}" min="${t8Add(today27, -730)}" max="${today27}" aria-describedby="mis-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
+    <span class="lbl" id="mis-wl">무엇을 잘못했나요</span><div class="chips" role="group" aria-labelledby="mis-wl">${MIS_W.map(([k, l]) => `<button class="${w === k ? 'on' : ''}" data-a="misw" data-v="${k}" aria-pressed="${w === k}">${l}</button>`).join('')}</div>
+    <div id="mis-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>금액을 더 보냈다면 더 보낸 만큼만 적어요 · 이체 확인증의 받는 사람·은행을 보고 적어요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="missave">저장</button></div>`;
+}
+function misSheet() {
+  const f = S.flow, M = MT16.mis;
+  if (f.step >= 1 && f.md === 'add') return misForm(f);
+  if (f.step >= 1 && f.md === 'pub') { const x = misGet(f.id); if (!x) return f28Gone('잘못 보낸 돈 되찾기', 'mishome');
+    if (f.md2 === 'sent') return t3Done('반환 지원을 신청했어요', f.q ? T3Q : '받는 사람에게 연락해 돌려받도록 도와줘요 · 보통 두 달쯤 걸리고 진행 상황은 알림으로 알려 드려요', 'mishome');
+    const why = misPubWhy(x);
+    return fhd('공적 반환 지원 신청', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.to)} · ${esc(x.bk)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl ${why ? 'f24-late' : ''}">${why || `${ymd25(x.d)} 보냄 · 신청할 수 있어요`}</span></div>
+      <section class="card">${kv([['대상', '5만 원 ~ 5천만 원'], ['기간', '보낸 날부터 1년 안'], ['먼저 할 일', '은행 반환 요청을 먼저 해야 해요'], ['비용', '돌려받은 돈에서 안내 비용을 빼고 받아요']])}</section>
+      <div id="mis-e">${ml18Err(f.err)}</div>
+      <div class="hint">${ic('lock', 16)}<span>신청하면 받는 사람의 연락처를 찾아 돌려 달라고 안내해요 · 조건은 예시라 실제 기관에서 확인하세요</span></div></div>
+    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mispubok">${ic('send', 16)} 신청 보내기</button></div>`; }
+  if (f.step >= 1 && f.md === 'it') { const x = misGet(f.id); if (!x) return f28Gone('잘못 보낸 돈 되찾기', 'mishome');
+    if (f.md2 === 'sent') return t3Done('은행에 반환을 요청했어요', f.q ? T3Q : '받는 은행이 받는 사람에게 연락해요 · 받는 사람이 동의하면 보통 며칠 안에 돌아와요', 'mishome');
+    const S0 = MIS_ST[x.st], st = ['new', 'bank', 'pub', 'back'].indexOf(x.st);
+    return fhd(`${esc(x.to)} · ${esc(x.bk)}`, true) + `<div class="fb"><div class="fhero"><span class="lbl">되찾을 돈 · ${misWl(x.w)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl ${x.st === 'new' || misLong(x) ? 'f24-late' : ''}">${ymd25(x.d)} 보냄 (${t16Ago(x.d)}) · ${S0[0]}</span></div>
+      <section class="card"><div class="row"><h3 style="margin:0">되찾는 순서</h3><span class="badge">다음: ${misNext(x)}</span></div>${kv([
+        ['1. 은행에 반환 요청', x.rd ? `${ymd25(x.rd)} 요청` : '아직'],
+        ['2. 받는 사람 동의 기다리기', st >= 1 ? (x.st === 'bank' ? `${-t8Dd(x.rd)}일째` : '지났어요') : '요청 뒤'],
+        ['3. 공적 반환 지원 (필요하면)', x.pd ? `${ymd25(x.pd)} 신청` : misPubWhy(x) ? '대상 아님' : '연락이 없으면'],
+        ['4. 돌려받기', x.bd ? `${ymd25(x.bd)} 받음` : '아직']])}</section>
+      ${x.st === 'new' ? `<div class="hint">${ic('alert', 16)}<span>바로 내 은행 앱이나 고객센터에서 반환을 요청해요 · 빠를수록 돌려받기 쉬워요</span></div>` : ''}
+      ${misLong(x) && !misPubWhy(x) ? `<div class="hint">${ic('clock', 16)}<span>은행에 요청한 지 ${-t8Dd(x.rd)}일이 지났어요 · 받는 사람이 연락이 없거나 거절하면 공적 반환 지원을 신청할 수 있어요</span></div>` : ''}
+      <div id="mis-e">${ml18Err(f.err)}</div>
+      <div class="hint">${ic('bulb', 16)}<span>받는 사람이 돌려주지 않고 써 버리면 법적 책임이 생길 수 있어요 · 같은 사람에게 다시 보내 달라는 연락이 오면 사기일 수 있으니 은행을 통해서만 받아요</span></div></div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 기록을 지울까요?</span></div>${f28Del('misdelno', 'misdel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="misdelask">지우기</button>${x.st === 'new' ? '<button class="fbtn" data-a="misreq">은행에 반환 요청</button>' : x.st === 'back' ? '<button class="fbtn" data-a="mishome">목록으로</button>' : `${x.st === 'bank' ? '<button class="fbtn sub" data-a="mispub">반환 지원 신청</button>' : ''}<button class="fbtn" data-a="misback">돌려받았어요</button>`}</div>`}`; }
+  const fl = f.fl || 'open', L = fl === 'done' ? M.it.filter(x => x.st === 'back') : misOpen(), O = misOpen(), nw = O.filter(x => x.st === 'new' || misLong(x));
+  return fhd('잘못 보낸 돈 되찾기') + `<div class="fb">
+    <div class="fhero"><span class="lbl">되찾는 중 ${O.length}건</span><span class="n">${hid(won(misSum()))}</span><span class="lbl ${nw.length ? 'f24-late' : ''}">${nw.length ? `${esc(nw[0].to)} · 다음 할 일 ${misNext(nw[0])}` : O.length ? '받는 사람 동의를 기다리고 있어요' : '되찾는 중인 돈이 없어요'}</span></div>
+    <div class="chips seg" role="group" aria-label="보기">${[['open', '되찾는 중'], ['done', '돌려받음']].map(([k, l]) => `<button class="${fl === k ? 'on' : ''}" data-a="misfl" data-v="${k}" aria-pressed="${fl === k}">${l}</button>`).join('')}</div>
+    <section class="card"><div class="row"><h3 style="margin:0">${fl === 'done' ? '돌려받은 돈' : '되찾는 중'}</h3><span class="badge">${L.length}</span></div>
+      ${L.length ? `<div class="f24-list">${L.map(misRow).join('')}</div>` : mlEmpty(fl === 'done' ? '아직 돌려받은 돈이 없어요' : '잘못 보낸 돈이 없어요', fl === 'done' ? '' : '실수로 보냈다면 바로 적고 은행에 반환을 요청해요', fl === 'done' ? '' : '<button class="fbtn sub" style="margin-top:10px" data-a="misadd">잘못 보낸 돈 적기</button>')}</section>
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '돈을 잘못 보냈어 어떻게 해?', 'AI 되찾는 법')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>보내기 전 받는 사람 이름을 한 번 더 확인하고, 자주 보내는 곳은 즐겨찾기로 보내면 실수를 줄여요 · 이름·은행은 예시예요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="misadd">${ic('plus', 16)} 잘못 보낸 돈 적기</button></div>`;
+}
+
+/* ---------- 10종16차: 결혼 준비 돈 — 계산 (계획 = 계약했으면 계약 금액, 아니면 예산 · 남은 잔금 = 계약 금액 − 낸 돈) ---------- */
+const wedGet = id => MT16.wed.it.find(x => x.id === +id);
+const wedC = c => WED_C.find(x => x[0] === c) || WED_C[5];
+const wedWho = w => (WED_WHO.find(x => x[0] === w) || WED_WHO[0])[1];
+const wedPlan = x => x.a || x.e;
+const wedLeft = x => x.a ? Math.max(0, x.a - x.p) : 0;
+const wedTot = () => MT16.wed.it.reduce((t, x) => t + wedPlan(x), 0);
+const wedPaid = () => MT16.wed.it.reduce((t, x) => t + x.p, 0);
+const wedRest = () => MT16.wed.it.reduce((t, x) => t + wedLeft(x), 0);
+const wedDue = () => MT16.wed.it.filter(x => wedLeft(x) > 0 && x.due).sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id);
+const wedSt = x => !x.a ? '계약 전' : wedLeft(x) ? (x.due ? `잔금 ${t8DL(t8Dd(x.due))}` : '잔금 남음') : '다 냈어요';
+const wedRow = x => { const C = wedC(x.c), late = wedLeft(x) && x.due && t8Dd(x.due) <= 14;
+  return `<button class="ac" data-a="wedit" data-v="${x.id}"><span class="f24-ic ${!wedLeft(x) && x.a ? 'ok' : late ? 'late' : ''}" aria-hidden="true">${ic(C[2], 16)}</span><div style="flex:1;min-width:0">${esc(x.n)}<small>${C[1]} · ${wedWho(x.who)}${x.a ? ` · 계약 ${manW(x.a)}` : ` · 예산 ${manW(x.e)}`}</small></div><span class="f24-amt"><span class="n">${hid(won(x.a ? wedLeft(x) : x.e))}</span><small class="${late ? 'f24-late' : ''}">${wedSt(x)}</small></span></button>`; };
+const wedProg = () => { const W = MT16.wed, p = Math.min(100, Math.round(wedTot() / W.bud * 100));
+  return `<div class="pz-prog" style="margin:10px 0 2px;align-self:stretch" role="progressbar" aria-label="예산 대비 계획" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="예산의 ${Math.round(wedTot() / W.bud * 100)}% 계획"><i style="width:${p}%"></i></div>`; };
+function wedForm(f) {
+  if (f.md === 'set') return fhd('예식일·총예산', true) + `<div class="fb">
+    <div class="f25-two"><div><label class="lbl" for="weddt">예식일</label><input class="inp" id="weddt" type="date" data-in="weddt" value="${esc(f.dt || '')}" min="${today27}" max="${t8Add(today27, 1095)}" aria-describedby="wed-e" ${f.ef === 'dt' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="wedbud">총예산 (원)</label><input class="inp n" id="wedbud" data-in="wedbud" inputmode="numeric" maxlength="13" value="${f28Amt(f.bud)}" placeholder="예: 30,000,000" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'bud' ? 'aria-invalid="true"' : ''}></div></div>
+    <div id="wed-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>두 사람이 모은 돈과 양가 도움을 합친 금액으로 정하면 계획하기 쉬워요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="wedsetok">저장</button></div>`;
+  const con = f.md === 'con', c = f.c || 'hall', who = f.who || 'me';
+  return fhd(con ? '계약 내용 적기' : '준비 항목 더하기', true) + `<div class="fb">
+    ${con ? '' : `<div><label class="lbl" for="wedn">항목 이름</label><input class="inp" id="wedn" data-in="wedn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 청첩장" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+    <span class="lbl" id="wed-cl">종류</span><div class="chips" role="group" aria-labelledby="wed-cl">${WED_C.map(([k, l]) => `<button class="${c === k ? 'on' : ''}" data-a="wedc" data-v="${k}" aria-pressed="${c === k}">${l}</button>`).join('')}</div>
+    <div><label class="lbl" for="wede">예산 (원)</label><input class="inp n" id="wede" data-in="wede" inputmode="numeric" maxlength="11" value="${f28Amt(f.e)}" placeholder="예: 500,000" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'e' ? 'aria-invalid="true"' : ''}></div>`}
+    <div class="f25-two"><div><label class="lbl" for="weda">계약 금액 (원)${con ? '' : ' · 선택'}</label><input class="inp n" id="weda" data-in="weda" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="예: 2,800,000" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="wedp">계약금으로 낸 돈 (원)</label><input class="inp n" id="wedp" data-in="wedp" inputmode="numeric" maxlength="11" value="${f28Amt(f.p)}" placeholder="예: 300,000" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'p' ? 'aria-invalid="true"' : ''}></div></div>
+    <div><label class="lbl" for="wedd">잔금 날짜${con ? '' : ' · 선택'}</label><input class="inp" id="wedd" type="date" data-in="wedd" value="${esc(f.d || '')}" min="${t8Add(today27, -365)}" max="${t8Add(MT16.wed.dt, 90)}" aria-describedby="wed-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div>
+    ${con ? '' : `<span class="lbl" id="wed-wl">누가 내나요</span><div class="chips seg" role="group" aria-labelledby="wed-wl">${WED_WHO.map(([k, l]) => `<button class="${who === k ? 'on' : ''}" data-a="wedwho" data-v="${k}" aria-pressed="${who === k}">${l}</button>`).join('')}</div>`}
+    <div id="wed-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>계약서의 총액·계약금·잔금 날짜를 보고 적어요 · 추가 비용(보증 인원·옵션)이 생기면 계약 금액을 고쳐요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="${con ? 'wedconok' : 'wedsave'}">저장</button></div>`;
+}
+function wedSheet() {
+  const f = S.flow, W = MT16.wed;
+  if (f.step >= 1 && ['add', 'con', 'set'].includes(f.md)) return wedForm(f);
+  if (f.step >= 1 && f.md === 'it') { const x = wedGet(f.id); if (!x) return f28Gone('결혼 준비 돈', 'wedhome'); const C = wedC(x.c);
+    if (f.md2 === 'sent') return t3Done('잔금을 보냈어요', f.q ? T3Q : `${esc(x.n)} · ${wedWho(x.who)} 몫으로 기록했어요 · 영수증·계약서는 함께 보관해요`, 'wedhome');
+    return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${C[1]} · ${wedWho(x.who)}</span><span class="n">${hid(won(x.a ? wedLeft(x) : x.e))}</span><span class="lbl ${wedLeft(x) && x.due && t8Dd(x.due) <= 14 ? 'f24-late' : ''}">${x.a ? (wedLeft(x) ? `남은 잔금${x.due ? ` · ${ymd25(x.due)} (${t8DL(t8Dd(x.due))})` : ''}` : '다 냈어요') : '예산 · 아직 계약 전'}</span></div>
+      <section class="card">${kv([['예산', won(x.e)], ['계약 금액', x.a ? won(x.a) : '아직'], ['낸 돈', hid(won(x.p))], ['예산과 차이', x.a ? (x.a > x.e ? `${won(x.a - x.e)} 넘음` : x.a < x.e ? `${won(x.e - x.a)} 아낌` : '딱 맞아요') : '계약하면 알려 드려요']])}</section>
+      <span class="lbl" id="wed-wl2">누가 내나요</span><div class="chips seg" role="group" aria-labelledby="wed-wl2">${WED_WHO.map(([k, l]) => `<button class="${x.who === k ? 'on' : ''}" data-a="wedwho2" data-v="${k}" aria-pressed="${x.who === k}">${l}</button>`).join('')}</div>
+      <div id="wed-e">${ml18Err(f.err)}</div>
+      ${x.a && x.a > x.e ? `<div class="hint">${ic('alert', 16)}<span>예산보다 ${won(x.a - x.e)} 많아요 · 다른 항목에서 줄일 곳을 찾아봐요</span></div>` : ''}</div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 항목을 지울까요?</span></div>${f28Del('weddelno', 'weddel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="weddelask">지우기</button><button class="fbtn sub" data-a="wedcon">${x.a ? '계약 고치기' : '계약했어요'}</button>${wedLeft(x) ? `<button class="fbtn" data-a="wedpay">${ic('send', 16)} 잔금 보내기</button>` : ''}</div>`}`; }
+  const fl = f.fl || 'all', L = fl === 'todo' ? W.it.filter(x => wedLeft(x) || !x.a) : fl === 'done' ? W.it.filter(x => x.a && !wedLeft(x)) : W.it, D = wedDue(), dd = t8Dd(W.dt), tot = wedTot(), over = tot > W.bud;
+  return fhd('결혼 준비 돈') + `<div class="fb">
+    <div class="fhero"><span class="lbl">예식 ${ymd25(W.dt)} · 예산 ${manW(W.bud)}</span><span class="n">${dd > 0 ? `D-${dd}` : dd === 0 ? 'D-DAY' : '끝'}</span><span class="lbl ${over ? 'f24-late' : ''}">계획 ${hid(manW(tot))}${over ? ` · 예산보다 ${manW(tot - W.bud)} 넘어요` : ` · 남은 여유 ${manW(W.bud - tot)}`}</span>${wedProg()}</div>
+    <section class="card"><div class="row"><h3 style="margin:0">다음에 낼 잔금</h3><button class="link f28-l" data-a="wedset">예식일·예산 ›</button></div>
+      ${D[0] ? `<span class="lbl ${t8Dd(D[0].due) <= 14 ? 'f24-late' : ''}">${esc(D[0].n)} · ${ymd25(D[0].due)} (${t8DL(t8Dd(D[0].due))}) · ${hid(won(wedLeft(D[0])))}</span>` : '<span class="lbl">날짜가 정해진 잔금이 없어요</span>'}
+      ${kv([['낸 돈', hid(won(wedPaid()))], ['남은 잔금', hid(won(wedRest()))]])}</section>
+    <section class="card"><div class="row"><h3 style="margin:0">누가 얼마나</h3><span class="badge">계획 기준</span></div>${kv(WED_WHO.map(([k, l]) => [l, hid(won(W.it.filter(x => x.who === k).reduce((t, x) => t + wedPlan(x), 0)))]))}</section>
+    <div class="chips seg" role="group" aria-label="보기">${[['all', '모두'], ['todo', '낼 돈 남음'], ['done', '다 냄']].map(([k, l]) => `<button class="${fl === k ? 'on' : ''}" data-a="wedfl" data-v="${k}" aria-pressed="${fl === k}">${l}</button>`).join('')}</div>
+    <section class="card"><div class="row"><h3 style="margin:0">준비 항목</h3><span class="badge">${L.length}</span></div>
+      ${L.length ? `<div class="f24-list">${L.map(wedRow).join('')}</div>` : mlEmpty(fl === 'all' ? '준비 항목이 없어요' : fl === 'todo' ? '낼 돈이 남은 항목이 없어요' : '다 낸 항목이 없어요', fl === 'all' ? '예식·신혼집·혼수처럼 준비할 것을 더해요' : '', fl === 'all' ? '<button class="fbtn sub" style="margin-top:10px" data-a="wedimp">자주 하는 항목 불러오기</button>' : '')}</section>
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '결혼 준비 비용 어떻게 나눌까?', 'AI 결혼 비용 살펴보기')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>계약금만 내고 잊기 쉬운 잔금 날짜를 모아 두면 예식 전 한꺼번에 몰리는 걸 막아요 · 항목·금액은 예시예요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="wedadd">${ic('plus', 16)} 항목 더하기</button></div>`;
+}
+
+/* ---------- 10종16차: 가족이 떠난 뒤 금융 정리 — 계산 (기한 = 돌아가신 날 + 일수 · 예시) ---------- */
+const estGet = id => MT16.est.it.find(x => x.id === +id);
+const estK = k => EST_K.find(x => x[0] === k) || EST_K[0];
+const estDl = s => s[2] ? t8Add(MT16.est.dd, s[2]) : '';
+const estDone = () => EST_STEP.filter(s => MT16.est.ck[s[0]]).length;
+const estTodo = () => EST_STEP.filter(s => !MT16.est.ck[s[0]]).sort((a, b) => (a[2] ? estDl(a) : '9') .localeCompare(b[2] ? estDl(b) : '9'));
+const estNextDl = () => EST_STEP.filter(s => !MT16.est.ck[s[0]] && s[2]).sort((a, b) => estDl(a).localeCompare(estDl(b)))[0];
+const estAst = () => MT16.est.it.filter(x => estK(x.k)[3] > 0).reduce((t, x) => t + x.a, 0);
+const estDebt = () => MT16.est.it.filter(x => estK(x.k)[3] < 0).reduce((t, x) => t + x.a, 0);
+const EST_SL = { '': '할 일 남음', req: '정리 요청함', done: '정리 끝' };
+const estStepRow = s => { const d = MT16.est.ck[s[0]], dl = estDl(s), n = dl ? t8Dd(dl) : null, late = !d && n != null && n <= 30;
+  return `<button class="ac" data-a="estck" data-v="${s[0]}" aria-pressed="${!!d}"><span class="f24-ic ${d ? 'ok' : late ? 'late' : ''}" aria-hidden="true">${ic(d ? 'check' : 'clock', 16)}</span><div style="flex:1;min-width:0">${s[1]}<small>${s[3]}</small></div><span class="f24-amt"><small class="${late ? 'f24-late' : ''}">${d ? `${ymd25(d)} 마침` : dl ? `${ymd25(dl)}까지 · ${t8DL(n)}` : '되도록 빨리'}</small></span></button>`; };
+const estRow = x => { const K = estK(x.k);
+  return `<button class="ac" data-a="estit" data-v="${x.id}"><span class="f24-ic ${x.st === 'done' ? 'ok' : K[3] < 0 ? 'late' : ''}" aria-hidden="true">${ic(x.st === 'req' ? 'clock' : K[2], 16)}</span><div style="flex:1;min-width:0">${esc(x.n)}<small>${K[1]}${K[3] < 0 ? ' · 빚' : ''}</small></div><span class="f24-amt"><span class="n">${x.a ? hid(won(x.a)) : '-'}</span><small>${EST_SL[x.st]}</small></span></button>`; };
+function estForm(f) {
+  if (f.md === 'set') { const rel = f.rel || '아버지';
+    return fhd('누구의 정리인가요', true) + `<div class="fb">
+    <span class="lbl" id="est-rl">관계</span><div class="chips" role="group" aria-labelledby="est-rl">${EST_REL.map(r => `<button class="${rel === r ? 'on' : ''}" data-a="estrel" data-v="${r}" aria-pressed="${rel === r}">${r}</button>`).join('')}</div>
+    <div><label class="lbl" for="estdd">돌아가신 날</label><input class="inp" id="estdd" type="date" data-in="estdd" value="${esc(f.dd || '')}" min="${t8Add(today27, -730)}" max="${today27}" aria-describedby="est-e" ${f.ef === 'dd' ? 'aria-invalid="true"' : ''}></div>
+    <div id="est-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>이 날짜로 상속 결정·신고 기한을 계산해요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="estsetok">저장</button></div>`; }
+  const k = f.kd || 'bank';
+  return fhd('찾은 금융 더하기', true) + `<div class="fb">
+    <div><label class="lbl" for="estn">기관·상품 이름</label><input class="inp" id="estn" data-in="estn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 바다은행 정기예금" autocomplete="off" aria-describedby="est-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+    <span class="lbl" id="est-kl">종류</span><div class="chips" role="group" aria-labelledby="est-kl">${EST_K.map(([kk, l]) => `<button class="${k === kk ? 'on' : ''}" data-a="estkd" data-v="${kk}" aria-pressed="${k === kk}">${l}</button>`).join('')}</div>
+    <div><label class="lbl" for="esta">금액 (원)${k === 'card' ? ' · 선택' : ''}</label><input class="inp n" id="esta" data-in="esta" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="${k === 'loan' ? '남은 빚 예: 6,500,000' : '예: 4,200,000'}" autocomplete="off" aria-describedby="est-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+    <div id="est-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>한꺼번에 조회한 결과나 우편물·통장을 보고 적어요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="estsave">더하기</button></div>`;
+}
+function estSheet() {
+  const f = S.flow, E = MT16.est;
+  if (f.step >= 1 && ['add', 'set'].includes(f.md)) return estForm(f);
+  if (f.step >= 1 && f.md === 'it') { const x = estGet(f.id); if (!x) return f28Gone('가족이 떠난 뒤 금융 정리', 'esthome'); const K = estK(x.k);
+    if (f.md2 === 'sent') return t3Done('정리를 요청했어요', f.q ? T3Q : `${esc(x.n)} · 기관이 서류를 확인하면 연락이 와요 · 보통 1~2주 걸려요`, 'esthome');
+    return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${K[1]}${K[3] < 0 ? ' · 갚아야 할 빚' : ''}</span><span class="n${x.a ? '' : ' kr'}">${x.a ? hid(won(x.a)) : '금액 없음'}</span><span class="lbl">${EST_SL[x.st]}</span></div>
+      <section class="card">${kv([['할 일', EST_DO[x.k]], ['필요한 서류', '사망 진단서 · 가족관계 증명서 · 상속인 신분증'], ['누가', '상속인 모두 또는 위임받은 한 사람']])}</section>
+      ${x.k === 'loan' && !E.ck.dec ? `<div class="hint">${ic('alert', 16)}<span>상속 받을지 정하기 전에 빚을 갚으면 상속을 받은 것으로 볼 수 있어요 · 먼저 결정해요</span></div>` : ''}
+      <div id="est-e">${ml18Err(f.err)}</div></div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 기록을 지울까요?</span></div>${f28Del('estdelno', 'estdel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="estdelask">지우기</button>${x.st === '' ? '<button class="fbtn" data-a="estreq">정리 요청 보내기</button>' : x.st === 'req' ? '<button class="fbtn sub" data-a="estundo">요청 전으로</button><button class="fbtn" data-a="estfin">정리 끝났어요</button>' : '<button class="fbtn" data-a="esthome">목록으로</button>'}</div>`}`; }
+  const nx = estNextDl(), ast = estAst(), debt = estDebt();
+  return fhd('가족이 떠난 뒤 금융 정리') + `<div class="fb">
+    <div class="fhero"><span class="lbl">${E.rel} · ${ymd25(E.dd)} · ${t16Ago(E.dd)}</span><span class="n">${estDone()}/${EST_STEP.length}</span><span class="lbl ${nx && t8Dd(estDl(nx)) <= 30 ? 'f24-late' : ''}">${nx ? `다음 기한 ${nx[1]} · ${t8DL(t8Dd(estDl(nx)))}` : '기한 있는 일은 모두 마쳤어요'}</span></div>
+    <section class="card"><div class="row"><h3 style="margin:0">해야 할 일</h3><button class="link f28-l" data-a="estset">날짜·관계 ›</button></div><div class="f24-list">${EST_STEP.map(estStepRow).join('')}</div></section>
+    <section class="card"><div class="row"><h3 style="margin:0">찾은 재산·빚</h3><span class="badge">${E.it.length}</span></div>
+      ${E.it.length ? `${kv([['재산', hid(won(ast))], ['빚', hid(won(debt))], ['살펴볼 점', debt > ast ? '빚이 더 많아요 · 포기나 한정 승인을 상담해요' : '재산이 더 많아요 · 숨은 빚이 없는지 조회 결과를 기다려요']])}<div class="f24-list">${E.it.map(estRow).join('')}</div>`
+        : mlEmpty('아직 찾은 금융이 없어요', '한꺼번에 조회 결과가 오면 불러오거나 직접 더해요', '<button class="fbtn sub" style="margin-top:10px" data-a="estimp">조회 결과 불러오기</button>')}</section>
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '돌아가신 가족 금융 정리 뭐부터 해?', 'AI 정리 순서')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>힘든 때라 기한 있는 일만 먼저 챙기고 나머지는 천천히 해도 괜찮아요 · 기한·절차는 예시라 실제로는 기관이나 전문가에게 확인하세요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="estadd">${ic('plus', 16)} 찾은 금융 더하기</button></div>`;
+}
+
+/* ---------- 10종16차: 탭 안 카드(카드 탭 = 잘못 보낸 돈 · 계획 > 목표 = 결혼 준비 · 금융 정리) ---------- */
+function misCard() { const O = misOpen();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">잘못 보낸 돈 되찾기</h3><button class="link f28-l" data-a="mis">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${hid(won(misSum()))}</span><span class="lbl ${O.some(x => x.st === 'new') ? 'f24-late' : ''}">${O.length ? `되찾는 중 ${O.length}건 · ${misNext(O[0])}` : '되찾는 중인 돈이 없어요'}</span></section>`; }
+function wedCard() { const D = wedDue();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">결혼 준비 돈</h3><button class="link f28-l" data-a="wed">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${hid(won(wedRest()))}</span><span class="lbl ${D[0] && t8Dd(D[0].due) <= 14 ? 'f24-late' : ''}">${D[0] ? `남은 잔금 · 다음 ${esc(D[0].n)} ${t8DL(t8Dd(D[0].due))}` : '남은 잔금'}</span></section>`; }
+function estCard() { const nx = estNextDl();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">가족이 떠난 뒤 금융 정리</h3><button class="link f28-l" data-a="est">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${estDone()}/${EST_STEP.length}</span><span class="lbl">${nx ? `다음 기한 ${nx[1]} ${t8DL(t8Dd(estDl(nx)))}` : '기한 있는 일을 모두 마쳤어요'}</span></section>`; }
+const cardPageT16 = cardPage; cardPage = () => cardPageT16().replace(/<\/div>$/, `${misCard() /* 10종16차: 잘못 보낸 돈 */}</div>`);
+const goalPageT16 = goalPage; goalPage = () => goalPageT16().replace(/<\/div>$/, `${wedCard() /* 10종16차: 결혼 준비 */}${estCard() /* 10종16차: 금융 정리 */}</div>`);
+/* ---------- 10종16차: 홈 위젯 (처음엔 숨김 · 작은 칸 → hSpans 배치 규칙 그대로) ---------- */
+W_DEF.push(['mis', '잘못 보낸 돈', 's', 1], ['wed', '결혼 준비', 's', 1], ['est', '금융 정리', 's', 1]);
+hwNorm();
+WG.mis = () => { const O = misOpen();
+  return ['card mistw', `<div class="row"><h3 style="margin:0">잘못 보낸 돈</h3><button class="link f28-l" data-a="mis">보기 ›</button></div>
+    <span class="n shw-t">${hid(manW(misSum()))}</span><span class="lbl">되찾는 중 ${O.length}건</span>
+    <div class="lbl ${O.some(x => x.st === 'new' || misLong(x)) ? 'f24-late' : ''}" style="margin-top:8px">${O[0] ? `${esc(O[0].to)} · ${misNext(O[0])}` : '되찾을 돈이 없어요'}</div>`]; };
+WG.wed = () => { const D = wedDue(), dd = t8Dd(MT16.wed.dt);
+  return ['card wedtw', `<div class="row"><h3 style="margin:0">결혼 준비</h3><button class="link f28-l" data-a="wed">보기 ›</button></div>
+    <span class="n shw-t">${dd > 0 ? `D-${dd}` : 'D-DAY'}</span><span class="lbl">예식까지 · 남은 잔금 ${hid(manW(wedRest()))}</span>
+    <div class="lbl ${D[0] && t8Dd(D[0].due) <= 14 ? 'f24-late' : ''}" style="margin-top:8px">${D[0] ? `${esc(D[0].n)} ${t8DL(t8Dd(D[0].due))}` : '날짜 정한 잔금이 없어요'}</div>`]; };
+WG.est = () => { const nx = estNextDl();
+  return ['card esttw', `<div class="row"><h3 style="margin:0">금융 정리</h3><button class="link f28-l" data-a="est">보기 ›</button></div>
+    <span class="n shw-t">${estDone()}/${EST_STEP.length}</span><span class="lbl">마친 일</span>
+    <div class="lbl ${nx && t8Dd(estDl(nx)) <= 30 ? 'f24-late' : ''}" style="margin-top:8px">${nx ? `${nx[1]} ${t8DL(t8Dd(estDl(nx)))}` : '기한 있는 일 끝'}</div>`]; };
+
+/* ---------- 10종16차: 전체 메뉴 · ⌘K · AI ---------- */
+REG.push(['송금', '잘못 보낸 돈 되찾기', 'mis16', 'mis', null, '잘못 보낸 돈 착오 송금 실수 이체 잘못 송금 반환 요청 되찾기 돌려받기 계좌 잘못'],
+  ['계획', '결혼 준비 돈', 'wed16', 'wed', null, '결혼 준비 결혼 비용 예식 예식장 혼수 예물 신혼여행 신혼집 잔금 계약금 웨딩 예산 분담'],
+  ['자산', '가족이 떠난 뒤 금융 정리', 'est16', 'est', null, '상속 사망 돌아가신 가족 유족 금융 조회 상속 포기 한정 승인 상속세 보험금 청구 계좌 해지 정리']);
+AI_EX.push('돈을 잘못 보냈어 어떻게 해?', '결혼 준비 비용 어떻게 나눌까?', '돌아가신 가족 금융 정리 뭐부터 해?');
+const aiMis = () => { const O = misOpen(), x = O.find(y => y.st === 'new') || O[0];
+  return { text: '돈을 잘못 보냈다면 이렇게 해요:\n• 1. 바로 내 은행 앱·고객센터에서 반환을 요청해요\n• 2. 받는 은행이 받는 사람에게 연락하고, 동의하면 돌아와요\n• 3. 연락이 없거나 거절하면 공적 반환 지원(예시: 5만~5천만 원, 1년 안)을 신청해요\n' + (O.length ? `지금 되찾는 중 ${O.length}건 · ${won(misSum())}${x ? ` · ${x.to}(${x.bk}) 다음 할 일: ${misNext(x)}` : ''}` : '지금 되찾는 중인 돈은 없어요.') + '\n(조건은 예시라 실제 기관에서 확인하세요)',
+    src: [{ t: '잘못 보낸 돈 되찾기', a: 'mis', v: '' }].concat(x ? [{ t: `${x.to} 되찾기`, a: 'mis', v: String(x.id) }] : []), chips: ['결혼 준비 비용 어떻게 나눌까?'] }; };
+const aiWed = () => { const W = MT16.wed, D = wedDue(), tot = wedTot();
+  return { text: `예식 ${ymd25(W.dt)}까지 ${t8DL(t8Dd(W.dt))}, 예산 ${manW(W.bud)} 중 ${manW(tot)}${__jo(manW(tot), '을(를)')} 계획했어요${tot > W.bud ? ` (${manW(tot - W.bud)} 넘어요)` : ''}.\n` + WED_WHO.map(([k, l]) => `• ${l} ${won(W.it.filter(x => x.who === k).reduce((t, x) => t + wedPlan(x), 0))}`).join('\n') + `\n남은 잔금은 ${won(wedRest())}${D[0] ? `, 가장 먼저 ${D[0].n} ${ymd25(D[0].due)}(${t8DL(t8Dd(D[0].due))})에 ${won(wedLeft(D[0]))}${__jo(won(wedLeft(D[0])), '을(를)')} 내요` : ''}.\n두 사람이 같은 비율로 나누거나, 큰 항목(예식·신혼집)을 한 사람씩 맡는 방법도 있어요.`,
+    src: [{ t: '결혼 준비 돈', a: 'wed', v: '' }].concat(D[0] ? [{ t: `${D[0].n} 잔금`, a: 'wed', v: String(D[0].id) }] : []), chips: ['돌아가신 가족 금융 정리 뭐부터 해?'] }; };
+const aiEst = () => { const E = MT16.est, T = estTodo();
+  return { text: `${E.rel}의 금융 정리는 기한 있는 일부터 해요 (${estDone()}/${EST_STEP.length} 마침):\n` + T.slice(0, 4).map(s => `• ${s[1]}${s[2] ? ` · ${ymd25(estDl(s))}까지 (${t8DL(t8Dd(estDl(s)))})` : ' · 되도록 빨리'}`).join('\n') + `\n찾은 재산 ${won(estAst())}, 빚 ${won(estDebt())}이에요. 빚이 더 많으면 상속 포기나 한정 승인을 상담해 보세요.\n(기한·절차는 예시예요)`,
+    src: [{ t: '가족이 떠난 뒤 금융 정리', a: 'est', v: '' }], chips: ['돈을 잘못 보냈어 어떻게 해?'] }; };
+const aiAnswerT16 = aiAnswer;
+aiAnswer = m => { const q = m.q || '';
+  if (!S.aiOff && !m.ref && !(/오류|에러|오프라인/.test(q) && !m.tries)) {
+    if (/잘못 ?(보낸|보냈|송금|이체)|착오 ?송금/.test(q)) return aiMis();
+    if (/결혼 ?(준비|비용|자금|예산)|혼수|예식장|신혼여행 ?(돈|비용|예산)/.test(q)) return aiWed();
+    if (/상속|돌아가신|유족|사망.*(정리|금융|계좌)/.test(q)) return aiEst(); }
+  return aiAnswerT16(m); };
+
+/* ---------- 10종16차: 입력 · 동작 ---------- */
+Object.assign(INP, {
+  misn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#mis-e'); },
+  misb: v => { S.flow.b = v; if (S.flow.ef === 'b') f24Clr('#mis-e'); },
+  misa: v => { S.flow.a = dig25(v, 9); if (S.flow.ef === 'a') f24Clr('#mis-e'); },
+  misd: v => { S.flow.d = v; if (S.flow.ef === 'd') f24Clr('#mis-e'); },
+  wedn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#wed-e'); },
+  wede: v => { S.flow.e = dig25(v, 9); if (S.flow.ef === 'e') f24Clr('#wed-e'); },
+  weda: v => { S.flow.a = dig25(v, 9); if (S.flow.ef === 'a') f24Clr('#wed-e'); },
+  wedp: v => { S.flow.p = dig25(v, 9); if (S.flow.ef === 'p') f24Clr('#wed-e'); },
+  wedd: v => { S.flow.d = v; if (S.flow.ef === 'd') f24Clr('#wed-e'); },
+  weddt: v => { S.flow.dt = v; if (S.flow.ef === 'dt') f24Clr('#wed-e'); },
+  wedbud: v => { S.flow.bud = dig25(v, 10); if (S.flow.ef === 'bud') f24Clr('#wed-e'); },
+  estn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#est-e'); },
+  esta: v => { S.flow.a = dig25(v, 10); if (S.flow.ef === 'a') f24Clr('#est-e'); },
+  estdd: v => { S.flow.dd = v; if (S.flow.ef === 'dd') f24Clr('#est-e'); }
+});
+Object.assign(ACT, {
+  /* 잘못 보낸 돈 되찾기 */
+  mis: v => { S.flow = { k: 'mis', step: 0, fl: 'open' }; const s = String(v || ''); if (s === 'add') ACT.misadd(); else if (s && misGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  mishome: () => { Object.assign(t10Flow('mis'), t6Home()); },
+  misfl: v => { if (['open', 'done'].includes(v)) S.flow.fl = v; },
+  misit: v => { if (misGet(v)) Object.assign(t10Flow('mis'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  misadd: () => { Object.assign(t10Flow('mis'), t6Home(), { step: 1, md: 'add', n: '', b: '', a: '', d: today27, w: 'acct' }); },
+  misw: v => { if (MIS_W.some(x => x[0] === v)) S.flow.w = v; },
+  missave: () => { const f = S.flow, M = MT16.mis, n = t9Name(f.n), b = t9Name(f.b), a = +f.a || 0;
+    if (!n) return f24Err(f, 'n', '받은 사람을 적어 주세요', '#misn');
+    if (!b) return f24Err(f, 'b', '받은 은행을 적어 주세요', '#misb');
+    if (a < 1000 || a > 100000000) return f24Err(f, 'a', '되찾을 돈은 1천 원에서 1억 원 사이로 적어 주세요', '#misa');
+    if (!dRe8.test(f.d || '') || f.d > today27 || f.d < t8Add(today27, -730)) return f24Err(f, 'd', '보낸 날은 2년 전부터 오늘 사이로 골라 주세요', '#misd');
+    const x = { id: M.nid++, to: n, bk: b, a, d: f.d, w: MIS_W.some(w => w[0] === f.w) ? f.w : 'acct', st: 'new' }; M.it.push(x);
+    Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id, fl: 'open' });
+    undoToast(`${won(a)}${__jo(won(a), '을(를)')} 적었어요 · 은행에 반환을 요청해요`, () => { const i = M.it.indexOf(x); if (i >= 0) M.it.splice(i, 1); if (S.flow && S.flow.k === 'mis') Object.assign(S.flow, t6Home()); }); },
+  misreq: () => { const f = S.flow, x = misGet(f.id); if (!x || x.st !== 'new' || f.md2 === 'sent') return;
+    x.st = 'bank'; x.rd = today27; f.md2 = 'sent'; f.q = ml22Q(`${x.to}에게 보낸 ${won(x.a)} 반환 요청`);
+    if (!f.q) notify(`${x.to}에게 잘못 보낸 ${won(x.a)} 반환을 요청했어요`, `잘못 보낸 돈 되찾기 · ${x.bk}${__jo(x.bk, '이(가)')} 연락 중`, 'mis:' + x.id, null, { cat: 'tx', g: 'mis' });
+    a11ySay('반환 요청');
+    undoToast('반환 요청을 되돌릴 수 있어요', () => { x.st = 'new'; delete x.rd; if (S.flow && S.flow.k === 'mis') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  mispub: () => { const x = misGet(S.flow.id); if (x && x.st === 'bank') Object.assign(S.flow, t6Home(), { step: 1, md: 'pub', id: x.id }); },
+  mispubok: () => { const f = S.flow, x = misGet(f.id); if (!x || x.st !== 'bank' || f.md2 === 'sent') return; const why = misPubWhy(x);
+    if (why) return f24Err(f, 'pub', why, '[data-a="mispubok"]');
+    x.st = 'pub'; x.pd = today27; f.md2 = 'sent'; f.q = ml22Q(`${won(x.a)} 공적 반환 지원 신청`);
+    if (!f.q) notify(`${won(x.a)} 공적 반환 지원을 신청했어요`, `잘못 보낸 돈 되찾기 · ${x.to} · 진행 상황은 알림으로`, 'mis:' + x.id, null, { cat: 'tx', g: 'mis' });
+    a11ySay('반환 지원 신청');
+    undoToast('반환 지원 신청을 되돌릴 수 있어요', () => { x.st = 'bank'; delete x.pd; if (S.flow && S.flow.k === 'mis') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  misback: () => { const x = misGet(S.flow.id); if (!x || !['bank', 'pub'].includes(x.st)) return; const o = x.st; x.st = 'back'; x.bd = today27; a11ySay('돌려받음');
+    undoToast(`${won(x.a)}${__jo(won(x.a), '을(를)')} 돌려받았어요`, () => { x.st = o; delete x.bd; }); },
+  misdelask: () => { if (misGet(S.flow.id)) S.flow.cfm = true; }, misdelno: () => { S.flow.cfm = false; },
+  misdel: v => { const L = MT16.mis.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.to}에게 보낸 기록을 지웠어요`, () => { L.splice(i, 0, x); }); },
+  /* 결혼 준비 돈 */
+  wed: v => { S.flow = { k: 'wed', step: 0, fl: 'all' }; const s = String(v || ''); if (s === 'add') ACT.wedadd(); else if (s === 'set') ACT.wedset(); else if (s && wedGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  wedhome: () => { Object.assign(t10Flow('wed'), t6Home()); },
+  wedfl: v => { if (['all', 'todo', 'done'].includes(v)) S.flow.fl = v; },
+  wedit: v => { if (wedGet(v)) Object.assign(t10Flow('wed'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  wedadd: () => { Object.assign(t10Flow('wed'), t6Home(), { step: 1, md: 'add', n: '', c: 'hall', e: '', a: '', p: '', d: '', who: 'me' }); },
+  wedc: v => { if (WED_C.some(x => x[0] === v)) S.flow.c = v; },
+  wedwho: v => { if (WED_WHO.some(x => x[0] === v)) S.flow.who = v; },
+  wedwho2: v => { const x = wedGet(S.flow.id); if (!x || !WED_WHO.some(w => w[0] === v) || x.who === v) return; const o = x.who; x.who = v; a11ySay(`${wedWho(v)} 몫`);
+    undoToast(`${x.n} · ${wedWho(v)} 몫으로 바꿨어요`, () => { x.who = o; }); },
+  wedsave: () => { const f = S.flow, W = MT16.wed, n = t9Name(f.n), e = +f.e || 0, a = +f.a || 0, p = +f.p || 0;
+    if (!n) return f24Err(f, 'n', '항목 이름을 적어 주세요', '#wedn');
+    if (W.it.some(x => x.n === n)) return f24Err(f, 'n', `${n}${__jo(n, '은(는)')} 이미 있어요`, '#wedn');
+    if (e < 10000 || e > 1000000000) return f24Err(f, 'e', '예산은 1만 원에서 10억 원 사이로 적어 주세요', '#wede');
+    if (a && (a < 10000 || a > 1000000000)) return f24Err(f, 'a', '계약 금액은 1만 원에서 10억 원 사이로 적어 주세요', '#weda');
+    if (p > (a || 0)) return f24Err(f, 'p', a ? '낸 돈이 계약 금액보다 많아요' : '계약 금액을 먼저 적어 주세요', a ? '#wedp' : '#weda');
+    if (f.d && (!dRe8.test(f.d) || f.d < t8Add(today27, -365) || f.d > t8Add(W.dt, 90))) return f24Err(f, 'd', '잔금 날짜는 1년 전부터 예식 뒤 90일 사이로 골라 주세요', '#wedd');
+    const x = { id: W.nid++, n, c: WED_C.some(c => c[0] === f.c) ? f.c : 'etc', e, a, p, due: a ? (f.d || '') : '', who: WED_WHO.some(w => w[0] === f.who) ? f.who : 'me' }; W.it.push(x);
+    Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id });
+    undoToast(`${n}${__jo(n, '을(를)')} 더했어요`, () => { const i = W.it.indexOf(x); if (i >= 0) W.it.splice(i, 1); if (S.flow && S.flow.k === 'wed') Object.assign(S.flow, t6Home()); }); },
+  wedcon: () => { const x = wedGet(S.flow.id); if (x) Object.assign(S.flow, t6Home(), { step: 1, md: 'con', id: x.id, a: x.a ? String(x.a) : '', p: x.p ? String(x.p) : '', d: x.due || '' }); },
+  wedconok: () => { const f = S.flow, x = wedGet(f.id), a = +f.a || 0, p = +f.p || 0; if (!x) return;
+    if (a < 10000 || a > 1000000000) return f24Err(f, 'a', '계약 금액은 1만 원에서 10억 원 사이로 적어 주세요', '#weda');
+    if (p > a) return f24Err(f, 'p', '낸 돈이 계약 금액보다 많아요', '#wedp');
+    if (p < a && !f.d) return f24Err(f, 'd', '남은 잔금이 있으면 잔금 날짜를 골라 주세요', '#wedd');
+    if (f.d && (!dRe8.test(f.d) || f.d < t8Add(today27, -365) || f.d > t8Add(MT16.wed.dt, 90))) return f24Err(f, 'd', '잔금 날짜는 1년 전부터 예식 뒤 90일 사이로 골라 주세요', '#wedd');
+    const o = { a: x.a, p: x.p, due: x.due }; Object.assign(x, { a, p, due: f.d || '' }); Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id });
+    undoToast(`${x.n} 계약을 적었어요${a > x.e ? ` · 예산보다 ${manW(a - x.e)} 많아요` : ''}`, () => { Object.assign(x, o); }); },
+  wedpay: () => { const f = S.flow, x = wedGet(f.id); if (!x || !wedLeft(x) || f.md2 === 'sent') return; const l = wedLeft(x), op = x.p;
+    x.p = x.a; f.md2 = 'sent'; f.q = ml22Q(`${x.n} 잔금 ${won(l)} 보내기`);
+    if (!f.q) notify(`${x.n} 잔금 ${won(l)}${__jo(won(l), '을(를)')} 보냈어요`, `결혼 준비 돈 · 남은 잔금 ${won(wedRest())}`, 'wed:' + x.id, null, { cat: 'tx', g: 'wed' });
+    a11ySay('잔금 보냄');
+    undoToast('잔금 보내기를 되돌릴 수 있어요', () => { x.p = op; if (S.flow && S.flow.k === 'wed') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  wedset: () => { const W = MT16.wed; Object.assign(t10Flow('wed'), t6Home(), { step: 1, md: 'set', dt: W.dt, bud: String(W.bud) }); },
+  wedsetok: () => { const f = S.flow, W = MT16.wed, bud = +f.bud || 0;
+    if (!dRe8.test(f.dt || '') || f.dt < today27 || f.dt > t8Add(today27, 1095)) return f24Err(f, 'dt', '예식일은 오늘부터 3년 안으로 골라 주세요', '#weddt');
+    if (bud < 1000000 || bud > 1000000000) return f24Err(f, 'bud', '총예산은 100만 원에서 10억 원 사이로 적어 주세요', '#wedbud');
+    const o = { dt: W.dt, bud: W.bud }; W.dt = f.dt; W.bud = bud; Object.assign(f, t6Home());
+    undoToast(`예식 ${ymd25(W.dt)} · 예산 ${manW(bud)}${__jo(manW(bud), '(으)로')} 바꿨어요`, () => { Object.assign(W, o); }); },
+  wedimp: () => { const W = MT16.wed, add = [];
+    WED_SEED.it.forEach(s => { if (!W.it.some(x => x.n === s.n)) add.push({ id: W.nid++, n: s.n, c: s.c, e: s.e, a: 0, p: 0, due: '', who: s.who }); });
+    if (!add.length) { toast('불러올 항목이 없어요'); return; }
+    W.it.push(...add); a11ySay(`${add.length}개 불러옴`);
+    undoToast(`자주 하는 항목 ${add.length}개를 불러왔어요`, () => { add.forEach(x => { const i = W.it.indexOf(x); if (i >= 0) W.it.splice(i, 1); }); }); },
+  weddelask: () => { if (wedGet(S.flow.id)) S.flow.cfm = true; }, weddelno: () => { S.flow.cfm = false; },
+  weddel: v => { const L = MT16.wed.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.n}${__jo(x.n, '을(를)')} 지웠어요`, () => { L.splice(i, 0, x); }); },
+  /* 가족이 떠난 뒤 금융 정리 */
+  est: v => { S.flow = { k: 'est', step: 0 }; const s = String(v || ''); if (s === 'add') ACT.estadd(); else if (s === 'set') ACT.estset(); else if (s && estGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  esthome: () => { Object.assign(t10Flow('est'), t6Home()); },
+  estck: v => { const E = MT16.est, s = EST_STEP.find(x => x[0] === v); if (!s) return; const o = E.ck[v];
+    if (o) delete E.ck[v]; else E.ck[v] = today27; a11ySay(o ? `${s[1]} 다시 할 일로` : `${s[1]} 마침`);
+    undoToast(o ? `${s[1]} · 다시 할 일로 돌렸어요` : `${s[1]} · 마쳤어요 (${estDone()}/${EST_STEP.length})`, () => { if (o) E.ck[v] = o; else delete E.ck[v]; }); },
+  estit: v => { if (estGet(v)) Object.assign(t10Flow('est'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  estadd: () => { Object.assign(t10Flow('est'), t6Home(), { step: 1, md: 'add', n: '', kd: 'bank', a: '' }); },
+  estkd: v => { if (EST_K.some(x => x[0] === v)) S.flow.kd = v; },
+  estsave: () => { const f = S.flow, E = MT16.est, n = t9Name(f.n), k = EST_K.some(x => x[0] === f.kd) ? f.kd : 'bank', a = +f.a || 0;
+    if (!n) return f24Err(f, 'n', '기관·상품 이름을 적어 주세요', '#estn');
+    if (E.it.some(x => x.n === n)) return f24Err(f, 'n', `${n}${__jo(n, '은(는)')} 이미 있어요`, '#estn');
+    if (k !== 'card' && !a) return f24Err(f, 'a', '금액을 적어 주세요', '#esta');
+    if (a > 10000000000) return f24Err(f, 'a', '금액은 100억 원보다 적게 적어 주세요', '#esta');
+    const x = { id: E.nid++, n, k, a, st: '' }; E.it.push(x); Object.assign(f, t6Home());
+    undoToast(`${n}${__jo(n, '을(를)')} 더했어요`, () => { const i = E.it.indexOf(x); if (i >= 0) E.it.splice(i, 1); }); },
+  estimp: () => { const E = MT16.est, add = [];
+    EST_SEED.it.forEach(s => { if (!E.it.some(x => x.n === s.n)) add.push({ id: E.nid++, n: s.n, k: s.k, a: s.a, st: '' }); });
+    if (!add.length) { toast('불러올 조회 결과가 없어요'); return; }
+    E.it.push(...add); a11ySay(`${add.length}건 불러옴`);
+    undoToast(`조회 결과 ${add.length}건을 불러왔어요`, () => { add.forEach(x => { const i = E.it.indexOf(x); if (i >= 0) E.it.splice(i, 1); }); }); },
+  estreq: () => { const f = S.flow, x = estGet(f.id); if (!x || x.st !== '' || f.md2 === 'sent') return;
+    x.st = 'req'; f.md2 = 'sent'; f.q = ml22Q(`${x.n} 정리 요청`);
+    if (!f.q) notify(`${x.n} 정리를 요청했어요`, `가족이 떠난 뒤 금융 정리 · ${EST_DO[x.k]}`, 'est:' + x.id, null, { cat: 'ast', g: 'est' });
+    a11ySay('정리 요청');
+    undoToast('정리 요청을 되돌릴 수 있어요', () => { x.st = ''; if (S.flow && S.flow.k === 'est') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  estundo: () => { const x = estGet(S.flow.id); if (!x || x.st !== 'req') return; x.st = ''; undoToast('요청 전으로 돌렸어요', () => { x.st = 'req'; }); },
+  estfin: () => { const x = estGet(S.flow.id); if (!x || x.st !== 'req') return; x.st = 'done'; a11ySay('정리 끝');
+    undoToast(`${x.n} 정리를 마쳤어요`, () => { x.st = 'req'; }); },
+  estset: () => { const E = MT16.est; Object.assign(t10Flow('est'), t6Home(), { step: 1, md: 'set', rel: E.rel, dd: E.dd }); },
+  estrel: v => { if (EST_REL.includes(v)) S.flow.rel = v; },
+  estsetok: () => { const f = S.flow, E = MT16.est;
+    if (!dRe8.test(f.dd || '') || f.dd > today27 || f.dd < t8Add(today27, -730)) return f24Err(f, 'dd', '날짜는 2년 전부터 오늘 사이로 골라 주세요', '#estdd');
+    const o = { rel: E.rel, dd: E.dd }; E.rel = EST_REL.includes(f.rel) ? f.rel : E.rel; E.dd = f.dd; Object.assign(f, t6Home());
+    undoToast('날짜·관계를 바꿨어요 · 기한을 다시 계산했어요', () => { Object.assign(E, o); }); },
+  estdelask: () => { if (estGet(S.flow.id)) S.flow.cfm = true; }, estdelno: () => { S.flow.cfm = false; },
+  estdel: v => { const L = MT16.est.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.n} 기록을 지웠어요`, () => { L.splice(i, 0, x); }); }
+});
+/* 10종16차: 뒤로 — 확인 중이면 확인만 닫기 · 지원 신청·계약 고치기 화면은 보던 상세로 · 그 밖은 첫 화면으로 */
+const fbackT16 = ACT.fback; ACT.fback = (...a) => { const f = S.flow;
+  if (f && ['mis', 'wed', 'est'].includes(f.k)) { if (f.cfm) { f.cfm = false; return; }
+    if (f.k === 'mis' && f.md === 'pub' && f.md2 !== 'sent' && misGet(f.id)) { Object.assign(f, t6Home(), { step: 1, md: 'it' }); return; }
+    if (f.k === 'wed' && f.md === 'con' && wedGet(f.id)) { Object.assign(f, t6Home(), { step: 1, md: 'it' }); return; }
+    if (f.step >= 1) { Object.assign(f, t6Home()); return; } }
+  return fbackT16(...a); };
+/* 10종16차: 20차 사용 기록 — 새 기능도 ‘자주 쓰는 기능’에 잡히게 */
+[['mis', '잘못 보낸 돈 되찾기', 'mis16'], ['wed', '결혼 준비 돈', 'wed16'], ['est', '가족이 떠난 뒤 금융 정리', 'est16']].forEach(([a, l, i]) => { PZ_USE[a] = [l, i, a, ''];
+  const f0 = ACT[a]; ACT[a] = (...x) => { const r = f0(...x); pzLog(a); return r; }; });
+/* ---------- 10종16차: 알림 딥링크 · 실시간 데모 이벤트(반환 진행 · 잔금 다가옴 · 상속 결정 기한) ---------- */
+const rtDeepT16 = rtDeep; rtDeep = go => { const g = String(go || ''), i = g.indexOf(':'), a = i < 0 ? g : g.slice(0, i), v = i < 0 ? '' : g.slice(i + 1); if (['mis', 'wed', 'est'].includes(a)) return ACT[a](v); return rtDeepT16(go); };
+RT_EV.push(['mis', '잘못 보낸 돈 반환', 'mis16'], ['wed', '결혼 잔금 다가옴', 'wed16'], ['est', '상속 결정 기한', 'est16']);
+const rtEventT16 = rtEvent; rtEvent = type => {
+  if (!['mis', 'wed', 'est'].includes(type)) return rtEventT16(type);
+  let n = null;
+  if (type === 'mis') { const x = MT16.mis.it.find(y => y.st === 'bank' || y.st === 'pub');
+    n = x ? notify(`${x.to}님이 ${won(x.a)} 반환에 동의했어요`, `잘못 보낸 돈 되찾기 · 들어오면 ‘돌려받았어요’를 눌러요`, 'mis:' + x.id, null, { cat: 'tx', g: 'mis' })
+      : notify('돈을 잘못 보냈다면 바로 반환을 요청하세요', '잘못 보낸 돈 되찾기', 'mis:add', null, { cat: 'tx', g: 'mis' }); }
+  else if (type === 'wed') { const x = wedDue()[0];
+    n = x ? notify(`${x.n} 잔금 ${won(wedLeft(x))} · ${t8DL(t8Dd(x.due))}`, `결혼 준비 돈 · ${ymd25(x.due)}까지`, 'wed:' + x.id, null, { cat: 'imp', g: 'wed' })
+      : notify('날짜가 정해진 결혼 준비 잔금이 없어요', '결혼 준비 돈', 'wed', null, { cat: 'imp', g: 'wed' }); }
+  else { const s = estNextDl();
+    n = s ? notify(`${s[1]} 기한 ${t8DL(t8Dd(estDl(s)))} (${ymd25(estDl(s))})`, '가족이 떠난 뒤 금융 정리 · 기한 전에 상담해 보세요', 'est', null, { cat: 'imp', g: 'est' })
+      : notify('기한 있는 정리는 모두 마쳤어요', '가족이 떠난 뒤 금융 정리', 'est', null, { cat: 'imp', g: 'est' }); }
+  RT.lastHM = nowHM(); if (n) rtPush(n); rtRender(); return n ? 1 : 0;
+};
+
+/* =====================================================================
+   10종17차: 새 기능 3종 — 기부·후원 관리(don) · 투자 소득 세금 미리 보기(itx) · 자동차 사고 돈 처리(acc)
+   - 고정 후보 없이 사용자 한 달·1년·사건에서 직접 찾음(근거는 progress.md 표): ‘후원’·‘금융소득’·‘양도세’·‘자비 처리’는 10개 앱 모든 차수에 없음
+   - 기부·후원 관리: 정기·한 번 후원 목록 · 올해 낸 돈 · 연말까지 예상 · 예상 세액공제(예시: 1천만 원까지 15% · 넘는 부분 30%) · 금액 바꾸기/멈추기/다시 하기 요청 · 기부금 영수증 요청·받음
+   - 투자 소득 세금 미리 보기: 이자·배당 합계(받을 예정 포함) vs 연 2천만 원 문턱 · 이미 뗀 세금 15.4% · 해외 주식 이익·손실 상계 → 250만 원 공제 → 예상 세금 22% · 5월 신고 준비
+   - 자동차 사고 돈 처리: 내 차·상대 차 수리비 · 내 과실 → 내 돈으로 처리 vs 보험 처리(자기부담금 + 3년 보험료 인상, 예시) 비교·추천 → 결정 → 상대 보험 입금 확인
+   - 모두 기존 시트(S.flow) 틀 → 포커스 가두기 · Esc · 뒤로 가기 · 끌어 닫기 그대로 · 16차와 같은 도우미 · 새 CSS 없음(기존 .f24-*·.f25-*·.f28-* 재사용)
+   - 저장: moneylog-t17-donation · moneylog-t17-invtax · moneylog-t17-carcrash · 데모 초기화 때 기본값으로
+   - 오프라인이면 보내는 동작(후원 금액 바꾸기·멈추기·다시 하기 · 영수증 요청 · 신고 대행 신청 · 보험사 접수 · 상대에게 보내기)은 22차 ml22Q로 ‘보낼 예정’에 담는다 · 오늘 = 2026.10.07(수) · 이름·금액·세율·조건은 모두 예시
+   ===================================================================== */
+// 10종17차: 아이콘 (24px 격자 · 1.8 선)
+Object.assign(I, { don17: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM9 11h6M12 8v6',
+  itx17: 'M4 20V10M10 20V4M16 20v-7M3 20h18M19 4l-4 4M15 4h4v4',
+  acc17: 'M5 16h14M6 16l1.5-5h9L18 16M7 19a1.5 1.5 0 1 0 0 .01M17 19a1.5 1.5 0 1 0 0 .01M12 3v4M8 5l1.5 2M16 5l-1.5 2' });
+
+/* ---------- 10종17차: 데이터 (예시) ---------- */
+// 10종17차: 기부·후원 — it(n 단체 · k 종류 · ty mo 정기/one 한 번 · a 금액(정기는 한 달) · day 출금일 · st 시작 달 · end 멈춘 달(이 달부터 안 나감) · base 올해 바꾸기 전 낸 돈 · d 한 번 낸 날 · rc 영수증 받음 · rq 영수증 요청한 날)
+const DON_K = [['kid', '아동·청소년', 'users'], ['nbr', '이웃 돕기', 'hand'], ['glb', '해외 구호', 'globe'], ['rel', '종교 단체', 'home'], ['etc', '그 밖', 'star']];
+const DON_TY = [['mo', '매달'], ['one', '한 번']];
+const DON_SEED = { nid: 10, it: [
+  { id: 1, n: '푸른나무 아동재단', k: 'kid', ty: 'mo', a: 30000, day: 25, st: '2025-03', end: '', base: 0, rc: true },
+  { id: 2, n: '한마음 이웃나눔회', k: 'nbr', ty: 'mo', a: 20000, day: 10, st: '2026-01', end: '', base: 0, rc: false },
+  { id: 3, n: '세계함께 구호단', k: 'glb', ty: 'one', a: 100000, d: '2026-08-14', rc: false },
+  { id: 4, n: '초록숲 지키기 모임', k: 'etc', ty: 'mo', a: 10000, day: 5, st: '2025-06', end: '2026-07', base: 0, rc: true }] };
+// 10종17차: 투자 소득 — it(n 어디서 · k int 이자/div 배당/ovs 해외 주식 팔기 · a 세전 금액(해외 주식은 손실이면 −) · d 받은 날·판 날(오늘 뒤면 받을 예정)) · ck(신고 준비 단계 → 마친 날)
+const ITX_K = [['int', '이자', 'bank'], ['div', '배당', 'coin'], ['ovs', '해외 주식 팔기', 'globe']];
+const ITX_STEP = [['his', '증권사에서 해외 주식 거래 내역 받기', '1~2월에 앱·웹에서 내려받아요'],
+  ['fx', '환율 적용한 손익 확인', '산 날·판 날 환율로 원화 손익을 다시 계산해요'],
+  ['agt', '증권사 신고 대행 신청', '많은 증권사가 무료로 대신 신고해 줘요 · 보통 3~4월 신청'],
+  ['pay', '5월 31일까지 신고·납부', '대행을 안 쓰면 직접 신고하고 세금을 내요']];
+const ITX_SEED = { nid: 10, ck: { his: '' }, it: [
+  { id: 1, n: '별빛은행 정기예금 만기 이자', k: 'int', a: 9800000, d: '2026-03-15' },
+  { id: 2, n: '온길증권 배당 ETF', k: 'div', a: 4150000, d: '2026-07-20' },
+  { id: 3, n: '하루저축 적금 이자', k: 'int', a: 2400000, d: '2026-09-01' },
+  { id: 4, n: '바다은행 예금 이자 (12월 만기)', k: 'int', a: 2500000, d: '2026-12-20' },
+  { id: 5, n: '해외 기술주 A 팔기', k: 'ovs', a: 4300000, d: '2026-05-12' },
+  { id: 6, n: '해외 소비재 B 팔기', k: 'ovs', a: -900000, d: '2026-08-03' }] };
+// 10종17차: 자동차 사고 — prem 1년 자동차 보험료 · it(d 사고 날 · n 메모 · my 내 차 수리비 · ot 상대 차 수리비 · fl 내 과실 % · dec ''/self 내 돈/ins 보험 · dd 정한 날 · rv 상대 보험 입금 확인)
+const ACC_FL = [0, 20, 30, 50, 70, 100];
+const ACC_SEED = { prem: 980000, nid: 10, it: [
+  { id: 1, d: '2026-10-03', n: '마트 주차장 접촉', my: 850000, ot: 420000, fl: 30, dec: '', rv: false },
+  { id: 2, d: '2026-04-18', n: '신호 기다리다 뒤에서 받힘', my: 1600000, ot: 0, fl: 0, dec: 'ins', dd: '2026-04-20', rv: true }] };
+
+/* ---------- 10종17차: 상태 · 저장(기능마다 따로) · 데모 초기화 ---------- */
+const MLT17K = { don: 'moneylog-t17-donation', itx: 'moneylog-t17-invtax', acc: 'moneylog-t17-carcrash' };
+const MLT17_SEED = { don: () => cp25(DON_SEED), itx: () => cp25(ITX_SEED), acc: () => cp25(ACC_SEED) };
+const ymRe17 = /^\d{4}-(0[1-9]|1[0-2])$/;
+const MLT17_OK = {
+  don: o => Number.isInteger(o.nid) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.n === 'string' && DON_K.some(k => k[0] === x.k) && Number.isInteger(x.a) && x.a > 0 && typeof x.rc === 'boolean'
+    && (x.ty === 'one' ? dRe8.test(x.d) : x.ty === 'mo' && Number.isInteger(x.day) && x.day >= 1 && x.day <= 28 && ymRe17.test(x.st) && (x.end === '' || ymRe17.test(x.end)) && Number.isInteger(x.base) && x.base >= 0)),
+  itx: o => Number.isInteger(o.nid) && o.ck && typeof o.ck === 'object' && !Array.isArray(o.ck) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.n === 'string' && ITX_K.some(k => k[0] === x.k) && Number.isInteger(x.a) && (x.k === 'ovs' ? x.a !== 0 : x.a > 0) && dRe8.test(x.d)),
+  acc: o => Number.isInteger(o.prem) && o.prem > 0 && Number.isInteger(o.nid) && Array.isArray(o.it) && o.it.every(x => x && Number.isInteger(x.id) && typeof x.n === 'string' && dRe8.test(x.d) && Number.isInteger(x.my) && x.my >= 0 && Number.isInteger(x.ot) && x.ot >= 0 && ACC_FL.includes(x.fl) && ['', 'self', 'ins'].includes(x.dec) && typeof x.rv === 'boolean')
+};
+const MT17 = {};
+Object.keys(MLT17K).forEach(k => { const d = MLT17_SEED[k](), o = pzRead(MLT17K[k], null), v = o && typeof o === 'object' && !Array.isArray(o) ? Object.assign(d, o) : d; let ok = false; try { ok = MLT17_OK[k](v); } catch (_) {} MT17[k] = ok ? v : MLT17_SEED[k](); });
+const mlT17Last = {};
+const mlT17Save = () => Object.keys(MLT17K).forEach(k => { const j = JSON.stringify(MT17[k]); if (mlT17Last[k] !== j) { mlT17Last[k] = j; lsSet(MLT17K[k], j); } });
+const saveStateT17 = saveState; saveState = () => { saveStateT17(); mlT17Save(); };   // 10종17차: 그릴 때마다 저장(바뀐 것만)
+const mlT17Reset0 = ACT.resetok; ACT.resetok = () => { Object.keys(MLT17K).forEach(k => { MT17[k] = MLT17_SEED[k](); }); mlT17Reset0(); };   // 10종17차: 데모 초기화 = 기본값
+const t17Ym = today27.slice(0, 7), t17Y = today27.slice(0, 4), t17Day = +today27.slice(8, 10);
+const t17Mn = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));   // a → b 사이 달 수
+const t17Add = (ym, n) => { const t = +ym.slice(0, 4) * 12 + +ym.slice(5, 7) - 1 + n; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
+const t17YmL = ym => `${+ym.slice(0, 4)}년 ${+ym.slice(5, 7)}월`;
+const t17Max = (a, b) => a > b ? a : b, t17Min = (a, b) => a < b ? a : b;
+const t17R10 = v => Math.round(v / 10) * 10;
+
+/* ---------- 10종17차: 기부·후원 — 계산 (올해 낸 돈 = 바꾸기 전 낸 돈 + 올해 출금된 달 × 한 달 금액 · 세액공제는 예시 규칙) ---------- */
+const donGet = id => MT17.don.it.find(x => x.id === +id);
+const donK = k => DON_K.find(x => x[0] === k) || DON_K[4];
+const donCurEnd = x => t17Day >= x.day ? t17Add(t17Ym, 1) : t17Ym;   // 이번 달 출금일이 지났으면 이번 달까지
+const donOn = x => x.ty === 'mo' && (!x.end || x.end > t17Ym);
+const donPaid = x => { if (x.ty === 'one') return x.d.slice(0, 4) === t17Y && x.d <= today27 ? x.a : 0;
+  const s = t17Max(x.st, `${t17Y}-01`), e = x.end ? t17Min(x.end, donCurEnd(x)) : donCurEnd(x); return (x.base || 0) + Math.max(0, t17Mn(s, e)) * x.a; };
+const donExp = x => { if (x.ty === 'one') return x.d.slice(0, 4) === t17Y ? x.a : 0;
+  const s = t17Max(x.st, `${t17Y}-01`), y1 = `${+t17Y + 1}-01`, e = x.end ? t17Min(x.end, y1) : y1; return (x.base || 0) + Math.max(0, t17Mn(s, e)) * x.a; };
+const donSumP = () => MT17.don.it.reduce((t, x) => t + donPaid(x), 0);
+const donSumE = () => MT17.don.it.reduce((t, x) => t + donExp(x), 0);
+const donCr = t => t17R10(Math.min(t, 10000000) * 0.15 + Math.max(0, t - 10000000) * 0.3);
+const donNoRc = () => MT17.don.it.filter(x => !x.rc && donPaid(x) > 0);
+const donMo = () => MT17.don.it.filter(donOn).reduce((t, x) => t + x.a, 0);
+const donSt = x => x.ty === 'one' ? `${ymd25(x.d)} 한 번` : donOn(x) ? (x.end ? `매달 ${x.day}일 · ${t17YmL(x.end)}부터 멈춤` : `매달 ${x.day}일`) : `${t17YmL(x.end)}부터 멈춤`;
+const donRcL = x => x.rc ? '영수증 받음' : x.rq ? '영수증 요청함' : '영수증 필요';
+const donRow = x => { const K = donK(x.k), need = !x.rc && !x.rq && donPaid(x) > 0;
+  return `<button class="ac" data-a="donit" data-v="${x.id}"><span class="f24-ic ${x.rc ? 'ok' : need ? 'late' : ''}" aria-hidden="true">${ic(K[2], 16)}</span><div style="flex:1;min-width:0">${esc(x.n)}<small>${K[1]} · ${donSt(x)}</small></div><span class="f24-amt"><span class="n">${hid(won(x.a))}</span><small class="${need ? 'f24-late' : ''}">${donRcL(x)}</small></span></button>`; };
+function donForm(f) {
+  if (f.md === 'amt') { const x = donGet(f.id);
+    return fhd('한 달 후원 금액 바꾸기', true) + `<div class="fb">
+    <div class="fhero"><span class="lbl">${esc(x.n)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl">지금 매달 ${x.day}일</span></div>
+    <div><label class="lbl" for="dona">새 한 달 금액 (원)</label><input class="inp n" id="dona" data-in="dona" inputmode="numeric" maxlength="9" value="${f28Amt(f.a)}" placeholder="예: 30,000" autocomplete="off" aria-describedby="don-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+    <div id="don-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>${t17YmL(t17Add(t17Ym, 1))} 출금부터 바뀌어요 · 줄여도 이미 낸 돈은 그대로 공제받아요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="donamtok">${ic('send', 16)} 바꾸기 요청</button></div>`; }
+  const ty = f.ty || 'mo', k = f.kd || 'kid';
+  return fhd('후원 더하기', true) + `<div class="fb">
+    <div><label class="lbl" for="donn">단체 이름</label><input class="inp" id="donn" data-in="donn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 푸른나무 아동재단" autocomplete="off" aria-describedby="don-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+    <span class="lbl" id="don-kl">어디에</span><div class="chips" role="group" aria-labelledby="don-kl">${DON_K.map(([kk, l]) => `<button class="${k === kk ? 'on' : ''}" data-a="donkd" data-v="${kk}" aria-pressed="${k === kk}">${l}</button>`).join('')}</div>
+    <span class="lbl" id="don-tl">어떻게</span><div class="chips seg" role="group" aria-labelledby="don-tl">${DON_TY.map(([kk, l]) => `<button class="${ty === kk ? 'on' : ''}" data-a="donty" data-v="${kk}" aria-pressed="${ty === kk}">${l}</button>`).join('')}</div>
+    <div class="f25-two"><div><label class="lbl" for="dona">${ty === 'mo' ? '한 달 금액' : '낸 금액'} (원)</label><input class="inp n" id="dona" data-in="dona" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="${ty === 'mo' ? '예: 20,000' : '예: 100,000'}" autocomplete="off" aria-describedby="don-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+      ${ty === 'mo' ? `<div><label class="lbl" for="donday">출금일 (1~28일)</label><input class="inp n" id="donday" data-in="donday" inputmode="numeric" maxlength="2" value="${esc(f.day || '')}" placeholder="예: 25" autocomplete="off" aria-describedby="don-e" ${f.ef === 'day' ? 'aria-invalid="true"' : ''}></div>`
+        : `<div><label class="lbl" for="dond">낸 날</label><input class="inp" id="dond" type="date" data-in="dond" value="${esc(f.d || '')}" min="${t17Y}-01-01" max="${today27}" aria-describedby="don-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div>`}</div>
+    <div id="don-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>${ty === 'mo' ? '이번 달부터 시작으로 적어요 · ' : ''}공제받으려면 단체에서 기부금 영수증을 받아 두어요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="donsave">더하기</button></div>`;
+}
+function donSheet() {
+  const f = S.flow, D = MT17.don;
+  if (f.step >= 1 && ['add', 'amt'].includes(f.md)) { if (f.md === 'amt' && !donGet(f.id)) return f28Gone('기부·후원 관리', 'donhome'); return donForm(f); }
+  if (f.step >= 1 && f.md === 'it') { const x = donGet(f.id); if (!x) return f28Gone('기부·후원 관리', 'donhome'); const K = donK(x.k);
+    if (f.md2 === 'sent') return t3Done(f.dn || '요청을 보냈어요', f.q ? T3Q : `${esc(x.n)} · 단체가 확인하면 알림으로 알려 드려요`, 'donhome');
+    return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${K[1]} · ${x.ty === 'mo' ? '정기 후원' : '한 번 후원'}</span><span class="n">${hid(won(x.a))}</span><span class="lbl">${donSt(x)}</span></div>
+      <section class="card">${kv([['올해 낸 돈', hid(won(donPaid(x)))], ['연말까지 예상', hid(won(donExp(x)))], ...(x.ty === 'mo' ? [['시작', t17YmL(x.st)]] : []), ['기부금 영수증', x.rc ? '받았어요' : x.rq ? `${ymd25(x.rq)} 요청 · 기다리는 중` : '아직 · 요청해 두세요']])}</section>
+      ${!x.rc && donPaid(x) > 0 ? `<div class="hint">${ic('receipt', 16)}<span>연말정산 자료에 자동으로 안 뜨는 단체도 있어요 · 영수증을 받아 두면 직접 낼 수 있어요</span></div>` : ''}
+      <div id="don-e">${ml18Err(f.err)}</div></div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 후원 기록을 지울까요? 실제 후원은 멈추지 않아요</span></div>${f28Del('dondelno', 'dondel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="dondelask">지우기</button>${x.ty === 'mo' ? (donOn(x) && !x.end ? '<button class="fbtn sub" data-a="donamt">금액 바꾸기</button><button class="fbtn sub" data-a="donstop">멈추기</button>' : `<button class="fbtn sub" data-a="donre">다시 하기</button>`) : ''}${x.rc ? '' : x.rq ? '<button class="fbtn" data-a="donrcok">영수증 받았어요</button>' : '<button class="fbtn" data-a="donrq">영수증 요청</button>'}</div>`}`; }
+  const fl = f.fl || 'all', L = fl === 'mo' ? D.it.filter(x => x.ty === 'mo') : fl === 'rc' ? D.it.filter(x => !x.rc) : D.it, P = donSumP(), E = donSumE(), nr = donNoRc();
+  return fhd('기부·후원 관리') + `<div class="fb">
+    <div class="fhero"><span class="lbl">${+t17Y}년 낸 후원</span><span class="n">${hid(won(P))}</span><span class="lbl">예상 세액공제 ${hid(won(donCr(P)))} · 연말까지 ${hid(manW(E))}이면 ${hid(won(donCr(E)))}</span></div>
+    <section class="card">${kv([['매달 나가는 후원', hid(won(donMo()))], ['진행 중', `${D.it.filter(donOn).length}곳`], ['영수증 필요', nr.length ? `${nr.length}곳` : '없어요']])}</section>
+    <div class="chips seg" role="group" aria-label="보기">${[['all', '모두'], ['mo', '정기'], ['rc', '영수증 필요']].map(([k, l]) => `<button class="${fl === k ? 'on' : ''}" data-a="donfl" data-v="${k}" aria-pressed="${fl === k}">${l}</button>`).join('')}</div>
+    <section class="card"><div class="row"><h3 style="margin:0">${fl === 'rc' ? '영수증을 아직 못 받은 곳' : '후원하는 곳'}</h3><span class="badge">${L.length}</span></div>
+      ${L.length ? `<div class="f24-list">${L.map(donRow).join('')}</div>` : mlEmpty(fl === 'rc' ? '영수증을 모두 받았어요' : '아직 적은 후원이 없어요', fl === 'rc' ? '연말정산 때 그대로 내면 돼요' : '정기 후원과 한 번 낸 기부를 적으면 공제를 미리 볼 수 있어요', fl === 'rc' ? '' : '<button class="fbtn sub" style="margin-top:10px" data-a="donadd">후원 더하기</button>')}</section>
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '기부금 공제 얼마나 받아?', 'AI 기부금 공제')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>세액공제는 예시 규칙(1천만 원까지 15% · 넘는 부분 30%)이에요 · 단체 종류에 따라 공제 한도가 다르니 연말정산 때 확인하세요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="donadd">${ic('plus', 16)} 후원 더하기</button></div>`;
+}
+
+/* ---------- 10종17차: 투자 소득 세금 — 계산 (예시: 금융소득 연 2천만 원 넘으면 종합과세 · 이미 뗀 세금 15.4% · 해외 주식 이익−손실 − 250만 원 × 22%) ---------- */
+const itxGet = id => MT17.itx.it.find(x => x.id === +id);
+const itxK = k => ITX_K.find(x => x[0] === k) || ITX_K[0];
+const ITX_TH = 20000000, ITX_DED = 2500000;
+const itxY = () => MT17.itx.it.filter(x => x.d.slice(0, 4) === t17Y);
+const itxFinG = () => itxY().filter(x => x.k !== 'ovs' && x.d <= today27).reduce((t, x) => t + x.a, 0);   // 받은 이자·배당
+const itxFinE = () => itxY().filter(x => x.k !== 'ovs').reduce((t, x) => t + x.a, 0);   // 받을 예정 포함
+const itxWh = () => t17R10(itxFinG() * 0.154);
+const itxOvs = () => itxY().filter(x => x.k === 'ovs' && x.d <= today27).reduce((t, x) => t + x.a, 0);
+const itxOvsBase = () => Math.max(0, itxOvs() - ITX_DED);
+const itxOvsTax = () => t17R10(itxOvsBase() * 0.22);
+const itxDone = () => ITX_STEP.filter(s => MT17.itx.ck[s[0]]).length;
+const itxFinSt = () => { const e = itxFinE(); return e > ITX_TH ? `${manW(e - ITX_TH)} 넘어요 · 종합과세 대상` : e >= ITX_TH * 0.8 ? `문턱까지 ${manW(ITX_TH - e)} · 가까워요` : `문턱까지 ${manW(ITX_TH - e)}`; };
+const itxRow = x => { const K = itxK(x.k), fut = x.d > today27, neg = x.a < 0;
+  return `<button class="ac" data-a="itxit" data-v="${x.id}"><span class="f24-ic ${fut ? '' : neg ? 'late' : 'ok'}" aria-hidden="true">${ic(fut ? 'clock' : K[2], 16)}</span><div style="flex:1;min-width:0">${esc(x.n)}<small>${K[1]} · ${ymd25(x.d)}${fut ? ' · 받을 예정' : ''}</small></div><span class="f24-amt"><span class="n">${neg ? '−' : ''}${hid(won(Math.abs(x.a)))}</span><small>${x.k === 'ovs' ? (neg ? '손실' : '이익') : '세전'}</small></span></button>`; };
+const itxStepRow = s => { const d = MT17.itx.ck[s[0]], ag = s[0] === 'agt';
+  return `<button class="ac" data-a="${ag && !d ? 'itxagt' : 'itxck'}" data-v="${s[0]}" ${ag && !d ? '' : `aria-pressed="${!!d}"`}><span class="f24-ic ${d ? 'ok' : ''}" aria-hidden="true">${ic(d ? 'check' : ag ? 'send' : 'clock', 16)}</span><div style="flex:1;min-width:0">${s[1]}<small>${s[2]}</small></div><span class="f24-amt"><small>${d ? `${ymd25(d)} 마침` : ag ? '신청하기' : '할 일'}</small></span></button>`; };
+const itxProg = () => { const e = itxFinE(), p = Math.min(100, Math.round(e / ITX_TH * 100));
+  return `<div class="pz-prog" style="margin:10px 0 2px;align-self:stretch" role="progressbar" aria-label="금융소득 2천만 원 문턱" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="문턱의 ${Math.round(e / ITX_TH * 100)}%"><i style="width:${p}%"></i></div>`; };
+function itxForm(f) {
+  const k = f.kd || 'int', sg = f.sg || 'p';
+  return fhd('투자 소득 더하기', true) + `<div class="fb">
+    <span class="lbl" id="itx-kl">종류</span><div class="chips seg" role="group" aria-labelledby="itx-kl">${ITX_K.map(([kk, l]) => `<button class="${k === kk ? 'on' : ''}" data-a="itxkd" data-v="${kk}" aria-pressed="${k === kk}">${l}</button>`).join('')}</div>
+    <div><label class="lbl" for="itxn">${k === 'ovs' ? '판 종목' : '어디서'}</label><input class="inp" id="itxn" data-in="itxn" maxlength="24" value="${esc(f.n || '')}" placeholder="${k === 'ovs' ? '예: 해외 기술주 C 팔기' : k === 'div' ? '예: 온길증권 배당주' : '예: 별빛은행 정기예금 이자'}" autocomplete="off" aria-describedby="itx-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+    ${k === 'ovs' ? `<span class="lbl" id="itx-sl">이익이었나요</span><div class="chips seg" role="group" aria-labelledby="itx-sl">${[['p', '이익'], ['m', '손실']].map(([kk, l]) => `<button class="${sg === kk ? 'on' : ''}" data-a="itxsg" data-v="${kk}" aria-pressed="${sg === kk}">${l}</button>`).join('')}</div>` : ''}
+    <div class="f25-two"><div><label class="lbl" for="itxa">${k === 'ovs' ? (sg === 'm' ? '손실 금액' : '이익 금액') : '세전 금액'} (원)</label><input class="inp n" id="itxa" data-in="itxa" inputmode="numeric" maxlength="13" value="${f28Amt(f.a)}" placeholder="예: 1,200,000" autocomplete="off" aria-describedby="itx-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="itxd">${k === 'ovs' ? '판 날' : '받은 날 (예정도 돼요)'}</label><input class="inp" id="itxd" type="date" data-in="itxd" value="${esc(f.d || '')}" min="${t17Y}-01-01" max="${k === 'ovs' ? today27 : `${t17Y}-12-31`}" aria-describedby="itx-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
+    <div id="itx-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>${k === 'ovs' ? '원화로 바꾼 손익을 적어요 · 증권사 앱의 실현 손익을 보면 돼요' : '세금 떼기 전 금액을 적어요 · 통장에 들어온 돈 ÷ 0.846 쯤이에요'}</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="itxsave">더하기</button></div>`;
+}
+function itxSheet() {
+  const f = S.flow, X = MT17.itx;
+  if (f.step >= 1 && f.md === 'add') return itxForm(f);
+  if (f.step >= 1 && f.md === 'agt') { if (f.md2 === 'sent') return t3Done('신고 대행을 신청했어요', f.q ? T3Q : '증권사가 4~5월에 대신 신고해 줘요 · 세금은 5월 31일까지 내요', 'itxhome');
+    return fhd('증권사 신고 대행 신청', true) + `<div class="fb"><div class="fhero"><span class="lbl">해외 주식 예상 세금</span><span class="n">${hid(won(itxOvsTax()))}</span><span class="lbl">이익 − 손실 ${hid(won(itxOvs()))} · 공제 250만 원</span></div>
+      <section class="card">${kv([['신청할 곳', '거래한 증권사 (여러 곳이면 한 곳에 모아서)'], ['비용', '대부분 무료 (예시)'], ['신고 기간', `${+t17Y + 1}년 5월 1일 ~ 31일`], ['내가 할 일', '증권사가 보내 준 세액을 기한 안에 내기']])}</section>
+      <div id="itx-e">${ml18Err(f.err)}</div>
+      <div class="hint">${ic('lock', 16)}<span>신청하면 증권사가 거래 내역으로 손익을 계산해요 · 다른 증권사 손실도 함께 알려 주면 세금이 줄어요</span></div></div>
+    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="itxagtok">${ic('send', 16)} 신청 보내기</button></div>`; }
+  if (f.step >= 1 && f.md === 'it') { const x = itxGet(f.id); if (!x) return f28Gone('투자 소득 세금 미리 보기', 'itxhome'); const K = itxK(x.k), fut = x.d > today27;
+    return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${K[1]} · ${ymd25(x.d)}${fut ? ' · 받을 예정' : ''}</span><span class="n">${x.a < 0 ? '−' : ''}${hid(won(Math.abs(x.a)))}</span><span class="lbl">${x.k === 'ovs' ? (x.a < 0 ? '손실 · 같은 해 이익과 합쳐요' : '이익 · 250만 원까지 세금 없어요') : '세전 금액'}</span></div>
+      <section class="card">${kv(x.k === 'ovs' ? [['세금 떼는 때', '팔 때 떼지 않아요 · 다음 해 5월에 신고'], ['올해 손익 합계', hid(won(itxOvs()))], ['예상 세금', hid(won(itxOvsTax()))]]
+        : [['이미 뗀 세금 (15.4%)', hid(won(t17R10(x.a * 0.154)))], ['통장에 들어온 돈', hid(won(x.a - t17R10(x.a * 0.154)))], ['올해 금융소득', `${hid(manW(itxFinE()))} / 2,000만 원`]])}</section>
+      <div id="itx-e">${ml18Err(f.err)}</div></div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 기록을 지울까요?</span></div>${f28Del('itxdelno', 'itxdel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="itxdelask">지우기</button><button class="fbtn" data-a="itxhome">목록으로</button></div>`}`; }
+  const vw = f.vw || 'fin', Y = itxY(), Lf = Y.filter(x => x.k !== 'ovs').sort((a, b) => a.d.localeCompare(b.d)), Lo = Y.filter(x => x.k === 'ovs').sort((a, b) => a.d.localeCompare(b.d)), e = itxFinE(), ob = itxOvsBase();
+  const body = vw === 'rep' ? `<section class="card"><div class="row"><h3 style="margin:0">${+t17Y + 1}년 5월 신고 준비</h3><span class="badge">${itxDone()}/${ITX_STEP.length}</span></div><div class="f24-list">${ITX_STEP.map(itxStepRow).join('')}</div></section>
+      ${e > ITX_TH ? `<div class="hint">${ic('alert', 16)}<span>이자·배당이 2천만 원을 넘으면 다른 소득과 합쳐 5월에 종합소득세를 신고해요 · 건강보험료가 오를 수 있어요</span></div>` : ''}`
+    : vw === 'ovs' ? `<section class="card">${kv([['이익 − 손실', hid(won(itxOvs()))], ['기본 공제', '250만 원'], ['세금 매길 돈', hid(won(ob))], ['예상 세금 (22%)', hid(won(itxOvsTax()))]])}</section>
+      ${ob > 0 ? `<div class="hint">${ic('bulb', 16)}<span>올해 안에 손실 중인 종목을 팔면 이익과 합쳐져요 · ${manW(ob)}어치 손실을 확정하면 예상 세금이 0원이에요 (예시)</span></div>` : ''}
+      <section class="card"><div class="row"><h3 style="margin:0">판 기록</h3><span class="badge">${Lo.length}</span></div>${Lo.length ? `<div class="f24-list">${Lo.map(itxRow).join('')}</div>` : mlEmpty('올해 판 해외 주식이 없어요', '팔고 나면 이익·손실을 적어 두세요')}</section>`
+    : `<section class="card"><div class="row"><h3 style="margin:0">이자·배당</h3><span class="badge">${Lf.length}</span></div>
+      ${kv([['받은 돈 (세전)', hid(won(itxFinG()))], ['이미 뗀 세금', hid(won(itxWh()))], ['받을 예정 포함', hid(won(e))]])}${itxProg()}
+      ${Lf.length ? `<div class="f24-list">${Lf.map(itxRow).join('')}</div>` : mlEmpty('올해 받은 이자·배당이 없어요', '예금 만기·배당이 들어오면 적어 두세요')}</section>
+      ${e >= ITX_TH * 0.8 ? `<div class="hint">${ic('alert', 16)}<span>${e > ITX_TH ? '2천만 원을 넘었어요 · 내년 5월 종합과세 신고를 준비하세요' : '만기를 내년 1월로 미루거나 가족 명의로 나누면 문턱을 넘지 않을 수 있어요 (예시)'}</span></div>` : ''}`;
+  return fhd('투자 소득 세금 미리 보기') + `<div class="fb">
+    <div class="fhero"><span class="lbl">${+t17Y}년 이자·배당 (예정 포함)</span><span class="n">${hid(won(e))}</span><span class="lbl ${e >= ITX_TH * 0.8 ? 'f24-late' : ''}">${itxFinSt()} · 해외 주식 예상 세금 ${hid(won(itxOvsTax()))}</span></div>
+    <div class="chips seg" role="group" aria-label="보기">${[['fin', '이자·배당'], ['ovs', '해외 주식'], ['rep', '신고 준비']].map(([k, l]) => `<button class="${vw === k ? 'on' : ''}" data-a="itxvw" data-v="${k}" aria-pressed="${vw === k}">${l}</button>`).join('')}</div>
+    ${body}
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '올해 투자 세금 얼마 나와?', 'AI 투자 세금')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>세율·문턱·공제는 예시예요 · 실제 신고 전에는 증권사나 세무 상담으로 확인하세요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="itxadd">${ic('plus', 16)} 소득 더하기</button></div>`;
+}
+
+/* ---------- 10종17차: 자동차 사고 — 계산 (예시: 내 몫 = (내 차 + 상대 차 수리비) × 내 과실 · 보험 처리 = 자기부담금(20%, 20만~50만) + 3년 보험료 인상(200만 원 이하 8% · 넘으면 20%)) ---------- */
+const accGet = id => MT17.acc.it.find(x => x.id === +id);
+const accMine = x => t17R10((x.my + x.ot) * x.fl / 100);
+const accRecv = x => t17R10(x.my * (100 - x.fl) / 100);
+const accDed = x => { const m = t17R10(x.my * x.fl / 100); return m ? Math.min(m, Math.max(200000, Math.min(500000, t17R10(m * 0.2)))) : 0; };
+const accRate = x => !accMine(x) ? 0 : accMine(x) <= 2000000 ? 0.08 : 0.2;
+const accUp = x => t17R10(MT17.acc.prem * accRate(x)) * 3;
+const accIns = x => accDed(x) + accUp(x);
+const accBest = x => accMine(x) <= accIns(x) ? 'self' : 'ins';
+const accDone = x => !!x.dec && (x.rv || !accRecv(x));
+const accSt = x => !x.dec ? '처리 방법 정하기' : !accDone(x) ? '상대 보험 입금 기다림' : '끝났어요';
+const accOpen = () => MT17.acc.it.filter(x => !accDone(x)).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+const accDecL = d => d === 'self' ? '내 돈으로 처리' : d === 'ins' ? '보험으로 처리' : '';
+const accRow = x => `<button class="ac" data-a="accit" data-v="${x.id}"><span class="f24-ic ${accDone(x) ? 'ok' : !x.dec ? 'late' : ''}" aria-hidden="true">${ic(accDone(x) ? 'check' : 'car', 16)}</span><div style="flex:1;min-width:0">${esc(x.n)}<small>${ymd25(x.d)} · 내 과실 ${x.fl}%${x.dec ? ` · ${accDecL(x.dec)}` : ''}</small></div><span class="f24-amt"><span class="n">${hid(won(accMine(x)))}</span><small class="${!x.dec ? 'f24-late' : ''}">${accSt(x)}</small></span></button>`;
+function accForm(f) {
+  if (f.md === 'set') return fhd('1년 자동차 보험료', true) + `<div class="fb">
+    <div><label class="lbl" for="accprem">1년 보험료 (원)</label><input class="inp n" id="accprem" data-in="accprem" inputmode="numeric" maxlength="9" value="${f28Amt(f.prem)}" placeholder="예: 980,000" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'prem' ? 'aria-invalid="true"' : ''}></div>
+    <div id="acc-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>보험 처리했을 때 오를 보험료를 이 금액으로 계산해요 · 보험증권에서 확인해요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="accsetok">저장</button></div>`;
+  const fl = ACC_FL.includes(+f.fl) ? +f.fl : 50;
+  return fhd('사고 적기', true) + `<div class="fb">
+    <div class="f25-two"><div><label class="lbl" for="accn">무슨 사고</label><input class="inp" id="accn" data-in="accn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 주차장 접촉" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="accd">사고 날</label><input class="inp" id="accd" type="date" data-in="accd" value="${esc(f.d || '')}" min="${t8Add(today27, -365)}" max="${today27}" aria-describedby="acc-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
+    <div class="f25-two"><div><label class="lbl" for="accmy">내 차 수리비 (원)</label><input class="inp n" id="accmy" data-in="accmy" inputmode="numeric" maxlength="11" value="${f28Amt(f.my)}" placeholder="예: 850,000" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'my' ? 'aria-invalid="true"' : ''}></div>
+      <div><label class="lbl" for="accot">상대 차 수리비 (원)</label><input class="inp n" id="accot" data-in="accot" inputmode="numeric" maxlength="11" value="${f28Amt(f.ot)}" placeholder="없으면 0" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'ot' ? 'aria-invalid="true"' : ''}></div></div>
+    <span class="lbl" id="acc-fl">내 과실</span><div class="chips" role="group" aria-labelledby="acc-fl">${ACC_FL.map(v => `<button class="${fl === v ? 'on' : ''}" data-a="accfl" data-v="${v}" aria-pressed="${fl === v}">${v}%</button>`).join('')}</div>
+    <div id="acc-e">${ml18Err(f.err)}</div>
+    <div class="hint">${ic('bulb', 16)}<span>수리비는 정비소 견적을 적어요 · 과실은 보험사가 알려 준 비율로 적어요 · 다친 사람이 있으면 먼저 보험사에 알려요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="accsave">비교해 보기</button></div>`;
+}
+function accSheet() {
+  const f = S.flow, A = MT17.acc;
+  if (f.step >= 1 && ['add', 'set'].includes(f.md)) return accForm(f);
+  if (f.step >= 1 && f.md === 'it') { const x = accGet(f.id); if (!x) return f28Gone('자동차 사고 돈 처리', 'acchome');
+    if (f.md2 === 'sent') return t3Done(x.dec === 'ins' ? '보험사에 접수했어요' : '상대에게 수리비를 보냈어요', f.q ? T3Q : x.dec === 'ins' ? '담당자가 1~2일 안에 연락해요 · 수리는 보험사와 이야기한 정비소에서 해요' : `${won(t17R10(x.ot * x.fl / 100))} · 받았다는 확인을 꼭 받아 두세요`, 'acchome');
+    const m = accMine(x), r = accRecv(x), bs = accBest(x), dif = Math.abs(accIns(x) - m);
+    return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${ymd25(x.d)} · 내 과실 ${x.fl}%</span><span class="n">${hid(won(m))}</span><span class="lbl ${!x.dec ? 'f24-late' : ''}">내가 책임질 돈 · ${accSt(x)}</span></div>
+      ${m ? `<section class="card"><div class="row"><h3 style="margin:0">어떻게 처리할까요</h3><span class="badge">${x.dec ? accDecL(x.dec) : `추천: ${accDecL(bs)}`}</span></div>${kv([
+        ['내 돈으로 처리', hid(won(m))],
+        ['보험으로 처리', `${hid(won(accIns(x)))}`],
+        ['그중 자기부담금', hid(won(accDed(x)))],
+        ['그중 3년 보험료 인상', `${hid(won(accUp(x)))} (해마다 ${Math.round(accRate(x) * 100)}%)`]])}
+        ${!x.dec ? `<div class="lbl" style="margin-top:8px">${bs === 'self' ? `내 돈으로 처리하면 ${hid(manW(dif))} 아껴요` : `보험으로 처리하면 ${hid(manW(dif))} 아껴요`}</div>` : ''}</section>`
+        : `<section class="card">${kv([['내 과실', '없어요'], ['보험료', '무과실 사고는 보통 오르지 않아요 (예시)']])}</section>`}
+      ${r ? `<section class="card">${kv([['상대 보험이 줄 돈', hid(won(r))], ['입금', x.rv ? '받았어요' : '아직']])}</section>` : ''}
+      ${!x.dec && m ? `<div class="hint">${ic('bulb', 16)}<span>내 돈으로 처리해도 1년 안에는 보험 처리로 바꿀 수 있어요 (예시) · 보험료는 연 ${hid(manW(A.prem))} 기준이에요</span></div>` : ''}
+      <div id="acc-e">${ml18Err(f.err)}</div></div>
+    ${f.cfm ? `<div class="hint" style="margin:0 16px">${ic('alert', 16)}<span>이 사고 기록을 지울까요?</span></div>${f28Del('accdelno', 'accdel', x.id)}`
+      : `<div class="fbtns"><button class="fbtn danger" data-a="accdelask">지우기</button>${!x.dec ? (m ? '<button class="fbtn sub" data-a="accself">내 돈으로 처리</button><button class="fbtn" data-a="accins">보험으로 처리</button>' : '<button class="fbtn" data-a="accins">상대 보험에 맡기기</button>') : !accDone(x) ? '<button class="fbtn" data-a="accrv">입금 확인했어요</button>' : '<button class="fbtn" data-a="acchome">목록으로</button>'}</div>`}`; }
+  const fl = f.fl || 'open', O = accOpen(), L = fl === 'done' ? A.it.filter(accDone) : O, sv = A.it.filter(x => x.dec && accMine(x)).reduce((t, x) => t + Math.max(0, (x.dec === 'self' ? accIns(x) - accMine(x) : accMine(x) - accIns(x))), 0);
+  return fhd('자동차 사고 돈 처리') + `<div class="fb">
+    <div class="fhero"><span class="lbl">처리 중 ${O.length}건</span><span class="n">${hid(won(O.reduce((t, x) => t + accMine(x), 0)))}</span><span class="lbl ${O.some(x => !x.dec) ? 'f24-late' : ''}">${O[0] ? `${esc(O[0].n)} · ${accSt(O[0])}` : '처리할 사고가 없어요'}</span></div>
+    <section class="card">${kv([['1년 보험료', hid(won(A.prem))], ['잘 골라 아낀 돈', hid(won(sv))]])}<button class="link f28-l" data-a="accset" style="margin-top:6px">보험료 바꾸기 ›</button></section>
+    <div class="chips seg" role="group" aria-label="보기">${[['open', '처리 중'], ['done', '끝남']].map(([k, l]) => `<button class="${fl === k ? 'on' : ''}" data-a="accfl2" data-v="${k}" aria-pressed="${fl === k}">${l}</button>`).join('')}</div>
+    <section class="card"><div class="row"><h3 style="margin:0">${fl === 'done' ? '끝난 사고' : '처리 중'}</h3><span class="badge">${L.length}</span></div>
+      ${L.length ? `<div class="f24-list">${L.map(accRow).join('')}</div>` : mlEmpty(fl === 'done' ? '끝난 사고가 없어요' : '처리 중인 사고가 없어요', fl === 'done' ? '' : '사고가 나면 수리비와 과실을 적고 어떻게 처리할지 비교해요', fl === 'done' ? '' : '<button class="fbtn sub" style="margin-top:10px" data-a="accadd">사고 적기</button>')}</section>
+    ${S.aiOn ? `<div class="ai-ctxs">${aiCtx('aiask', '사고 났는데 보험 처리할까 내 돈으로 할까?', 'AI 사고 처리 비교')}</div>` : ''}
+    <div class="hint">${ic('bulb', 16)}<span>자기부담금·보험료 인상 규칙은 예시예요 · 실제 금액은 내 보험사에 물어 확인하세요</span></div></div>
+  <div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="accadd">${ic('plus', 16)} 사고 적기</button></div>`;
+}
+
+/* ---------- 10종17차: 탭 안 카드(계획 > 예산 = 기부·후원 · 사고 처리 · 계획 > 리포트 = 투자 세금) ---------- */
+function donCard() { const nr = donNoRc();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">기부·후원 관리</h3><button class="link f28-l" data-a="don">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${hid(won(donSumP()))}</span><span class="lbl ${nr.length ? 'f24-late' : ''}">올해 낸 후원 · ${nr.length ? `영수증 필요 ${nr.length}곳` : `예상 공제 ${hid(won(donCr(donSumP())))}`}</span></section>`; }
+function accCard() { const O = accOpen();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">자동차 사고 돈 처리</h3><button class="link f28-l" data-a="acc">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${O.length}건</span><span class="lbl ${O.some(x => !x.dec) ? 'f24-late' : ''}">${O[0] ? `${esc(O[0].n)} · ${accSt(O[0])}` : '처리할 사고가 없어요'}</span></section>`; }
+function itxCard() { const e = itxFinE();
+  return `<section class="card f28-card"><div class="row"><h3 style="margin:0">투자 소득 세금 미리 보기</h3><button class="link f28-l" data-a="itx">보기 ›</button></div>
+    <span class="n f24-big" style="display:block;margin-top:6px">${hid(won(e))}</span><span class="lbl ${e >= ITX_TH * 0.8 ? 'f24-late' : ''}">이자·배당 · ${itxFinSt()}</span></section>`; }
+const budgetPageT17 = budgetPage; budgetPage = () => budgetPageT17().replace(/<\/div>$/, `${donCard() /* 10종17차: 기부·후원 */}${accCard() /* 10종17차: 사고 처리 */}</div>`);
+const reportPageT17 = reportPage; reportPage = () => reportPageT17().replace(/<\/div>$/, `${itxCard() /* 10종17차: 투자 세금 */}</div>`);
+/* ---------- 10종17차: 홈 위젯 (처음엔 숨김 · 작은 칸 → hSpans 배치 규칙 그대로) ---------- */
+W_DEF.push(['don', '기부·후원', 's', 1], ['itx', '투자 세금', 's', 1], ['acc', '사고 처리', 's', 1]);
+hwNorm();
+WG.don = () => { const nr = donNoRc();
+  return ['card dontw', `<div class="row"><h3 style="margin:0">기부·후원</h3><button class="link f28-l" data-a="don">보기 ›</button></div>
+    <span class="n shw-t">${hid(manW(donSumP()))}</span><span class="lbl">올해 낸 후원 · 매달 ${hid(manW(donMo()))}</span>
+    <div class="lbl ${nr.length ? 'f24-late' : ''}" style="margin-top:8px">${nr.length ? `영수증 필요 ${nr.length}곳` : `예상 공제 ${hid(won(donCr(donSumP())))}`}</div>`]; };
+WG.itx = () => { const e = itxFinE();
+  return ['card itxtw', `<div class="row"><h3 style="margin:0">투자 세금</h3><button class="link f28-l" data-a="itx">보기 ›</button></div>
+    <span class="n shw-t">${hid(manW(e))}</span><span class="lbl">이자·배당 / 2,000만 원</span>
+    <div class="lbl ${e >= ITX_TH * 0.8 ? 'f24-late' : ''}" style="margin-top:8px">${itxFinSt()}</div>`]; };
+WG.acc = () => { const O = accOpen();
+  return ['card acctw', `<div class="row"><h3 style="margin:0">사고 처리</h3><button class="link f28-l" data-a="acc">보기 ›</button></div>
+    <span class="n shw-t">${O.length}건</span><span class="lbl">처리 중</span>
+    <div class="lbl ${O.some(x => !x.dec) ? 'f24-late' : ''}" style="margin-top:8px">${O[0] ? `${esc(O[0].n)} · ${accSt(O[0])}` : '처리할 사고가 없어요'}</div>`]; };
+
+/* ---------- 10종17차: 전체 메뉴 · ⌘K · AI ---------- */
+REG.push(['계획', '기부·후원 관리', 'don17', 'don', null, '기부 후원 정기 후원 기부금 영수증 세액공제 연말정산 기부금 나눔 단체 후원 멈추기 금액 바꾸기'],
+  ['자산', '투자 소득 세금 미리 보기', 'itx17', 'itx', null, '투자 세금 금융소득 종합과세 2천만 원 이자 배당 해외 주식 양도세 250만 원 공제 5월 신고 신고 대행 손실 정리'],
+  ['내역', '자동차 사고 돈 처리', 'acc17', 'acc', null, '자동차 사고 접촉 사고 보험 처리 자비 처리 내 돈 할증 보험료 인상 자기부담금 과실 수리비 상대 보험']);
+AI_EX.push('기부금 공제 얼마나 받아?', '올해 투자 세금 얼마 나와?', '사고 났는데 보험 처리할까 내 돈으로 할까?');
+const aiDon = () => { const P = donSumP(), E = donSumE(), nr = donNoRc();
+  return { text: `올해 낸 후원은 ${won(P)}이에요. 예시 규칙(1천만 원까지 15%)이면 세액공제는 ${won(donCr(P))}쯤이고, 연말까지 ${won(E)}${__jo(won(E), '을(를)')} 내면 ${won(donCr(E))}쯤이에요.\n` + (nr.length ? `영수증을 아직 못 받은 곳이 ${nr.length}곳 있어요:\n` + nr.map(x => `• ${x.n} · 올해 ${won(donPaid(x))}`).join('\n') + '\n연말정산 전에 요청해 두세요.' : '기부금 영수증은 모두 받았어요.') + '\n(공제율·한도는 예시예요)',
+    src: [{ t: '기부·후원 관리', a: 'don', v: '' }].concat(nr[0] ? [{ t: `${nr[0].n} 영수증`, a: 'don', v: String(nr[0].id) }] : []), chips: ['올해 투자 세금 얼마 나와?'] }; };
+const aiItx = () => { const e = itxFinE(), ob = itxOvsBase();
+  return { text: `올해 이자·배당은 받을 예정까지 ${won(e)}이에요 (${itxFinSt()}). 이미 뗀 세금은 ${won(itxWh())}이에요.\n해외 주식은 이익−손실 ${won(itxOvs())}에서 250만 원을 빼면 ${won(ob)}, 예상 세금은 ${won(itxOvsTax())}이에요.` + (ob > 0 ? `\n• 올해 안에 손실 중인 종목을 ${manW(ob)}어치 팔면 세금이 0원이 될 수 있어요` : '') + `\n• 내년 5월 31일까지 신고해요 · 증권사 신고 대행을 쓰면 편해요\n(세율·문턱은 예시예요)`,
+    src: [{ t: '투자 소득 세금 미리 보기', a: 'itx', v: '' }, { t: '신고 준비', a: 'itx', v: 'rep' }], chips: ['사고 났는데 보험 처리할까 내 돈으로 할까?'] }; };
+const aiAcc = () => { const x = accOpen().find(y => !y.dec) || accOpen()[0];
+  return { text: '사고 돈은 이렇게 비교해요:\n• 내 돈으로 처리 = (내 차 + 상대 차 수리비) × 내 과실\n• 보험으로 처리 = 자기부담금 + 3년 동안 오를 보험료\n• 더 적은 쪽을 골라요 · 내 돈으로 해도 1년 안엔 보험 처리로 바꿀 수 있어요 (예시)\n' + (x ? `${x.n}: 내 돈 ${won(accMine(x))} vs 보험 ${won(accIns(x))} → ${accDecL(accBest(x))}${__jo(accDecL(accBest(x)), '이(가)')} 나아요.` : '지금 처리 중인 사고는 없어요.'),
+    src: [{ t: '자동차 사고 돈 처리', a: 'acc', v: '' }].concat(x ? [{ t: `${x.n} 비교`, a: 'acc', v: String(x.id) }] : []), chips: ['기부금 공제 얼마나 받아?'] }; };
+const aiAnswerT17 = aiAnswer;
+aiAnswer = m => { const q = m.q || '';
+  if (!S.aiOff && !m.ref && !(/오류|에러|오프라인/.test(q) && !m.tries)) {
+    if (/기부|후원/.test(q)) return aiDon();
+    if (/금융 ?소득|종합 ?과세|양도세|투자 ?(세금|소득)|해외 ?주식.*세금|(이자|배당).*세금/.test(q)) return aiItx();
+    if (/사고.*(보험|처리|수리|할증)|자비 ?처리|자기 ?부담금|보험 ?처리/.test(q)) return aiAcc(); }
+  return aiAnswerT17(m); };
+
+/* ---------- 10종17차: 입력 · 동작 ---------- */
+Object.assign(INP, {
+  donn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#don-e'); },
+  dona: v => { S.flow.a = dig25(v, 9); if (S.flow.ef === 'a') f24Clr('#don-e'); },
+  donday: v => { S.flow.day = dig25(v, 2); if (S.flow.ef === 'day') f24Clr('#don-e'); },
+  dond: v => { S.flow.d = v; if (S.flow.ef === 'd') f24Clr('#don-e'); },
+  itxn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#itx-e'); },
+  itxa: v => { S.flow.a = dig25(v, 11); if (S.flow.ef === 'a') f24Clr('#itx-e'); },
+  itxd: v => { S.flow.d = v; if (S.flow.ef === 'd') f24Clr('#itx-e'); },
+  accn: v => { S.flow.n = v; if (S.flow.ef === 'n') f24Clr('#acc-e'); },
+  accd: v => { S.flow.d = v; if (S.flow.ef === 'd') f24Clr('#acc-e'); },
+  accmy: v => { S.flow.my = dig25(v, 9); if (S.flow.ef === 'my') f24Clr('#acc-e'); },
+  accot: v => { S.flow.ot = dig25(v, 9); if (S.flow.ef === 'ot') f24Clr('#acc-e'); },
+  accprem: v => { S.flow.prem = dig25(v, 8); if (S.flow.ef === 'prem') f24Clr('#acc-e'); }
+});
+const donBack = x => () => { if (S.flow && S.flow.k === 'don') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); };
+const donSend = (x, title, label, body) => { const f = S.flow; f.md2 = 'sent'; f.dn = title; f.q = ml22Q(label);
+  if (!f.q) notify(title, `기부·후원 관리 · ${body}`, 'don:' + x.id, null, { cat: 'tx', g: 'don' }); a11ySay(title); };
+Object.assign(ACT, {
+  /* 기부·후원 관리 */
+  don: v => { S.flow = { k: 'don', step: 0, fl: 'all' }; const s = String(v || ''); if (s === 'add') ACT.donadd(); else if (s === 'rc') S.flow.fl = 'rc'; else if (s && donGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  donhome: () => { Object.assign(t10Flow('don'), t6Home()); },
+  donfl: v => { if (['all', 'mo', 'rc'].includes(v)) S.flow.fl = v; },
+  donit: v => { if (donGet(v)) Object.assign(t10Flow('don'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  donadd: () => { Object.assign(t10Flow('don'), t6Home(), { step: 1, md: 'add', n: '', kd: 'kid', ty: 'mo', a: '', day: '', d: today27 }); },
+  donkd: v => { if (DON_K.some(x => x[0] === v)) S.flow.kd = v; },
+  donty: v => { if (DON_TY.some(x => x[0] === v)) S.flow.ty = v; },
+  donsave: () => { const f = S.flow, D = MT17.don, n = t9Name(f.n), a = +f.a || 0, ty = f.ty === 'one' ? 'one' : 'mo', day = +f.day || 0;
+    if (!n) return f24Err(f, 'n', '단체 이름을 적어 주세요', '#donn');
+    if (D.it.some(x => x.n === n && x.ty === ty && ty === 'mo')) return f24Err(f, 'n', `${n}${__jo(n, '은(는)')} 이미 정기 후원 중이에요`, '#donn');
+    if (a < 1000 || a > (ty === 'mo' ? 10000000 : 100000000)) return f24Err(f, 'a', ty === 'mo' ? '한 달 금액은 1천 원에서 1천만 원 사이로 적어 주세요' : '금액은 1천 원에서 1억 원 사이로 적어 주세요', '#dona');
+    if (ty === 'mo' && (day < 1 || day > 28)) return f24Err(f, 'day', '출금일은 1일에서 28일 사이로 적어 주세요', '#donday');
+    if (ty === 'one' && (!dRe8.test(f.d || '') || f.d > today27 || f.d < `${t17Y}-01-01`)) return f24Err(f, 'd', '낸 날은 올해 1월 1일부터 오늘 사이로 골라 주세요', '#dond');
+    const x = ty === 'mo' ? { id: D.nid++, n, k: DON_K.some(k => k[0] === f.kd) ? f.kd : 'etc', ty, a, day, st: t17Ym, end: '', base: 0, rc: false } : { id: D.nid++, n, k: DON_K.some(k => k[0] === f.kd) ? f.kd : 'etc', ty, a, d: f.d, rc: false };
+    D.it.push(x); Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id });
+    undoToast(`${n} 후원을 더했어요`, () => { const i = D.it.indexOf(x); if (i >= 0) D.it.splice(i, 1); if (S.flow && S.flow.k === 'don') Object.assign(S.flow, t6Home()); }); },
+  donamt: () => { const x = donGet(S.flow.id); if (x && donOn(x) && !x.end) Object.assign(S.flow, t6Home(), { step: 1, md: 'amt', id: x.id, a: String(x.a) }); },
+  donamtok: () => { const f = S.flow, x = donGet(f.id), a = +f.a || 0; if (!x || x.ty !== 'mo') return;
+    if (a < 1000 || a > 10000000) return f24Err(f, 'a', '한 달 금액은 1천 원에서 1천만 원 사이로 적어 주세요', '#dona');
+    if (a === x.a) return f24Err(f, 'a', '지금과 같은 금액이에요', '#dona');
+    const o = { a: x.a, st: x.st, base: x.base }, old = x.a; x.base = donPaid(x); x.st = t17Add(t17Ym, 1); x.a = a;
+    Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id }); donSend(x, `${x.n} 후원을 ${won(a)}${__jo(won(a), '(으)로')} 바꿔 달라고 요청했어요`, `${x.n} 후원 금액 바꾸기`, `${t17YmL(x.st)}부터 · 전에는 ${won(old)}`);
+    undoToast('금액 바꾸기를 되돌릴 수 있어요', () => { Object.assign(x, o); donBack(x)(); }); },
+  donstop: () => { const f = S.flow, x = donGet(f.id); if (!x || !donOn(x) || x.end || f.md2 === 'sent') return; x.end = t17Add(t17Ym, 1);
+    donSend(x, `${x.n} 후원 멈추기를 요청했어요`, `${x.n} 후원 멈추기`, `${t17YmL(x.end)} 출금부터 멈춰요`);
+    undoToast('멈추기를 되돌릴 수 있어요', () => { x.end = ''; donBack(x)(); }); },
+  donre: () => { const f = S.flow, x = donGet(f.id); if (!x || x.ty !== 'mo' || !x.end || f.md2 === 'sent') return; const o = { st: x.st, end: x.end, base: x.base };
+    x.base = donPaid(x); x.st = t17Add(t17Ym, 1); x.end = '';
+    donSend(x, `${x.n} 후원을 다시 시작해 달라고 요청했어요`, `${x.n} 후원 다시 하기`, `${t17YmL(x.st)}부터 매달 ${won(x.a)}`);
+    undoToast('다시 하기를 되돌릴 수 있어요', () => { Object.assign(x, o); donBack(x)(); }); },
+  donrq: () => { const f = S.flow, x = donGet(f.id); if (!x || x.rc || x.rq || f.md2 === 'sent') return; x.rq = today27;
+    donSend(x, `${x.n}에 기부금 영수증을 요청했어요`, `${x.n} 기부금 영수증 요청`, '보통 1~2주 안에 메일로 와요');
+    undoToast('영수증 요청을 되돌릴 수 있어요', () => { delete x.rq; donBack(x)(); }); },
+  donrcok: () => { const x = donGet(S.flow.id); if (!x || x.rc) return; x.rc = true; a11ySay('영수증 받음');
+    undoToast(`${x.n} 영수증을 받았어요`, () => { x.rc = false; }); },
+  dondelask: () => { if (donGet(S.flow.id)) S.flow.cfm = true; }, dondelno: () => { S.flow.cfm = false; },
+  dondel: v => { const L = MT17.don.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.n} 기록을 지웠어요`, () => { L.splice(i, 0, x); }); },
+  /* 투자 소득 세금 미리 보기 */
+  itx: v => { S.flow = { k: 'itx', step: 0, vw: 'fin' }; const s = String(v || ''); if (s === 'add') ACT.itxadd(); else if (['fin', 'ovs', 'rep'].includes(s)) S.flow.vw = s; else if (s && itxGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  itxhome: () => { const vw = S.flow && S.flow.k === 'itx' ? S.flow.vw : 'fin'; Object.assign(t10Flow('itx'), t6Home(), { vw: vw || 'fin' }); },
+  itxvw: v => { if (['fin', 'ovs', 'rep'].includes(v)) S.flow.vw = v; },
+  itxit: v => { if (itxGet(v)) Object.assign(t10Flow('itx'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  itxadd: () => { const vw = S.flow && S.flow.k === 'itx' ? S.flow.vw : ''; Object.assign(t10Flow('itx'), t6Home(), { step: 1, md: 'add', n: '', kd: vw === 'ovs' ? 'ovs' : 'int', sg: 'p', a: '', d: today27 }); },
+  itxkd: v => { if (ITX_K.some(x => x[0] === v)) { S.flow.kd = v; if (v === 'ovs' && S.flow.d > today27) S.flow.d = today27; } },
+  itxsg: v => { if (['p', 'm'].includes(v)) S.flow.sg = v; },
+  itxsave: () => { const f = S.flow, X = MT17.itx, n = t9Name(f.n), k = ITX_K.some(x => x[0] === f.kd) ? f.kd : 'int', a = +f.a || 0;
+    if (!n) return f24Err(f, 'n', k === 'ovs' ? '판 종목을 적어 주세요' : '어디서 받았는지 적어 주세요', '#itxn');
+    if (a < 100 || a > 10000000000) return f24Err(f, 'a', '금액은 100원에서 100억 원 사이로 적어 주세요', '#itxa');
+    if (!dRe8.test(f.d || '') || f.d < `${t17Y}-01-01` || f.d > (k === 'ovs' ? today27 : `${t17Y}-12-31`)) return f24Err(f, 'd', k === 'ovs' ? '판 날은 올해 1월 1일부터 오늘 사이로 골라 주세요' : '받은 날은 올해 안으로 골라 주세요', '#itxd');
+    const x = { id: X.nid++, n, k, a: k === 'ovs' && f.sg === 'm' ? -a : a, d: f.d }; X.it.push(x);
+    Object.assign(f, t6Home(), { vw: k === 'ovs' ? 'ovs' : 'fin' });
+    const e = itxFinE(); undoToast(k === 'ovs' ? `${n}${__jo(n, '을(를)')} 더했어요 · 예상 세금 ${won(itxOvsTax())}` : `${n}${__jo(n, '을(를)')} 더했어요 · ${itxFinSt()}`, () => { const i = X.it.indexOf(x); if (i >= 0) X.it.splice(i, 1); });
+    if (k !== 'ovs' && e > ITX_TH && e - x.a <= ITX_TH) notify('올해 금융소득이 2천만 원을 넘었어요', `투자 소득 세금 미리 보기 · ${won(e)} · 내년 5월 종합과세 신고`, 'itx:rep', null, { cat: 'ast', g: 'itx' }); },
+  itxck: v => { const X = MT17.itx, s = ITX_STEP.find(x => x[0] === v); if (!s) return; const o = X.ck[v];
+    if (o) X.ck[v] = ''; else X.ck[v] = today27; a11ySay(o ? `${s[1]} 다시 할 일로` : `${s[1]} 마침`);
+    undoToast(o ? `${s[1]} · 다시 할 일로 돌렸어요` : `${s[1]} · 마쳤어요 (${itxDone()}/${ITX_STEP.length})`, () => { X.ck[v] = o || ''; }); },
+  itxagt: () => { if (!MT17.itx.ck.agt) Object.assign(t10Flow('itx'), t6Home(), { step: 1, md: 'agt', vw: 'rep' }); },
+  itxagtok: () => { const f = S.flow, X = MT17.itx; if (X.ck.agt || f.md2 === 'sent') return;
+    if (!itxY().some(x => x.k === 'ovs')) return f24Err(f, 'agt', '올해 판 해외 주식이 없어 신고할 게 없어요', '[data-a="itxagtok"]');
+    X.ck.agt = today27; f.md2 = 'sent'; f.q = ml22Q('해외 주식 신고 대행 신청');
+    if (!f.q) notify('해외 주식 신고 대행을 신청했어요', `투자 소득 세금 미리 보기 · 예상 세금 ${won(itxOvsTax())}`, 'itx:rep', null, { cat: 'ast', g: 'itx' });
+    a11ySay('신고 대행 신청');
+    undoToast('신고 대행 신청을 되돌릴 수 있어요', () => { X.ck.agt = ''; if (S.flow && S.flow.k === 'itx') Object.assign(S.flow, t6Home(), { vw: 'rep' }); }); },
+  itxdelask: () => { if (itxGet(S.flow.id)) S.flow.cfm = true; }, itxdelno: () => { S.flow.cfm = false; },
+  itxdel: v => { const L = MT17.itx.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.n} 기록을 지웠어요`, () => { L.splice(i, 0, x); }); },
+  /* 자동차 사고 돈 처리 */
+  acc: v => { S.flow = { k: 'acc', step: 0, fl: 'open' }; const s = String(v || ''); if (s === 'add') ACT.accadd(); else if (s === 'set') ACT.accset(); else if (s && accGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
+  acchome: () => { Object.assign(t10Flow('acc'), t6Home()); },
+  accfl2: v => { if (['open', 'done'].includes(v)) S.flow.fl = v; },
+  accit: v => { if (accGet(v)) Object.assign(t10Flow('acc'), t6Home(), { step: 1, md: 'it', id: +v }); },
+  accadd: () => { Object.assign(t10Flow('acc'), t6Home(), { step: 1, md: 'add', n: '', d: today27, my: '', ot: '', fl: 50 }); },
+  accfl: v => { if (ACC_FL.includes(+v)) S.flow.fl = +v; },
+  accsave: () => { const f = S.flow, A = MT17.acc, n = t9Name(f.n), my = +f.my || 0, ot = +f.ot || 0, fl = ACC_FL.includes(+f.fl) ? +f.fl : 50;
+    if (!n) return f24Err(f, 'n', '무슨 사고인지 적어 주세요', '#accn');
+    if (!dRe8.test(f.d || '') || f.d > today27 || f.d < t8Add(today27, -365)) return f24Err(f, 'd', '사고 날은 1년 전부터 오늘 사이로 골라 주세요', '#accd');
+    if (my > 100000000) return f24Err(f, 'my', '내 차 수리비는 1억 원보다 적게 적어 주세요', '#accmy');
+    if (ot > 100000000) return f24Err(f, 'ot', '상대 차 수리비는 1억 원보다 적게 적어 주세요', '#accot');
+    if (!my && !ot) return f24Err(f, 'my', '수리비를 하나 이상 적어 주세요', '#accmy');
+    const x = { id: A.nid++, d: f.d, n, my, ot, fl, dec: '', rv: false }; A.it.push(x);
+    Object.assign(f, t6Home(), { step: 1, md: 'it', id: x.id, fl: 'open' });
+    undoToast(`${n}${__jo(n, '을(를)')} 적었어요 · ${accDecL(accBest(x))}${__jo(accDecL(accBest(x)), '이(가)')} 나아요`, () => { const i = A.it.indexOf(x); if (i >= 0) A.it.splice(i, 1); if (S.flow && S.flow.k === 'acc') Object.assign(S.flow, t6Home()); }); },
+  accself: () => { const f = S.flow, x = accGet(f.id); if (!x || x.dec || f.md2 === 'sent') return; const pay = t17R10(x.ot * x.fl / 100);
+    x.dec = 'self'; x.dd = today27;
+    if (pay) { f.md2 = 'sent'; f.q = ml22Q(`${x.n} 상대 수리비 ${won(pay)} 보내기`); if (!f.q) notify(`${x.n} · 상대에게 ${won(pay)}${__jo(won(pay), '을(를)')} 보냈어요`, `자동차 사고 돈 처리 · 내 돈으로 처리`, 'acc:' + x.id, null, { cat: 'tx', g: 'acc' }); }
+    a11ySay('내 돈으로 처리');
+    undoToast(`내 돈으로 처리하기로 했어요${pay ? '' : ` · 내 차 수리비 ${won(t17R10(x.my * x.fl / 100))}`}`, () => { x.dec = ''; delete x.dd; if (S.flow && S.flow.k === 'acc') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  accins: () => { const f = S.flow, x = accGet(f.id); if (!x || x.dec || f.md2 === 'sent') return;
+    x.dec = 'ins'; x.dd = today27; f.md2 = 'sent'; f.q = ml22Q(`${x.n} 보험사 사고 접수`);
+    if (!f.q) notify(`${x.n} 사고를 보험사에 접수했어요`, `자동차 사고 돈 처리 · 담당자가 연락해요`, 'acc:' + x.id, null, { cat: 'tx', g: 'acc' });
+    a11ySay('보험사 접수');
+    undoToast('보험 접수를 되돌릴 수 있어요', () => { x.dec = ''; delete x.dd; if (S.flow && S.flow.k === 'acc') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id: x.id }); }); },
+  accrv: () => { const x = accGet(S.flow.id); if (!x || !x.dec || x.rv) return; x.rv = true; a11ySay('입금 확인');
+    undoToast(`상대 보험에서 ${won(accRecv(x))}${__jo(won(accRecv(x)), '을(를)')} 받았어요`, () => { x.rv = false; }); },
+  accset: () => { Object.assign(t10Flow('acc'), t6Home(), { step: 1, md: 'set', prem: String(MT17.acc.prem) }); },
+  accsetok: () => { const f = S.flow, A = MT17.acc, p = +f.prem || 0;
+    if (p < 100000 || p > 10000000) return f24Err(f, 'prem', '1년 보험료는 10만 원에서 1천만 원 사이로 적어 주세요', '#accprem');
+    const o = A.prem; A.prem = p; Object.assign(f, t6Home());
+    undoToast(`1년 보험료를 ${won(p)}${__jo(won(p), '(으)로')} 바꿨어요 · 비교를 다시 계산했어요`, () => { A.prem = o; }); },
+  accdelask: () => { if (accGet(S.flow.id)) S.flow.cfm = true; }, accdelno: () => { S.flow.cfm = false; },
+  accdel: v => { const L = MT17.acc.it, i = L.findIndex(x => x.id === +v); if (i < 0) return; const x = L.splice(i, 1)[0]; Object.assign(S.flow, t6Home());
+    undoToast(`${x.n} 기록을 지웠어요`, () => { L.splice(i, 0, x); }); }
+});
+/* 10종17차: 뒤로 — 확인 중이면 확인만 닫기 · 금액 바꾸기는 보던 상세로 · 신고 대행은 신고 준비로 · 그 밖은 첫 화면으로 */
+const fbackT17 = ACT.fback; ACT.fback = (...a) => { const f = S.flow;
+  if (f && ['don', 'itx', 'acc'].includes(f.k)) { if (f.cfm) { f.cfm = false; return; }
+    if (f.k === 'don' && f.md === 'amt' && donGet(f.id)) { Object.assign(f, t6Home(), { step: 1, md: 'it' }); return; }
+    if (f.k === 'itx' && f.step >= 1) { Object.assign(f, t6Home(), { vw: f.md === 'agt' ? 'rep' : f.vw || 'fin' }); return; }
+    if (f.step >= 1) { Object.assign(f, t6Home()); return; } }
+  return fbackT17(...a); };
+/* 10종17차: 20차 사용 기록 — 새 기능도 ‘자주 쓰는 기능’에 잡히게 */
+[['don', '기부·후원 관리', 'don17'], ['itx', '투자 소득 세금 미리 보기', 'itx17'], ['acc', '자동차 사고 돈 처리', 'acc17']].forEach(([a, l, i]) => { PZ_USE[a] = [l, i, a, ''];
+  const f0 = ACT[a]; ACT[a] = (...x) => { const r = f0(...x); pzLog(a); return r; }; });
+/* ---------- 10종17차: 알림 딥링크 · 실시간 데모 이벤트(영수증 도착 · 금융소득 문턱 · 상대 보험 입금) ---------- */
+const rtDeepT17 = rtDeep; rtDeep = go => { const g = String(go || ''), i = g.indexOf(':'), a = i < 0 ? g : g.slice(0, i), v = i < 0 ? '' : g.slice(i + 1); if (['don', 'itx', 'acc'].includes(a)) return ACT[a](v); return rtDeepT17(go); };
+RT_EV.push(['don', '기부금 영수증 도착', 'don17'], ['itx', '금융소득 문턱', 'itx17'], ['acc', '상대 보험 입금', 'acc17']);
+const rtEventT17 = rtEvent; rtEvent = type => {
+  if (!['don', 'itx', 'acc'].includes(type)) return rtEventT17(type);
+  let n = null;
+  if (type === 'don') { const x = MT17.don.it.find(y => !y.rc && y.rq) || donNoRc()[0];
+    n = x ? notify(x.rq ? `${x.n} 기부금 영수증이 메일로 왔어요` : `${x.n} 기부금 영수증을 아직 못 받았어요`, `기부·후원 관리 · 올해 ${won(donPaid(x))}`, 'don:' + x.id, null, { cat: 'tx', g: 'don' })
+      : notify(`올해 후원 ${won(donSumP())} · 영수증을 모두 받았어요`, '기부·후원 관리', 'don', null, { cat: 'tx', g: 'don' }); }
+  else if (type === 'itx') { const e = itxFinE();
+    n = notify(e > ITX_TH ? '올해 금융소득이 2천만 원을 넘어요' : `금융소득 문턱까지 ${manW(ITX_TH - e)}`, `투자 소득 세금 미리 보기 · 받을 예정 포함 ${won(e)}`, 'itx', null, { cat: 'ast', g: 'itx' }); }
+  else { const x = MT17.acc.it.find(y => y.dec && !accDone(y)) || accOpen()[0];
+    n = x ? notify(x.dec ? `${x.n} · 상대 보험에서 ${won(accRecv(x))}${__jo(won(accRecv(x)), '이(가)')} 들어왔어요` : `${x.n} · 처리 방법을 정해 주세요`, x.dec ? '자동차 사고 돈 처리 · 입금을 확인해요' : `자동차 사고 돈 처리 · ${accDecL(accBest(x))}${__jo(accDecL(accBest(x)), '이(가)')} 나아요`, 'acc:' + x.id, null, { cat: 'tx', g: 'acc' })
+      : notify('처리 중인 자동차 사고가 없어요', '자동차 사고 돈 처리', 'acc', null, { cat: 'tx', g: 'acc' }); }
+  RT.lastHM = nowHM(); if (n) rtPush(n); rtRender(); return n ? 1 : 0;
+};
 /* 16차: 새 기본 홈 배치는 한 번만 적용 (이전 차수에 저장한 배치가 있어도 새 구성으로) */
 if (lsGet('moneylog-home16') !== '1') { S.hw = hwSeed(); lsSet('moneylog-home16', '1'); }
 /* 16차: 첫 실행이면 온보딩 (주소로 특정 화면을 열었으면 건너뛴다) */

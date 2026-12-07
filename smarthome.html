@@ -4959,6 +4959,47 @@ html[data-concept="scrap"] .dzt i { color: var(--c-ink); }
 .dzp .dzi > .csw { margin-top: 1px; }
 .dzx { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .cmdl .nrow > .csw { margin: 2px 0; }
+/* ===================== 10종15차: 디자인 버튼 공통 규칙 =====================
+   화면 오른쪽 아래 고정 알약(데스크톱 40px · 모바일 44px) · 모든 컨셉에서 같은 중립 스타일 · #root 밖(#dzw)이라 글자 크게(zoom)도 받지 않아요
+   --dz-b(JS dzPlace: 모바일은 탭바·엄지 버튼 위) · --dz-lift(0 고정 — 비켜서기 없음) · --dz-top(토스트를 버튼 위로) */
+#dzw .dzbtn.dz-float { display: inline-flex; position: fixed; z-index: 60; top: auto; left: auto; right: 16px; bottom: calc(var(--dz-b, 16px) + var(--dz-lift, 0px) + env(safe-area-inset-bottom, 0px));
+  transform: none; opacity: 1; pointer-events: auto; transition: bottom .18s ease; clip-path: none; filter: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: auto; min-width: 40px; height: 40px; margin: 0; padding: 0 16px 0 13px;
+  border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: #15171C; color: #FFFFFF; box-shadow: 0 6px 18px rgba(0,0,0,.28);
+  font: 600 14px/1 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: normal; text-transform: none; text-shadow: none; white-space: nowrap; cursor: pointer; }
+#dzw .dzbtn.dz-float:hover { background: #262A33; filter: none; }
+#dzw .dzbtn.dz-float:active { transform: none; }
+#dzw .dz-float .dzdot { flex: none; display: block; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); }
+#dzw .dz-float .dzl { display: inline; max-width: none; opacity: 1; overflow: visible; }
+#dzw .dz-float .dzcn { display: none; font-weight: 500; color: rgba(255,255,255,.74); }
+#dzw .dzbtn.dz-float:focus-visible { outline: 3px solid #2B4BC8; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF, 0 6px 18px rgba(0,0,0,.28); clip-path: none; }
+html.dz-hide #dzw .dz-float { visibility: hidden; }
+/* 패널은 버튼 위로 열려요(버튼 오른쪽 끝 정렬) */
+#dzw .dzp { top: auto; left: auto; right: 16px; bottom: calc(var(--dz-b, 16px) + var(--dz-lift, 0px) + 48px + env(safe-area-inset-bottom, 0px));
+  max-height: min(74vh, calc(100vh - var(--dz-b, 16px) - var(--dz-lift, 0px) - 64px - env(safe-area-inset-bottom, 0px)));
+  max-height: min(74dvh, calc(100dvh - var(--dz-b, 16px) - var(--dz-lift, 0px) - 64px - env(safe-area-inset-bottom, 0px))); }
+@media (min-width: 1024px) { #dzw .dz-float .dzcn { display: inline; } }
+@media (max-width: 767px) {
+  #dzw .dzbtn.dz-float { right: 12px; height: 44px; min-width: 44px; padding: 0 16px 0 14px; }
+  /* 아래로 스크롤하면(탭바가 작아질 때) 점만 남는 44px 동그라미로 접혀요 · 열려 있거나 포커스면 펼친 그대로 */
+  html[data-tbmin] #dzw .dzbtn.dz-float:not([aria-expanded="true"]):not(:focus-visible) { width: 44px; padding: 0; gap: 0; }
+  html[data-tbmin] #dzw .dzbtn.dz-float:not([aria-expanded="true"]):not(:focus-visible) :is(.dzl, .dzcn) { display: none; }
+  html[data-tbmin] #dzw .dzbtn.dz-float:not([aria-expanded="true"]):not(:focus-visible) .dzdot { width: 16px; height: 16px; }
+  #dzw .dzp { right: 12px; bottom: calc(var(--dz-b, 12px) + var(--dz-lift, 0px) + 52px + env(safe-area-inset-bottom, 0px));
+    max-height: min(74dvh, calc(100dvh - var(--dz-b, 12px) - var(--dz-lift, 0px) - 68px - env(safe-area-inset-bottom, 0px))); }
+  #root .toast { bottom: max(calc(env(safe-area-inset-bottom, 0px) + 20px), var(--dz-top, 0px)); }
+}
+/* 10종15차: 맨 아래 콘텐츠가 버튼에 가리지 않게 — 버튼 자리(--dz-b) + 버튼 높이 + 24px */
+#root .main .content { padding-bottom: calc(var(--dz-b, 16px) + 68px + env(safe-area-inset-bottom, 0px)); }
+/* 10종15차: ⌘K 묶음 수 · 결과 수 · 더 보기 줄 */
+.cmdg .cmdgn { font-weight: 500; }
+.cmdn { font-size: 12px; padding: 4px 8px 0; }
+.cmdl .cmdmore { justify-content: center; min-height: 44px; }
+@media (forced-colors: active) { #dzw .dzbtn.dz-float { border: 1px solid ButtonText; } #dzw .dzbtn.dz-float:focus-visible { outline-color: Highlight; } }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
+/* 10종17차: 집 안 방송 자주 쓰는 말 — 좁은 화면에서 글자가 쪼개지지 않게 여러 줄로 */
+@media (max-width: 600px) { .seg.bc17ps { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); border-radius: 16px; } .seg.bc17ps button { word-break: keep-all; padding-left: 6px; padding-right: 6px; } }
 </style>
 
 <div id="root"></div>
@@ -5077,7 +5118,9 @@ const PAGES = [['dash', '홈', 'home'], ['space', '공간', 'grid'], ['auto', '�
   /* 10종8차: 신규 2단계 화면 — 홈 › 화재 대비 · 대피 · 자동화 › 밤길 조명 · 설정 › 쉬운 리모컨 */ ['fire', '화재 대비 · 대피', 'frT8', 'dash'], ['nite', '밤길 조명', 'ntT8', 'auto'], ['easy', '쉬운 리모컨', 'ezT8', 'more'],
   /* 10종9차: 신규 2단계 화면 — 공간 › 목욕 · 온수 준비 · 자동화 › 방과 후 집 지킴 · 에너지 › 전기 아끼기 도전 */ ['bath', '목욕 · 온수 준비', 'btT9', 'space'], ['after', '방과 후 집 지킴', 'afT9', 'auto'], ['peak', '전기 아끼기 도전', 'pkT9', 'energy'],
   /* 10종10차: 신규 2단계 화면 — 자동화 › 장마 · 태풍 대비 · 홈 › 김치냉장고 · 김장 · 공간 › 집 안 음악 */ ['storm', '장마 · 태풍 대비', 'stT10', 'auto'], ['kimchi', '김치냉장고 · 김장', 'kcT10', 'dash'], ['music', '집 안 음악', 'muT10', 'space'],
-  /* 10종12차: 신규 2단계 화면 — 자동화 › 아픈 날 돌봄 · 에너지 › 외풍 · 단열 점검 · 홈 › 우리 집 1년 돌아보기 */ ['sick', '아픈 날 돌봄', 'skT12', 'auto'], ['draft', '외풍 · 단열 점검', 'drT12', 'energy'], ['year', '우리 집 1년 돌아보기', 'yrT12', 'dash']];
+  /* 10종12차: 신규 2단계 화면 — 자동화 › 아픈 날 돌봄 · 에너지 › 외풍 · 단열 점검 · 홈 › 우리 집 1년 돌아보기 */ ['sick', '아픈 날 돌봄', 'skT12', 'auto'], ['draft', '외풍 · 단열 점검', 'drT12', 'energy'], ['year', '우리 집 1년 돌아보기', 'yrT12', 'dash'],
+  /* 10종16차: 신규 2단계 화면 — 자동화 › 재택근무 · 회의 중 · 공간 › 모기 · 해충 대비 · 홈 › 가족 쪽지 */ ['wfh', '재택근무 · 회의 중', 'wfT16', 'auto'], ['bug', '모기 · 해충 대비', 'bgT16', 'space'], ['note', '가족 쪽지', 'nnT16', 'dash'],
+  /* 10종17차: 신규 2단계 화면 — 홈 › 집 안 방송 · 자동화 › 생일 · 기념일 준비 · 공간 › 덥다 춥다 · 온도 맞추기 */ ['call', '집 안 방송', 'bcT17', 'dash'], ['party', '생일 · 기념일 준비', 'ptT17', 'auto'], ['temp', '덥다 춥다 · 온도 맞추기', 'tpT17', 'space']];
 const PG = Object.fromEntries(PAGES.map(p => [p[0], p]));
 const TABS = PAGES.slice(0, 5), SEC = ['noti', 'plan', 'door', 'safe', 'members', 'support']; /* 9차: 사이드바 아래쪽 바로가기 · 16차: 평면도 · 안전 센서 */
 const tabOf = p => (PG[p] && PG[p][3]) || p;
@@ -5104,7 +5147,9 @@ const WG = [['plan', '평면도', 'plan', 2] /* 16차 */, ['state', '집 상태'
   /* 10종8차 */ ['fire', '화재 대비', 'frT8', 1], ['nite', '밤길 조명', 'ntT8', 1], ['easy', '쉬운 리모컨', 'ezT8', 1],
   /* 10종9차 */ ['bath', '목욕 준비', 'btT9', 1], ['after', '방과 후', 'afT9', 1], ['peak', '전기 아끼기', 'pkT9', 1],
   /* 10종10차 */ ['storm', '장마 · 태풍', 'stT10', 1], ['kimchi', '김치냉장고', 'kcT10', 1], ['music', '집 안 음악', 'muT10', 1],
-  /* 10종12차 */ ['sick', '아픈 날 돌봄', 'skT12', 1], ['draft', '외풍 · 단열', 'drT12', 1], ['year', '1년 돌아보기', 'yrT12', 1]];
+  /* 10종12차 */ ['sick', '아픈 날 돌봄', 'skT12', 1], ['draft', '외풍 · 단열', 'drT12', 1], ['year', '1년 돌아보기', 'yrT12', 1],
+  /* 10종16차 */ ['wfh', '재택근무', 'wfT16', 1], ['bug', '모기 · 해충', 'bgT16', 1], ['note', '가족 쪽지', 'nnT16', 1],
+  /* 10종17차 */ ['call', '집 안 방송', 'bcT17', 1], ['party', '기념일 준비', 'ptT17', 1], ['temp', '온도 맞추기', 'tpT17', 1]];
 const WGM = Object.fromEntries(WG.map(w => [w[0], w]));
 /* 9차: 저장된 위젯 구성 검사 — 모르는 id는 버리고, 새로 생긴 위젯은 뒤에 붙여요 */
 function hwFix(a) {
@@ -5144,7 +5189,13 @@ const HUB = [
     ['집 안 음악', '여러 방 스피커 묶기 · 재생 예약 · 밤 소리 줄이기', 'muT10', 'go10', 'music', '집 안 음악 노래 스피커 묶기 멀티룸 함께 틀기 재생 목록 소리 크기 볼륨 따라오는 음악 재생 예약 아침 음악 조용한 시간'],
     /* 10종12차 */ ['아픈 날 돌봄', '쉬는 방 온도 · 습도 · 조용히 · 체온과 약 기록', 'skT12', 'go10', 'sick', '아픈 날 돌봄 아파요 아픈 가족 열 감기 기침 배탈 체온 해열제 약 시간 가습기 습도 조용히 밤 살핌 간병 하윤'],
     ['외풍 · 단열 점검', '찬바람 새는 곳 찾기 · 막는 방법 · 난방비', 'drT12', 'go10', 'draft', '외풍 웃풍 단열 찬바람 틈새 문풍지 뽁뽁이 커튼 창가 문가 온도 차 난방비 한파 영하 겨울 준비'],
-    ['우리 집 1년 돌아보기', '달마다 전기 · 물 · 난방 · 많이 쓴 기기 · 내년 목표', 'yrT12', 'go10', 'year', '1년 한 해 돌아보기 연간 리포트 지난 12개월 전기 물 난방 사용량 많이 쓴 기기 자동화 내년 목표 가족에게 보내기']]],
+    ['우리 집 1년 돌아보기', '달마다 전기 · 물 · 난방 · 많이 쓴 기기 · 내년 목표', 'yrT12', 'go10', 'year', '1년 한 해 돌아보기 연간 리포트 지난 12개월 전기 물 난방 사용량 많이 쓴 기기 자동화 내년 목표 가족에게 보내기'],
+    /* 10종16차 */ ['재택근무 · 회의 중', '회의 시간에 초인종 · 청소기 · 세탁기 조용히 · 가족에게 알리기', 'wfT16', 'go10', 'wfh', '재택근무 재택 회의 중 회의 모드 화상 회의 화상 통화 집에서 일 근무 초인종 끄기 로봇청소기 멈춤 탈수 미루기 업무'],
+    ['모기 · 해충 대비', '본 벌레 기록 · 방충망 점검 · 퇴치기 밤 예약 · 단지 소독', 'bgT16', 'go10', 'bug', '모기 해충 벌레 날파리 개미 바퀴벌레 방충망 틈 퇴치기 모기향 소독 방역 여름 밤'],
+    ['가족 쪽지', '냉장고 · 현관에 쪽지 붙이기 · 집에 오면 알리기', 'nnT16', 'go10', 'note', '쪽지 메모 포스트잇 메시지 남기기 가족 냉장고 현관 집에 오면 부탁 할 일 읽음'],
+    /* 10종17차 */ ['집 안 방송', '‘밥 먹자’ 한 번에 여러 방으로 · 가족 답 받기', 'bcT17', 'go10', 'call', '방송 집 안 방송 부르기 가족 부르기 밥 먹자 인터컴 스피커 알리기 나갈 시간 곧 갈게요 안내 방송'],
+    ['생일 · 기념일 준비', '가족 기념일 D-day · 준비 체크 · 집에 오면 깜짝 장면', 'ptT17', 'go10', 'party', '생일 기념일 결혼기념일 파티 깜짝 서프라이즈 케이크 축하 선물 디데이 D-day 장식 풍선'],
+    ['덥다 춥다 · 온도 맞추기', '가족마다 더워요 · 추워요 → 모두에게 맞는 온도', 'tpT17', 'go10', 'temp', '덥다 춥다 더워 추워 더워요 추워요 온도 맞추기 에어컨 온도 난방 온도 온도 다툼 체감 선풍기 담요']]],
   ['기기', [['기기 관리', '모든 기기 · 순서 편집 · 펌웨어', 'bulb', 'page', 'devices', '기기 목록 순서 펌웨어 업데이트'], /* 16차 */ ['가전 문서함', '보증 기간 · 설명서 · 영수증', 'doc', 'go10', 'docs', '보증 설명서 영수증 매뉴얼 구입일 문서 AS'], ['기기 추가', '주변 기기 찾아 연결', 'search', 'addev', '', '새 기기 연결 페어링'], /* 18차 */ ['청소 플랜', '로봇청소기 방 · 순서 · 예약', 'robot', 'go10', 'clean', '로봇청소기 청소 예약 물걸레 방 순서 기록'], /* 26차 */ ['가전 수명 · 점검', '사용 연차 · 정기 점검 예약 · 교체 계획', 'tool26', 'go10', 'life', '가전 수명 점검 정기 예약 분해 세척 오래된 교체 연차 몇 년 고장 예방 실외기'], /* 27차 */ ['세탁 · 건조', '세탁기 · 건조기 코스 · 남은 시간 · 꺼내기 알림', 'wash27', 'go10', 'laundry', '세탁 세탁기 건조기 빨래 코스 남은 시간 이불 세제 섬유유연제 먼지 필터 꺼내기'], /* 28차 */ ['커튼 · 블라인드', '열림 정도 · 해 뜰 때 열기 · 해 질 때 닫기', 'bl28', 'go10', 'blind', '커튼 블라인드 전동 햇빛 창문 가리기 해 뜰 때 해 질 때 일출 일몰 사생활 단열 열기 닫기'], ['소모품 관리', '필터 수명 · 구매 · 교체', 'drop', 'cons', '0', '필터 소모품 교체'], ['고장 진단 · AS 접수', '자가 진단 · 방문 일정', 'warn', 'as', '0', '고장 수리 방문 AS'],
     /* 29차 */ ['홈 네트워크 · Wi-Fi', '인터넷 속도 · 연결된 기기 · 모르는 기기 차단 · 비밀번호', 'net29', 'go10', 'net', '와이파이 wifi 인터넷 속도 공유기 라우터 네트워크 연결 기기 차단 비밀번호 느려 끊김 신호'],
     /* 10종5차 */ ['사생활 보호', '녹화 보관 · 가리기 구역 · 음성 기록 · 로그인 기록', 'pvT5', 'go10', 'privacy', '사생활 개인정보 프라이버시 녹화 보관 영상 카메라 가리기 마스킹 음성 기록 목소리 지우기 로그인 기기 접속 처음 보는 게스트 권한 데이터 내려받기']]],
@@ -5944,6 +5995,12 @@ function wgBody(id, big, desk) {
     case 'sick': return sickWg(); /* 10종12차 */
     case 'draft': return draftWg(); /* 10종12차 */
     case 'year': return yearWg(); /* 10종12차 */
+    case 'wfh': return wfhWg(); /* 10종16차 */
+    case 'bug': return bugWg(); /* 10종16차 */
+    case 'note': return noteWg(); /* 10종16차 */
+    case 'call': return callWg(); /* 10종17차 */
+    case 'party': return partyWg(); /* 10종17차 */
+    case 'temp': return tempWg(); /* 10종17차 */
     case 'ai': return aiWg(big); /* 12차 */
     case 'next': {
       const on = S.autos.map((a, i) => [a, i]).filter(([a]) => a.on), tm = on.filter(([a]) => a.e && a.e.trig === 'time'), dly = m => (m - NOW + 1440) % 1440;
@@ -5980,7 +6037,7 @@ function spaceHtml(desk) {
   const cards = S.rooms.map(r => { const L = S.dev.filter(d => d.room === r), on = L.filter(d => d.on && !d.lost && d.k !== 'lock').length, bad = L.some(d => d.lost);
     return `<button class="crd rcard ${on ? 'on' : ''}" data-a="room" data-v="${esc(r)}" aria-label="${esc(r)} · 기기 ${L.length}대 · ${on}대 켜짐${bad ? ' · 연결 끊김 있음' : ''}"><b>${esc(r)}</b><span class="mut">기기 ${L.length}대 · ${on ? `${on}대 켜짐` : '모두 꺼짐'}</span>
       <span class="ricons" aria-hidden="true">${L.slice(0, 5).map(d => `<i class="${d.on && !d.lost ? 'on' : ''} ${d.lost ? 'bad' : ''}">${ic(DIC[d.k], 14, 2)}</i>`).join('') || '<i>—</i>'}</span></button>`; }).join('');
-  return `${top}${roomsHtml()}<div class="rgrid">${cards}<button class="add rcard" data-a="rooms">${ic('pen', 16, 2)} 방 관리</button></div>${planEntry() /* 16차 */}${petEntry()}${cleanEntry() /* 18차 */}${plantEntry() /* 22차 */}${choreEntry() /* 24차 */}${laundryEntry() /* 27차 */}${blindEntry() /* 28차 */}${seasonEntry() /* 10종1차 */}${kitchenEntry() /* 10종2차 */}${airrepEntry() /* 10종3차 */}${moldEntry() /* 10종5차 */}${stashEntry() /* 10종6차 */}${radonEntry() /* 10종6차 */}${bathEntry() /* 10종9차 */}${musicEntry() /* 10종10차 */}${moveEntry() /* 10종1차: 이사 준비 중일 때만 */}
+  return `${top}${roomsHtml()}<div class="rgrid">${cards}<button class="add rcard" data-a="rooms">${ic('pen', 16, 2)} 방 관리</button></div>${planEntry() /* 16차 */}${petEntry()}${cleanEntry() /* 18차 */}${plantEntry() /* 22차 */}${choreEntry() /* 24차 */}${laundryEntry() /* 27차 */}${blindEntry() /* 28차 */}${seasonEntry() /* 10종1차 */}${kitchenEntry() /* 10종2차 */}${airrepEntry() /* 10종3차 */}${moldEntry() /* 10종5차 */}${stashEntry() /* 10종6차 */}${radonEntry() /* 10종6차 */}${bathEntry() /* 10종9차 */}${musicEntry() /* 10종10차 */}${bugEntry() /* 10종16차 */}${tempEntry() /* 10종17차 */}${moveEntry() /* 10종1차: 이사 준비 중일 때만 */}
     ${S.rooms.filter(r => S.dev.some(d => d.room === r)).map(r => { const L = S.dev.filter(d => d.room === r);
       return `<div class="sec-h"><h2>${esc(r)}</h2><button class="lnk" data-a="room" data-v="${esc(r)}">${esc(r)}만 보기</button></div>${tilesHtml(L, desk)}`; }).join('')}
     ${S.dev.length ? '' : tilesHtml([], desk)}<button class="add" data-a="addev">+ 기기 추가</button>`;
@@ -6012,7 +6069,7 @@ function autoHtml() {
   if (S.at === 'rule') return `${seg}<div class="mut">조건이 맞으면 자동으로 실행돼요. 눌러서 편집할 수 있어요. ${S.autos.filter(a => a.on).length}개 켜짐</div>
       ${S.autos.length ? `<div class="rules">${S.autos.map((a, i) => `<div class="rule ${a.on ? '' : 'off'} ${S.flow && S.flow.t === 'auto' && S.ed.idx === i ? 'sel' : ''}"><button class="ift" data-a="aedit" data-v="${i}" aria-label="자동화 편집"><span><i>IF</i>${a.i}</span>${a.c ? `<span><i>AND</i>${a.c}</span>` : ''}<span><i class="th">THEN</i>${a.t}</span></button>${sw(a.on, 'auto', i, '자동화 켜기/끄기')}</div>`).join('')}</div>`
         : `<div class="crd empty">${ic('flow', 28)}<b>자동화가 없어요</b><span class="mut">시간·미세먼지·습도·외출 같은 조건으로 기기를 자동 실행해 보세요.</span></div>`}
-      <button class="add" data-a="addauto">+ 자동화 추가</button>${sleepEntry() /* 18차 */}${arriveEntry() /* 24차 */}${guestEntry() /* 25차 */}${kidEntry() /* 27차 */}${voiceEntry() /* 10종2차 */}${vacayEntry() /* 10종3차 */}${autochkEntry() /* 10종5차 */}${niteEntry() /* 10종8차 */}${afterEntry() /* 10종9차 */}${stormEntry() /* 10종10차 */}${sickEntry() /* 10종12차 */}${aiCtx('airt', null, '말로 루틴 만들기') /* 12차 */}`;
+      <button class="add" data-a="addauto">+ 자동화 추가</button>${sleepEntry() /* 18차 */}${arriveEntry() /* 24차 */}${guestEntry() /* 25차 */}${kidEntry() /* 27차 */}${voiceEntry() /* 10종2차 */}${vacayEntry() /* 10종3차 */}${autochkEntry() /* 10종5차 */}${niteEntry() /* 10종8차 */}${afterEntry() /* 10종9차 */}${stormEntry() /* 10종10차 */}${sickEntry() /* 10종12차 */}${wfhEntry() /* 10종16차 */}${partyEntry() /* 10종17차 */}${aiCtx('airt', null, '말로 루틴 만들기') /* 12차 */}`;
   if (S.at === 'away') { const a = S.away, L = S.dev.filter(d => d.on && !d.lost && !['lock', 'water'].includes(d.k));
     return `${seg}<div class="crd warnbox info"><div class="row"><b>${ic('plane', 16)} 외출·휴가 모드</b>${a ? `<button class="pw sm" data-a="unaway">해제</button>` : `<button class="pw sm on" data-a="away">설정</button>`}</div>
         <div class="mut">${a ? `켜져 있어요 · ${a.per} · ${a.at}부터 · 기기 ${a.prev.length}대 꺼짐${a.lock ? ' · 도어락 잠김' : ''}${a.sim ? ' · 저녁 방범 조명' : ''}` : '여러 기기를 한 번에 끄고 도어락을 잠가요. 해제하면 원래 상태로 돌아와요.'}</div></div>
@@ -6060,18 +6117,18 @@ function pageHtml(desk) {
     /* 18차 */
     case 'sleep': return sleepHtml() + niteEntry(); /* 10종8차: 수면 루틴 → 밤길 조명 */
     case 'clean': return cleanHtml();
-    case 'comfort': return comfortHtml() + airrepEntry() + moldEntry() + radonEntry() + sickEntry(); /* 10종12차: 쾌적 코치 → 아픈 날 돌봄 */ /* 10종3차: 쾌적 코치 아래 월간 리포트 */ /* 10종5차: 결로 · 곰팡이도 */ /* 10종6차: 라돈도 */
+    case 'comfort': return comfortHtml() + airrepEntry() + moldEntry() + radonEntry() + sickEntry() + tempEntry(); /* 10종17차: 쾌적 코치 → 온도 맞추기 */ /* 10종12차: 쾌적 코치 → 아픈 날 돌봄 */ /* 10종3차: 쾌적 코치 아래 월간 리포트 */ /* 10종5차: 결로 · 곰팡이도 */ /* 10종6차: 라돈도 */
     case 'pz': return pzHtml(); /* 20차 */
     /* 22차 */
     case 'bill': return billHtml() + peakEntry() + yearEntry(); /* 10종12차: 요금 예측 → 1년 돌아보기 */ /* 10종9차: 요금 예측 → 전기 아끼기 도전 */
-    case 'fridge': return fridgeHtml() + kimchiEntry(); /* 10종10차: 냉장고 → 김치냉장고 */
+    case 'fridge': return fridgeHtml() + kimchiEntry() + noteEntry(); /* 10종16차: 냉장고 → 가족 쪽지 */ /* 10종10차: 냉장고 → 김치냉장고 */
     case 'plant': return plantHtml();
     /* 24차 */
-    case 'arrive': return arriveHtml() + afterEntry(); /* 10종9차: 가족 귀가 → 방과 후 집 지킴 */
-    case 'heat': return heatHtml() + bathEntry() + draftEntry(); /* 10종12차: 난방 시간표 → 외풍 · 단열 점검 */ /* 10종9차: 난방 시간표 → 온수 미리 데우기 */
+    case 'arrive': return arriveHtml() + afterEntry() + noteEntry() + callEntry(); /* 10종17차: 가족 귀가 → 집 안 방송 */ /* 10종16차: 가족 귀가 → 가족 쪽지(집에 오면) */ /* 10종9차: 가족 귀가 → 방과 후 집 지킴 */
+    case 'heat': return heatHtml() + bathEntry() + draftEntry() + tempEntry(); /* 10종17차: 난방 시간표 → 온도 맞추기 */ /* 10종12차: 난방 시간표 → 외풍 · 단열 점검 */ /* 10종9차: 난방 시간표 → 온수 미리 데우기 */
     case 'chore': return choreHtml();
     /* 25차 */
-    case 'guest': return guestHtml() + carEntry() + netEntry(); /* 27차: 손님 차량은 방문 차량 등록으로 · 29차: 집 Wi-Fi는 홈 네트워크로 */
+    case 'guest': return guestHtml() + carEntry() + netEntry() + partyEntry(); /* 10종17차: 손님 모드 → 생일 · 기념일 준비 */ /* 27차: 손님 차량은 방문 차량 등록으로 · 29차: 집 Wi-Fi는 홈 네트워크로 */
     case 'water': return waterHtml() + bathEntry(); /* 10종9차: 물 사용 → 목욕 · 온수 준비 */
     case 'sleeprep': return sleeprepHtml();
     /* 26차 */
@@ -6092,7 +6149,7 @@ function pageHtml(desk) {
     case 'net': return netHtml() + privacyEntry(); /* 10종5차: 네트워크 아래 사생활 보호 */
     /* 10종1차 */
     case 'plug': return plugHtml();
-    case 'season': return seasonHtml() + stashEntry(); /* 10종6차: 계절 물건 꺼내기 → 물건 보관 지도 */
+    case 'season': return seasonHtml() + stashEntry() + bugEntry(); /* 10종16차: 계절 가전 → 모기 · 해충 */ /* 10종6차: 계절 물건 꺼내기 → 물건 보관 지도 */
     case 'move': return moveHtml();
     /* 10종2차 */
     case 'baby': return babyHtml();
@@ -6107,7 +6164,7 @@ function pageHtml(desk) {
     case 'privacy': return privacyHtml();
     case 'mold': return moldHtml() + stormEntry() + draftEntry(); /* 10종12차: 결로 → 외풍 · 단열 점검 */ /* 10종10차: 결로 · 곰팡이 → 장마 · 태풍 대비 */
     /* 10종6차 */
-    case 'quiet': return quietHtml() + musicEntry(); /* 10종10차: 조용한 시간 → 집 안 음악 */
+    case 'quiet': return quietHtml() + musicEntry() + wfhEntry(); /* 10종16차: 조용한 시간 → 재택근무 · 회의 중 */ /* 10종10차: 조용한 시간 → 집 안 음악 */
     case 'stash': return stashHtml();
     case 'radon': return radonHtml();
     /* 10종8차 */
@@ -6125,7 +6182,15 @@ function pageHtml(desk) {
     /* 10종12차 */
     case 'sick': return sickHtml();
     case 'draft': return draftHtml();
-    case 'year': return yearHtml();
+    case 'year': return yearHtml() + partyEntry(); /* 10종17차: 1년 돌아보기 → 생일 · 기념일 준비 */
+    /* 10종16차 */
+    case 'wfh': return wfhHtml();
+    case 'bug': return bugHtml();
+    case 'note': return noteHtml() + callEntry(); /* 10종17차: 가족 쪽지 → 집 안 방송 */
+    /* 10종17차 */
+    case 'call': return callHtml();
+    case 'party': return partyHtml();
+    case 'temp': return tempHtml();
     case 'energy': {
       if (S.load === 'energy') return `<div class="seg ep">${['일', '주', '월'].map(k => `<button class="${S.ep === k ? 'on' : ''}" data-a="ep" data-v="${k}">${k}</button>`).join('')}</div><div class="egrid"><div class="crd">${skel(4)}</div><div class="crd">${skel(5)}</div></div>`;
       const E = EP[S.ep], mx = Math.max(...E.bars.map(b => b[1])), g = S.goal, over = g && EMON > g;
@@ -6194,7 +6259,7 @@ function detailHtml(desk) {
     <div class="crd"><div class="row"><b style="font-size:14px">기기 정보</b><button class="lnk" data-a="dset">이름·알림 설정</button></div><div class="setrow" style="margin-top:8px"><span>펌웨어</span><span class="mut">v${d.fw || '1.2.0'}${d.nfw ? '' : ' · 최신'}</span></div>
       ${d.up ? `<div class="setrow"><span>업데이트 중</span><span class="num">${d.up}%</span></div>` : d.nfw ? `<div class="setrow"><div><span style="font-size:14px">새 버전 v${d.nfw}</span><div class="mut">안정성 개선 · 약 3분</div></div><button class="pw sm on" data-a="fw" data-v="${d.id}" ${d.lost ? 'disabled' : ''}>${ic('down', 15)} 업데이트</button></div>` : ''}</div>`;
   const fav = S.fav.includes(d.id); /* 9차: 즐겨찾기(홈 위젯) · 모바일은 상위 탭 › 방 위치 표시 */
-  return `<div class="detail ${desk ? '' : 'detail-page'}"><div class="dhead"><button class="ib" data-a="close" aria-label="${desk ? '패널 닫기' : `뒤로 · ${PG[tabOf(S.page)][1]}`}">${ic(desk ? 'x' : 'back')}</button><h${desk ? 2 : 1} class="t" tabindex="-1"><span class="dnm">${esc(d.n)}</span><span class="vh">, </span><small>${desk ? '' : `<span class="crumb">${PG[tabOf(S.page)][1]} › </span>`}${esc(d.room)} · ${d.lost ? '오프라인' : '온라인'}${d.mute ? ' · 알림 끔' : ''}</small></h${desk ? 2 : 1}>${desk ? '' : dzBtn('dz-inline')}<button class="ib favb ${fav ? 'on' : ''}" data-a="favt" data-v="${d.id}" aria-pressed="${fav}" aria-label="즐겨찾기${fav ? ' 해제' : '에 추가'}" title="홈 ‘즐겨찾는 기기’에 ${fav ? '빼기' : '넣기'}">${ic('heart', 20)}</button><button class="ib" data-a="ddel" aria-label="기기 삭제">${ic('trash', 20)}</button></div>
+  return `<div class="detail ${desk ? '' : 'detail-page'}"><div class="dhead"><button class="ib" data-a="close" aria-label="${desk ? '패널 닫기' : `뒤로 · ${PG[tabOf(S.page)][1]}`}">${ic(desk ? 'x' : 'back')}</button><h${desk ? 2 : 1} class="t" tabindex="-1"><span class="dnm">${esc(d.n)}</span><span class="vh">, </span><small>${desk ? '' : `<span class="crumb">${PG[tabOf(S.page)][1]} › </span>`}${esc(d.room)} · ${d.lost ? '오프라인' : '온라인'}${d.mute ? ' · 알림 끔' : ''}</small></h${desk ? 2 : 1}>${'' /* 10종15차: 상세 머리의 디자인 버튼은 공통 떠 있는 버튼으로 */}<button class="ib favb ${fav ? 'on' : ''}" data-a="favt" data-v="${d.id}" aria-pressed="${fav}" aria-label="즐겨찾기${fav ? ' 해제' : '에 추가'}" title="홈 ‘즐겨찾는 기기’에 ${fav ? '빼기' : '넣기'}">${ic('heart', 20)}</button><button class="ib" data-a="ddel" aria-label="기기 삭제">${ic('trash', 20)}</button></div>
     ${ctl}${d.lost ? '' : `<button class="pw ${d.on ? 'on' : ''}" data-a="tog" data-v="${d.id}">${pwLabel}</button>`}${info}
     <div class="crd fl"><div class="row"><b style="font-size:14px">${d.k === 'lock' ? '최근 출입 기록' : '최근 기록'}</b><button class="lnk" data-a="hist">전체 보기</button></div>${tlHtml(histOf(d).slice(0, 3), true)}</div>
     ${aiCtx('aidiag', d.id, d.lost ? 'AI로 연결 끊김 원인 찾기' : 'AI로 증상 진단하기') /* 12차 */}<button class="pw" data-a="as" data-v="${d.id}">${ic('warn', 16)} 고장 진단 · AS 접수</button></div>`; /* 4차: 기록 전체 보기 · AS 접수 진입 */
@@ -6203,7 +6268,7 @@ function detailHtml(desk) {
 /* ---------- 흐름 (데스크톱=오른쪽 패널, 모바일=전체 화면) ---------- */
 /* 9차: 모바일 전체 화면 흐름은 상위 탭 이름을 앞에 붙여 위치를 보여줘요 */
 /* 14차: 흐름 머리 제목 = 모바일 h1 · 데스크톱 패널 h2 (쉼표는 화면에는 안 보이고 읽을 때만) */
-const fhead = (t, sub, desk) => `<div class="dhead"><button class="ib" data-a="fclose" aria-label="${desk ? '패널 닫기' : `뒤로 · ${PG[tabOf(S.page)][1]}`}">${ic(desk ? 'x' : 'back')}</button><h${desk ? 2 : 1} class="t" tabindex="-1">${t}<span class="vh">, </span><small>${desk ? '' : `<span class="crumb">${PG[tabOf(S.page)][1]}${PG[S.page][3] ? ` › ${PG[S.page][1]}` : ''} › </span>`}${sub}</small></h${desk ? 2 : 1}>${desk ? '' : dzBtn('dz-inline')}</div>`;
+const fhead = (t, sub, desk) => `<div class="dhead"><button class="ib" data-a="fclose" aria-label="${desk ? '패널 닫기' : `뒤로 · ${PG[tabOf(S.page)][1]}`}">${ic(desk ? 'x' : 'back')}</button><h${desk ? 2 : 1} class="t" tabindex="-1">${t}<span class="vh">, </span><small>${desk ? '' : `<span class="crumb">${PG[tabOf(S.page)][1]}${PG[S.page][3] ? ` › ${PG[S.page][1]}` : ''} › </span>`}${sub}</small></h${desk ? 2 : 1}>${'' /* 10종15차: 상세 머리의 디자인 버튼은 공통 떠 있는 버튼으로 */}</div>`;
 const steps = (n, all) => `<div class="steps" role="img" aria-label="${all}단계 중 ${n}단계">${Array.from({ length: all }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
 function flowHtml(desk) {
   const f = S.flow, wrap = (h, t, sub) => `<div class="detail ${desk ? '' : 'detail-page'}">${fhead(t, sub, desk)}${h}</div>`;
@@ -6416,17 +6481,25 @@ function cmdItems(q) {
   const t = String(q || '').trim().toLowerCase();
   /* 12차: AI에게 묻기 — 빈 검색이면 맨 위 'AI 홈 비서 열기', 입력이 있으면 맨 아래에 입력한 문장 그대로 (결과가 없으면 Enter로 바로 AI에게) */
   const qq = String(q || '').trim(), AIr = S.aiOn ? [qq ? { g: 'AI', l: `AI에게 묻기: “${qq}”`, d: '입력한 문장을 그대로 AI 홈 비서에게 보내요', i: 'spark', a: 'aiask', v: qq } : { g: 'AI', l: 'AI 홈 비서 열기', d: '말로 루틴 만들기 · 절약 제안 · 고장 진단', i: 'spark', a: 'aiopen', v: '' }] : [];
-  if (!t) return AIr.concat(L.filter(x => x.g === '화면' && !x.l.includes('›') || ['기기 추가', '외출 모드', '새 장면 만들기', '홈 편집', '현관 카메라', '절약 예약', '평면도', '안전 센서', '가전 문서함' /* 16차 */, '수면·기상 루틴', '청소 플랜', '쾌적 코치' /* 18차 */, '맞춤 설정', '페르소나 전환' /* 20차 */, '알림 센터', '실시간 시뮬레이션', '네트워크 상태' /* 21차 */, '요금 예측', '냉장고 · 장보기', '식물 관리' /* 22차 */, '가족 귀가', '난방 시간표', '집안일 달력' /* 24차 */, '손님 모드', '물 사용 · 누수', '수면 리포트' /* 25차 */, '방범 모드', '가전 수명 · 점검', '정전 · 비상 대응' /* 26차 */, '세탁 · 건조', '방문 차량 · 주차', '아이 기기 시간' /* 27차 */, '관리비 · 단지 소식', '전기차 충전', '커튼 · 블라인드' /* 28차 */, '부모님 댁 안부', '베란다 태양광', '홈 네트워크 · Wi-Fi' /* 29차 */, '콘센트 · 전열기 안전', '계절 가전 준비', '이사 · 집 옮기기' /* 10종1차 */, '아기방 모니터', '주방 조리 가전', '음성 명령' /* 10종2차 */, '집 비움 점검', '공기질 월간 리포트', '집 수리 기록' /* 10종3차 */, '자동화 점검', '사생활 보호', '결로 · 곰팡이 예방' /* 10종5차 */, '조용한 시간 · 이웃 배려', '물건 보관 지도', '라돈 측정 · 환기' /* 10종6차 */, '화재 대비 · 대피', '밤길 조명', '쉬운 리모컨' /* 10종8차 */, '목욕 · 온수 준비', '방과 후 집 지킴', '전기 아끼기 도전' /* 10종9차 */, '장마 · 태풍 대비', '김치냉장고 · 김장', '집 안 음악' /* 10종10차 */, '아픈 날 돌봄', '외풍 · 단열 점검', '우리 집 1년 돌아보기' /* 10종12차 */].includes(x.l) || x.g === '기기').slice(0, 73)); /* 10종12차: 3개 더 */ /* 10종10차: 3개 더 */ /* 10종9차: 3개 더 */ /* 10종8차: 3개 더 */ /* 10종6차: 3개 더 */ /* 10종5차: 3개 더 */ /* 10종3차: 3개 더 */ /* 10종1차: 3개 더 */ /* 10종2차: 3개 더 */ /* 29차: 3개 더 */ /* 28차: 3개 더 */ /* 27차: 3개 더 */ /* 26차: 3개 더 */ /* 25차: 3개 더 */ /* 22차: 3개 더 */ /* 24차: 3개 더 */ /* 16차: 신규 화면 3개만큼 늘림 · 18차: 3개 더 */
-  return L.filter(x => (x.l + ' ' + x.d + ' ' + (x.k || '') + ' ' + x.g).toLowerCase().includes(t)).slice(0, 30).concat(AIr);
+  if (!t) return AIr.concat(L.filter(x => x.g === '화면' && !x.l.includes('›') || ['기기 추가', '외출 모드', '새 장면 만들기', '홈 편집', '현관 카메라', '절약 예약', '평면도', '안전 센서', '가전 문서함' /* 16차 */, '수면·기상 루틴', '청소 플랜', '쾌적 코치' /* 18차 */, '맞춤 설정', '페르소나 전환' /* 20차 */, '알림 센터', '실시간 시뮬레이션', '네트워크 상태' /* 21차 */, '요금 예측', '냉장고 · 장보기', '식물 관리' /* 22차 */, '가족 귀가', '난방 시간표', '집안일 달력' /* 24차 */, '손님 모드', '물 사용 · 누수', '수면 리포트' /* 25차 */, '방범 모드', '가전 수명 · 점검', '정전 · 비상 대응' /* 26차 */, '세탁 · 건조', '방문 차량 · 주차', '아이 기기 시간' /* 27차 */, '관리비 · 단지 소식', '전기차 충전', '커튼 · 블라인드' /* 28차 */, '부모님 댁 안부', '베란다 태양광', '홈 네트워크 · Wi-Fi' /* 29차 */, '콘센트 · 전열기 안전', '계절 가전 준비', '이사 · 집 옮기기' /* 10종1차 */, '아기방 모니터', '주방 조리 가전', '음성 명령' /* 10종2차 */, '집 비움 점검', '공기질 월간 리포트', '집 수리 기록' /* 10종3차 */, '자동화 점검', '사생활 보호', '결로 · 곰팡이 예방' /* 10종5차 */, '조용한 시간 · 이웃 배려', '물건 보관 지도', '라돈 측정 · 환기' /* 10종6차 */, '화재 대비 · 대피', '밤길 조명', '쉬운 리모컨' /* 10종8차 */, '목욕 · 온수 준비', '방과 후 집 지킴', '전기 아끼기 도전' /* 10종9차 */, '장마 · 태풍 대비', '김치냉장고 · 김장', '집 안 음악' /* 10종10차 */, '아픈 날 돌봄', '외풍 · 단열 점검', '우리 집 1년 돌아보기' /* 10종12차 */, '재택근무 · 회의 중', '모기 · 해충 대비', '가족 쪽지' /* 10종16차 */, '집 안 방송', '생일 · 기념일 준비', '덥다 춥다 · 온도 맞추기' /* 10종17차 */].includes(x.l) || x.g === '기기').slice(0, 79)); /* 10종16차: 3개 더 · 10종17차: 3개 더 */ /* 10종12차: 3개 더 */ /* 10종10차: 3개 더 */ /* 10종9차: 3개 더 */ /* 10종8차: 3개 더 */ /* 10종6차: 3개 더 */ /* 10종5차: 3개 더 */ /* 10종3차: 3개 더 */ /* 10종1차: 3개 더 */ /* 10종2차: 3개 더 */ /* 29차: 3개 더 */ /* 28차: 3개 더 */ /* 27차: 3개 더 */ /* 26차: 3개 더 */ /* 25차: 3개 더 */ /* 22차: 3개 더 */ /* 24차: 3개 더 */ /* 16차: 신규 화면 3개만큼 늘림 · 18차: 3개 더 */
+  /* 10종15차: 검색어가 있으면 묶음(화면 · 기능 · 기기 · 방 · 장면 · 자동화 · 구성원 · 디자인)별로 처음 5개 + "더 보기 (+N)" 줄 — 전체 상한 없음, 순서는 기존 그대로 · AI 줄은 묶음 밖 맨 아래 */
+  const M = L.filter(x => (x.l + ' ' + x.d + ' ' + (x.k || '') + ' ' + x.g).toLowerCase().includes(t)), G = [], ex = (S.cmd && S.cmd.ex) || {};
+  M.forEach(x => { let g = G.find(y => y[0] === x.g); if (!g) G.push(g = [x.g, []]); g[1].push(x); });
+  cmdN = M.length; const out = [];
+  G.forEach(([g, A]) => { const open = ex[g] || A.length <= 5; (open ? A : A.slice(0, 5)).forEach((x, j) => out.push(Object.assign(x, { gi: j, gn: A.length })));
+    if (!open) out.push({ g, gn: A.length, more: A.length - 5, l: `더 보기 (+${A.length - 5})`, a: 'cmdmore', v: g }); });
+  return out.concat(AIr);
 }
+let cmdN = 0; /* 10종15차: 실제 일치 전체 수(펼치지 않은 것 포함) */
 function cmdHtml() {
   const c = S.cmd; CMDL = cmdItems(c.q); if (c.i >= CMDL.length) c.i = Math.max(0, CMDL.length - 1);
   let last = '';
-  const rows = CMDL.map((x, i) => { const h = x.g !== last ? `<div class="cmdg mut" role="presentation">${x.g}</div>` : ''; last = x.g;
+  const rows = CMDL.map((x, i) => { const h = x.g !== last ? `<div class="cmdg mut" role="presentation">${x.g}${x.gn && String(c.q).trim() ? ` <span class="cmdgn">${x.gn}개</span>` : ''}</div>` : ''; last = x.g;
+    if (x.more) return `${h}<button class="mem nrow cmdmore ${i === c.i ? 'sel' : ''}" id="cmd-${i}" role="option" aria-selected="${i === c.i}" tabindex="-1" data-a="cmdgo" data-v="${i}" aria-label="${x.g} 더 보기, ${x.more}개 더"><b style="font-size:14px">${x.l}</b></button>`; /* 10종15차 */
     return `${h}<button class="mem nrow ${i === c.i ? 'sel' : ''}" id="cmd-${i}" role="option" aria-selected="${i === c.i}" tabindex="-1" data-a="cmdgo" data-v="${i}">${x.sw ? cswatch(x.sw) : `<div class="av hub-av">${ic(x.i, 16)}</div>`}<div style="min-width:0"><b style="font-size:14px">${esc(x.l)}</b>${x.d ? `<div class="mut">${esc(x.d)}</div>` : ''}</div></button>`; }).join('');
   return `<div class="modal cmdm" role="dialog" aria-modal="true" aria-label="검색과 바로 실행"><button class="shade" data-a="cmd" aria-label="닫기" tabindex="-1"></button><div class="crd mbox cmdbox">
     <div class="irow">${ic('search', 20)}<input class="inp" type="search" data-in="cq" value="${esc(c.q)}" placeholder="화면 · 기능 · 기기 · 방 · 장면 찾기" aria-label="검색어" role="combobox" aria-expanded="true" aria-controls="cmdl" aria-autocomplete="list" aria-activedescendant="${CMDL.length ? 'cmd-' + c.i : ''}"></div>
-    <div class="cmdl" id="cmdl" role="listbox" aria-label="검색 결과">${rows || `<div class="empty"><b>‘${esc(c.q)}’ 결과가 없어요</b><span class="mut">기기 이름, 방, ‘필터’, ‘초대’처럼 찾아 보세요.</span></div>`}</div>
+    ${String(c.q).trim() ? `<div class="mut cmdn">${cmdN ? `검색 결과 ${cmdN}개` : '맞는 결과가 없어요'}</div>` : '' /* 10종15차: 결과 수 = 실제 일치 전체 */}<div class="cmdl" id="cmdl" role="listbox" aria-label="검색 결과">${rows || `<div class="empty"><b>‘${esc(c.q)}’ 결과가 없어요</b><span class="mut">기기 이름, 방, ‘필터’, ‘초대’처럼 찾아 보세요.</span></div>`}</div>
     <div class="mut cmdk">↑↓ 이동 · Enter 실행 · Esc 닫기</div><div class="sr-live" aria-live="polite"></div></div></div>`; /* 14차 */
 }
 /* 집 전환 대화상자 — 14차: 뒤 배경(shade)은 Tab 순서에서 빼고, 안에 알림 영역(.sr-live) */
@@ -6480,7 +6553,35 @@ function setConcept(id) {
 window.setConcept = setConcept;
 /* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
 function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
-const dzBtn = cls => `<button class="dz dzbtn ${cls}" data-a="dz" aria-expanded="${!!S.dz}" aria-haspopup="true" aria-label="디자인 컨셉">${ic('scene', 14, 2)}<span class="dzl">디자인</span></button>`; /* 13차: 스크롤하면 글자를 접어요(.dzl) */
+/* 10종15차: 디자인 버튼 공통 규칙 — 오른쪽 아래 알약(무지개 점 + '디자인', 1024px 이상은 컨셉 이름까지). 이름은 보이는 글자 그대로 */
+const dzBtn = cls => `<button class="dz dzbtn ${cls}" data-a="dz" aria-expanded="${!!S.dz}" aria-haspopup="true"><i class="dzdot" aria-hidden="true"></i><span class="dzl">디자인</span><span class="dzcn">· ${esc((CONCEPTS.find(c => c[0] === concept) || ['', ''])[1])}</span></button>`;
+const dzEl = document.createElement('div'); dzEl.id = 'dzw'; document.body.appendChild(dzEl);
+let dzH = '', dzW = 0;
+/* 다시 그릴 때 바뀐 것만 바꿔요(버튼 포커스 유지) · 대화상자·검색·온보딩·메뉴 서랍·AI 시트가 열려 있으면 숨김(패널이 열려 있으면 보임) */
+function dzRender() {
+  const h = dzBtn('dz-float') + (S.dz ? dzPanel() : ''); if (h !== dzH) { dzH = h; dzEl.innerHTML = h; }
+  document.documentElement.classList.toggle('dz-hide', !S.dz && !!document.querySelector('#root .modal, #root .drawer, #root [aria-modal="true"]'));
+  dzPlace(); dzLater(480);
+}
+/* 자리: 모바일은 아래 탭바 +12px, 엄지 버튼(.hfab)이 보이면 그 위 +8px · 데스크톱은 16px.
+   늘 같은 자리(--dz-lift는 0) · --dz-top = 버튼 윗변 + 8px(토스트) */
+function dzPlace() {
+  const R = document.documentElement, mob = innerWidth < 768, bt = dzEl.querySelector('.dz-float'); if (!bt) return;
+  const vis = el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+  let b = 16;
+  if (mob) { b = 12; const tb = document.querySelector('#root .tabbar'); if (vis(tb)) { const c = getComputedStyle(tb), z = parseFloat(getComputedStyle(document.getElementById('root')).zoom) || 1, bo = parseFloat(c.bottom);
+      if (c.position === 'fixed' && isFinite(bo)) b = (bo + tb.offsetHeight) * z + 12; }
+    const f = document.querySelector('#root .hfab.show .cta'); if (vis(f)) { const r = f.getBoundingClientRect(); if (r.right > innerWidth - 12 - (dzW || 100)) b = Math.max(b, innerHeight - r.top + 8); } }
+  R.style.setProperty('--dz-b', Math.round(b) + 'px');
+  if (!R.dataset.tbmin || !mob) dzW = bt.offsetWidth;
+  const lift = 0;   /* 10종15차 조정: 비켜서기·화면별 여백 없음 — 버튼은 늘 같은 자리(고정된 탭바·엄지 버튼 위로만), 스크롤되는 콘텐츠는 본문 아래 여백으로 */
+  R.style.setProperty('--dz-lift', Math.round(lift) + 'px');
+  R.style.setProperty('--dz-top', Math.round(b + lift + bt.offsetHeight + 8) + 'px');
+}
+let dzT = 0, dzDue = 0; const dzLater = ms => { const t = performance.now(), d = Math.max(t + ms, dzT ? dzDue : 0); clearTimeout(dzT); dzDue = d; dzT = setTimeout(() => { dzT = 0; dzPlace(); }, d - t); };
+addEventListener('scroll', () => dzLater(160), { passive: true }); addEventListener('resize', () => dzLater(60));
+document.addEventListener('animationend', () => dzLater(60)); document.addEventListener('transitionend', e => { if (e.target.closest && e.target.closest('#root')) dzLater(60); });
+new MutationObserver(() => dzLater(300)).observe(document.getElementById('root'), { childList: true, subtree: true, characterData: true });
 const dzPanel = () => `<div class="dz dzp" role="dialog" aria-modal="true" aria-label="디자인 컨셉 선택"><div class="dzh">디자인 컨셉 <span>${CONCEPTS.length}종</span></div>
   ${CONCEPTS.map(([id, n, era, d]) => `<button class="dzi ${concept === id ? 'on' : ''}" data-a="concept" data-v="${id}" aria-pressed="${concept === id}">${cswatch(id) /* 10종14차 */}<span class="dzx"><span class="dzt"><b>${n}</b><em>${era}</em>${id === 'lg' ? '<span class="dznew">새 기본</span>' : ''}${concept === id ? '<i>사용 중</i>' : ''}</span><span class="dzd">${d}</span></span></button>`).join('')}</div>`;
 
@@ -6504,7 +6605,7 @@ function render() {
   const view = [S.page, S.flow && S.flow.t, S.flow && S.flow.step, S.det].join('|'), enter = view !== lastView ? `enter ${navCls}` : ''; lastView = view; /* 13차: push · pop · tab · vtx(View Transition이 맡음) */
   /* 14차: 앱 바 제목은 h1(#pg-h) · 상세/흐름 머리는 모바일 h1 · 데스크톱 패널 h2 · <main id="main">은 건너뛰기 목적지 · 메뉴 서랍과 디자인 패널은 aria-modal */
   const main = fullDetail ? `<div class="content ${enter}">${side(false)}</div>`
-    : `<header class="bar">${up ? `<button class="ib back" data-a="page" data-v="${up}" aria-label="${PG[up][1]}${__jo(PG[up][1], '(으)로')} 돌아가기">${ic('back')}</button>` : `<button class="ib burger" data-a="drawer" aria-label="메뉴 열기">${ic('menu')}</button>`}<h1 class="t" id="pg-h" tabindex="-1">${title}<span class="vh">, </span><small>${sub}</small></h1>${dzBtn('dz-inline')}<button class="ib srch" data-a="cmd" aria-label="검색 · Ctrl+K" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog">${ic('search')}<span>검색</span><kbd>Ctrl K</kbd></button>${S.aiOn ? `<button class="ib ai-ib" data-a="aiopen" aria-label="AI 홈 비서" title="AI 홈 비서">${ic('spark')}</button>` : '' /* 12차 */}<button class="ib" data-a="page" data-v="noti" aria-label="알림 ${unread()}개">${ic('bell')}${unread() ? `<span class="badge">${unread()}</span>` : ''}</button>${concept === 'win98' ? '<span class="w98c" aria-hidden="true"><i>─</i><i>□</i><i>×</i></span>' : ''}</header>
+    : `<header class="bar">${up ? `<button class="ib back" data-a="page" data-v="${up}" aria-label="${PG[up][1]}${__jo(PG[up][1], '(으)로')} 돌아가기">${ic('back')}</button>` : `<button class="ib burger" data-a="drawer" aria-label="메뉴 열기">${ic('menu')}</button>`}<h1 class="t" id="pg-h" tabindex="-1">${title}<span class="vh">, </span><small>${sub}</small></h1>${'' /* 10종15차: 390 상단 바 안 디자인 버튼은 없애고 오른쪽 아래 떠 있는 버튼으로(제목 자리가 넓어짐) */}<button class="ib srch" data-a="cmd" aria-label="검색 · Ctrl+K" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog">${ic('search')}<span>검색</span><kbd>Ctrl K</kbd></button>${S.aiOn ? `<button class="ib ai-ib" data-a="aiopen" aria-label="AI 홈 비서" title="AI 홈 비서">${ic('spark')}</button>` : '' /* 12차 */}<button class="ib" data-a="page" data-v="noti" aria-label="알림 ${unread()}개">${ic('bell')}${unread() ? `<span class="badge">${unread()}</span>` : ''}</button>${concept === 'win98' ? '<span class="w98c" aria-hidden="true"><i>─</i><i>□</i><i>×</i></span>' : ''}</header>
       <div class="content ${enter}"><div class="work ${panelOpen ? 'has-panel' : ''}"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">${pageHtml(desk)}</div>${panelOpen ? `<aside class="panel ${enter}" aria-label="${S.flow ? FT[S.flow.t] || '편집 패널' : '기기 상세'}">${side(true)}</aside>` : ''}</div></div>`;
   const drawer = S.drawer && !matchMedia('(min-width: 768px)').matches ? `<div class="drawer"><div class="pnl" role="dialog" aria-modal="true" aria-label="메뉴">${navHtml()}</div><button class="shade" data-a="drawer" aria-label="메뉴 닫기"></button></div>` : '';
   const fx = document.activeElement && document.activeElement.dataset ? [document.activeElement.dataset.a, document.activeElement.dataset.v] : null;
@@ -6515,7 +6616,8 @@ function render() {
   const task = concept === 'win98' && !matchMedia('(min-width: 768px)').matches ? `<div class="w98task"><button class="w98start" data-a="drawer" aria-pressed="${S.drawer}">${ic('home', 14, 2.4)}시작</button><span class="w98tb">${fullDetail ? (S.flow ? FT[S.flow.t] : esc(S.dev.find(x => x.id === S.det).n)) : title}</span><span class="w98clk">오후 2:14</span></div>` : '';
   /* 9차: 모바일 하단 탭 (전체 화면 상세·흐름에서는 숨겨요) */
   const tabs = fullDetail ? '' : `<nav class="tabbar" aria-label="주 탭">${TABS.map(([k, l, i]) => { const on = tabOf(S.page) === k; return `<button class="${on ? 'on' : ''}" data-a="page" data-v="${k}" aria-current="${on ? 'page' : 'false'}"><span class="tbi">${ic(i, 20)}</span><span>${l}</span></button>`; }).join('')}</nav>`;
-  document.getElementById('root').innerHTML = `<div class="app ${tabs ? 'has-tabs' : ''}"><aside class="side">${navHtml()}</aside><main class="main" id="main" tabindex="-1">${main}</main>${tabs}</div>${drawer}${task}${dzBtn('dz-float')}${S.dz ? dzPanel() : ''}${S.cmd && !S.cf ? cmdHtml() : ''}${S.hm && !S.cf ? hmHtml() : ''}${aiLayer() /* 12차 */}${hfabHtml(desk) /* 16차 */}${S.onb != null && !S.cf ? onbHtml() : '' /* 16차 */}${S.cf ? cfHtml() : ''}${S.toast ? `<div class="toast${S.undo ? ' has-undo' : ''}">${esc(S.toast)}${S.undo ? '<button class="toast-undo" data-a="aiundo" aria-keyshortcuts="Control+Z Meta+Z">되돌리기</button>' : ''}</div>` /* 14차: 읽기는 공용 라이브 영역(say)이 맡아요 */ : ''}`;
+  document.getElementById('root').innerHTML = `<div class="app ${tabs ? 'has-tabs' : ''}"><aside class="side">${navHtml()}</aside><main class="main" id="main" tabindex="-1">${main}</main>${tabs}</div>${drawer}${task}${'' /* 10종15차: 디자인 버튼·패널은 #root 밖(#dzw)에 — 글자 크게(zoom)·컨셉 규칙에 영향받지 않게, dzRender() */}${S.cmd && !S.cf ? cmdHtml() : ''}${S.hm && !S.cf ? hmHtml() : ''}${aiLayer() /* 12차 */}${hfabHtml(desk) /* 16차 */}${S.onb != null && !S.cf ? onbHtml() : '' /* 16차 */}${S.cf ? cfHtml() : ''}${S.toast ? `<div class="toast${S.undo ? ' has-undo' : ''}">${esc(S.toast)}${S.undo ? '<button class="toast-undo" data-a="aiundo" aria-keyshortcuts="Control+Z Meta+Z">되돌리기</button>' : ''}</div>` /* 14차: 읽기는 공용 라이브 영역(say)이 맡아요 */ : ''}`;
+  dzRender(); /* 10종15차 */
   document.body.style.overflow = S.ai.open && S.aiOn ? 'hidden' : ''; /* 12차 */
   /* 포커스: 대화상자 → 직전 버튼/입력 복원 → 새 화면이면 뒤로 버튼 */
   const q = sel => { try { return document.querySelector(sel); } catch (e) { return null; } };
@@ -6575,7 +6677,9 @@ const ACT = {
   roomoff: v => { const L = S.dev.filter(d => d.room === v && d.on && !d.lost && d.k !== 'lock'); L.forEach(d => { d.on = false; d.tm = 0; if (d.k === 'robot') d.v = '충전 중 92%'; dlog(d, 'app', `${v} 모두 끄기 · 엄마`); }); toast(`${v} 기기 ${L.length}대를 껐어요`); },
   /* 9차: 명령 팔레트 */
   cmd: () => { if (S.ai.open) aiClose(); /* 12차 */ S.cmd = S.cmd ? null : { q: '', i: 0 }; S.drawer = false; S.dz = false; },
-  cmdgo: v => { const x = CMDL[+v]; if (!x) return; S.cmd = null; ACT[x.a](x.v); },
+  cmdgo: v => { const x = CMDL[+v]; if (!x) return;
+    if (x.more) { S.cmd.ex = Object.assign({}, S.cmd.ex, { [x.g]: 1 }); const L2 = cmdItems(S.cmd.q), j = L2.findIndex(y => y.g === x.g && y.gi === 5); S.cmd.i = j >= 0 ? j : +v; return; } /* 10종15차: 더 보기 → 그 묶음만 펼치고 첫 새 항목을 고른 상태로 */
+    S.cmd = null; ACT[x.a](x.v); },
   cdev: v => { ACT.page('space'); S.room = '전체'; S.det = +v; },
   croom: v => { ACT.page('space'); S.room = v; },
   cmem: v => { ACT.page('members'); ACT.medit(v); },
@@ -6686,7 +6790,7 @@ const ACT = {
   /* ---- 라운드 2 ---- */
   /* 데모 초기화 */
   reset: () => confirmBox('데모를 처음 상태로 되돌릴까요?', '이 브라우저에 저장된 기기·자동화·장면·구성원·방·집 목록 변경이 모두 지워져요. 디자인 컨셉 선택은 그대로예요.', '초기화', 'xreset'),
-  xreset: () => { noSave = true; try { localStorage.removeItem(SKEY); [PZK, USEK, PERK].forEach(k => localStorage.removeItem(k)); /* 20차 */ localStorage.removeItem('house-f22'); /* 22차: 요금 예측 · 냉장고 · 식물도 함께 지움 */ ['house-f24-arrive', 'house-f24-heat', 'house-f24-chore'].forEach(k => localStorage.removeItem(k)); /* 24차: 귀가 · 난방 · 집안일도 */ ['house-f25-guest', 'house-f25-water', 'house-f25-sleeprep'].forEach(k => localStorage.removeItem(k)); /* 25차: 손님 · 물 · 수면 리포트도 */ ['house-f26-secure', 'house-f26-life', 'house-f26-outage'].forEach(k => localStorage.removeItem(k)); /* 26차: 방범 · 가전 점검 · 정전도 */ ['house-f27-laundry', 'house-f27-car', 'house-f27-kid'].forEach(k => localStorage.removeItem(k)); /* 27차: 세탁 · 방문 차량 · 아이 기기 시간도 */ ['house-f28-mgmt', 'house-f28-ev', 'house-f28-blind'].forEach(k => localStorage.removeItem(k)); /* 28차: 관리비 · 전기차 충전 · 커튼도 */ ['house-f29-care', 'house-f29-solar', 'house-f29-net'].forEach(k => localStorage.removeItem(k)); /* 29차: 안부 · 태양광 · 네트워크도 */ ['house-t1-plug', 'house-t1-season', 'house-t1-move'].forEach(k => localStorage.removeItem(k)); /* 10종1차: 전열기 · 계절 준비 · 이사도 */ ['house-t2-baby', 'house-t2-kitchen', 'house-t2-voice'].forEach(k => localStorage.removeItem(k)); /* 10종2차: 아기방 · 주방 · 음성 명령도 */ ['house-t3-away', 'house-t3-airrep', 'house-t3-repair'].forEach(k => localStorage.removeItem(k)); /* 10종3차: 집 비움 · 공기질 리포트 · 집 수리도 */ ['house-t5-autochk', 'house-t5-privacy', 'house-t5-mold'].forEach(k => localStorage.removeItem(k)); /* 10종5차: 자동화 점검 · 사생활 보호 · 결로도 */ ['house-t6-quiet', 'house-t6-stash', 'house-t6-radon'].forEach(k => localStorage.removeItem(k)); /* 10종6차: 조용한 시간 · 물건 보관 · 라돈도 */ ['house-t8-fire', 'house-t8-nite', 'house-t8-easy'].forEach(k => localStorage.removeItem(k)); /* 10종8차: 화재 대비 · 밤길 조명 · 쉬운 리모컨도 */ ['house-t9-bath', 'house-t9-after', 'house-t9-peak'].forEach(k => localStorage.removeItem(k)); /* 10종9차: 목욕 · 방과 후 · 전기 아끼기도 */ ['house-t10-storm', 'house-t10-kimchi', 'house-t10-music'].forEach(k => localStorage.removeItem(k)); /* 10종10차: 장마 · 태풍 · 김치냉장고 · 집 안 음악도 */ ['house-t12-sick', 'house-t12-draft', 'house-t12-year'].forEach(k => localStorage.removeItem(k)); /* 10종12차: 아픈 날 돌봄 · 외풍 · 1년 돌아보기도 */ } catch (e) {} location.reload(); },
+  xreset: () => { noSave = true; try { localStorage.removeItem(SKEY); [PZK, USEK, PERK].forEach(k => localStorage.removeItem(k)); /* 20차 */ localStorage.removeItem('house-f22'); /* 22차: 요금 예측 · 냉장고 · 식물도 함께 지움 */ ['house-f24-arrive', 'house-f24-heat', 'house-f24-chore'].forEach(k => localStorage.removeItem(k)); /* 24차: 귀가 · 난방 · 집안일도 */ ['house-f25-guest', 'house-f25-water', 'house-f25-sleeprep'].forEach(k => localStorage.removeItem(k)); /* 25차: 손님 · 물 · 수면 리포트도 */ ['house-f26-secure', 'house-f26-life', 'house-f26-outage'].forEach(k => localStorage.removeItem(k)); /* 26차: 방범 · 가전 점검 · 정전도 */ ['house-f27-laundry', 'house-f27-car', 'house-f27-kid'].forEach(k => localStorage.removeItem(k)); /* 27차: 세탁 · 방문 차량 · 아이 기기 시간도 */ ['house-f28-mgmt', 'house-f28-ev', 'house-f28-blind'].forEach(k => localStorage.removeItem(k)); /* 28차: 관리비 · 전기차 충전 · 커튼도 */ ['house-f29-care', 'house-f29-solar', 'house-f29-net'].forEach(k => localStorage.removeItem(k)); /* 29차: 안부 · 태양광 · 네트워크도 */ ['house-t1-plug', 'house-t1-season', 'house-t1-move'].forEach(k => localStorage.removeItem(k)); /* 10종1차: 전열기 · 계절 준비 · 이사도 */ ['house-t2-baby', 'house-t2-kitchen', 'house-t2-voice'].forEach(k => localStorage.removeItem(k)); /* 10종2차: 아기방 · 주방 · 음성 명령도 */ ['house-t3-away', 'house-t3-airrep', 'house-t3-repair'].forEach(k => localStorage.removeItem(k)); /* 10종3차: 집 비움 · 공기질 리포트 · 집 수리도 */ ['house-t5-autochk', 'house-t5-privacy', 'house-t5-mold'].forEach(k => localStorage.removeItem(k)); /* 10종5차: 자동화 점검 · 사생활 보호 · 결로도 */ ['house-t6-quiet', 'house-t6-stash', 'house-t6-radon'].forEach(k => localStorage.removeItem(k)); /* 10종6차: 조용한 시간 · 물건 보관 · 라돈도 */ ['house-t8-fire', 'house-t8-nite', 'house-t8-easy'].forEach(k => localStorage.removeItem(k)); /* 10종8차: 화재 대비 · 밤길 조명 · 쉬운 리모컨도 */ ['house-t9-bath', 'house-t9-after', 'house-t9-peak'].forEach(k => localStorage.removeItem(k)); /* 10종9차: 목욕 · 방과 후 · 전기 아끼기도 */ ['house-t10-storm', 'house-t10-kimchi', 'house-t10-music'].forEach(k => localStorage.removeItem(k)); /* 10종10차: 장마 · 태풍 · 김치냉장고 · 집 안 음악도 */ ['house-t12-sick', 'house-t12-draft', 'house-t12-year'].forEach(k => localStorage.removeItem(k)); /* 10종12차: 아픈 날 돌봄 · 외풍 · 1년 돌아보기도 */ ['house-t16-wfh', 'house-t16-bug', 'house-t16-note'].forEach(k => localStorage.removeItem(k)); /* 10종16차: 재택근무 · 모기 · 해충 · 가족 쪽지도 */ ['house-t17-call', 'house-t17-party', 'house-t17-temp'].forEach(k => localStorage.removeItem(k)); /* 10종17차: 집 안 방송 · 기념일 준비 · 온도 맞추기도 */ } catch (e) {} location.reload(); },
   /* 집 전환 */
   hm: () => { S.hm = !S.hm; S.drawer = false; S.hnew = ''; },
   hsw: v => { S.hm = false; if (v === S.home) return; switchHome(v); S.page = 'dash'; S.det = null; toast(`‘${curHome().n}’${__jo(curHome().n, '(으)로')} 전환했어요`); },
@@ -7304,10 +7408,10 @@ document.addEventListener('keydown', e => {
 /* 입력칸 → 상태 (집 이름은 대화상자 상태, 나머지는 열린 흐름의 필드). 글자마다 다시 그리지 않고 change에서만 그려요 */
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (!k) return; if (k === 'hnew') S.hnew = e.target.value;
   else if (k === 'aiq') S.ai.draft = e.target.value; /* 12차: AI 입력은 글자마다 다시 그리지 않아요 */
-  else if (k === 'hq') { S.hq = e.target.value; if (!e.isComposing) render(); } else if (k === 'cq') { S.cmd.q = e.target.value; S.cmd.i = 0; if (!e.isComposing) render(); } /* 9차: 찾기는 바로 걸러요 */
+  else if (k === 'hq') { S.hq = e.target.value; if (!e.isComposing) render(); } else if (k === 'cq') { S.cmd.q = e.target.value; S.cmd.i = 0; S.cmd.ex = null; /* 10종15차: 검색어가 바뀌면 펼침 되돌리기 */ if (!e.isComposing) render(); } /* 9차: 찾기는 바로 걸러요 */
   else if (S.flow) S.flow[k] = e.target.value; });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.in && !e.target.matches('textarea')) render(); });
-document.addEventListener('compositionend', e => { const k = e.target.dataset && e.target.dataset.in; if (k === 'hq' || k === 'cq') { if (k === 'hq') S.hq = e.target.value; else { S.cmd.q = e.target.value; S.cmd.i = 0; } render(); } });
+document.addEventListener('compositionend', e => { const k = e.target.dataset && e.target.dataset.in; if (k === 'hq' || k === 'cq') { if (k === 'hq') S.hq = e.target.value; else { S.cmd.q = e.target.value; S.cmd.i = 0; S.cmd.ex = null; } render(); } });
 /* 홈 기기 순서: 끌어서 놓기 */
 let dragId = null;
 /* 입력 방식 표시: 마우스·터치로 연 패널의 자동 포커스에는 테두리를 숨기고, 키보드로 움직일 때만 보여요 */
@@ -7646,7 +7750,7 @@ function a11yFix() {
 function ferr(k, msg) { S.ferr = { k, msg, fresh: true }; toast(msg); }
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (!k) return;
   if (S.ferr && k === S.ferr.k) { S.ferr = null; e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); const m = document.getElementById('ferr'); if (m) m.remove(); }
-  if (k === 'cq' && S.cmd) say(CMDL.length ? `결과 ${CMDL.length}개` : '결과 없음', 700); /* 검색 결과 수는 입력이 멈춘 뒤 한 번 */
+  if (k === 'cq' && S.cmd) say(String(S.cmd.q).trim() ? (cmdN ? `검색 결과 ${cmdN}개` : '맞는 결과가 없어요') : `결과 ${CMDL.length}개`, 700); /* 10종15차: 화면 문구와 같은 전체 수 */ /* 검색 결과 수는 입력이 멈춘 뒤 한 번 */
 });
 // 14차: 키보드 — 탭 · 라디오 묶음 화살표/Home/End, Ctrl(⌘)+Z 되돌리기
 document.addEventListener('keydown', e => {
@@ -13226,6 +13330,688 @@ Object.assign(QAS.sec, { sick: 2 }); Object.assign(QAS.save, { draft: 3, year: 2
       draft: dr12H().sens && dr12St()[1] === 'warnc' ? ['go10', 'draft', 'drT12', '외풍 · 단열', dr12St()[0]] : null }); }; }
 // 10종12차: 헤드리스 점검용 훅
 window.__ft12 = { FT12, UT12, key: FT12K, sk: () => sk12H(), dr: () => dr12H(), yr: () => yr12H() };
+/* ===================== 10종16차: 신규 기능 3종 — 재택근무 · 회의 중(자동화) · 모기 · 해충 대비(공간) · 가족 쪽지(홈) ===================== */
+// 10종16차: 아이콘 추가 — 노트북 화면(재택근무) · 벌레(모기 · 해충) · 쪽지(가족 쪽지)
+Object.assign(I, { wfT16: 'M4 5h16v10H4zM2 19h20M10 15l-1 4M14 15l1 4', bgT16: 'M12 8a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM10 6l-1-2M14 6l1-2M9 11 5 9M15 11l4-2M9 14H4M15 14h5M9 17l-4 2M15 17l4 2', nnT16: 'M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8M8 19h4' });
+// 10종16차: 저장 키는 기능마다 따로 — house-t16-wfh · house-t16-bug · house-t16-note (입력 중인 글자 · 고른 항목은 저장하지 않아요)
+const FT16K = { wf: 'house-t16-wfh', bg: 'house-t16-bug', nt: 'house-t16-note' };
+const ft16Load = k => { try { const o = JSON.parse(localStorage.getItem(FT16K[k]) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } };
+const ft16Me = () => { const m = S.mem.find(x => x.last === '나'); return m ? m.n : '엄마'; }; // 10종16차: 이 휴대폰 주인(구성원 목록의 '나')
+const ft16Hm = s => { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(s || '').trim()); return m ? +m[1] * 60 + +m[2] : null; };
+const ft16Rooms = () => S.rooms.filter(r => !['현관', '주방'].includes(r));
+
+/* ---------- 10종16차: 재택근무 · 회의 중 — 근무 시작(누가 · 어느 방, 고르지 않음 오류) · 회의 지금 시작/예정 회의 시작(초인종 → 휴대폰 · 로봇청소기 멈춤 · 세탁기 탈수 미루기 · 일하는 방 조명 밝게 · 대기열 · 되돌리기) · 회의 끝(원래대로 · 되돌리기) · 오늘 회의 더하기(이름 · 시각 검사 · 겹침 · 8개까지) · 빼기 확인 · 가족에게 회의 시간 알리기(대기열 → 답) · 근무 끝(확인 · 되돌리기) · 초인종 응답 없음 오류(다시 연결) ---------- */
+const WF16D = ['30분', '60분', '90분'];
+const WFH0 = () => ({ ok: true, on: false, who: '', room: '', from: '', mt: null, bell: true, robot: true, wash: true, light: true, sent: false, M: [] });
+const WFT160 = () => ({ nid: 80, tr: 0,
+  H: { h1: Object.assign(WFH0(), { on: true, who: '아빠', room: '침실', from: '09:00',
+      M: [{ id: 'm1', n: '주간 회의', s: 600, d: 60 }, { id: 'm2', n: '고객 화상 통화', s: 900, d: 30 }, { id: 'm3', n: '팀 정리 회의', s: 990, d: 60 }] }), h2: WFH0() },
+  log: [['오늘 10:00', '주간 회의 · 회의 모드 켬', '초인종 → 휴대폰 · 로봇청소기 멈춤', 'a'], ['오늘 09:00', '아빠 근무 시작', '침실', 'u']] });
+const wf16H = () => { const o = FT16.wf; if (!o.H[S.home]) o.H[S.home] = WFH0(); return o.H[S.home]; };
+const wf16Who = () => { const f = ft10Fam(); return f.length ? f : [ft16Me()]; };
+const wf16Next = h => { const n = simMin(); return (h.M || []).filter(x => x.s + x.d > n && !(h.mt && h.mt.id === x.id)).sort((a, b) => a.s - b.s)[0] || null; };
+const wf16Did = h => [h.bell && '초인종 → 휴대폰', h.robot && '로봇청소기 멈춤', h.wash && '탈수 미룸', h.light && `${h.room} 조명 100%`].filter(Boolean).join(' · ');
+const wf16Apply = h => { const mt = h.mt; if (!mt) return; mt.home = S.home; mt.prev = [];
+  S.dev.forEach(d => { if ((h.robot && d.k === 'robot' && d.on) || (h.light && d.k === 'light' && d.room === h.room && !d.lost)) { mt.prev.push([d.id, d.on, d.v]); if (d.k === 'robot') { d.on = false; d.v = '회의 끝나면 이어서 청소'; } else { d.on = true; d.v = 100; } } }); };
+const wf16Back = h => { const mt = h.mt; if (!mt || mt.home !== S.home) return; (mt.prev || []).forEach(([id, on, v]) => { const d = S.dev.find(y => y.id === id); if (d) { d.on = on; d.v = v; } }); }; // 10종16차: 다른 집 기기는 건드리지 않아요
+const wf16St = () => { const h = wf16H(); if (!h.ok) return ['초인종 응답 없음', 'warnc']; if (!h.on) return ['근무 중 아님', ''];
+  if (h.mt) return [`회의 중 · ${h.mt.n}`, 'okc']; const x = wf16Next(h); return [x ? `${h.who} 근무 중 · 다음 회의 ${x.s <= simMin() ? '지금' : hm24(x.s)}` : `${h.who} 근무 중 · 남은 회의 없음`, 'okc']; };
+function wfhHtml() {
+  const o = FT16.wf, u = UT16.wf, h = wf16H(), [stT, stC] = wf16St(), now = simMin();
+  const err = !h.ok ? f28Err(['초인종이 응답하지 않아요', o.tr ? '아직 응답이 없어요. 초인종 전원과 Wi-Fi 표시등을 확인한 뒤 다시 연결해 주세요.' : '회의 중에 초인종 소리를 끌 수 없어요. 다시 연결해 주세요.', 'wf16fix', '', '다시 연결']) : '';
+  const rules = `<section class="crd fl" aria-label="회의 중에 바꿀 것"><div class="row"><b style="font-size:14px">${ic('moon', 16, 2)} 회의 중에 바꿀 것</b></div>
+      ${qt6Sw(h.bell, 'wf16bell', '', '초인종 소리 끄기', h.bell ? '방문자는 휴대폰 알림으로만 알려 드려요' : '꺼져 있어요')}
+      ${qt6Sw(h.robot, 'wf16robot', '', '로봇청소기 잠깐 멈추기', h.robot ? '회의가 끝나면 이어서 청소해요' : '꺼져 있어요')}
+      ${qt6Sw(h.wash, 'wf16wash', '', '세탁기 탈수 미루기', h.wash ? '시끄러운 탈수는 회의가 끝난 뒤에 돌려요' : '꺼져 있어요')}
+      ${qt6Sw(h.light, 'wf16light', '', '일하는 방 조명 밝게', h.light ? '화면에 얼굴이 잘 보이게 100%로 켜요' : '꺼져 있어요')}</section>`;
+  if (!h.on) {
+    const W = wf16Who(), R = ft16Rooms(); if (!R.includes(u.room)) u.room = R[0] || ''; // 10종16차: 집마다 방이 달라요
+    const start = `<section class="crd fl" aria-label="근무 시작"><div class="ln27h"><b>${ic('wfT16', 16, 2)} 오늘 누가 집에서 일해요?</b><span class="hchip">${esc(stT)}</span></div>
+      <div class="mut">일하는 동안 회의 시간에 맞춰 초인종 · 로봇청소기 · 세탁기 소리를 줄이고, 가족에게 회의 시간을 알려 드려요.</div>
+      <div class="mut">누가</div>${radios('일하는 사람', 'wf16who', W, u.who)}
+      <div class="mut">어느 방에서</div>${R.length ? radios('일하는 방', 'wf16room', R, u.room) : '<div class="mut">일할 방이 없어요. 공간에서 방을 더해 주세요.</div>'}
+      ${u.err ? `<div class="mut bad-t" id="wf16e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="cta" data-a="wf16start"${u.err ? ' aria-describedby="wf16e"' : ''}>${ic('check', 16, 2)} 근무 시작</button></div></section>`;
+    return `${err}${emptyBox('empty', '지금 집에서 일하는 사람이 없어요', '재택근무를 시작하면 회의 시간에 맞춰 집 안 소리를 줄이고, 끝나면 원래대로 돌려 드려요.', '', '', '')}<div class="egrid"><div class="col">${start}</div><div class="col">${rules}${ft9Rec(o.log, '재택근무')}</div></div>`;
+  }
+  const M = (h.M || []).slice().sort((a, b) => a.s - b.s), nx = wf16Next(h), left = M.filter(x => x.s + x.d > now).length;
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="재택근무 요약"><div class="docn"><b class="hnum">${esc(h.who)}</b><span>${esc(h.room)}에서 일해요</span></div>
+    <div class="docn"><b class="hnum ${!h.mt && nx && nx.s > now ? 'num' : ''}">${h.mt ? '회의 중' : nx ? (nx.s <= now ? '지금' : hm24(nx.s)) : '없음'}</b><span>${h.mt ? esc(h.mt.n) : '다음 회의'}</span></div>
+    <div class="docn"><b class="hnum num">${left}<small>개</small></b><span>남은 회의</span></div></section>`;
+  const nowSec = `<section class="crd fl" aria-label="지금 회의"><div class="ln27h"><b>${ic('wfT16', 16, 2)} ${h.mt ? `회의 중 · ${esc(h.mt.n)}` : '지금 회의'}</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      ${h.mt ? `<div class="mut" role="status">${esc(wf16Did(h)) || '바꾼 기기가 없어요'} · <span class="num">${hm24(h.mt.at + h.mt.d)}</span>에 끝나요</div>
+        <div class="fr22b"><button class="cta" data-a="wf16stop">${ic('check', 16, 2)} 회의 끝 · 원래대로</button></div>`
+      : `<div class="mut">예정에 없던 회의도 바로 시작할 수 있어요. 회의가 끝나면 기기를 원래대로 돌려요.</div><div class="mut">길이</div>${radios('지금 회의 길이', 'wf16d', WF16D, u.d)}
+        <div class="fr22b"><button class="cta" data-a="wf16go">${ic('wfT16', 16, 2)} 지금 회의 시작</button></div>`}</section>`;
+  const mRow = x => { const done = x.s + x.d <= now, live = h.mt && h.mt.id === x.id, cur = !done && x.s <= now;
+    return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.n)}</b> <span class="mut"><span class="num">${hm24(x.s)}</span> ~ <span class="num">${hm24(x.s + x.d)}</span></span></span><span class="hchip ${live ? 'okc' : cur ? 'warnc' : ''}">${live ? '회의 중' : done ? '끝남' : cur ? '지금 시간' : '예정'}</span></div>
+      <div class="fr22b">${!h.mt && !done ? `<button class="pw sm" data-a="wf16go" data-v="${x.id}" aria-label="${esc(x.n)} 회의 모드 켜기">${ic('wfT16', 14, 2)} 회의 모드</button>` : ''}${live ? '' : `<button class="pw sm" data-a="wf16del" data-v="${x.id}" aria-label="${esc(x.n)} 빼기">${ic('trash', 14, 2)} 빼기</button>`}</div></li>`; };
+  const list = `<section class="crd fl" aria-label="오늘 회의"><div class="row"><b style="font-size:14px">${ic('clock', 16, 2)} 오늘 회의</b><span class="mut">${M.length}/8</span></div>
+      ${M.length ? `<ul class="fr22l" aria-label="오늘 회의 목록">${M.map(mRow).join('')}</ul>` : '<div class="mut" style="margin-top:8px">오늘 회의가 없어요. 아래에서 더해 두면 시작 5분 전에 알려 드려요.</div>'}
+      <label class="mut" for="wf16n" style="margin-top:6px">회의 이름 (2~16글자)</label><input id="wf16n" class="inp" data-in="wf16n" data-enter="wf16add" value="${esc(u.n)}" maxlength="16" placeholder="예: 고객 화상 통화" autocomplete="off"${u.nerr && u.nf === 'n' ? ' aria-invalid="true" aria-describedby="wf16ne"' : ''}>
+      <label class="mut" for="wf16s" style="margin-top:6px">시작 시각 (24시간, 예: 15:30)</label><input id="wf16s" class="inp num" inputmode="numeric" data-in="wf16s" data-enter="wf16add" value="${esc(u.s)}" maxlength="5" placeholder="15:30" autocomplete="off"${u.nerr && u.nf === 's' ? ' aria-invalid="true" aria-describedby="wf16ne"' : ''}>
+      <div class="mut">길이</div>${radios('더할 회의 길이', 'wf16ad', WF16D, u.ad)}
+      ${u.nerr ? `<div class="mut bad-t" id="wf16ne" role="alert">${esc(u.nerr)}</div>` : ''}
+      <div class="fr22b"><button class="pw sm" data-a="wf16add">${ic('plus', 14, 2)} 회의 더하기</button></div></section>`;
+  const fam = ft10Fam().filter(n => n !== h.who);
+  const share = `<section class="crd fl" aria-label="가족에게 알리기"><div class="row"><b style="font-size:14px">${ic('chat', 16, 2)} 가족에게 알리기</b></div>
+      ${h.sent ? `<div class="mut ok-t" role="status">${fam.length ? `${fam.map(esc).join(' · ')}에게 오늘 회의 시간을 알렸어요` : '오늘 회의 시간을 내 휴대폰 메모에 남겼어요'}</div>` : `<div class="mut">${fam.length ? `회의 시간에는 ${esc(h.room)} 앞에서 조금만 조용히 해 달라고 알려요.` : '알릴 가족이 없어요. 회의 시간을 메모로 남겨 둘 수 있어요.'}</div>`}
+      <div class="fr22b">${h.sent ? '' : `<button class="pw sm" data-a="wf16send">${ic('chat', 14, 2)} ${fam.length ? '가족에게 회의 시간 알리기' : '메모로 남기기'}</button>`}<button class="pw sm" data-a="wf16end">${ic('check', 14, 2)} 오늘 근무 끝</button></div></section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${nowSec}${list}</div><div class="col">${rules}${share}${ft9Rec(o.log, '재택근무')}${aiCtx('aiT16wf', null, 'AI로 재택근무 묻기')}</div></div>`;
+}
+const wfhEntry = () => { const [t] = wf16St();
+  return `<button class="crd entry" data-a="go10" data-v="wfh"><span class="av hub-av">${ic('wfT16', 18)}</span><span style="min-width:0;flex:1"><b>재택근무 · 회의 중 · ${esc(t)}</b><span class="mut">회의 시간에 초인종 · 청소기 · 세탁기 조용히 · 가족에게 알리기</span></span>${ic('back', 16, 2)}</button>`; };
+function wfhWg() {
+  const [t, c] = wf16St(), h = wf16H();
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('wfT16', 16, 2)} ${esc(t)}</div><div class="mut">${h.on ? `오늘 회의 <span class="num">${(h.M || []).length}</span>개 · ${h.mt ? '초인종 소리 꺼짐' : '회의 때 집 안을 조용히'}` : '집에서 일하는 날 켜 두세요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="wfh">자세히</button></div>`;
+}
+
+/* ---------- 10종16차: 모기 · 해충 대비 — 벌레 봤어요(방 · 종류 기록 · 되돌리기) · 많이 나온 방 + 막는 방법 · 방충망 · 틈 점검(찢어짐 → 수리 기록) · 모기 퇴치기 밤 예약(대기열 · 시각) · 단지 소독 날 창문 닫기 알림 · 퇴치기 플러그 응답 없음 오류 · 플러그 없는 집 · 기록 없음 빈 상태 ---------- */
+const BG16K = ['모기', '날파리', '개미', '바퀴벌레'], BG16F = ['21:00', '22:00', '23:00'], BG16E = ['05:00', '06:00', '07:00'];
+const BG16T = { 모기: '방충망 찢어진 곳 · 물 고인 화분 받침 · 욕실 배수구를 살펴요.', 날파리: '음식물 쓰레기 · 과일 껍질을 바로 치우고 싱크대 배수구를 비워요.', 개미: '단 음식 부스러기를 치우고 들어온 틈을 막아요.', 바퀴벌레: '틈과 배수구를 막고, 계속 보이면 전문 방역을 불러요.' };
+const BGH0 = () => ({ plug: false, ok: true, zap: false, from: '22:00', to: '06:00', close: true, dis: '', scr: {}, L: [] });
+const BGT160 = () => ({ nid: 90, tr: 0,
+  H: { h1: Object.assign(BGH0(), { plug: true, zap: true, dis: '10월 9일 10:00', scr: { 거실: 'ok', 침실: 'torn' },
+      L: [{ id: 'b1', room: '침실', k: '모기', at: '오늘 02:10' }, { id: 'b2', room: '침실', k: '모기', at: '어제 23:40' }, { id: 'b3', room: '주방', k: '날파리', at: '어제 19:05' }] }), h2: BGH0() },
+  log: [['오늘 02:10', '침실에서 모기를 봤어요', '하윤', 'u'], ['어제 22:00', '모기 퇴치기가 켜졌어요', '06:00까지', 'a']] });
+const bg16H = () => { const o = FT16.bg; if (!o.H[S.home]) o.H[S.home] = BGH0(); return o.H[S.home]; };
+const bg16Rooms = () => S.rooms.slice();
+const bg16Torn = h => bg16Rooms().filter(r => (h.scr || {})[r] === 'torn');
+const bg16St = () => { const h = bg16H(); if (h.plug && !h.ok) return ['퇴치기 응답 없음', 'warnc']; const n = (h.L || []).length, torn = bg16Torn(h).length;
+  if (torn) return [`방충망 찢어짐 ${torn}곳`, 'warnc']; return n ? [`이번 주 ${n}번 봤어요`, ''] : ['본 벌레 없음', 'okc']; };
+function bugHtml() {
+  const o = FT16.bg, u = UT16.bg, h = bg16H(), [stT, stC] = bg16St(), R = bg16Rooms(), L = h.L || [], torn = bg16Torn(h);
+  if (!R.includes(u.room)) u.room = R[0] || '';
+  const err = h.plug && !h.ok ? f28Err(['모기 퇴치기 플러그가 응답하지 않아요', o.tr ? '아직 응답이 없어요. 플러그를 뽑았다 다시 꽂은 뒤 다시 연결해 주세요.' : '밤 예약대로 켜지지 않을 수 있어요. 다시 연결해 주세요.', 'bg16fix', '', '다시 연결']) : '';
+  const cnt = {}, kc = {}; L.forEach(x => { cnt[x.room] = (cnt[x.room] || 0) + 1; kc[x.k] = (kc[x.k] || 0) + 1; });
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]), mx = top.length ? top[0][1] : 1, tk = Object.entries(kc).sort((a, b) => b[1] - a[1])[0];
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="모기 · 해충 요약"><div class="docn"><b class="hnum num">${L.length}<small>번</small></b><span>이번 주 본 벌레</span></div>
+    <div class="docn"><b class="hnum">${top.length ? esc(top[0][0]) : '없음'}</b><span>가장 많이 나온 방</span></div>
+    <div class="docn ${torn.length ? 'warnc-t' : ''}"><b class="hnum num">${torn.length}<small>곳</small></b><span>찢어진 방충망</span></div></section>`;
+  const rec = `<section class="crd fl" aria-label="벌레 봤어요"><div class="ln27h"><b>${ic('bgT16', 16, 2)} 벌레 봤어요</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <div class="mut">어디서 무엇을 봤는지 적어 두면 많이 나오는 방과 막는 방법을 알려 드려요.</div>
+      <div class="mut">어느 방</div>${R.length ? radios('벌레 본 방', 'bg16room', R, u.room) : '<div class="mut">방이 없어요. 공간에서 방을 더해 주세요.</div>'}
+      <div class="mut">무엇을</div>${radios('본 벌레', 'bg16k', BG16K, u.k)}
+      <div class="fr22b"><button class="cta" data-a="bg16add"${R.length ? '' : ' disabled aria-disabled="true"'}>${ic('check', 16, 2)} ${esc(u.k)} 봤어요</button></div>
+      ${L.length ? `<ul class="fr22l" aria-label="본 벌레 기록">${L.slice(0, 6).map(x => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.room)} · ${esc(x.k)}</b> <span class="mut">${esc(x.at)}</span></span><button class="pw sm" data-a="bg16del" data-v="${x.id}" aria-label="${esc(x.at)} ${esc(x.room)} ${esc(x.k)} 기록 지우기">${ic('trash', 14, 2)} 지우기</button></div></li>`).join('')}</ul>` : '<div class="mut" style="margin-top:8px">이번 주에 본 벌레가 없어요. 보이면 바로 적어 주세요.</div>'}</section>`;
+  const where = `<section class="crd fl" aria-label="많이 나온 곳"><div class="row"><b style="font-size:14px">${ic('grid', 16, 2)} 많이 나온 곳</b><span class="mut">이번 주</span></div>
+      ${top.length ? `<ul class="fr22l" aria-label="방마다 본 횟수">${top.map(([r, n]) => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(r)}</b></span><span class="mut"><span class="num">${n}</span>번</span></div>${ft12Bar(`${r} ${n}번`, n, mx)}</li>`).join('')}</ul>
+        <div class="mut">${esc(tk[0])} · ${esc(BG16T[tk[0]] || '')}</div>` : '<div class="mut" style="margin-top:8px">기록이 쌓이면 방마다 보여 드려요.</div>'}</section>`;
+  const scr = `<section class="crd fl" aria-label="방충망 · 틈 점검"><div class="row"><b style="font-size:14px">${ic('grid', 16, 2)} 방충망 · 틈 점검</b><span class="mut">${R.filter(r => (h.scr || {})[r]).length}/${R.length}</span></div>
+      <div class="mut">창 방충망 · 문 아래 틈 · 배수구 뚜껑을 방마다 살펴 주세요.</div>
+      ${R.map(r => `<div class="mut" style="margin-top:6px">${esc(r)}${(h.scr || {})[r] ? '' : ' · 아직 안 봤어요'}</div>${radios(`${r} 방충망`, 'bg16s', [`${r}|ok`, `${r}|torn`], `${r}|${(h.scr || {})[r] || ''}`, x => x.endsWith('|ok') ? '괜찮아요' : '찢어졌어요')}`).join('')}
+      ${torn.length ? `<div class="mut bad-t">${esc(torn.join(' · '))} 방충망이 찢어져 있어요. 막기 전까지는 밤에 창을 닫아 두세요.</div><div class="fr22b"><button class="pw sm" data-a="go10" data-v="repair">${ic('right', 14, 2)} 집 수리 기록으로</button></div>` : ''}</section>`;
+  const zap = h.plug ? `<section class="crd fl" aria-label="모기 퇴치기 밤 예약"><div class="row"><b style="font-size:14px">${ic('moon', 16, 2)} 모기 퇴치기 밤 예약</b><span class="hchip ${h.zap ? 'okc' : ''}">${h.zap ? `<span class="num">${esc(h.from)}</span> ~ <span class="num">${esc(h.to)}</span>` : '꺼짐'}</span></div>
+      ${qt6Sw(h.zap, 'bg16zap', '', '밤마다 켜기', h.zap ? '스마트 플러그로 밤에 켜고 아침에 꺼요' : '꺼져 있어요')}
+      ${h.zap ? `<div class="mut">켜는 시각</div>${radios('퇴치기 켜는 시각', 'bg16from', BG16F, h.from)}<div class="mut">끄는 시각</div>${radios('퇴치기 끄는 시각', 'bg16to', BG16E, h.to)}` : ''}
+      <div class="mut">아기나 반려동물이 자는 곳에서는 조금 떨어진 콘센트에 꽂아 주세요.</div></section>`
+    : `<section class="crd fl" aria-label="모기 퇴치기"><div class="row"><b style="font-size:14px">${ic('moon', 16, 2)} 모기 퇴치기</b><span class="hchip">연결 안 됨</span></div><div class="mut">퇴치기를 스마트 플러그에 꽂아 연결하면 밤에만 켜고 아침에 꺼 드려요.</div><div class="fr22b"><button class="pw sm" data-a="bg16seed">${ic('plus', 14, 2)} 퇴치기 플러그 연결</button></div></section>`;
+  const dis = `<section class="crd fl" aria-label="단지 소독 날"><div class="row"><b style="font-size:14px">${ic('flow', 16, 2)} 단지 소독 날</b><span class="mut">${h.dis ? esc(h.dis) : '예정 없음'}</span></div>
+      ${h.dis ? qt6Sw(h.close, 'bg16close', '', '소독 시간엔 창문 닫기 알림', h.close ? '소독 30분 전에 창문을 닫으라고, 끝나면 환기하라고 알려 드려요' : '꺼져 있어요') : '<div class="mut">관리사무소에서 소독 날을 알리면 여기에 보여 드려요.</div>'}</section>`;
+  const none = !L.length && !torn.length && !h.plug ? emptyBox('empty', '아직 벌레 기록이 없어요', '모기나 날파리가 보이면 어느 방에서 봤는지 적어 주세요. 많이 나오는 방과 막는 방법을 알려 드려요.', '', '', '') : '';
+  return `${err}${none}${head}<div class="egrid"><div class="col">${rec}${where}</div><div class="col">${zap}${scr}${dis}${ft9Rec(o.log, '모기 · 해충 대비')}${aiCtx('aiT16bg', null, 'AI로 모기 · 해충 묻기')}</div></div>`;
+}
+const bugEntry = () => { const [t] = bg16St();
+  return `<button class="crd entry" data-a="go10" data-v="bug"><span class="av hub-av">${ic('bgT16', 18)}</span><span style="min-width:0;flex:1"><b>모기 · 해충 대비 · ${esc(t)}</b><span class="mut">본 벌레 기록 · 방충망 점검 · 퇴치기 밤 예약 · 단지 소독</span></span>${ic('back', 16, 2)}</button>`; };
+function bugWg() {
+  const [t, c] = bg16St(), h = bg16H();
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('bgT16', 16, 2)} ${esc(t)}</div><div class="mut">${h.plug ? `퇴치기 ${h.zap ? `<span class="num">${esc(h.from)}</span>에 켜요` : '꺼짐'}` : '퇴치기 플러그 없음'}${h.dis ? ` · 소독 ${esc(h.dis)}` : ''}</div><div class="row"><button class="pw sm" data-a="go10" data-v="bug">자세히</button></div>`;
+}
+
+/* ---------- 10종16차: 가족 쪽지 — 쪽지 붙이기(받는 사람 · 붙일 곳 · 지금/집에 오면 · 글자 검사 · 중복 · 12개까지 · 대기열 → 읽음 알림) · 보기 거르기 · 읽었어요 · 다 했어요(되돌리기) · 다시 붙이기 · 떼기(확인 · 되돌리기) · 전하지 못함 오류(다시 보내기) · 쪽지 없음 빈 상태 ---------- */
+const NT16F = ['전체', '나에게', '내가 쓴', '다 한 일'];
+const NTT160 = () => ({ nid: 100, tr: 0,
+  H: { h1: { ok: true, N: [
+      { id: 'n1', from: '아빠', to: '엄마', place: '냉장고', txt: '우유 다 먹었어요. 오는 길에 사 와 줘요', when: 'now', at: '오늘 08:05', read: [], done: false },
+      { id: 'n2', from: '엄마', to: '하윤', place: '현관', txt: '학원 가방에 실내화 챙기기', when: 'home', at: '오늘 07:40', read: [], done: false },
+      { id: 'n3', from: '하윤', to: '모두', place: '거실', txt: '토요일 오후에 친구 둘이 놀러 와요', when: 'now', at: '어제 21:10', read: ['엄마', '아빠'], done: false }] },
+    h2: { ok: true, N: [] } },
+  log: [['오늘 08:05', '아빠 쪽지 · 냉장고', '엄마에게', 'a'], ['오늘 07:40', '현관에 쪽지를 붙였어요', '하윤에게 · 집에 오면', 'u']] });
+const nt16H = () => { const o = FT16.nt; if (!o.H[S.home]) o.H[S.home] = { ok: true, N: [] }; return o.H[S.home]; };
+const nt16Fam = () => ft10Fam().filter(n => n !== ft16Me());
+const nt16To = () => { const f = nt16Fam(); return f.length ? ['모두', ...f] : ['나']; };
+const nt16Pl = () => ['냉장고', ...S.rooms.filter(r => r !== '주방')];
+const nt16ToMe = x => x.to === ft16Me() || x.to === '모두' || x.to === '나';
+const nt16Unread = h => (h.N || []).filter(x => !x.done && x.from !== ft16Me() && nt16ToMe(x) && !(x.read || []).includes(ft16Me()));
+const nt16Short = t => (t.length > 14 ? t.slice(0, 14) + '…' : t);
+const nt16St = () => { const h = nt16H(); if (!h.ok) return ['쪽지를 전하지 못함', 'warnc']; const N = (h.N || []).filter(x => !x.done), un = nt16Unread(h).length;
+  return !N.length ? ['붙은 쪽지 없음', ''] : un ? [`안 읽은 쪽지 ${un}개`, 'warnc'] : [`붙은 쪽지 ${N.length}개`, 'okc']; };
+function noteHtml() {
+  const o = FT16.nt, u = UT16.nt, h = nt16H(), me = ft16Me(), [stT, stC] = nt16St(), N = h.N || [], T = nt16To(), P = nt16Pl();
+  if (!T.includes(u.to)) u.to = T[0]; if (!P.includes(u.pl)) u.pl = P[0];
+  const err = !h.ok ? f28Err(['쪽지를 가족에게 전하지 못했어요', o.tr ? '아직 전하지 못했어요. 인터넷 연결을 확인한 뒤 다시 보내 주세요.' : '쪽지는 이 휴대폰에 붙어 있어요. 다시 보내면 가족 화면에도 보여요.', 'nt16fix', '', '다시 보내기']) : '';
+  const act = N.filter(x => !x.done), un = nt16Unread(h), mine = act.filter(x => x.from === me);
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="가족 쪽지 요약"><div class="docn ${un.length ? 'warnc-t' : ''}"><b class="hnum num">${un.length}<small>개</small></b><span>안 읽은 쪽지</span></div>
+    <div class="docn"><b class="hnum num">${act.filter(x => x.from !== me && nt16ToMe(x)).length}<small>개</small></b><span>나에게 온 할 일</span></div>
+    <div class="docn"><b class="hnum num">${mine.length}<small>개</small></b><span>내가 붙인 쪽지</span></div></section>`;
+  const whenTxt = u.w === 'home' ? (u.to === '모두' ? '가족이 집에 오면 현관에서 알려 드려요' : u.to === '나' ? '내가 집에 오면 현관에서 알려 드려요' : `${esc(u.to)}${__jo(u.to, '이(가)')} 집에 오면 현관에서 알려 드려요`) : '붙이자마자 가족 휴대폰에 알려 드려요';
+  const write = `<section class="crd fl" aria-label="쪽지 붙이기"><div class="ln27h"><b>${ic('nnT16', 16, 2)} 쪽지 붙이기</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <div class="mut">받는 사람</div>${radios('받는 사람', 'nt16to', T, u.to)}
+      <div class="mut">붙일 곳</div>${radios('붙일 곳', 'nt16pl', P, u.pl)}
+      <div class="mut">언제 보일까요</div>${radios('보일 때', 'nt16w', ['now', 'home'], u.w, x => x === 'now' ? '지금' : '집에 오면')}
+      <div class="mut">${whenTxt}</div>
+      <label class="mut" for="nt16t" style="margin-top:6px">쪽지 내용 (40글자까지)</label><div class="irow"><input id="nt16t" class="inp" data-in="nt16t" data-enter="nt16add" value="${esc(u.t)}" maxlength="40" placeholder="예: 빨래 좀 개어 줘요" autocomplete="off"${u.err ? ' aria-invalid="true" aria-describedby="nt16e"' : ''}><button class="pw sm" data-a="nt16add">붙이기</button></div>
+      ${u.err ? `<div class="mut bad-t" id="nt16e" role="alert">${esc(u.err)}</div>` : ''}</section>`;
+  const F = u.f === '나에게' ? N.filter(x => !x.done && x.from !== me && nt16ToMe(x)) : u.f === '내가 쓴' ? N.filter(x => !x.done && x.from === me) : u.f === '다 한 일' ? N.filter(x => x.done) : N.filter(x => !x.done);
+  const chip = x => x.done ? ['다 했어요', 'okc'] : x.pend ? ['전하는 중', 'warnc'] : (x.from !== me && nt16ToMe(x) && !(x.read || []).includes(me)) ? ['안 읽음', 'warnc'] : x.when === 'home' && !(x.read || []).length ? ['집에 오면', ''] : (x.read || []).length ? [`${x.read.length}명 읽음`, ''] : ['아직 안 읽음', ''];
+  const nRow = x => { const [cl, ck] = chip(x), toMe = x.from !== me && nt16ToMe(x);
+    return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.from)} → ${esc(x.to)}</b> <span class="mut">${esc(x.place)} · ${esc(x.at)}</span></span><span class="hchip ${ck}">${esc(cl)}</span></div>
+      <div style="margin-top:4px;overflow-wrap:anywhere">${esc(x.txt)}</div>
+      <div class="fr22b">${toMe && !x.done && !(x.read || []).includes(me) ? `<button class="pw sm" data-a="nt16read" data-v="${x.id}" aria-label="${esc(nt16Short(x.txt))} 읽었어요">${ic('check', 14, 2)} 읽었어요</button>` : ''}${!x.done && (toMe || x.to === '나') ? `<button class="pw sm" data-a="nt16done" data-v="${x.id}" aria-label="${esc(nt16Short(x.txt))} 다 했어요">${ic('check', 14, 2)} 다 했어요</button>` : ''}${x.done ? `<button class="pw sm" data-a="nt16undone" data-v="${x.id}" aria-label="${esc(nt16Short(x.txt))} 다시 붙이기">${ic('back', 14, 2)} 다시 붙이기</button>` : ''}<button class="pw sm" data-a="nt16del" data-v="${x.id}" aria-label="${esc(nt16Short(x.txt))} 떼기">${ic('trash', 14, 2)} 떼기</button></div></li>`; };
+  const list = `<section class="crd fl" aria-label="붙은 쪽지"><div class="row"><b style="font-size:14px">${ic('nnT16', 16, 2)} 붙은 쪽지</b><span class="mut">${act.length}/12</span></div>
+      ${radios('쪽지 보기', 'nt16f', NT16F, u.f)}
+      ${F.length ? `<ul class="fr22l" aria-label="${esc(u.f)} 쪽지 목록">${F.map(nRow).join('')}</ul>` : `<div class="mut" style="margin-top:8px">${u.f === '다 한 일' ? '다 한 쪽지가 없어요.' : u.f === '나에게' ? '나에게 온 쪽지가 없어요.' : u.f === '내가 쓴' ? '내가 붙인 쪽지가 없어요.' : '붙은 쪽지가 없어요.'}</div>`}</section>`;
+  const none = !N.length ? emptyBox('empty', '붙은 쪽지가 없어요', '냉장고나 현관에 쪽지를 붙이면 가족 휴대폰에 바로, 또는 집에 올 때 알려 드려요.', '', '', '') : '';
+  return `${err}${none}${N.length ? head : ''}<div class="egrid"><div class="col">${write}</div><div class="col">${list}${ft9Rec(o.log, '가족 쪽지')}${aiCtx('aiT16nt', null, 'AI로 가족 쪽지 묻기')}</div></div>`;
+}
+const noteEntry = () => { const [t] = nt16St();
+  return `<button class="crd entry" data-a="go10" data-v="note"><span class="av hub-av">${ic('nnT16', 18)}</span><span style="min-width:0;flex:1"><b>가족 쪽지 · ${esc(t)}</b><span class="mut">냉장고 · 현관에 쪽지 붙이기 · 집에 오면 알리기 · 다 했어요</span></span>${ic('back', 16, 2)}</button>`; };
+function noteWg() {
+  const [t, c] = nt16St(), h = nt16H(), x = nt16Unread(h)[0];
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('nnT16', 16, 2)} ${esc(t)}</div><div class="mut">${x ? `${esc(x.from)} · ${esc(nt16Short(x.txt))}` : '가족에게 남길 말을 쪽지로 붙여요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="note">자세히</button></div>`;
+}
+
+/* ---------- 10종16차: 상태 · 저장 · 불러오기 ---------- */
+const FT16 = { wf: WFT160(), bg: BGT160(), nt: NTT160() };
+const UT16 = { wf: { who: '', room: '', err: '', d: '30분', ad: '30분', n: '', s: '', nerr: '', nf: '' }, bg: { room: '', k: '모기' }, nt: { to: '', pl: '', w: 'now', t: '', err: '', f: '전체' } }; // 화면 상태(저장 안 함)
+const ft16New = {};
+{ const a = ft16Load('wf'), b = ft16Load('bg'), c = ft16Load('nt');
+  ft16New.wf = !a; ft16New.bg = !b; ft16New.nt = !c;
+  if (a && a.H && typeof a.H === 'object' && Array.isArray(a.log)) FT16.wf = Object.assign(WFT160(), a);
+  if (b && b.H && typeof b.H === 'object' && Array.isArray(b.log)) FT16.bg = Object.assign(BGT160(), b);
+  if (c && c.H && typeof c.H === 'object' && Array.isArray(c.log)) FT16.nt = Object.assign(NTT160(), c); }
+const ft16Save = () => { try { localStorage.setItem(FT16K.wf, JSON.stringify(FT16.wf)); localStorage.setItem(FT16K.bg, JSON.stringify(FT16.bg)); localStorage.setItem(FT16K.nt, JSON.stringify(FT16.nt)); } catch (e) {} };
+{ const s0 = save; save = function () { s0(); if (!noSave) ft16Save(); }; } // 10종16차: 앱 저장과 같은 때에 따로 저장
+/* 10종16차: 처음 열면 다음 회의 · 침실 모기 · 아빠 쪽지를 알림 센터에 (딥링크) */
+if (S.home === 'h1' && ft16New.wf) S.noti.unshift({ id: ++nid, k: '자동화', t: '15:00 고객 화상 통화 · 회의 모드 준비', d: '아빠가 침실에서 일해요 · 초인종 · 로봇청소기를 조용히 · 눌러서 보기', w: '오늘 09:00', go: ['page', 'wfh'], r: false });
+if (S.home === 'h1' && ft16New.bg) S.noti.unshift({ id: ++nid, k: '기기', t: '침실에서 모기를 두 번 봤어요', d: '침실 방충망이 찢어져 있어요 · 퇴치기는 22:00에 켜져요 · 눌러서 보기', w: '오늘 02:10', go: ['page', 'bug'], r: false });
+if (S.home === 'h1' && ft16New.nt) S.noti.unshift({ id: ++nid, k: '가족', t: '아빠가 냉장고에 쪽지를 붙였어요', d: '“우유 다 먹었어요…” · 눌러서 보기', w: '오늘 08:05', go: ['page', 'note'], r: false });
+Object.assign(sub22, { wfh: () => wf16St()[0], bug: () => bg16St()[0], note: () => nt16St()[0] });
+Object.assign(WGO, { wfh: ['go10', 'wfh', '자세히'], bug: ['go10', 'bug', '자세히'], note: ['go10', 'note', '자세히'] });
+
+/* ---------- 10종16차: AI 홈 비서 — 재택근무 · 모기 · 해충 · 가족 쪽지 목업 답변 ---------- */
+{ const a0 = ai22; ai22 = function (q) {
+  if (/재택|회의 모드|회의 중|다음 회의|화상 회의|화상 통화|집에서 일/.test(q)) {
+    const h = wf16H(), x = h.on ? wf16Next(h) : null;
+    return { text: !h.on ? '지금 집에서 일하는 사람이 없어요. 재택근무 · 회의 중에서 누가 · 어느 방에서 일하는지 고르면 회의 시간에 집 안 소리를 줄여 드려요.' : `${h.who} · ${h.room}에서 일하는 중이에요.\n• ${h.mt ? `지금 회의 중 · ${h.mt.n} (${hm24(h.mt.at + h.mt.d)}에 끝나요)` : x ? `다음 회의 ${x.s <= simMin() ? '지금' : hm24(x.s)} · ${x.n}` : '남은 회의가 없어요'}\n• 회의 중엔 ${wf16Did(h) || '바꾸는 기기가 없어요'}${h.ok ? '' : '\n• 초인종이 응답하지 않아요'}`,
+      src: [{ t: '자동화 › 재택근무 · 회의 중', a: 'go10', v: 'wfh' }], chips: ['모기 어디서 나와?', '안 읽은 쪽지 있어?'] };
+  }
+  if (/모기|해충|벌레|날파리|방충망|퇴치기|방역/.test(q)) {
+    const h = bg16H(), L = h.L || [], c = {}; L.forEach(x => { c[x.room] = (c[x.room] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1])[0], torn = bg16Torn(h);
+    return { text: `${bg16St()[0]}.\n• ${t ? `가장 많이 나온 방: ${t[0]} (${t[1]}번)` : '이번 주에 본 벌레가 없어요'}\n• ${torn.length ? `방충망 찢어짐: ${torn.join(', ')}` : '찢어진 방충망이 없어요'}\n• 모기 퇴치기 ${h.plug ? (h.zap ? `${h.from} ~ ${h.to} 예약` : '예약 꺼짐') : '플러그 없음'}${h.dis ? `\n• 단지 소독 ${h.dis}` : ''}`,
+      src: [{ t: '공간 › 모기 · 해충 대비', a: 'go10', v: 'bug' }], chips: ['다음 회의 언제야?', '안 읽은 쪽지 있어?'] };
+  }
+  if (/쪽지|메모 남|남긴 말/.test(q)) {
+    const h = nt16H(), un = nt16Unread(h);
+    return { text: `${nt16St()[0]}.\n• ${un.length ? un.slice(0, 3).map(x => `${x.from}: ${x.txt}`).join('\n• ') : '나에게 온 안 읽은 쪽지가 없어요'}\n• 쪽지는 ‘집에 오면’으로 붙이면 받는 사람이 현관에 들어올 때 알려 드려요`,
+      src: [{ t: '홈 › 가족 쪽지', a: 'go10', v: 'note' }], chips: ['다음 회의 언제야?', '모기 어디서 나와?'] };
+  }
+  return a0(q); }; }
+
+/* ---------- 10종16차: 실시간 이벤트 — 곧 회의 · 초인종 응답 없음 · 단지 소독 공지 · 퇴치기 응답 없음 · 가족 쪽지 · 쪽지 전하기 실패 (데모 제어판 버튼과 __rt.emit) ---------- */
+Object.assign(RTEV, { wf16: ['곧 회의', 'wfT16'], wf16x: ['초인종 응답 없음', 'wfT16'], bg16: ['단지 소독 공지', 'bgT16'], bg16x: ['퇴치기 응답 없음', 'bgT16'], nt16: ['가족 쪽지', 'nnT16'], nt16x: ['쪽지 전하기 실패', 'nnT16'] });
+{ const m0 = rtMake; rtMake = function (type) {
+    const hm = hm24(simMin()), N = (k, t, d, go, imp) => ({ id: ++nid, k, t, d, w: `오늘 ${hm}`, go, r: false, src: 'rt', g: type, imp: !!imp });
+    if (type === 'wf16') { const h = wf16H(); if (!h.on) return m0('auto'); const x = wf16Next(h); if (!x) return m0('auto');
+      f27Log(FT16.wf.log, `곧 회의 · ${x.n}`, `${hm24(x.s)} 시작`, 'a');
+      return N('자동화', `곧 회의 · ${x.n}`, `${hm24(x.s)}에 시작해요 · ${h.who} ${h.room} · 눌러서 회의 모드 켜기`, ['page', 'wfh']); }
+    if (type === 'wf16x') { const h = wf16H(); h.ok = false; FT16.wf.tr = 0; f27Log(FT16.wf.log, '초인종이 응답하지 않아요', '회의 중 소리를 끌 수 없음', 'e');
+      return N('기기', '초인종이 응답하지 않아요', '회의 중에 초인종 소리를 끌 수 없어요 · 눌러서 다시 연결', ['page', 'wfh'], true); }
+    if (type === 'bg16') { const h = bg16H(); h.dis = '내일 10:00'; f27Log(FT16.bg.log, '단지 소독 공지', '내일 10:00 · 복도 · 계단', 'a');
+      return N('자동화', '관리사무소 · 내일 10시 단지 소독', `${h.close ? '소독 30분 전에 창문을 닫으라고 알려 드려요' : '창문 닫기 알림이 꺼져 있어요'} · 눌러서 보기`, ['page', 'bug']); }
+    if (type === 'bg16x') { const h = bg16H(); if (!h.plug) return m0('dev'); h.ok = false; FT16.bg.tr = 0; f27Log(FT16.bg.log, '모기 퇴치기 플러그가 응답하지 않아요', '밤 예약이 멈출 수 있음', 'e');
+      return N('기기', '모기 퇴치기 플러그가 응답하지 않아요', '오늘 밤 예약대로 켜지지 않을 수 있어요 · 눌러서 다시 연결', ['page', 'bug'], true); }
+    if (type === 'nt16') { const h = nt16H(), fam = nt16Fam(); if (!fam.length) return m0('fam');
+      const y = (h.N || []).find(x => !x.done && x.when === 'home' && x.to !== '나' && !(x.read || []).length);
+      if (y) { const w = y.to === '모두' ? fam[0] : y.to; y.read = [w]; f27Log(FT16.nt.log, `${w}${__jo(w, '이(가)')} 집에 와서 쪽지를 봤어요`, `${y.place} · ${nt16Short(y.txt)}`, 'a');
+        return N('가족', `${w}${__jo(w, '이(가)')} 집에 와서 쪽지를 봤어요`, `${y.place} · “${nt16Short(y.txt)}” · 눌러서 보기`, ['page', 'note']); }
+      const w = fam[0], x = { id: 'n' + (++FT16.nt.nid), from: w, to: ft16Me(), place: '냉장고', txt: '퇴근길에 세탁소 들렀다 갈게요', when: 'now', at: `오늘 ${hm}`, read: [], done: false };
+      h.N = h.N || []; h.N.unshift(x); f27Log(FT16.nt.log, `${w} 쪽지 · 냉장고`, `${ft16Me()}에게`, 'a');
+      return N('가족', `${w}${__jo(w, '이(가)')} 쪽지를 붙였어요`, `“${nt16Short(x.txt)}” · 눌러서 보기`, ['page', 'note']); }
+    if (type === 'nt16x') { const h = nt16H(); h.ok = false; FT16.nt.tr = 0; f27Log(FT16.nt.log, '쪽지를 가족에게 전하지 못했어요', '서버 응답 없음', 'e');
+      return N('가족', '쪽지를 가족에게 전하지 못했어요', '쪽지는 그대로 있어요 · 눌러서 다시 보내기', ['page', 'note'], true); }
+    return m0(type); }; }
+
+/* ---------- 10종16차: 동작 ---------- */
+const wf16M = v => (wf16H().M || []).find(x => x.id === v);
+const bg16L = v => (bg16H().L || []).find(x => x.id === v);
+const nt16N = v => (nt16H().N || []).find(x => x.id === v);
+Object.assign(ACT, {
+  /* 재택근무 · 회의 중 */
+  wf16who: v => { UT16.wf.who = v; UT16.wf.err = ''; },
+  wf16room: v => { UT16.wf.room = v; UT16.wf.err = ''; },
+  wf16start: () => { const o = FT16.wf, h = wf16H(), u = UT16.wf;
+    if (!wf16Who().includes(u.who)) { u.err = '누가 일하는지 골라 주세요'; setTimeout(() => { const b = document.querySelector('[data-a="wf16who"]'); if (b) b.focus(); }, 60); return; }
+    if (!ft16Rooms().includes(u.room)) { u.err = '일하는 방을 골라 주세요'; return; }
+    Object.assign(h, { on: true, who: u.who, room: u.room, from: hm24(simMin()), mt: null, sent: false }); h.M = h.M || []; u.err = ''; u.who = '';
+    f27Log(o.log, `${h.who} 근무 시작`, h.room, 'u'); undoToast(`${h.who} 근무 시작 · ${h.room}`, () => { h.on = false; o.log.shift(); }); },
+  wf16d: v => { if (WF16D.includes(v)) UT16.wf.d = v; },
+  wf16ad: v => { if (WF16D.includes(v)) UT16.wf.ad = v; },
+  wf16go: v => { const h = wf16H(), u = UT16.wf; if (!h.on || h.mt) return; if (!h.ok && h.bell) { toast('초인종이 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; }
+    const x = v ? wf16M(v) : null; if (v && !x) return; const nm = x ? x.n : '바로 회의', d = x ? x.d : parseInt(u.d, 10), hm = S.home;
+    q24('wf16go', `${nm} 회의 모드 켜기`, () => { if (h.mt || !h.on || S.home !== hm) return; h.mt = { id: x ? x.id : '', n: nm, at: simMin(), d }; wf16Apply(h);
+      f27Log(FT16.wf.log, `${nm} · 회의 모드 켬`, wf16Did(h), 'u'); undoToast(`회의 모드 · ${nm}`, () => { wf16Back(h); h.mt = null; FT16.wf.log.shift(); }); render(); }); },
+  wf16stop: () => { const h = wf16H(), mt = h.mt; if (!mt) return; wf16Back(h); h.mt = null; f27Log(FT16.wf.log, `${mt.n} 끝 · 기기 원래대로`, '', 'u');
+    undoToast(`${mt.n} 끝 · 원래대로`, () => { h.mt = mt; wf16Apply(h); FT16.wf.log.shift(); }); },
+  wf16add: () => { const h = wf16H(), u = UT16.wf, n = String(u.n || '').trim().replace(/\s+/g, ' '), s = ft16Hm(u.s), d = parseInt(u.ad, 10);
+    const bad = (m, f) => { u.nerr = m; u.nf = f; setTimeout(() => { const e = document.getElementById(f === 's' ? 'wf16s' : 'wf16n'); if (e) e.focus(); }, 60); };
+    h.M = h.M || []; if (n.length < 2) return bad('회의 이름을 두 글자 이상 적어 주세요', 'n'); if (n.length > 16) return bad('16글자 안으로 적어 주세요', 'n');
+    if (s == null) return bad('시작 시각을 15:30처럼 적어 주세요', 's');
+    const hit = h.M.find(x => s < x.s + x.d && x.s < s + d); if (hit) return bad(`‘${hit.n}’ 회의와 시간이 겹쳐요 (${hm24(hit.s)} ~ ${hm24(hit.s + hit.d)})`, 's');
+    if (h.M.length >= 8) return bad('오늘 회의는 8개까지예요. 하나를 빼고 더해 주세요', 'n');
+    const x = { id: 'm' + (++FT16.wf.nid), n, s, d }; h.M.push(x); u.n = ''; u.s = ''; u.nerr = ''; u.nf = '';
+    f27Log(FT16.wf.log, `회의 더함 · ${n}`, `${hm24(s)} · ${d}분`, 'u'); undoToast(`회의 더함 · ${hm24(s)} ${n}`, () => { h.M = h.M.filter(y => y !== x); FT16.wf.log.shift(); }); },
+  wf16del: v => { const x = wf16M(v); if (x) confirmBox(`‘${x.n}’ 회의를 뺄까요?`, '오늘 회의 목록에서 빠지고, 시작 전 알림도 오지 않아요.', '빼기', 'wf16delx', v); },
+  wf16delx: v => { const h = wf16H(), i = (h.M || []).findIndex(x => x.id === v), x = h.M[i]; if (!x) return; h.M.splice(i, 1); undoToast(`‘${x.n}’ 회의를 뺐어요`, () => { h.M.splice(i, 0, x); }); },
+  wf16bell: () => { const h = wf16H(); h.bell = !h.bell; say(`회의 중 초인종 소리 끄기 ${h.bell ? '켬' : '끔'}`); },
+  wf16robot: () => { const h = wf16H(); h.robot = !h.robot; say(`회의 중 로봇청소기 멈추기 ${h.robot ? '켬' : '끔'}`); },
+  wf16wash: () => { const h = wf16H(); h.wash = !h.wash; say(`회의 중 탈수 미루기 ${h.wash ? '켬' : '끔'}`); },
+  wf16light: () => { const h = wf16H(); h.light = !h.light; say(`회의 중 조명 밝게 ${h.light ? '켬' : '끔'}`); },
+  wf16send: () => { const h = wf16H(), hm = S.home; if (!h.on || h.sent) return; const fam = ft10Fam().filter(n => n !== h.who), M = (h.M || []).filter(x => x.s + x.d > simMin());
+    q24('wf16send', fam.length ? '가족에게 회의 시간 알리기' : '회의 시간 메모', () => { h.sent = true; f27Log(FT16.wf.log, fam.length ? `${fam.join(' · ')}에게 회의 시간을 알렸어요` : '회의 시간을 메모로 남겼어요', M.length ? M.map(x => hm24(x.s)).join(' · ') : '남은 회의 없음', 'u'); toast(fam.length ? '가족에게 알렸어요' : '메모로 남겼어요'); render();
+      if (fam.length) setTimeout(() => { if (!h.sent || !h.on) return; const w = fam.find(n => n !== ft16Me()) || fam[0]; f27Log(FT16.wf.log, `${w}: 회의 시간엔 조용히 할게요`, '가족 답', 'a'); ft10Noti('가족', `${w}: 회의 시간엔 조용히 할게요`, `${h.who} 회의 시간을 봤어요 · 눌러서 보기`, ['page', 'wfh']); if (S.home === hm) say(`${w}${__jo(w, '이(가)')} 답했어요`); save(); render(); }, 3500); }); },
+  wf16end: () => { const h = wf16H(); if (h.on) confirmBox(`${h.who} 오늘 근무를 끝낼까요?`, '회의 모드가 꺼지고 기기가 원래대로 돌아가요. 오늘 회의 목록은 남아 있어요.', '근무 끝', 'wf16endx'); },
+  wf16endx: () => { const o = FT16.wf, h = wf16H(); if (!h.on) return; const mt = h.mt, p = { who: h.who, room: h.room, from: h.from, sent: h.sent }; wf16Back(h); h.mt = null; h.on = false; h.sent = false;
+    f27Log(o.log, `${p.who} 근무 끝`, mt ? `${mt.n} · 기기 원래대로` : p.room, 'u');
+    undoToast(`${p.who} 근무 끝`, () => { Object.assign(h, p, { on: true }); if (mt) { h.mt = mt; wf16Apply(h); } o.log.shift(); }); },
+  wf16fix: () => { const o = FT16.wf, h = wf16H(); if (h.ok) return; q24('wf16fix', '초인종 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 초인종이 응답하지 않아요 · 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '초인종을 다시 연결했어요', '회의 중 소리를 끌 수 있어요', 'u'); toast('초인종을 다시 연결했어요'); render(); }); },
+  aiT16wf: () => aiAsk('다음 회의 언제야?'),
+  /* 모기 · 해충 대비 */
+  bg16room: v => { if (bg16Rooms().includes(v)) UT16.bg.room = v; },
+  bg16k: v => { if (BG16K.includes(v)) UT16.bg.k = v; },
+  bg16add: () => { const h = bg16H(), u = UT16.bg; if (!bg16Rooms().includes(u.room)) { toast('벌레를 본 방을 골라 주세요'); return; }
+    const x = { id: 'b' + (++FT16.bg.nid), room: u.room, k: u.k, at: f25Now() }; h.L = h.L || []; h.L.unshift(x); h.L.splice(30);
+    f27Log(FT16.bg.log, `${x.room}에서 ${x.k}${__jo(x.k, '을(를)')} 봤어요`, BG16T[x.k] ? BG16T[x.k].split(' · ')[0] : '', 'u');
+    undoToast(`${x.room} · ${x.k} 기록`, () => { h.L = h.L.filter(y => y !== x); FT16.bg.log.shift(); }); },
+  bg16del: v => { const h = bg16H(), i = (h.L || []).findIndex(x => x.id === v), x = h.L[i]; if (!x) return; h.L.splice(i, 1); undoToast(`${x.room} · ${x.k} 기록을 지웠어요`, () => { h.L.splice(i, 0, x); }); },
+  bg16s: v => { const h = bg16H(), [r, st] = String(v).split('|'); if (!bg16Rooms().includes(r) || !['ok', 'torn'].includes(st)) return; h.scr = h.scr || {}; const p = h.scr[r] || '';
+    if (p === st) return; h.scr[r] = st; f27Log(FT16.bg.log, `${r} 방충망 ${st === 'ok' ? '괜찮아요' : '찢어졌어요'}`, st === 'torn' ? '막기 전엔 밤에 창 닫기' : p === 'torn' ? '고쳤어요' : '', 'u');
+    undoToast(`${r} 방충망 · ${st === 'ok' ? '괜찮아요' : '찢어졌어요'}`, () => { if (p) h.scr[r] = p; else delete h.scr[r]; FT16.bg.log.shift(); }); },
+  bg16zap: () => { const h = bg16H(); if (!h.plug) return; if (!h.ok) { toast('퇴치기 플러그가 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; } const to = !h.zap;
+    q24('bg16zap', `모기 퇴치기 밤 예약 ${to ? '켜기' : '끄기'}`, () => { if (h.zap === to) return; h.zap = to; f27Log(FT16.bg.log, `모기 퇴치기 밤 예약 ${to ? '켬' : '끔'}`, to ? `${h.from} ~ ${h.to}` : '', 'u'); say(`퇴치기 밤 예약 ${to ? '켬' : '끔'}`); render(); }); },
+  bg16from: v => { const h = bg16H(); if (BG16F.includes(v)) { h.from = v; say(`퇴치기 ${v}에 켜요`); } },
+  bg16to: v => { const h = bg16H(); if (BG16E.includes(v)) { h.to = v; say(`퇴치기 ${v}에 꺼요`); } },
+  bg16close: () => { const h = bg16H(); h.close = !h.close; say(`소독 날 창문 닫기 알림 ${h.close ? '켬' : '끔'}`); },
+  bg16seed: () => { const o = FT16.bg, h = bg16H(); if (h.plug) return; Object.assign(h, { plug: true, ok: true, zap: true }); f27Log(o.log, '모기 퇴치기 플러그를 연결했어요', `${h.from} ~ ${h.to} 예약`, 'u');
+    undoToast('모기 퇴치기 플러그를 연결했어요', () => { Object.assign(h, { plug: false, zap: false }); o.log.shift(); }); },
+  bg16fix: () => { const o = FT16.bg, h = bg16H(); if (h.ok) return; q24('bg16fix', '모기 퇴치기 플러그 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 플러그가 응답하지 않아요 · 뽑았다 다시 꽂고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '모기 퇴치기 플러그를 다시 연결했어요', '밤 예약 그대로', 'u'); toast('퇴치기 플러그를 다시 연결했어요'); render(); }); },
+  aiT16bg: () => aiAsk('모기 어디서 나와?'),
+  /* 가족 쪽지 */
+  nt16to: v => { if (nt16To().includes(v)) UT16.nt.to = v; },
+  nt16pl: v => { if (nt16Pl().includes(v)) UT16.nt.pl = v; },
+  nt16w: v => { if (v === 'now' || v === 'home') UT16.nt.w = v; },
+  nt16f: v => { if (NT16F.includes(v)) UT16.nt.f = v; },
+  nt16add: () => { const h = nt16H(), u = UT16.nt, t = String(u.t || '').trim().replace(/\s+/g, ' '), me = ft16Me(), hm = S.home;
+    const bad = m => { u.err = m; setTimeout(() => { const e = document.getElementById('nt16t'); if (e) e.focus(); }, 60); };
+    h.N = h.N || []; if (!t) return bad('쪽지 내용을 적어 주세요'); if (t.length > 40) return bad('40글자 안으로 적어 주세요');
+    if (h.N.some(x => !x.done && x.txt === t && x.to === u.to)) return bad('같은 쪽지가 이미 붙어 있어요');
+    if (h.N.filter(x => !x.done).length >= 12) return bad('쪽지는 12개까지 붙일 수 있어요. 다 한 쪽지를 떼고 붙여 주세요');
+    const x = { id: 'n' + (++FT16.nt.nid), from: me, to: u.to, place: u.pl, txt: t, when: u.w, at: f25Now(), read: [], done: false, pend: !h.ok }; u.t = ''; u.err = '';
+    q24('nt16add', `${x.to === '나' ? '내게' : `${x.to}에게`} 쪽지 보내기`, () => { h.N.unshift(x); f27Log(FT16.nt.log, `${x.place}에 쪽지를 붙였어요`, `${x.to === '나' ? '나에게' : `${x.to}에게`}${x.when === 'home' ? ' · 집에 오면' : ''}`, 'u');
+      if (x.pend) toast('쪽지를 붙였어요 · 가족에게는 다시 보내야 전해져요'); else undoToast(`${x.place} 쪽지 · ${nt16Short(x.txt)}`, () => { h.N = h.N.filter(y => y !== x); FT16.nt.log.shift(); }); render();
+      if (x.to !== '나' && x.when === 'now' && !x.pend) setTimeout(() => { if (!h.N.includes(x) || x.read.length || x.pend) return; const w = x.to === '모두' ? (nt16Fam()[0] || '') : x.to; if (!w) return; x.read.push(w);
+        f27Log(FT16.nt.log, `${w}${__jo(w, '이(가)')} 쪽지를 읽었어요`, nt16Short(x.txt), 'a'); ft10Noti('가족', `${w}${__jo(w, '이(가)')} 쪽지를 읽었어요`, `${x.place} · “${nt16Short(x.txt)}” · 눌러서 보기`, ['page', 'note']); if (S.home === hm) say(`${w}${__jo(w, '이(가)')} 읽었어요`); save(); render(); }, 3500); }); },
+  nt16read: v => { const x = nt16N(v), me = ft16Me(); if (!x || (x.read || []).includes(me)) return; x.read = x.read || []; x.read.push(me); say('읽음으로 표시했어요'); },
+  nt16done: v => { const x = nt16N(v); if (!x || x.done) return; const r0 = (x.read || []).slice(); x.done = true; if (!(x.read || []).includes(ft16Me())) (x.read = x.read || []).push(ft16Me());
+    f27Log(FT16.nt.log, `다 했어요 · ${nt16Short(x.txt)}`, `${x.from} 쪽지`, 'u'); undoToast(`다 했어요 · ${nt16Short(x.txt)}`, () => { x.done = false; x.read = r0; FT16.nt.log.shift(); }); },
+  nt16undone: v => { const x = nt16N(v); if (!x || !x.done) return; x.done = false; say(`다시 붙였어요 · ${nt16Short(x.txt)}`); },
+  nt16del: v => { const x = nt16N(v); if (x) confirmBox(`‘${nt16Short(x.txt)}’ 쪽지를 뗄까요?`, '떼면 가족 화면에서도 사라져요.', '떼기', 'nt16delx', v); },
+  nt16delx: v => { const h = nt16H(), i = (h.N || []).findIndex(x => x.id === v), x = h.N[i]; if (!x) return; h.N.splice(i, 1); undoToast('쪽지를 뗐어요', () => { h.N.splice(i, 0, x); }); },
+  nt16fix: () => { const o = FT16.nt, h = nt16H(); if (h.ok) return; q24('nt16fix', '쪽지 다시 보내기', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 전하지 못했어요 · 잠시 뒤 다시 보내 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; const n = (h.N || []).filter(x => x.pend).length; (h.N || []).forEach(x => { x.pend = false; }); f27Log(o.log, '쪽지를 다시 보냈어요', n ? `${n}개 전함` : '', 'u'); toast(n ? `쪽지 ${n}개를 가족에게 전했어요` : '다시 연결했어요'); render(); }); },
+  aiT16nt: () => aiAsk('안 읽은 쪽지 있어?')
+});
+/* 10종16차: 화면 안 입력칸 → 화면 상태 */
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (k === 'wf16n') UT16.wf.n = e.target.value; else if (k === 'wf16s') UT16.wf.s = e.target.value; else if (k === 'nt16t') UT16.nt.t = e.target.value; });
+/* 10종16차: 20차 사용 패턴 · 맞춤 바로가기에 새 화면 */
+Object.assign(USEF, { wfh: ['재택근무 · 회의 중', 'wfT16', 'go10', 'wfh'], bug: ['모기 · 해충 대비', 'bgT16', 'go10', 'bug'], note: ['가족 쪽지', 'nnT16', 'go10', 'note'] });
+Object.assign(QAS.conv, { note: 3, wfh: 2 }); Object.assign(QAS.sleep, { bug: 2 });
+{ const q0 = qaPool; qaPool = function () { return Object.assign(q0(), { note: nt16Unread(nt16H()).length ? ['go10', 'note', 'nnT16', '가족 쪽지', nt16St()[0]] : null,
+      wfh: wf16H().on ? ['go10', 'wfh', 'wfT16', '재택근무', wf16St()[0]] : null }); }; }
+// 10종16차: 헤드리스 점검용 훅
+window.__ft16 = { FT16, UT16, key: FT16K, wf: () => wf16H(), bg: () => bg16H(), nt: () => nt16H() };
+/* ===================== 10종17차: 신규 기능 3종 — 집 안 방송(홈) · 생일 · 기념일 준비(자동화) · 덥다 춥다 · 온도 맞추기(공간) ===================== */
+// 10종17차: 아이콘 추가 — 스피커(집 안 방송) · 선물 상자(생일 · 기념일) · 온도계(온도 맞추기)
+Object.assign(I, { bcT17: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11', ptT17: 'M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C10 5 6 5 6 7.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z', tpT17: 'M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0zM12 9v7M17 6h3M17 10h3' });
+// 10종17차: 저장 키는 기능마다 따로 — house-t17-call · house-t17-party · house-t17-temp (입력 중인 글자 · 고른 항목은 저장하지 않아요)
+const FT17K = { bc: 'house-t17-call', pt: 'house-t17-party', tp: 'house-t17-temp' };
+const ft17Load = k => { try { const o = JSON.parse(localStorage.getItem(FT17K[k]) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } };
+const ft17Fam = () => { const f = ft10Fam(); return f.length ? f : [ft16Me()]; }; // 10종17차: 혼자 사는 집이면 '나'만
+const ft17Other = () => ft10Fam().filter(n => n !== ft16Me()); // 10종17차: 나 말고 답해 줄 가족
+
+/* ---------- 10종17차: 집 안 방송 — 자주 쓰는 말 · 직접 적기(글자 검사) · 받을 방 여러 개 · 회의 중인 방 빼기(16차 재택근무) · 방송(대기열 → 가족 답) · 다시 방송 · 가족 방송에 답하기 · 지우기(확인 · 되돌리기) · 자주 쓰는 말 넣기/빼기 · 방마다 스피커 · 스피커 응답 없음 오류 · 스피커 없는 집 빈 상태 ---------- */
+const BC17P = ['밥 먹자', '나갈 시간이야', '씻을 시간이야', '불 끄고 자자'];
+const BCH0 = () => ({ ok: true, spk: {}, skip: true, P: BC17P.slice(), B: [] });
+const BCT170 = () => ({ nid: 100, tr: 0,
+  H: { h1: Object.assign(BCH0(), { spk: { 거실: true, 침실: true, 주방: true }, P: BC17P.concat(['택배 왔어요']),
+      B: [{ id: 'c2', txt: '나갈 시간이야', rooms: ['침실'], from: '엄마', at: '오늘 08:10', ans: [] }, { id: 'c1', txt: '밥 먹자', rooms: ['거실', '침실'], from: '엄마', at: '오늘 07:40', ans: [['하윤', '곧 갈게요']] }] }), h2: BCH0() },
+  log: [['오늘 08:10', '방송 · 나갈 시간이야', '침실', 'u'], ['오늘 07:41', '하윤: 곧 갈게요', '밥 먹자 · 답', 'a']] });
+const bc17H = () => { const o = FT17.bc; if (!o.H[S.home]) o.H[S.home] = BCH0(); return o.H[S.home]; };
+const bc17Spk = h => S.rooms.filter(r => (h.spk || {})[r]);
+const bc17Skip = h => { const w = wf16H(); return h.skip && w.on && w.mt && w.room ? [w.room] : []; }; // 10종17차: 회의 중인 방은 방송에서 빼요(16차 재택근무와 연결)
+const bc17Ans = t => /밥|먹/.test(t) ? '곧 갈게요' : /자자|잘 시간|자요/.test(t) ? '네, 잘게요' : /나갈|출발/.test(t) ? '지금 나가요' : '알겠어요';
+const bc17St = () => { const h = bc17H(), n = bc17Spk(h).length, B = h.B || []; if (!n) return ['스피커 없음', '']; if (!h.ok) return ['스피커 응답 없음', 'warnc'];
+  const inn = B.filter(x => x.from !== ft16Me() && !(x.ans || []).some(a => a[0] === ft16Me())).length; if (inn) return [`가족 방송 ${inn}개`, 'warnc'];
+  return [B.length ? `오늘 방송 ${B.length}번` : `스피커 ${n}곳 준비됨`, 'okc']; };
+function callHtml() {
+  const o = FT17.bc, u = UT17.bc, h = bc17H(), [stT, stC] = bc17St(), SP = bc17Spk(h), SK = bc17Skip(h), B = h.B || [], me = ft16Me();
+  u.rooms = (u.rooms || []).filter(r => SP.includes(r));
+  if (u.pick && !(h.P || []).includes(u.pick)) u.pick = '';
+  const err = SP.length && !h.ok ? f28Err(['방송 스피커가 응답하지 않아요', o.tr ? '아직 응답이 없어요. 거실 스피커 전원과 Wi-Fi를 확인한 뒤 다시 연결해 주세요.' : '지금은 방송이 방에 들리지 않아요. 다시 연결해 주세요.', 'bc17fix', '', '다시 연결']) : '';
+  const spk = `<section class="crd fl" aria-label="방송 스피커"><div class="row"><b style="font-size:14px">${ic('bcT17', 16, 2)} 방송 스피커</b><span class="mut">${SP.length}/${S.rooms.length}</span></div>
+      ${S.rooms.map(r => qt6Sw(!!(h.spk || {})[r], 'bc17spk', r, `${r} 스피커`, (h.spk || {})[r] ? '방송을 받아요' : '방송을 받지 않아요')).join('')}
+      ${qt6Sw(h.skip, 'bc17skip', '', '회의 중인 방은 빼기', h.skip ? '재택근무 회의 중인 방에는 방송하지 않아요' : '회의 중이어도 방송해요')}</section>`;
+  const rec = `${ft9Rec(o.log, '집 안 방송')}${aiCtx('aiT17bc', null, 'AI로 집 안 방송 묻기')}`;
+  if (!SP.length) return `${err}${emptyBox('empty', '방송할 스피커가 없어요', '방마다 스마트 스피커를 연결하면 ‘밥 먹자’처럼 한 번에 여러 방으로 알릴 수 있어요.', 'bc17seed', '', '스피커 연결')}<div class="egrid"><div class="col">${spk}</div><div class="col">${rec}</div></div>`;
+  const ansN = B.reduce((s, x) => s + (x.ans || []).length, 0);
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="집 안 방송 요약"><div class="docn"><b class="hnum num">${SP.length}<small>곳</small></b><span>방송 스피커</span></div>
+    <div class="docn"><b class="hnum num">${B.length}<small>번</small></b><span>오늘 방송</span></div>
+    <div class="docn"><b class="hnum num">${ansN}<small>개</small></b><span>받은 답</span></div></section>`;
+  const sel = r => (u.rooms || []).includes(r), all = SP.filter(r => !SK.includes(r));
+  const send = `<section class="crd fl" aria-label="방송하기"><div class="ln27h"><b>${ic('bcT17', 16, 2)} 방송하기</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <div class="mut">고른 방의 스피커로 한 번에 알려요. 들은 가족은 ‘곧 갈게요’처럼 답할 수 있어요.</div>
+      <div class="mut">자주 쓰는 말</div>${radios('자주 쓰는 말', 'bc17p', h.P || [], u.pick).replace('class="seg"', 'class="seg bc17ps"') /* 10종17차: 좁은 화면 여러 줄 */}
+      <label class="mut" for="bc17t" style="margin-top:6px">직접 적기 (2~30글자)</label><input id="bc17t" class="inp" data-in="bc17t" data-enter="bc17go" value="${esc(u.t)}" maxlength="30" placeholder="예: 과일 깎아 놨어요" autocomplete="off"${u.err && u.ef === 't' ? ' aria-invalid="true" aria-describedby="bc17e"' : ''}>
+      <div class="mut" style="margin-top:6px">어느 방으로</div><div class="seg" role="group" aria-label="방송 받을 방"><button class="${all.length && all.every(sel) ? 'on' : ''}" data-a="bc17all" role="checkbox" aria-checked="${all.length > 0 && all.every(sel)}">모든 방</button>${SP.map(r => SK.includes(r) ? '' : `<button class="${sel(r) ? 'on' : ''}" data-a="bc17room" data-v="${esc(r)}" role="checkbox" aria-checked="${sel(r)}">${esc(r)}</button>`).join('')}</div>
+      ${SK.length ? `<div class="mut">${esc(SK.join(' · '))}${__jo(SK[SK.length - 1], '은(는)')} 회의 중이라 방송에서 빼요</div>` : ''}
+      ${u.err ? `<div class="mut bad-t" id="bc17e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="cta" data-a="bc17go"${u.err ? ' aria-describedby="bc17e"' : ''}>${ic('bcT17', 16, 2)} 방송하기</button>${String(u.t || '').trim().length >= 2 ? `<button class="pw sm" data-a="bc17keep">${ic('plus', 14, 2)} 자주 쓰는 말에 넣기</button>` : ''}</div></section>`;
+  const row = x => { const mine = x.from === me, my = (x.ans || []).some(a => a[0] === me);
+    return `<li class="fr22it"><div class="row"><span class="fr22n"><b>“${esc(x.txt)}”</b> <span class="mut">${esc(x.from)} → ${esc((x.rooms || []).join(' · '))} · ${esc(x.at)}</span></span><span class="hchip ${(x.ans || []).length ? 'okc' : x.pend ? 'warnc' : ''}">${x.pend ? '보내는 중' : (x.ans || []).length ? `답 ${(x.ans || []).length}` : mine ? '답 기다림' : '가족 방송'}</span></div>
+      ${(x.ans || []).length ? `<div class="mut">${(x.ans || []).map(a => `${esc(a[0])}: ${esc(a[1])}`).join(' · ')}</div>` : ''}
+      <div class="fr22b">${!mine && !my ? `<button class="pw sm" data-a="bc17ans" data-v="${x.id}" aria-label="${esc(x.from)} 방송에 곧 갈게요 답하기">${ic('chat', 14, 2)} 곧 갈게요</button>` : ''}${mine ? `<button class="pw sm" data-a="bc17again" data-v="${x.id}" aria-label="${esc(x.txt)} 다시 방송">${ic('bcT17', 14, 2)} 다시 방송</button>` : ''}<button class="pw sm" data-a="bc17del" data-v="${x.id}" aria-label="${esc(x.txt)} 방송 기록 지우기">${ic('trash', 14, 2)} 지우기</button></div></li>`; };
+  const list = `<section class="crd fl" aria-label="오늘 방송"><div class="row"><b style="font-size:14px">${ic('clock', 16, 2)} 오늘 방송</b><span class="mut">${B.length}번</span></div>
+      ${B.length ? `<ul class="fr22l" aria-label="오늘 방송 목록">${B.slice(0, 8).map(row).join('')}</ul>` : '<div class="mut" style="margin-top:8px">오늘은 아직 방송하지 않았어요.</div>'}</section>`;
+  const pre = `<section class="crd fl" aria-label="자주 쓰는 말 관리"><div class="row"><b style="font-size:14px">${ic('chat', 16, 2)} 자주 쓰는 말</b><span class="mut">${(h.P || []).length}/8</span></div>
+      ${(h.P || []).length ? `<ul class="fr22l" aria-label="자주 쓰는 말 목록">${h.P.map(p => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(p)}</b></span><button class="pw sm" data-a="bc17pdel" data-v="${esc(p)}" aria-label="${esc(p)} 자주 쓰는 말에서 빼기">${ic('trash', 14, 2)} 빼기</button></div></li>`).join('')}</ul>` : '<div class="mut" style="margin-top:8px">자주 쓰는 말이 없어요. 직접 적은 말을 넣어 두세요.</div>'}</section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${send}${list}</div><div class="col">${pre}${spk}${rec}</div></div>`;
+}
+const callEntry = () => { const [t] = bc17St();
+  return `<button class="crd entry" data-a="go10" data-v="call"><span class="av hub-av">${ic('bcT17', 18)}</span><span style="min-width:0;flex:1"><b>집 안 방송 · ${esc(t)}</b><span class="mut">‘밥 먹자’ 한 번에 여러 방으로 · 가족 답 받기 · 회의 중인 방 빼기</span></span>${ic('back', 16, 2)}</button>`; };
+function callWg() {
+  const [t, c] = bc17St(), h = bc17H(), x = (h.B || [])[0];
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('bcT17', 16, 2)} ${esc(t)}</div><div class="mut">${x ? `최근 “${esc(x.txt)}”${(x.ans || []).length ? ` · ${esc(x.ans[0][0])}: ${esc(x.ans[0][1])}` : ''}` : '밥 먹을 때 · 나갈 때 한 번에 불러요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="call">자세히</button></div>`;
+}
+
+/* ---------- 10종17차: 생일 · 기념일 준비 — 기념일 목록(D-day) · 더하기(누구 · 종류 · 날짜 검사 · 중복 · 12개까지) · 빼기(확인 · 되돌리기) · 준비 시작 · 준비 체크 · 깜짝 장면(조명 · 노래 · 커튼) · 주인공 몰래 · 집에 오면 켜기(대기열) · 미리 보기(되돌리기) · 가족과 나누기(대기열 → 답) · 준비 끝(확인 · 되돌리기) · 장면 기기 응답 없음 오류 · 기념일 없음 빈 상태 ---------- */
+const PT17K = ['생일', '결혼기념일', '기념일'];
+const PT17C = [['cake', '케이크 자리 · 냉장고 한 칸 비우기'], ['deco', '풍선 · 장식 준비'], ['gift', '선물 준비'], ['song', '축하 노래 고르기']];
+const PTH0 = () => ({ ok: true, D: [], plan: null });
+const PTT170 = () => ({ nid: 110, tr: 0,
+  H: { h1: Object.assign(PTH0(), { D: [{ id: 'a1', who: '아빠', k: '생일', md: '10-12' }, { id: 'a2', who: '하윤', k: '생일', md: '03-21' }, { id: 'a3', who: '우리 가족', k: '결혼기념일', md: '11-02' }],
+      plan: { id: 'a1', surp: true, armed: false, ran: false, shared: false, lt: true, mu: true, cu: true, chk: { cake: false, deco: true, gift: false, song: false } } }), h2: PTH0() },
+  log: [['어제 21:30', '아빠 생일 준비 시작', '주인공 몰래', 'u']] });
+const pt17H = () => { const o = FT17.pt; if (!o.H[S.home]) o.H[S.home] = PTH0(); return o.H[S.home]; };
+const pt17Who = () => ft17Fam().concat(['우리 가족']);
+const pt17Nm = x => x.k === '생일' ? `${x.who} 생일` : x.who === '우리 가족' ? x.k : `${x.who} ${x.k}`;
+const pt17Dd = md => { const [m, d] = String(md).split('-').map(Number), y = TODAY16.getFullYear(); let t = new Date(y, m - 1, d); if (t < TODAY16) t = new Date(y + 1, m - 1, d); return Math.round((t - TODAY16) / 864e5); };
+const pt17DdT = n => n === 0 ? '오늘' : `D-${n}`;
+const pt17Md = md => { const [m, d] = String(md).split('-').map(Number); return `${m}월 ${d}일`; };
+const pt17Sort = h => (h.D || []).slice().sort((a, b) => pt17Dd(a.md) - pt17Dd(b.md));
+const pt17Cur = h => h.plan ? (h.D || []).find(x => x.id === h.plan.id) || null : null;
+const pt17Done = p => PT17C.filter(([k]) => (p.chk || {})[k]).length;
+const pt17Lights = () => { const L = S.dev.filter(d => d.k === 'light' && !d.lost); const a = L.filter(d => d.room === '거실'); return a.length ? a : L; };
+const pt17Fire = p => { p.prev = []; if (p.lt) pt17Lights().forEach(d => { p.prev.push([d.id, d.on, d.v]); d.on = true; d.v = 100; }); p.home = S.home; };
+const pt17Back = p => { if (p.home !== S.home) return; (p.prev || []).forEach(([id, on, v]) => { const d = S.dev.find(y => y.id === id); if (d) { d.on = on; d.v = v; } }); p.prev = []; };
+const pt17Sc = p => [p.lt && '조명 어둡게 → 들어오면 환하게', p.mu && '축하 노래', p.cu && '거실 커튼 닫기'].filter(Boolean).join(' · ');
+const pt17St = () => { const h = pt17H(), x = pt17Cur(h), nx = pt17Sort(h)[0]; if (!h.ok) return ['장면 기기 응답 없음', 'warnc'];
+  if (x) { const p = h.plan; return [p.ran ? `${pt17Nm(x)} · 축하 장면 켬` : p.armed ? `${pt17Nm(x)} · 깜짝 장면 대기` : `${pt17Nm(x)} 준비 ${pt17Done(p)}/4`, p.armed || p.ran ? 'okc' : '']; }
+  return nx ? [`${pt17Nm(nx)} ${pt17DdT(pt17Dd(nx.md))}`, pt17Dd(nx.md) <= 7 ? 'warnc' : ''] : ['적어 둔 기념일 없음', '']; };
+function partyHtml() {
+  const o = FT17.pt, u = UT17.pt, h = pt17H(), [stT, stC] = pt17St(), D = pt17Sort(h), cur = pt17Cur(h), p = h.plan, W = pt17Who();
+  if (!W.includes(u.who)) u.who = W[0];
+  const err = !h.ok ? f28Err(['깜짝 장면 기기가 응답하지 않아요', o.tr ? '아직 응답이 없어요. 거실 조명 · 스피커 전원을 확인한 뒤 다시 연결해 주세요.' : '집에 왔을 때 조명 · 노래가 켜지지 않을 수 있어요. 다시 연결해 주세요.', 'pt17fix', '', '다시 연결']) : '';
+  const add = `<section class="crd fl" aria-label="기념일 더하기"><div class="row"><b style="font-size:14px">${ic('plus', 16, 2)} 기념일 더하기</b><span class="mut">${(h.D || []).length}/12</span></div>
+      <div class="mut">누구</div>${radios('기념일 주인공', 'pt17who', W, u.who)}
+      <div class="mut">무슨 날</div>${radios('기념일 종류', 'pt17k', PT17K, u.k)}
+      <label class="mut" for="pt17d" style="margin-top:6px">날짜 (월-일, 예: 05-08)</label><input id="pt17d" class="inp num" inputmode="numeric" data-in="pt17d" data-enter="pt17add" value="${esc(u.d)}" maxlength="5" placeholder="05-08" autocomplete="off"${u.err ? ' aria-invalid="true" aria-describedby="pt17e"' : ''}>
+      ${u.err ? `<div class="mut bad-t" id="pt17e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="pw sm" data-a="pt17add">${ic('plus', 14, 2)} 기념일 더하기</button></div></section>`;
+  const rec = `${ft9Rec(o.log, '생일 · 기념일 준비')}${aiCtx('aiT17pt', null, 'AI로 기념일 준비 묻기')}`;
+  if (!D.length) return `${err}${emptyBox('empty', '아직 적어 둔 기념일이 없어요', '가족 생일이나 기념일을 적어 두면 며칠 전에 알려 드리고, 주인공이 집에 오는 순간 조명 · 노래로 깜짝 축하를 준비해 드려요.', '', '', '')}<div class="egrid"><div class="col">${add}</div><div class="col">${rec}</div></div>`;
+  const nx = D[0], nd = pt17Dd(nx.md);
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="기념일 요약"><div class="docn"><b class="hnum">${esc(pt17Nm(nx))}</b><span>다음 기념일</span></div>
+    <div class="docn ${nd <= 7 ? 'warnc-t' : ''}"><b class="hnum num">${pt17DdT(nd)}</b><span>${esc(pt17Md(nx.md))}</span></div>
+    <div class="docn"><b class="hnum num">${cur ? pt17Done(p) : 0}<small>/4</small></b><span>${cur ? '준비한 것' : '준비 전'}</span></div></section>`;
+  const list = `<section class="crd fl" aria-label="가족 기념일"><div class="ln27h"><b>${ic('ptT17', 16, 2)} 가족 기념일</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <ul class="fr22l" aria-label="가족 기념일 목록">${D.map(x => { const n = pt17Dd(x.md), on = cur && cur.id === x.id;
+        return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(pt17Nm(x))}</b> <span class="mut">${esc(pt17Md(x.md))}</span></span><span class="hchip ${on ? 'okc' : n <= 7 ? 'warnc' : ''}">${on ? '준비 중' : pt17DdT(n)}</span></div>
+        <div class="fr22b">${on ? '' : `<button class="pw sm" data-a="pt17plan" data-v="${x.id}" aria-label="${esc(pt17Nm(x))} 준비 시작">${ic('ptT17', 14, 2)} 준비 시작</button>`}<button class="pw sm" data-a="pt17del" data-v="${x.id}" aria-label="${esc(pt17Nm(x))} 빼기">${ic('trash', 14, 2)} 빼기</button></div></li>`; }).join('')}</ul></section>`;
+  let plan = `<section class="crd fl" aria-label="준비하기"><div class="row"><b style="font-size:14px">${ic('ptT17', 16, 2)} 준비하기</b><span class="hchip">준비 전</span></div><div class="mut">기념일에서 ‘준비 시작’을 누르면 준비할 것과 깜짝 장면을 챙겨 드려요.</div></section>`;
+  if (cur) { const hero = W.slice(0, -1).includes(cur.who) && cur.who !== ft16Me(), fam = ft17Other().filter(n => n !== cur.who);
+    plan = `<section class="crd fl" aria-label="${esc(pt17Nm(cur))} 준비"><div class="ln27h"><b>${ic('ptT17', 16, 2)} ${esc(pt17Nm(cur))} 준비</b><span class="hchip ${p.armed || p.ran ? 'okc' : ''}">${p.ran ? '축하 장면 켬' : p.armed ? '깜짝 장면 대기' : pt17DdT(pt17Dd(cur.md))}</span></div>
+      ${p.ran ? `<div class="mut ok-t" role="status">깜짝 장면을 켰어요 · 축하해요!</div>` : p.armed ? `<div class="mut ok-t" role="status">${hero ? `${esc(cur.who)}${__jo(cur.who, '이(가)')} 현관에 들어오면` : '현관 문이 열리면'} ${esc(pt17Sc(p) || '알림만')} 순서로 켜요</div>` : ''}
+      <div class="mut">준비할 것</div>${PT17C.map(([k, t]) => qt6Sw(!!(p.chk || {})[k], 'pt17chk', k, t, (p.chk || {})[k] ? '다 했어요' : '아직이에요')).join('')}
+      <div class="mut" style="margin-top:6px">깜짝 장면</div>${qt6Sw(p.lt, 'pt17sc', 'lt', '조명', p.lt ? '미리 어둡게 두었다가 들어오면 환하게' : '그대로 둬요')}${qt6Sw(p.mu, 'pt17sc', 'mu', '축하 노래', p.mu ? '거실 스피커로 생일 노래를 틀어요' : '틀지 않아요')}${qt6Sw(p.cu, 'pt17sc', 'cu', '거실 커튼', p.cu ? '저녁 전에 닫아 둬요' : '그대로 둬요')}
+      ${hero ? qt6Sw(p.surp, 'pt17surp', '', '주인공 몰래 준비', p.surp ? `${esc(cur.who)} 휴대폰엔 준비 알림이 가지 않아요` : `${esc(cur.who)}도 준비 알림을 받아요`) : ''}
+      <div class="fr22b"><button class="cta" data-a="pt17arm">${ic(p.armed ? 'check' : 'ptT17', 16, 2)} ${p.armed ? '깜짝 장면 대기 풀기' : '집에 오면 깜짝 장면 켜기'}</button><button class="pw sm" data-a="pt17run">${ic('bulb', 14, 2)} 지금 미리 보기</button></div>
+      <div class="fr22b">${p.shared ? `<span class="mut ok-t">${fam.length ? `${esc(fam.join(' · '))}에게 나눴어요` : '메모로 남겼어요'}</span>` : `<button class="pw sm" data-a="pt17share">${ic('chat', 14, 2)} ${fam.length ? '가족과 준비 나누기' : '준비 메모 남기기'}</button>`}<button class="pw sm" data-a="pt17end">${ic('check', 14, 2)} 준비 끝내기</button></div></section>`; }
+  return `${err}${head}<div class="egrid"><div class="col">${plan}${list}</div><div class="col">${add}${rec}</div></div>`;
+}
+const partyEntry = () => { const [t] = pt17St();
+  return `<button class="crd entry" data-a="go10" data-v="party"><span class="av hub-av">${ic('ptT17', 18)}</span><span style="min-width:0;flex:1"><b>생일 · 기념일 준비 · ${esc(t)}</b><span class="mut">가족 기념일 D-day · 준비 체크 · 집에 오면 깜짝 장면</span></span>${ic('back', 16, 2)}</button>`; };
+function partyWg() {
+  const [t, c] = pt17St(), h = pt17H(), nx = pt17Sort(h)[0];
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('ptT17', 16, 2)} ${esc(t)}</div><div class="mut">${nx ? `${esc(pt17Md(nx.md))} · ${h.plan ? `준비 ${pt17Done(h.plan)}/4` : '준비 전'}` : '가족 생일을 적어 두세요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="party">자세히</button></div>`;
+}
+
+/* ---------- 10종17차: 덥다 춥다 · 온도 맞추기 — 방 고르기(에어컨 · 난방기 있는 방) · 가족마다 더워요/좋아요/추워요 · 맞춘 온도 제안 · 1도씩 조절(18~28 검사) · 맞추기(대기열 · 되돌리기 → 가족 답) · 사람마다 보완 방법 · 표시 지우기(되돌리기) · 맞춘 기록 · 에어컨 응답 없음 오류 · 기기 없는 집 빈 상태 ---------- */
+const TP17V = ['hot', 'ok', 'cold'], TP17T = { hot: '더워요', ok: '좋아요', cold: '추워요' };
+const TPH0 = () => ({ ok: true, room: '', V: {}, L: [] });
+const TPT170 = () => ({ nid: 120, tr: 0,
+  H: { h1: Object.assign(TPH0(), { room: '거실', V: { 아빠: 'hot', 하윤: 'hot', 엄마: 'cold' }, L: [{ id: 't1', at: '어제 21:10', room: '거실', from: 25, to: 24, why: '더워요 2 · 추워요 0' }] }), h2: TPH0() },
+  log: [['오늘 19:20', '엄마: 추워요', '거실', 'u'], ['오늘 19:05', '아빠 · 하윤: 더워요', '거실', 'a']] });
+const tp17H = () => { const o = FT17.tp; if (!o.H[S.home]) o.H[S.home] = TPH0(); return o.H[S.home]; };
+const tp17Dev = r => S.dev.find(d => ['ac', 'heat'].includes(d.k) && d.room === r && !d.lost);
+const tp17Rooms = () => S.rooms.filter(r => tp17Dev(r));
+const tp17Fix = h => { const R = tp17Rooms(); if (!R.includes(h.room)) h.room = R[0] || ''; return h.room ? tp17Dev(h.room) : null; };
+const tp17Cur = d => typeof d.v === 'number' ? d.v : (parseInt(d.v, 10) || 24);
+const tp17Cnt = h => { const c = { hot: 0, ok: 0, cold: 0 }; ft17Fam().forEach(w => { const v = (h.V || {})[w]; if (v in c) c[v]++; }); return c; };
+const tp17Sug = (h, d) => { const c = tp17Cnt(h); return Math.max(18, Math.min(28, tp17Cur(d) + Math.max(-2, Math.min(2, c.cold - c.hot)))); }; // 10종17차: 추운 사람이 많으면 올리고 더운 사람이 많으면 내려요(한 번에 2도까지)
+const tp17St = () => { const h = tp17H(), d = tp17Fix(h); if (!d) return ['에어컨 · 난방기 없음', '']; if (!h.ok) return [`${d.n} 응답 없음`, 'warnc'];
+  const c = tp17Cnt(h); if (!c.hot && !c.cold) return [`${h.room} ${tp17Cur(d)}°C · 모두 좋아요`, 'okc']; return [`더워요 ${c.hot} · 추워요 ${c.cold}`, c.hot && c.cold ? 'warnc' : '']; };
+const tp17Tip = (v, mix) => v === 'hot' ? (mix ? '선풍기를 이쪽으로 · 얇은 옷 · 에어컨 바람 쪽 자리' : '얇은 옷 · 선풍기 같이 쓰기') : v === 'cold' ? (mix ? '담요 · 바람이 바로 닿지 않는 자리 · 따뜻한 차' : '양말 · 담요 챙기기') : '지금 그대로 좋아요';
+function tempHtml() {
+  const o = FT17.tp, u = UT17.tp, h = tp17H(), d = tp17Fix(h), [stT, stC] = tp17St(), R = tp17Rooms(), F = ft17Fam();
+  const rec = `${ft9Rec(o.log, '온도 맞추기')}${aiCtx('aiT17tp', null, 'AI로 온도 맞추기 묻기')}`;
+  if (!d) return `${emptyBox('empty', '온도를 맞출 에어컨 · 난방기가 없어요', '에어컨이나 난방기를 연결하면 가족이 누른 더워요 · 추워요를 모아 모두에게 맞는 온도를 제안해 드려요.', 'go10', 'devices', '기기 관리로')}<div class="egrid"><div class="col">${rec}</div></div>`;
+  const cur = tp17Cur(d), sug = tp17Sug(h, d), c = tp17Cnt(h), mix = c.hot > 0 && c.cold > 0;
+  if (u.room !== h.room || u.t == null) { u.room = h.room; u.t = sug; }
+  const err = !h.ok ? f28Err([`${d.n}${__jo(d.n, '이(가)')} 응답하지 않아요`, o.tr ? '아직 응답이 없어요. 실내기 전원과 Wi-Fi 표시등을 확인한 뒤 다시 연결해 주세요.' : '지금은 온도를 바꿀 수 없어요. 다시 연결해 주세요.', 'tp17fix', '', '다시 연결']) : '';
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="온도 맞추기 요약"><div class="docn"><b class="hnum num">${cur}<small>°C</small></b><span>${esc(d.n)} 지금</span></div>
+    <div class="docn ${mix ? 'warnc-t' : ''}"><b class="hnum num">${c.hot}<small>·</small>${c.cold}</b><span>더워요 · 추워요</span></div>
+    <div class="docn"><b class="hnum num">${sug}<small>°C</small></b><span>맞춘 온도 제안</span></div></section>`;
+  const vote = `<section class="crd fl" aria-label="지금 어때요"><div class="ln27h"><b>${ic('tpT17', 16, 2)} 지금 어때요?</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      ${R.length > 1 ? `<div class="mut">어느 방</div>${radios('온도 맞출 방', 'tp17room', R, h.room)}` : ''}
+      <div class="mut">${esc(h.room)}에 있는 가족이 각자 눌러 주세요. 모인 대로 모두에게 맞는 온도를 찾아 드려요.</div>
+      ${F.map(w => `<div class="mut" style="margin-top:6px">${esc(w)}${(h.V || {})[w] ? '' : ' · 아직 안 눌렀어요'}</div>${radios(`${w} 지금 느낌`, 'tp17v', TP17V.map(v => `${w}|${v}`), `${w}|${(h.V || {})[w] || ''}`, x => TP17T[x.split('|')[1]])}`).join('')}
+      <div class="fr22b">${Object.keys(h.V || {}).length ? `<button class="pw sm" data-a="tp17clr">${ic('trash', 14, 2)} 누른 것 모두 지우기</button>` : ''}</div></section>`;
+  const same = u.t === cur;
+  const set = `<section class="crd fl" aria-label="온도 제안"><div class="row"><b style="font-size:14px">${ic('tpT17', 16, 2)} 이렇게 맞춰 볼까요?</b><span class="mut">${esc(d.n)} · ${esc(d.m || (d.k === 'heat' ? '난방' : '냉방'))}</span></div>
+      <div class="mut">${!c.hot && !c.cold ? '모두 좋다고 했어요. 지금 온도를 그대로 둬요.' : mix ? `더운 사람과 추운 사람이 같이 있어요. ${sug}°C로 맞추고 각자 아래 방법으로 보완해요.` : c.cold > c.hot ? `추운 사람이 많아요. ${sug - cur}도 올려요.` : `더운 사람이 많아요. ${cur - sug}도 내려요.`}</div>
+      <div class="row" style="margin-top:8px;gap:8px;justify-content:flex-start"><button class="pw sm" data-a="tp17adj" data-v="-1" aria-label="1도 내리기">−1°C</button><b class="hnum num" role="status" aria-live="polite" aria-label="맞출 온도 ${u.t}도">${u.t}°C</b><button class="pw sm" data-a="tp17adj" data-v="1" aria-label="1도 올리기">+1°C</button></div>
+      ${u.err ? `<div class="mut bad-t" id="tp17e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b">${same ? `<span class="mut ok-t">지금 ${cur}°C 그대로예요</span>` : `<button class="cta" data-a="tp17set"${u.err ? ' aria-describedby="tp17e"' : ''}>${ic('check', 16, 2)} ${u.t}°C로 맞추기</button>`}</div></section>`;
+  const tip = `<section class="crd fl" aria-label="사람마다 보완"><div class="row"><b style="font-size:14px">${ic('chat', 16, 2)} 사람마다 보완</b></div>
+      ${Object.keys(h.V || {}).filter(w => F.includes(w)).length ? `<ul class="fr22l" aria-label="사람마다 보완 방법">${F.filter(w => (h.V || {})[w]).map(w => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(w)}</b> <span class="mut">${TP17T[h.V[w]]}</span></span></div><div class="mut">${tp17Tip(h.V[w], mix)}</div></li>`).join('')}</ul>` : '<div class="mut" style="margin-top:8px">아직 누른 사람이 없어요. 누르면 사람마다 보완 방법을 알려 드려요.</div>'}</section>`;
+  const L = h.L || [];
+  const hist = `<section class="crd fl" aria-label="맞춘 기록"><div class="row"><b style="font-size:14px">${ic('clock', 16, 2)} 맞춘 기록</b><span class="mut">${L.length}번</span></div>
+      ${L.length ? `<ul class="fr22l" aria-label="온도 맞춘 기록">${L.slice(0, 5).map(x => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.room)} <span class="num">${x.from}</span> → <span class="num">${x.to}</span>°C</b> <span class="mut">${esc(x.at)}</span></span></div><div class="mut">${esc(x.why)}</div></li>`).join('')}</ul>` : '<div class="mut" style="margin-top:8px">아직 맞춘 적이 없어요.</div>'}</section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${vote}${set}</div><div class="col">${tip}${hist}${rec}</div></div>`;
+}
+const tempEntry = () => { const [t] = tp17St();
+  return `<button class="crd entry" data-a="go10" data-v="temp"><span class="av hub-av">${ic('tpT17', 18)}</span><span style="min-width:0;flex:1"><b>덥다 춥다 · 온도 맞추기 · ${esc(t)}</b><span class="mut">가족마다 더워요 · 추워요 → 모두에게 맞는 온도 · 사람마다 보완</span></span>${ic('back', 16, 2)}</button>`; };
+function tempWg() {
+  const [t, c] = tp17St(), h = tp17H(), d = tp17Fix(h);
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('tpT17', 16, 2)} ${esc(t)}</div><div class="mut">${d ? `${esc(d.n)} <span class="num">${tp17Cur(d)}</span>°C · 제안 <span class="num">${tp17Sug(h, d)}</span>°C` : '에어컨 · 난방기를 연결해 주세요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="temp">자세히</button></div>`;
+}
+
+/* ---------- 10종17차: 상태 · 저장 · 불러오기 ---------- */
+const FT17 = { bc: BCT170(), pt: PTT170(), tp: TPT170() };
+const UT17 = { bc: { pick: '', t: '', rooms: [], err: '', ef: '' }, pt: { who: '', k: '생일', d: '', err: '' }, tp: { room: '', t: null, err: '' } }; // 화면 상태(저장 안 함)
+const ft17New = {};
+{ const a = ft17Load('bc'), b = ft17Load('pt'), c = ft17Load('tp');
+  ft17New.bc = !a; ft17New.pt = !b; ft17New.tp = !c;
+  if (a && a.H && typeof a.H === 'object' && Array.isArray(a.log)) FT17.bc = Object.assign(BCT170(), a);
+  if (b && b.H && typeof b.H === 'object' && Array.isArray(b.log)) FT17.pt = Object.assign(PTT170(), b);
+  if (c && c.H && typeof c.H === 'object' && Array.isArray(c.log)) FT17.tp = Object.assign(TPT170(), c); }
+const ft17Save = () => { try { localStorage.setItem(FT17K.bc, JSON.stringify(FT17.bc)); localStorage.setItem(FT17K.pt, JSON.stringify(FT17.pt)); localStorage.setItem(FT17K.tp, JSON.stringify(FT17.tp)); } catch (e) {} };
+{ const s0 = save; save = function () { s0(); if (!noSave) ft17Save(); }; } // 10종17차: 앱 저장과 같은 때에 따로 저장
+/* 10종17차: 처음 열면 하윤 답 · 아빠 생일 D-5 · 거실 온도 의견을 알림 센터에 (딥링크) */
+if (S.home === 'h1' && ft17New.bc) S.noti.unshift({ id: ++nid, k: '가족', t: '하윤: 곧 갈게요', d: '“밥 먹자” 방송에 답했어요 · 눌러서 보기', w: '오늘 07:41', go: ['page', 'call'], r: false });
+if (S.home === 'h1' && ft17New.pt) S.noti.unshift({ id: ++nid, k: '자동화', t: '아빠 생일 D-5 · 준비 1/4', d: '케이크 자리 · 선물이 아직이에요 · 주인공 몰래 준비 중 · 눌러서 보기', w: '오늘 09:00', go: ['page', 'party'], r: false });
+if (S.home === 'h1' && ft17New.tp) S.noti.unshift({ id: ++nid, k: '가족', t: '거실 · 더워요 2 · 추워요 1', d: '엄마는 춥고 아빠 · 하윤은 더워요 · 맞춘 온도 보기', w: '오늘 19:20', go: ['page', 'temp'], r: false });
+Object.assign(sub22, { call: () => bc17St()[0], party: () => pt17St()[0], temp: () => tp17St()[0] });
+Object.assign(WGO, { call: ['go10', 'call', '자세히'], party: ['go10', 'party', '자세히'], temp: ['go10', 'temp', '자세히'] });
+
+/* ---------- 10종17차: AI 홈 비서 — 집 안 방송 · 생일 · 기념일 · 온도 맞추기 목업 답변 ---------- */
+{ const a0 = ai22; ai22 = function (q) {
+  if (/방송|가족 (다 )?불러|다 불러|가족 부르|스피커로 알려/.test(q)) {
+    const h = bc17H(), SP = bc17Spk(h), x = (h.B || [])[0];
+    return { text: !SP.length ? '방송할 스피커가 없어요. 집 안 방송에서 방마다 스피커를 연결하면 ‘밥 먹자’처럼 한 번에 여러 방으로 알릴 수 있어요.' : `${bc17St()[0]}.\n• 방송 스피커: ${SP.join(', ')}\n• ${x ? `최근 방송 “${x.txt}” · ${(x.ans || []).length ? x.ans.map(a => `${a[0]}: ${a[1]}`).join(', ') : '아직 답이 없어요'}` : '오늘은 아직 방송하지 않았어요'}${bc17Skip(h).length ? `\n• ${bc17Skip(h).join(', ')}${__jo(bc17Skip(h)[0], '은(는)')} 회의 중이라 빼요` : ''}${h.ok ? '' : '\n• 스피커가 응답하지 않아요'}`,
+      src: [{ t: '홈 › 집 안 방송', a: 'go10', v: 'call' }], chips: ['다음 기념일 언제야?', '누가 더워해?'] };
+  }
+  if (/생일|기념일|깜짝 파티|깜짝 장면|축하 준비/.test(q)) {
+    const h = pt17H(), D = pt17Sort(h), cur = pt17Cur(h);
+    return { text: !D.length ? '적어 둔 기념일이 없어요. 생일 · 기념일 준비에서 가족 생일을 더해 두면 며칠 전에 알려 드려요.' : `${pt17St()[0]}.\n• ${D.slice(0, 3).map(x => `${pt17Nm(x)} ${pt17Md(x.md)} (${pt17DdT(pt17Dd(x.md))})`).join('\n• ')}${cur ? `\n• 준비 ${pt17Done(h.plan)}/4 · 남은 것: ${PT17C.filter(([k]) => !(h.plan.chk || {})[k]).map(z => z[1]).join(', ') || '없어요'}` : ''}`,
+      src: [{ t: '자동화 › 생일 · 기념일 준비', a: 'go10', v: 'party' }], chips: ['가족 다 불러 줘', '누가 더워해?'] };
+  }
+  if (/덥다 춥다|더워해|추워해|더워요|추워요|온도 맞추|몇 도가 좋|온도 다툼/.test(q)) {
+    const h = tp17H(), d = tp17Fix(h), c = tp17Cnt(h);
+    return { text: !d ? '온도를 맞출 에어컨 · 난방기가 없어요. 기기를 연결하면 가족 의견을 모아 온도를 제안해 드려요.' : `${h.room} ${d.n} 지금 ${tp17Cur(d)}°C예요.\n• 더워요 ${c.hot} · 좋아요 ${c.ok} · 추워요 ${c.cold}\n• 제안: ${tp17Sug(h, d)}°C${c.hot && c.cold ? '\n• 더운 사람은 선풍기 · 추운 사람은 담요로 보완해요' : ''}`,
+      src: [{ t: '공간 › 덥다 춥다 · 온도 맞추기', a: 'go10', v: 'temp' }], chips: ['가족 다 불러 줘', '다음 기념일 언제야?'] };
+  }
+  return a0(q); }; }
+
+/* ---------- 10종17차: 실시간 이벤트 — 가족 방송 · 스피커 응답 없음 · 주인공 귀가 · 장면 기기 응답 없음 · 가족 온도 의견 · 에어컨 응답 없음 (데모 제어판 버튼과 __rt.emit) ---------- */
+Object.assign(RTEV, { bc17: ['가족 방송', 'bcT17'], bc17x: ['스피커 응답 없음', 'bcT17'], pt17: ['주인공 귀가', 'ptT17'], pt17x: ['장면 기기 응답 없음', 'ptT17'], tp17: ['가족 온도 의견', 'tpT17'], tp17x: ['에어컨 응답 없음', 'tpT17'] });
+{ const m0 = rtMake; rtMake = function (type) {
+    const hm = hm24(simMin()), N = (k, t, d, go, imp) => ({ id: ++nid, k, t, d, w: `오늘 ${hm}`, go, r: false, src: 'rt', g: type, imp: !!imp });
+    if (type === 'bc17') { const h = bc17H(), fam = ft17Other(), SP = bc17Spk(h); if (!fam.length || !SP.length) return m0('fam');
+      const w = fam[fam.length - 1], x = { id: 'c' + (++FT17.bc.nid), txt: `${ft16Me()} 잠깐 와 주세요`, rooms: [SP[0]], from: w, at: `오늘 ${hm}`, ans: [] };
+      h.B = h.B || []; h.B.unshift(x); h.B.splice(20); f27Log(FT17.bc.log, `${w} 방송 · ${x.txt}`, SP[0], 'a');
+      return N('가족', `${w}${__jo(w, '이(가)')} 방송했어요`, `“${x.txt}” · 눌러서 답하기`, ['page', 'call']); }
+    if (type === 'bc17x') { const h = bc17H(); if (!bc17Spk(h).length) return m0('dev'); h.ok = false; FT17.bc.tr = 0; f27Log(FT17.bc.log, '방송 스피커가 응답하지 않아요', '방송이 들리지 않음', 'e');
+      return N('기기', '방송 스피커가 응답하지 않아요', '지금은 방송이 방에 들리지 않아요 · 눌러서 다시 연결', ['page', 'call'], true); }
+    if (type === 'pt17') { const h = pt17H(), cur = pt17Cur(h), nx = pt17Sort(h)[0]; if (!nx) return m0('auto');
+      if (cur && h.plan.armed && h.ok) { const p = h.plan; pt17Fire(p); p.armed = false; p.ran = true; f27Log(FT17.pt.log, `${cur.who} 귀가 · 깜짝 장면을 켰어요`, pt17Sc(p) || '알림만', 'a');
+        return N('자동화', `${cur.who}${__jo(cur.who, '이(가)')} 집에 왔어요 · 깜짝 장면을 켰어요`, `${pt17Sc(p) || '알림만'} · 눌러서 보기`, ['page', 'party']); }
+      if (cur) { f27Log(FT17.pt.log, `${cur.who} 곧 도착`, '깜짝 장면 대기 꺼짐', 'a'); return N('자동화', `${cur.who}${__jo(cur.who, '이(가)')} 10분 뒤 집에 와요`, '깜짝 장면이 대기 중이 아니에요 · 눌러서 켜기', ['page', 'party']); }
+      f27Log(FT17.pt.log, `${pt17Nm(nx)} ${pt17DdT(pt17Dd(nx.md))}`, '준비 알림', 'a'); return N('자동화', `${pt17Nm(nx)} ${pt17DdT(pt17Dd(nx.md))}`, '준비를 시작해 볼까요? · 눌러서 보기', ['page', 'party']); }
+    if (type === 'pt17x') { const h = pt17H(); h.ok = false; FT17.pt.tr = 0; f27Log(FT17.pt.log, '깜짝 장면 기기가 응답하지 않아요', '조명 · 스피커', 'e');
+      return N('기기', '깜짝 장면 기기가 응답하지 않아요', '집에 왔을 때 조명 · 노래가 켜지지 않을 수 있어요 · 눌러서 다시 연결', ['page', 'party'], true); }
+    if (type === 'tp17') { const h = tp17H(), d = tp17Fix(h), fam = ft17Other(); if (!d || !fam.length) return m0('fam');
+      const w = fam.find(n => (h.V || {})[n] !== 'cold') || fam[0]; h.V = h.V || {}; h.V[w] = 'cold'; UT17.tp.t = null; f27Log(FT17.tp.log, `${w}: 추워요`, h.room, 'a');
+      return N('가족', `${w}${__jo(w, '이(가)')} ‘추워요’를 눌렀어요`, `${h.room} ${d.n} ${tp17Cur(d)}°C · 제안 ${tp17Sug(h, d)}°C · 눌러서 보기`, ['page', 'temp']); }
+    if (type === 'tp17x') { const h = tp17H(), d = tp17Fix(h); if (!d) return m0('dev'); h.ok = false; FT17.tp.tr = 0; f27Log(FT17.tp.log, `${d.n}${__jo(d.n, '이(가)')} 응답하지 않아요`, '온도를 바꿀 수 없음', 'e');
+      return N('기기', `${d.n}${__jo(d.n, '이(가)')} 응답하지 않아요`, '지금은 온도를 바꿀 수 없어요 · 눌러서 다시 연결', ['page', 'temp'], true); }
+    return m0(type); }; }
+
+/* ---------- 10종17차: 동작 ---------- */
+const bc17B = v => (bc17H().B || []).find(x => x.id === v);
+const pt17D = v => (pt17H().D || []).find(x => x.id === v);
+const bc17Send = (txt, rooms, lab) => { const h = bc17H(), hm = S.home, me = ft16Me(), fam = ft17Other();
+  q24('bc17go', lab || `방송 · ${txt}`, () => { if (S.home !== hm) return; const x = { id: 'c' + (++FT17.bc.nid), txt, rooms: rooms.slice(), from: me, at: f25Now(), ans: [] };
+    h.B = h.B || []; h.B.unshift(x); h.B.splice(20); f27Log(FT17.bc.log, `방송 · ${txt}`, rooms.join(' · '), 'u'); undoToast(`방송했어요 · ${txt}`, () => { h.B = h.B.filter(y => y !== x); FT17.bc.log.shift(); }); render();
+    if (fam.length) setTimeout(() => { if (!(h.B || []).includes(x) || x.ans.length) return; const w = fam[0], a = bc17Ans(txt); x.ans.push([w, a]);
+      f27Log(FT17.bc.log, `${w}: ${a}`, `${txt} · 답`, 'a'); ft10Noti('가족', `${w}: ${a}`, `“${txt}” 방송에 답했어요 · 눌러서 보기`, ['page', 'call']); if (S.home === hm) say(`${w}${__jo(w, '이(가)')} 답했어요`); save(); render(); }, 3500); }); };
+Object.assign(ACT, {
+  /* 집 안 방송 */
+  bc17p: v => { const u = UT17.bc; if ((bc17H().P || []).includes(v)) { u.pick = u.pick === v ? '' : v; u.err = ''; } },
+  bc17room: v => { const h = bc17H(), u = UT17.bc; if (!bc17Spk(h).includes(v) || bc17Skip(h).includes(v)) return; u.rooms = (u.rooms || []).includes(v) ? u.rooms.filter(r => r !== v) : (u.rooms || []).concat([v]); u.err = ''; },
+  bc17all: () => { const h = bc17H(), u = UT17.bc, all = bc17Spk(h).filter(r => !bc17Skip(h).includes(r)); u.rooms = all.every(r => (u.rooms || []).includes(r)) ? [] : all.slice(); u.err = ''; },
+  bc17go: () => { const h = bc17H(), u = UT17.bc, t = String(u.t || '').trim().replace(/\s+/g, ' '), txt = t || u.pick, R = (u.rooms || []).filter(r => bc17Spk(h).includes(r) && !bc17Skip(h).includes(r));
+    const bad = (m, f) => { u.err = m; u.ef = f; setTimeout(() => { const e = f === 't' ? document.getElementById('bc17t') : document.querySelector('[data-a="bc17room"],[data-a="bc17all"]'); if (e) e.focus(); }, 60); };
+    if (!txt) return bad('방송할 말을 고르거나 적어 주세요', 't'); if (t && t.length < 2) return bad('두 글자 이상 적어 주세요', 't'); if (t.length > 30) return bad('30글자 안으로 적어 주세요', 't');
+    if (!R.length) return bad('방송을 받을 방을 골라 주세요', 'r');
+    if (!h.ok) { toast('방송 스피커가 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; }
+    u.err = ''; u.ef = ''; u.t = ''; bc17Send(txt, R); },
+  bc17again: v => { const h = bc17H(), x = bc17B(v); if (!x) return; if (!h.ok) { toast('방송 스피커가 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; }
+    const R = (x.rooms || []).filter(r => bc17Spk(h).includes(r) && !bc17Skip(h).includes(r)); if (!R.length) { toast('방송을 받을 수 있는 방이 없어요'); return; } bc17Send(x.txt, R, `다시 방송 · ${x.txt}`); },
+  bc17ans: v => { const x = bc17B(v), me = ft16Me(); if (!x || x.from === me || (x.ans || []).some(a => a[0] === me)) return;
+    q24('bc17ans', `${x.from} 방송에 답하기`, () => { if ((x.ans || []).some(a => a[0] === me)) return; (x.ans = x.ans || []).push([me, '곧 갈게요']); f27Log(FT17.bc.log, `${me}: 곧 갈게요`, `${x.from} 방송 · 답`, 'u');
+      undoToast(`${x.from}에게 ‘곧 갈게요’라고 답했어요`, () => { x.ans = x.ans.filter(a => a[0] !== me); FT17.bc.log.shift(); }); render(); }); },
+  bc17del: v => { const x = bc17B(v); if (x) confirmBox(`“${x.txt}” 방송 기록을 지울까요?`, '오늘 방송 목록과 받은 답이 함께 지워져요.', '지우기', 'bc17delx', v); },
+  bc17delx: v => { const h = bc17H(), i = (h.B || []).findIndex(x => x.id === v), x = h.B[i]; if (!x) return; h.B.splice(i, 1); undoToast('방송 기록을 지웠어요', () => { h.B.splice(i, 0, x); }); },
+  bc17keep: () => { const h = bc17H(), u = UT17.bc, t = String(u.t || '').trim().replace(/\s+/g, ' '); h.P = h.P || [];
+    if (t.length < 2 || t.length > 30) { u.err = '두 글자 이상 30글자 안으로 적어 주세요'; u.ef = 't'; return; } if (h.P.includes(t)) { u.err = '이미 자주 쓰는 말에 있어요'; u.ef = 't'; return; }
+    if (h.P.length >= 8) { u.err = '자주 쓰는 말은 8개까지예요. 하나를 빼고 넣어 주세요'; u.ef = 't'; return; }
+    h.P.push(t); u.pick = t; u.t = ''; u.err = ''; undoToast(`자주 쓰는 말에 넣었어요 · ${t}`, () => { h.P = h.P.filter(p => p !== t); }); },
+  bc17pdel: v => { const h = bc17H(), i = (h.P || []).indexOf(v); if (i < 0) return; h.P.splice(i, 1); if (UT17.bc.pick === v) UT17.bc.pick = ''; undoToast(`자주 쓰는 말에서 뺐어요 · ${v}`, () => { h.P.splice(i, 0, v); }); },
+  bc17spk: v => { const h = bc17H(); if (!S.rooms.includes(v)) return; h.spk = h.spk || {}; if (h.spk[v]) delete h.spk[v]; else h.spk[v] = true; say(`${v} 스피커 방송 ${h.spk[v] ? '받기' : '안 받기'}`); },
+  bc17skip: () => { const h = bc17H(); h.skip = !h.skip; say(`회의 중인 방 빼기 ${h.skip ? '켬' : '끔'}`); },
+  bc17seed: () => { const o = FT17.bc, h = bc17H(); if (bc17Spk(h).length) return; const R = S.rooms.filter(r => r !== '현관'); (R.length ? R : S.rooms).forEach(r => { (h.spk = h.spk || {})[r] = true; }); h.ok = true;
+    f27Log(o.log, '방송 스피커를 연결했어요', bc17Spk(h).join(' · '), 'u'); undoToast('방송 스피커를 연결했어요', () => { h.spk = {}; o.log.shift(); }); },
+  bc17fix: () => { const o = FT17.bc, h = bc17H(); if (h.ok) return; q24('bc17fix', '방송 스피커 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 스피커가 응답하지 않아요 · 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '방송 스피커를 다시 연결했어요', '방송할 수 있어요', 'u'); toast('방송 스피커를 다시 연결했어요'); render(); }); },
+  aiT17bc: () => aiAsk('가족 다 불러 줘'),
+  /* 생일 · 기념일 준비 */
+  pt17who: v => { if (pt17Who().includes(v)) { UT17.pt.who = v; UT17.pt.err = ''; } },
+  pt17k: v => { if (PT17K.includes(v)) { UT17.pt.k = v; UT17.pt.err = ''; } },
+  pt17add: () => { const h = pt17H(), u = UT17.pt, m = /^(\d{1,2})[-./](\d{1,2})$/.exec(String(u.d || '').trim());
+    const bad = e => { u.err = e; setTimeout(() => { const x = document.getElementById('pt17d'); if (x) x.focus(); }, 60); };
+    h.D = h.D || []; if (!m) return bad('날짜를 05-08처럼 월-일로 적어 주세요');
+    const mo = +m[1], da = +m[2], t = new Date(2028, mo - 1, da); if (mo < 1 || mo > 12 || t.getMonth() !== mo - 1 || t.getDate() !== da) return bad('없는 날짜예요. 다시 확인해 주세요');
+    if (!pt17Who().includes(u.who)) return bad('누구의 기념일인지 골라 주세요');
+    if (u.k === '생일' && u.who === '우리 가족') return bad('생일은 가족 한 사람을 골라 주세요');
+    const md = `${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`; if (h.D.some(x => x.who === u.who && x.k === u.k && (x.k === '생일' || x.md === md))) return bad(`${u.who} ${u.k}${__jo(u.k, '은(는)')} 이미 적혀 있어요`); // 10종17차: 생일은 한 사람에 하나, 다른 기념일은 날짜가 다르면 여러 개
+    if (h.D.length >= 12) return bad('기념일은 12개까지 적을 수 있어요. 하나를 빼고 더해 주세요');
+    const x = { id: 'a' + (++FT17.pt.nid), who: u.who, k: u.k, md }; h.D.push(x); u.d = ''; u.err = '';
+    f27Log(FT17.pt.log, `기념일 더함 · ${pt17Nm(x)}`, `${pt17Md(x.md)} · ${pt17DdT(pt17Dd(x.md))}`, 'u'); undoToast(`기념일 더함 · ${pt17Nm(x)}`, () => { h.D = h.D.filter(y => y !== x); FT17.pt.log.shift(); }); },
+  pt17del: v => { const x = pt17D(v); if (x) confirmBox(`‘${pt17Nm(x)}’${__jo(pt17Nm(x), '을(를)')} 뺄까요?`, pt17H().plan && pt17H().plan.id === v ? '진행 중인 준비와 깜짝 장면 대기도 함께 꺼져요.' : '목록에서 빠지고 미리 알림도 오지 않아요.', '빼기', 'pt17delx', v); },
+  pt17delx: v => { const h = pt17H(), i = (h.D || []).findIndex(x => x.id === v), x = h.D[i]; if (!x) return; const p = h.plan && h.plan.id === v ? h.plan : null; h.D.splice(i, 1); if (p) h.plan = null;
+    undoToast(`‘${pt17Nm(x)}’${__jo(pt17Nm(x), '을(를)')} 뺐어요`, () => { h.D.splice(i, 0, x); if (p) h.plan = p; }); },
+  pt17plan: v => { const h = pt17H(), x = pt17D(v); if (!x) return; const p0 = h.plan; if (p0 && p0.armed) { toast('다른 기념일의 깜짝 장면이 대기 중이에요 · 먼저 대기를 풀어 주세요'); return; }
+    h.plan = { id: v, surp: true, armed: false, ran: false, shared: false, lt: true, mu: true, cu: true, chk: { cake: false, deco: false, gift: false, song: false } };
+    f27Log(FT17.pt.log, `${pt17Nm(x)} 준비 시작`, pt17DdT(pt17Dd(x.md)), 'u'); undoToast(`${pt17Nm(x)} 준비 시작`, () => { h.plan = p0; FT17.pt.log.shift(); }); },
+  pt17chk: v => { const p = pt17H().plan; if (!p || !PT17C.some(([k]) => k === v)) return; p.chk = p.chk || {}; p.chk[v] = !p.chk[v]; const t = PT17C.find(([k]) => k === v)[1]; say(`${t} ${p.chk[v] ? '다 했어요' : '아직이에요'}`); },
+  pt17sc: v => { const p = pt17H().plan; if (!p || !['lt', 'mu', 'cu'].includes(v)) return; p[v] = !p[v]; say(`깜짝 장면 ${({ lt: '조명', mu: '축하 노래', cu: '커튼' })[v]} ${p[v] ? '켬' : '끔'}`); },
+  pt17surp: () => { const p = pt17H().plan; if (!p) return; p.surp = !p.surp; say(`주인공 몰래 준비 ${p.surp ? '켬' : '끔'}`); },
+  pt17arm: () => { const h = pt17H(), p = h.plan, x = pt17Cur(h); if (!p || !x) return; if (!p.armed && !h.ok) { toast('깜짝 장면 기기가 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; } const to = !p.armed;
+    q24('pt17arm', `깜짝 장면 대기 ${to ? '켜기' : '풀기'}`, () => { if (p.armed === to || h.plan !== p) return; p.armed = to; if (to) p.ran = false; f27Log(FT17.pt.log, `깜짝 장면 대기 ${to ? '켬' : '풂'}`, to ? `${x.who} 귀가 때 · ${pt17Sc(p) || '알림만'}` : pt17Nm(x), 'u');
+      undoToast(`깜짝 장면 대기 ${to ? '켰어요' : '풀었어요'}`, () => { p.armed = !to; FT17.pt.log.shift(); }); render(); }); },
+  pt17run: () => { const h = pt17H(), p = h.plan, x = pt17Cur(h); if (!p || !x) return; if (!h.ok) { toast('깜짝 장면 기기가 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; }
+    pt17Fire(p); f27Log(FT17.pt.log, '깜짝 장면 미리 보기', pt17Sc(p) || '알림만', 'u'); undoToast(`미리 보기 · ${pt17Sc(p) || '알림만'}`, () => { pt17Back(p); FT17.pt.log.shift(); }); },
+  pt17share: () => { const h = pt17H(), p = h.plan, x = pt17Cur(h), hm = S.home; if (!p || !x || p.shared) return; const fam = ft17Other().filter(n => n !== x.who);
+    q24('pt17share', fam.length ? '가족과 준비 나누기' : '준비 메모 남기기', () => { if (p.shared) return; p.shared = true; f27Log(FT17.pt.log, fam.length ? `${fam.join(' · ')}에게 준비를 나눴어요` : '준비 메모를 남겼어요', p.surp ? `${x.who}에게는 비밀` : pt17Nm(x), 'u'); toast(fam.length ? '가족과 나눴어요' : '메모로 남겼어요'); render();
+      if (fam.length) setTimeout(() => { if (h.plan !== p) return; const w = fam[0]; p.chk = p.chk || {}; p.chk.cake = true; f27Log(FT17.pt.log, `${w}: 케이크는 제가 사 갈게요`, '가족 답', 'a'); ft10Noti('가족', `${w}: 케이크는 제가 사 갈게요`, `${pt17Nm(x)} 준비 · 눌러서 보기`, ['page', 'party']); if (S.home === hm) say(`${w}${__jo(w, '이(가)')} 답했어요`); save(); render(); }, 3500); }); },
+  pt17end: () => { const x = pt17Cur(pt17H()); if (x) confirmBox(`${pt17Nm(x)} 준비를 끝낼까요?`, '준비 체크와 깜짝 장면 대기가 꺼져요. 기념일은 목록에 남아요.', '준비 끝', 'pt17endx'); },
+  pt17endx: () => { const h = pt17H(), p = h.plan, x = pt17Cur(h); if (!p) return; h.plan = null; f27Log(FT17.pt.log, `${x ? pt17Nm(x) : '기념일'} 준비 끝`, `준비 ${pt17Done(p)}/4`, 'u'); undoToast('준비를 끝냈어요', () => { h.plan = p; FT17.pt.log.shift(); }); },
+  pt17fix: () => { const o = FT17.pt, h = pt17H(); if (h.ok) return; q24('pt17fix', '깜짝 장면 기기 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 기기가 응답하지 않아요 · 조명 · 스피커 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '깜짝 장면 기기를 다시 연결했어요', '조명 · 스피커', 'u'); toast('깜짝 장면 기기를 다시 연결했어요'); render(); }); },
+  aiT17pt: () => aiAsk('다음 기념일 언제야?'),
+  /* 덥다 춥다 · 온도 맞추기 */
+  tp17room: v => { const h = tp17H(); if (tp17Rooms().includes(v)) { h.room = v; UT17.tp.t = null; UT17.tp.err = ''; } },
+  tp17v: v => { const h = tp17H(), [w, k] = String(v).split('|'); if (!ft17Fam().includes(w) || !TP17V.includes(k)) return; h.V = h.V || {}; const p = h.V[w];
+    if (p === k) return; h.V[w] = k; UT17.tp.t = null; UT17.tp.err = ''; f27Log(FT17.tp.log, `${w}: ${TP17T[k]}`, h.room, 'u'); say(`${w} ${TP17T[k]}`); },
+  tp17clr: () => { const h = tp17H(), V0 = Object.assign({}, h.V || {}); if (!Object.keys(V0).length) return; h.V = {}; UT17.tp.t = null; undoToast('누른 것을 모두 지웠어요', () => { h.V = V0; UT17.tp.t = null; }); },
+  tp17adj: v => { const h = tp17H(), d = tp17Fix(h), u = UT17.tp; if (!d) return; const n = (u.t == null ? tp17Sug(h, d) : u.t) + (+v || 0);
+    if (n < 18 || n > 28) { u.err = '18~28°C 사이로 맞출 수 있어요'; return; } u.t = n; u.err = ''; },
+  tp17set: () => { const h = tp17H(), d = tp17Fix(h), u = UT17.tp, hm = S.home; if (!d) return; if (!h.ok) { toast(`${d.n}${__jo(d.n, '이(가)')} 응답하지 않아요 · 먼저 다시 연결해 주세요`); return; }
+    const t = u.t == null ? tp17Sug(h, d) : u.t, c = tp17Cnt(h), fam = ft17Other(); if (t === tp17Cur(d)) return;
+    q24('tp17set', `${d.n} ${t}°C로 맞추기`, () => { if (S.home !== hm) return; const prev = { on: d.on, v: d.v }, V0 = Object.assign({}, h.V || {}), x = { id: 't' + (++FT17.tp.nid), at: f25Now(), room: h.room, from: tp17Cur(d), to: t, why: `더워요 ${c.hot} · 추워요 ${c.cold}` };
+      d.on = true; d.v = t; h.L = h.L || []; h.L.unshift(x); h.L.splice(20); h.V = {}; u.t = null; f27Log(FT17.tp.log, `${d.n} ${x.from} → ${t}°C`, x.why, 'u');
+      undoToast(`${d.n} ${t}°C로 맞췄어요`, () => { d.on = prev.on; d.v = prev.v; h.L = h.L.filter(y => y !== x); h.V = V0; u.t = null; FT17.tp.log.shift(); }); render();
+      if (fam.length) setTimeout(() => { if (!(h.L || []).includes(x)) return; const w = fam[0]; f27Log(FT17.tp.log, `${w}: 이제 딱 좋아요`, `${t}°C`, 'a'); ft10Noti('가족', `${w}: 이제 딱 좋아요`, `${h.room} ${t}°C · 눌러서 보기`, ['page', 'temp']); if (S.home === hm) say(`${w}${__jo(w, '이(가)')} 답했어요`); save(); render(); }, 3500); }); },
+  tp17fix: () => { const o = FT17.tp, h = tp17H(), d = tp17Fix(h); if (h.ok || !d) return; q24('tp17fix', `${d.n} 다시 연결`, () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 응답이 없어요 · 실내기 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, `${d.n}${__jo(d.n, '을(를)')} 다시 연결했어요`, '온도를 바꿀 수 있어요', 'u'); toast(`${d.n}${__jo(d.n, '을(를)')} 다시 연결했어요`); render(); }); },
+  aiT17tp: () => aiAsk('누가 더워해?')
+});
+/* 10종17차: 화면 안 입력칸 → 화면 상태 */
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (k === 'bc17t') UT17.bc.t = e.target.value; else if (k === 'pt17d') UT17.pt.d = e.target.value; });
+/* 10종17차: 사용 패턴 · 맞춤 바로가기에 새 화면 */
+Object.assign(USEF, { call: ['집 안 방송', 'bcT17', 'go10', 'call'], party: ['생일 · 기념일 준비', 'ptT17', 'go10', 'party'], temp: ['덥다 춥다 · 온도 맞추기', 'tpT17', 'go10', 'temp'] });
+Object.assign(QAS.conv, { call: 2 }); Object.assign(QAS.sleep, { temp: 2 });
+// 10종17차: 헤드리스 점검용 훅
+window.__ft17 = { FT17, UT17, key: FT17K, bc: () => bc17H(), pt: () => pt17H(), tp: () => tp17H() };
 try { if (!localStorage.getItem(ONBK)) { S.onb = 0; S.pzd = { ans: pzFix({}), re: false, from: 0 }; } } catch (e) {} /* 16차: 첫 실행이면 시작 안내 (저장 공간을 못 쓰면 띄우지 않아요) · 20차: 질문 초안 */
 render();
 </script>

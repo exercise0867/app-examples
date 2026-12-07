@@ -62,9 +62,9 @@ h1, h2, p { margin: 0; }
 .nav-it .ic { width: 22px; height: 22px; }
 .nbadge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--badf, #B4232C); color: #fff; font: 700 12px/22px var(--fn); font-style: normal; text-align: center; }
 .nav-it.on .nbadge { background: var(--navoni); color: var(--navon); }
-main { margin-left: 248px; min-height: 100vh; padding: 0 32px 48px; }
+main { margin-left: 248px; min-height: 100vh; padding: 0 32px 88px; } /* 10종15차: 맨 아래 콘텐츠가 디자인 버튼에 안 가리게 */
 main:focus { outline: none; }
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -32px 16px; padding: 14px 128px 14px 32px; background: var(--top); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -32px 16px; padding: 14px 32px 14px 32px; /* 10종15차: 디자인 버튼이 아래로 가서 오른쪽 자리 반환 */ background: var(--top); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 .top-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .top-l .h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-r { display: flex; align-items: center; gap: 6px; flex: none; }
@@ -80,7 +80,7 @@ main:focus { outline: none; }
   .brand { justify-content: center; padding: 4px 0 12px; } .brand-t, .me-mini { display: none; }
   .nav-it { flex-direction: column; justify-content: center; gap: 3px; min-height: 60px; padding: 6px 2px; font-size: 12px; text-align: center; }
   .nbadge { position: absolute; top: 4px; right: 12px; margin: 0; min-width: 18px; height: 18px; font-size: 11px; line-height: 18px; }
-  main { margin-left: 92px; padding: 0 24px 40px; }
+  main { margin-left: 92px; padding: 0 24px 88px; }
   .top { margin: 0 -24px 16px; padding-left: 24px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .col-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -93,9 +93,9 @@ main:focus { outline: none; }
   .nav-it { flex: 1; min-height: 56px; padding: 4px 0; font-size: 11.5px; }
   .nav-it .ic { width: 23px; height: 23px; }
   .full .nav { display: none; }
-  main { margin-left: 0; padding: 0 16px 96px; }
-  .full main { padding-bottom: 32px; }
-  .top { margin: 0 -16px 12px; padding: 10px 100px 10px 16px; }
+  main { margin-left: 0; padding: 0 16px 160px; }
+  .full main { padding-bottom: 84px; }
+  .top { margin: 0 -16px 12px; padding: 10px 16px; }
   .top .h1 { font-size: 19px; }
   /* 10종정리: 390에서 머리글 제목 칸이 63px뿐이라(오른쪽 버튼 3개 + 디자인 단추 자리) 6자 이상 제목이 모든 컨셉에서 말줄임 → 머리글 간격을 줄이고 제목을 낱말 단위로 최대 2줄 허용, 컨셉별 큰 제목 크기(swiss 30px 등)보다 우선 */
   .top { gap: 8px; } .top-l { gap: 6px; } .top .ib { width: 40px; height: 40px; } .top .lang-btn { padding: 0 8px; } /* 10종정리: 머리글 단추 44→40px(24px 기준 충족)로 제목 칸 확보 */
@@ -377,6 +377,9 @@ kbd { font: 600 12px/1 var(--fn); padding: 4px 6px; border-radius: 6px; backgrou
 .pal-it.on { background: var(--cs); color: var(--csi); } .pal-it.on em { color: var(--csi); }
 .pal-empty { padding: 20px 12px; text-align: center; }
 .pal-hint { padding: 8px 16px 12px; border-top: 1px solid var(--ln); }
+/* 10종15차: ⌘K 묶음 머리·"더 보기" 줄·결과 수 */
+.pal-gh { padding: 10px 12px 4px; font-size: 12px; font-weight: 700; color: var(--mut); } .pal-g + .pal-g { margin-top: 4px; border-top: 1px solid var(--ln); }
+.pal-more { font-weight: 650; } .pal-cnt:not(:empty)::after { content: " · "; }
 .me-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--ri); background: var(--sf2); margin-bottom: 14px; }
 .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .menu-it { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 0; border-radius: var(--ri); background: var(--sf2); color: var(--ink); font-weight: 600; text-align: left; box-shadow: inset 0 0 0 1px var(--ln); }
@@ -390,11 +393,11 @@ kbd { font: 600 12px/1 var(--fn); padding: 4px 6px; border-radius: 6px; backgrou
 .erow { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--ln); }
 .erow .setrow { border: 0; flex: 1; }
 .erow .ib { width: 40px; height: 40px; }
-.toast { position: fixed; z-index: 120; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 14px 12px 20px; border-radius: 16px; background: #1E1B29; color: #fff; box-shadow: 0 14px 34px -8px rgba(0,0,0,.45); font-weight: 600; font-size: 14px; }
+.toast { position: fixed; z-index: 120; left: 50%; bottom: calc(var(--dz-b) + 52px); /* 10종15차: 디자인 버튼 위 */ transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 14px 12px 20px; border-radius: 16px; background: #1E1B29; color: #fff; box-shadow: 0 14px 34px -8px rgba(0,0,0,.45); font-weight: 600; font-size: 14px; }
 .toast-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-weight: 700; }
 .toast-undo .ic { width: 16px; height: 16px; }
 @media (max-width: 767px) {
-  .toast { bottom: 88px; } .full ~ .toast { bottom: 20px; }
+  .toast { bottom: calc(var(--dz-b) + 52px); }
   .side-sheet, .center-sheet { margin: auto 0 0; width: 100%; max-width: none; border-radius: var(--r) var(--r) 0 0; max-height: 88vh; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
   .pal { margin: 10px auto auto; }
 }
@@ -572,12 +575,18 @@ kbd { font: 600 12px/1 var(--fn); padding: 4px 6px; border-radius: 6px; backgrou
 .rm *, .rm *::before, .rm *::after { animation: none !important; transition: none !important; }
 
 /* ===== 디자인 전환 버튼 (오른쪽 위, 모든 컨셉에서 같은 중립 스타일) ===== */
-#dsw { position: fixed; z-index: 150; right: 16px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
+#dsw { position: fixed; z-index: 150; right: 16px; bottom: var(--dz-b); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
 /* 10종13차 마무리: 오른쪽 옆 시트(알림·전체 메뉴)가 열리면 디자인 버튼이 닫기 버튼을 가리지 않게 숨김 */
-body:has(.layer .side-sheet) #dsw { visibility: hidden; }
+/* 10종15차: 디자인 버튼 = 오른쪽 아래 공통 규칙. --dz-b = 버튼 아래 끝(탭바·하단 막대 위), 패널은 버튼 위로 열림 */
+:root { --dz-b: calc(16px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 767px) { :root { --dz-b: calc(var(--dz-tb, 80px) + 12px); } /* 탭바 실제 높이(--dz-tb, 컨셉마다 다름·safe-area 포함 — JS가 잼) + 12px */ body:has(.shell.full) { --dz-b: calc(12px + env(safe-area-inset-bottom, 0px)); } }
+/* 10종15차: 시트·대화상자·⌘K·온보딩 등 겹침 화면(.layer)이 열리면 숨김 — 13차 '옆 시트면 숨김'을 일반화. 디자인 패널이 열려 있으면 보임 */
+body:has(#app .layer) #dsw:not(.open) { visibility: hidden; }
+#dsw .dsw-cn { display: none; font-weight: 500; color: #C3C6D0; }
+@media (min-width: 1024px) { #dsw .dsw-cn { display: inline; } }
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 0 14px 0 11px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 340px; max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; max-width: calc(100vw - 24px); max-height: min(74vh, calc(100vh - var(--dz-b) - 40px - 8px - 16px)); overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
 #dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
@@ -588,7 +597,7 @@ body:has(.layer .side-sheet) #dsw { visibility: hidden; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
 #dsw .dsw-tx { flex: 1; min-width: 0; } #dsw .dsw-panel .csw { margin-top: 2px; } /* 10종14차: 견본(46×32) + 이름·시대·설명 */
 #dsw button:focus-visible { outline: 3px solid #4B30C6; outline-offset: 2px; }
-@media (max-width: 767px) { #dsw { top: 12px; right: 12px; } #dsw .dsw-btn { min-height: 36px; padding: 0 12px 0 9px; } }
+@media (max-width: 767px) { #dsw { right: 12px; } #dsw .dsw-btn { padding: 0 12px 0 9px; } } /* 10종15차: 390도 높이 40px 유지 */
 .srow > .mut, .srow > .badge { white-space: nowrap; flex: none; }
 /* ===== 컨셉 1 · 리퀴드 글래스 (기본) — 라이트는 :root 토큰, 여기선 유리 바·알약 버튼만 ===== */
 [data-concept="lg"] .nav { box-shadow: 0 10px 40px -18px rgba(30,20,80,.35); }
@@ -1966,6 +1975,32 @@ body:has(.layer .side-sheet) #dsw { visibility: hidden; }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
 /* 10종14차: ⌘K 디자인 컨셉 항목 — 아이콘 자리에 견본 */
 .pal-it .csw { flex: none; } /* .pal-it span { flex: 1 } 이 견본을 늘이지 않게 */
+/* ===== 10종16차: 새 화면 — 빠른 말 듣기·다독 기록·자기소개 만들기 (기존 토큰·.card·.opt·.rlist·.chip·.field 재사용) ===== */
+.t16-mt { margin-top: 8px; }
+.t16-fl .row-btns { margin-top: 8px; }
+.t16-fl p[lang], .t16-bk p[lang] { overflow-wrap: anywhere; }
+.t16-bk .prog { margin-top: 6px; }
+.t16-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 14px; }
+.t16-part { padding: 12px 0; border-top: 1px solid var(--ln); }
+.t16-part:first-of-type { border-top: 0; padding-top: 4px; }
+.t16-part .t1-hd { align-items: center; }
+.t16-tpl { margin: 4px 0 0; overflow-wrap: anywhere; }
+.t16-pv { margin-top: 14px; padding: 14px 16px; border-radius: var(--ri); background: var(--sf2); }
+.t16-pv p[lang] { margin: 4px 0; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+.t16-scr { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+.t16-scr .t16-k { display: block; font-size: 12px; color: var(--mut); line-height: 1.4; }
+@media (max-width: 767px) { .t16-scr { font-size: 16px; } .t16-pv p[lang] { font-size: 16px; } }
+/* 10종16차: 컨셉 예외 — 각진 컨셉은 미리 보기 상자도 각지게 */
+:is([data-concept="win98"], [data-concept="pixel"], [data-concept="brutal"], [data-concept="swiss"], [data-concept="blueprint"]) .t16-pv { border-radius: 0; }
+[data-concept="brutal"] .t16-pv { box-shadow: inset 0 0 0 2px currentColor; }
+.tile b .t16-u { font-family: var(--f); } /* 10종16차: 타일 숫자 뒤 한글 단위는 본문 글꼴(장식·고정폭 글꼴은 숫자만) */
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
+/* ===== 10종17차: 새 화면 — 언어 교환 기록·단어 가족·혼잣말 연습 (기존 토큰·.card·.opt·.rlist·.chip·.field·.t16-* 재사용) ===== */
+.t17-q p[lang] { overflow-wrap: anywhere; }
+.t17-big { margin: 10px 0 6px; font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; }
+.t17-now .t17-big { font-size: 22px; }
+@media (max-width: 767px) { .t17-big, .t17-now .t17-big { font-size: 18px; } }
 </style>
 <div id="app"></div>
 <div id="dsw"></div>
@@ -2140,7 +2175,7 @@ const NOTI0 = [
 const NCAT = { learn: '학습', review: '복습', news: '소식' };
 
 /* ===== 홈 위젯 ===== */
-const WIDGETS = [['today', '오늘의 목표'], ['continue', '이어서 학습'], ['recent', '최근 사용'] /* 10종1차: 최근 사용 */, ['review', '오늘 복습'], ['week', '이번 주 학습'], ['exam', '시험 D-day'] /* 10종1차: 시험 플래너 */, ['tutor', 'AI 튜터'] /* 10종1차: AI 튜터 */, ['focus', '집중 타이머'], ['role', '오늘의 회화'] /* 10종2차: 집중 타이머·상황 회화 */, ['plan', '오늘 계획'], ['duel', '단어 대결'] /* 10종3차: 주간 계획·단어 대결 */, ['class', '다음 수업'], ['listen', '이어 듣기'], ['shadow', '오늘의 섀도잉'] /* 10종5차: 수업 예약·재생목록·섀도잉 */, ['speech', '발표 리허설'], ['pair', '헷갈리는 소리'], ['real', '이번 주 실전'] /* 10종6차: 발표 리허설·소리 구별·실전 써 보기 */, ['tone', '말투 연습'], ['ask', '질문 노트'], ['nums', '숫자 듣기'] /* 10종8차: 말투 바꾸기·질문 노트·숫자 듣기 */, ['conj', '동사 활용'], ['cult', '문화 노트'], ['rest', '쉬어 가기'] /* 10종9차: 동사 활용·문화 노트·쉬어 가기 */, ['slip', '틀리기 쉬운 말'], ['coll', '어울리는 말'], ['circ', '돌려 말하기'] /* 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */, ['chunk', '끊어 읽기'], ['idiom', '관용 표현'], ['lect', '강의 듣고 메모'] /* 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 */, ['speak', '오늘의 문장'], ['wrong', '오답 노트'], ['word', '오늘의 단어']];
+const WIDGETS = [['today', '오늘의 목표'], ['continue', '이어서 학습'], ['recent', '최근 사용'] /* 10종1차: 최근 사용 */, ['review', '오늘 복습'], ['week', '이번 주 학습'], ['exam', '시험 D-day'] /* 10종1차: 시험 플래너 */, ['tutor', 'AI 튜터'] /* 10종1차: AI 튜터 */, ['focus', '집중 타이머'], ['role', '오늘의 회화'] /* 10종2차: 집중 타이머·상황 회화 */, ['plan', '오늘 계획'], ['duel', '단어 대결'] /* 10종3차: 주간 계획·단어 대결 */, ['class', '다음 수업'], ['listen', '이어 듣기'], ['shadow', '오늘의 섀도잉'] /* 10종5차: 수업 예약·재생목록·섀도잉 */, ['speech', '발표 리허설'], ['pair', '헷갈리는 소리'], ['real', '이번 주 실전'] /* 10종6차: 발표 리허설·소리 구별·실전 써 보기 */, ['tone', '말투 연습'], ['ask', '질문 노트'], ['nums', '숫자 듣기'] /* 10종8차: 말투 바꾸기·질문 노트·숫자 듣기 */, ['conj', '동사 활용'], ['cult', '문화 노트'], ['rest', '쉬어 가기'] /* 10종9차: 동사 활용·문화 노트·쉬어 가기 */, ['slip', '틀리기 쉬운 말'], ['coll', '어울리는 말'], ['circ', '돌려 말하기'] /* 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */, ['chunk', '끊어 읽기'], ['idiom', '관용 표현'], ['lect', '강의 듣고 메모'] /* 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 */, ['fast', '빠른 말 듣기'], ['rlog', '다독 기록'], ['intro', '자기소개'] /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기 */, ['xchg', '언어 교환'], ['fam', '단어 가족'], ['self', '혼잣말 연습'] /* 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 */, ['speak', '오늘의 문장'], ['wrong', '오답 노트'], ['word', '오늘의 단어']];
 
 /* ===== 상태 · 저장 (키 접두어 study-) ===== */
 const KEY = 'study-state', ONBKEY = 'study-onb', PFX = 'study-';
@@ -2240,7 +2275,7 @@ function go(s, p = {}) {
   else U.stack.push({ s, ...p });
   U.anim = meta.sub || meta.full ? 'push' : 'tab'; U.focus = 'h1';
   U.ov = null; U.dlg = null;
-  enter(s, p); t1Recent(s); t1Enter(s); t2Enter(s); t3Enter(s); t5Enter(s); t6Enter(s); t8Enter(s); t9Enter(s); t10Enter(s); t12Enter(s); // 10종1차: 최근 사용 기록 · 10종2차·10종3차·10종5차·10종6차·10종8차·10종9차·10종10차·10종12차: 새 화면 시작 상태
+  enter(s, p); t1Recent(s); t1Enter(s); t2Enter(s); t3Enter(s); t5Enter(s); t6Enter(s); t8Enter(s); t9Enter(s); t10Enter(s); t12Enter(s); t16Enter(s); /* 10종16차 */ t17Enter(s); /* 10종17차 */ // 10종1차: 최근 사용 기록 · 10종2차·10종3차·10종5차·10종6차·10종8차·10종9차·10종10차·10종12차: 새 화면 시작 상태
   render(); window.scrollTo(0, 0);
 }
 function back() {
@@ -2499,6 +2534,12 @@ function scrLearn() {
     <section class="card" aria-labelledby="ls-ch"><h2 class="h2" id="ls-ch">끊어 읽기</h2><p class="mut small">${(() => { const l = CHUNK[S.lang], n = l.filter(x => chBest(x.id) != null).length; return n ? `끊어 본 문장 ${n}/${l.length} · 긴 문장을 의미 단위로 나눠 앞에서부터 읽어요.` : '해석이 막히는 긴 문장을 의미 단위로 끊어 앞에서부터 읽어요.'; })()}</p>${B('go', 'chunk', `${ic('chunk')}<span>끊어 보기</span>`, 'g')}</section>
     <section class="card" aria-labelledby="ls-id"><h2 class="h2" id="ls-id">관용 표현</h2><p class="mut small">${S.lang === 'ja' ? '顔が広い처럼 글자 그대로 옮기면 뜻이 달라지는 표현을 익혀요.' : 'break the ice처럼 낱말 뜻만으로는 알 수 없는 표현을 익혀요.'}</p>${B('go', 'idiom', `${ic('idiom')}<span>표현 보기</span>`, 'g')}</section>
     <section class="card" aria-labelledby="ls-le"><h2 class="h2" id="ls-le">강의 듣고 메모하기</h2><p class="mut small">대본 없이 듣고 요점을 메모해요. 오늘의 강의 · ${lePick().t}</p>${B('go', 'lect', `${ic('lect')}<span>듣고 메모하기</span>`, 'g')}</section><!-- 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 진입 -->
+    <section class="card" aria-labelledby="ls-fa"><h2 class="h2" id="ls-fa">빠른 말 듣기</h2><p class="mut small">${S.lang === 'ja' ? '見てます·忘れちゃった처럼 회화에서 줄어드는 소리를 익혀요.' : 'gonna·didja처럼 빨리 말할 때 줄고 이어지는 소리를 익혀요.'} 오늘의 규칙 · ${esc(fPick().t)}</p>${B('go', 'fast', `${ic('fast')}<span>규칙 듣기</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-rl"><h2 class="h2" id="ls-rl">다독 기록</h2><p class="mut small">${(() => { const b = rCur(), m = r30(); return b ? `최근 30일 ${m.pg}쪽 · 읽는 중 ‘${esc(jaDisp(b.t))}’` : '앱 밖에서 읽는 책·기사·만화의 쪽수와 시간을 쌓아요.'; })()}</p>${B('go', 'rlog', `${ic('rlog')}<span>기록 보기</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-in"><h2 class="h2" id="ls-in">자기소개 만들기</h2><p class="mut small">${S.lang === 'ja' ? '거래처 첫 인사·팀 첫 회의·회식 자리' : '수업 첫날·새 친구·면접'}에 맞는 자기소개를 빈칸만 채워 만들고 외워요.</p>${B('go', 'intro', `${ic('intro')}<span>만들기</span>`, 'g')}</section><!-- 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기 진입 -->
+    <section class="card" aria-labelledby="ls-xc"><h2 class="h2" id="ls-xc">언어 교환 기록</h2><p class="mut small">${(() => { const p = xcNext(); return p ? `다음 약속 · ${esc(p.n)} ${xcDay(p.next.day)} ${p.next.hm}` : `서로의 말을 가르쳐 주는 친구와 만난 기록과 배운 표현을 모아요. 오늘의 주제 · ${esc(xcTopic().t)}`; })()}</p>${B('go', 'xchg', `${ic('xchg')}<span>교환 기록</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-fm"><h2 class="h2" id="ls-fm">단어 가족</h2><p class="mut small">${S.lang === 'ja' ? '会·電처럼 한자 한 글자로' : 'un-, -tion처럼 앞뒤에 붙는 조각으로'} 낱말을 묶어 함께 외워요. 오늘의 묶음 · ${esc(fmPick().a)}</p>${B('go', 'fam', `${ic('fam')}<span>묶음 보기</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-sf"><h2 class="h2" id="ls-sf">혼잣말 연습</h2><p class="mut small">지금 하는 일을 ${S.lang === 'ja' ? '일본어' : '영어'}로 중얼거려요. 지금 이 시간 · ${esc(sfNow().t)} · 오늘 ${sfToday()}문장</p>${B('go', 'self', `${ic('self')}<span>말해 보기</span>`, 'g')}</section><!-- 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 진입 -->
     <section class="card" aria-labelledby="ls-lv"><h2 class="h2" id="ls-lv">레벨 테스트</h2><p class="mut small">8문제로 지금 실력을 확인하고 알맞은 유닛을 추천받아요.</p>${B('go', 'level', '테스트 보기', 'g')}</section>
     <section class="card" aria-labelledby="ls-wq"><h2 class="h2" id="ls-wq">오답 다시 풀기</h2><!-- 10종5차: 작문 카드와 겹친 id(ls-wr) 고침 --><p class="mut small">${L().wrong.length ? `틀린 문제 ${L().wrong.length}개가 기다리고 있어요.` : '모아 둔 오답이 없어요.'}</p>${L().wrong.length ? B('wrongquiz', null, '다시 풀기', 'g') : ''}</section>
   </aside></div>`;
@@ -2697,7 +2738,7 @@ function scrSettings() {
     <section class="card" aria-labelledby="se-d"><h2 class="h2" id="se-d">화면과 소리</h2>${sw('pref-sound', '효과음', S.prefs.sound, '정답·오답 소리')}${sw('pref-rm', '동작 줄이기', S.prefs.rm, '화면 전환·애니메이션을 끕니다')}
       <button type="button" class="linkrow" data-a="ov" data-v="edit">${ic('grid')}<span>홈 편집</span></button><button type="button" class="linkrow" data-a="onbagain">${ic('spark')}<span>시작 안내 다시 보기</span></button></section>
     ${personaPanel()}${rtPanel() /* 10종1차: 사용자 전환 · 실시간 데모 제어판 */}
-    <section class="card danger-zone" aria-labelledby="se-r"><h2 class="h2" id="se-r">앱 초기화</h2><p class="mut small">이 앱에 저장된 진도·단어장·오답 노트·시험 일정·AI 대화·회화 기록·문법 메모·집중 기록·작문·대결 기록·주간 계획·수업 예약·섀도잉 기록·재생목록·발표 원고·소리 구별 기록·실전 기록·말투 연습·질문 노트·숫자 듣기·동사 활용·문화 노트·쉬는 날 기록·틀리기 쉬운 말·어울리는 말·돌려 말하기 기록·끊어 읽기·관용 표현·강의 메모 기록·설정(모든 사용자)을 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.</p>${B('reset', null, `${ic('trash')}<span>앱 초기화</span>`, 'd')}</section>
+    <section class="card danger-zone" aria-labelledby="se-r"><h2 class="h2" id="se-r">앱 초기화</h2><p class="mut small">이 앱에 저장된 진도·단어장·오답 노트·시험 일정·AI 대화·회화 기록·문법 메모·집중 기록·작문·대결 기록·주간 계획·수업 예약·섀도잉 기록·재생목록·발표 원고·소리 구별 기록·실전 기록·말투 연습·질문 노트·숫자 듣기·동사 활용·문화 노트·쉬는 날 기록·틀리기 쉬운 말·어울리는 말·돌려 말하기 기록·끊어 읽기·관용 표현·강의 메모 기록·빠른 말 듣기·다독 기록·자기소개·언어 교환·단어 가족·혼잣말·설정(모든 사용자)을 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.</p>${B('reset', null, `${ic('trash')}<span>앱 초기화</span>`, 'd')}</section>
     <p class="mut small center">스터디 · 프로토타입 1차 · 가상 데이터</p></div>`;
 }
 const SCREEN_FN = { home: scrHome, learn: scrLearn, lesson: scrLesson, result: scrResult, words: scrWords, wordform: scrWordform, review: scrReview, speak: scrSpeak, stats: scrStats, wrong: scrWrong, level: scrLevel, settings: scrSettings };
@@ -2727,30 +2768,61 @@ function cmds() {
     ['틀리기 쉬운 말', '화면', 'go:slip', 'slip'], ['틀리기 쉬운 말 고르기 퀴즈', '기능', 'n10slquiz', 'slip'], ['내가 찾은 말 적기', '기능', 'n10sladd', 'plus'], ['어울리는 말', '화면', 'go:coll', 'coll'], [`짝 고르기 바로 시작 · ${coPick().t}`, '기능', 'n10cogo:' + coPick().id, 'coll'], ['돌려 말하기', '화면', 'go:circ', 'circ'], [`돌려 말하기 · 오늘의 낱말 ${ciPick().ko}`, '기능', 'n10cigo:' + ciPick().id, 'circ'],
     // 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기
     ['끊어 읽기', '화면', 'go:chunk', 'chunk'], [`끊어 읽기 · 오늘의 문장 (${chPick().src})`, '기능', 'n12chgo:' + chPick().id, 'chunk'], ['내 문장 끊어 달라고 맡기기', '기능', 'n12chadd', 'plus'], ['관용 표현', '화면', 'go:idiom', 'idiom'], ['관용 표현 뜻 맞히기 퀴즈', '기능', 'n12idquiz', 'idiom'], ['들은 표현 선생님께 묻기', '기능', 'n12idask', 'plus'], ['강의 듣고 메모하기', '화면', 'go:lect', 'lect'], [`강의 듣고 메모 · ${lePick().t}`, '기능', 'n12lego:' + lePick().id, 'lect'],
+    // 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기
+    ['빠른 말 듣기', '화면', 'go:fast', 'fast'], [`빠른 말 듣기 · 오늘의 규칙 ${fPick().t}`, '기능', 'n16frule:' + fPick().id, 'fast'], ['빠른 말 듣고 고르기 연습', '기능', 'n16fquiz', 'fast'], ['다독 기록', '화면', 'go:rlog', 'rlog'], ['읽을거리 더하기', '기능', 'n16radd', 'plus'], ...(rCur() ? [[`이어서 읽기 기록 · ${rCur().t}`, '기능', 'n16ropen:' + rCur().id, 'rlog']] : []), ['자기소개 만들기', '화면', 'go:intro', 'intro'], [`자기소개 · ${inPick().t}`, '기능', (inRec(inPick().id) ? 'n16ipr:' : 'n16iedit:') + inPick().id, 'intro'],
+    // 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습
+    ['언어 교환 기록', '화면', 'go:xchg', 'xchg'], ['교환 파트너 더하기', '기능', 'n17xadd', 'plus'], ...(xcNext() ? [[`다음 교환 약속 · ${xcNext().n}`, '기능', 'n17xopen:' + xcNext().id, 'xchg']] : []), ['단어 가족', '화면', 'go:fam', 'fam'], [`단어 가족 · 오늘의 묶음 ${fmPick().a}`, '기능', 'n17fopen:' + fmPick().id, 'fam'], ['단어 가족 맞히기', '기능', 'n17fquiz', 'fam'], ['혼잣말 연습', '화면', 'go:self', 'self'], [`혼잣말 가리고 말하기 · ${sfNow().t}`, '기능', 'n17srun:' + sfNow().id, 'self'],
     [RT.off ? '네트워크 다시 연결 (데모)' : '네트워크 연결 끊기 (데모)', '기능', 't1net', 'wifi'], ['실시간 데모 이벤트 보내기', '기능', 't1ev', 'bell'],
     ...Object.entries(PERSONAS).filter(([id]) => id !== PID).map(([id, p]) => [`사용자 전환 · ${p.name} (${p.role})`, '기능', 'persona:' + id, 'user'])];
 }
 /* 10종14차: ⌘K 디자인 컨셉 20개 — 검색어가 있을 때만(이름·시대·디자인·컨셉·테마), 아이콘 자리에 견본 */
 function palConcepts(q) { return q ? CONCEPTS.filter(([id, n, era]) => norm(`디자인 컨셉 테마 ${n} ${era} ${id}`).includes(q)).map(([id, n, era]) => [`디자인: ${n}`, era + (id === concept ? ' · 사용 중' : ''), 'cpt:' + id, '', id]) : []; }
-function palItems() {
-  const q = norm(U.pal.q);
-  const cs = cmds().filter(c => !q || norm(c[0]).includes(q) || norm(c[1]).includes(q)).concat(palConcepts(q));
-  const rc = q ? [] : recentList().map(id => [SCR[id].t, '최근', 'go:' + id, SICON[id]]); // 10종1차: 빈 검색이면 최근 사용 먼저
-  const ws = q ? L().words.filter(w => norm(w.w + ' ' + w.m + ' ' + w.r).includes(q)).slice(0, 5).map(w => [`${w.w} — ${w.m}`, '단어', 'word:' + w.w, 'word']) : [];
-  return rc.concat(cs, ws);
+/* 10종15차: ⌘K 결과 규칙 — 검색어가 있으면 묶음(화면·기능 → 디자인 → 단어, 기존 순서)별로 처음 5개 + "더 보기 (+N)" 줄, 전체 상한 없음 */
+const PAL_N = 5;
+function palGroups() {
+  const q = norm(U.pal.q); if (!q) return null;
+  return [['cmd', '화면·기능', cmds().filter(c => norm(c[0]).includes(q) || norm(c[1]).includes(q))], ['cpt', '디자인', palConcepts(q)],
+    ['word', '단어', L().words.filter(w => norm(w.w + ' ' + w.m + ' ' + w.r).includes(q)).map(w => [`${w.w} — ${w.m}`, '단어', 'word:' + w.w, 'word'])]].filter(g => g[2].length);
+}
+function palCount() { const g = palGroups(); return g ? g.reduce((n, x) => n + x[2].length, 0) : palItems().length; }
+function palItems() { // 화살표·Enter가 거치는 줄(묶음 안 항목 + "더 보기" 줄)
+  const gs = palGroups();
+  if (!gs) return recentList().map(id => [SCR[id].t, '최근', 'go:' + id, SICON[id]]).concat(cmds()); // 10종1차: 빈 검색이면 최근 사용 먼저 (그대로)
+  const open = U.pal.open || {}, out = [];
+  gs.forEach(([g, , it]) => { const all = open[g] || it.length <= PAL_N; it.slice(0, all ? it.length : PAL_N).forEach(c => out.push(c)); if (!all) out.push([`더 보기 (+${it.length - PAL_N})`, '', 'pmore:' + g, 'plus', '', g]); });
+  return out;
 }
 function palList() {
   const it = palItems(); if (U.pal.i >= it.length) U.pal.i = Math.max(0, it.length - 1);
   if (!it.length) return `<p class="pal-empty mut">‘${esc(U.pal.q)}’에 맞는 화면·기능·단어가 없어요</p>`;
-  return it.map((c, k) => `<div class="pal-it${k === U.pal.i ? ' on' : ''}" role="option" id="pal-${k}" aria-selected="${k === U.pal.i}" data-a="run" data-v="${esc(c[2])}">${c[4] ? cswatch(c[4]) : ic(c[3])}<span class="clip">${esc(c[0])}</span><em>${c[1]}</em></div>`).join('');
+  const row = (c, k) => c[5] ? `<div class="pal-it pal-more${k === U.pal.i ? ' on' : ''}" role="option" id="pal-${k}" aria-selected="${k === U.pal.i}" data-a="run" data-v="${esc(c[2])}">${ic(c[3])}<span class="clip">${esc(c[0])}</span></div>`
+    : `<div class="pal-it${k === U.pal.i ? ' on' : ''}" role="option" id="pal-${k}" aria-selected="${k === U.pal.i}" data-a="run" data-v="${esc(c[2])}">${c[4] ? cswatch(c[4]) : ic(c[3])}<span class="clip">${esc(c[0])}</span><em>${c[1]}</em></div>`;
+  const gs = palGroups(); if (!gs) return it.map(row).join('');
+  let k = 0;
+  const by = {}; it.forEach(c => { const g = c[5] || (c[2].startsWith('cpt:') ? 'cpt' : c[2].startsWith('word:') ? 'word' : 'cmd'); (by[g] = by[g] || []).push(row(c, k++)); });
+  return gs.map(([g, n, all]) => `<div role="group" aria-label="${n} ${all.length}개" class="pal-g"><div class="pal-gh" aria-hidden="true">${n} <span class="num">${all.length}</span></div>${by[g].join('')}</div>`).join('');
+}
+function palMore(g) { // "더 보기" → 그 묶음만 다 펼치고, 펼쳐진 첫 새 항목으로
+  const k = palItems().findIndex(c => c[5] === g); if (k < 0) return;
+  U.pal.open = Object.assign({}, U.pal.open, { [g]: 1 }); U.pal.i = k; palSync(false);
+  const q = $('#pal-q'); if (q && document.activeElement !== q) q.focus({ preventScroll: true });
+  const o = $('#pal-' + k); if (o) o.scrollIntoView({ block: 'nearest' });
+}
+let palT = 0;
+function palSync(say) { // 목록·결과 수·aria-activedescendant 갱신, 입력이 멈추면 결과 수를 한 번 읽어 줌
+  const l = $('#pal-list'); if (!l) return; l.innerHTML = palList();
+  const n = palCount(), q = U.pal.q.trim(), c = $('#pal-cnt'); if (c) c.textContent = q && n ? `검색 결과 ${n}개` : '';
+  const it = palItems(), inp = $('#pal-q'); if (inp) inp.setAttribute('aria-activedescendant', it.length ? 'pal-' + U.pal.i : '');
+  if (say) { clearTimeout(palT); palT = setTimeout(() => { if (U.ov === 'pal' && q) announce(n ? `검색 결과 ${n}개` : `‘${q}’에 맞는 결과가 없어요`); }, 700); }
 }
 function ovPal() {
   const it = palItems();
   return `<div class="layer" data-ov="pal"><div class="scrim" data-a="closeov"></div><div class="pal sheet${U.ovAnim ? ' pop' : ''}" role="dialog" aria-modal="true" aria-label="검색과 바로가기">
     <div class="pal-in">${ic('search')}<input id="pal-q" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-activedescendant="${it.length ? 'pal-' + U.pal.i : ''}" aria-label="화면·기능·단어 검색" placeholder="화면·기능·단어 검색" value="${esc(U.pal.q)}" data-in="pal" autocomplete="off"><kbd>esc</kbd></div>
-    <div class="pal-list" id="pal-list" role="listbox" aria-label="검색 결과">${palList()}</div><p class="pal-hint mut small">↑↓ 이동 · Enter 열기 · Esc 닫기</p></div></div>`;
+    <div class="pal-list" id="pal-list" role="listbox" aria-label="검색 결과">${palList()}</div><p class="pal-hint mut small"><span id="pal-cnt" class="pal-cnt">${U.pal.q.trim() && palCount() ? `검색 결과 ${palCount()}개` : ''}</span>↑↓ 이동 · Enter 열기·펼치기 · Esc 닫기</p></div></div>`;
 }
 function runCmd(c) {
+  if (c.startsWith('pmore:')) return palMore(c.slice(6)); // 10종15차: 묶음 펼치기(팔레트는 열린 채)
   const [k, v] = c.split(':');
   U.ov = null; U.ret = [];
   if (k === 'go') { if (v === 'lesson' || v === 'next') return act.next(); return SCR[v].tab === v && !SCR[v].sub ? tab(v) : go(v); }
@@ -2768,7 +2840,7 @@ function ovMenu() {
   const g = [['학습', [['learn', '학습 코스', 'book'], ['lesson', '이어서 학습', 'play'], ['level', '레벨 테스트', 'target'], ['wrong', '오답 노트', 'note']]],
     ['단어', [['words', '단어장', 'cards'], ['wordform', '단어 추가', 'plus'], ['review', '카드 복습', 'flip']]],
     ['말하기·기록', [['speak', '듣기·말하기', 'mic'], ['stats', '학습 기록', 'chart']]],
-    ['더 공부하기', [['read', '읽기 지문', 'read'], ['dict', '받아쓰기', 'ear'], ['exam', '시험 플래너', 'cal'], ['tutor', 'AI 튜터', 'spark'], ['role', '상황 회화', 'chat'], ['gram', '문법 노트', 'gram'], ['focus', '집중 타이머', 'timer'], ['write', '작문 첨삭', 'pen'], ['duel', '단어 퀴즈 대결', 'bolt'], ['plan', '주간 학습 계획', 'week'], ['class', '1:1 수업 예약', 'video'], ['shadow', '섀도잉', 'wave'], ['listen', '듣기 재생목록', 'head'], ['speech', '발표 리허설', 'podium'], ['pair', '헷갈리는 소리 구별', 'pairs'], ['real', '실전 써 보기', 'walk'], ['tone', '말투 바꾸기', 'tone'], ['ask', '질문 노트', 'ask'], ['nums', '숫자 듣기', 'nums'], ['conj', '동사 활용', 'conj'], ['cult', '문화 노트', 'cult'], ['rest', '쉬어 가기', 'rest'], ['slip', '틀리기 쉬운 말', 'slip'], ['coll', '어울리는 말', 'coll'], ['circ', '돌려 말하기', 'circ'], ['chunk', '끊어 읽기', 'chunk'], ['idiom', '관용 표현', 'idiom'], ['lect', '강의 듣고 메모하기', 'lect']]] /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */,
+    ['더 공부하기', [['read', '읽기 지문', 'read'], ['dict', '받아쓰기', 'ear'], ['exam', '시험 플래너', 'cal'], ['tutor', 'AI 튜터', 'spark'], ['role', '상황 회화', 'chat'], ['gram', '문법 노트', 'gram'], ['focus', '집중 타이머', 'timer'], ['write', '작문 첨삭', 'pen'], ['duel', '단어 퀴즈 대결', 'bolt'], ['plan', '주간 학습 계획', 'week'], ['class', '1:1 수업 예약', 'video'], ['shadow', '섀도잉', 'wave'], ['listen', '듣기 재생목록', 'head'], ['speech', '발표 리허설', 'podium'], ['pair', '헷갈리는 소리 구별', 'pairs'], ['real', '실전 써 보기', 'walk'], ['tone', '말투 바꾸기', 'tone'], ['ask', '질문 노트', 'ask'], ['nums', '숫자 듣기', 'nums'], ['conj', '동사 활용', 'conj'], ['cult', '문화 노트', 'cult'], ['rest', '쉬어 가기', 'rest'], ['slip', '틀리기 쉬운 말', 'slip'], ['coll', '어울리는 말', 'coll'], ['circ', '돌려 말하기', 'circ'], ['chunk', '끊어 읽기', 'chunk'], ['idiom', '관용 표현', 'idiom'], ['lect', '강의 듣고 메모하기', 'lect'], ['fast', '빠른 말 듣기', 'fast'], ['rlog', '다독 기록', 'rlog'], ['intro', '자기소개 만들기', 'intro'], ['xchg', '언어 교환 기록', 'xchg'], ['fam', '단어 가족', 'fam'], ['self', '혼잣말 연습', 'self']]] /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */,
     ['앱', [['home', '홈', 'home'], ['settings', '설정', 'gear'], ['pal', '검색 (⌘K)', 'search'], ['noti', '알림 센터', 'bell']]]];
   return `<div class="layer" data-ov="menu"><div class="scrim" data-a="closeov"></div><div class="sheet side-sheet${U.ovAnim ? ' pop' : ''}" role="dialog" aria-modal="true" aria-labelledby="menu-h">
     <div class="sh-hd"><h2 class="h2" id="menu-h">전체 메뉴</h2>${IB('closeov', null, 'close', '전체 메뉴 닫기', 'soft')}</div>
@@ -2809,7 +2881,7 @@ function ovOnb() {
 
 /* ===== 렌더 (상태 → 화면 전체) ===== */
 const app = document.getElementById('app');
-function title() { const c = cur(); const t1 = t1Title(c) || t2Title(c) || t3Title(c) || t5Title(c) || t6Title(c) || t8Title(c) || t9Title(c) || t10Title(c) || t12Title(c); /* 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */ if (t1) return t1; /* 10종1차 · 10종2차 */ return c.s === 'wordform' && U.wform && U.wform.id ? '단어 수정' : SCR[c.s].t; }
+function title() { const c = cur(); const t1 = t1Title(c) || t2Title(c) || t3Title(c) || t5Title(c) || t6Title(c) || t8Title(c) || t9Title(c) || t10Title(c) || t12Title(c) || t16Title(c) || t17Title(c); /* 10종17차 */ /* 10종16차 */ /* 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */ if (t1) return t1; /* 10종1차 · 10종2차 */ return c.s === 'wordform' && U.wform && U.wform.id ? '단어 수정' : SCR[c.s].t; }
 function render() {
   const before = selOf(document.activeElement), c = cur(), meta = SCR[c.s], un = S.noti.filter(n => !n.r && (n.cat !== 'news' || S.prefs.news)).length;
   document.documentElement.classList.toggle('rm', !!S.prefs.rm);
@@ -2913,6 +2985,8 @@ function setLang(l, quiet) {
   t9Lang(); // 10종9차
   t10Lang(); // 10종10차
   t12Lang(); // 10종12차
+  t16Lang(); // 10종16차
+  t17Lang(); // 10종17차
   enter(cur().s, {}); render();
   if (!quiet) toast(`학습 언어를 ${COURSE[l].name}${__jo(COURSE[l].name, '(으)로')} 바꿨어요`);
 }
@@ -2921,7 +2995,7 @@ function pref(k) { S.prefs[k] = !S.prefs[k]; save(); render(); }
 function finishOnb() { try { localStorage.setItem(ONBKEY, '1'); } catch (e) {} U.onb = null; render(); restore(); toast(`${P().nick}님, ${C().name} 학습을 시작해요. 하루 ${S.goal}분 목표!`); }
 function resetApp() {
   try { Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  PID = 'mina'; T1.clear(); RT = rtLoad(); clearInterval(rtTimer); U.ai = null; U.dc = null; U.ex = null; U.exf = null; U.rd = null; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ /* 10종2차: 새 기능 저장(study-t2-*)도 함께 */ // 10종1차: 사람·실시간·새 기능 저장도 함께 초기화(키는 위에서 study- 접두어로 모두 지움)
+  PID = 'mina'; T1.clear(); RT = rtLoad(); clearInterval(rtTimer); U.ai = null; U.dc = null; U.ex = null; U.exf = null; U.rd = null; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ /* 10종2차: 새 기능 저장(study-t2-*)도 함께 */ // 10종1차: 사람·실시간·새 기능 저장도 함께 초기화(키는 위에서 study- 접두어로 모두 지움)
   S = fresh(); U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.onb = { step: 0 }; U.ret = [];
   U.focus = null; render();
 }
@@ -2955,7 +3029,7 @@ app.addEventListener('input', e => {
   const v = e.target.value;
   if (k === 'wq') { U.wq = v; $('#wlist').innerHTML = wordList(); }
   else if (k === 'typed') { U.ls.typed = v; if (U.ls.err) { U.ls.err = ''; const er = $('.q-err'); if (er) er.remove(); e.target.removeAttribute('aria-invalid'); } }
-  else if (k === 'pal') { U.pal.q = v; U.pal.i = 0; $('#pal-list').innerHTML = palList(); const it = palItems(); e.target.setAttribute('aria-activedescendant', it.length ? 'pal-0' : ''); }
+  else if (k === 'pal') { U.pal.q = v; U.pal.i = 0; U.pal.open = {}; palSync(true); } // 10종15차: 묶음·결과 수
   else if (k.startsWith('wf-')) U.wform[k.slice(3)] = v;
   else t1Input(k, v, e.target); // 10종1차
 });
@@ -3000,10 +3074,12 @@ document.addEventListener('keydown', e => {
   if (k === '/' && !inField) { e.preventDefault(); openOv('pal'); }
 });
 
-/* ===== 디자인 전환 버튼 (오른쪽 위, 컨셉 패널 = menuitemradio) ===== */
+/* ===== 디자인 전환 버튼 (10종15차: 오른쪽 아래·탭바 위, 컨셉 패널 = menuitemradio, 버튼 위로 열림) ===== */
 const dswEl = document.getElementById('dsw');
 function renderDsw() {
-  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true" aria-controls="dsw-panel"><i aria-hidden="true"></i>디자인</button>
+  dswEl.classList.toggle('open', dswOpen); // 10종15차: 패널이 열려 있으면 겹침 화면 숨김 규칙에서 제외
+  const cn = (CONCEPTS.find(x => x[0] === concept) || [])[1] || '';
+  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true" aria-controls="dsw-panel"><i aria-hidden="true"></i>디자인<span class="dsw-cn">· ${cn}</span></button>
     ${dswOpen ? `<div class="dsw-panel" id="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h" aria-hidden="true">디자인 컨셉 ${CONCEPTS.length}가지</div>
       ${CONCEPTS.map(([id, n, era, d]) => `<button type="button" role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}" tabindex="${id === concept ? 0 : -1}">${cswatch(id)}<span class="dsw-tx"><span class="dsw-n"><span>${n}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
@@ -3137,7 +3213,7 @@ function switchPersona(pid) {
   if (pid === PID) { t1Toast(`이미 ${P().name}님으로 보고 있어요`); return; }
   save(); PID = pid; try { localStorage.setItem(PKEY, pid); } catch (e) {}
   T1.clear(); S = load(); save();
-  U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.ls = null; U.rv = null; U.lv = null; U.ai = null; U.dc = null; U.ex = null; U.rd = null; U.ov = null; U.ret = []; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ /* 10종2차 */
+  U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.ls = null; U.rv = null; U.lv = null; U.ai = null; U.dc = null; U.ex = null; U.rd = null; U.ov = null; U.ret = []; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ /* 10종2차 */
   clearInterval(recT); U.anim = 'tab'; U.focus = 'h1'; render(); window.scrollTo(0, 0);
   t1Toast(`${P().name}님으로 바꿨어요 · ${C().name} 학습 중`);
 }
@@ -3147,12 +3223,20 @@ function personaPanel() {
 
 /* ===== 10종1차: ④ AI 튜터 목업 (study-t1-ai, 사람별 대화) — 질문 → 목업 답변 + 화면 이동 버튼, 오프라인이면 대기열 ===== */
 const aiData = (pid = PID) => T1.get('ai', () => ({ msgs: [{ id: 'm0', who: 'ai', t: `${PERSONAS[pid].nick}님, 무엇이든 물어보세요. 단어 뜻·문법·오늘 공부할 거리까지 답해 드려요.`, act: [] }] }), pid);
-const AISUG = ['오늘 뭐 공부하면 좋을까?', '복습할 단어 알려 줘', 'since와 for 차이가 뭐야?', '발음 연습은 어떻게 해?', '시험까지 계획 짜 줘', '회화 연습하고 싶어', '집중이 안 돼', '작문 첨삭 받고 싶어', '이번 주 계획 세워 줘', '원어민 수업 예약하고 싶어', '섀도잉은 어떻게 해?', '발표 연습하고 싶어', 'r이랑 l이 헷갈려', '정중하게 말하는 법 알려 줘', '숫자가 잘 안 들려', '불규칙 동사가 헷갈려', '다음 주 시험이라 쉬어야 해', '콩글리시 고치고 싶어', '어울리는 동사가 헷갈려', '단어가 생각 안 나면 어떻게 해?', '긴 문장이 해석이 안 돼', '관용 표현이 헷갈려', '강의 들으면서 메모를 못 하겠어'] /* 10종12차: 끊어 읽기·관용 표현·강의 메모 */ /* 10종9차: 동사 활용·쉬어 가기 · 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */ /* 10종2차: 회화·집중 질문 · 10종3차: 작문·주간 계획 · 10종5차: 수업·섀도잉 · 10종6차: 발표·소리 구별 · 10종8차: 말투·숫자 듣기 */;
+const AISUG = ['오늘 뭐 공부하면 좋을까?', '복습할 단어 알려 줘', 'since와 for 차이가 뭐야?', '발음 연습은 어떻게 해?', '시험까지 계획 짜 줘', '회화 연습하고 싶어', '집중이 안 돼', '작문 첨삭 받고 싶어', '이번 주 계획 세워 줘', '원어민 수업 예약하고 싶어', '섀도잉은 어떻게 해?', '발표 연습하고 싶어', 'r이랑 l이 헷갈려', '정중하게 말하는 법 알려 줘', '숫자가 잘 안 들려', '불규칙 동사가 헷갈려', '다음 주 시험이라 쉬어야 해', '콩글리시 고치고 싶어', '어울리는 동사가 헷갈려', '단어가 생각 안 나면 어떻게 해?', '긴 문장이 해석이 안 돼', '관용 표현이 헷갈려', '강의 들으면서 메모를 못 하겠어', '원어민 말이 너무 빨라', '원서 읽은 걸 기록하고 싶어', '자기소개 준비하고 싶어', '언어 교환 때 뭘 얘기하지?', '단어를 묶어서 외우고 싶어', '혼잣말로 연습하고 싶어'] /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종12차: 끊어 읽기·관용 표현·강의 메모 */ /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종9차: 동사 활용·쉬어 가기 · 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */ /* 10종2차: 회화·집중 질문 · 10종3차: 작문·주간 계획 · 10종5차: 수업·섀도잉 · 10종6차: 발표·소리 구별 · 10종8차: 말투·숫자 듣기 */;
 function aiAnswer(q, pid = PID) {
   const st = pid === PID ? S : (() => { try { return JSON.parse(localStorage.getItem(pid === 'mina' ? KEY : 'study-t1-pstate-' + pid)) || S; } catch (e) { return S; } })();
   const Ls = st.L[st.lang], nq = String(q).toLowerCase();
   const vocab = Ls.words.find(w => w.w.length > 1 && nq.includes(w.w.toLowerCase()));
   if (vocab) return { t: `‘${vocab.w}’${__jo(vocab.w, '은(는)')} ‘${vocab.m}’${__jo(vocab.m, '이(가)') === '이' ? '이라는' : '라는'} 뜻이에요.${vocab.ex ? ` 예문: ${vocab.ex}` : ''} 단어장에 있으니 카드 복습 때 다시 나와요.`, act: [['단어장에서 보기', 'word:' + vocab.w]] };
+  // 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 답변
+  if (/언어 교환|교환 파트너|랭귀지 익스체인지|language exchange|외국인 친구/.test(nq)) { const p = xcData(pid).ps.find(z => z.lang === st.lang), tp = XTOPIC[st.lang][today() % XTOPIC[st.lang].length]; return { t: `언어 교환은 시간을 반씩 나눠 한 언어만 쓰는 게 요령이에요. 오늘은 ‘${tp.t}’ 주제로 ‘${tp.q[0][0]}’부터 물어보세요. 끝나면 배운 표현을 바로 적어 두면 단어장으로 옮길 수 있어요.`, act: p ? [['언어 교환 기록', 'go:xchg'], [`${p.n} 만남 기록`, 'n17xopen:' + p.id]] : [['언어 교환 기록', 'go:xchg'], ['파트너 더하기', 'n17xadd']] }; }
+  if (/단어 가족|묶어서 외|접두사|접미사|어근|파생|한자 한 글자/.test(nq)) { const d = fmData(pid), gs = FAM[st.lang], g = gs.find(z => z.ws.some(x => d.miss[st.lang + ':' + x.w] && !d.got[st.lang + ':' + x.w])) || gs.find(z => z.ws.some(x => !d.got[st.lang + ':' + x.w])) || gs[0]; return { t: `낱말을 하나씩 외우기보다 같은 조각을 가진 낱말끼리 묶으면 오래 남아요. ${st.lang === 'ja' ? '会를 알면 会社·会議·会話의 뜻이 함께 보여요.' : 'un-을 알면 unhappy·unfair·unusual의 뜻이 함께 보여요.'} 오늘은 ‘${g.a}’ 묶음부터 볼까요?`, act: [['단어 가족', 'go:fam'], [g.a + ' 묶음', 'n17fopen:' + g.id]] }; }
+  if (/혼잣말|중얼|혼자 말|머릿속 번역|일상 표현/.test(nq)) { const h = new Date().getHours(), s = SELF[st.lang].find(z => z.hs.includes(h)) || SELF[st.lang][0]; return { t: `혼잣말은 지금 하는 일을 짧게 말하는 연습이라 상대가 없어도 언제든 할 수 있어요. 지금은 ‘${s.t}’ 시간이니 ‘${s.ls[0][0]}’처럼 말해 보세요. 우리말을 보고 먼저 말한 뒤 확인하면 더 빨리 늘어요.`, act: [['혼잣말 연습', 'go:self'], [s.t + ' 가리고 말하기', 'n17srun:' + s.id]] }; }
+  // 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기 답변
+  if (/빠른 말|빨리 말|말이 빨라|너무 빨라|연음|축약|gonna|wanna|てる|ちゃう/.test(nq)) { const d = fastData(pid), it = FAST[st.lang].items, w = it.find(x => d.miss[st.lang + ':' + x.id] && !d.got[st.lang + ':' + x.id]), r = FAST[st.lang].rules.find(z => z.id === (w || it[0]).r); return { t: `아는 문장도 빠르게 말하면 소리가 줄고 이어져서 안 들려요. ${st.lang === 'ja' ? '見ています가 見てます로, 忘れてしまった가 忘れちゃった로 줄어드는 것처럼' : 'going to가 gonna로, did you가 didja로 바뀌는 것처럼'} 규칙 네 가지만 알아도 훨씬 잘 들려요. 오늘은 ‘${r.t}’부터 천천히·빠르게 번갈아 들어 보세요.`, act: [['빠른 말 듣기', 'go:fast'], [r.t + ' 듣기', 'n16frule:' + r.id]] }; }
+  if (/다독|원서|책을? 읽|읽은 책|소설|읽을거리|만화/.test(nq)) { const d = rlogData(pid), b = d.books.find(z => z.lang === st.lang && z.st === 'ing'); return { t: `다독은 쉬운 글을 많이 읽는 거예요. 한 쪽에 모르는 낱말이 두세 개 이하인 글을 고르고, 사전은 줄거리가 막힐 때만 찾아요. ${b ? `지금 읽는 ‘${b.t}’에 오늘 읽은 쪽수를 적어 보세요.` : '읽고 있는 책이나 기사를 다독 기록에 더해 보세요.'}`, act: b ? [['다독 기록', 'go:rlog'], ['이어서 적기', 'n16ropen:' + b.id]] : [['다독 기록', 'go:rlog'], ['읽을거리 더하기', 'n16radd']] }; }
+  if (/자기소개|자기 소개|첫인사|첫 인사|면접|introduce myself|はじめまして/.test(nq)) { const l = INTRO[st.lang], d = introData(pid), x = l.find(z => !d.s[st.lang + ':' + z.id]) || l[0]; return { t: `자기소개는 이름 → 상대가 궁금한 한 가지(전공·맡은 일) → 대화를 이어 갈 고리(취미·바람) 순서로 30초 안팎이면 충분해요. ${st.lang === 'ja' ? '정중한 자리에서는 申します·おります를 써 보세요.' : '이름 뒤에서 한 번 쉬면 또렷하게 들려요.'} ‘${x.t}’ 자기소개를 빈칸만 채워 만들어 볼까요?`, act: [['자기소개 만들기', 'go:intro'], [x.t + ' 만들기', 'n16iedit:' + x.id]] }; }
   // 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 답변
   if (/끊어 읽|긴 문장|해석이 안|해석이 막|직독직해|문장 구조/.test(nq)) { const l = CHUNK[st.lang], b = chunkData(pid).best, x = l.find(z => b[st.lang + ':' + z.id] == null) || l[0]; return { t: `긴 문장은 처음부터 끝까지 한 번에 옮기려 하지 말고 의미 단위로 끊어 앞에서부터 읽어 보세요. ${st.lang === 'ja' ? '조사 は・が・を・で 뒤나 쉼표(、) 뒤에서 끊으면 무엇이·어디서·언제가 차례로 보여요.' : '관계사(who·which·that)와 접속사 앞, 쉼표 뒤, 전치사구 앞에서 끊으면 주어와 동사가 한눈에 보여요.'} 끊어 읽기에서 ${x.src} 문장부터 끊어 보세요.`, act: [['끊어 읽기', 'go:chunk'], ['오늘의 문장 끊기', 'n12chgo:' + x.id]] }; }
   if (/관용|숙어|이디엄|idiom|break the ice|piece of cake|猫の手|顔が広い/.test(nq)) { const d = idiomData(pid), l = IDIOM[st.lang], x = l.find(z => d.st[st.lang + ':' + z.id] === 'conf') || l.find(z => !d.st[st.lang + ':' + z.id]) || l[0]; return { t: `관용 표현은 낱말을 하나씩 옮기면 엉뚱한 뜻이 돼요. ${st.lang === 'ja' ? '顔が広い는 ‘얼굴이 넓다’가 아니라 ‘아는 사람이 많다’예요.' : 'break the ice는 ‘얼음을 깨다’가 아니라 ‘어색한 분위기를 풀다’예요.'} 글자 그대로의 뜻과 실제 뜻, 쓰는 상황을 함께 익혀 보세요. 오늘은 ‘${x.t}’부터 볼까요?`, act: [['관용 표현', 'go:idiom'], ['뜻 맞히기 퀴즈', 'n12idquiz']] }; }
@@ -3745,7 +3829,7 @@ function t2Enter(s) { if (s === 'role') U.rl = null; if (s === 'gram') U.gm = nu
 function t2Input(k, v, el) { // 10종2차: 새 입력칸
   if (k === 'gmemo' && U.gm) { U.gm.memo = v; const h = $('#gm-mhint .num'); if (h) h.textContent = v.length; if (U.gm.merr && v.trim().length <= 200) { U.gm.merr = ''; const er = $('#gm-merr'); if (er) er.remove(); el.removeAttribute('aria-invalid'); el.setAttribute('aria-describedby', 'gm-mhint'); } }
   else if (k === 'fcmin' && U.fcf) { U.fcf.custom = v; if (U.fcf.err) { U.fcf.err = ''; const er = $('#fc-err'); if (er) er.remove(); el.removeAttribute('aria-invalid'); } const s = $('#fc-start span'); if (s) s.textContent = `${v.trim() ? v.trim() : focusData().pref.min}분 집중 시작`; }
-  else { t3Input(k, v, el); t5Input(k, v, el); t6Input(k, v, el); t8Input(k, v, el); t9Input(k, v, el); t10Input(k, v, el); t12Input(k, v, el); } // 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차
+  else { t3Input(k, v, el); t5Input(k, v, el); t6Input(k, v, el); t8Input(k, v, el); t9Input(k, v, el); t10Input(k, v, el); t12Input(k, v, el); t16Input(k, v, el); /* 10종16차 */ t17Input(k, v, el); /* 10종17차 */ } // 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차
 }
 function t2Submit(f) { if (f === 'gmemo') gramMemoSave(); else if (f === 'focus') focusStart(); else t3Submit(f); /* 10종3차 */ }
 window.__t2 = { role: () => U.rl, focus: () => focusData(), fcEnd: s => { const r = focusData().run; if (r && !r.paused) { r.end = Date.now() + s * 1000; T2.save('focus'); } }, tick: fcTick }; // 10종2차: 테스트·데모용
@@ -4820,7 +4904,7 @@ function t6Input(k, v, el) { // 10종6차: 새 입력칸
   else if (f && k === 't6sq') f.qs = v;
   else if (k === 't6rm' && U.t6f) { U.t6f.memo = v; const n = $('#rf-n'); if (n) n.textContent = v.length; if (U.t6f.err && /메모/.test(U.t6f.err)) { U.t6f.err = ''; const er = $('#rf-err'); if (er) er.remove(); } }
 }
-function t6Submit(f) { if (f === 't6speech') spSave(); else if (f === 't6real') reSave(); else { t8Submit(f); t9Submit(f); t10Submit(f); t12Submit(f); } /* 10종8차 · 10종9차 · 10종10차 · 10종12차 */ }
+function t6Submit(f) { if (f === 't6speech') spSave(); else if (f === 't6real') reSave(); else { t8Submit(f); t9Submit(f); t10Submit(f); t12Submit(f); t16Submit(f); /* 10종16차 */ t17Submit(f); /* 10종17차 */ } /* 10종8차 · 10종9차 · 10종10차 · 10종12차 */ }
 window.__t6 = { speech: () => speechData(), r: () => U.t6r, pair: () => pairData(), q: () => U.t6q, real: () => realData(), fin: secs => { const u = U.t6r, x = u && spTalk(u.id); if (x) spFinish(x, secs); } }; // 10종6차: 테스트·데모용
 
 /* ===== 10종8차: 공통 — 아이콘 더하기 · 기능별 저장 도우미 (키 study-t8-<기능>, 사람별로 나눠 저장) ===== */
@@ -6468,8 +6552,859 @@ function t12Input(k, v, el) { // 10종12차: 새 입력칸
 function t12Submit(f) { if (f === 't12chunk') chSave(); else if (f === 't12idiom') idSave(); else if (f === 't12lect') leCheck(); }
 window.__t12 = { chunk: () => chunkData(), cq: () => U.t12c, idiom: () => idiomData(), iq: () => U.t12iq, lect: () => lectData(), lq: () => U.t12l, tm: () => t12Tm, CHUNK, IDIOM, LECT, chP, leDur }; // 10종12차: 테스트·데모용
 
+/* ===== 10종16차: 공통 — 아이콘 더하기 · 기능별 저장 도우미 (키 study-t16-<기능>, 사람별로 나눠 저장) ===== */
+Object.assign(I, { // 10종16차: 새 아이콘
+  fast: 'M2 12h3l2.5-5 4 10 3-7 2 2H22',
+  rlog: 'M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z',
+  intro: 'M8 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 8 11zM2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 4.5h7V10h-3l-2.5 2.2V10h-1.5z'
+});
+const T16 = { // 10종16차: { [사람 id]: 데이터 } 모양으로 키 하나에 저장
+  c: {},
+  get(k, def, pid = PID) { const ck = k + ':' + pid; if (this.c[ck]) return this.c[ck]; let v; try { v = (JSON.parse(localStorage.getItem('study-t16-' + k) || '{}') || {})[pid]; } catch (e) {} return this.c[ck] = v == null ? def() : v; },
+  save(k, pid = PID) { try { const o = JSON.parse(localStorage.getItem('study-t16-' + k) || '{}') || {}; o[pid] = this.c[k + ':' + pid]; localStorage.setItem('study-t16-' + k, JSON.stringify(o)); } catch (e) {} },
+  clear() { this.c = {}; }
+};
+Object.assign(SCR, { // 10종16차: 새 화면 (탭 5개 IA 유지 — 모두 학습 탭 하위 화면)
+  fast: { t: '빠른 말 듣기', tab: 'learn', sub: 1 }, rlog: { t: '다독 기록', tab: 'learn', sub: 1 }, intro: { t: '자기소개 만들기', tab: 'learn', sub: 1 }
+});
+Object.assign(SICON, { fast: 'fast', rlog: 'rlog', intro: 'intro' });
+function t16Title(c) { // 10종16차: 하위 보기 제목
+  if (c.s === 'fast' && c.v === 'quiz') return '듣고 고르기';
+  if (c.s === 'fast' && c.id) return fRule(c.id) ? '소리 규칙' : null;
+  if (c.s === 'rlog' && c.v === 'add') return '읽을거리 더하기';
+  if (c.s === 'rlog' && c.v === 'done') return rBook(c.id) ? '다 읽었어요' : null;
+  if (c.s === 'rlog' && c.id) return rBook(c.id) ? '읽기 기록' : null;
+  if (c.s === 'intro' && c.v === 'edit') return inSit(c.id) ? '자기소개 쓰기' : null;
+  if (c.s === 'intro' && c.v === 'pr') return inSit(c.id) ? '소리 내어 연습' : null;
+  return null;
+}
+const t16nf = (icon, t, a, label) => `<div class="narrow"><div class="card">${empty(icon, t, '언어를 바꿨거나 지워진 항목이에요', B(a, null, label, 'p'))}</div></div>`; // 10종16차: 못 찾음
+const t16sync = m => m.sync === 'wait' ? '<span class="badge">연결 대기</span>' : m.fb ? '<span class="badge ok">선생님 답변</span>' : '<span class="badge">답변 기다림</span>';
+const t16say = (t, rate) => { if (!t9say(jaDisp(t), rate)) t1Toast(`이 기기에서는 소리가 나지 않아요 · ${jaDisp(t)}`); };
+const t16ago = d => { const n = today() - d; return n <= 0 ? '오늘' : n === 1 ? '어제' : `${n}일 전`; };
+const t16fld = (id, k, lb, val, err, o = {}) => `<div class="field${err ? ' invalid' : ''}"><label for="${id}">${lb} <span class="req">${o.req ? '필수' : '선택'}</span></label><input id="${id}" data-in="${k}" value="${esc(val)}" maxlength="${o.max || 40}" autocomplete="off"${o.num ? ' inputmode="numeric"' : ''}${o.lang ? ` lang="${S.lang}"` : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${err ? ` aria-invalid="true" aria-describedby="${id}-e"` : o.hint ? ` aria-describedby="${id}-h"` : ''}>${o.hint && !err ? `<p class="mut small" id="${id}-h">${o.hint}</p>` : ''}${err ? `<p class="err" id="${id}-e">${ic('x')}${err}</p>` : ''}</div>`;
+const t16errsum = (id, e) => { const n = Object.keys(e).length; return n ? `<p class="err-sum" role="alert" tabindex="-1" id="${id}">${ic('x')}입력한 내용을 확인해 주세요 (${n}곳)</p>` : ''; };
+
+/* ===== 10종16차: ① 빠른 말 듣기 (study-t16-fast, 사람별 익힌 문장·다시 들을 문장·연습 기록) — 연음·축약 규칙별 또박또박/빠르게 듣기 → 듣고 고르기 연습(들린 소리→원래 문장, 원래 문장→들리는 소리) ===== */
+const FAST = {
+  en: { rules: [
+      { id: 'con', t: '줄여 말하기', d: 'going to가 gonna가 되듯 자주 쓰는 말이 짧게 뭉쳐요.', tip: 'to·of·have가 앞말에 붙어 -na·-ta·-da로 들려요.' },
+      { id: 'link', t: '이어 말하기', d: '앞 낱말 끝 자음이 뒤 낱말 첫 모음과 붙어 한 낱말처럼 들려요.', tip: 'check it out은 체-키-라웃처럼 이어져요.' },
+      { id: 'mix', t: '섞여 바뀌기', d: 'd·t 뒤에 you가 오면 소리가 섞여 쥬·츄로 바뀌어요.', tip: 'did you → 디쥬, meet you → 미츄' },
+      { id: 'drop', t: '약해지고 사라지기', d: '모음 사이 t는 ㄹ처럼 약해지고, him·her의 h는 잘 들리지 않아요.', tip: 'a lot of → 얼라러, tell him → 텔림' }],
+    items: [
+      { id: 'e1', r: 'con', full: "I'm going to call you later.", fast: "I'm gonna call ya later.", ko: '이따 전화할게.' },
+      { id: 'e2', r: 'con', full: 'Do you want to grab lunch?', fast: 'Ya wanna grab lunch?', ko: '점심 먹으러 갈래?' },
+      { id: 'e3', r: 'con', full: "I don't know what to say.", fast: 'I dunno whatta say.', ko: '뭐라고 해야 할지 모르겠어.' },
+      { id: 'e4', r: 'link', full: 'Check it out.', fast: 'Che-ki-dout.', ko: '이것 좀 봐.' },
+      { id: 'e5', r: 'link', full: 'Can I have an apple?', fast: 'Ca-nai ha-va-napple?', ko: '사과 하나 먹어도 돼?' },
+      { id: 'e6', r: 'mix', full: 'Did you finish it?', fast: 'Didja finish it?', ko: '그거 다 끝냈어?' },
+      { id: 'e7', r: 'mix', full: 'Nice to meet you.', fast: 'Nice ta meechu.', ko: '만나서 반가워.' },
+      { id: 'e8', r: 'mix', full: 'What do you want?', fast: 'Whaddaya want?', ko: '뭐 하고 싶어?' },
+      { id: 'e9', r: 'drop', full: 'Tell him I said hi.', fast: 'Tell-im I said hi.', ko: '내가 안부 전하더라고 해 줘.' },
+      { id: 'e10', r: 'drop', full: 'We had a lot of fun.', fast: 'We had a lodda fun.', ko: '정말 재미있었어.' }] },
+  ja: { rules: [
+      { id: 'te', t: 'ている → てる', d: '말할 때는 い가 빠져 てる·てます로 들려요. ておく는 とく가 돼요.', tip: '見て います → 見てます' },
+      { id: 'ja', t: 'では → じゃ', d: 'では는 じゃ로, ては는 ちゃ로 줄어요.', tip: '担当では ない → 担当じゃ ない' },
+      { id: 'chau', t: 'てしまう → ちゃう', d: '‘~해 버리다’의 てしまう가 ちゃう·ちゃった로 줄어요.', tip: '忘れて しまった → 忘れちゃった' },
+      { id: 'n', t: 'の → ん · ければ → きゃ', d: 'のです는 んです로, なければ는 なきゃ로 줄어요.', tip: '行くのですか → 行くんですか' }],
+    items: [
+      { id: 'j1', r: 'te', full: '今、資料を 見て います。', fast: '今、資料 見てます。', ko: '지금 자료 보고 있어요.' },
+      { id: 'j2', r: 'te', full: '明日までに やって おきます。', fast: '明日までに やっときます。', ko: '내일까지 해 둘게요.' },
+      { id: 'j3', r: 'ja', full: 'それは 私の 担当では ありません。', fast: 'それ、私の 担当じゃ ないです。', ko: '그건 제 담당이 아니에요.' },
+      { id: 'j4', r: 'ja', full: 'ここで 写真を 撮っては いけません。', fast: 'ここで 写真 撮っちゃ だめです。', ko: '여기서 사진 찍으면 안 돼요.' },
+      { id: 'j5', r: 'chau', full: '傘を 忘れて しまいました。', fast: '傘 忘れちゃいました。', ko: '우산을 깜빡 두고 왔어요.' },
+      { id: 'j6', r: 'chau', full: 'もう 全部 食べて しまった。', fast: 'もう 全部 食べちゃった。', ko: '벌써 다 먹어 버렸어.' },
+      { id: 'j7', r: 'n', full: 'どこへ 行くのですか。', fast: 'どこ 行くんですか。', ko: '어디 가세요?' },
+      { id: 'j8', r: 'n', full: 'もう 帰らなければ なりません。', fast: 'もう 帰らなきゃ。', ko: '이제 가 봐야 해요.' }] }
+};
+const FQN = 6;
+const fastData = (pid = PID) => T16.get('fast', () => pid === 'mina' ? { got: { 'en:e1': 1, 'en:e7': 1 }, miss: { 'en:e6': 2, 'en:e8': 1 }, best: { en: 67 }, hist: [{ id: 'h1', lang: 'en', ok: 4, n: 6, at: '어제' }] }
+  : pid === 'jun' ? { got: { 'ja:j1': 1 }, miss: { 'ja:j3': 1 }, best: {}, hist: [] }
+  : { got: {}, miss: {}, best: {}, hist: [] }, pid);
+const fRules = () => FAST[S.lang].rules;
+const fRule = id => fRules().find(r => r.id === id);
+const fItem = id => FAST[S.lang].items.find(x => x.id === id);
+const fOf = r => FAST[S.lang].items.filter(x => x.r === r);
+const fGot = id => !!fastData().got[S.lang + ':' + id];
+const fMiss = id => fastData().miss[S.lang + ':' + id] || 0;
+const fWeak = () => FAST[S.lang].items.filter(x => fMiss(x.id) && !fGot(x.id));
+const fPick = () => { const w = fWeak()[0]; if (w) return fRule(w.r); const rs = fRules(); return rs.find(r => fOf(r.id).some(x => !fGot(x.id))) || rs[today() % rs.length]; };
+function scrFast() {
+  const c = cur();
+  if (c.v === 'quiz') return fQuiz();
+  if (c.id) { const r = fRule(c.id); return r ? fDetail(r) : t16nf('fast', '규칙을 찾을 수 없어요', 'n16falist', '빠른 말 듣기'); }
+  const d = fastData(), all = FAST[S.lang].items, got = all.filter(x => fGot(x.id)).length, weak = fWeak(), best = d.best[S.lang], hist = d.hist.filter(h => h.lang === S.lang).slice(0, 5);
+  return `<div class="tiles"><div class="tile"><span class="mut small">익힌 문장</span><b class="num">${got}/${all.length}</b></div><div class="tile"><span class="mut small">다시 들을 문장</span><b><span class="num">${weak.length}</span><span class="t16-u">개</span></b></div><div class="tile"><span class="mut small">연습 최고</span><b class="num">${best != null ? best + '%' : '–'}</b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="fa-lh"><h2 class="h2" id="fa-lh">${S.lang === 'ja' ? '회화에서 줄어드는 일본어 소리' : '원어민이 빨리 말할 때 바뀌는 소리'}</h2><p class="mut small">아는 문장인데도 빠르게 말하면 놓치곤 해요. 소리가 줄고 이어지는 규칙을 알고 들으면 훨씬 잘 들려요.</p>
+    <ul class="rlist">${fRules().map(r => { const l = fOf(r.id), g = l.filter(x => fGot(x.id)).length, w = l.filter(x => fMiss(x.id) && !fGot(x.id)).length; return `<li><span class="badge${g === l.length ? ' ok' : ''}">${g}/${l.length}</span><div class="t2-grow"><p><b>${esc(r.t)}</b></p><p class="mut small">${esc(r.d)}${w ? ` · 다시 들을 문장 ${w}개` : ''}</p></div>${B('n16frule', r.id, '듣기', 'g sm', `aria-label="${esc(r.t)} 규칙 듣기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="연습과 기록"><section class="card" aria-labelledby="fa-qh"><h2 class="h2" id="fa-qh">듣고 고르기 연습</h2><p class="mut small">${FQN}문제 · 빠르게 들린 소리로 원래 문장을 고르거나, 원래 문장이 어떻게 들릴지 골라요.${weak.length ? ` 다시 들을 문장 ${weak.length}개부터 나와요.` : ''}</p>${B('n16fquiz', null, `${ic('fast')}<span>연습 시작</span>`, 'p')}</section>
+      <section class="card" aria-labelledby="fa-hh"><h2 class="h2" id="fa-hh" tabindex="-1">최근 연습</h2>${hist.length ? `<ul class="rlist">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div>${IB('n16fhdel', h.id, 'trash', `${h.at} 연습 기록 지우기`, 'soft')}</li>`).join('')}</ul>`
+        : empty('fast', '아직 연습 기록이 없어요', '연습을 끝내면 맞힌 개수가 여기에 남아요', B('n16fquiz', null, '연습 시작', 'g sm'))}</section></aside></div>`;
+}
+function fDetail(r) {
+  const rs = fRules(), i = rs.indexOf(r);
+  return `<div class="narrow"><section class="card" aria-labelledby="fd-t"><p class="eyebrow">소리 규칙 · ${i + 1}/${rs.length}</p><h2 class="h2" id="fd-t" tabindex="-1">${esc(r.t)}</h2><p class="mut small">${esc(r.d)}</p><p class="t9-memo">${esc(r.tip)}</p>
+    <ul class="rlist t16-fl">${fOf(r.id).map(x => { const g = fGot(x.id), m = fMiss(x.id), s = esc(jaDisp(x.full)); return `<li><div class="t2-grow"><p class="mut small">또박또박</p><p lang="${S.lang}">${s}</p><p class="mut small t16-mt">빨리 말하면</p><p lang="${S.lang}"><b>${esc(jaDisp(x.fast))}</b></p><p class="mut small">${x.ko}${m && !g ? ' · 다시 들을 문장' : ''}</p>
+      <div class="row-btns">${B('n16fslow', x.id, `${ic('play')}<span>천천히</span>`, 'g sm', `aria-label="${s} 천천히 듣기"`)}${B('n16ffast', x.id, `${ic('fast')}<span>빠르게</span>`, 'g sm', `aria-label="${s} 빠르게 듣기"`)}<button type="button" class="btn g sm" data-a="n16fgot" data-v="${x.id}" aria-pressed="${g}" aria-label="${s} 익혔어요">${ic(g ? 'check' : 'plus')}<span>익혔어요</span></button></div></div></li>`; }).join('')}</ul></section>
+    <div class="row-btns">${i > 0 ? B('n16frule', rs[i - 1].id, `${ic('back')}<span>이전 규칙</span>`, 'g', `aria-label="이전 규칙 · ${esc(rs[i - 1].t)}"`) : ''}${i < rs.length - 1 ? B('n16frule', rs[i + 1].id, `<span>다음 규칙</span>${ic('arrow')}`, 'g', `aria-label="다음 규칙 · ${esc(rs[i + 1].t)}"`) : ''}${B('n16fquiz', null, `${ic('fast')}<span>연습하기</span>`, 'p')}${B('n16falist', null, '목록', 'g')}</div></div>`;
+}
+function fMake() {
+  const all = FAST[S.lang].items, weak = cjShuf(fWeak()), rest = cjShuf(all.filter(x => !weak.includes(x)));
+  U.t16fq = { lang: S.lang, qs: weak.concat(rest).slice(0, FQN).map((x, k) => ({ id: x.id, ty: k % 2 ? 'o2f' : 'f2o', o: cjShuf([x.id, ...cjShuf(all.filter(z => z.id !== x.id)).slice(0, 3).map(z => z.id)]), an: null })), i: 0, res: null };
+}
+function fQuiz() {
+  const u = U.t16fq && U.t16fq.lang === S.lang ? U.t16fq : (fMake(), U.t16fq);
+  if (u.res) { const r = u.res, miss = u.qs.filter(q => q.an !== q.id), best = fastData().best[S.lang];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="fqr-t"><p class="eyebrow">듣고 고르기${best != null ? ` · 최고 ${best}%` : ''}</p><h2 class="h2" id="fqr-t" tabindex="-1">${r.ok}/${r.n} 맞혔어요</h2>
+      <p class="mut small">${miss.length ? '틀린 문장은 ‘다시 들을 문장’에 넣었어요. 천천히·빠르게 번갈아 들어 보세요.' : '모두 맞혔어요. 이제 빠른 말도 잘 들려요.'}</p>
+      ${miss.length ? `<ul class="rlist">${miss.map(q => { const x = fItem(q.id); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(jaDisp(x.fast))}</b></p><p class="mut small" lang="${S.lang}">${esc(jaDisp(x.full))}</p></div>${B('n16frule', x.r, '규칙 보기', 'g sm', `aria-label="${esc(fRule(x.r).t)} 규칙 보기"`)}</li>`; }).join('')}</ul>` : `<p class="ok-t">${ic('check')}<span>틀린 문제가 없어요</span></p>`}
+      ${r.sent === false ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 기록은 연결되면 올려요.</span></p>` : ''}
+      <div class="row-btns">${B('n16fagain', null, `${ic('undo')}<span>다시 풀기</span>`, 'p')}${B('n16falist', null, '목록으로', 'g')}</div></section></div>`; }
+  const q = u.qs[u.i], x = fItem(q.id), done = q.an != null, ok = q.an === q.id, f2o = q.ty === 'f2o', rl = fRule(x.r);
+  return `<div class="narrow"><section class="card" aria-labelledby="fq-t"><p class="eyebrow">${f2o ? '원래 문장 고르기' : '들리는 소리 고르기'} · ${u.i + 1}/${u.qs.length}</p><h2 class="h2" id="fq-t" tabindex="-1">${f2o ? '빠르게 들린 이 말, 원래 문장은?' : '빨리 말하면 어떻게 들릴까요?'}</h2>
+    ${prog(u.i + (done ? 1 : 0), u.qs.length, `${u.qs.length}문제 중 ${u.i + (done ? 1 : 0)}문제 풂`)}
+    <div class="t9-ph t1-mt"><p class="t6-ph" lang="${S.lang}">${esc(jaDisp(f2o ? x.fast : x.full))}</p>${IB(f2o ? 'n16ffast' : 'n16fslow', x.id, 'play', f2o ? '빠르게 듣기' : '천천히 듣기', 'soft')}</div>
+    <div class="opts t8-opts t1-mt" role="group" aria-label="보기 네 개">${q.o.map((o, k) => { const z = fItem(o); return `<button type="button" class="opt${q.an === o ? ' on' : ''}${done && o === q.id ? ' right' : ''}${done && q.an === o && o !== q.id ? ' wrong' : ''}" data-a="n16fans" data-v="${k}" aria-pressed="${q.an === o}"${done ? ' aria-disabled="true"' : ''}><span class="opt-k" aria-hidden="true">${k + 1}</span><span lang="${S.lang}">${esc(jaDisp(f2o ? z.full : z.fast))}</span></button>`; }).join('')}</div>
+    ${done ? `<div class="t6-fb" role="status"><p class="${ok ? 'ok-t' : 'bad-t'}">${ic(ok ? 'check' : 'x')}<span>${ok ? '맞았어요' : '아쉬워요 · 다시 들을 문장에 넣었어요'}</span></p><p class="small">${esc(rl.t)} · ${esc(rl.tip)} · ${x.ko}</p></div>
+      <div class="row-btns"><button type="button" class="btn p" data-a="n16fnext" id="fq-next">${ic('arrow')}<span>${u.i < u.qs.length - 1 ? '다음 문제' : '결과 보기'}</span></button>${B('n16fquit', null, '그만하기', 'g')}</div>` : `<div class="row-btns">${B('n16fquit', null, '그만하기', 'g')}</div>`}</section></div>`;
+}
+W.fast = () => { // 10종16차: 홈 위젯 · 빠른 말 듣기
+  const r = fPick(), all = FAST[S.lang].items, got = all.filter(x => fGot(x.id)).length;
+  return `<section class="card w-fast" aria-labelledby="wfa-h"><h2 id="wfa-h" class="h2">빠른 말 듣기</h2><p class="w-num"><b class="num">${got}/${all.length}</b><span>익힌 문장</span></p>
+    <p class="mut small">오늘의 규칙 · ${esc(r.t)}</p>${B('n16frule', r.id, `${ic('fast')}<span>규칙 듣기</span>`, 'g', `aria-label="${esc(r.t)} 규칙 듣기"`)}</section>`;
+};
+
+/* ===== 10종16차: ② 다독 기록 (study-t16-rlog, 사람별 읽을거리·읽은 기록·모르는 낱말·한 달 목표) — 책·기사·만화 더하기 → 오늘 읽은 쪽·시간 적기(되돌리기) → 모르는 낱말 → 단어장 → 다 읽으면 감상·난이도 → 선생님께 보내기(오프라인이면 대기) ===== */
+const RKIND = { book: '책', news: '기사', comic: '만화', web: '웹 소설' };
+const RST = { ing: '읽는 중', done: '다 읽음', stop: '쉬는 중' };
+const RLV = { 1: '쉬웠어요', 2: '알맞았어요', 3: '어려웠어요' };
+const RGOAL = [100, 200, 300, 500];
+const rlogData = (pid = PID) => T16.get('rlog', () => { const t = today();
+  if (pid === 'mina') return { goal: 200, books: [
+    { id: 'rb1', lang: 'en', t: 'The Little Garden on Maple Street', kind: 'book', tot: 210, pg: 124, st: 'ing', lv: 0, note: '', sync: '', fb: '', at: t - 12, logs: [{ id: 'rl1', day: t - 1, pg: 18, min: 25 }, { id: 'rl2', day: t - 3, pg: 22, min: 30 }, { id: 'rl3', day: t - 6, pg: 30, min: 40 }], words: [{ id: 'rw1', w: 'greenhouse', m: '온실' }, { id: 'rw2', w: 'stubborn', m: '고집 센' }] },
+    { id: 'rb2', lang: 'en', t: 'Campus column: Sharing a room', kind: 'news', tot: 0, pg: 0, st: 'done', lv: 2, note: '룸메이트와 규칙을 정하는 표현이 쓸모 있었다', sync: 'ok', fb: '‘split the chores’ 같은 표현은 교환학생 때 바로 써먹을 수 있어요!', at: t - 9, logs: [{ id: 'rl4', day: t - 9, pg: 0, min: 15 }], words: [] }] };
+  if (pid === 'jun') return { goal: 100, books: [
+    { id: 'rb1', lang: 'ja', t: 'はじめての 出張 日本語', kind: 'book', tot: 96, pg: 30, st: 'ing', lv: 0, note: '', sync: '', fb: '', at: t - 8, logs: [{ id: 'rl1', day: t - 2, pg: 10, min: 20 }], words: [{ id: 'rw1', w: '見積もり', m: '견적' }] },
+    { id: 'rb2', lang: 'ja', t: '会社員 ネコ 日記', kind: 'comic', tot: 160, pg: 40, st: 'stop', lv: 0, note: '', sync: '', fb: '', at: t - 20, logs: [{ id: 'rl2', day: t - 15, pg: 40, min: 35 }], words: [] }] };
+  if (pid === 'seo') return { goal: 300, books: [
+    { id: 'rb1', lang: 'en', t: 'Ocean Plastic and Us', kind: 'news', tot: 0, pg: 0, st: 'ing', lv: 0, note: '', sync: '', fb: '', at: t - 2, logs: [{ id: 'rl1', day: t - 1, pg: 0, min: 12 }], words: [{ id: 'rw1', w: 'microplastic', m: '미세 플라스틱' }] }] };
+  return { goal: 200, books: [] }; }, pid);
+const rMine = () => rlogData().books.filter(b => b.lang === S.lang);
+const rBook = id => rMine().find(b => b.id === id);
+const rCur = () => rMine().find(b => b.st === 'ing');
+const r30 = () => rMine().reduce((a, b) => { b.logs.forEach(l => { if (l.day > today() - 30) { a.pg += l.pg; a.min += l.min; } }); return a; }, { pg: 0, min: 0 });
+const rLast = b => b.logs.length ? t16ago(b.logs[0].day) : '기록 없음';
+function scrRlog() {
+  const c = cur();
+  if (c.v === 'add') return rForm();
+  if (c.id) { const b = rBook(c.id); return !b ? t16nf('rlog', '읽을거리를 찾을 수 없어요', 'n16rlist', '다독 기록') : c.v === 'done' ? rDoneForm(b) : rDetail(b); }
+  const d = rlogData(), mine = rMine(), f = U.t16rf || 'ing', flt = [['ing', '읽는 중'], ['done', '다 읽음'], ['stop', '쉬는 중'], ['all', '전체']], cnt = k => mine.filter(b => k === 'all' || b.st === k).length, l = mine.filter(b => f === 'all' || b.st === f), m = r30();
+  return `<div class="tiles"><div class="tile"><span class="mut small">최근 30일 읽은 쪽</span><b><span class="num">${m.pg}</span><span class="t16-u">쪽</span></b></div><div class="tile"><span class="mut small">읽은 시간</span><b><span class="num">${m.min}</span><span class="t16-u">분</span></b></div><div class="tile"><span class="mut small">다 읽은 것</span><b><span class="num">${cnt('done')}</span><span class="t16-u">개</span></b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="rl-lh"><div class="t1-hd"><h2 class="h2" id="rl-lh" tabindex="-1">내 읽을거리</h2>${B('n16radd', null, `${ic('plus')}<span>더하기</span>`, 'g sm', 'aria-label="읽을거리 더하기"')}</div><p class="mut small">앱 밖에서 읽는 ${S.lang === 'ja' ? '일본어' : '영어'} 책·기사·만화를 적어 두면 읽은 양이 쌓여요.</p>
+      <div class="seg t8-seg" role="group" aria-label="읽을거리 거르기">${flt.map(([k, t]) => `<button type="button" data-a="n16rf" data-v="${k}" aria-pressed="${f === k}" class="${f === k ? 'on' : ''}"><b>${t}</b> <span class="num">${cnt(k)}</span></button>`).join('')}</div>
+      ${l.length ? `<ul class="rlist">${l.map(b => `<li><span class="badge${b.st === 'done' ? ' ok' : ''}">${RKIND[b.kind]}</span><div class="t2-grow t16-bk"><p lang="${S.lang}"><b>${esc(jaDisp(b.t))}</b></p><p class="mut small">${RST[b.st]} · ${b.tot ? `${b.pg}/${b.tot}쪽` : `${b.logs.length}번 읽음`} · 마지막 ${rLast(b)}</p>${b.tot ? prog(b.pg, b.tot, `${esc(b.t)} ${b.tot}쪽 중 ${b.pg}쪽`) : ''}</div>${B('n16ropen', b.id, '열기', 'g sm', `aria-label="${esc(jaDisp(b.t))} 열기"`)}</li>`).join('')}</ul>`
+        : `<div class="t1-mt">${empty('rlog', f === 'done' ? '다 읽은 것이 아직 없어요' : f === 'stop' ? '쉬는 읽을거리가 없어요' : mine.length ? '읽는 중인 것이 없어요' : '아직 적어 둔 읽을거리가 없어요', '읽고 있는 책·기사·만화를 더하면 쪽수와 시간이 쌓여요', B('n16radd', null, `${ic('plus')}<span>읽을거리 더하기</span>`, 'g sm'))}</div>`}</section></div>
+    <aside class="col-side" aria-label="한 달 목표와 요령"><section class="card" aria-labelledby="rl-gh"><h2 class="h2" id="rl-gh">한 달 목표</h2><p class="small"><span class="num">${m.pg}/${d.goal}</span>쪽 · 최근 30일</p>${prog(Math.min(m.pg, d.goal), d.goal, `한 달 목표 ${d.goal}쪽 중 ${m.pg}쪽`)}
+      <div class="chips t1-mt" role="group" aria-label="한 달 목표 쪽수">${RGOAL.map(g => chip('n16rgoal', g, `<span class="num">${g}</span>쪽`, d.goal === g)).join('')}</div></section>
+      <section class="card" aria-labelledby="rl-th"><h2 class="h2" id="rl-th">다독 요령</h2><ul class="t12-scr"><li>한 쪽에 모르는 낱말이 두세 개 이하인 글을 골라요.</li><li>사전은 줄거리가 막힐 때만 찾아요.</li><li>재미없으면 ‘쉬기’로 두고 다른 걸 읽어도 괜찮아요.</li></ul></section></aside></div>`;
+}
+function rDetail(b) {
+  const f = U.t16rl && U.t16rl.id === b.id ? U.t16rl : (U.t16rl = { id: b.id, pg: '', min: '', w: '', m: '', err: {}, werr: {} }), e = f.err, we = f.werr, inV = w => L().words.some(x => x.w.toLowerCase() === w.toLowerCase());
+  return `<div class="narrow"><section class="card" aria-labelledby="rd-t"><p class="eyebrow">${RKIND[b.kind]} · ${RST[b.st]}</p><h2 class="h2" id="rd-t" tabindex="-1"><span lang="${S.lang}">${esc(jaDisp(b.t))}</span></h2>
+    ${b.tot ? `<p class="small"><span class="num">${b.pg}/${b.tot}</span>쪽 · ${Math.round(b.pg / b.tot * 100)}%</p>${prog(b.pg, b.tot, `${b.tot}쪽 중 ${b.pg}쪽`)}` : `<p class="small">${b.logs.length}번 읽음 · 마지막 ${rLast(b)}</p>`}
+    ${b.st === 'done' ? `<p class="t9-memo">${b.lv ? `${RLV[b.lv]} · ` : ''}${esc(b.note)}</p>` : ''}
+    <div class="row-btns t1-mt">${b.st !== 'done' ? `${B('n16rdone', b.id, `${ic('check')}<span>다 읽었어요</span>`, 'g sm')}${B('n16rst', b.st === 'stop' ? 'ing' : 'stop', b.st === 'stop' ? `${ic('play')}<span>다시 읽기</span>` : '잠시 쉬기', 'g sm')}` : B('n16rst', 'ing', `${ic('undo')}<span>다시 읽기</span>`, 'g sm')}</div></section>
+    ${b.st !== 'done' ? `<form class="card form" data-form="t16rlog" novalidate aria-labelledby="rd-lh"><h2 class="h2" id="rd-lh" tabindex="-1">오늘 읽은 만큼 적기</h2><p class="mut small">${b.tot ? '어디까지 읽었는지와 읽은 시간을 적어요. 읽은 시간은 오늘 학습 시간에도 더해요.' : '읽은 시간을 적으면 한 번 읽은 것으로 쌓여요.'}</p>
+      ${t16errsum('rd-errsum', e)}<div class="t16-two">${b.tot ? t16fld('rd-pg', 'n16rlpg', '어디까지 읽었나요 (쪽)', f.pg, e.pg, { req: 1, num: 1, max: 4, ph: `${Math.min(b.pg + 10, b.tot)}`, hint: `지금 ${b.pg}쪽까지 · 전체 ${b.tot}쪽` }) : ''}${t16fld('rd-min', 'n16rlmin', '읽은 시간 (분)', f.min, e.min, { req: !b.tot, num: 1, max: 3, ph: '20' })}</div>
+      <div class="row-btns end"><button type="submit" class="btn p" data-a="n16rlsave">${ic('check')}<span>기록하기</span></button></div></form>` : ''}
+    <section class="card" aria-labelledby="rd-hh"><h2 class="h2" id="rd-hh" tabindex="-1">읽은 기록</h2>${b.logs.length ? `<ul class="rlist">${b.logs.slice(0, 6).map(l => `<li><div class="t2-grow"><p>${t16ago(l.day)}</p><p class="mut small">${l.pg ? `${l.pg}쪽 · ` : ''}${l.min ? `${l.min}분` : '시간 적지 않음'}</p></div>${IB('n16rldel', l.id, 'trash', `${t16ago(l.day)} 읽은 기록 지우기`, 'soft')}</li>`).join('')}</ul>` : empty('rlog', '아직 읽은 기록이 없어요', '오늘 읽은 만큼 적으면 여기에 쌓여요')}</section>
+    <form class="card form" data-form="t16rword" novalidate aria-labelledby="rd-wh"><h2 class="h2" id="rd-wh" tabindex="-1">모르는 낱말</h2><p class="mut small">읽다가 여러 번 나온 낱말만 적어요. 단어장에 담으면 카드 복습에 나와요.</p>
+      ${t16errsum('rw-errsum', we)}<div class="t16-two">${t16fld('rw-w', 'n16rww', '낱말', f.w, we.w, { req: 1, max: 30, lang: 1, ph: S.lang === 'ja' ? '예: 見積もり' : 'Ex: stubborn' })}${t16fld('rw-m', 'n16rwm', '뜻', f.m, we.m, { req: 1, max: 30, ph: '예: 고집 센' })}</div>
+      <div class="row-btns end"><button type="submit" class="btn g" data-a="n16rwsave">${ic('plus')}<span>낱말 적기</span></button></div>
+      ${b.words.length ? `<ul class="rlist">${b.words.map(w => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(w.w)}</b></p><p class="mut small">${esc(w.m)}</p></div>${inV(w.w) ? `<span class="badge ok">${ic('check')}단어장에 있어요</span>` : B('n16rwvoc', w.id, `${ic('plus')}<span>단어장에 담기</span>`, 'g sm', `aria-label="${esc(w.w)} 단어장에 담기"`)}${IB('n16rwdel', w.id, 'trash', `${w.w} 낱말 지우기`, 'soft')}</li>`).join('')}</ul>` : ''}</form>
+    ${b.st === 'done' ? `<section class="card" aria-labelledby="rd-fh"><h2 class="h2" id="rd-fh" tabindex="-1">선생님께 감상</h2>${b.sync ? `<p class="small">${t16sync(b)}</p><div class="t8-ans" role="status"><p class="eyebrow">선생님 답변</p><p>${b.sync === 'wait' ? '연결이 끊겨 있어요. 연결되면 선생님께 보내요.' : b.fb ? esc(b.fb) : '선생님께 보냈어요. 답이 오면 알림으로 알려 드려요.'}</p></div>`
+      : `<p class="mut small">한 줄 감상을 보내면 선생님이 다음 읽을거리를 골라 줘요.</p>${B('n16rsend', b.id, `${ic('send')}<span>감상 보내기</span>`, 'p sm')}`}</section>` : ''}
+    <div class="row-btns">${B('n16rdel', b.id, `${ic('trash')}<span>지우기</span>`, 'd sm')}${B('n16rlist', null, '목록', 'g sm')}</div></div>`;
+}
+function rForm() {
+  const f = U.t16ra || (U.t16ra = { t: '', kind: 'book', tot: '', pg: '', err: {} }), e = f.err;
+  return `<div class="narrow"><form class="card form" data-form="t16radd" novalidate aria-labelledby="ra-h"><h2 class="h2" id="ra-h">읽을거리 더하기</h2><p class="mut small">지금 읽고 있거나 읽을 ${S.lang === 'ja' ? '일본어' : '영어'} 글을 적어 주세요.</p>
+    ${t16errsum('ra-errsum', e)}
+    ${t16fld('ra-t', 'n16rat', '제목', f.t, e.t, { req: 1, lang: 1, ph: S.lang === 'ja' ? '예: 会社員 ネコ 日記' : 'Ex: The Little Garden' })}
+    <p class="small" id="ra-kl">종류</p><div class="chips" role="group" aria-labelledby="ra-kl">${Object.entries(RKIND).map(([k, t]) => chip('n16rkind', k, t, f.kind === k)).join('')}</div>
+    ${f.kind !== 'news' ? `<div class="t16-two t1-mt">${t16fld('ra-tot', 'n16ratot', '전체 쪽수', f.tot, e.tot, { req: 1, num: 1, max: 4, ph: '200' })}${t16fld('ra-pg', 'n16rapg', '지금까지 읽은 쪽', f.pg, e.pg, { num: 1, max: 4, ph: '0' })}</div>` : '<p class="mut small t1-mt">기사는 쪽수 없이 읽은 횟수와 시간으로 쌓여요.</p>'}
+    <div class="row-btns end">${B('back', null, '취소', 'g')}<button type="submit" class="btn p" data-a="n16rasave">${ic('plus')}<span>더하기</span></button></div></form></div>`;
+}
+function rDoneForm(b) {
+  const f = U.t16rd && U.t16rd.id === b.id ? U.t16rd : (U.t16rd = { id: b.id, note: b.note || '', lv: b.lv || 0, send: true, err: {} }), e = f.err;
+  return `<div class="narrow"><form class="card form" data-form="t16rdone" novalidate aria-labelledby="rdd-h"><p class="eyebrow">${RKIND[b.kind]}</p><h2 class="h2" id="rdd-h"><span lang="${S.lang}">${esc(jaDisp(b.t))}</span> 다 읽었어요</h2>
+    ${t16errsum('rdd-errsum', e)}
+    ${t16fld('rdd-note', 'n16rdnote', '한 줄 감상', f.note, e.note, { req: 1, max: 80, ph: '예: 결말이 따뜻했고 대화 표현이 쉬웠다' })}
+    <div class="field${e.lv ? ' invalid' : ''}"><p class="small" id="rdd-ll">읽어 보니 <span class="req">필수</span></p><div class="chips" role="group" aria-labelledby="rdd-ll"${e.lv ? ' aria-describedby="rdd-lv-e"' : ''}>${Object.entries(RLV).map(([k, t]) => chip('n16rdlv', k, t, f.lv === +k)).join('')}</div>${e.lv ? `<p class="err" id="rdd-lv-e">${ic('x')}${e.lv}</p>` : ''}</div>
+    <div class="chips t1-mt">${chip('n16rdsend', 'x', `${ic(f.send ? 'check' : 'plus')}<span>선생님께 감상 보내기</span>`, f.send)}</div>
+    <div class="row-btns end">${B('back', null, '취소', 'g')}<button type="submit" class="btn p" data-a="n16rdsave">${ic('check')}<span>다 읽음으로 저장</span></button></div></form></div>`;
+}
+function rAddSave() {
+  const f = U.t16ra; if (!f) return; const e = {}, t = f.t.trim(), news = f.kind === 'news', tot = +f.tot.trim(), pg = f.pg.trim() ? +f.pg.trim() : 0;
+  if (!t) e.t = '제목을 적어 주세요'; else if (t.length > 40) e.t = `40자 이내로 적어 주세요 (지금 ${t.length}자)`; else if (rMine().some(b => b.t.toLowerCase() === t.toLowerCase())) e.t = '이미 적어 둔 읽을거리예요';
+  if (!news) { if (!f.tot.trim()) e.tot = '전체 쪽수를 적어 주세요'; else if (!/^\d+$/.test(f.tot.trim()) || tot < 1 || tot > 3000) e.tot = '1부터 3000 사이 숫자로 적어 주세요';
+    if (f.pg.trim() && (!/^\d+$/.test(f.pg.trim()) || (!e.tot && pg > tot))) e.pg = e.tot || !/^\d+$/.test(f.pg.trim()) ? '숫자로 적어 주세요' : `전체 ${tot}쪽보다 클 수 없어요`; }
+  f.err = e; if (Object.keys(e).length) { U.focus = '#ra-errsum'; render(); return; }
+  const b = { id: uid(), lang: S.lang, t, kind: f.kind, tot: news ? 0 : tot, pg: news ? 0 : pg, st: 'ing', lv: 0, note: '', sync: '', fb: '', at: today(), logs: [], words: [] };
+  rlogData().books.unshift(b); T16.save('rlog'); U.t16ra = null; U.t16rf = 'ing';
+  U.stack[U.stack.length - 1] = { s: 'rlog', id: b.id }; U.anim = 'push'; U.focus = 'h1'; render(); window.scrollTo(0, 0);
+  t1Toast(`‘${t}’${__jo(t, '을(를)')} 더했어요`);
+}
+function rLogSave() {
+  const b = rBook(cur().id), f = U.t16rl; if (!b || !f) return; const e = {}, ps = f.pg.trim(), ms = f.min.trim(), pg = +ps, min = ms ? +ms : 0;
+  if (b.tot) { if (!ps) e.pg = '어디까지 읽었는지 적어 주세요'; else if (!/^\d+$/.test(ps)) e.pg = '숫자로 적어 주세요'; else if (pg <= b.pg) e.pg = `지금 ${b.pg}쪽까지 읽었어요. 그보다 뒤 쪽을 적어 주세요`; else if (pg > b.tot) e.pg = `전체 ${b.tot}쪽보다 클 수 없어요`; }
+  if (!b.tot && !ms) e.min = '읽은 시간을 적어 주세요'; else if (ms && (!/^\d+$/.test(ms) || min < 1 || min > 600)) e.min = '1부터 600 사이 숫자로 적어 주세요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#rd-errsum'; render(); return; }
+  const old = b.pg, l = { id: uid(), day: today(), pg: b.tot ? pg - old : 0, min }; b.logs.unshift(l); if (b.tot) b.pg = pg; T16.save('rlog');
+  let goal = false; if (min) { goal = addMin(min); save(); }
+  U.t16rl = null; U.focus = b.tot && b.pg >= b.tot ? '[data-a="n16rdone"]' : '#rd-hh'; render();
+  t1Toast(b.tot && b.pg >= b.tot ? '끝까지 읽었어요! ‘다 읽었어요’를 눌러 감상을 남겨 보세요' : `${l.pg ? `${l.pg}쪽 · ` : ''}${min ? `${min}분 ` : ''}읽은 기록을 남겼어요${goal ? ' · 오늘 목표 달성' : ''}`, () => { const x = rBook(b.id); if (!x) return; const i = x.logs.findIndex(z => z.id === l.id); if (i < 0) return; x.logs.splice(i, 1); if (x.tot) x.pg = old; T16.save('rlog'); if (l.min) { S.log[l.day] = Math.max(0, (S.log[l.day] || 0) - l.min); save(); } });
+}
+function rWordSave() {
+  const b = rBook(cur().id), f = U.t16rl; if (!b || !f) return; const e = {}, w = f.w.trim(), m = f.m.trim();
+  if (!w) e.w = '낱말을 적어 주세요'; else if (/[가-힣]/.test(w)) e.w = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (w.length > 30) e.w = '30자 이내로 적어 주세요'; else if (b.words.some(x => x.w.toLowerCase() === w.toLowerCase())) e.w = '이미 적어 둔 낱말이에요';
+  if (!m) e.m = '뜻을 적어 주세요'; else if (m.length > 30) e.m = '30자 이내로 적어 주세요';
+  f.werr = e; if (Object.keys(e).length) { U.focus = '#rw-errsum'; render(); return; }
+  b.words.unshift({ id: uid(), w, m }); T16.save('rlog'); f.w = ''; f.m = ''; U.focus = '#rw-w'; render(); announce(`${w} 낱말을 적었어요`);
+}
+function rDoneSave() {
+  const b = rBook(cur().id), f = U.t16rd; if (!b || !f) return; const e = {}, n = f.note.trim();
+  if (!n) e.note = '한 줄 감상을 적어 주세요'; else if (n.length > 80) e.note = `80자 이내로 적어 주세요 (지금 ${n.length}자)`;
+  if (!f.lv) e.lv = '읽어 본 느낌을 골라 주세요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#rdd-errsum'; render(); return; }
+  b.st = 'done'; b.note = n; b.lv = f.lv; if (b.tot) b.pg = b.tot; b.fb = '';
+  let sent = null; if (f.send) { sent = rtSend('t16rlog', `다독 감상 · ${b.t}`, { id: b.id }); b.sync = sent ? 'ok' : 'wait'; } else b.sync = '';
+  T16.save('rlog'); U.t16rd = null; U.stack.pop(); U.anim = 'pop'; U.focus = '#rd-t'; render(); window.scrollTo(0, 0);
+  t1Toast(sent === false ? '다 읽음으로 저장했어요. 감상은 연결되면 보내요' : sent ? '다 읽음으로 저장하고 감상을 보냈어요' : '다 읽음으로 저장했어요');
+}
+W.rlog = () => { // 10종16차: 홈 위젯 · 다독 기록
+  const b = rCur(), m = r30();
+  return `<section class="card w-rlog" aria-labelledby="wrl-h"><h2 id="wrl-h" class="h2">다독 기록</h2><p class="w-num"><b class="num">${m.pg}/${rlogData().goal}</b><span>최근 30일 읽은 쪽</span></p>
+    <p class="mut small">${b ? `읽는 중 · <span lang="${S.lang}">${esc(jaDisp(b.t))}</span>` : '읽고 있는 책·기사를 적어 보세요'}</p>${b ? B('n16ropen', b.id, `${ic('rlog')}<span>이어서 적기</span>`, 'g', `aria-label="${esc(jaDisp(b.t))} 이어서 적기"`) : B('n16radd', null, `${ic('plus')}<span>읽을거리 더하기</span>`, 'g')}</section>`;
+};
+
+/* ===== 10종16차: ③ 자기소개 만들기 (study-t16-intro, 사람별 상황별 자기소개·연습 횟수·선생님 첨삭) — 상황 고르기 → 넣을 문장 고르고 빈칸 채우기(미리 보기·예상 시간) → 가리며 소리 내어 연습 → 첨삭 받기(오프라인이면 대기) ===== */
+const INTRO = {
+  en: [
+    { id: 'class', t: '수업 첫날', who: '교수님·반 친구들 앞에서', sec: 30, ps: [
+      { id: 'hi', k: '인사와 이름', tpl: 'Hi, everyone. My name is {0}.', sl: [['이름', 'Mina Jung']], req: 1 },
+      { id: 'from', k: '어디서 왔는지', tpl: "I'm from {0}, Korea.", sl: [['도시', 'Seoul']] },
+      { id: 'major', k: '전공·학년', tpl: "I'm a {0} student.", sl: [['전공·학년', 'third-year business']] },
+      { id: 'hobby', k: '취미', tpl: 'In my free time, I enjoy {0}.', sl: [['좋아하는 것', 'baking and hiking']] },
+      { id: 'hope', k: '이번 학기 바람', tpl: 'This semester, I hope to {0}.', sl: [['바라는 것', 'make friends from many countries']] },
+      { id: 'end', k: '마무리', tpl: 'Nice to meet you all.', sl: [], req: 1 }] },
+    { id: 'room', t: '새 친구·룸메이트', who: '기숙사·모임에서 가볍게', sec: 20, ps: [
+      { id: 'hi', k: '인사와 이름', tpl: "Hey, I'm {0}.", sl: [['부를 이름', 'Mina']], req: 1 },
+      { id: 'from', k: '어디서 왔는지', tpl: 'I just moved here from {0}.', sl: [['도시', 'Seoul']] },
+      { id: 'like', k: '좋아하는 것', tpl: "I'm really into {0}.", sl: [['좋아하는 것', 'board games']] },
+      { id: 'ask', k: '같이 하자고 하기', tpl: 'Let me know if you want to {0} sometime.', sl: [['같이 할 일', 'grab coffee']] },
+      { id: 'end', k: '마무리', tpl: 'Good to meet you!', sl: [], req: 1 }] },
+    { id: 'itv', t: '면접', who: '면접관 앞에서 정중하게', sec: 60, ps: [
+      { id: 'hi', k: '인사와 이름', tpl: 'Good morning. Thank you for having me. My name is {0}.', sl: [['이름', 'Seoyun Lee']], req: 1 },
+      { id: 'now', k: '지금 하는 일', tpl: "I'm currently {0}.", sl: [['지금 하는 일', 'a high school senior']] },
+      { id: 'why', k: '지원한 까닭', tpl: "I'm interested in this program because {0}.", sl: [['까닭', 'I want to study environmental science']] },
+      { id: 'str', k: '내 강점', tpl: 'One of my strengths is {0}.', sl: [['강점', 'that I never give up']] },
+      { id: 'exp', k: '경험', tpl: 'Outside of school, I {0}.', sl: [['경험', 'volunteer at a local library']] },
+      { id: 'end', k: '마무리', tpl: 'Thank you for listening.', sl: [], req: 1 }] }],
+  ja: [
+    { id: 'biz', t: '거래처 첫 인사', who: '명함을 건네며 정중하게', sec: 30, ps: [
+      { id: 'hi', k: '인사와 이름', tpl: 'はじめまして。{0}の {1}と 申します。', sl: [['회사 이름', 'ソウル商事'], ['성', 'パク']], req: 1 },
+      { id: 'job', k: '맡은 일', tpl: '{0}を 担当して おります。', sl: [['맡은 일', '営業']] },
+      { id: 'thx', k: '감사 인사', tpl: '本日は お時間を いただき、ありがとうございます。', sl: [] },
+      { id: 'end', k: '마무리', tpl: 'どうぞ よろしく お願いいたします。', sl: [], req: 1 }] },
+    { id: 'team', t: '팀 첫 회의', who: '일본 동료들 앞에서', sec: 30, ps: [
+      { id: 'hi', k: '인사와 이름', tpl: '皆さん、はじめまして。{0}から 来ました {1}です。', sl: [['어디서 왔는지', 'ソウル本社'], ['이름', 'パク']], req: 1 },
+      { id: 'job', k: '하는 일', tpl: '{0}年ほど {1}の 仕事を して います。', sl: [['몇 년', '五'], ['일', '営業']] },
+      { id: 'jp', k: '일본어 실력', tpl: '日本語は まだ 勉強中ですが、{0}。', sl: [['다짐', 'がんばります']] },
+      { id: 'hobby', k: '취미', tpl: '趣味は {0}です。', sl: [['취미', '登山']] },
+      { id: 'end', k: '마무리', tpl: 'よろしく お願いします。', sl: [], req: 1 }] },
+    { id: 'party', t: '회식 자리', who: '편하게 웃으며', sec: 20, ps: [
+      { id: 'hi', k: '이름과 부를 이름', tpl: '{0}です。{1}と 呼んで ください。', sl: [['이름', 'パク・ジュノ'], ['부를 이름', 'ジュノ']], req: 1 },
+      { id: 'like', k: '좋아하는 것', tpl: '{0}が 大好きです。', sl: [['좋아하는 것', 'ラーメン']] },
+      { id: 'ask', k: '부탁하기', tpl: 'おすすめの {0}が あったら 教えて ください。', sl: [['추천받고 싶은 것', 'お店']] },
+      { id: 'end', k: '마무리', tpl: '今日は 楽しみに して いました。', sl: [], req: 1 }] }]
+};
+const introData = (pid = PID) => T16.get('intro', () => pid === 'mina' ? { s: { 'en:class': { on: ['hi', 'from', 'major', 'hobby', 'end'], v: { 'hi.0': 'Mina Jung', 'from.0': 'Seoul', 'major.0': 'third-year business', 'hobby.0': 'baking and hiking' }, at: '사흘 전', prac: 2, last: '어제', sync: 'ok', fb: '또렷하고 좋아요! 이름을 말한 뒤 한 번 쉬고, 마지막 인사는 웃으며 천천히 말해 보세요.' } } }
+  : pid === 'jun' ? { s: { 'ja:biz': { on: ['hi', 'job', 'thx', 'end'], v: { 'hi.0': 'ソウル商事', 'hi.1': 'パク', 'job.0': '営業' }, at: '지난주', prac: 1, last: '지난주', sync: '', fb: '' } } }
+  : { s: {} }, pid);
+const inSits = () => INTRO[S.lang];
+const inSit = id => inSits().find(x => x.id === id);
+const inRec = id => introData().s[S.lang + ':' + id];
+const inLines = (sit, on, v) => sit.ps.filter(p => p.req || on.includes(p.id)).map(p => ({ k: p.k, t: p.tpl.replace(/\{(\d)\}/g, (_, i) => (v[p.id + '.' + i] || '').trim() || '___') }));
+const inSec = ls => { const t = ls.map(l => l.t).join(' '); return Math.max(3, Math.round(S.lang === 'ja' ? t.replace(/\s/g, '').length / 5.5 : t.split(/\s+/).filter(Boolean).length / 2.3)); };
+const inMask = (t, lv) => lv === 0 ? t : S.lang === 'ja' ? t.split(' ').map(w => [...w].map((ch, i) => /[、。！？]/.test(ch) || (lv === 1 && i === 0) ? ch : '○').join('')).join('') : t.split(' ').map(w => w.replace(/[A-Za-z]/g, (ch, i) => lv === 1 && i === w.search(/[A-Za-z]/) ? ch : '_')).join(' ');
+const inPick = () => inSits().find(x => !inRec(x.id)) || inSits()[0];
+function scrIntro() {
+  const c = cur();
+  if (c.id) { const sit = inSit(c.id); if (!sit) return t16nf('intro', '상황을 찾을 수 없어요', 'n16ilist', '자기소개 만들기'); if (c.v === 'edit') return inEdit(sit); if (c.v === 'pr') return inPractice(sit); }
+  const sits = inSits(), made = sits.filter(x => inRec(x.id)), prac = made.reduce((a, x) => a + (inRec(x.id).prac || 0), 0), sent = made.filter(x => inRec(x.id).sync);
+  return `<div class="tiles"><div class="tile"><span class="mut small">만든 자기소개</span><b class="num">${made.length}/${sits.length}</b></div><div class="tile"><span class="mut small">소리 내어 연습</span><b><span class="num">${prac}</span><span class="t16-u">회</span></b></div><div class="tile"><span class="mut small">선생님 첨삭</span><b><span class="num">${sent.filter(x => inRec(x.id).fb).length}</span><span class="t16-u">개</span></b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="in-lh"><h2 class="h2" id="in-lh" tabindex="-1">상황별 자기소개</h2><p class="mut small">첫 만남은 미리 준비한 몇 문장이 가장 큰 힘이 돼요. 상황을 고르고 빈칸만 채우면 ${S.lang === 'ja' ? '일본어' : '영어'} 자기소개가 완성돼요.</p>
+    <ul class="rlist">${sits.map(x => { const r = inRec(x.id); return `<li><span class="badge${r && r.fb ? ' ok' : ''}">${r ? (r.fb ? '첨삭 받음' : '만듦') : '만들기 전'}</span><div class="t2-grow"><p><b>${x.t}</b></p><p class="mut small">${x.who} · 목표 ${x.sec}초${r ? ` · 약 ${inSec(inLines(x, r.on, r.v))}초 · 연습 ${r.prac || 0}회` : ''}</p></div><div class="row-btns">${r ? `${B('n16ipr', x.id, '연습', 'g sm', `aria-label="${x.t} 자기소개 연습"`)}${B('n16iedit', x.id, '고치기', 'g sm', `aria-label="${x.t} 자기소개 고치기"`)}` : B('n16iedit', x.id, `${ic('plus')}<span>만들기</span>`, 'g sm', `aria-label="${x.t} 자기소개 만들기"`)}</div></li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="요령과 첨삭"><section class="card" aria-labelledby="in-th"><h2 class="h2" id="in-th">좋은 자기소개 요령</h2><ol class="t12-scr"><li>이름은 또렷하게, 한 번 쉬고 말해요.</li><li>상대가 궁금해할 한 가지(전공·맡은 일)를 넣어요.</li><li>취미·바람처럼 대화를 이어 갈 고리를 남겨요.</li><li>${S.lang === 'ja' ? '정중한 자리에서는 申します·おります를 써요.' : '30초 안팎이면 충분해요.'}</li></ol></section>
+      <section class="card" aria-labelledby="in-sh"><h2 class="h2" id="in-sh">선생님 첨삭</h2>${sent.length ? `<ul class="rlist">${sent.map(x => `<li><div class="t2-grow"><p><b>${x.t}</b></p><p class="small">${t16sync(inRec(x.id))}</p></div>${B('n16ipr', x.id, '보기', 'g sm', `aria-label="${x.t} 첨삭 보기"`)}</li>`).join('')}</ul>`
+        : empty('intro', '아직 첨삭받은 자기소개가 없어요', '자기소개를 만들고 ‘첨삭 받기’를 누르면 선생님이 고쳐 줘요')}</section></aside></div>`;
+}
+function inEdit(sit) {
+  const r = inRec(sit.id), f = U.t16ie && U.t16ie.sit === sit.id ? U.t16ie : (U.t16ie = { sit: sit.id, on: r ? r.on.slice() : sit.ps.map(p => p.id), v: r ? { ...r.v } : {}, err: {}, dirty: false }), e = f.err, ls = inLines(sit, f.on, f.v), sec = inSec(ls);
+  return `<div class="narrow"><form class="card form" data-form="t16intro" novalidate aria-labelledby="ie-h"><p class="eyebrow">${sit.who} · 목표 ${sit.sec}초</p><h2 class="h2" id="ie-h">${sit.t} 자기소개</h2><p class="mut small">넣을 문장을 고르고 빈칸을 ${S.lang === 'ja' ? '일본어로' : '영어로'} 채워요. 예시는 칸에 흐리게 보여요.</p>
+    ${t16errsum('ie-errsum', e)}
+    ${sit.ps.map(p => { const on = p.req || f.on.includes(p.id); return `<div class="t16-part"><div class="t1-hd"><p><b>${p.k}</b>${p.req ? ' <span class="req">필수</span>' : ''}</p>${p.req ? '' : `<button type="button" class="chip${on ? ' on' : ''}" data-a="n16ipart" data-v="${p.id}" aria-pressed="${on}" aria-label="${p.k} 문장 넣기">${ic(on ? 'check' : 'plus')}<span>넣기</span></button>`}</div>
+      <p class="mut small t16-tpl" lang="${S.lang}">${esc(jaDisp(p.tpl.replace(/\{\d\}/g, '___')))}</p>
+      ${on && p.sl.length ? `<div class="t16-two">${p.sl.map(([lb, ph], i) => { const k = p.id + '.' + i; return t16fld(`ie-${p.id}-${i}`, 'n16ie:' + k, lb, f.v[k] || '', e[k], { req: 1, lang: 1, ph: '예: ' + ph }); }).join('')}</div>` : ''}</div>`; }).join('')}
+    <section class="t16-pv" aria-labelledby="ie-pvh"><p class="eyebrow" id="ie-pvh">미리 보기</p><div id="ie-pv">${ls.map(l => `<p lang="${S.lang}">${esc(jaDisp(l.t))}</p>`).join('')}</div><p class="small" id="ie-pvn">약 <span class="num">${sec}</span>초 · 목표 <span class="num">${sit.sec}</span>초${sec > sit.sec * 1.3 ? ' · 조금 길어요. 문장을 하나 빼 보세요' : ''}</p></section>
+    <div class="row-btns end">${B('back', null, '취소', 'g')}<button type="submit" class="btn p" data-a="n16isave">${ic('check')}<span>저장하기</span></button></div></form></div>`;
+}
+function inPreview() { // 10종16차: 빈칸을 채울 때 다시 그리지 않고 미리 보기만 바꾸기(입력 포커스 유지)
+  const f = U.t16ie, sit = f && inSit(f.sit), pv = $('#ie-pv'), pn = $('#ie-pvn'); if (!sit || !pv) return; const ls = inLines(sit, f.on, f.v), sec = inSec(ls);
+  pv.innerHTML = ls.map(l => `<p lang="${S.lang}">${esc(jaDisp(l.t))}</p>`).join(''); if (pn) pn.innerHTML = `약 <span class="num">${sec}</span>초 · 목표 <span class="num">${sit.sec}</span>초${sec > sit.sec * 1.3 ? ' · 조금 길어요. 문장을 하나 빼 보세요' : ''}`;
+}
+function inSave() {
+  const f = U.t16ie, sit = f && inSit(f.sit); if (!sit) return; const e = {};
+  sit.ps.filter(p => p.req || f.on.includes(p.id)).forEach(p => p.sl.forEach((_, i) => { const k = p.id + '.' + i, v = (f.v[k] || '').trim();
+    if (!v) e[k] = '빈칸을 채워 주세요'; else if (/[가-힣]/.test(v)) e[k] = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (v.length > 40) e[k] = `40자 이내로 적어 주세요 (지금 ${v.length}자)`; }));
+  f.err = e; if (Object.keys(e).length) { U.focus = '#ie-errsum'; render(); return; }
+  const d = introData(), key = S.lang + ':' + sit.id, old = d.s[key], v = {};
+  sit.ps.forEach(p => { if (p.req || f.on.includes(p.id)) p.sl.forEach((_, i) => { v[p.id + '.' + i] = f.v[p.id + '.' + i].trim(); }); });
+  d.s[key] = { on: sit.ps.filter(p => !p.req && f.on.includes(p.id)).map(p => p.id).concat(sit.ps.filter(p => p.req).map(p => p.id)), v, at: `오늘 ${nowHM()}`, prac: old ? old.prac || 0 : 0, last: old ? old.last || '' : '', sync: '', fb: '' };
+  T16.save('intro'); U.t16ie = null; U.t16ih = 0;
+  U.stack.pop(); const c = cur(); if (!(c.s === 'intro' && c.id === sit.id && c.v === 'pr')) U.stack.push({ s: 'intro', id: sit.id, v: 'pr' });
+  U.anim = 'push'; U.focus = 'h1'; render(); window.scrollTo(0, 0);
+  t1Toast(old && old.fb ? '자기소개를 고쳤어요. 새로 첨삭을 받아 보세요' : '자기소개를 저장했어요. 소리 내어 연습해 보세요');
+}
+function inPractice(sit) {
+  const r = inRec(sit.id);
+  if (!r) return `<div class="narrow"><div class="card">${empty('intro', '아직 만들지 않은 자기소개예요', '빈칸을 채워 먼저 만들어 주세요', B('n16iedit', sit.id, `${ic('plus')}<span>만들기</span>`, 'p'))}</div></div>`;
+  const ls = inLines(sit, r.on, r.v), lv = U.t16ih || 0, sec = inSec(ls), lvs = [['0', '모두 보기'], ['1', '첫 글자만'], ['2', '모두 가리기']];
+  return `<div class="narrow"><section class="card" aria-labelledby="ip-t"><p class="eyebrow">${sit.who} · 약 ${sec}초 · 목표 ${sit.sec}초</p><h2 class="h2" id="ip-t" tabindex="-1">${sit.t} 자기소개</h2>
+    <div class="seg t8-seg" role="group" aria-label="문장 가리기">${lvs.map(([k, t]) => `<button type="button" data-a="n16ihide" data-v="${k}" aria-pressed="${lv === +k}" class="${lv === +k ? 'on' : ''}"><b>${t}</b></button>`).join('')}</div>
+    <ol class="t16-scr">${ls.map(l => `<li><span class="t16-k">${l.k}</span>${lv ? `<span aria-hidden="true" lang="${S.lang}">${esc(inMask(l.t, lv))}</span><span class="sr-only">가린 문장 · ${l.k}</span>` : `<span lang="${S.lang}">${esc(jaDisp(l.t))}</span>`}</li>`).join('')}</ol>
+    <p class="mut small t1-mt">${lv ? '가린 채로 소리 내어 말해 보고, 막히면 ‘모두 보기’로 확인해요.' : '먼저 보면서 두세 번 읽고, 익숙해지면 가려 가며 외워요.'} · 연습 ${r.prac || 0}회${r.last ? ` · 마지막 ${r.last}` : ''}</p>
+    <div class="row-btns t1-mt">${B('n16iprac', sit.id, `${ic('check')}<span>한 번 말해 봤어요</span>`, 'p')}${B('n16isay', sit.id, `${ic('play')}<span>들어 보기</span>`, 'g')}${B('n16iedit', sit.id, `${ic('pen')}<span>고치기</span>`, 'g')}</div></section>
+    <section class="card" aria-labelledby="ip-th"><h2 class="h2" id="ip-th" tabindex="-1">선생님 첨삭</h2>${r.sync ? `<p class="small">${t16sync(r)}</p><div class="t8-ans" role="status"><p class="eyebrow">선생님 답변</p><p>${r.sync === 'wait' ? '연결이 끊겨 있어요. 연결되면 선생님께 보내요.' : r.fb ? esc(r.fb) : '선생님께 보냈어요. 답이 오면 알림으로 알려 드려요.'}</p></div>`
+      : `<p class="mut small">자연스러운 표현인지, 자리에 맞는 말투인지 선생님이 봐 줘요.</p>${B('n16isend', sit.id, `${ic('send')}<span>첨삭 받기</span>`, 'g sm')}`}</section>
+    <div class="row-btns">${B('n16idel', sit.id, `${ic('trash')}<span>지우기</span>`, 'd sm')}${B('n16ilist', null, '목록', 'g sm')}</div></div>`;
+}
+W.intro = () => { // 10종16차: 홈 위젯 · 자기소개
+  const sits = inSits(), made = sits.filter(x => inRec(x.id)), x = made[0] || inPick(), r = inRec(x.id);
+  return `<section class="card w-intro" aria-labelledby="win-h"><h2 id="win-h" class="h2">자기소개</h2><p class="w-num"><b class="num">${made.length}/${sits.length}</b><span>만든 자기소개</span></p>
+    <p class="mut small">${r ? `${x.t} · 연습 ${r.prac || 0}회` : `${x.t} 자기소개를 미리 준비해 보세요`}</p>${r ? B('n16ipr', x.id, `${ic('intro')}<span>연습하기</span>`, 'g', `aria-label="${x.t} 자기소개 연습하기"`) : B('n16iedit', x.id, `${ic('intro')}<span>만들기</span>`, 'g', `aria-label="${x.t} 자기소개 만들기"`)}</section>`;
+};
+
+/* ===== 10종16차: 실시간 데모 이벤트 · 알림 · 오프라인 대기열 ===== */
+Object.assign(RTEV, {
+  fast: () => { const r = fPick(); return { cat: 'news', t: `오늘의 빠른 말 · ${r.t}`, b: '또박또박과 빠른 소리를 번갈아 들어 보세요.', to: 'fast' }; },
+  rlog: () => { const b = rlogData().books.find(z => z.sync === 'ok' && !z.fb); if (b) { b.fb = '끝까지 읽어 낸 것만으로 큰 힘이 돼요. 다음에는 조금 더 긴 글에 도전해 보세요.'; T16.save('rlog'); return { cat: 'learn', t: '다독 감상에 선생님이 답했어요', b: `‘${b.t}’ 감상에 답이 왔어요.`, to: 'rlog' }; } const c = rCur(); return { cat: 'learn', t: c ? `‘${c.t}’ 이어서 읽어 볼까요?` : '이번 달 읽을거리를 골라 보세요', b: '10분만 읽어도 다독 기록에 쌓여요.', to: 'rlog' }; },
+  intro: () => { const d = introData(), k = Object.keys(d.s).find(z => d.s[z].sync === 'ok' && !d.s[z].fb); if (k) { const ja = k.startsWith('ja:'), sit = INTRO[ja ? 'ja' : 'en'].find(x => x.id === k.split(':')[1]); d.s[k].fb = ja ? '敬語가 자연스러워요. 이름을 말한 뒤 가볍게 고개를 숙이고, よろしく는 천천히 또박또박 말해 보세요.' : '문장이 또렷하고 좋아요. 이름 뒤에서 한 번 쉬고, 마지막 인사는 웃으며 천천히 말해 보세요.'; T16.save('intro'); return { cat: 'learn', t: '자기소개 첨삭이 도착했어요', b: `${sit ? sit.t : ''} 자기소개에 선생님 의견이 왔어요.`, to: 'intro' }; } const x = inPick(); return { cat: 'news', t: '첫 만남 전에 자기소개를 준비해 보세요', b: `${x.t} 자기소개를 빈칸만 채워 만들어요.`, to: 'intro' }; }
+});
+RTEVN.push(['fast', '빠른 말 듣기'], ['rlog', '다독 기록 답변'], ['intro', '자기소개 첨삭']);
+const _t16flush = rtFlush;
+rtFlush = function () { // 10종16차: 연결되면 대기 중인 다독 감상·자기소개 첨삭 요청 보내기
+  let n = 0;
+  RT.q.forEach(x => { const id = (x.data || {}).id;
+    if (x.kind === 't16rlog') { const b = rlogData(x.pid).books.find(y => y.id === id); if (b && b.sync === 'wait') { b.sync = 'ok'; T16.save('rlog', x.pid); n++; } }
+    if (x.kind === 't16intro') { const r = introData(x.pid).s[id]; if (r && r.sync === 'wait') { r.sync = 'ok'; T16.save('intro', x.pid); n++; } } });
+  const c = _t16flush();
+  if (n) rtNoti({ cat: 'learn', t: `선생님께 ${n}개를 보냈어요`, b: '연결이 끊겼을 때 저장한 다독 감상·자기소개 첨삭 요청이 전해졌어요.', to: 'home' }, true);
+  return c;
+};
+
+/* ===== 10종16차: 동작 더하기 ===== */
+const t16swap = (s, p) => { U.stack[U.stack.length - 1] = { s, ...p }; U.anim = 'push'; U.focus = 'h1'; render(); window.scrollTo(0, 0); };
+Object.assign(act, {
+  n16frule: v => { if (!fRule(v)) return; const c = cur(); if (c.s === 'fast' && c.id && !c.v) return t16swap('fast', { id: v }); t9push('fast', { id: v }); },
+  n16falist: () => { U.t16fq = null; t9pop('fast', x => x.id || x.v); },
+  n16fslow: v => { const x = fItem(v); if (x) t16say(x.full, .7); },
+  n16ffast: v => { const x = fItem(v); if (x) t16say(x.full, 1.4); },
+  n16fgot: v => { if (!fItem(v)) return; const d = fastData(), k = S.lang + ':' + v; if (d.got[k]) delete d.got[k]; else d.got[k] = 1; T16.save('fast'); U.focus = `[data-a="n16fgot"][data-v="${v}"]`; render(); announce(d.got[k] ? '익힌 문장으로 표시했어요' : '표시를 뺐어요'); },
+  n16fquiz: () => { fMake(); const c = cur(); if (c.s === 'fast' && c.v === 'quiz') { U.focus = 'h1'; render(); return; } t9push('fast', { v: 'quiz' }); },
+  n16fans: v => { const u = U.t16fq; if (!u || u.res) return; const q = u.qs[u.i]; if (q.an != null || q.o[+v] == null) return; q.an = q.o[+v]; const ok = q.an === q.id, x = fItem(q.id), d = fastData(), k = S.lang + ':' + q.id;
+    if (!ok) { d.miss[k] = (d.miss[k] || 0) + 1; delete d.got[k]; } else if (d.miss[k]) { d.miss[k]--; if (!d.miss[k]) delete d.miss[k]; } T16.save('fast'); U.focus = '#fq-next'; render(); announce(ok ? '맞았어요' : `틀렸어요. 정답은 ${jaDisp(q.ty === 'f2o' ? x.full : x.fast)}`); },
+  n16fnext: () => { const u = U.t16fq; if (!u || u.res || u.qs[u.i].an == null) return; if (u.i < u.qs.length - 1) { u.i++; U.focus = '#fq-t'; render(); return; }
+    const ok = u.qs.filter(q => q.an === q.id).length, n = u.qs.length, d = fastData(); d.hist.unshift({ id: uid(), lang: S.lang, ok, n, at: `오늘 ${nowHM()}` }); d.hist.length = Math.min(d.hist.length, 30); d.best[S.lang] = Math.max(d.best[S.lang] || 0, Math.round(ok / n * 100)); T16.save('fast'); addMin(1); save();
+    u.res = { ok, n, sent: rtSend('sync', `빠른 말 듣기 · ${ok}/${n}`) }; U.focus = '#fqr-t'; render(); window.scrollTo(0, 0); },
+  n16fagain: () => { fMake(); U.focus = 'h1'; render(); window.scrollTo(0, 0); },
+  n16fquit: () => { const u = U.t16fq; if (!u || u.res || (u.i === 0 && u.qs[0].an == null)) return act.n16falist(); confirmDlg({ title: '그만할까요?', body: '지금까지 푼 문제는 점수에 넣지 않아요. 틀린 문장은 ‘다시 들을 문장’에 남아요.', ok: '그만하기', danger: true, run: () => { U.ret = []; act.n16falist(); } }); },
+  n16fhdel: v => { const d = fastData(), i = d.hist.findIndex(h => h.id === v); if (i < 0) return; const h = d.hist.splice(i, 1)[0]; T16.save('fast'); U.focus = '#fa-hh'; render(); t1Toast('연습 기록을 지웠어요', () => { const x = fastData(); if (!x.hist.some(y => y.id === h.id)) { x.hist.splice(Math.min(i, x.hist.length), 0, h); T16.save('fast'); } }); },
+  n16rf: v => { if (!['ing', 'done', 'stop', 'all'].includes(v)) return; U.t16rf = v; U.focus = `[data-a="n16rf"][data-v="${v}"]`; render(); },
+  n16rgoal: v => { if (!RGOAL.includes(+v)) return; rlogData().goal = +v; T16.save('rlog'); U.focus = `[data-a="n16rgoal"][data-v="${v}"]`; render(); announce(`한 달 목표를 ${v}쪽으로 정했어요`); },
+  n16radd: () => { U.t16ra = null; t9push('rlog', { v: 'add' }); },
+  n16rkind: v => { const f = U.t16ra; if (!f || !RKIND[v]) return; f.kind = v; delete f.err.tot; delete f.err.pg; U.focus = `[data-a="n16rkind"][data-v="${v}"]`; render(); },
+  n16rasave: () => rAddSave(),
+  n16ropen: v => { if (!rBook(v)) return; U.t16rl = null; const c = cur(); if (c.s === 'rlog' && c.id && !c.v) return t16swap('rlog', { id: v }); t9push('rlog', { id: v }); },
+  n16rlist: () => { U.t16ra = null; U.t16rl = null; U.t16rd = null; t9pop('rlog', x => x.id || x.v); },
+  n16rlsave: () => rLogSave(),
+  n16rldel: v => { const b = rBook(cur().id); if (!b) return; const i = b.logs.findIndex(l => l.id === v); if (i < 0) return; const l = b.logs.splice(i, 1)[0], oldPg = b.pg; if (b.tot && l.pg) b.pg = Math.max(0, b.pg - l.pg); T16.save('rlog'); U.focus = '#rd-hh'; render();
+    t1Toast('읽은 기록을 지웠어요', () => { const x = rBook(b.id); if (!x || x.logs.some(y => y.id === l.id)) return; x.logs.splice(Math.min(i, x.logs.length), 0, l); x.pg = oldPg; T16.save('rlog'); }); },
+  n16rwsave: () => rWordSave(),
+  n16rwvoc: v => { const b = rBook(cur().id), w = b && b.words.find(x => x.id === v); if (!w) return; if (L().words.some(x => x.w.toLowerCase() === w.w.toLowerCase())) { t1Toast('이미 단어장에 있어요'); return; } const nw = { id: uid(), w: w.w, r: '', m: w.m, ex: '', due: today(), b: 0 }; L().words.unshift(nw); save(); U.focus = '#rd-wh'; render();
+    t1Toast(`${w.w}${__jo(w.w, '을(를)')} 단어장에 담았어요`, () => { const i = L().words.findIndex(x => x.id === nw.id); if (i >= 0) { L().words.splice(i, 1); save(); } }); },
+  n16rwdel: v => { const b = rBook(cur().id); if (!b) return; const i = b.words.findIndex(x => x.id === v); if (i < 0) return; const w = b.words.splice(i, 1)[0]; T16.save('rlog'); U.focus = '#rd-wh'; render(); t1Toast(`${w.w} 낱말을 지웠어요`, () => { const x = rBook(b.id); if (x && !x.words.some(y => y.id === w.id)) { x.words.splice(Math.min(i, x.words.length), 0, w); T16.save('rlog'); } }); },
+  n16rst: v => { const b = rBook(cur().id); if (!b || !RST[v] || v === 'done') return; const was = b.st; b.st = v; T16.save('rlog'); U.focus = '#rd-t'; render(); t1Toast(v === 'stop' ? '잠시 쉬는 읽을거리로 옮겼어요' : '다시 읽는 중으로 옮겼어요', () => { const x = rBook(b.id); if (x) { x.st = was; T16.save('rlog'); } }); },
+  n16rdone: v => { if (!rBook(v)) return; U.t16rd = null; t9push('rlog', { id: v, v: 'done' }); },
+  n16rdlv: v => { const f = U.t16rd; if (!f || !RLV[v]) return; f.lv = +v; delete f.err.lv; U.focus = `[data-a="n16rdlv"][data-v="${v}"]`; render(); },
+  n16rdsend: () => { const f = U.t16rd; if (!f) return; f.send = !f.send; U.focus = '[data-a="n16rdsend"]'; render(); },
+  n16rdsave: () => rDoneSave(),
+  n16rsend: v => { const b = rBook(v); if (!b || b.st !== 'done' || b.sync) return; const sent = rtSend('t16rlog', `다독 감상 · ${b.t}`, { id: b.id }); b.sync = sent ? 'ok' : 'wait'; T16.save('rlog'); U.focus = '#rd-fh'; render(); t1Toast(sent ? '선생님께 감상을 보냈어요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n16rdel: v => { const d = rlogData(), i = d.books.findIndex(b => b.id === v && b.lang === S.lang); if (i < 0) return; const b = d.books[i];
+    confirmDlg({ title: '읽을거리를 지울까요?', body: `‘${b.t}’의 읽은 기록과 낱말이 함께 지워져요.`, ok: '지우기', danger: true, run: () => { const dd = rlogData(), j = dd.books.findIndex(y => y.id === v); if (j < 0) return; dd.books.splice(j, 1); T16.save('rlog'); U.ret = []; act.n16rlist(); U.focus = '#rl-lh'; render(); t1Toast('읽을거리를 지웠어요', () => { const x = rlogData(); if (!x.books.some(y => y.id === b.id)) { x.books.splice(Math.min(j, x.books.length), 0, b); T16.save('rlog'); } }); } }); },
+  n16iedit: v => { if (!inSit(v)) return; U.t16ie = null; t9push('intro', { id: v, v: 'edit' }); },
+  n16ipr: v => { if (!inSit(v)) return; U.t16ih = 0; const c = cur(); if (c.s === 'intro' && c.id && c.v === 'pr') return t16swap('intro', { id: v, v: 'pr' }); t9push('intro', { id: v, v: 'pr' }); },
+  n16ilist: () => { U.t16ie = null; U.t16ih = 0; t9pop('intro', x => x.id || x.v); },
+  n16ipart: v => { const f = U.t16ie, sit = f && inSit(f.sit), p = sit && sit.ps.find(x => x.id === v); if (!p || p.req) return; const i = f.on.indexOf(v); if (i >= 0) { f.on.splice(i, 1); Object.keys(f.err).filter(k => k.startsWith(v + '.')).forEach(k => delete f.err[k]); } else f.on.push(v); f.dirty = true; U.focus = `[data-a="n16ipart"][data-v="${v}"]`; render(); announce(i >= 0 ? `${p.k} 문장을 뺐어요` : `${p.k} 문장을 넣었어요`); },
+  n16isave: () => inSave(),
+  n16ihide: v => { if (!['0', '1', '2'].includes(String(v))) return; U.t16ih = +v; U.focus = `[data-a="n16ihide"][data-v="${v}"]`; render(); announce(['모두 보여요', '첫 글자만 보여요', '모두 가렸어요'][+v]); },
+  n16isay: v => { const sit = inSit(v), r = sit && inRec(v); if (r) t16say(inLines(sit, r.on, r.v).map(l => l.t).join(' '), .9); },
+  n16iprac: v => { const sit = inSit(v), r = sit && inRec(v); if (!r) return; const old = [r.prac || 0, r.last]; r.prac = old[0] + 1; r.last = `오늘 ${nowHM()}`; T16.save('intro'); const goal = addMin(1); save(); U.focus = '[data-a="n16iprac"]'; render();
+    t1Toast(`연습 ${r.prac}회째예요${r.prac >= 3 && !U.t16ih ? ' · 이제 가려 가며 말해 보세요' : ''}${goal ? ' · 오늘 목표 달성' : ''}`, () => { const x = inRec(v); if (x) { x.prac = old[0]; x.last = old[1]; T16.save('intro'); } }); },
+  n16isend: v => { const sit = inSit(v), r = sit && inRec(v); if (!r || r.sync) return; const sent = rtSend('t16intro', `자기소개 첨삭 · ${sit.t}`, { id: S.lang + ':' + v }); r.sync = sent ? 'ok' : 'wait'; r.fb = ''; T16.save('intro'); U.focus = '#ip-th'; render(); t1Toast(sent ? '선생님께 첨삭을 요청했어요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n16idel: v => { const sit = inSit(v), d = introData(), key = S.lang + ':' + v, r = d.s[key]; if (!r) return;
+    confirmDlg({ title: '자기소개를 지울까요?', body: `${sit.t} 자기소개와 연습 기록, 선생님 첨삭이 지워져요.`, ok: '지우기', danger: true, run: () => { const dd = introData(); delete dd.s[key]; T16.save('intro'); U.ret = []; act.n16ilist(); U.focus = '#in-lh'; render(); t1Toast('자기소개를 지웠어요', () => { const x = introData(); if (!x.s[key]) { x.s[key] = r; T16.save('intro'); } }); } }); }
+});
+const _t16back = act.back;
+act.back = () => { const c = cur(); // 10종16차: 연습 중간·쓰던 자기소개·쓰던 읽을거리를 두고 나가면 확인
+  if (c.s === 'fast' && c.v === 'quiz' && U.t16fq && !U.t16fq.res && (U.t16fq.i > 0 || U.t16fq.qs[0].an != null)) return act.n16fquit();
+  if (c.s === 'intro' && c.v === 'edit' && U.t16ie && U.t16ie.dirty) return confirmDlg({ title: '쓰던 자기소개를 두고 나갈까요?', body: '저장하지 않은 내용은 사라져요.', ok: '나가기', danger: true, run: () => { U.ret = []; U.t16ie = null; _t16back(); } });
+  if (c.s === 'rlog' && c.v === 'add' && U.t16ra && U.t16ra.t.trim()) return confirmDlg({ title: '쓰던 내용을 두고 나갈까요?', body: '더하지 않은 읽을거리는 저장되지 않아요.', ok: '나가기', danger: true, run: () => { U.ret = []; U.t16ra = null; _t16back(); } });
+  _t16back(); };
+Object.assign(SCREEN_FN, { fast: scrFast, rlog: scrRlog, intro: scrIntro });
+function t16Enter(s) { if (s === 'fast') U.t16fq = null; if (s === 'rlog') { U.t16ra = null; U.t16rl = null; U.t16rd = null; } if (s === 'intro') { U.t16ie = null; U.t16ih = 0; } } // 10종16차: 다시 들어오면 새로 시작
+function t16Reset() { T16.clear(); U.t16fq = null; U.t16rf = 'ing'; U.t16ra = null; U.t16rl = null; U.t16rd = null; U.t16ie = null; U.t16ih = 0; } // 10종16차: 초기화·사람 바꾸기
+function t16Lang() { const c = cur(); if (['fast', 'rlog', 'intro'].includes(c.s) && (c.id || c.v)) { U.stack[U.stack.length - 1] = { s: c.s }; U.t16fq = null; U.t16ra = null; U.t16rl = null; U.t16rd = null; U.t16ie = null; U.t16ih = 0; } } // 10종16차: 언어별 항목이라 목록으로
+function t16Input(k, v, el) { // 10종16차: 새 입력칸
+  const clr = (o, ek, f, id) => { if (o[ek] && o[ek][f]) { delete o[ek][f]; t9clrErr(el, id + '-e', $('#' + id + '-h') ? id + '-h' : ''); } };
+  if (k.startsWith('n16ra') && U.t16ra) { const f = k.slice(5); U.t16ra[f] = v; clr(U.t16ra, 'err', f, 'ra-' + f); }
+  else if (k.startsWith('n16rl') && U.t16rl) { const f = k.slice(5); U.t16rl[f] = v; clr(U.t16rl, 'err', f, 'rd-' + f); }
+  else if (k.startsWith('n16rw') && U.t16rl) { const f = k.slice(5); U.t16rl[f] = v; clr(U.t16rl, 'werr', f, 'rw-' + f); }
+  else if (k === 'n16rdnote' && U.t16rd) { U.t16rd.note = v; clr(U.t16rd, 'err', 'note', 'rdd-note'); }
+  else if (k.startsWith('n16ie:') && U.t16ie) { const f = k.slice(6); U.t16ie.v[f] = v; U.t16ie.dirty = true; clr(U.t16ie, 'err', f, 'ie-' + f.replace('.', '-')); inPreview(); }
+}
+function t16Submit(f) { if (f === 't16radd') rAddSave(); else if (f === 't16rlog') rLogSave(); else if (f === 't16rword') rWordSave(); else if (f === 't16rdone') rDoneSave(); else if (f === 't16intro') inSave(); }
+window.__t16 = { fast: () => fastData(), fq: () => U.t16fq, rlog: () => rlogData(), rl: () => U.t16rl, intro: () => introData(), ie: () => U.t16ie, FAST, INTRO, inLines, inSec, inMask }; // 10종16차: 테스트·데모용
+
+/* ===== 10종17차: 공통 — 아이콘 더하기 · 기능별 저장 도우미 (키 study-t17-<기능>, 사람별로 나눠 저장) ===== */
+Object.assign(I, { // 10종17차: 새 아이콘
+  xchg: 'M3 5h10v7H8l-3 2.5V12H3zM21 10h-6v6h3v2.5l3-2.5z',
+  fam: 'M12 21v-6M12 15c-4 0-6-2.5-6-6M12 15c4 0 6-2.5 6-6M6 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 9v6',
+  self: 'M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7l1.4-1.4M8.5 13a3.5 3.5 0 1 1 7 0M14 15h7v5h-3l-2 1.8V20h-2z'
+});
+const T17 = { // 10종17차: { [사람 id]: 데이터 } 모양으로 키 하나에 저장
+  c: {},
+  get(k, def, pid = PID) { const ck = k + ':' + pid; if (this.c[ck]) return this.c[ck]; let v; try { v = (JSON.parse(localStorage.getItem('study-t17-' + k) || '{}') || {})[pid]; } catch (e) {} return this.c[ck] = v == null ? def() : v; },
+  save(k, pid = PID) { try { const o = JSON.parse(localStorage.getItem('study-t17-' + k) || '{}') || {}; o[pid] = this.c[k + ':' + pid]; localStorage.setItem('study-t17-' + k, JSON.stringify(o)); } catch (e) {} },
+  clear() { this.c = {}; }
+};
+Object.assign(SCR, { // 10종17차: 새 화면 (탭 5개 IA 유지 — 모두 학습 탭 하위 화면)
+  xchg: { t: '언어 교환 기록', tab: 'learn', sub: 1 }, fam: { t: '단어 가족', tab: 'learn', sub: 1 }, self: { t: '혼잣말 연습', tab: 'learn', sub: 1 }
+});
+Object.assign(SICON, { xchg: 'xchg', fam: 'fam', self: 'self' });
+function t17Title(c) { // 10종17차: 하위 보기 제목
+  if (c.s === 'xchg' && c.v === 'add') return '파트너 더하기';
+  if (c.s === 'xchg' && c.id) return xcP(c.id) ? '파트너' : null;
+  if (c.s === 'fam' && c.v === 'quiz') return '가족 맞히기';
+  if (c.s === 'fam' && c.id) return fmG(c.id) ? '단어 묶음' : null;
+  if (c.s === 'self' && c.v === 'run') return sfSc(c.id) ? '가리고 말하기' : null;
+  if (c.s === 'self' && c.id) return sfSc(c.id) ? '장면' : null;
+  return null;
+}
+const t17wait = m => m.sync === 'wait' ? '<span class="badge">연결 대기</span>' : m.fb ? '<span class="badge ok">선생님 확인</span>' : '<span class="badge">확인 기다림</span>';
+const t17has = (w) => L().words.some(x => x.w.toLowerCase() === String(w).toLowerCase());
+function t17voc(w, m, focus) { // 10종17차: 단어장에 담기(되돌리기)
+  if (t17has(w)) { t1Toast('이미 단어장에 있어요'); return; }
+  const nw = { id: uid(), w, r: '', m, ex: '', due: today(), b: 0 }; L().words.unshift(nw); save(); U.focus = focus; render();
+  t1Toast(`${w}${__jo(w, '을(를)')} 단어장에 담았어요`, () => { const i = L().words.findIndex(x => x.id === nw.id); if (i >= 0) { L().words.splice(i, 1); save(); } });
+}
+
+/* ===== 10종17차: ① 언어 교환 기록 (study-t17-xchg, 사람별 파트너·만남 기록·배운 표현·다음 약속) — 파트너 더하기 → 오늘의 대화 주제·준비 질문 듣기 → 만남 기록(시간·주제·배운 표현, 되돌리기) → 배운 표현 단어장 → 다음 약속 잡고 알리기(오프라인이면 대기, 상대 확인 데모) ===== */
+const XWAY = { cafe: '카페', video: '화상', school: '학교·모임', work: '회사' };
+const XDAYS = [[1, '내일'], [2, '모레'], [3, '3일 뒤'], [7, '다음 주']];
+const XTOPIC = {
+  en: [
+    { id: 'food', t: '고향 음식', q: [["What's a dish everyone eats back home?", '고향에서 다들 먹는 음식은 뭐예요?'], ["Is there a Korean food you'd like to try?", '먹어 보고 싶은 한국 음식 있어요?'], ['Do you cook often?', '요리 자주 해요?']] },
+    { id: 'week', t: '주말 이야기', q: [['What did you do last weekend?', '지난 주말에 뭐 했어요?'], ['Was it relaxing or busy?', '편하게 쉬었어요, 바빴어요?'], ['Any plans for next weekend?', '다음 주말 계획 있어요?']] },
+    { id: 'learn', t: '말 배우는 법', q: [['How do you remember new words?', '새 낱말은 어떻게 외워요?'], ["What's the hardest part of Korean?", '한국어에서 제일 어려운 건 뭐예요?'], ['Do you watch shows to practice?', '연습하려고 영상도 봐요?']] },
+    { id: 'town', t: '사는 동네', q: [['What do you like about your neighborhood?', '사는 동네에서 뭐가 좋아요?'], ['Where do you usually hang out?', '보통 어디서 놀아요?'], ['Is it easy to get around?', '다니기 편해요?']] }],
+  ja: [
+    { id: 'food', t: '고향 음식', q: [['地元でよく食べる料理は何ですか。', '고향에서 자주 먹는 음식은 뭐예요?'], ['食べてみたい韓国料理はありますか。', '먹어 보고 싶은 한국 음식 있어요?'], ['よく料理をしますか。', '요리 자주 해요?']] },
+    { id: 'week', t: '주말 이야기', q: [['週末は何をしましたか。', '주말에 뭐 했어요?'], ['ゆっくり休めましたか。', '푹 쉬었어요?'], ['来週末の予定はありますか。', '다음 주말 계획 있어요?']] },
+    { id: 'learn', t: '말 배우는 법', q: [['新しい単語はどうやって覚えますか。', '새 낱말은 어떻게 외워요?'], ['韓国語で一番難しいのは何ですか。', '한국어에서 제일 어려운 건 뭐예요?'], ['ドラマで練習しますか。', '드라마로 연습해요?']] },
+    { id: 'town', t: '사는 동네', q: [['今住んでいる町の好きなところは？', '지금 사는 동네의 좋은 점은요?'], ['休みの日はどこへ行きますか。', '쉬는 날엔 어디 가요?'], ['通勤は便利ですか。', '출퇴근은 편해요?']] }]
+};
+const xcData = (pid = PID) => T17.get('xchg', () => { const t = today();
+  if (pid === 'mina') return { ps: [{ id: 'xp1', lang: 'en', n: 'Emma', way: 'school', memo: '한국어 배우는 교환학생 · 수요일 저녁', at: t - 20, next: { day: t + 2, hm: '19:00', sync: 'ok', ok: 1 },
+    ms: [{ id: 'xm1', day: t - 5, min: 60, tp: 'food', ex: [{ id: 'xe1', w: 'comfort food', m: '마음이 편해지는 음식' }], memo: '떡볶이 이야기로 30분 넘게 영어로 말했다' }, { id: 'xm2', day: t - 12, min: 40, tp: 'week', ex: [], memo: '' }] }] };
+  if (pid === 'jun') return { ps: [{ id: 'xp1', lang: 'ja', n: '田中さん', way: 'work', memo: '오사카 지사 동료 · 화요일 점심', at: t - 30, next: null,
+    ms: [{ id: 'xm1', day: t - 7, min: 50, tp: 'town', ex: [{ id: 'xe1', w: '地元', m: '고향·사는 동네' }], memo: '' }] }] };
+  return { ps: [] }; }, pid);
+const xcMine = () => xcData().ps.filter(p => p.lang === S.lang);
+const xcP = id => xcMine().find(p => p.id === id);
+const xcTopics = () => XTOPIC[S.lang];
+const xcTp = id => xcTopics().find(t => t.id === id);
+const xcTopic = () => { const l = xcTopics(); return l[((U.t17xt == null ? today() : U.t17xt) % l.length + l.length) % l.length]; };
+const xcDay = d => { const n = d - today(); return n === 0 ? '오늘' : n === 1 ? '내일' : n === 2 ? '모레' : n < 0 ? `${-n}일 전` : `${n}일 뒤`; };
+const xcNext = () => xcMine().filter(p => p.next && p.next.day >= today()).sort((a, b) => a.next.day - b.next.day)[0];
+const xcMonth = () => xcMine().reduce((a, p) => { p.ms.forEach(m => { if (m.day > today() - 30) { a.n++; a.min += m.min; } a.ex += m.ex.length; }); return a; }, { n: 0, min: 0, ex: 0 });
+const xcSt = nx => !nx ? '' : nx.sync === 'wait' ? '<span class="badge">연결 대기</span>' : nx.ok ? `<span class="badge ok">${ic('check')}상대 확인</span>` : '<span class="badge">확인 기다림</span>';
+function scrXchg() {
+  const c = cur();
+  if (c.v === 'add') return xcForm();
+  if (c.id) { const p = xcP(c.id); return p ? xcDetail(p) : t16nf('xchg', '파트너를 찾을 수 없어요', 'n17xlist', '언어 교환 기록'); }
+  const l = xcMine(), m = xcMonth(), tp = xcTopic(), lname = S.lang === 'ja' ? '일본어' : '영어';
+  return `<div class="tiles"><div class="tile"><span class="mut small">최근 30일 만남</span><b><span class="num">${m.n}</span><span class="t16-u">번</span></b></div><div class="tile"><span class="mut small">함께 이야기한 시간</span><b><span class="num">${m.min}</span><span class="t16-u">분</span></b></div><div class="tile"><span class="mut small">배운 표현</span><b><span class="num">${m.ex}</span><span class="t16-u">개</span></b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="xc-lh"><div class="t1-hd"><h2 class="h2" id="xc-lh" tabindex="-1">내 교환 파트너</h2>${B('n17xadd', null, `${ic('plus')}<span>더하기</span>`, 'g sm', 'aria-label="파트너 더하기"')}</div><p class="mut small">나는 한국어를, 상대는 ${lname}를 가르쳐 주며 번갈아 이야기해요. 만날 때마다 적어 두면 배운 표현이 쌓여요.</p>
+    ${l.length ? `<ul class="rlist">${l.map(p => `<li><span class="badge">${XWAY[p.way]}</span><div class="t2-grow t16-bk"><p lang="${S.lang}"><b>${esc(p.n)}</b></p><p class="mut small">${p.ms.length}번 만남${p.ms.length ? ` · 마지막 ${t16ago(p.ms[0].day)}` : ''}${p.next && p.next.day >= today() ? ` · 다음 약속 ${xcDay(p.next.day)} ${p.next.hm}` : ''}</p></div>${B('n17xopen', p.id, '열기', 'g sm', `aria-label="${esc(p.n)} 열기"`)}</li>`).join('')}</ul>`
+      : `<div class="t1-mt">${empty('xchg', '아직 교환 파트너가 없어요', `학교 모임·회사·화상으로 만나는 ${lname} 쓰는 친구를 더해 보세요`, B('n17xadd', null, `${ic('plus')}<span>파트너 더하기</span>`, 'g sm'))}</div>`}</section></div>
+    <aside class="col-side" aria-label="오늘의 대화 주제와 요령"><section class="card" aria-labelledby="xc-th"><div class="t1-hd"><h2 class="h2" id="xc-th" tabindex="-1">오늘의 대화 주제</h2>${B('n17xtnext', null, '다른 주제', 'g sm', 'aria-label="다른 대화 주제 보기"')}</div><p class="small"><b>${esc(tp.t)}</b> · 만나기 전에 질문 세 개를 소리 내어 읽어 두세요.</p>
+      <ul class="rlist t17-q">${tp.q.map((x, k) => `<li><div class="t2-grow"><p lang="${S.lang}">${esc(x[0])}</p><p class="mut small">${x[1]}</p></div>${IB('n17xsay', tp.id + ':' + k, 'play', `질문 ${k + 1} 듣기`, 'soft')}</li>`).join('')}</ul></section>
+      <section class="card" aria-labelledby="xc-gh"><h2 class="h2" id="xc-gh">교환 요령</h2><ul class="t12-scr"><li>시간을 반씩 나눠 한 언어만 써요.</li><li>틀린 말은 끝나고 한꺼번에 알려 달라고 해요.</li><li>배운 표현은 그날 바로 적어 둬요.</li></ul></section></aside></div>`;
+}
+function xcDetail(p) {
+  const f = U.t17xm && U.t17xm.id === p.id ? U.t17xm : (U.t17xm = { id: p.id, min: '', tp: xcTopic().id, w: '', m: '', memo: '', err: {} }), e = f.err,
+    nf = U.t17xn && U.t17xn.id === p.id ? U.t17xn : null, nx = p.next, past = nx && nx.day < today(), exs = p.ms.flatMap(m => m.ex.map(x => ({ ...x, mid: m.id })));
+  return `<div class="narrow"><section class="card" aria-labelledby="xd-t"><p class="eyebrow">${XWAY[p.way]} · ${p.ms.length}번 만남</p><h2 class="h2" id="xd-t" tabindex="-1"><span lang="${S.lang}">${esc(p.n)}</span></h2>${p.memo ? `<p class="mut small">${esc(p.memo)}</p>` : ''}</section>
+    <section class="card" aria-labelledby="xd-nh"><h2 class="h2" id="xd-nh" tabindex="-1">다음 약속</h2>
+      ${nf ? `${t16errsum('xn-errsum', nf.err)}<p class="small" id="xn-dl">날짜</p><div class="chips" role="group" aria-labelledby="xn-dl">${XDAYS.map(([d, t]) => chip('n17xnday', d, t, nf.d === d)).join('')}</div>
+        <div class="t16-two t1-mt">${t16fld('xn-hm', 'n17xnhm', '시간', nf.hm, nf.err.hm, { req: 1, max: 5, ph: '19:00', hint: '24시간제로 적어요 · 예: 12:30' })}</div>
+        <div class="row-btns end">${B('n17xncancel', null, '취소', 'g sm')}${B('n17xnsave', null, `${ic('send')}<span>약속 잡고 알리기</span>`, 'p sm')}</div>`
+      : nx && !past ? `<p class="t17-big"><b>${xcDay(nx.day)}</b> <span class="num">${nx.hm}</span></p><p class="small">${xcSt(nx)}${nx.sync === 'wait' ? ' 연결되면 상대에게 알려요.' : nx.ok ? ' 상대도 확인했어요.' : ' 상대가 확인하면 알림이 와요.'}</p>
+        <div class="row-btns">${B('n17xnedit', null, '약속 바꾸기', 'g sm')}${B('n17xndel', null, `${ic('x')}<span>약속 취소</span>`, 'g sm')}</div>`
+      : `<p class="mut small">${past ? `${xcDay(nx.day)} 약속이 지났어요. 만났다면 아래에 기록해 보세요.` : '아직 잡은 약속이 없어요.'}</p>${B('n17xnedit', null, `${ic('cal')}<span>약속 잡기</span>`, 'g sm')}`}</section>
+    <form class="card form" data-form="t17xmeet" novalidate aria-labelledby="xm-h"><h2 class="h2" id="xm-h" tabindex="-1">오늘 만남 기록</h2><p class="mut small">이야기한 시간의 절반은 ${S.lang === 'ja' ? '일본어' : '영어'}로 말한 것으로 보고 오늘 학습 시간에 더해요.</p>
+      ${t16errsum('xm-errsum', e)}<div class="t16-two">${t16fld('xm-min', 'n17xmmin', '함께 이야기한 시간 (분)', f.min, e.min, { req: 1, num: 1, max: 3, ph: '60' })}</div>
+      <p class="small" id="xm-tl">이야기한 주제</p><div class="chips" role="group" aria-labelledby="xm-tl">${xcTopics().map(t => chip('n17xmtp', t.id, t.t, f.tp === t.id)).join('')}</div>
+      <div class="t16-two t1-mt">${t16fld('xm-w', 'n17xmw', '배운 표현', f.w, e.w, { max: 40, lang: 1, ph: S.lang === 'ja' ? '예: 地元' : 'Ex: comfort food' })}${t16fld('xm-m', 'n17xmm', '뜻', f.m, e.m, { max: 30, ph: '예: 사는 동네' })}</div>
+      ${t16fld('xm-memo', 'n17xmmemo', '한 줄 메모', f.memo, e.memo, { max: 60, ph: '예: 떡볶이 이야기로 30분' })}
+      <div class="row-btns end"><button type="submit" class="btn p" data-a="n17xmsave">${ic('check')}<span>기록하기</span></button></div></form>
+    <section class="card" aria-labelledby="xd-hh"><h2 class="h2" id="xd-hh" tabindex="-1">만난 기록</h2>${p.ms.length ? `<ul class="rlist">${p.ms.slice(0, 8).map(m => `<li><div class="t2-grow"><p>${t16ago(m.day)} · <span class="num">${m.min}</span>분</p><p class="mut small">${esc((xcTp(m.tp) || { t: '자유 주제' }).t)}${m.memo ? ` · ${esc(m.memo)}` : ''}</p></div>${IB('n17xmdel', m.id, 'trash', `${t16ago(m.day)} 만남 기록 지우기`, 'soft')}</li>`).join('')}</ul>` : empty('xchg', '아직 만난 기록이 없어요', '만나고 나서 시간과 주제를 적으면 여기에 쌓여요')}</section>
+    <section class="card" aria-labelledby="xd-eh"><h2 class="h2" id="xd-eh" tabindex="-1">배운 표현</h2>${exs.length ? `<ul class="rlist">${exs.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b></p><p class="mut small">${esc(x.m)}</p></div>${t17has(x.w) ? `<span class="badge ok">${ic('check')}단어장에 있어요</span>` : B('n17xvoc', x.id, `${ic('plus')}<span>단어장에 담기</span>`, 'g sm', `aria-label="${esc(x.w)} 단어장에 담기"`)}</li>`).join('')}</ul>` : `<p class="mut small">만남 기록에 배운 표현을 적으면 여기에 모여요.</p>`}</section>
+    <div class="row-btns">${B('n17xdel', p.id, `${ic('trash')}<span>파트너 지우기</span>`, 'd sm')}${B('n17xlist', null, '목록', 'g sm')}</div></div>`;
+}
+function xcForm() {
+  const f = U.t17xa || (U.t17xa = { n: '', way: 'school', memo: '', err: {} }), e = f.err;
+  return `<div class="narrow"><form class="card form" data-form="t17xadd" novalidate aria-labelledby="xa-h"><h2 class="h2" id="xa-h">파트너 더하기</h2><p class="mut small">서로의 말을 가르쳐 주는 ${S.lang === 'ja' ? '일본어' : '영어'} 쓰는 친구를 적어 주세요.</p>
+    ${t16errsum('xa-errsum', e)}
+    ${t16fld('xa-n', 'n17xan', '이름', f.n, e.n, { req: 1, max: 20, lang: 1, ph: S.lang === 'ja' ? '예: 田中さん' : 'Ex: Emma' })}
+    <p class="small" id="xa-wl">만나는 방법</p><div class="chips" role="group" aria-labelledby="xa-wl">${Object.entries(XWAY).map(([k, t]) => chip('n17xway', k, t, f.way === k)).join('')}</div>
+    <div class="t1-mt">${t16fld('xa-memo', 'n17xamemo', '메모', f.memo, e.memo, { max: 40, ph: '예: 수요일 저녁 · 한국 드라마를 좋아함' })}</div>
+    <div class="row-btns end">${B('back', null, '취소', 'g')}<button type="submit" class="btn p" data-a="n17xasave">${ic('plus')}<span>더하기</span></button></div></form></div>`;
+}
+function xcAddSave() {
+  const f = U.t17xa; if (!f) return; const e = {}, n = f.n.trim(), mm = f.memo.trim();
+  if (!n) e.n = '이름을 적어 주세요'; else if (n.length > 20) e.n = '20자 이내로 적어 주세요'; else if (xcMine().some(p => p.n.toLowerCase() === n.toLowerCase())) e.n = '이미 있는 파트너예요';
+  if (mm.length > 40) e.memo = `40자 이내로 적어 주세요 (지금 ${mm.length}자)`;
+  f.err = e; if (Object.keys(e).length) { U.focus = '#xa-errsum'; render(); return; }
+  const p = { id: uid(), lang: S.lang, n, way: f.way, memo: mm, at: today(), next: null, ms: [] };
+  xcData().ps.unshift(p); T17.save('xchg'); U.t17xa = null;
+  U.stack[U.stack.length - 1] = { s: 'xchg', id: p.id }; U.anim = 'push'; U.focus = 'h1'; render(); window.scrollTo(0, 0);
+  t1Toast(`${n} 님을 파트너로 더했어요`);
+}
+function xcMeetSave() {
+  const p = xcP(cur().id), f = U.t17xm; if (!p || !f) return; const e = {}, ms = f.min.trim(), min = +ms, w = f.w.trim(), m = f.m.trim(), memo = f.memo.trim();
+  if (!ms) e.min = '이야기한 시간을 적어 주세요'; else if (!/^\d+$/.test(ms) || min < 5 || min > 300) e.min = '5부터 300 사이 숫자로 적어 주세요';
+  if (w && /[가-힣]/.test(w)) e.w = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (m && !w) e.w = '배운 표현도 적어 주세요';
+  if (w && !m) e.m = '뜻도 적어 주세요';
+  if (memo.length > 60) e.memo = `60자 이내로 적어 주세요 (지금 ${memo.length}자)`;
+  f.err = e; if (Object.keys(e).length) { U.focus = '#xm-errsum'; render(); return; }
+  const r = { id: uid(), day: today(), min, tp: f.tp, ex: w ? [{ id: uid(), w, m }] : [], memo }, add = Math.round(min / 2); p.ms.unshift(r); T17.save('xchg');
+  const goal = addMin(add); save(); U.t17xm = null; U.focus = '#xd-hh'; render();
+  t1Toast(`만남을 기록했어요 · 학습 ${add}분 더함${goal ? ' · 오늘 목표 달성' : ''}`, () => { const x = xcP(p.id); if (!x) return; const i = x.ms.findIndex(z => z.id === r.id); if (i < 0) return; x.ms.splice(i, 1); T17.save('xchg'); S.log[r.day] = Math.max(0, (S.log[r.day] || 0) - add); save(); });
+}
+function xcNextSave() {
+  const p = xcP(cur().id), f = U.t17xn; if (!p || !f) return; const e = {}, hm = f.hm.trim();
+  if (!hm) e.hm = '시간을 적어 주세요'; else if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(hm)) e.hm = '12:30처럼 시와 분을 적어 주세요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#xn-errsum'; render(); return; }
+  const sent = rtSend('t17xchg', `언어 교환 약속 · ${p.n}`, { id: p.id });
+  p.next = { day: today() + f.d, hm: hm.padStart(5, '0'), sync: sent ? 'ok' : 'wait', ok: 0 }; T17.save('xchg'); U.t17xn = null; U.focus = '#xd-nh'; render();
+  t1Toast(sent ? `${p.n} 님에게 ${xcDay(p.next.day)} ${p.next.hm} 약속을 알렸어요` : '연결이 끊겨 있어요. 연결되면 약속을 알려요');
+}
+
+/* ===== 10종17차: ② 단어 가족 (study-t17-fam, 사람별 익힌 낱말·틀린 낱말·퀴즈 기록·내가 찾은 낱말) — 접두사·접미사(영어) / 한자 한 글자(일본어) 묶음 → 낱말 듣기·익힘·단어장 → 가족 맞히기 6문제 → 내가 찾은 낱말 적기(규칙 확인 오류)·선생님 확인(오프라인이면 대기) · 내 단어장에서 가족 찾기 ===== */
+const FAM = {
+  en: [
+    { id: 'un', k: '접두사', a: 'un-', t: 'un- · 아닌, 반대로', tip: '형용사·동사 앞에 붙으면 뜻이 반대가 돼요.', re: /^un[a-z]{3,}$/i, need: 'un으로 시작하는', ws: [{ w: 'unhappy', r: 'happy', m: '불행한' }, { w: 'unfair', r: 'fair', m: '불공평한' }, { w: 'unusual', r: 'usual', m: '흔치 않은' }, { w: 'unlock', r: 'lock', m: '잠금을 풀다' }] },
+    { id: 're', k: '접두사', a: 're-', t: 're- · 다시', tip: '동사 앞에 붙어 ‘다시 하다’가 돼요.', re: /^re[a-z]{3,}$/i, nofind: 1, need: 're로 시작하는', ws: [{ w: 'rewrite', r: 'write', m: '다시 쓰다' }, { w: 'reuse', r: 'use', m: '재사용하다' }, { w: 'rebuild', r: 'build', m: '다시 짓다' }, { w: 'replay', r: 'play', m: '다시 틀다' }] },
+    { id: 'tion', k: '접미사', a: '-tion', t: '-tion · 동사를 명사로', tip: '동사 끝에 붙어 ‘~하는 것’이라는 명사가 돼요. 끝의 e는 빠져요.', re: /^[a-z]{2,}(tion|sion)$/i, need: 'tion이나 sion으로 끝나는', ws: [{ w: 'information', r: 'inform', m: '정보' }, { w: 'creation', r: 'create', m: '창작' }, { w: 'protection', r: 'protect', m: '보호' }, { w: 'invitation', r: 'invite', m: '초대' }] },
+    { id: 'able', k: '접미사', a: '-able', t: '-able · ~할 수 있는', tip: '동사 뒤에 붙어 ‘~할 수 있는’ 형용사가 돼요. y는 i로 바뀌어요.', re: /^[a-z]{2,}(able|ible)$/i, need: 'able이나 ible로 끝나는', ws: [{ w: 'washable', r: 'wash', m: '물빨래할 수 있는' }, { w: 'enjoyable', r: 'enjoy', m: '즐거운' }, { w: 'predictable', r: 'predict', m: '예측할 수 있는' }, { w: 'reliable', r: 'rely', m: '믿을 수 있는' }] },
+    { id: 'ful', k: '접미사', a: '-ful', t: '-ful · ~이 가득한', tip: '명사 뒤에 붙어 형용사가 돼요. 반대 뜻은 -less로 만들어요.', re: /^[a-z]{2,}(ful|less)$/i, need: 'ful이나 less로 끝나는', ws: [{ w: 'careful', r: 'care', m: '조심하는' }, { w: 'helpful', r: 'help', m: '도움이 되는' }, { w: 'hopeful', r: 'hope', m: '희망에 찬' }, { w: 'useful', r: 'use', m: '쓸모 있는' }] }],
+  ja: [
+    { id: 'kai', k: '한자', a: '会', t: '会 · 만나다, 모이다', tip: '대개 かい로 읽고, 사람이 모이는 일과 관련된 말을 만들어요.', ch: '会', ws: [{ w: '会社', r: 'かいしゃ', m: '회사' }, { w: '会議', r: 'かいぎ', m: '회의' }, { w: '会話', r: 'かいわ', m: '회화' }, { w: '社会', r: 'しゃかい', m: '사회' }] },
+    { id: 'sei', k: '한자', a: '生', t: '生 · 나다, 살다', tip: 'せい로 읽을 때가 많지만 先生은 せんせい, 学生은 がくせい예요.', ch: '生', ws: [{ w: '学生', r: 'がくせい', m: '학생' }, { w: '先生', r: 'せんせい', m: '선생님' }, { w: '生活', r: 'せいかつ', m: '생활' }, { w: '人生', r: 'じんせい', m: '인생' }] },
+    { id: 'den', k: '한자', a: '電', t: '電 · 전기', tip: 'でん으로 읽어요. 전기로 움직이는 것에 붙어요.', ch: '電', ws: [{ w: '電話', r: 'でんわ', m: '전화' }, { w: '電車', r: 'でんしゃ', m: '전철' }, { w: '電気', r: 'でんき', m: '전기·불' }, { w: '充電', r: 'じゅうでん', m: '충전' }] },
+    { id: 'hatsu', k: '한자', a: '発', t: '発 · 떠나다, 드러내다', tip: 'はつ·はっ·ぱつ로 소리가 바뀌어요.', ch: '発', ws: [{ w: '出発', r: 'しゅっぱつ', m: '출발' }, { w: '発表', r: 'はっぴょう', m: '발표' }, { w: '発音', r: 'はつおん', m: '발음' }, { w: '開発', r: 'かいはつ', m: '개발' }] },
+    { id: 'ken', k: '한자', a: '見', t: '見 · 보다', tip: '낱말 안에서는 けん으로 읽을 때가 많고, 見本은 みほん이에요.', ch: '見', ws: [{ w: '見学', r: 'けんがく', m: '견학' }, { w: '意見', r: 'いけん', m: '의견' }, { w: '見本', r: 'みほん', m: '견본' }, { w: '発見', r: 'はっけん', m: '발견' }] }]
+};
+const FMQN = 6;
+const fmData = (pid = PID) => T17.get('fam', () => pid === 'mina' ? { got: { 'en:unhappy': 1, 'en:rewrite': 1, 'en:information': 1 }, miss: { 'en:reliable': 1, 'en:predictable': 1 }, best: { en: 50 }, hist: [{ id: 'h1', lang: 'en', ok: 3, n: 6, at: '어제' }],
+    mine: [{ id: 'fm1', lang: 'en', g: 'un', w: 'unpack', m: '짐을 풀다', sync: 'ok', fb: '맞아요! 짐을 다시 싸는 건 repack이에요.' }] }
+  : pid === 'jun' ? { got: { 'ja:会社': 1, 'ja:会議': 1 }, miss: { 'ja:発表': 1 }, best: {}, hist: [], mine: [] }
+  : { got: {}, miss: {}, best: {}, hist: [], mine: [] }, pid);
+const fmGs = () => FAM[S.lang];
+const fmG = id => fmGs().find(g => g.id === id);
+const fmAll = () => fmGs().flatMap(g => g.ws.map(x => ({ ...x, g: g.id })));
+const fmW = w => fmAll().find(x => x.w === w);
+const fmGot = w => !!fmData().got[S.lang + ':' + w];
+const fmMiss = w => fmData().miss[S.lang + ':' + w] || 0;
+const fmWeak = () => fmAll().filter(x => fmMiss(x.w) && !fmGot(x.w));
+const fmPick = () => { const w = fmWeak()[0]; if (w) return fmG(w.g); const gs = fmGs(); return gs.find(g => g.ws.some(x => !fmGot(x.w))) || gs[today() % gs.length]; };
+const fmMine = gid => fmData().mine.filter(x => x.lang === S.lang && (!gid || x.g === gid));
+const fmOk = (g, w) => S.lang === 'ja' ? w.includes(g.ch) && w.length >= 2 : g.re.test(w);
+const fmFind = () => { const out = []; L().words.forEach(v => { const w = String(v.w).trim(); if (fmAll().some(x => x.w.toLowerCase() === w.toLowerCase())) return; const g = fmGs().find(g => (!g.nofind && fmOk(g, w)) || g.ws.some(x => S.lang === 'en' && x.r === w.toLowerCase())); if (g && out.length < 5) out.push({ w, m: v.m, g }); }); return out; };
+function scrFam() {
+  const c = cur();
+  if (c.v === 'quiz') return fmQuiz();
+  if (c.id) { const g = fmG(c.id); return g ? fmDetail(g) : t16nf('fam', '묶음을 찾을 수 없어요', 'n17flist', '단어 가족'); }
+  const d = fmData(), all = fmAll(), got = all.filter(x => fmGot(x.w)).length, weak = fmWeak(), best = d.best[S.lang], hist = d.hist.filter(h => h.lang === S.lang).slice(0, 4), fd = fmFind();
+  return `<div class="tiles"><div class="tile"><span class="mut small">익힌 낱말</span><b class="num">${got}/${all.length}</b></div><div class="tile"><span class="mut small">다시 볼 낱말</span><b><span class="num">${weak.length}</span><span class="t16-u">개</span></b></div><div class="tile"><span class="mut small">맞히기 최고</span><b class="num">${best != null ? best + '%' : '–'}</b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="fm-lh"><h2 class="h2" id="fm-lh">${S.lang === 'ja' ? '한자 한 글자로 낱말 늘리기' : '앞뒤에 붙는 말로 낱말 늘리기'}</h2><p class="mut small">${S.lang === 'ja' ? '会·電처럼 한 글자를 알면 처음 보는 낱말도 뜻을 짐작할 수 있어요.' : 'un-, -tion 같은 조각을 알면 낱말 하나로 서너 개를 함께 외울 수 있어요.'}</p>
+    <ul class="rlist">${fmGs().map(g => { const n = g.ws.filter(x => fmGot(x.w)).length, w = g.ws.filter(x => fmMiss(x.w) && !fmGot(x.w)).length, mn = fmMine(g.id).length; return `<li><span class="badge${n === g.ws.length ? ' ok' : ''}">${n}/${g.ws.length}</span><div class="t2-grow"><p><b lang="${S.lang === 'ja' ? 'ja' : 'en'}">${esc(g.a)}</b> <span class="mut small">${g.k}</span></p><p class="mut small">${esc(g.t.split(' · ')[1])}${w ? ` · 다시 볼 낱말 ${w}개` : ''}${mn ? ` · 내가 찾은 낱말 ${mn}개` : ''}</p></div>${B('n17fopen', g.id, '보기', 'g sm', `aria-label="${esc(g.a)} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="맞히기와 내 단어장"><section class="card" aria-labelledby="fm-qh"><h2 class="h2" id="fm-qh">가족 맞히기</h2><p class="mut small">${FMQN}문제 · 조각을 붙인 낱말이나 뜻을 골라요.${weak.length ? ` 다시 볼 낱말 ${weak.length}개부터 나와요.` : ''}</p>${B('n17fquiz', null, `${ic('fam')}<span>맞히기 시작</span>`, 'p')}
+      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      <section class="card" aria-labelledby="fm-fh"><h2 class="h2" id="fm-fh">내 단어장에서 찾은 가족</h2>${fd.length ? `<ul class="rlist">${fd.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b></p><p class="mut small">${esc(x.m || '')} · ${esc(x.g.a)} 가족</p></div>${B('n17fopen', x.g.id, '묶음', 'g sm', `aria-label="${esc(x.w)}의 ${esc(x.g.a)} 묶음 보기"`)}</li>`).join('')}</ul>`
+        : `<p class="mut small">단어장 낱말 가운데 이 묶음들과 이어지는 낱말이 아직 없어요. 묶음에서 단어장에 담아 보세요.</p>`}</section></aside></div>`;
+}
+function fmDetail(g) {
+  const gs = fmGs(), i = gs.indexOf(g), f = U.t17fa && U.t17fa.g === g.id ? U.t17fa : (U.t17fa = { g: g.id, w: '', m: '', err: {} }), e = f.err, mine = fmMine(g.id), need = S.lang === 'ja' ? `${g.ch} 글자가 들어간` : g.need;
+  return `<div class="narrow"><section class="card" aria-labelledby="fd2-t"><p class="eyebrow">${g.k} · ${i + 1}/${gs.length}</p><h2 class="h2" id="fd2-t" tabindex="-1"><span lang="${S.lang}">${esc(g.a)}</span> · ${esc(g.t.split(' · ')[1])}</h2><p class="t9-memo">${esc(g.tip)}</p>
+    <ul class="rlist t16-fl">${g.ws.map(x => { const gt = fmGot(x.w), ms = fmMiss(x.w); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b> <span class="mut small">${S.lang === 'ja' ? esc(x.r) : `${esc(x.r)} + ${esc(g.a)}`}</span></p><p class="mut small">${esc(x.m)}${ms && !gt ? ' · 다시 볼 낱말' : ''}</p>
+      <div class="row-btns">${B('n17fsay', x.w, `${ic('play')}<span>듣기</span>`, 'g sm', `aria-label="${esc(x.w)} 듣기"`)}<button type="button" class="btn g sm" data-a="n17fgot" data-v="${esc(x.w)}" aria-pressed="${gt}" aria-label="${esc(x.w)} 익혔어요">${ic(gt ? 'check' : 'plus')}<span>익혔어요</span></button>${t17has(x.w) ? `<span class="badge ok">${ic('check')}단어장에 있어요</span>` : B('n17fvoc', x.w, `${ic('plus')}<span>단어장에 담기</span>`, 'g sm', `aria-label="${esc(x.w)} 단어장에 담기"`)}</div></div></li>`; }).join('')}</ul></section>
+    <form class="card form" data-form="t17fmine" novalidate aria-labelledby="fa-h2"><h2 class="h2" id="fa-h2" tabindex="-1">내가 찾은 가족 낱말</h2><p class="mut small">책·영상에서 만난 ${need} 낱말을 적어 두고 선생님께 맞는지 물어봐요.</p>
+      ${t16errsum('fa-errsum', e)}<div class="t16-two">${t16fld('fa-w', 'n17faw', '낱말', f.w, e.w, { req: 1, max: 30, lang: 1, ph: S.lang === 'ja' ? `예: ${g.ws[0].w}` : `Ex: ${g.ws[0].w}` })}${t16fld('fa-m', 'n17fam', '뜻', f.m, e.m, { req: 1, max: 30, ph: '예: 짐을 풀다' })}</div>
+      <div class="row-btns end"><button type="submit" class="btn g" data-a="n17fasave">${ic('plus')}<span>적어 두기</span></button></div>
+      ${mine.length ? `<ul class="rlist">${mine.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b> ${x.sync ? t17wait(x) : ''}</p><p class="mut small">${esc(x.m)}</p>${x.fb ? `<p class="small">${esc(x.fb)}</p>` : ''}</div>${x.sync ? '' : B('n17fask', x.id, `${ic('send')}<span>선생님께 묻기</span>`, 'g sm', `aria-label="${esc(x.w)} 선생님께 묻기"`)}${IB('n17fadel', x.id, 'trash', `${x.w} 지우기`, 'soft')}</li>`).join('')}</ul>` : ''}</form>
+    <div class="row-btns">${i > 0 ? B('n17fopen', gs[i - 1].id, `${ic('back')}<span>이전 묶음</span>`, 'g', `aria-label="이전 묶음 · ${esc(gs[i - 1].a)}"`) : ''}${i < gs.length - 1 ? B('n17fopen', gs[i + 1].id, `<span>다음 묶음</span>${ic('arrow')}`, 'g', `aria-label="다음 묶음 · ${esc(gs[i + 1].a)}"`) : ''}${B('n17fquiz', null, `${ic('fam')}<span>맞히기</span>`, 'p')}${B('n17flist', null, '목록', 'g')}</div></div>`;
+}
+function fmMake() {
+  const all = fmAll(), weak = cjShuf(fmWeak()), rest = cjShuf(all.filter(x => !weak.includes(x)));
+  U.t17fq = { lang: S.lang, qs: weak.concat(rest).slice(0, FMQN).map((x, k) => ({ w: x.w, ty: k % 2 ? 'mn' : 'mk', o: cjShuf([x.w, ...cjShuf(all.filter(z => z.w !== x.w && z.m !== x.m)).slice(0, 3).map(z => z.w)]), an: null })), i: 0, res: null };
+}
+function fmQuiz() {
+  const u = U.t17fq && U.t17fq.lang === S.lang ? U.t17fq : (fmMake(), U.t17fq);
+  if (u.res) { const r = u.res, miss = u.qs.filter(q => q.an !== q.w), best = fmData().best[S.lang];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="fmr-t"><p class="eyebrow">가족 맞히기${best != null ? ` · 최고 ${best}%` : ''}</p><h2 class="h2" id="fmr-t" tabindex="-1">${r.ok}/${r.n} 맞혔어요</h2>
+      <p class="mut small">${miss.length ? '틀린 낱말은 ‘다시 볼 낱말’에 넣었어요. 묶음에서 조각과 함께 다시 보세요.' : '모두 맞혔어요. 조각만 봐도 뜻이 보이기 시작했어요.'}</p>
+      ${miss.length ? `<ul class="rlist">${miss.map(q => { const x = fmW(q.w), g = fmG(x.g); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b></p><p class="mut small">${esc(x.m)} · ${esc(g.a)}</p></div>${B('n17fopen', g.id, '묶음 보기', 'g sm', `aria-label="${esc(g.a)} 묶음 보기"`)}</li>`; }).join('')}</ul>` : `<p class="ok-t">${ic('check')}<span>틀린 문제가 없어요</span></p>`}
+      ${r.sent === false ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 기록은 연결되면 올려요.</span></p>` : ''}
+      <div class="row-btns">${B('n17fagain', null, `${ic('undo')}<span>다시 풀기</span>`, 'p')}${B('n17flist', null, '목록으로', 'g')}</div></section></div>`; }
+  const q = u.qs[u.i], x = fmW(q.w), g = fmG(x.g), done = q.an != null, ok = q.an === q.w, mk = q.ty === 'mk';
+  const prompt = mk ? (S.lang === 'ja' ? `${esc(g.ch)} 글자 + ‘${esc(x.m)}’` : `${esc(x.r)} + ${esc(g.a)}`) : esc(x.w);
+  return `<div class="narrow"><section class="card" aria-labelledby="fmq-t"><p class="eyebrow">${mk ? '낱말 고르기' : '뜻 고르기'} · ${u.i + 1}/${u.qs.length}</p><h2 class="h2" id="fmq-t" tabindex="-1">${mk ? (S.lang === 'ja' ? '이 글자로 이 뜻이 되는 낱말은?' : '이렇게 붙이면 어떤 낱말이 될까요?') : '이 낱말의 뜻은?'}</h2>
+    ${prog(u.i + (done ? 1 : 0), u.qs.length, `${u.qs.length}문제 중 ${u.i + (done ? 1 : 0)}문제 풂`)}
+    <div class="t9-ph t1-mt"><p class="t6-ph"${mk && S.lang !== 'ja' || !mk ? ` lang="${S.lang}"` : ''}>${prompt}</p>${mk ? '' : IB('n17fsay', x.w, 'play', `${x.w} 듣기`, 'soft')}</div>
+    <div class="opts t8-opts t1-mt" role="group" aria-label="보기 네 개">${q.o.map((o, k) => { const z = fmW(o); return `<button type="button" class="opt${q.an === o ? ' on' : ''}${done && o === q.w ? ' right' : ''}${done && q.an === o && o !== q.w ? ' wrong' : ''}" data-a="n17fans" data-v="${k}" aria-pressed="${q.an === o}"${done ? ' aria-disabled="true"' : ''}><span class="opt-k" aria-hidden="true">${k + 1}</span>${mk ? `<span lang="${S.lang}">${esc(z.w)}</span>` : `<span>${esc(z.m)}</span>`}</button>`; }).join('')}</div>
+    ${done ? `<div class="t6-fb" role="status"><p class="${ok ? 'ok-t' : 'bad-t'}">${ic(ok ? 'check' : 'x')}<span>${ok ? '맞았어요' : '아쉬워요 · 다시 볼 낱말에 넣었어요'}</span></p><p class="small"><span lang="${S.lang}">${esc(x.w)}</span> · ${esc(x.m)} · ${esc(g.tip)}</p></div>
+      <div class="row-btns"><button type="button" class="btn p" data-a="n17fnext" id="fmq-next">${ic('arrow')}<span>${u.i < u.qs.length - 1 ? '다음 문제' : '결과 보기'}</span></button>${B('n17fquit', null, '그만하기', 'g')}</div>` : `<div class="row-btns">${B('n17fquit', null, '그만하기', 'g')}</div>`}</section></div>`;
+}
+function fmMineSave() {
+  const g = fmG(cur().id), f = U.t17fa; if (!g || !f) return; const e = {}, w = f.w.trim(), m = f.m.trim();
+  if (!w) e.w = '낱말을 적어 주세요'; else if (/[가-힣]/.test(w)) e.w = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (w.length > 30) e.w = '30자 이내로 적어 주세요';
+  else if (!fmOk(g, w)) e.w = S.lang === 'ja' ? `${g.ch} 글자가 들어간 두 글자 이상 낱말을 적어 주세요` : `${g.need} 낱말을 적어 주세요`;
+  else if (g.ws.some(x => x.w.toLowerCase() === w.toLowerCase()) || fmMine(g.id).some(x => x.w.toLowerCase() === w.toLowerCase())) e.w = '이미 묶음에 있는 낱말이에요';
+  if (!m) e.m = '뜻을 적어 주세요'; else if (m.length > 30) e.m = '30자 이내로 적어 주세요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#fa-errsum'; render(); return; }
+  fmData().mine.unshift({ id: uid(), lang: S.lang, g: g.id, w, m, sync: '', fb: '' }); T17.save('fam'); f.w = ''; f.m = ''; U.focus = '#fa-w'; render(); announce(`${w} 낱말을 적어 뒀어요`);
+}
+
+/* ===== 10종17차: ③ 혼잣말 연습 (study-t17-self, 사람별 하루 목표·날짜별 말한 문장 수·문장별 횟수·내 문장) — 지금 시간대 장면 추천 → 장면별 ‘지금 하는 일’ 문장 듣기·말해 봤어요(되돌리기) → 가리고 말하기(우리말 보고 말한 뒤 확인) → 내 문장 더하기(오류)·선생님 확인(오프라인이면 대기) ===== */
+const SELF = {
+  en: [
+    { id: 'am', t: '아침 준비', hs: [5, 6, 7], ls: [['I just woke up.', '방금 일어났어.'], ["I'm brushing my teeth.", '양치하는 중이야.'], ['What should I wear today?', '오늘 뭐 입지?'], ["I'm running late!", '늦었다!'], ["Don't forget your keys.", '열쇠 잊지 마.']] },
+    { id: 'go', t: '이동 중', hs: [8, 9, 18], ls: [['The bus is really crowded today.', '오늘 버스 엄청 붐비네.'], ["I'll get off at the next stop.", '다음 정류장에서 내려야지.'], ['I should have left earlier.', '좀 더 일찍 나올걸.'], ['Let me check the map.', '지도 좀 볼까.']] },
+    { id: 'day', t: '공부·일하는 중', hs: [10, 11, 14, 15, 16, 17], ls: [["Let's finish this first.", '이것부터 끝내자.'], ['I need a short break.', '잠깐 쉬어야겠다.'], ['This part is tricky.', '이 부분 까다롭네.'], ['Almost done!', '거의 다 했다!']] },
+    { id: 'eat', t: '밥 먹을 때', hs: [12, 13, 19], ls: [['What should I have for lunch?', '점심 뭐 먹지?'], ['This is a bit too salty.', '이거 좀 짜다.'], ["I'm so full.", '너무 배부르다.'], ["Let's make something simple.", '간단한 거 해 먹자.']] },
+    { id: 'pm', t: '잠들기 전', hs: [20, 21, 22, 23, 0, 1, 2, 3, 4], ls: [['Today was a long day.', '오늘 하루 길었다.'], ["I'll set my alarm for seven.", '알람 일곱 시로 맞춰야지.'], ["I'm going to bed early tonight.", '오늘은 일찍 자야지.'], ['Tomorrow will be better.', '내일은 더 좋을 거야.']] }],
+  ja: [
+    { id: 'am', t: '아침 준비', hs: [5, 6, 7], ls: [['今起きたところ。', '방금 일어났어.'], ['歯を磨いている。', '양치하는 중이야.'], ['今日は何を着よう。', '오늘 뭐 입지?'], ['遅刻しそう！', '늦겠다!'], ['鍵を忘れないで。', '열쇠 잊지 마.']] },
+    { id: 'go', t: '이동 중', hs: [8, 9, 18], ls: [['今日は電車が混んでるな。', '오늘 전철 붐비네.'], ['次の駅で降りよう。', '다음 역에서 내려야지.'], ['もっと早く出ればよかった。', '좀 더 일찍 나올걸.'], ['地図を確認しよう。', '지도 좀 볼까.']] },
+    { id: 'day', t: '공부·일하는 중', hs: [10, 11, 14, 15, 16, 17], ls: [['これを先に終わらせよう。', '이것부터 끝내자.'], ['ちょっと休憩しよう。', '잠깐 쉬자.'], ['ここは難しいな。', '여기 어렵네.'], ['もう少しで終わる！', '거의 다 했다!']] },
+    { id: 'eat', t: '밥 먹을 때', hs: [12, 13, 19], ls: [['お昼、何にしよう。', '점심 뭐 먹지?'], ['ちょっとしょっぱいな。', '좀 짜네.'], ['お腹いっぱい。', '배불러.'], ['簡単なものを作ろう。', '간단한 거 만들자.']] },
+    { id: 'pm', t: '잠들기 전', hs: [20, 21, 22, 23, 0, 1, 2, 3, 4], ls: [['今日は長い一日だった。', '오늘 하루 길었다.'], ['七時にアラームをかけよう。', '알람 일곱 시로 맞춰야지.'], ['今夜は早く寝よう。', '오늘 밤은 일찍 자야지.'], ['明日はきっといい日になる。', '내일은 분명 좋은 날일 거야.']] }]
+};
+const SGOAL = [3, 5, 10];
+const sfData = (pid = PID) => T17.get('self', () => { const t = today();
+  if (pid === 'mina') return { goal: 5, log: { en: { [t - 1]: 6, [t - 2]: 5, [t - 3]: 3 } }, done: { 'en:am:0': 3, 'en:am:1': 2, 'en:go:0': 2, 'en:pm:0': 1 }, mine: [{ id: 'sm1', lang: 'en', sc: 'go', ko: '버스 카드 충전해야겠다.', t: 'I need to top up my bus card.', sync: 'ok', fb: '자연스러워요! top up은 카드·요금을 충전할 때 자주 써요.' }] };
+  if (pid === 'jun') return { goal: 3, log: { ja: { [t - 1]: 3 } }, done: { 'ja:go:1': 1 }, mine: [] };
+  return { goal: 5, log: {}, done: {}, mine: [] }; }, pid);
+const sfScs = () => SELF[S.lang];
+const sfSc = id => sfScs().find(s => s.id === id);
+const sfNow = () => { const h = new Date().getHours(); return sfScs().find(s => s.hs.includes(h)) || sfScs()[0]; };
+const sfLog = () => { const d = sfData(); return d.log[S.lang] || (d.log[S.lang] = {}); };
+const sfToday = () => sfLog()[today()] || 0;
+const sfStreak = () => { const lg = sfLog(); let n = 0, d = today(); if (!lg[d]) d--; while (lg[d] > 0) { n++; d--; } return n; };
+const sfCnt = (sc, k) => sfData().done[`${S.lang}:${sc}:${k}`] || 0;
+const sfMine = sc => sfData().mine.filter(x => x.lang === S.lang && (!sc || x.sc === sc));
+function sfSaid(sc, k, n = 1) { const d = sfData(), key = `${S.lang}:${sc}:${k}`, lg = sfLog(), t = today(); d.done[key] = Math.max(0, (d.done[key] || 0) + n); lg[t] = Math.max(0, (lg[t] || 0) + n); if (!lg[t]) delete lg[t]; if (!d.done[key]) delete d.done[key]; T17.save('self'); }
+function scrSelf() {
+  const c = cur();
+  if (c.id) { const sc = sfSc(c.id); return !sc ? t16nf('self', '장면을 찾을 수 없어요', 'n17slist', '혼잣말 연습') : c.v === 'run' ? sfRun(sc) : sfDetail(sc); }
+  const d = sfData(), now = sfNow(), td = sfToday(), mine = sfMine();
+  return `<div class="tiles"><div class="tile"><span class="mut small">오늘 말한 문장</span><b class="num">${td}/${d.goal}</b></div><div class="tile"><span class="mut small">이어서 한 날</span><b><span class="num">${sfStreak()}</span><span class="t16-u">일</span></b></div><div class="tile"><span class="mut small">내 문장</span><b><span class="num">${mine.length}</span><span class="t16-u">개</span></b></div></div>
+  <div class="cols"><div class="col-main"><section class="card t17-now" aria-labelledby="sf-nh"><p class="eyebrow">지금 이 시간</p><h2 class="h2" id="sf-nh">${esc(now.t)}</h2><p class="mut small">지금 하고 있는 일을 ${S.lang === 'ja' ? '일본어' : '영어'}로 혼자 중얼거려 보세요. 머릿속 번역 없이 바로 떠오르게 돼요.</p><p class="t17-big" lang="${S.lang}">${esc(now.ls[0][0])}</p>
+      <div class="row-btns">${B('n17srun', now.id, `${ic('self')}<span>가리고 말하기</span>`, 'p', `aria-label="${esc(now.t)} 가리고 말하기"`)}${B('n17sopen', now.id, '문장 보기', 'g', `aria-label="${esc(now.t)} 문장 보기"`)}</div></section>
+    <section class="card" aria-labelledby="sf-lh"><h2 class="h2" id="sf-lh">하루 장면</h2><ul class="rlist">${sfScs().map(s => { const n = s.ls.filter((_, k) => sfCnt(s.id, k)).length, mn = sfMine(s.id).length; return `<li><span class="badge${n === s.ls.length ? ' ok' : ''}">${n}/${s.ls.length}</span><div class="t2-grow"><p><b>${esc(s.t)}</b>${s.id === now.id ? ' <span class="badge">지금</span>' : ''}</p><p class="mut small" lang="${S.lang}">${esc(s.ls[1][0])}</p>${mn ? `<p class="mut small">내 문장 ${mn}개</p>` : ''}</div>${B('n17sopen', s.id, '보기', 'g sm', `aria-label="${esc(s.t)} 보기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="하루 목표와 요령"><section class="card" aria-labelledby="sf-gh"><h2 class="h2" id="sf-gh">하루 목표</h2><p class="small"><span class="num">${td}/${d.goal}</span>문장 · 오늘</p>${prog(Math.min(td, d.goal), d.goal, `하루 목표 ${d.goal}문장 중 ${td}문장`)}
+      <div class="chips t1-mt" role="group" aria-label="하루 목표 문장 수">${SGOAL.map(g => chip('n17sgoal', g, `<span class="num">${g}</span>문장`, d.goal === g)).join('')}</div></section>
+      <section class="card" aria-labelledby="sf-th"><h2 class="h2" id="sf-th">혼잣말 요령</h2><ul class="t12-scr"><li>작은 소리로, 지금 하는 일을 짧게 말해요.</li><li>막히는 말은 내 문장에 적어 두고 나중에 물어봐요.</li><li>같은 문장을 며칠 반복하면 저절로 나와요.</li></ul></section></aside></div>`;
+}
+function sfDetail(sc) {
+  const scs = sfScs(), i = scs.indexOf(sc), f = U.t17sa && U.t17sa.sc === sc.id ? U.t17sa : (U.t17sa = { sc: sc.id, ko: '', t: '', err: {} }), e = f.err, mine = sfMine(sc.id);
+  return `<div class="narrow"><section class="card" aria-labelledby="sd-t"><p class="eyebrow">장면 · ${i + 1}/${scs.length}</p><h2 class="h2" id="sd-t" tabindex="-1">${esc(sc.t)}</h2><p class="mut small">듣고 따라 말한 뒤 ‘말해 봤어요’를 눌러요. 오늘 ${sfToday()}문장 말했어요.</p>
+    <ul class="rlist t16-fl">${sc.ls.map((l, k) => { const n = sfCnt(sc.id, k), s = esc(l[0]); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${s}</b></p><p class="mut small">${l[1]}${n ? ` · <span class="num">${n}</span>번 말함` : ''}</p>
+      <div class="row-btns">${B('n17ssay', sc.id + ':' + k, `${ic('play')}<span>듣기</span>`, 'g sm', `aria-label="${s} 듣기"`)}${B('n17ssaid', sc.id + ':' + k, `${ic('check')}<span>말해 봤어요</span>`, 'g sm', `aria-label="${s} 말해 봤어요"`)}</div></div></li>`; }).join('')}</ul></section>
+    <form class="card form" data-form="t17smine" novalidate aria-labelledby="sa-h"><h2 class="h2" id="sa-h" tabindex="-1">내 문장 더하기</h2><p class="mut small">이 장면에서 내가 자주 하는 말을 적어요. 맞는지 모르겠으면 선생님께 물어봐요.</p>
+      ${t16errsum('sa-errsum', e)}${t16fld('sa-ko', 'n17sako', '우리말', f.ko, e.ko, { req: 1, max: 40, ph: '예: 버스 카드 충전해야겠다.' })}${t16fld('sa-t', 'n17sat', S.lang === 'ja' ? '일본어 문장' : '영어 문장', f.t, e.t, { req: 1, max: 80, lang: 1, ph: S.lang === 'ja' ? '예: バスのカードをチャージしなきゃ。' : 'Ex: I need to top up my bus card.' })}
+      <div class="row-btns end"><button type="submit" class="btn g" data-a="n17sasave">${ic('plus')}<span>더하기</span></button></div>
+      ${mine.length ? `<ul class="rlist">${mine.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.t)}</b> ${x.sync ? t17wait(x) : ''}</p><p class="mut small">${esc(x.ko)}</p>${x.fb ? `<p class="small">${esc(x.fb)}</p>` : ''}</div>${x.sync ? '' : B('n17sask', x.id, `${ic('send')}<span>선생님께 확인</span>`, 'g sm', `aria-label="${esc(x.t)} 선생님께 확인"`)}${IB('n17sadel', x.id, 'trash', `${x.t} 지우기`, 'soft')}</li>`).join('')}</ul>` : `<p class="mut small">아직 더한 문장이 없어요.</p>`}</form>
+    <div class="row-btns">${i > 0 ? B('n17sopen', scs[i - 1].id, `${ic('back')}<span>이전 장면</span>`, 'g', `aria-label="이전 장면 · ${esc(scs[i - 1].t)}"`) : ''}${i < scs.length - 1 ? B('n17sopen', scs[i + 1].id, `<span>다음 장면</span>${ic('arrow')}`, 'g', `aria-label="다음 장면 · ${esc(scs[i + 1].t)}"`) : ''}${B('n17srun', sc.id, `${ic('self')}<span>가리고 말하기</span>`, 'p')}${B('n17slist', null, '목록', 'g')}</div></div>`;
+}
+const sfItems = sc => sc.ls.map((l, k) => ({ k, t: l[0], ko: l[1] })).concat(sfMine(sc.id).map(x => ({ k: 'm:' + x.id, t: x.t, ko: x.ko })));
+function sfRun(sc) {
+  const u = U.t17sr && U.t17sr.sc === sc.id && U.t17sr.lang === S.lang ? U.t17sr : (U.t17sr = { sc: sc.id, lang: S.lang, i: 0, show: false, n: 0, res: null }), it = sfItems(sc);
+  if (u.res) { const nx = sfScs()[(sfScs().indexOf(sc) + 1) % sfScs().length];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="sr-rt"><p class="eyebrow">${esc(sc.t)} · 가리고 말하기</p><h2 class="h2" id="sr-rt" tabindex="-1">${u.res.n}문장 말했어요</h2><p class="mut small">오늘 ${sfToday()}/${sfData().goal}문장${sfToday() >= sfData().goal ? ' · 하루 목표를 채웠어요' : ''} · 건너뛴 문장 ${it.length - u.res.n}개</p>
+      ${u.res.sent === false ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 기록은 연결되면 올려요.</span></p>` : ''}
+      <div class="row-btns">${B('n17sagain', null, `${ic('undo')}<span>다시 하기</span>`, 'p')}${B('n17srun', nx.id, `<span>다음 장면 · ${esc(nx.t)}</span>`, 'g')}${B('n17slist', null, '목록으로', 'g')}</div></section></div>`; }
+  const x = it[u.i];
+  return `<div class="narrow"><section class="card" aria-labelledby="sr-t"><p class="eyebrow">${esc(sc.t)} · ${u.i + 1}/${it.length}</p><h2 class="h2" id="sr-t" tabindex="-1">우리말을 보고 먼저 말해 보세요</h2>
+    ${prog(u.i, it.length, `${it.length}문장 중 ${u.i}문장 지남`)}
+    <p class="t17-big t1-mt">${esc(x.ko)}</p>
+    ${u.show ? `<div class="t16-pv" role="status"><p class="mut small">이렇게 말해요</p><p lang="${S.lang}"><b>${esc(x.t)}</b></p>${B('n17srsay', null, `${ic('play')}<span>듣기</span>`, 'g sm', `aria-label="${esc(x.t)} 듣기"`)}</div>
+      <div class="row-btns">${B('n17srok', null, `${ic('check')}<span>말했어요</span>`, 'p', 'id="sr-ok"')}${B('n17srskip', null, '건너뛰기', 'g')}${B('n17srquit', null, '그만하기', 'g')}</div>`
+    : `<div class="row-btns">${B('n17srshow', null, `${ic('eye')}<span>문장 보기</span>`, 'p', 'id="sr-show"')}${B('n17srquit', null, '그만하기', 'g')}</div>`}</section></div>`;
+}
+function sfMineSave() {
+  const sc = sfSc(cur().id), f = U.t17sa; if (!sc || !f) return; const e = {}, ko = f.ko.trim(), t = f.t.trim();
+  if (!ko) e.ko = '우리말 뜻을 적어 주세요'; else if (ko.length > 40) e.ko = `40자 이내로 적어 주세요 (지금 ${ko.length}자)`;
+  if (!t) e.t = S.lang === 'ja' ? '일본어 문장을 적어 주세요' : '영어 문장을 적어 주세요'; else if (/[가-힣]/.test(t)) e.t = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (t.length > 80) e.t = '80자 이내로 적어 주세요'; else if (sfItems(sc).some(x => x.t.toLowerCase() === t.toLowerCase())) e.t = '이미 있는 문장이에요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#sa-errsum'; render(); return; }
+  sfData().mine.unshift({ id: uid(), lang: S.lang, sc: sc.id, ko, t, sync: '', fb: '' }); T17.save('self'); f.ko = ''; f.t = ''; U.focus = '#sa-ko'; render(); announce('내 문장을 더했어요');
+}
+W.xchg = () => { // 10종17차: 홈 위젯 · 언어 교환
+  const p = xcNext(), m = xcMonth();
+  return `<section class="card w-xchg" aria-labelledby="wxc-h"><h2 id="wxc-h" class="h2">언어 교환</h2><p class="w-num"><b class="num">${m.n}</b><span>최근 30일 만남</span></p>
+    <p class="mut small">${p ? `다음 약속 · <span lang="${S.lang}">${esc(p.n)}</span> ${xcDay(p.next.day)} <span class="num">${p.next.hm}</span>` : `오늘의 주제 · ${esc(xcTopic().t)}`}</p>${p ? B('n17xopen', p.id, `${ic('xchg')}<span>약속 보기</span>`, 'g', `aria-label="${esc(p.n)} 약속 보기"`) : B('go', 'xchg', `${ic('xchg')}<span>교환 기록</span>`, 'g')}</section>`;
+};
+W.fam = () => { // 10종17차: 홈 위젯 · 단어 가족
+  const g = fmPick(), all = fmAll(), got = all.filter(x => fmGot(x.w)).length;
+  return `<section class="card w-fam" aria-labelledby="wfm-h"><h2 id="wfm-h" class="h2">단어 가족</h2><p class="w-num"><b class="num">${got}/${all.length}</b><span>익힌 낱말</span></p>
+    <p class="mut small">오늘의 묶음 · <span lang="${S.lang}">${esc(g.a)}</span> ${esc(g.t.split(' · ')[1])}</p>${B('n17fopen', g.id, `${ic('fam')}<span>묶음 보기</span>`, 'g', `aria-label="${esc(g.a)} 묶음 보기"`)}</section>`;
+};
+W.self = () => { // 10종17차: 홈 위젯 · 혼잣말
+  const s = sfNow(), d = sfData();
+  return `<section class="card w-self" aria-labelledby="wsf-h"><h2 id="wsf-h" class="h2">혼잣말 연습</h2><p class="w-num"><b class="num">${sfToday()}/${d.goal}</b><span>오늘 말한 문장</span></p>
+    <p class="mut small">지금 이 시간 · ${esc(s.t)}</p>${B('n17srun', s.id, `${ic('self')}<span>가리고 말하기</span>`, 'g', `aria-label="${esc(s.t)} 가리고 말하기"`)}</section>`;
+};
+
+/* ===== 10종17차: 실시간 데모 이벤트 · 알림 · 오프라인 대기열 ===== */
+Object.assign(RTEV, {
+  xchg: () => { const p = xcData().ps.find(z => z.next && z.next.sync === 'ok' && !z.next.ok && z.next.day >= today()); if (p) { p.next.ok = 1; T17.save('xchg'); return { cat: 'learn', t: `${p.n} 님이 약속을 확인했어요`, b: `${xcDay(p.next.day)} ${p.next.hm} 언어 교환 · 오늘의 주제를 미리 읽어 두세요.`, to: 'xchg' }; } const tp = xcTopic(); return { cat: 'news', t: `언어 교환 주제 · ${tp.t}`, b: '만나기 전에 질문 세 개를 소리 내어 읽어 두세요.', to: 'xchg' }; },
+  fam: () => { const x = fmData().mine.find(z => z.sync === 'ok' && !z.fb); if (x) { x.fb = x.lang === 'ja' ? '맞아요! 같은 글자가 들어가 뜻이 이어져요. 읽는 법도 함께 외워 두세요.' : '맞아요! 조각의 뜻과 잘 맞는 낱말이에요. 예문으로 한 번 써 보세요.'; T17.save('fam'); return { cat: 'learn', t: '찾은 가족 낱말을 선생님이 확인했어요', b: `‘${x.w}’ 확인이 왔어요.`, to: 'fam' }; } const g = fmPick(); return { cat: 'news', t: `오늘의 단어 가족 · ${g.a}`, b: '조각 하나로 낱말 네 개를 함께 익혀 보세요.', to: 'fam' }; },
+  self: () => { const x = sfData().mine.find(z => z.sync === 'ok' && !z.fb); if (x) { x.fb = '자연스러워요! 이 장면에서 그대로 써도 좋아요.'; T17.save('self'); return { cat: 'learn', t: '내 혼잣말 문장을 선생님이 확인했어요', b: `‘${x.t}’ 확인이 왔어요.`, to: 'self' }; } const s = sfNow(); return { cat: 'news', t: `지금은 ‘${s.t}’ 시간이에요`, b: '지금 하는 일을 한 문장으로 중얼거려 보세요.', to: 'self' }; }
+});
+RTEVN.push(['xchg', '언어 교환 약속 확인'], ['fam', '단어 가족 확인'], ['self', '혼잣말 문장 확인']);
+const _t17flush = rtFlush;
+rtFlush = function () { // 10종17차: 연결되면 대기 중인 교환 약속·가족 낱말·혼잣말 확인 요청 보내기
+  let n = 0;
+  RT.q.forEach(x => { const id = (x.data || {}).id;
+    if (x.kind === 't17xchg') { const p = xcData(x.pid).ps.find(y => y.id === id); if (p && p.next && p.next.sync === 'wait') { p.next.sync = 'ok'; T17.save('xchg', x.pid); n++; } }
+    if (x.kind === 't17fam') { const r = fmData(x.pid).mine.find(y => y.id === id); if (r && r.sync === 'wait') { r.sync = 'ok'; T17.save('fam', x.pid); n++; } }
+    if (x.kind === 't17self') { const r = sfData(x.pid).mine.find(y => y.id === id); if (r && r.sync === 'wait') { r.sync = 'ok'; T17.save('self', x.pid); n++; } } });
+  const c = _t17flush();
+  if (n) rtNoti({ cat: 'learn', t: `기다리던 ${n}개를 보냈어요`, b: '연결이 끊겼을 때 저장한 교환 약속·가족 낱말·혼잣말 확인 요청이 전해졌어요.', to: 'home' }, true);
+  return c;
+};
+
+/* ===== 10종17차: 동작 더하기 ===== */
+Object.assign(act, {
+  n17xadd: () => { U.t17xa = null; t9push('xchg', { v: 'add' }); },
+  n17xway: v => { const f = U.t17xa; if (!f || !XWAY[v]) return; f.way = v; U.focus = `[data-a="n17xway"][data-v="${v}"]`; render(); },
+  n17xasave: () => xcAddSave(),
+  n17xopen: v => { if (!xcP(v)) return; U.t17xm = null; U.t17xn = null; const c = cur(); if (c.s === 'xchg' && c.id) return t16swap('xchg', { id: v }); t9push('xchg', { id: v }); },
+  n17xlist: () => { U.t17xa = null; U.t17xm = null; U.t17xn = null; t9pop('xchg', x => x.id || x.v); },
+  n17xtnext: () => { U.t17xt = (U.t17xt == null ? today() : U.t17xt) + 1; U.focus = '[data-a="n17xtnext"]'; render(); announce(`대화 주제 · ${xcTopic().t}`); },
+  n17xsay: v => { const [id, k] = String(v).split(':'), tp = xcTp(id), q = tp && tp.q[+k]; if (q) t16say(q[0], .9); },
+  n17xmtp: v => { const f = U.t17xm; if (!f || !xcTp(v)) return; f.tp = v; U.focus = `[data-a="n17xmtp"][data-v="${v}"]`; render(); },
+  n17xmsave: () => xcMeetSave(),
+  n17xmdel: v => { const p = xcP(cur().id); if (!p) return; const i = p.ms.findIndex(m => m.id === v); if (i < 0) return; const m = p.ms.splice(i, 1)[0]; T17.save('xchg'); U.focus = '#xd-hh'; render();
+    t1Toast('만남 기록을 지웠어요', () => { const x = xcP(p.id); if (x && !x.ms.some(y => y.id === m.id)) { x.ms.splice(Math.min(i, x.ms.length), 0, m); T17.save('xchg'); } }); },
+  n17xvoc: v => { const p = xcP(cur().id), x = p && p.ms.flatMap(m => m.ex).find(z => z.id === v); if (x) t17voc(x.w, x.m, '#xd-eh'); },
+  n17xnedit: () => { const p = xcP(cur().id); if (!p) return; const nx = p.next && p.next.day >= today() ? p.next : null, dd = nx ? nx.day - today() : 0; U.t17xn = { id: p.id, d: XDAYS.some(z => z[0] === dd) ? dd : 2, hm: nx ? nx.hm : '19:00', err: {} }; U.focus = '#xn-hm'; render(); },
+  n17xnday: v => { const f = U.t17xn; if (!f || !XDAYS.some(z => z[0] === +v)) return; f.d = +v; U.focus = `[data-a="n17xnday"][data-v="${v}"]`; render(); },
+  n17xncancel: () => { U.t17xn = null; U.focus = '#xd-nh'; render(); },
+  n17xnsave: () => xcNextSave(),
+  n17xndel: () => { const p = xcP(cur().id); if (!p || !p.next) return; const old = p.next; p.next = null; T17.save('xchg'); U.focus = '#xd-nh'; render(); t1Toast('약속을 취소했어요', () => { const x = xcP(p.id); if (x && !x.next) { x.next = old; T17.save('xchg'); } }); },
+  n17xdel: v => { const d = xcData(), i = d.ps.findIndex(p => p.id === v && p.lang === S.lang); if (i < 0) return; const p = d.ps[i];
+    confirmDlg({ title: '파트너를 지울까요?', body: `${p.n} 님과의 만남 기록 ${p.ms.length}개와 약속이 함께 지워져요.`, ok: '지우기', danger: true, run: () => { const dd = xcData(), j = dd.ps.findIndex(y => y.id === v); if (j < 0) return; dd.ps.splice(j, 1); T17.save('xchg'); U.ret = []; act.n17xlist(); U.focus = '#xc-lh'; render(); t1Toast('파트너를 지웠어요', () => { const x = xcData(); if (!x.ps.some(y => y.id === p.id)) { x.ps.splice(Math.min(j, x.ps.length), 0, p); T17.save('xchg'); } }); } }); },
+  n17fopen: v => { if (!fmG(v)) return; U.t17fa = null; const c = cur(); if (c.s === 'fam' && c.id && !c.v) return t16swap('fam', { id: v }); t9push('fam', { id: v }); },
+  n17flist: () => { U.t17fq = null; U.t17fa = null; t9pop('fam', x => x.id || x.v); },
+  n17fsay: v => { if (fmW(v)) t16say(v, .85); },
+  n17fgot: v => { if (!fmW(v)) return; const d = fmData(), k = S.lang + ':' + v; if (d.got[k]) delete d.got[k]; else d.got[k] = 1; T17.save('fam'); U.focus = `[data-a="n17fgot"][data-v="${v}"]`; render(); announce(d.got[k] ? '익힌 낱말로 표시했어요' : '표시를 뺐어요'); },
+  n17fvoc: v => { const x = fmW(v); if (x) t17voc(x.w, x.m, `[data-a="n17fgot"][data-v="${v}"]`); },
+  n17fquiz: () => { fmMake(); const c = cur(); if (c.s === 'fam' && c.v === 'quiz') { U.focus = 'h1'; render(); return; } t9push('fam', { v: 'quiz' }); },
+  n17fans: v => { const u = U.t17fq; if (!u || u.res) return; const q = u.qs[u.i]; if (q.an != null || q.o[+v] == null) return; q.an = q.o[+v]; const ok = q.an === q.w, d = fmData(), k = S.lang + ':' + q.w, x = fmW(q.w);
+    if (!ok) { d.miss[k] = (d.miss[k] || 0) + 1; delete d.got[k]; } else if (d.miss[k]) { d.miss[k]--; if (!d.miss[k]) delete d.miss[k]; } T17.save('fam'); U.focus = '#fmq-next'; render(); announce(ok ? '맞았어요' : `틀렸어요. 정답은 ${q.ty === 'mk' ? x.w : x.m}`); },
+  n17fnext: () => { const u = U.t17fq; if (!u || u.res || u.qs[u.i].an == null) return; if (u.i < u.qs.length - 1) { u.i++; U.focus = '#fmq-t'; render(); return; }
+    const ok = u.qs.filter(q => q.an === q.w).length, n = u.qs.length, d = fmData(); d.hist.unshift({ id: uid(), lang: S.lang, ok, n, at: `오늘 ${nowHM()}` }); d.hist.length = Math.min(d.hist.length, 30); d.best[S.lang] = Math.max(d.best[S.lang] || 0, Math.round(ok / n * 100)); T17.save('fam'); addMin(1); save();
+    u.res = { ok, n, sent: rtSend('sync', `단어 가족 · ${ok}/${n}`) }; U.focus = '#fmr-t'; render(); window.scrollTo(0, 0); },
+  n17fagain: () => { fmMake(); U.focus = 'h1'; render(); window.scrollTo(0, 0); },
+  n17fquit: () => { const u = U.t17fq; if (!u || u.res || (u.i === 0 && u.qs[0].an == null)) return act.n17flist(); confirmDlg({ title: '그만할까요?', body: '지금까지 푼 문제는 점수에 넣지 않아요. 틀린 낱말은 ‘다시 볼 낱말’에 남아요.', ok: '그만하기', danger: true, run: () => { U.ret = []; act.n17flist(); } }); },
+  n17fasave: () => fmMineSave(),
+  n17fask: v => { const x = fmData().mine.find(z => z.id === v && z.lang === S.lang); if (!x || x.sync) return; const sent = rtSend('t17fam', `가족 낱말 확인 · ${x.w}`, { id: x.id }); x.sync = sent ? 'ok' : 'wait'; T17.save('fam'); U.focus = '#fa-h2'; render(); t1Toast(sent ? '선생님께 물어봤어요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n17fadel: v => { const d = fmData(), i = d.mine.findIndex(z => z.id === v); if (i < 0) return; const x = d.mine.splice(i, 1)[0]; T17.save('fam'); U.focus = '#fa-h2'; render(); t1Toast(`${x.w} 낱말을 지웠어요`, () => { const y = fmData(); if (!y.mine.some(z => z.id === x.id)) { y.mine.splice(Math.min(i, y.mine.length), 0, x); T17.save('fam'); } }); },
+  n17sopen: v => { if (!sfSc(v)) return; U.t17sa = null; const c = cur(); if (c.s === 'self' && c.id && !c.v) return t16swap('self', { id: v }); t9push('self', { id: v }); },
+  n17slist: () => { U.t17sa = null; U.t17sr = null; t9pop('self', x => x.id || x.v); },
+  n17sgoal: v => { if (!SGOAL.includes(+v)) return; sfData().goal = +v; T17.save('self'); U.focus = `[data-a="n17sgoal"][data-v="${v}"]`; render(); announce(`하루 목표를 ${v}문장으로 정했어요`); },
+  n17ssay: v => { const [id, k] = String(v).split(':'), sc = sfSc(id), l = sc && sc.ls[+k]; if (l) t16say(l[0], .9); },
+  n17ssaid: v => { const [id, k] = String(v).split(':'), sc = sfSc(id); if (!sc || !sc.ls[+k]) return; const before = sfToday(); sfSaid(id, k); U.focus = `[data-a="n17ssaid"][data-v="${v}"]`; render(); const g = sfData().goal;
+    t1Toast(`${sfToday()}/${g}문장 말했어요${before < g && sfToday() >= g ? ' · 하루 목표 달성' : ''}`, () => { if (sfCnt(id, k)) sfSaid(id, k, -1); }); },
+  n17sasave: () => sfMineSave(),
+  n17sask: v => { const x = sfData().mine.find(z => z.id === v && z.lang === S.lang); if (!x || x.sync) return; const sent = rtSend('t17self', `혼잣말 확인 · ${x.t}`, { id: x.id }); x.sync = sent ? 'ok' : 'wait'; T17.save('self'); U.focus = '#sa-h'; render(); t1Toast(sent ? '선생님께 확인을 부탁했어요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n17sadel: v => { const d = sfData(), i = d.mine.findIndex(z => z.id === v); if (i < 0) return; const x = d.mine.splice(i, 1)[0]; T17.save('self'); U.focus = '#sa-h'; render(); t1Toast('내 문장을 지웠어요', () => { const y = sfData(); if (!y.mine.some(z => z.id === x.id)) { y.mine.splice(Math.min(i, y.mine.length), 0, x); T17.save('self'); } }); },
+  n17srun: v => { if (!sfSc(v)) return; U.t17sr = null; const c = cur(); if (c.s === 'self' && c.v === 'run') return t16swap('self', { id: v, v: 'run' }); t9push('self', { id: v, v: 'run' }); },
+  n17srshow: () => { const u = U.t17sr; if (!u || u.res) return; u.show = true; U.focus = '#sr-ok'; render(); },
+  n17srsay: () => { const u = U.t17sr, sc = u && sfSc(u.sc), x = sc && sfItems(sc)[u.i]; if (x) t16say(x.t, .9); },
+  n17srok: () => sfStep(true),
+  n17srskip: () => sfStep(false),
+  n17sagain: () => { const u = U.t17sr; if (!u) return; U.t17sr = { sc: u.sc, lang: S.lang, i: 0, show: false, n: 0, res: null }; U.focus = 'h1'; render(); window.scrollTo(0, 0); },
+  n17srquit: () => { const u = U.t17sr; if (!u || u.res || (u.i === 0 && !u.show)) return act.n17slist(); confirmDlg({ title: '그만할까요?', body: `지금까지 말한 ${u.n}문장은 오늘 기록에 남아요.`, ok: '그만하기', danger: true, run: () => { U.ret = []; act.n17slist(); } }); }
+});
+function sfStep(said) {
+  const u = U.t17sr, sc = u && sfSc(u.sc); if (!sc || u.res || !u.show) return; const it = sfItems(sc), x = it[u.i];
+  if (said) { u.n++; if (typeof x.k === 'number') sfSaid(sc.id, x.k); else { const lg = sfLog(); lg[today()] = (lg[today()] || 0) + 1; T17.save('self'); } }
+  if (u.i < it.length - 1) { u.i++; u.show = false; U.focus = '#sr-show'; render(); announce(said ? '말했어요. 다음 문장' : '건너뛰었어요'); return; }
+  const goal = addMin(1); save(); u.res = { n: u.n, sent: rtSend('sync', `혼잣말 연습 · ${sc.t} ${u.n}문장`) }; U.focus = '#sr-rt'; render(); window.scrollTo(0, 0); if (goal) t1Toast('오늘 학습 목표를 채웠어요');
+}
+const _t17back = act.back;
+act.back = () => { const c = cur(); // 10종17차: 맞히기·가리고 말하기 중간, 쓰던 파트너를 두고 나가면 확인
+  if (c.s === 'fam' && c.v === 'quiz' && U.t17fq && !U.t17fq.res && (U.t17fq.i > 0 || U.t17fq.qs[0].an != null)) return act.n17fquit();
+  if (c.s === 'self' && c.v === 'run' && U.t17sr && !U.t17sr.res && (U.t17sr.i > 0 || U.t17sr.show)) return act.n17srquit();
+  if (c.s === 'xchg' && c.v === 'add' && U.t17xa && U.t17xa.n.trim()) return confirmDlg({ title: '쓰던 내용을 두고 나갈까요?', body: '더하지 않은 파트너는 저장되지 않아요.', ok: '나가기', danger: true, run: () => { U.ret = []; U.t17xa = null; _t17back(); } });
+  _t17back(); };
+Object.assign(SCREEN_FN, { xchg: scrXchg, fam: scrFam, self: scrSelf });
+function t17Enter(s) { if (s === 'xchg') { U.t17xa = null; U.t17xm = null; U.t17xn = null; } if (s === 'fam') { U.t17fq = null; U.t17fa = null; } if (s === 'self') { U.t17sa = null; U.t17sr = null; } } // 10종17차: 다시 들어오면 새로 시작
+function t17Reset() { T17.clear(); U.t17xa = null; U.t17xm = null; U.t17xn = null; U.t17xt = null; U.t17fq = null; U.t17fa = null; U.t17sa = null; U.t17sr = null; } // 10종17차: 초기화·사람 바꾸기
+function t17Lang() { const c = cur(); if (['xchg', 'fam', 'self'].includes(c.s) && (c.id || c.v)) { U.stack[U.stack.length - 1] = { s: c.s }; } U.t17xa = null; U.t17xm = null; U.t17xn = null; U.t17fq = null; U.t17fa = null; U.t17sa = null; U.t17sr = null; } // 10종17차: 언어별 항목이라 목록으로
+function t17Input(k, v, el) { // 10종17차: 새 입력칸
+  const clr = (o, f, id) => { if (o.err && o.err[f]) { delete o.err[f]; t9clrErr(el, id + '-e', $('#' + id + '-h') ? id + '-h' : ''); } };
+  if (k.startsWith('n17xa') && U.t17xa) { const f = k.slice(5); U.t17xa[f] = v; clr(U.t17xa, f, 'xa-' + f); }
+  else if (k.startsWith('n17xm') && U.t17xm) { const f = k.slice(5); U.t17xm[f] = v; clr(U.t17xm, f, 'xm-' + f); }
+  else if (k === 'n17xnhm' && U.t17xn) { U.t17xn.hm = v; clr(U.t17xn, 'hm', 'xn-hm'); }
+  else if (k.startsWith('n17fa') && U.t17fa) { const f = k.slice(5); U.t17fa[f] = v; clr(U.t17fa, f, 'fa-' + f); }
+  else if (k.startsWith('n17sa') && U.t17sa) { const f = k.slice(5); U.t17sa[f] = v; clr(U.t17sa, f, 'sa-' + f); }
+}
+function t17Submit(f) { if (f === 't17xadd') xcAddSave(); else if (f === 't17xmeet') xcMeetSave(); else if (f === 't17fmine') fmMineSave(); else if (f === 't17smine') sfMineSave(); }
+window.__t17 = { xchg: () => xcData(), fam: () => fmData(), fq: () => U.t17fq, self: () => sfData(), sr: () => U.t17sr, FAM, SELF, XTOPIC }; // 10종17차: 테스트·데모용
+
 /* ===== 시작 ===== */
 if (U.onb) U.ovAnim = true;
 render(); renderDsw();
+/* 10종15차: 390 탭바 실제 높이를 --dz-tb로 — 디자인 버튼·토스트가 탭바 바로 위에 오게(컨셉별 탭바 높이 차이 흡수) */
+(function dzTb() { const set = () => { const n = document.querySelector('#app .nav'); const h = n && matchMedia('(max-width: 767px)').matches && getComputedStyle(n).display !== 'none' ? Math.round(innerHeight - n.getBoundingClientRect().top) : 0; /* 탭바 위 끝 ~ 화면 아래(떠 있는 탭바 여백 포함) */ if (h && document.documentElement.style.getPropertyValue('--dz-tb') !== h + 'px') document.documentElement.style.setProperty('--dz-tb', h + 'px'); };
+  set(); addEventListener('resize', set); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['data-concept'] }); new MutationObserver(set).observe(document.getElementById('app'), { childList: true }); })();
 window.__study = { S: () => S, U: () => U, go, render, act, today };
 </script>

@@ -53,10 +53,10 @@ p { margin: 0; }
 .shell { display: flex; min-height: 100vh; }
 .side { display: none; }
 main { flex: 1; min-width: 0; }
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 96px 8px 12px; background: var(--topbg); -webkit-backdrop-filter: var(--navblur); backdrop-filter: var(--navblur); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 12px; /* 10종15차: 디자인 버튼이 아래로 가서 오른쪽 자리 비움 */ background: var(--topbg); -webkit-backdrop-filter: var(--navblur); backdrop-filter: var(--navblur); }
 .top .grow { flex: 1; min-width: 0; }
 .top .crumb { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 8px 16px 120px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 8px 16px calc(var(--dz-top, 136px) + 24px); } /* 10종15차: 맨 아래 콘텐츠가 디자인 버튼에 가리지 않게 */
 .ttl { font-size: 26px; line-height: 1.25; margin: 6px 0 16px; }
 .ttl small { display: block; font: 500 14px/1.4 var(--f); color: var(--mut); margin-top: 4px; letter-spacing: 0; }
 .tabbar { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-around; gap: 2px; padding: 6px; background: var(--nav); -webkit-backdrop-filter: var(--navblur); backdrop-filter: var(--navblur); border-radius: 28px; border: var(--bw) solid var(--bc); box-shadow: 0 8px 28px rgba(0,0,0,.14); }
@@ -72,9 +72,9 @@ main { flex: 1; min-width: 0; }
   .nv[aria-current="page"] { background: var(--navon); color: var(--navonink); }
   .side .sep, .side .petsw .pn, .side .sub-h { display: none; }
   .side .petsw { border: 0; background: none; padding: 4px; margin: 0 auto 6px; border-radius: 999px; min-height: 48px; }
-  .top { padding: 10px 112px 10px 24px; }
+  .top { padding: 10px 24px; } /* 10종15차 */
   .top .mob { display: none; }
-  .wrap { padding: 12px 28px 56px; }
+  .wrap { padding: 12px 28px calc(var(--dz-top, 56px) + 24px); } /* 10종15차 */
   .ttl { font-size: 30px; margin-top: 8px; }
 }
 @media (min-width: 1024px) {
@@ -222,18 +222,22 @@ main { flex: 1; min-width: 0; }
 .cmdk li small { display: block; color: var(--mut); font-size: 12.5px; }
 .cmdk li[aria-selected="true"] { background: var(--cs); color: var(--cs-ink); }
 .cmdk li[aria-selected="true"] :is(small, kbd) { color: var(--cs-ink); border-color: currentColor; }
+.cmdk .ck-n { margin: 8px 2px 0; font-size: 13px; color: var(--mut); } /* 10종15차: 묶음 */
+#cmdk-l li.ck-g { display: block; padding: 0; min-height: 0; cursor: default; border: 0; box-shadow: none; background: none; border-radius: 0; }
+#cmdk-l .ck-gh { display: block; padding: 10px 12px 4px; font-size: 12.5px; font-weight: 700; color: var(--mut); }
+#cmdk-l .ck-g ul { margin: 0; padding: 0; max-height: none; overflow: visible; list-style: none; }
 .cmdk kbd { font: 600 11px/1 var(--fn); border: 1px solid var(--ln); border-radius: 5px; padding: 3px 5px; color: var(--mut); }
 .menu-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 18px; }
 .menu-g button { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: calc(var(--r) * .7); border: 1px solid var(--ln); background: var(--sf2); color: var(--ink); font-weight: 650; font-size: 14px; }
 .menu-g .ic { color: var(--ct); }
 .menu-h { font-size: 13px; font-weight: 700; color: var(--mut); margin: 4px 0 8px; }
-#toast { position: fixed; z-index: 95; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
+#toast { position: fixed; z-index: 95; left: 50%; bottom: calc(var(--dz-top, 128px) + 10px); /* 10종15차: 디자인 버튼 위로 */ transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
 #toast .t { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: var(--tbg); color: var(--tink); padding: 10px 10px 10px 18px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-weight: 600; min-height: 48px; }
 #toast .t.in { animation: tin .32s var(--ease); }
 #toast .t button { background: none; border: 0; color: var(--tct); font-weight: 800; min-height: 36px; padding: 0 10px; border-radius: 10px; }
 /* 10종11차: 토스트 버튼 포커스 링 — 토스트 바탕(--tbg) 위에서 보이게 토스트 강조색 사용(대비 3:1↑, 전 컨셉) */
 #toast .t button:focus-visible { outline-color: var(--tct); }
-@media (min-width: 768px) { #toast { bottom: 28px; } }
+@media (min-width: 768px) { #toast { bottom: calc(var(--dz-top, 56px) + 10px); } } /* 10종15차 */
 @keyframes tin { from { opacity: 0; transform: translateY(16px) scale(.96); } }
 .onb { text-align: center; max-width: 420px; }
 .onb .art { width: 140px; height: 140px; border-radius: 40px; margin: 6px auto 18px; background: var(--cs); color: var(--cs-ink); display: grid; place-items: center; }
@@ -442,12 +446,36 @@ main { flex: 1; min-width: 0; }
 [data-concept="win98"] .btn.pri.dgr:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 [data-concept="base"] .hero :focus-visible { outline-color: #FFFFFF; }
 
+/* ===== 10종16차: 생활용품 재고 · 통증 점검 · 돌봄 당번표 (기존 토큰·컴포넌트 재사용) ===== */
+.mbr.t16mb { width: 32px; height: 32px; font-size: 13px; } /* 10종16차: 당번 목록의 가족 동그라미는 조금 작게 */
+.mbr.t16mb.sm { width: 26px; height: 26px; font-size: 12px; }
+.t16tab { table-layout: fixed; } /* 10종16차: 이번 주 당번표 — 390에서도 가로 스크롤 없이 */
+.t16tab thead th, .t16tab td { text-align: center; padding: 8px 1px; }
+.t16tab thead th:first-child, .t16tab tbody th { text-align: left; width: 32%; white-space: normal; word-break: keep-all; }
+.t16tab tbody th .lnk { min-height: 28px; text-align: left; padding: 0; }
+.t16tab .t16now { background: var(--sf2); }
+.t16tab td.t16ov .mbr { outline: 2px solid var(--ink); outline-offset: 1px; }
+.t16days { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0 12px; } /* 10종16차: 요일별 담당 고르기 */
+
+/* ===== 10종17차: 맡긴 곳 알림장 · 장난감 돌려 주기 · 청소·세척 주기 (기존 토큰·컴포넌트 재사용) ===== */
+.t17sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 700 15px/1.35 var(--f); margin: 16px 0 4px; } /* 10종17차: 넣어 둔 묶음 소제목 */
+.t17sub:first-of-type { margin-top: 0; }
+.kv b.t17kv, [data-concept] .kv b.t17kv { font: 700 15px/1.35 var(--f); letter-spacing: 0; word-break: keep-all; } /* 10종17차: 알림장 밥·배변·기분은 한글 문장이라 숫자 글꼴 대신 본문 글꼴 */
+.t17note { white-space: pre-line; line-height: 1.6; } /* 10종17차: 선생님 메모 */
+.t17q { border-left: 3px solid var(--bc); padding: 2px 0 2px 10px; margin: 0 0 10px; } /* 10종17차: 보낸 질문·답 */
+.list .row.t17acts { justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-top: 0; border-top: 0; } /* 10종17차: 맡길 곳 충전·삭제 버튼 줄 */
+.t17nw { white-space: nowrap; } /* 10종17차: 이용권 날짜가 한 글자만 다음 줄로 떨어지지 않게 */
+
 /* ===== 디자인 전환 버튼 (모든 컨셉에서 같은 중립 스타일, 오른쪽 위) ===== */
-#dsw { position: fixed; z-index: 80; right: 14px; top: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
-.ov-open #dsw { display: none; }
+/* 10종15차: 디자인 버튼 공통 규칙 — 오른쪽 아래 고정(390은 탭바 바로 위), 패널은 버튼 위로, 시트·⌘K·온보딩이 열리면 숨김. --dz-b/--dz-top은 dzPlace()가 실제 탭바 높이로 채움 */
+#dsw { position: fixed; z-index: 80; right: 16px; bottom: var(--dz-b, calc(16px + env(safe-area-inset-bottom, 0px))); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
+@media (max-width: 767px) { #dsw { right: 12px; bottom: var(--dz-b, calc(88px + env(safe-area-inset-bottom, 0px))); } }
+.ov-open #dsw { visibility: hidden; }
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px 7px 10px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+#dsw .dsw-cn { display: none; font-weight: 500; color: #B9BDC8; }
+@media (min-width: 1024px) { #dsw .dsw-cn { display: inline; } }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 340px; /* 10종14차: 견본 자리만큼 넓힘 */ max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; /* 10종14차: 견본 자리만큼 넓힘 */ max-width: calc(100vw - 24px); max-height: min(74vh, calc(100vh - var(--dz-top, 136px) - 24px)); overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
 #dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; min-height: 44px; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
@@ -459,7 +487,8 @@ main { flex: 1; min-width: 0; }
 #dsw .dsw-tx { flex: 1; min-width: 0; } /* 10종14차 */
 #dsw .dsw-panel .csw { margin-top: 2px; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
-#dsw button:focus-visible { outline: 2px solid #2B4BC8; outline-offset: 2px; }
+#dsw button:focus-visible { outline: 3px solid #2B4BC8; outline-offset: 2px; } /* 10종15차: 3px */
+#dsw .dsw-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 0; box-shadow: 0 0 0 5px #15171C; } /* 10종15차: 어떤 바탕(라이트·다크·컨셉)에서도 보이게 흰 링 + 짙은 테두리 두 겹 */
 
 /* ===== 컨셉 1 · 리퀴드 글래스 (기본 · 2025) — 불투명 카드 + 떠 있는 유리 탭바·상단 바·알약 버튼 ===== */
 [data-concept="lg"] .tabbar { border: 1px solid rgba(255,255,255,.6); box-shadow: 0 10px 30px rgba(30,20,40,.16), inset 0 1px 0 rgba(255,255,255,.7); }
@@ -1616,6 +1645,8 @@ main { flex: 1; min-width: 0; }
 .csw[data-p="scrap"] .k { transform: rotate(-3deg); }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 <div id="app"></div><div id="ov"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -1775,8 +1806,13 @@ function defaults() {
       { id: 'n26', cat: 'ins', title: '보리 혹 제거 수술 청구에 서류 보완이 필요해요', body: '진단서에 진단명이 빠졌대요 · 병원에서 다시 받아 올려 주세요', when: '오늘 09:10', go: ['claimd', { pet: 'bori', id: 'cl2' }], r: false }, // 10종10차: 펫보험 청구 딥링크
       { id: 'n27', cat: 'sched', title: '보리 피부·귀 진료 D-5 · 물어볼 것을 정리해요', body: '질문 2개 · 가져갈 것 1/4 · 병원에 미리 보내면 진료가 빨라요', when: '오늘 07:10', go: ['vprepd', { pet: 'bori', id: 'vp1' }], r: false }, // 10종10차: 진료 전 준비 딥링크
       { id: 'n28', cat: 'health', title: '보리 알레르기 시험 25일째 · 오늘 가려움을 적어요', body: '첫 주보다 가려움이 줄고 있어요 · 사흘 뒤면 재도입 시험을 할 수 있어요', when: '오늘 08:20', go: ['allergyd', { pet: 'bori', id: 'al1' }], r: false }, // 10종12차: 식이 알레르기 시험 딥링크
+      { id: 'n29', cat: 'family', title: '오세준 님이 토요일 저녁 산책을 바꿔 달래요', body: '돌봄 당번표에서 맡을지 정해 주세요', when: '어제 21:40', go: ['duty', {}], r: false }, // 10종16차: 돌봄 당번표 딥링크
+      { id: 'n30', cat: 'feed', title: '보리 배변 패드가 3일분 남았어요', body: '새 팩이 없어요 · 장보기 목록에 넣어 두세요', when: '오늘 07:50', go: ['stockd', { id: 'st2' }], r: false }, // 10종16차: 생활용품 재고 딥링크
+      { id: 'n31', cat: 'stay', title: '보리 어제 알림장이 왔어요', body: '멍멍 유치원 · 다 먹었어요 · 낮잠이 짧았대요', when: '어제 19:30', go: ['stayd', { id: 'syn4' }], r: false }, // 10종17차: 맡긴 곳 알림장 딥링크
+      { id: 'n32', cat: 'care', title: '급수기 필터 갈 날이 4일 지났어요', body: '30일마다 갈아요 · 청소·세척 주기에서 했어요를 눌러요', when: '오늘 07:30', go: ['washd', { id: 'ws2' }], r: false }, // 10종17차: 청소·세척 주기 딥링크
+      { id: 'n33', cat: 'care', title: '보리 장난감 묶음을 바꿀 때예요', body: 'A 묶음을 꺼내 둔 지 8일 · 삑삑이 공이 망가졌어요', when: '오늘 08:20', go: ['toy', { pet: 'bori' }], r: false }, // 10종17차: 장난감 돌려 주기 딥링크
       { id: 'n8', cat: 'family', title: '보리 맡기기 안내서를 보내 주세요', body: '12일 뒤 한지우 님께 맡겨요 · 급여·약·병원 정보가 자동으로 들어가요.', when: '어제 21:00', go: ['sitter', { pet: 'bori' }], r: true }],
-    home: { order: ['todo', 'walk', 'feed', 'med', 'weight', 'sched', 'family', 'health', 'ask', 'potty', 'wx', 'groom', 'senior', 'anni', 'aid', 'dental', 'outing', 'alone', 'fswitch', 'bodyc', 'rrate', 'hsafe', 'papers', 'recov', 'trim', 'behav', 'vprep', 'labs', 'claim', 'diet', 'allergy', 'intro'], hid: [] }, /* 10종12차: 감량·알레르기 시험·새 식구 위젯 */ /* 10종9차: 회복·손질·행동 위젯 */ /* 10종10차: 진료 준비·검사 수치·보험 청구 위젯 */ /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크 */ // 10종5차: 응급 처치·치아 관리·동반 외출 위젯 · 10종3차: 미용·노령 케어·기념일 위젯 · 10종1차: 오늘 투약·펫 도우미 위젯 추가 · 10종2차: 배변·음수·산책 날씨 위젯
+    home: { order: ['todo', 'walk', 'feed', 'med', 'weight', 'sched', 'family', 'health', 'ask', 'potty', 'wx', 'groom', 'senior', 'anni', 'aid', 'dental', 'outing', 'alone', 'fswitch', 'bodyc', 'rrate', 'hsafe', 'papers', 'recov', 'trim', 'behav', 'vprep', 'labs', 'claim', 'diet', 'allergy', 'intro', 'stock', 'pain', 'duty', 'stay', 'toy', 'wash'], hid: [] }, /* 10종12차: 감량·알레르기 시험·새 식구 위젯 */ /* 10종9차: 회복·손질·행동 위젯 */ /* 10종10차: 진료 준비·검사 수치·보험 청구 위젯 */ /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크 */ // 10종5차: 응급 처치·치아 관리·동반 외출 위젯 · 10종3차: 미용·노령 케어·기념일 위젯 · 10종1차: 오늘 투약·펫 도우미 위젯 추가 · 10종2차: 배변·음수·산책 날씨 위젯
     prefs: { sched: true, feed: true, health: true, family: true, goal: 30 }
   };
 }
@@ -1820,7 +1856,7 @@ const TABS = [['home', () => '홈', 'home'], ['health', () => '건강', 'heart']
 const TABIDS = TABS.map(t => t[0]);
 const MORE = [['visits', '진료 기록', 'doc'], ['book', '병원 예약', 'hosp'], ['family', '돌봄 공유', 'users'], ['pets', '반려동물', 'paw'], ['settings', '설정', 'gear']];
 const TITLE = { home: '홈', health: '건강 기록', hadd: '건강 기록 추가', walk: '산책', walkd: '산책 상세', feed: '급여', sched: '일정', book: '병원 예약', visits: '진료 기록', visitd: '진료 상세', pets: '반려동물', petedit: '프로필', family: '돌봄 공유', noti: '알림', settings: '설정' };
-const tabOf = scr => ({ hadd: 'health', walkd: 'walk', visitd: 'visits', petedit: 'pets', book: 'book', traind: 'train' /* 10종2차 */, aloned: 'alone', lump: 'bodyc', aidd: 'aid', placed: 'outing', albumd: 'album' /* 10종6차: 상세 화면도 사이드 메뉴 묶음이 열리게 */, rrated: 'rrate', hroom: 'hsafe', paper: 'papers' /* 10종8차 */, recovd: 'recov', trimd: 'trim', behavd: 'behav' /* 10종9차 */, claimd: 'claim', vprepd: 'vprep', labd: 'labs' /* 10종10차 */, dietd: 'diet', allergyd: 'allergy', introd: 'intro' /* 10종12차 */ }[scr] || scr);
+const tabOf = scr => ({ hadd: 'health', walkd: 'walk', visitd: 'visits', petedit: 'pets', book: 'book', traind: 'train' /* 10종2차 */, aloned: 'alone', lump: 'bodyc', aidd: 'aid', placed: 'outing', albumd: 'album' /* 10종6차: 상세 화면도 사이드 메뉴 묶음이 열리게 */, rrated: 'rrate', hroom: 'hsafe', paper: 'papers' /* 10종8차 */, recovd: 'recov', trimd: 'trim', behavd: 'behav' /* 10종9차 */, claimd: 'claim', vprepd: 'vprep', labd: 'labs' /* 10종10차 */, dietd: 'diet', allergyd: 'allergy', introd: 'intro' /* 10종12차 */, stockd: 'stock', paind: 'pain', dutyd: 'duty' /* 10종16차 */, stayd: 'stay', toyd: 'toy', washd: 'wash' /* 10종17차 */ }[scr] || scr);
 
 /* ===== 공통 조각 ===== */
 const whd = (id, icon, t, more) => `<div class="whd"><h2 id="${id}">${ic(icon, 's')}${t}</h2>${more || ''}</div>`;
@@ -2247,15 +2283,39 @@ function cmdItems() {
     run: () => { const r = S.ovRet; S.ovRet = null; window.setConcept(id); focusKey(r) || focusH1(); toast(`디자인을 ${n}${__jo(n, '(으)로')} 바꿨어요`); } })) : [];
   return [...rec, ...act, ...scr, ...dz].filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q));
 }
+/* 10종15차: ⌘K 결과 규칙 — 검색어가 있으면 묶음(처음 나온 순서)별 5개, 남으면 "더 보기 (+N)" 줄. 펼친 묶음은 S.ckOpen */
+const CK_N = 5;
+function cmdRows() {
+  const all = cmdItems().map(x => ({ ...x, grp: x.sw ? '디자인' : x.g }));
+  if (!S.q.trim()) return { rows: all, total: all.length };
+  const order = [], by = {};
+  all.forEach(x => { if (!by[x.grp]) { by[x.grp] = []; order.push(x.grp); } by[x.grp].push(x); });
+  const rows = [];
+  order.forEach(g => { const a = by[g], open = (S.ckOpen || []).includes(g); (open ? a : a.slice(0, CK_N)).forEach(x => rows.push(x)); if (!open && a.length > CK_N) rows.push({ more: true, grp: g, n: a.length - CK_N }); });
+  return { rows, total: all.length };
+}
+let ckT = 0;
+function ckSay() { // 입력이 멈춘 뒤 한 번 읽기
+  clearTimeout(ckT); ckT = setTimeout(() => { let l = document.getElementById('ck-live'); if (!l) { l = document.createElement('div'); l.id = 'ck-live'; l.className = 'sr'; l.setAttribute('aria-live', 'polite'); document.body.appendChild(l); }
+    if (!S.ov || S.ov.k !== 'cmdk' || !S.q.trim()) { l.textContent = ''; return; } const n = cmdRows().total; l.textContent = n ? `검색 결과 ${n}개` : `‘${S.q}’에 맞는 결과가 없어요`; }, 700);
+}
 function ovHTML() {
   const o = S.ov; if (!o) return '';
   const head = (t, id = 'dlg-t') => `<div class="dhead"><h2 id="${id}">${t}</h2><button class="icbtn" data-a="close" aria-label="닫기">${ic('x')}</button></div>`;
   if (o.k === 'confirm') return `<div class="scrim" data-a="scrim"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cf-t" aria-describedby="cf-d"><h2 id="cf-t">${esc(o.title)}</h2><p class="mut" id="cf-d">${esc(o.body)}</p>
     <div class="btns"><button class="btn" data-a="close">취소</button><button class="btn pri ${o.danger ? 'dgr' : ''}" data-a="cfok" ${o.danger ? 'style="background:var(--bad);color:var(--on-bad)"' : ''}>${esc(o.ok || '확인')}</button></div></div></div>`;
-  if (o.k === 'cmdk') { const it = cmdItems(); S.qi = Math.min(S.qi, Math.max(0, it.length - 1));
+  if (o.k === 'cmdk') { const { rows: it, total } = cmdRows(); S.qi = Math.min(S.qi, Math.max(0, it.length - 1));
+    /* 10종15차: 검색어가 있으면 묶음별(바로 실행·화면·디자인…) 5개 + "더 보기 (+N)" */
+    const opt = (x, i) => x.more ? `<li id="ck-${i}" role="option" aria-selected="${i === S.qi}" class="ck-more" data-a="cmdrun" data-v="${i}">${ic('plus')}<span class="bd sp"><b>더 보기 (+${x.n})</b><small>${x.grp} 묶음 모두 보기</small></span>${i === S.qi ? '<kbd aria-hidden="true">Enter</kbd>' : ''}</li>`
+      : `<li id="ck-${i}" role="option" aria-selected="${i === S.qi}" data-a="cmdrun" data-v="${i}">${x.sw ? cswatch(x.sw) : ic(x.i)}<span class="bd sp"><b>${esc(x.t)}</b><small>${x.g}</small></span>${i === S.qi ? '<kbd aria-hidden="true">Enter</kbd>' : ''}</li>`;
+    let body;
+    if (!S.q.trim()) body = it.map(opt).join('');
+    else { const gs = []; it.forEach((x, i) => { const l = gs[gs.length - 1]; if (l && l.g === x.grp) l.h.push(opt(x, i)); else gs.push({ g: x.grp, h: [opt(x, i)] }); });
+      body = gs.map((g, k) => `<li class="ck-g" role="group" aria-labelledby="ckg-${k}"><span class="ck-gh" id="ckg-${k}">${esc(g.g)}</span><ul role="none">${g.h.join('')}</ul></li>`).join(''); }
     return `<div class="scrim" data-a="scrim" style="align-items:flex-start;padding-top:10vh"><div class="dlg wide cmdk" role="dialog" aria-modal="true" aria-labelledby="ck-t">${head('검색 · 바로 가기', 'ck-t')}
-      <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-l" aria-autocomplete="list" aria-activedescendant="${it.length ? 'ck-' + S.qi : ''}" aria-label="화면이나 기능 검색" placeholder="예: 체중, 병원, 산책" value="${esc(S.q)}" autocomplete="off">
-      <ul id="cmdk-l" role="listbox" aria-label="검색 결과">${it.map((x, i) => `<li id="ck-${i}" role="option" aria-selected="${i === S.qi}" data-a="cmdrun" data-v="${i}">${x.sw ? cswatch(x.sw) : ic(x.i)}<span class="bd sp"><b>${esc(x.t)}</b><small>${x.g}</small></span>${i === S.qi ? '<kbd aria-hidden="true">Enter</kbd>' : ''}</li>`).join('') || `<li role="option" aria-selected="false" aria-disabled="true" class="mut">‘${esc(S.q)}’에 맞는 결과가 없어요</li>`}</ul></div></div>`; }
+      <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-l" aria-autocomplete="list" aria-activedescendant="${it.length ? 'ck-' + S.qi : ''}" aria-label="화면이나 기능 검색" placeholder="예: 체중, 병원, 산책" value="${esc(S.q)}" autocomplete="off"${S.q.trim() ? ' aria-describedby="ck-n"' : ''}>
+      ${S.q.trim() && total ? `<p class="ck-n" id="ck-n">검색 결과 ${total}개</p>` : ''}
+      <ul id="cmdk-l" role="listbox" aria-label="검색 결과">${body || `<li role="option" aria-selected="false" aria-disabled="true" class="mut">‘${esc(S.q)}’에 맞는 결과가 없어요</li>`}</ul></div></div>`; }
   if (o.k === 'menu') {
     const b = (id, n, i) => `<button data-a="mgo" data-v="${id}">${ic(i)}${n}</button>`;
     return `<div class="scrim sheet" data-a="scrim"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="mn-t">${head('전체 메뉴', 'mn-t')}
@@ -2276,7 +2336,7 @@ function ovHTML() {
       <div class="btns"><button class="btn ghost" data-a="onbskip">건너뛰기</button><button class="btn pri" data-a="onbnext">${o.i < 2 ? '다음' : '시작하기'}</button></div></div></div>`; }
   return '';
 }
-function openOv(o) { document.getElementById('ov').innerHTML = ''; const a = document.activeElement; S.ovRet = a && a !== document.body ? (a.dataset.fk || a.id || null) : null; S.ov = o; S.q = ''; S.qi = 0; render(); }
+function openOv(o) { document.getElementById('ov').innerHTML = ''; const a = document.activeElement; S.ovRet = a && a !== document.body ? (a.dataset.fk || a.id || null) : null; S.ov = o; S.q = ''; S.qi = 0; S.ckOpen = []; render(); }
 function closeOv(restore = true) { S.ov = null; render(); if (restore && S.ovRet) focusKey(S.ovRet); S.ovRet = null; }
 
 /* ===== 동작 (data-a) ===== */
@@ -2310,7 +2370,9 @@ const A = {
   cfok: () => { const f = S.ov.run, r = S.ovRet; S.ov = null; S.ovRet = null; render(); f(); if (!S.ov && document.activeElement === document.body) { if (!focusKey(r)) focusH1(); } },
   mgo: v => go(v),
   mact: v => { S.ov = null; if (v === 'walk') { go('walk'); A.wstart(); } else if (v === 'weight') go('hadd', { type: 'weight' }); else openOv({ k: v }); },
-  cmdrun: v => { const it = cmdItems()[+v]; if (!it) return; S.ov = null; it.run(); },
+  cmdrun: v => { const it = cmdRows().rows[+v]; if (!it) return;
+    if (it.more) { S.ckOpen = [...(S.ckOpen || []), it.grp]; S.qi = +v; render(); const q = document.getElementById('cmdk-q'); if (q) q.focus(); const sel = document.getElementById('ck-' + S.qi); if (sel) sel.scrollIntoView({ block: 'nearest' }); return; } // 10종15차: 더 보기 → 그 묶음만 펼치고 첫 새 항목 선택
+    S.ov = null; it.run(); },
   dsw: () => { dswOpen = true; renderDsw(); const on = dswEl.querySelector('.dsw-panel .on'); if (on) on.focus(); },
   /* 반려동물 */
   petto: v => { D.cur = v; save(); const wasOv = !!S.ov; S.ov = null; if (['walkd', 'visitd', 'hadd', 'petedit'].includes(S.scr)) { S.scr = tabOf(S.scr) === 'visits' ? 'visits' : TABIDS.includes(tabOf(S.scr)) ? tabOf(S.scr) : 'pets'; S.prm = {}; } initForm(); render(); if (wasOv) { focusKey(S.ovRet) || focusH1(); S.ovRet = null; } toast(`${pet().name}${__jo(pet().name, '(으)로')} 바꿨어요`); },
@@ -2366,7 +2428,7 @@ const A = {
   goal: v => { D.prefs.goal = +v; save(); render(); toast(`하루 목표를 ${v}분으로 바꿨어요`); },
   reset: () => confirmDlg({ title: '앱을 초기화할까요?', body: '펫케어에 저장된 모든 기록이 지워지고 되돌릴 수 없어요.', ok: '모두 지우기', danger: true, run: () => {
     Object.keys(localStorage).filter(k => k.startsWith('petcare-')).forEach(k => localStorage.removeItem(k));
-    PER = 'me'; perKeys(); /* 10종3차: 초기화하면 오세린 가구로 */ D = defaults(); t1Reset(); /* 10종1차: 새 기능 데이터도 처음 상태로 */ t2Reset(); /* 10종2차: 배변·훈련·날씨도 */ t3Reset(); /* 10종3차: 미용·노령 케어·앨범도 */ t5Reset(); /* 10종5차: 응급·치아·외출도 */ t6Reset(); /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크도 */ t8Reset(); /* 10종8차: 호흡수·안전한 집·서류 지갑도 */ t9Reset(); /* 10종9차: 회복 돌봄·손질·행동 일지도 */ t10Reset(); /* 10종10차: 보험 청구·진료 준비·검사 수치도 */ t12Reset(); /* 10종12차: 감량·알레르기 시험·새 식구 적응도 */ Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, fresh: true, ov: { k: 'onb', i: 0 } }); render(); toast('앱을 초기화했어요'); } }),
+    PER = 'me'; perKeys(); /* 10종3차: 초기화하면 오세린 가구로 */ D = defaults(); t1Reset(); /* 10종1차: 새 기능 데이터도 처음 상태로 */ t2Reset(); /* 10종2차: 배변·훈련·날씨도 */ t3Reset(); /* 10종3차: 미용·노령 케어·앨범도 */ t5Reset(); /* 10종5차: 응급·치아·외출도 */ t6Reset(); /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크도 */ t8Reset(); /* 10종8차: 호흡수·안전한 집·서류 지갑도 */ t9Reset(); /* 10종9차: 회복 돌봄·손질·행동 일지도 */ t10Reset(); /* 10종10차: 보험 청구·진료 준비·검사 수치도 */ t12Reset(); /* 10종12차: 감량·알레르기 시험·새 식구 적응도 */ t16Reset(); /* 10종16차: 재고·통증 점검·당번표도 */ t17Reset(); /* 10종17차: 알림장·장난감·청소 주기도 */ Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, fresh: true, ov: { k: 'onb', i: 0 } }); render(); toast('앱을 초기화했어요'); } }),
   undo: () => { const f = undoFn; undoFn = null; S.toast = null; clearTimeout(toastT); renderToast(); if (f) f(); },
   onbnext: () => { if (S.ov.i < 2) { S.ov.i++; render(); focusSel('#ov .btn.pri'); } else A.onbskip(); },
   onbskip: () => { try { localStorage.setItem(ONBK, '1'); } catch (e) {} S.ov = null; render(); focusH1(); }
@@ -2481,7 +2543,7 @@ function rtPanel() {
   const r = T1.rt, on = r.net !== 'off';
   return `<section class="card" aria-labelledby="st-rt">${whd('st-rt', 'wifi', '실시간 연결 (데모)')}
     <div class="row"><span class="bd" id="rt-sw"><b>온라인 연결</b><small>끄면 오프라인처럼 동작해요 · 보내는 기록은 대기열에 모아요</small></span><button class="sw" role="switch" aria-labelledby="rt-sw" aria-checked="${on}" data-a="rtnet" data-v="tog"></button></div>
-    <p class="menu-h" style="margin-top:12px">데모 이벤트</p><div class="btns" style="margin-top:0"><button class="btn sm" data-a="rtemit" data-v="walk">${ic('walk', 's')}가족 산책 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="med">${ic('pill', 's')}투약 시간 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="potty">${ic('drop', 's')}가족 배변 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="wx">${ic('sun', 's')}미세먼지 알림 받기</button>${'' /* 10종2차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="groom">${ic('scissors', 's')}미용 완료 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="album">${ic('image', 's')}가족 사진 받기</button>${'' /* 10종3차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dental">${ic('tooth', 's')}가족 양치 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="outing">${ic('flag', 's')}장소 추천 받기</button>${'' /* 10종5차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="alone6">${ic('door', 's')}가족 귀가 소식 받기</button><button class="btn sm" data-a="rtemit" data-v="fsw6">${ic('mix', 's')}가족 사료 체크 받기</button>${'' /* 10종6차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rr8">${ic('lung', 's')}가족 호흡수 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="hs8">${ic('shield', 's')}가족 고칠 일 마침 받기</button>${'' /* 10종8차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rc9">${ic('band', 's')}가족 상처 체크 받기</button><button class="btn sm" data-a="rtemit" data-v="tr9">${ic('comb', 's')}가족 손질 기록 받기</button>${'' /* 10종9차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="cl10">${ic('shield', 's')}보험 심사 결과 받기</button><button class="btn sm" data-a="rtemit" data-v="vp10">${ic('clip', 's')}가족 질문 받기</button>${'' /* 10종10차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dt12">${ic('scale', 's')}가족 감량 체중 받기</button><button class="btn sm" data-a="rtemit" data-v="it12">${ic('users', 's')}가족 합사 기록 받기</button>${'' /* 10종12차: 데모 이벤트 2개 */}</div>
+    <p class="menu-h" style="margin-top:12px">데모 이벤트</p><div class="btns" style="margin-top:0"><button class="btn sm" data-a="rtemit" data-v="walk">${ic('walk', 's')}가족 산책 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="med">${ic('pill', 's')}투약 시간 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="potty">${ic('drop', 's')}가족 배변 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="wx">${ic('sun', 's')}미세먼지 알림 받기</button>${'' /* 10종2차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="groom">${ic('scissors', 's')}미용 완료 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="album">${ic('image', 's')}가족 사진 받기</button>${'' /* 10종3차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dental">${ic('tooth', 's')}가족 양치 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="outing">${ic('flag', 's')}장소 추천 받기</button>${'' /* 10종5차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="alone6">${ic('door', 's')}가족 귀가 소식 받기</button><button class="btn sm" data-a="rtemit" data-v="fsw6">${ic('mix', 's')}가족 사료 체크 받기</button>${'' /* 10종6차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rr8">${ic('lung', 's')}가족 호흡수 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="hs8">${ic('shield', 's')}가족 고칠 일 마침 받기</button>${'' /* 10종8차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rc9">${ic('band', 's')}가족 상처 체크 받기</button><button class="btn sm" data-a="rtemit" data-v="tr9">${ic('comb', 's')}가족 손질 기록 받기</button>${'' /* 10종9차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="cl10">${ic('shield', 's')}보험 심사 결과 받기</button><button class="btn sm" data-a="rtemit" data-v="vp10">${ic('clip', 's')}가족 질문 받기</button>${'' /* 10종10차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dt12">${ic('scale', 's')}가족 감량 체중 받기</button><button class="btn sm" data-a="rtemit" data-v="it12">${ic('users', 's')}가족 합사 기록 받기</button>${'' /* 10종12차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="pn16">${ic('face', 's')}가족 통증 점검 받기</button><button class="btn sm" data-a="rtemit" data-v="dy16">${ic('rota', 's')}가족 당번 소식 받기</button>${'' /* 10종16차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="sy17">${ic('sch', 's')}맡긴 곳 알림장 받기</button><button class="btn sm" data-a="rtemit" data-v="ws17">${ic('wash', 's')}가족 청소 소식 받기</button>${'' /* 10종17차: 데모 이벤트 2개 */}</div>
     ${r.q.length ? `<p class="menu-h" style="margin-top:14px">보낼 예정 ${r.q.length}건</p><ul class="list">${r.q.map(x => `<li class="row"><span class="ib warn">${ic('clock', 's')}</span><span class="bd"><b>${esc(x.label)}</b><small>${x.t} · 연결되면 보내요</small></span></li>`).join('')}</ul>` : `<p class="mut" style="margin-top:12px">보낼 예정인 기록이 없어요.</p>`}</section>`;
 }
 window.__rt = { net: on => rtNet(!!on), emit: k => rtEmit(k), flush: () => rtFlush(), state: () => JSON.parse(JSON.stringify(T1.rt)) };
@@ -3140,7 +3202,9 @@ function perSeed(id) {
         { id: 'jn6', cat: 'health', title: '어젯밤 콩이 호흡수가 기준을 넘었어요', body: '분당 31회 · 오늘 밤 다시 재 보고 계속 높으면 병원에 기록을 보내요', when: '오늘 07:00', go: ['rrate', { pet: 'kong' }], r: false } /* 10종8차 */,
         { id: 'jn7', cat: 'behav', title: '콩이가 이번 주 밤에 3번 울었어요', body: '모두 새벽 1~3시 · 노령 케어 인지 체크와 함께 수의사에게 보여 주세요', when: '오늘 07:10', go: ['behav', { pet: 'kong' }], r: false } /* 10종9차 */,
         { id: 'jn8', cat: 'health', title: '콩이 크레아티닌이 3번 연속 올랐어요', body: '1.4 → 1.7 → 1.9 · 병원 기준보다 높아요 · 정기 검진 때 물어보세요', when: '오늘 06:50', go: ['labd', { pet: 'kong', item: 'crea' }], r: false } /* 10종10차 */,
-        { id: 'jn9', cat: 'sched', title: '콩이 정기 검진 D-12 · 금식 준비를 넣어 뒀어요', body: '물어볼 것 2개 · 증상 경과 2개 · 검사 8시간 전부터 굶겨요', when: '어제 20:00', go: ['vprepd', { pet: 'kong', id: 'jvp1' }], r: true } /* 10종10차 */],
+        { id: 'jn9', cat: 'sched', title: '콩이 정기 검진 D-12 · 금식 준비를 넣어 뒀어요', body: '물어볼 것 2개 · 증상 경과 2개 · 검사 8시간 전부터 굶겨요', when: '어제 20:00', go: ['vprepd', { pet: 'kong', id: 'jvp1' }], r: true } /* 10종10차 */,
+        { id: 'jn10', cat: 'health', title: '어제 아침 콩이 통증 점수가 5점이었어요', body: '계단을 못 올라갔어요 · 진통제 뒤 2점으로 내려갔어요', when: '어제 11:30', go: ['paind', { pet: 'kong', id: 'jp3' }], r: false } /* 10종16차 */,
+        { id: 'jn11', cat: 'stay', title: '데이케어 선생님이 질문에 답했어요', body: '콩이 묽은 변은 처음이었대요 · 알림장을 확인해요', when: '어제 17:20', go: ['stayd', { id: 'jsn2' }], r: false } /* 10종17차 */],
       home, prefs };
   }
   const cs = annY(5, 9);
@@ -3171,7 +3235,9 @@ function perSeed(id) {
       { id: 'sn6', cat: 'health', title: '모카 중성화 수술 D+2 · 상처를 핥았대요', body: '박준혁 님 기록 · 넥카라를 다시 확인하고 오늘 저녁 상처를 봐 주세요', when: '오늘 08:40', go: ['recov', { pet: 'mocha' }], r: false } /* 10종9차 */,
       { id: 'sn7', cat: 'ins', title: '치즈 스케일링 청구 서류가 하나 남았어요', body: '진료비 세부 내역서를 챙기면 바로 청구할 수 있어요 · 예상 2만 9,600원', when: '오늘 09:00', go: ['claimd', { pet: 'cheese', id: 'scl1' }], r: false } /* 10종10차 */,
       { id: 'sn8', cat: 'health', title: '치즈 감량 31일째 · 시작보다 0.1kg 늘었어요', body: '하루 사료 양과 간식을 다시 확인해요 · 이번 주 체중도 재 주세요', when: '오늘 08:40', go: ['dietd', { pet: 'cheese', id: 'sdt1' }], r: false } /* 10종12차 */,
-      { id: 'sn9', cat: 'family', title: '라떼 합사 2단계 · 두 번 연속 편안했어요', body: '박준혁 님 기록 포함 · 한 번 더 편안하면 문 너머 보기로 가요', when: '어제 22:10', go: ['introd', { id: 'sit1' }], r: false } /* 10종12차 */],
+      { id: 'sn9', cat: 'family', title: '라떼 합사 2단계 · 두 번 연속 편안했어요', body: '박준혁 님 기록 포함 · 한 번 더 편안하면 문 너머 보기로 가요', when: '어제 22:10', go: ['introd', { id: 'sit1' }], r: false } /* 10종12차 */,
+      { id: 'sn10', cat: 'feed', title: '고양이 모래가 닷새분 남았어요', body: '새 봉이 없어요 · 장보기 목록에 넣어 가족과 나눠요', when: '오늘 08:10', go: ['stockd', { id: 'sst1' }], r: false } /* 10종16차 */,
+      { id: 'sn11', cat: 'care', title: '화장실 모래 전체 갈이가 하루 지났어요', body: '14일마다 갈아요 · 마지막은 박준혁 님', when: '오늘 08:30', go: ['washd', { id: 'sws1' }], r: false } /* 10종17차 */],
     home, prefs };
 }
 // 10종3차: 1·2차 기능(투약·맡기기·실종·배변·훈련)의 가구별 샘플 — undefined면 원래 기본값(연결 상태·대화·최근 사용·날씨)
@@ -3406,7 +3472,7 @@ function perSwitch(id) {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} D = d && d.v === 1 ? d : perDefaults();
   D.home.order.push(...W_DEF.map(w => w[0]).filter(x => !D.home.order.includes(x)));
   const ld = (K, T, DEF) => Object.keys(K).forEach(k => { if (k === 'rt') return; let v = null; try { v = JSON.parse(localStorage.getItem(K[k])); } catch (e) {} T[k] = v && typeof v === 'object' ? v : DEF[k](); });
-  ld(T1K, T1, T1DEF); ld(T2K, T2, T2DEF); ld(T3K, T3, T3DEF); ld(T5K, T5, T5DEF); ld(T6K, T6, T6DEF); S.o6ret = null; S.fday = null; /* 10종6차 */ ld(T8K, T8, T8DEF); S.rr8 = null; S.rr8res = null; S.rr8err = null; S.rr8last = null; S.pflt = 'all'; S.pbig = false; /* 10종8차: 호흡수·안전한 집·서류도 가구별 */ ld(T9K, T9, T9DEF); S.rc9last = null; S.tr9last = null; S.bh9last = null; S.bhflt = 'all'; /* 10종9차: 회복 돌봄·손질·행동 일지도 가구별 */ ld(T10K, T10, T10DEF); S.cl10edit = false; S.lb10last = null; ld(T12K, T12, T12DEF); S.dt12new = false; /* 10종12차: 감량·알레르기·합사도 가구별 */ /* 10종10차: 보험 청구·진료 준비·검사 수치도 가구별 */ S.toxR = null; S.szT = null; S.aidSt = null; S.ocat = 'all'; S.oOk = true; /* 10종5차: 응급·치아·외출도 가구별 */
+  ld(T1K, T1, T1DEF); ld(T2K, T2, T2DEF); ld(T3K, T3, T3DEF); ld(T5K, T5, T5DEF); ld(T6K, T6, T6DEF); S.o6ret = null; S.fday = null; /* 10종6차 */ ld(T8K, T8, T8DEF); S.rr8 = null; S.rr8res = null; S.rr8err = null; S.rr8last = null; S.pflt = 'all'; S.pbig = false; /* 10종8차: 호흡수·안전한 집·서류도 가구별 */ ld(T9K, T9, T9DEF); S.rc9last = null; S.tr9last = null; S.bh9last = null; S.bhflt = 'all'; /* 10종9차: 회복 돌봄·손질·행동 일지도 가구별 */ ld(T10K, T10, T10DEF); S.cl10edit = false; S.lb10last = null; ld(T12K, T12, T12DEF); S.dt12new = false; ld(T16K, T16, T16DEF); /* 10종16차: 재고·통증·당번도 가구별 */ ld(T17K, T17, T17DEF); /* 10종17차: 알림장·장난감·청소 주기도 가구별 */ /* 10종12차: 감량·알레르기·합사도 가구별 */ /* 10종10차: 보험 청구·진료 준비·검사 수치도 가구별 */ S.toxR = null; S.szT = null; S.aidSt = null; S.ocat = 'all'; S.oOk = true; /* 10종5차: 응급·치아·외출도 가구별 */
   Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, dir: 'fwd', gAfter: null, sqOpen: false, wxErr: false, sedit: false });
   initForm(); window.scrollTo(0, 0); render(); focusH1();
   toast(`${PERSONAS.find(x => x[0] === id)[1]} 님 가구로 바꿨어요 · 기록은 가구마다 따로 저장돼요`);
@@ -6086,6 +6152,818 @@ Object.assign(SUBMIT, {
 });
 window.__t12 = { state: () => JSON.parse(JSON.stringify(T12)), keys: () => ({ ...T12K }), reset: () => { t12Reset(); render(); } };
 
+/* ===== 10종16차: 새 기능 3개 — 생활용품 재고 · 통증 점검 · 돌봄 당번표 ===== */
+// 10종16차: 아이콘 추가
+Object.assign(ICON, {
+  box: '<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/>',
+  face: '<circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/>',
+  rota: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2.5v3M16 2.5v3"/><circle cx="9" cy="14.5" r="1.6"/><path d="M13 14.5h4"/>'
+});
+
+/* ---------- 10종16차: 저장 — 기능마다 키 따로(petcare-t16-*, 가구별 pkeys), 앱 초기화(petcare- 접두어 전부 삭제) 때 함께 지워짐 ---------- */
+const T16K = pkeys({ st: 'petcare-t16-stock', pn: 'petcare-t16-pain', dy: 'petcare-t16-duty' });
+const T16DEF = { st: () => stDef(), pn: () => pnDef(), dy: () => dyDef() };
+const T16 = {};
+function t16Reset() { Object.keys(T16K).forEach(k => { T16[k] = T16DEF[k](); }); }
+function t16save(k) { try { localStorage.setItem(T16K[k], JSON.stringify(T16[k])); } catch (e) {} }
+function t16undo(msg, k, fn) { const snap = JSON.stringify(T16[k]); fn(); t16save(k); toast(msg, () => { T16[k] = JSON.parse(snap); t16save(k); render(); toast('되돌렸어요'); }); }
+const t16pet = id => D.pets.find(y => y.id === id) || null;
+const t16int = v => { const s = String(v == null ? '' : v).trim(); return /^\d+$/.test(s) ? +s : NaN; };
+
+/* ---------- 10종16차: 새 기능 1 · 생활용품 재고 (모래·패드·간식·영양제 — 새 것 개수 × 한 개 쓰는 기간 → 떨어지는 날 · 새로 뜯음 · 산 것 넣기 · 장보기 목록 가족 공유) ---------- */
+const STCAT = { toilet: ['배변 용품', 'box'], treat: ['간식', 'bowl'], supp: ['영양제·약', 'pill'], clean: ['위생·청소', 'drop'], etc: ['기타', 'bag'] };
+const STUNIT = ['봉', '팩', '통', '개', '박스', '롤'];
+function stDef() {
+  const I = (id, name, cat, pet, unit, qty, days, op, opens, shop) => ({ id, name, cat, pet, unit, qty, days, opened: ds(op), log: opens.map((o, i) => ({ id: id + 'l' + i, date: ds(o), k: 'open', n: 1 })), shop });
+  if (PER === 'jh') return { items: [I('jst1', '관절 영양제', 'supp', 'kong', '통', 1, 30, -26, [-86, -56, -26], null), I('jst2', '노령견 기저귀', 'toilet', 'kong', '팩', 0, 7, -5, [-19, -12, -5], { by: 'mom', at: '어제 20:10' }), I('jst3', '눈 세정제', 'clean', 'kong', '통', 1, 45, -20, [-20], null)] };
+  if (PER === 'sa') return { items: [I('sst1', '고양이 모래 7L', 'toilet', 'all', '봉', 0, 12, -7, [-31, -19, -7], null), I('sst2', '짜 먹는 참치 간식', 'treat', 'cheese', '박스', 2, 20, -4, [-4], null), I('sst3', '헤어볼 영양제', 'supp', 'cheese', '통', 0, 40, -38, [-38], { by: 'mom', at: '오늘 08:05' })] };
+  return { items: [I('st1', '두부 벤토나이트 모래', 'toilet', 'dubu', '봉', 2, 14, -10, [-38, -24, -10], null), I('st2', '보리 배변 패드', 'toilet', 'bori', '팩', 0, 20, -17, [-57, -37, -17], null), I('st3', '보리 덴탈껌', 'treat', 'bori', '봉', 0, 30, -25, [-25], { by: 'mom', at: '어제 21:30' }), I('st4', '배변 봉투', 'clean', 'all', '롤', 3, 10, -2, [-12, -2], null)] };
+}
+const stEnd = x => addD(x.opened, x.days * (1 + x.qty));
+const stLeft = x => dd(stEnd(x));
+const stUsed = x => Math.max(0, Math.min(100, Math.round(-dd(x.opened) / x.days * 100)));
+const stLv = x => { const l = stLeft(x); return l <= 0 ? ['bad', '떨어졌어요'] : l <= 7 ? ['warn', `${l}일분 남았어요`] : ['ok', `${l}일분 남았어요`]; };
+const stOwner = x => x.pet === 'all' ? '함께 써요' : (t16pet(x.pet) || { name: '반려동물' }).name;
+const stSorted = () => [...T16.st.items].sort((a, b) => stLeft(a) - stLeft(b));
+const stSoon = () => stSorted().filter(x => stLeft(x) <= 7);
+const stShop = () => T16.st.items.filter(x => x.shop);
+function stPace(x) { const o = x.log.filter(l => l.k === 'open').map(l => l.date).sort(); if (o.length < 3) return null; const iv = []; for (let i = 1; i < o.length; i++) iv.push(dd(o[i]) - dd(o[i - 1])); const av = Math.round(iv.reduce((a, b) => a + b, 0) / iv.length); return Math.abs(av - x.days) >= 2 && av > 0 ? av : null; }
+function scrStock() {
+  const f = S.f, L = stSorted(), shop = stShop(), soon = stSoon();
+  const row = x => { const lv = stLv(x); return `<li><button class="row btnrow" data-a="go" data-v="stockd" data-p='${esc(JSON.stringify({ id: x.id }))}'><span class="ib ${lv[0] === 'ok' ? '' : lv[0]}">${ic(STCAT[x.cat][1], 's')}</span><span class="bd"><b>${esc(x.name)}</b><small>${esc(stOwner(x))} · 새 것 ${x.qty}${esc(x.unit)} · ${lv[0] === 'bad' ? '떨어졌어요' : `${fds(stEnd(x))}쯤 떨어져요`}</small></span><span class="badge ${lv[0] === 'ok' ? 'n' : lv[0]}">${lv[1]}</span></button></li>`; };
+  return `<h1 class="ttl" tabindex="-1">생활용품 재고<small>모래·패드·간식·영양제가 언제 떨어질지 미리 알고 장보기 목록을 가족과 나눠요</small></h1>
+  ${soon.length ? `<div class="t5res ${soon.some(x => stLeft(x) <= 0) ? 'bad' : 'warn'} t8alert" role="status" style="margin:0 0 16px"><p><b>곧 떨어지는 것 ${soon.length}개</b></p><p class="mut">${soon.map(x => esc(x.name)).join(', ')}</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="st-l">${whd('st-l', 'box', '우리 집 재고', `<span class="badge n">${L.length}개</span>`)}
+      ${L.length ? `<ul class="list">${L.map(row).join('')}</ul>` : empty('box', '아직 적어 둔 용품이 없어요', '모래·패드처럼 떨어지면 곤란한 것부터 적어요.', `<button class="btn pri" data-a="stfocus">${ic('plus', 's')}용품 적기</button>`)}
+      <p class="wd-hint" style="margin-top:10px">사료는 급여 화면에서 따로 챙겨요 ${moreBtn('feed', '급여로')}</p></section>
+    <section class="card" aria-labelledby="st-s">${whd('st-s', 'cart', '장보기 목록', `<span class="badge n">${shop.length}개</span>`)}
+      ${shop.length ? `<ul class="list">${shop.map(x => `<li class="row"><span class="ib">${ic('cart', 's')}</span><span class="bd"><b>${esc(x.name)}</b><small>${esc(who(x.shop.by))} 님이 넣음 · ${esc(x.shop.at)}</small></span><button class="btn sm" data-a="stgot" data-v="${x.id}">${ic('check', 's')}샀어요</button></li>`).join('')}</ul>` : empty('cart', '장보기 목록이 비어 있어요', '용품을 열어 장보기 목록에 넣으면 가족도 함께 봐요.')}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="st-n">${whd('st-n', 'plus', '용품 적기')}
+      <form data-form="stnew" novalidate>
+        <div class="fld"><label for="f-stname">이름</label><input id="f-stname" data-f="stname" maxlength="20" value="${esc(f.stname || '')}" placeholder="예: 고양이 모래 7L"${inv('stname')}>${fieldErr('stname')}</div>
+        <div class="fld"><span class="lb" id="l-stcat">종류</span><div class="chips" role="group" aria-labelledby="l-stcat">${Object.entries(STCAT).map(([k, v]) => `<button type="button" class="chip" data-a="stcat" data-v="${k}" aria-pressed="${(f.stcat || 'toilet') === k}">${v[0]}</button>`).join('')}</div></div>
+        <div class="t6two"><div class="fld"><label for="f-stpet">누구 것</label><select id="f-stpet" data-f="stpet"><option value="all"${f.stpet === 'all' ? ' selected' : ''}>함께 써요</option>${D.pets.map(q => `<option value="${q.id}"${f.stpet === q.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="f-stunit">단위</label><select id="f-stunit" data-f="stunit">${STUNIT.map(u => `<option${(f.stunit || '봉') === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
+        <div class="t6two"><div class="fld"><label for="f-stqty">뜯지 않은 새 것</label><input id="f-stqty" inputmode="numeric" data-f="stqty" value="${esc(f.stqty != null ? f.stqty : '')}"${inv('stqty')}>${fieldErr('stqty')}</div>
+        <div class="fld"><label for="f-stdays">한 개 쓰는 기간 (일)</label><input id="f-stdays" inputmode="numeric" data-f="stdays" value="${esc(f.stdays != null ? f.stdays : '')}"${inv('stdays')}>${fieldErr('stdays')}</div></div>
+        <p class="hint" style="margin:-4px 0 12px">지금 쓰고 있는 것은 오늘 뜯은 것으로 셈해요</p>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}재고에 넣기</button></form></section>
+  </div></div>`;
+}
+function scrStockd() {
+  const x = T16.st.items.find(y => y.id === S.prm.id), f = S.f;
+  if (!x) return `<h1 class="ttl" tabindex="-1">용품</h1><section class="card">${empty('search', '이 용품을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="stock">생활용품 재고로</button>`)}</section>`;
+  const lv = stLv(x), pc = stPace(x), used = stUsed(x), logs = [...x.log].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
+  return `<h1 class="ttl" tabindex="-1">${esc(x.name)}<small>${STCAT[x.cat][0]} · ${esc(stOwner(x))} · 한 ${esc(x.unit)}에 ${x.days}일쯤 써요</small></h1>
+  <div class="t5res ${lv[0]} t8alert" role="status" style="margin:0 0 16px"><p><b>${lv[0] === 'bad' ? `${fds(stEnd(x))}에 떨어졌어요` : `${fd(stEnd(x))}쯤 떨어져요 · ${lv[1]}`}</b></p><p class="mut">${lv[0] === 'ok' ? '넉넉해요' : x.shop ? '장보기 목록에 있어요' : '장보기 목록에 넣어 두면 가족도 함께 봐요'}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="sd-n">${whd('sd-n', STCAT[x.cat][1], '지금 남은 것')}
+      <div class="kv"><div><small>새 것</small><b>${x.qty}<span class="t12u">${esc(x.unit)}</span></b></div><div><small>쓰는 것 남음</small><b>${100 - used}<span class="t12u">%</span></b></div><div><small>남은 날</small><b>${Math.max(0, stLeft(x))}<span class="t12u">일</span></b></div></div>
+      <div class="bar ${used >= 80 ? 'warn' : ''}" style="margin:12px 0 4px" role="img" aria-label="지금 쓰는 것 ${used}% 썼어요"><i style="width:${used}%"></i></div><p class="mut">${fds(x.opened)}에 뜯은 것을 ${used}% 썼어요</p>
+      <div class="btns"><button class="btn pri" data-a="stopen" data-v="${x.id}">${ic('box', 's')}새로 뜯었어요</button><button class="btn" data-a="stshop" data-v="${x.id}" aria-pressed="${!!x.shop}">${ic('cart', 's')}${x.shop ? '장보기 목록에서 빼기' : '장보기 목록에 넣기'}</button></div></section>
+    <section class="card" aria-labelledby="sd-b">${whd('sd-b', 'cart', '산 것 넣기')}
+      <form data-form="stbuy" novalidate><div class="fld"><label for="f-stbuy">몇 ${esc(x.unit)} 샀나요</label><input id="f-stbuy" inputmode="numeric" data-f="stbuy" value="${esc(f.stbuy != null ? f.stbuy : '')}"${inv('stbuy')}>${fieldErr('stbuy')}</div>
+      <button class="btn pri wide" type="submit">${ic('plus', 's')}새 것에 더하기</button>${x.shop ? '<p class="wd-hint" style="margin-top:8px">넣으면 장보기 목록에서 빠져요</p>' : ''}</form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="sd-p">${whd('sd-p', 'clock', '쓰는 속도')}
+      ${pc ? `<div class="t5res warn" style="margin:0 0 12px"><p><b>실제로는 ${pc}일쯤 써요</b></p><p class="mut">최근 뜯은 날 사이를 보면 적어 둔 ${x.days}일과 달라요</p><div class="btns"><button class="btn" data-a="stpace" data-v="${pc}">${pc}일로 바꾸기</button></div></div>` : `<p class="mut" style="margin-bottom:10px">새로 뜯을 때마다 적으면 실제 쓰는 속도를 알려 드려요.</p>`}
+      <form data-form="stedit" novalidate><div class="t6two"><div class="fld"><label for="f-stename">이름</label><input id="f-stename" data-f="stename" maxlength="20" value="${esc(f.stename != null ? f.stename : '')}"${inv('stename')}>${fieldErr('stename')}</div>
+      <div class="fld"><label for="f-stedays">한 개 쓰는 기간 (일)</label><input id="f-stedays" inputmode="numeric" data-f="stedays" value="${esc(f.stedays != null ? f.stedays : '')}"${inv('stedays')}>${fieldErr('stedays')}</div></div>
+      <button class="btn wide" type="submit">${ic('edit', 's')}고친 내용 저장</button></form></section>
+    <section class="card" aria-labelledby="sd-h">${whd('sd-h', 'note', '기록', `<span class="badge n">${x.log.length}번</span>`)}
+      ${logs.length ? `<ul class="list">${logs.map(l => `<li class="row"><span class="ib">${ic(l.k === 'open' ? 'box' : 'cart', 's')}</span><span class="bd"><b>${l.k === 'open' ? '새로 뜯음' : `${l.n}${esc(x.unit)} 삼`}</b><small>${fd(l.date)}</small></span></li>`).join('')}</ul>` : empty('note', '아직 기록이 없어요', '뜯거나 산 날이 여기 남아요.')}
+      <div class="btns"><button class="btn" data-a="stdel" data-v="${x.id}">${ic('trash', 's')}용품 삭제</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종16차: 새 기능 2 · 통증 점검 (고양이 얼굴 표정 · 강아지 자세/움직임 5항목 0~2점 → 합계 · 진통제 뒤 다시 재기 · 추이 · 병원 연락 기준) ---------- */
+const PNI = {
+  cat: [['ear', '귀', ['똑바로 서 있어요', '조금 벌어졌어요', '양옆으로 납작해요']], ['eye', '눈', ['동그랗게 떠요', '조금 가늘어요', '꽉 찡그려요']], ['mouth', '입·코', ['부드러워요', '조금 긴장했어요', '입가가 당겨져요']], ['whisker', '수염', ['느슨하게 처져요', '조금 곧아요', '앞으로 뻣뻣해요']], ['head', '머리 위치', ['어깨보다 위예요', '어깨 높이예요', '어깨 아래로 숙여요']]],
+  dog: [['pose', '자세', ['편하게 누워요', '자주 자세를 바꿔요', '웅크리거나 굳어 있어요']], ['move', '움직임', ['평소처럼 걸어요', '느리거나 절어요', '움직이려 하지 않아요']], ['voice', '소리', ['조용해요', '가끔 끙끙대요', '계속 낑낑대요']], ['touch', '만지면', ['아무렇지 않아요', '몸을 피해요', '물려 하거나 비명을 질러요']], ['mood', '기운·관심', ['밥·놀이에 관심 있어요', '관심이 줄었어요', '반응이 거의 없어요']]]
+};
+const PNLV = ['없음', '조금', '뚜렷'];
+const pnItems = p => PNI[isCat(p) ? 'cat' : 'dog'];
+const pnLv = t => t <= 2 ? ['ok', '편해 보여요', '지금처럼 지켜봐요'] : t <= 4 ? ['warn', '조금 아파 보여요', '두세 시간 뒤 다시 재 봐요 · 점수가 오르면 병원에 연락해요'] : ['bad', '많이 아파 보여요', '병원에 연락해요 · 진통제를 먹였다면 그 시간도 알려요'];
+function pnDef() {
+  const R = (id, pet, o, t, sc, med, note, by) => ({ id, pet, date: ds(o), t, sc, tot: Object.values(sc).reduce((a, b) => a + b, 0), med, note, by });
+  if (PER === 'jh') return { recs: [R('jp1', 'kong', -9, '08:10', { pose: 1, move: 1, voice: 0, touch: 1, mood: 0 }, 0, '산책 뒤 오른쪽 뒷다리를 살짝 절어요', 'me'), R('jp2', 'kong', -5, '20:30', { pose: 1, move: 1, voice: 1, touch: 0, mood: 0 }, 0, '', 'mom'), R('jp3', 'kong', -1, '07:40', { pose: 1, move: 2, voice: 1, touch: 1, mood: 0 }, 0, '아침에 계단을 못 올라가요', 'me'), R('jp4', 'kong', -1, '11:20', { pose: 0, move: 1, voice: 0, touch: 1, mood: 0 }, 1, '진통제 먹이고 세 시간 뒤', 'me')] };
+  if (PER === 'sa') return { recs: [] };
+  return { recs: [R('p1', 'dubu', -3, '21:00', { ear: 0, eye: 1, mouth: 0, whisker: 0, head: 0 }, 0, '창가에서 졸 때', 'me')] };
+}
+const pnOf = p => T16.pn.recs.filter(r => r.pet === p.id).sort((a, b) => (a.date + a.t).localeCompare(b.date + b.t));
+const pnLast = p => { const L = pnOf(p); return L.length ? L[L.length - 1] : null; };
+function pnChart(L) {
+  const W = 340, H = 130, Lm = 30, B = 22, T = 10, n = L.length, mx = Math.max(6, ...L.map(r => r.tot + 1)), X = i => Lm + 8 + (n < 2 ? (W - Lm - 18) / 2 : i * (W - Lm - 18) / (n - 1)), Y = v => T + (mx - v) * (H - T - B) / mx;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="통증 점수 추이(10점 중): ${L.map(r => `${fds(r.date)} ${r.t} ${r.tot}점${r.med ? '(진통제 뒤)' : ''}`).join(', ')}">
+    <line class="gl" x1="${Lm}" x2="${W - 4}" y1="${Y(5).toFixed(1)}" y2="${Y(5).toFixed(1)}"/><text class="ax" x="${Lm - 4}" y="${(Y(5) + 4).toFixed(1)}" text-anchor="end">5</text><line class="gl" x1="${Lm}" x2="${W - 4}" y1="${Y(3).toFixed(1)}" y2="${Y(3).toFixed(1)}"/><text class="ax" x="${Lm - 4}" y="${(Y(3) + 4).toFixed(1)}" text-anchor="end">3</text><text class="ax" x="${Lm - 4}" y="${(Y(0) + 4).toFixed(1)}" text-anchor="end">0</text>
+    ${n > 1 ? `<polyline class="ln" points="${L.map((r, i) => `${X(i).toFixed(1)},${Y(r.tot).toFixed(1)}`).join(' ')}"/>` : ''}${L.map((r, i) => `<circle class="pt" cx="${X(i).toFixed(1)}" cy="${Y(r.tot).toFixed(1)}" r="3.5"/>`).join('')}
+    <text class="ax" x="${Lm}" y="${H - 5}">${fds(L[0].date)}</text><text class="ax" x="${W - 6}" y="${H - 5}" text-anchor="end">${fds(L[n - 1].date)}</text></svg>
+    <p class="mut" style="font-size:13px">3점부터 조금 아파 보이고, 5점부터는 병원에 연락해요</p></div>`;
+}
+function scrPain() {
+  const p = pet(), f = S.f, sc = f.pnsc || {}, items = pnItems(p), L = pnOf(p), last = L[L.length - 1], ref = f.pnref ? T16.pn.recs.find(r => r.id === f.pnref) : null;
+  const tot = items.reduce((a, [k]) => a + (sc[k] != null ? sc[k] : 0), 0), done = items.filter(([k]) => sc[k] != null).length;
+  return `<h1 class="ttl" tabindex="-1">통증 점검<small>${esc(p.name)}${__jo(p.name, '은(는)')} 아파도 티를 잘 안 내요 · ${isCat(p) ? '얼굴 표정' : '자세와 움직임'} 다섯 가지로 점수를 매겨 변화를 봐요</small></h1>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="pn-f">${whd('pn-f', 'face', ref ? '다시 재기' : '지금 점검하기', `<span class="badge n">${done}/5</span>`)}
+      ${ref ? `<p class="mut" style="margin-bottom:10px">${fds(ref.date)} ${ref.t} ${ref.tot}점과 비교해요</p>` : `<p class="mut" style="margin-bottom:10px">${isCat(p) ? '쉬고 있을 때 1~2분 얼굴을 가만히 봐요.' : '쉴 때와 몇 걸음 걸을 때를 함께 봐요.'}</p>`}
+      <form data-form="pnsave" novalidate>
+        ${items.map(([k, nm, ds3]) => `<div class="fld"><span class="lb" id="l-pn${k}">${nm}</span><div class="seg" role="group" aria-labelledby="l-pn${k}"${S.err.pnsc && sc[k] == null ? ' aria-describedby="e-pnsc"' : ''}>${PNLV.map((lv, i) => `<button type="button" data-a="pnsc" data-v="${k}:${i}" aria-pressed="${sc[k] === i}" aria-label="${nm} ${i}점 ${lv} · ${ds3[i]}">${i} ${lv}</button>`).join('')}</div><p class="hint">${sc[k] != null ? esc(ds3[sc[k]]) : `0 ${ds3[0]} · 2 ${ds3[2]}`}</p></div>`).join('')}
+        ${fieldErr('pnsc')}
+        <div class="fld"><span class="lb" id="l-pnmed">진통제</span><div class="seg" role="group" aria-labelledby="l-pnmed">${[['0', '안 먹였어요'], ['1', '먹인 뒤예요']].map(([v, t]) => `<button type="button" data-a="pnmed" data-v="${v}" aria-pressed="${String(f.pnmed || '0') === v}">${t}</button>`).join('')}</div></div>
+        <div class="fld"><label for="f-pnnote">메모 (선택)</label><input id="f-pnnote" data-f="pnnote" maxlength="40" value="${esc(f.pnnote || '')}" placeholder="예: 산책 뒤 오른쪽 뒷다리를 절어요"></div>
+        <p class="mut" style="margin-bottom:10px" aria-live="polite">${done === 5 ? `합계 ${tot}점 · ${pnLv(tot)[1]}` : `${5 - done}개 남았어요`}</p>
+        <button class="btn pri wide" type="submit">${ic('check', 's')}점수 저장</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="pn-t">${whd('pn-t', 'spark', '최근 점수', `<span class="badge n">${L.length}번</span>`)}
+      ${L.length ? `${last ? `<p><b>${last.tot}점</b> <span class="mut">· ${pnLv(last.tot)[1]} · ${fds(last.date)} ${last.t}</span></p>` : ''}${L.length > 1 ? pnChart(L.slice(-10)) : ''}
+      <ul class="list">${[...L].reverse().slice(0, 6).map(r => { const lv = pnLv(r.tot); return `<li><button class="row btnrow" data-a="go" data-v="paind" data-p='${esc(JSON.stringify({ id: r.id }))}'><span class="ib ${lv[0] === 'ok' ? '' : lv[0]}">${ic('face', 's')}</span><span class="bd"><b>${r.tot}점 · ${lv[1]}</b><small>${fd(r.date)} ${r.t}${r.med ? ' · 진통제 뒤' : ''} · ${esc(who(r.by))}</small></span>${ic('chev', 's')}</button></li>`; }).join('')}</ul>` : empty('face', `${esc(p.name)} 통증 점검 기록이 없어요`, '평소 편할 때 한 번 재 두면 아플 때 비교하기 쉬워요.')}</section>
+    <section class="card" aria-labelledby="pn-h">${whd('pn-h', 'alert', '바로 병원에 가요')}
+      <ul class="list">${[['숨을 헐떡이거나 몸을 떨어요', '쉬고 있는데도 이어지면 바로 연락해요'], ['배를 만지면 비명을 질러요', '배 속 통증일 수 있어요'], [isCat(p) ? '화장실에 자주 가는데 소변이 안 나와요' : '뒷다리를 끌거나 일어나지 못해요', '몇 시간 안에 진료를 받아야 해요']].map(([t, d]) => `<li class="row"><span class="ib bad">${ic('alert', 's')}</span><span class="bd"><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul></section>
+  </div></div>`;
+}
+function scrPaind() {
+  const r = T16.pn.recs.find(y => y.id === S.prm.id);
+  if (!r) return `<h1 class="ttl" tabindex="-1">통증 점검</h1><section class="card">${empty('search', '이 점검 기록을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="pain">통증 점검으로</button>`)}</section>`;
+  const p = t16pet(r.pet) || pet(), lv = pnLv(r.tot), L = pnOf(p), i = L.findIndex(y => y.id === r.id), pv = i > 0 ? L[i - 1] : null, items = pnItems(p);
+  return `<h1 class="ttl" tabindex="-1">${esc(p.name)} 통증 ${r.tot}점<small>${fd(r.date)} ${r.t} · ${esc(who(r.by))} 님이 쟀어요${r.med ? ' · 진통제 먹인 뒤' : ''}</small></h1>
+  <div class="t5res ${lv[0]} t8alert" role="status" style="margin:0 0 16px"><p><b>${lv[1]}</b></p><p class="mut">${lv[2]}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="pd-i">${whd('pd-i', 'face', '항목별 점수')}
+      <ul class="list">${items.map(([k, nm, ds3]) => { const v = r.sc[k] || 0; return `<li class="row"><span class="ib ${v === 2 ? 'bad' : v === 1 ? 'warn' : ''}"><span class="num">${v}</span></span><span class="bd"><b>${nm}</b><small>${esc(ds3[v])}</small></span></li>`; }).join('')}</ul>
+      ${r.note ? `<p class="mut" style="margin-top:10px">메모: ${esc(r.note)}</p>` : ''}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="pd-c">${whd('pd-c', 'spark', '지난번과 비교')}
+      ${pv ? `<div class="kv"><div><small>${fds(pv.date)} ${pv.t}</small><b>${pv.tot}<span class="t12u">점</span></b></div><div><small>이번</small><b>${r.tot}<span class="t12u">점</span></b></div><div><small>변화</small><b>${r.tot - pv.tot > 0 ? '+' : ''}${r.tot - pv.tot}</b></div></div>
+        <p class="mut" style="margin-top:10px">${r.tot < pv.tot ? (r.med ? '진통제가 듣고 있어요' : '나아지고 있어요') : r.tot > pv.tot ? '지난번보다 더 아파 보여요' : '지난번과 같아요'}</p>` : `<p class="mut">처음 잰 기록이에요. 다음에 재면 비교해 드려요.</p>`}</section>
+    <section class="card" aria-labelledby="pd-x">${whd('pd-x', 'gear', '다음 할 일')}
+      <div class="btns" style="margin-top:0"><button class="btn pri" data-a="pnagain" data-v="${r.id}">${ic('face', 's')}다시 재기</button><button class="btn" data-a="pnask" data-v="${r.id}">${ic('chat', 's')}수의사에게 물어볼 것에 넣기</button><button class="btn" data-a="pndel" data-v="${r.id}">${ic('trash', 's')}기록 삭제</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종16차: 새 기능 3 · 돌봄 당번표 (요일별 담당 · 오늘 내 당번 · 했어요 · 바꿔 달라 요청/수락 · 이번 주 나눠 맡은 횟수) ---------- */
+const DYORD = [1, 2, 3, 4, 5, 6, 0], DYIC = ['bowl', 'walk', 'box', 'pill', 'tooth', 'scissors', 'check'];
+function dyDef() {
+  const T = (id, name, ic, plan) => ({ id, name, ic, plan });
+  const done = {}, mark = (tasks, skip) => { for (let o = -6; o <= -1; o++) { const d = ds(o), w = new Date(d + 'T00:00').getDay(); done[d] = {}; tasks.forEach(t => { if (!(skip && skip(o, t))) done[d][t.id] = t.plan[w]; }); } };
+  if (PER === 'jh') { const tasks = [T('jdy1', '아침 약 먹이기', 'pill', ['me', 'me', 'me', 'me', 'me', 'me', 'me']), T('jdy2', '콩이 산책', 'walk', ['me', 'me', 'bro', 'me', 'bro', 'me', 'me']), T('jdy3', '기저귀·패드 갈기', 'box', ['me', 'me', 'bro', 'me', 'bro', 'me', 'me'])];
+    mark(tasks); return { tasks, done: { ...done, [TODAY]: { jdy1: 'me' } }, ovr: {}, swaps: [] }; }
+  if (PER === 'sa') { const tasks = [T('sdy1', '아침밥', 'bowl', ['mom', 'mom', 'me', 'mom', 'me', 'mom', 'me']), T('sdy2', '저녁밥', 'bowl', ['me', 'me', 'mom', 'me', 'mom', 'me', 'mom']), T('sdy3', '화장실 청소', 'box', ['bro', 'me', 'me', 'mom', 'mom', 'me', 'mom']), T('sdy4', '사냥 놀이 15분', 'play', ['mom', 'me', 'mom', 'me', 'mom', 'me', 'mom'])];
+    mark(tasks, (o, t) => o === -2 && t.id === 'sdy4'); return { tasks, done: { ...done, [TODAY]: { sdy1: tasks[0].plan[new Date(TODAY + 'T00:00').getDay()] } }, ovr: {}, swaps: [] }; }
+  const tasks = [T('dy1', '아침밥', 'bowl', ['bro', 'mom', 'me', 'mom', 'me', 'mom', 'me']), T('dy2', '저녁 산책', 'walk', ['me', 'me', 'bro', 'me', 'bro', 'me', 'bro']), T('dy3', '두부 화장실 청소', 'box', ['mom', 'bro', 'mom', 'bro', 'mom', 'bro', 'me']), T('dy4', '보리 양치', 'tooth', ['me', 'mom', 'me', 'mom', 'me', 'mom', 'me'])];
+  mark(tasks, (o, t) => o === -3 && t.id === 'dy4');
+  const sat = addD(TODAY, ((6 - new Date(TODAY + 'T00:00').getDay()) + 7) % 7 || 7);
+  return { tasks, done: { ...done, [TODAY]: { dy1: tasks[0].plan[new Date(TODAY + 'T00:00').getDay()] } }, ovr: {}, swaps: [{ id: 'sw1', task: 'dy2', date: sat, from: 'bro', to: 'me', st: 'ask', at: '어제 21:40' }] };
+}
+const dyDow = d => new Date(d + 'T00:00').getDay();
+const dyWho = (t, d) => (T16.dy.ovr[d] && T16.dy.ovr[d][t.id]) || t.plan[dyDow(d)];
+const dyDone = (t, d) => T16.dy.done[d] && T16.dy.done[d][t.id];
+const dyWeek = () => { const mon = addD(TODAY, -((dyDow(TODAY) + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => addD(mon, i)); };
+const dyMem = () => D.family.filter(m => !m.pending);
+const dyMine = () => T16.dy.tasks.filter(t => dyWho(t, TODAY) === 'me');
+const dyAsk = () => T16.dy.swaps.filter(s => s.to === 'me' && s.st === 'ask');
+const dyMb = (id, sm) => { const m = D.family.find(q => q.id === id) || { name: '가족', color: '#5C5C5C' }; return `<span class="mbr t16mb${sm ? ' sm' : ''}" style="background:${m.color}" aria-hidden="true">${esc(m.name.slice(-1))}</span>`; };
+const dyTask = id => T16.dy.tasks.find(t => t.id === id);
+const dySwT = s => { const t = dyTask(s.task); return t ? `${fd(s.date)} ${t.name}` : fd(s.date); };
+function scrDuty() {
+  const f = S.f, tk = T16.dy.tasks, wk = dyWeek(), mem = dyMem(), ask = dyAsk(), sent = T16.dy.swaps.filter(s => s.from === 'me').slice(-4).reverse();
+  const cnt = id => wk.reduce((a, d) => a + tk.filter(t => dyWho(t, d) === id).length, 0), mx = Math.max(1, ...mem.map(m => cnt(m.id)));
+  return `<h1 class="ttl" tabindex="-1">돌봄 당번표<small>누가 언제 밥·산책·화장실을 맡을지 정해 두고 바꿀 일은 가족에게 부탁해요</small></h1>
+  ${ask.length ? `<div class="t5res warn t8alert" role="status" style="margin:0 0 16px"><p><b>바꿔 달라는 부탁 ${ask.length}개</b></p><p class="mut">${ask.map(s => `${esc(who(s.from))} 님 · ${esc(dySwT(s))}`).join(', ')}</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="dy-t">${whd('dy-t', 'check', `오늘 · ${fd(TODAY)}`)}
+      ${tk.length ? `<ul class="list">${tk.map(t => { const w = dyWho(t, TODAY), dn = dyDone(t, TODAY); return `<li class="row">${dyMb(w)}<span class="bd"><b>${esc(t.name)}</b><small>${w === 'me' ? '내 당번' : `${esc(who(w))} 님 당번`}${dn ? ` · ${esc(who(dn))} 님이 했어요` : ''}</small></span>${dn ? `<span class="badge ok">${ic('check', 's')}했어요</span>` : `<button class="btn sm" data-a="dydone" data-v="${t.id}">${ic('check', 's')}했어요</button>`}</li>`; }).join('')}</ul>` : empty('rota', '당번표가 비어 있어요', '아래에서 맡을 일을 더해요.')}</section>
+    <section class="card" aria-labelledby="dy-w">${whd('dy-w', 'rota', '이번 주 당번표')}
+      ${tk.length ? `<table class="t2tab t16tab"><caption class="sr">이번 주 요일별 당번. 일 이름을 누르면 요일별 담당을 바꿔요</caption><thead><tr><th scope="col">할 일</th>${wk.map(d => `<th scope="col" class="${d === TODAY ? 't16now' : ''}">${WD[dyDow(d)]}</th>`).join('')}</tr></thead>
+        <tbody>${tk.map(t => `<tr><th scope="row"><button class="lnk" data-a="go" data-v="dutyd" data-p='${esc(JSON.stringify({ id: t.id }))}'>${esc(t.name)}</button></th>${wk.map(d => { const w = dyWho(t, d), ov = T16.dy.ovr[d] && T16.dy.ovr[d][t.id]; return `<td class="${d === TODAY ? 't16now' : ''}${ov ? ' t16ov' : ''}"><span class="sr">${WD[dyDow(d)]}요일 ${esc(who(w))}${ov ? ' (바꿔 줌)' : ''}</span>${dyMb(w, 1)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+        <p class="mut" style="font-size:13px;margin-top:8px">${mem.map(m => `${esc(m.name.slice(-1))} ${esc(m.name)}`).join(' · ')} · 테두리는 바꿔 준 날</p>` : `<p class="mut">맡을 일을 더하면 표가 생겨요.</p>`}</section>
+    <section class="card" aria-labelledby="dy-c">${whd('dy-c', 'star', '이번 주 나눠 맡은 횟수')}
+      ${mem.map(m => `<div style="margin-bottom:12px"><div class="tl"><b>${esc(m.name)}</b><span class="sp"></span><span class="mut num">${cnt(m.id)}번</span></div><div class="bar" style="margin-top:6px" role="img" aria-label="${esc(m.name)} ${cnt(m.id)}번"><i style="width:${Math.round(cnt(m.id) / mx * 100)}%;background:${m.color}"></i></div></div>`).join('')}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="dy-s">${whd('dy-s', 'swap', '바꿔 달라는 부탁', `<span class="badge n">${ask.length + sent.length}개</span>`)}
+      ${ask.length || sent.length ? `<ul class="list">${ask.map(s => `<li class="row">${dyMb(s.from)}<span class="bd"><b>${esc(who(s.from))} 님이 부탁했어요</b><small>${esc(dySwT(s))} · ${esc(s.at)}</small><span class="btns" style="margin-top:8px"><button class="btn sm pri" data-a="dyok" data-v="${s.id}" aria-label="${esc(dySwT(s))} 맡을게요">맡을게요</button><button class="btn sm" data-a="dyno" data-v="${s.id}" aria-label="${esc(dySwT(s))} 어려워요">어려워요</button></span></span></li>`).join('')}
+        ${sent.map(s => `<li class="row">${dyMb(s.to)}<span class="bd"><b>${esc(who(s.to))} 님께 부탁했어요</b><small>${esc(dySwT(s))}</small></span><span class="badge ${s.st === 'ok' ? 'ok' : s.st === 'no' ? 'bad' : 'n'}">${s.st === 'ok' ? '맡아 줬어요' : s.st === 'no' ? '어렵대요' : '기다리는 중'}</span></li>`).join('')}</ul>` : empty('swap', '주고받은 부탁이 없어요', '할 일을 열어 내 당번을 바꿔 달라고 부탁할 수 있어요.')}</section>
+    <section class="card" aria-labelledby="dy-n">${whd('dy-n', 'plus', '맡을 일 더하기')}
+      <form data-form="dynew" novalidate>
+        <div class="fld"><label for="f-dyname">할 일</label><input id="f-dyname" data-f="dyname" maxlength="16" value="${esc(f.dyname || '')}" placeholder="예: 저녁 약 먹이기"${inv('dyname')}>${fieldErr('dyname')}</div>
+        <div class="fld"><label for="f-dywho">처음 맡을 사람 (요일별로 나중에 바꿔요)</label><select id="f-dywho" data-f="dywho">${mem.map(m => `<option value="${m.id}"${(f.dywho || 'me') === m.id ? ' selected' : ''}>${esc(m.name)}${m.id === 'me' ? ' (나)' : ''}</option>`).join('')}</select></div>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}당번표에 더하기</button></form></section>
+  </div></div>`;
+}
+function scrDutyd() {
+  const t = dyTask(S.prm.id), f = S.f;
+  if (!t) return `<h1 class="ttl" tabindex="-1">할 일</h1><section class="card">${empty('search', '이 할 일을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="duty">돌봄 당번표로</button>`)}</section>`;
+  const mem = dyMem(), mine = [];
+  for (let o = 0; o <= 13; o++) { const d = ds(o); if (dyWho(t, d) === 'me' && !T16.dy.swaps.some(s => s.task === t.id && s.date === d && s.st === 'ask')) mine.push(d); }
+  const hist = []; for (let o = -1; o >= -14; o--) { const d = ds(o); hist.push([d, dyWho(t, d), dyDone(t, d)]); }
+  const miss = hist.filter(h => !h[2]).length;
+  return `<h1 class="ttl" tabindex="-1">${esc(t.name)}<small>요일마다 맡을 사람을 정하고 내 날은 가족에게 바꿔 달라고 부탁해요</small></h1>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="dd-p">${whd('dd-p', 'rota', '요일별 담당')}
+      <form data-form="dyedit" novalidate>
+        <div class="fld"><label for="f-dyename">할 일 이름</label><input id="f-dyename" data-f="dyename" maxlength="16" value="${esc(f.dyename != null ? f.dyename : '')}"${inv('dyename')}>${fieldErr('dyename')}</div>
+        <div class="t16days">${DYORD.map(w => `<div class="fld"><label for="f-dyp${w}">${WD[w]}요일</label><select id="f-dyp${w}" data-f="dyp${w}">${mem.map(m => `<option value="${m.id}"${(f['dyp' + w] || t.plan[w]) === m.id ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></div>`).join('')}</div>
+        <button class="btn pri wide" type="submit">${ic('check', 's')}담당 저장</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="dd-s">${whd('dd-s', 'swap', '바꿔 달라고 부탁하기')}
+      ${mine.length && mem.length > 1 ? `<form data-form="dyswap" novalidate>
+        <div class="t6two"><div class="fld"><label for="f-dysd">내 당번 날</label><select id="f-dysd" data-f="dysd"${inv('dysd')}><option value="">고르세요</option>${mine.map(d => `<option value="${d}"${f.dysd === d ? ' selected' : ''}>${fd(d)}</option>`).join('')}</select>${fieldErr('dysd')}</div>
+        <div class="fld"><label for="f-dyto">부탁할 사람</label><select id="f-dyto" data-f="dyto"${inv('dyto')}><option value="">고르세요</option>${mem.filter(m => m.id !== 'me').map(m => `<option value="${m.id}"${f.dyto === m.id ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select>${fieldErr('dyto')}</div></div>
+        <button class="btn pri wide" type="submit">${ic('swap', 's')}부탁 보내기</button></form>` : empty('swap', mem.length > 1 ? '앞으로 2주 동안 내 당번이 없어요' : '함께 돌보는 가족이 없어요', mem.length > 1 ? '내 당번인 날만 부탁할 수 있어요.' : '돌봄 공유에서 가족을 초대해요.')}</section>
+    <section class="card" aria-labelledby="dd-h">${whd('dd-h', 'note', '지난 2주', miss ? `<span class="badge warn">놓친 날 ${miss}번</span>` : '<span class="badge ok">모두 했어요</span>')}
+      <ul class="list">${hist.slice(0, 7).map(([d, w, dn]) => `<li class="row">${dyMb(dn || w)}<span class="bd"><b>${fd(d)}</b><small>${dn ? `${esc(who(dn))} 님이 했어요${dn !== w ? ` · 당번은 ${esc(who(w))} 님` : ''}` : `아무도 안 했어요 · 당번 ${esc(who(w))} 님`}</small></span></li>`).join('')}</ul>
+      <div class="btns"><button class="btn" data-a="dydel" data-v="${t.id}">${ic('trash', 's')}할 일 삭제</button></div></section>
+  </div></div>`;
+}
+
+// 10종16차: 저장 불러오기(상수 정의 뒤에)
+Object.keys(T16K).forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(T16K[k])); } catch (e) {} T16[k] = v && typeof v === 'object' ? v : T16DEF[k](); });
+
+/* ---------- 10종16차: 홈 위젯 3개 · 화면 · 메뉴 묶음 · 이어서 하기 ---------- */
+W_DEF.push(['stock', '생활용품 재고', 'box'], ['pain', '통증 점검', 'face'], ['duty', '돌봄 당번', 'rota']);
+W.stock = () => { const s = stSoon(), sh = stShop();
+  return `<section class="card" aria-labelledby="w-st">${whd('w-st', 'box', '생활용품 재고', moreBtn(s.length === 1 ? 'stockd' : 'stock', '열기', s.length === 1 ? { id: s[0].id } : undefined))}
+    ${s.length ? `<p><b>${esc(s[0].name)}</b> <span class="mut">· ${stLv(s[0])[1]}</span></p><p class="mut">${s.length > 1 ? `곧 떨어지는 것 ${s.length}개 · ` : ''}장보기 목록 ${sh.length}개</p>` : `<p class="mut">${T16.st.items.length ? '모두 넉넉해요' : '적어 둔 용품이 없어요'}</p><p class="mut">장보기 목록 ${sh.length}개</p>`}</section>`; };
+W.pain = p => { const r = pnLast(p);
+  return `<section class="card" aria-labelledby="w-pn">${whd('w-pn', 'face', '통증 점검', moreBtn(r ? 'paind' : 'pain', '열기', r ? { id: r.id } : undefined))}
+    ${r ? `<p><b>${r.tot}점 · ${pnLv(r.tot)[1]}</b></p><p class="mut">${fds(r.date)} ${r.t}${r.med ? ' · 진통제 뒤' : ''}</p>` : `<p class="mut">${esc(p.name)} 점검 기록이 없어요</p><p class="mut">아파 보일 때 다섯 가지로 점수를 매겨요</p>`}</section>`; };
+W.duty = () => { const m = dyMine(), a = dyAsk(), left = m.filter(t => !dyDone(t, TODAY));
+  return `<section class="card" aria-labelledby="w-dy">${whd('w-dy', 'rota', '돌봄 당번', moreBtn('duty', '열기'))}
+    ${m.length ? `<p><b>오늘 내 당번 ${m.length}개</b> <span class="mut">· ${left.length ? `${left.map(t => esc(t.name)).join(', ')} 남음` : '모두 했어요'}</span></p>` : `<p class="mut">오늘은 내 당번이 없어요</p>`}<p class="mut">${a.length ? `바꿔 달라는 부탁 ${a.length}개` : '받은 부탁이 없어요'}</p></section>`; };
+Object.assign(SCR, { stock: scrStock, stockd: scrStockd, pain: scrPain, paind: scrPaind, duty: scrDuty, dutyd: scrDutyd });
+Object.assign(TITLE, { stock: '생활용품 재고', stockd: '용품', pain: '통증 점검', paind: '통증 점검 기록', duty: '돌봄 당번표', dutyd: '당번 할 일' });
+MORE.splice(MORE.length - 1, 0, ['stock', '생활용품 재고', 'box'], ['pain', '통증 점검', 'face'], ['duty', '돌봄 당번표', 'rota']);
+NAVG[0][3].push('pain'); NAVG[1][3].push('stock'); NAVG[2][3].push('duty');
+D.home.order.push(...W_DEF.map(w => w[0]).filter(id => !D.home.order.includes(id)));
+REC_ON.push('stock', 'stockd', 'pain', 'paind', 'duty', 'dutyd');
+Object.assign(SICON, { stock: 'box', stockd: 'box', pain: 'face', paind: 'face', duty: 'rota', dutyd: 'rota' });
+const recLabelT12 = recLabel;
+recLabel = function (r) {
+  if (r.scr === 'stockd') { const x = T16.st.items.find(y => y.id === r.prm.id); return x ? `${x.name} 재고` : null; }
+  if (r.scr === 'paind') { const x = T16.pn.recs.find(y => y.id === r.prm.id); return x ? `${(t16pet(x.pet) || { name: '' }).name} 통증 ${x.tot}점` : null; }
+  if (r.scr === 'dutyd') { const x = dyTask(r.prm.id); return x ? `${x.name} 당번` : null; }
+  return recLabelT12(r);
+};
+Object.assign(T1INIT, {
+  stock: () => ({ stname: '', stcat: 'toilet', stpet: 'all', stunit: '봉', stqty: '1', stdays: '14' }),
+  stockd: () => { const x = T16.st.items.find(y => y.id === S.prm.id); return { stbuy: '1', stename: x ? x.name : '', stedays: x ? String(x.days) : '' }; },
+  pain: () => ({ pnsc: {}, pnmed: '0', pnnote: '', pnref: S.prm.ref || null }),
+  paind: () => ({}),
+  duty: () => ({ dyname: '', dywho: 'me' }),
+  dutyd: () => { const t = dyTask(S.prm.id), o = { dyename: t ? t.name : '', dysd: '', dyto: '' }; if (t) DYORD.forEach(w => { o['dyp' + w] = t.plan[w]; }); return o; }
+});
+// 10종16차: ⌘K 항목 추가
+const cmdItemsT12 = cmdItems;
+cmdItems = function () {
+  const q = S.q.replace(/\s/g, '').toLowerCase();
+  const mine = [
+    { t: '생활용품 재고', k: '재고 모래 패드 배변 간식 영양제 장보기 떨어짐 구매', i: 'box', g: '화면', run: () => go('stock') },
+    { t: '통증 점검', k: '통증 아파 아픔 절뚝 표정 진통제 점수', i: 'face', g: '화면', run: () => go('pain') },
+    { t: '돌봄 당번표', k: '당번 순서 차례 담당 요일 가족 분담 교대 바꿔', i: 'rota', g: '화면', run: () => go('duty') },
+    { t: '장보기 목록 보기', k: '장보기 살 것 쇼핑 목록 재고', i: 'cart', g: '바로 실행', run: () => { go('stock'); const b = document.querySelector('[data-a="stgot"]'), h = document.getElementById('st-s'); if (h) h.scrollIntoView({ block: 'center' }); if (b) b.focus({ preventScroll: true }); } },
+    { t: '지금 통증 점검하기', k: '통증 점검 시작 아파 보여', i: 'face', g: '바로 실행', run: () => { go('pain'); focusSel('[data-a="pnsc"]'); } },
+    { t: '오늘 내 당번 보기', k: '당번 오늘 할 일 내 차례', i: 'rota', g: '바로 실행', run: () => { go('duty'); focusSel('[data-a="dydone"]'); } }];
+  return [...cmdItemsT12(), ...mine.filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q))];
+};
+// 10종16차: 펫 도우미 — 재고·통증·당번 질문에 답하기
+const aiAnswerT12 = aiAnswer;
+aiAnswer = function (q0) {
+  const q = q0.replace(/\s/g, ''), p = pet(), n = p.name, has = re => re.test(q);
+  const R = (a, acts = []) => ({ a: a + (T1.rt.net === 'off' ? ' (오프라인이라 이 기기에 저장된 기록으로 답했어요)' : ''), acts });
+  if (!has(/사료/) && has(/모래|패드|재고|장보기|떨어지|살거|사야/)) { const s = stSoon(), sh = stShop();
+    return R(s.length ? `곧 떨어지는 용품이 ${s.length}개예요: ${s.map(x => `${x.name}(${stLv(x)[1]})`).join(', ')}. 장보기 목록에는 ${sh.length}개가 있어요.` : `${T16.st.items.length ? '적어 둔 용품은 모두 넉넉해요.' : '아직 적어 둔 용품이 없어요.'} 장보기 목록에는 ${sh.length}개가 있어요.`, [['생활용품 재고', 'stock']]); }
+  if (has(/통증|아파|아픈것같|아픈지|절뚝|절어|진통제/)) { const r = pnLast(p);
+    return R(r ? `${n}${__jo(n, '은(는)')} 마지막 통증 점검이 ${fds(r.date)} ${r.t}에 ${r.tot}점(${pnLv(r.tot)[1]})이었어요. ${pnLv(r.tot)[2]}. 지금 다시 재서 비교해 보세요.` : `${isCat(p) ? '고양이는 귀·눈·입·수염·머리 위치' : '강아지는 자세·움직임·소리·만질 때 반응·기운'} 다섯 가지를 0~2점으로 매기면 아픈 정도를 가늠할 수 있어요. 5점 넘으면 병원에 연락해요.`, [['통증 점검', r ? 'paind' : 'pain', r ? { id: r.id } : undefined]]); }
+  if (has(/당번|누구차례|내차례|누가해|담당/)) { const m = dyMine(), a = dyAsk();
+    return R(`${m.length ? `오늘 내 당번은 ${m.map(t => t.name).join(', ')}이에요.` : '오늘은 내 당번이 없어요.'}${a.length ? ` 가족이 바꿔 달라고 부탁한 게 ${a.length}개 있어요.` : ''}`, [['돌봄 당번표', 'duty']]); }
+  return aiAnswerT12(q0);
+};
+// 10종16차: 실시간 데모 이벤트 2개(가족이 통증 점검 기록 · 가족이 당번 부탁에 답하거나 당번을 함) — 오프라인이면 받을 소식으로 대기
+const rtApplyT12 = rtApply, rtEmitT12 = rtEmit;
+rtApply = function (k) {
+  const t = nowHM(), by = D.family.find(m => m.id !== 'me' && !m.pending) || { id: 'me' };
+  if (k === 'pn16') { const p = pet(), sc = {}; pnItems(p).forEach(([key], i) => { sc[key] = i === 1 ? 1 : i === 3 ? 1 : 0; });
+    const r = { id: 'pn' + uid(), pet: p.id, date: TODAY, t, sc, tot: 2, med: 0, note: '실시간으로 받은 기록', by: by.id }; T16.pn.recs.push(r); t16save('pn');
+    D.noti.unshift({ id: uid(), cat: 'health', title: `${who(by.id)} 님이 ${p.name} 통증 점검을 기록했어요`, body: `${r.tot}점 · ${pnLv(r.tot)[1]}`, when: `오늘 ${t}`, go: ['paind', { pet: p.id, id: r.id }], r: false }); save(); return; }
+  if (k === 'dy16') { const s = T16.dy.swaps.find(y => y.from === 'me' && y.st === 'ask');
+    if (s) { s.st = 'ok'; (T16.dy.ovr[s.date] = T16.dy.ovr[s.date] || {})[s.task] = s.to; t16save('dy');
+      D.noti.unshift({ id: uid(), cat: 'family', title: `${who(s.to)} 님이 부탁을 들어줬어요`, body: `${dySwT(s)} · 당번표를 바꿨어요`, when: `오늘 ${t}`, go: ['duty', {}], r: false }); save(); return; }
+    const tk = T16.dy.tasks.find(y => !dyDone(y, TODAY) && dyWho(y, TODAY) !== 'me') || T16.dy.tasks.find(y => !dyDone(y, TODAY));
+    if (tk) { const w = dyWho(tk, TODAY) === 'me' ? by.id : dyWho(tk, TODAY); (T16.dy.done[TODAY] = T16.dy.done[TODAY] || {})[tk.id] = w; t16save('dy');
+      D.noti.unshift({ id: uid(), cat: 'family', title: `${who(w)} 님이 ${tk.name} 당번을 했어요`, body: `오늘 ${t} · 실시간으로 받은 기록`, when: `오늘 ${t}`, go: ['duty', {}], r: false }); }
+    else D.noti.unshift({ id: uid(), cat: 'family', title: '돌봄 당번 소식', body: '오늘 당번은 모두 끝났어요', when: `오늘 ${t}`, go: ['duty', {}], r: false });
+    save(); return; }
+  return rtApplyT12(k);
+};
+rtEmit = function (k) {
+  if (k !== 'pn16' && k !== 'dy16') return rtEmitT12(k);
+  if (T1.rt.net === 'off') { T1.rt.pend.push(k); t1save('rt'); render(); toast('오프라인이라 연결되면 받을게요'); return; }
+  rtApply(k); render(); toast(k === 'pn16' ? '가족이 통증 점검을 기록했어요' : '가족의 당번 소식이 도착했어요');
+};
+
+/* ---------- 10종16차: 동작 · 입력 검증 ---------- */
+const t16focus = sel => { const el = [...document.querySelectorAll(sel)].find(vis); if (el) el.focus(); else focusH1(); };
+const stCur = () => T16.st.items.find(x => x.id === S.prm.id);
+const dyCur = () => dyTask(S.prm.id);
+Object.assign(A, {
+  /* 생활용품 재고 */
+  stcat: v => { if (!STCAT[v]) return; S.f.stcat = v; render(); focusKey(`stcat|${v}`); },
+  stfocus: () => focusSel('#f-stname'),
+  stopen: v => { const x = T16.st.items.find(y => y.id === v); if (!x) return; if (x.qty <= 0) { S.err = { stbuy: `뜯을 새 ${x.unit}${__jo(x.unit, '이(가)')} 없어요. 산 것부터 넣어 주세요.` }; render(); focusSel('#f-stbuy'); return; }
+    t16undo(`${x.name} 새로 뜯었어요 · 새 것 ${x.qty - 1}${x.unit} 남음`, 'st', () => { x.qty--; x.opened = TODAY; x.log.push({ id: 'sl' + uid(), date: TODAY, k: 'open', n: 1 }); }); render(); focusKey(`stopen|${v}`); },
+  stshop: v => { const x = T16.st.items.find(y => y.id === v); if (!x) return; const on = !x.shop, sent = rtSend(`장보기 목록 ${on ? '추가' : '빼기'}: ${x.name}`);
+    t16undo(`${on ? '장보기 목록에 넣었어요' : '장보기 목록에서 뺐어요'}${on ? (sent ? ' · 가족도 볼 수 있어요' : ' · 연결되면 가족에게 보낼게요') : ''}`, 'st', () => { x.shop = on ? { by: 'me', at: `오늘 ${nowHM()}` } : null; }); render(); focusKey(`stshop|${v}`); },
+  stgot: v => { const x = T16.st.items.find(y => y.id === v); if (!x) return; rtSend(`장보기 완료: ${x.name}`);
+    t16undo(`${x.name} 1${x.unit} 샀어요 · 목록에서 뺐어요`, 'st', () => { x.qty++; x.shop = null; x.log.push({ id: 'sl' + uid(), date: TODAY, k: 'buy', n: 1 }); }); render(); t16focus('[data-a="stgot"]'); },
+  stpace: v => { const x = stCur(), n = +v; if (!x || !(n > 0 && n <= 365)) return; t16undo(`한 ${x.unit} ${n}일로 바꿨어요`, 'st', () => { x.days = n; }); S.f.stedays = String(n); render(); focusH1(); },
+  stdel: v => { const x = T16.st.items.find(y => y.id === v); if (!x) return; confirmDlg({ title: '용품을 삭제할까요?', body: `${x.name}${__jo(x.name, '와(과)')} 뜯은·산 기록 ${x.log.length}개가 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t16undo('용품을 삭제했어요', 'st', () => { T16.st.items = T16.st.items.filter(y => y.id !== v); }); go('stock', {}, { replace: true }); } }); },
+  /* 통증 점검 */
+  pnsc: v => { const [k, n] = String(v).split(':'), p = pet(); if (!pnItems(p).some(([key]) => key === k) || !['0', '1', '2'].includes(n)) return; S.f.pnsc = { ...(S.f.pnsc || {}), [k]: +n }; delete S.err.pnsc; render(); focusKey(`pnsc|${v}`); },
+  pnmed: v => { if (!['0', '1'].includes(v)) return; S.f.pnmed = v; render(); focusKey(`pnmed|${v}`); },
+  pnagain: v => { const r = T16.pn.recs.find(y => y.id === v); if (!r) return; go('pain', { pet: r.pet, ref: r.id }); focusSel('[data-a="pnsc"]'); },
+  pnask: v => { const r = T16.pn.recs.find(y => y.id === v); if (!r) return; const p = t16pet(r.pet) || pet(), y = vpAddQ(p, `${fds(r.date)} ${r.t} 통증 점수 ${r.tot}점(${pnLv(r.tot)[1]})${r.med ? ' · 진통제 먹인 뒤' : ''} — 진통제나 진료가 필요할까요?`);
+    if (!y) { toast('준비 중인 진료가 없어요 · 먼저 진료 준비 노트를 만들어요'); go('vprep'); return; } toast(`${y.why} 준비 노트에 질문을 넣었어요`); render(); },
+  pndel: v => { const r = T16.pn.recs.find(y => y.id === v); if (!r) return; confirmDlg({ title: '통증 점검 기록을 삭제할까요?', body: `${fd(r.date)} ${r.t} ${r.tot}점 기록이 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t16undo('통증 점검 기록을 삭제했어요', 'pn', () => { T16.pn.recs = T16.pn.recs.filter(y => y.id !== v); }); go('pain', {}, { replace: true }); } }); },
+  /* 돌봄 당번표 */
+  dydone: v => { const t = dyTask(v); if (!t || dyDone(t, TODAY)) return; const sent = rtSend(`${t.name} 당번 했어요`);
+    t16undo(`${t.name} 했어요${sent ? ' · 가족에게 알렸어요' : ' · 연결되면 가족에게 알릴게요'}`, 'dy', () => { (T16.dy.done[TODAY] = T16.dy.done[TODAY] || {})[t.id] = 'me'; }); render(); t16focus('[data-a="dydone"]'); },
+  dyok: v => { const s = T16.dy.swaps.find(y => y.id === v && y.to === 'me' && y.st === 'ask'); if (!s) return; const sent = rtSend(`${who(s.from)} 님 부탁 수락`);
+    t16undo(`${dySwT(s)}${__jo(dySwT(s), '을(를)')} 맡았어요${sent ? '' : ' · 연결되면 알릴게요'}`, 'dy', () => { s.st = 'ok'; (T16.dy.ovr[s.date] = T16.dy.ovr[s.date] || {})[s.task] = 'me'; }); render(); t16focus('[data-a="dyok"]'); },
+  dyno: v => { const s = T16.dy.swaps.find(y => y.id === v && y.to === 'me' && y.st === 'ask'); if (!s) return; confirmDlg({ title: '부탁을 거절할까요?', body: `${who(s.from)} 님께 ${dySwT(s)}${__jo(dySwT(s), '은(는)')} 맡기 어렵다고 알려요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '거절하기', run: () => {
+    const sent = rtSend(`${who(s.from)} 님 부탁 거절`); t16undo(`어렵다고 알렸어요${sent ? '' : ' · 연결되면 알릴게요'}`, 'dy', () => { s.st = 'no'; }); render(); t16focus('[data-a="dyok"]'); } }); },
+  dydel: v => { const t = dyTask(v); if (!t) return; confirmDlg({ title: '할 일을 삭제할까요?', body: `${t.name} 당번과 했어요 기록이 당번표에서 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t16undo('할 일을 삭제했어요', 'dy', () => { T16.dy.tasks = T16.dy.tasks.filter(y => y.id !== v); T16.dy.swaps = T16.dy.swaps.filter(y => y.task !== v); }); go('duty', {}, { replace: true }); } }); }
+});
+Object.assign(SUBMIT, {
+  stnew: () => { const f = S.f, e = {}, nm = String(f.stname || '').trim(), q = t16int(f.stqty), dy = t16int(f.stdays), pt = f.stpet === 'all' || D.pets.some(y => y.id === f.stpet) ? f.stpet : 'all';
+    if (!nm) e.stname = '이름을 적어 주세요.'; else if (T16.st.items.some(y => y.name === nm && y.pet === pt)) e.stname = '같은 이름의 용품이 이미 있어요.';
+    if (!Number.isFinite(q) || q > 30) e.stqty = '0에서 30 사이 숫자로 적어 주세요.';
+    if (!Number.isFinite(dy) || dy < 1 || dy > 180) e.stdays = '1에서 180 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const x = { id: 'st' + uid(), name: nm, cat: STCAT[f.stcat] ? f.stcat : 'toilet', pet: pt, unit: STUNIT.includes(f.stunit) ? f.stunit : '봉', qty: q, days: dy, opened: TODAY, log: [{ id: 'sl' + uid(), date: TODAY, k: 'open', n: 1 }], shop: null };
+    t16undo(`${nm}${__jo(nm, '을(를)')} 재고에 넣었어요 · ${fds(stEnd(x))}쯤 떨어져요`, 'st', () => { T16.st.items.push(x); }); go('stockd', { id: x.id }); },
+  stbuy: () => { const f = S.f, e = {}, x = stCur(); if (!x) return; const n = t16int(f.stbuy);
+    if (!Number.isFinite(n) || n < 1 || n > 20) e.stbuy = '1에서 20 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    t16undo(`${x.name} ${n}${x.unit} 더했어요 · ${fds(addD(x.opened, x.days * (1 + x.qty + n)))}쯤까지 써요`, 'st', () => { x.qty += n; x.shop = null; x.log.push({ id: 'sl' + uid(), date: TODAY, k: 'buy', n }); }); S.f.stbuy = '1'; render(); focusH1(); },
+  stedit: () => { const f = S.f, e = {}, x = stCur(); if (!x) return; const nm = String(f.stename || '').trim(), dy = t16int(f.stedays);
+    if (!nm) e.stename = '이름을 적어 주세요.'; else if (T16.st.items.some(y => y.id !== x.id && y.name === nm && y.pet === x.pet)) e.stename = '같은 이름의 용품이 이미 있어요.';
+    if (!Number.isFinite(dy) || dy < 1 || dy > 180) e.stedays = '1에서 180 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    t16undo('고친 내용을 저장했어요', 'st', () => { x.name = nm; x.days = dy; }); render(); focusH1(); },
+  pnsave: () => { const f = S.f, p = pet(), sc = f.pnsc || {}, items = pnItems(p), miss = items.filter(([k]) => sc[k] == null);
+    if (miss.length) { S.err = { pnsc: `${miss.map(m => m[1]).join(', ')} 점수를 골라 주세요.` }; render(); focusSel(`[data-a="pnsc"][data-v="${miss[0][0]}:0"]`); return; }
+    S.err = {}; const tot = items.reduce((a, [k]) => a + sc[k], 0), r = { id: 'pn' + uid(), pet: p.id, date: TODAY, t: nowHM(), sc: { ...sc }, tot, med: f.pnmed === '1' ? 1 : 0, note: String(f.pnnote || '').trim(), by: 'me', ref: f.pnref || null };
+    const sent = rtSend(`${p.name} 통증 점검 가족과 공유`);
+    t16undo(`${tot}점 저장했어요 · ${pnLv(tot)[1]}${sent ? '' : ' · 연결되면 가족에게 보낼게요'}`, 'pn', () => { T16.pn.recs.push(r); }); go('paind', { id: r.id }, { replace: true }); },
+  dynew: () => { const f = S.f, e = {}, nm = String(f.dyname || '').trim(), w = dyMem().some(m => m.id === f.dywho) ? f.dywho : 'me';
+    if (!nm) e.dyname = '할 일을 적어 주세요.'; else if (T16.dy.tasks.some(t => t.name === nm)) e.dyname = '같은 이름의 할 일이 이미 있어요.'; else if (T16.dy.tasks.length >= 8) e.dyname = '할 일은 8개까지 둘 수 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const t = { id: 'dy' + uid(), name: nm, ic: 'check', plan: [w, w, w, w, w, w, w] };
+    t16undo(`${nm}${__jo(nm, '을(를)')} 당번표에 더했어요 · 요일별 담당을 정해요`, 'dy', () => { T16.dy.tasks.push(t); }); go('dutyd', { id: t.id }); },
+  dyedit: () => { const f = S.f, e = {}, t = dyCur(); if (!t) return; const nm = String(f.dyename || '').trim(), ids = dyMem().map(m => m.id);
+    if (!nm) e.dyename = '할 일 이름을 적어 주세요.'; else if (T16.dy.tasks.some(y => y.id !== t.id && y.name === nm)) e.dyename = '같은 이름의 할 일이 이미 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const plan = [0, 1, 2, 3, 4, 5, 6].map(w => ids.includes(f['dyp' + w]) ? f['dyp' + w] : t.plan[w]), sent = rtSend(`${nm} 당번표 바꿈`);
+    t16undo(`${nm} 담당을 저장했어요${sent ? ' · 가족에게도 보여요' : ' · 연결되면 가족에게 보낼게요'}`, 'dy', () => { t.name = nm; t.plan = plan; }); render(); focusH1(); },
+  dyswap: () => { const f = S.f, e = {}, t = dyCur(); if (!t) return;
+    if (!f.dysd) e.dysd = '바꿀 날을 골라 주세요.'; else if (dyWho(t, f.dysd) !== 'me') e.dysd = '내 당번인 날만 부탁할 수 있어요.';
+    if (!f.dyto) e.dyto = '부탁할 사람을 골라 주세요.'; else if (!dyMem().some(m => m.id === f.dyto && m.id !== 'me')) e.dyto = '가족 중에서 골라 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const s = { id: 'sw' + uid(), task: t.id, date: f.dysd, from: 'me', to: f.dyto, st: 'ask', at: `오늘 ${nowHM()}` }, sent = rtSend(`${who(f.dyto)} 님께 당번 부탁`);
+    t16undo(`${who(f.dyto)} 님께 ${fd(f.dysd)} 부탁을 보냈어요${sent ? '' : ' · 연결되면 보낼게요'}`, 'dy', () => { T16.dy.swaps.push(s); }); S.f.dysd = ''; S.f.dyto = ''; render(); focusH1(); }
+});
+window.__t16 = { state: () => JSON.parse(JSON.stringify(T16)), keys: () => ({ ...T16K }), reset: () => { t16Reset(); render(); } };
+
+/* ===== 10종17차: 새 기능 3개 — 맡긴 곳 알림장 · 장난감 돌려 주기 · 청소·세척 주기 ===== */
+// 10종17차: 아이콘 추가
+Object.assign(ICON, {
+  sch: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9.6c2.8 1.4 5.6 1.2 8.4-.8s5.6-2.2 8.4-.8"/><path d="M3.6 14.4c2.8-1.4 5.6-1.2 8.4.8s5.6 2.2 8.4.8"/>',
+  wash: '<path d="M4.5 9h15l-1.6 11H6.1z"/><path d="M8 9a4 4 0 0 1 8 0"/><circle cx="8.5" cy="4" r="1.2"/><circle cx="14.5" cy="3.2" r="1.6"/>'
+});
+
+/* ---------- 10종17차: 저장 — 기능마다 키 따로(petcare-t17-*, 가구별 pkeys), 앱 초기화(petcare- 접두어 전부 삭제) 때 함께 지워짐 ---------- */
+const T17K = pkeys({ sy: 'petcare-t17-stay', ty: 'petcare-t17-toy', ws: 'petcare-t17-wash' });
+const T17DEF = { sy: () => syDef(), ty: () => tyDef(), ws: () => wsDef() };
+const T17 = {};
+function t17Reset() { Object.keys(T17K).forEach(k => { T17[k] = T17DEF[k](); }); }
+function t17save(k) { try { localStorage.setItem(T17K[k], JSON.stringify(T17[k])); } catch (e) {} }
+function t17undo(msg, k, fn) { const snap = JSON.stringify(T17[k]); fn(); t17save(k); toast(msg, () => { T17[k] = JSON.parse(snap); t17save(k); render(); toast('되돌렸어요'); }); }
+const t17pet = id => D.pets.find(y => y.id === id) || null;
+const t17int = v => { const s = String(v == null ? '' : v).trim(); return /^\d+$/.test(s) ? +s : NaN; };
+const t17focus = sel => { const el = [...document.querySelectorAll(sel)].find(vis); if (el) el.focus(); else focusH1(); };
+
+/* ---------- 10종17차: 새 기능 1 · 맡긴 곳 알림장 (유치원·호텔·입원 — 맡긴 날·데려온 날 · 이용권 남은 횟수 · 선생님 알림장 읽기 · 질문 보내기) ---------- */
+const SYK = { day: ['유치원', 'sch'], hotel: ['호텔', 'bag'], hosp: ['입원', 'hosp'] };
+const SYEAT = ['남겼어요', '반쯤 먹었어요', '다 먹었어요'], SYPOO = { ok: '좋아요', soft: '조금 묽어요', none: '안 했어요' }, SYMOOD = ['처져 있었어요', '보통이었어요', '신나 했어요'];
+function syDef() {
+  const P = (id, name, kind, phone, pass) => ({ id, name, kind, phone, pass });
+  const V = (id, place, pet, o, st, nights = 0, inAt = '', outAt = '') => ({ id, place, pet, date: ds(o), nights, st, inAt, outAt });
+  const N = (id, place, pet, o, by, eat, poo, mood, play, body, read, q = []) => ({ id, place, pet, date: ds(o), by, eat, poo, mood, play, body, read, q });
+  if (PER === 'jh') return { places: [P('jpl1', '느긋한 노견 데이케어', 'day', '02-000-7710', { left: 5, exp: ds(48) }), P('jpl2', '튼튼 동물병원 입원실', 'hosp', '02-000-3302', null)],
+    visits: [V('jsv1', 'jpl1', 'kong', -5, 'done', 0, '10:00', '16:00'), V('jsv2', 'jpl1', 'kong', -3, 'done', 0, '10:10', '16:00'), V('jsv3', 'jpl1', 'kong', 2, 'plan'), V('jsv4', 'jpl1', 'kong', 4, 'plan')],
+    notes: [N('jsn1', 'jpl1', 'kong', -5, '이수민 선생님', 1, 'ok', 1, '볕 드는 방석에서 낮잠 두 번', '계단 대신 경사로로 다녔어요. 물을 평소보다 조금 덜 마셨어요.', true),
+      N('jsn2', 'jpl1', 'kong', -3, '이수민 선생님', 1, 'soft', 2, '천천히 노즈워크 10분', '오후에 변이 조금 묽었어요. 심장약은 적어 주신 대로 12시에 먹였어요.', false, [{ id: 'jq1', t: '묽은 변은 오늘 처음인가요?', ans: '네, 처음이에요. 다음 등원 때도 살펴볼게요.', at: '어제 17:20' }])] };
+  if (PER === 'sa') return { places: [P('spl1', '고양이만 받는 호텔 냥이숲', 'hotel', '02-000-5521', null)],
+    visits: [V('ssv1', 'spl1', 'cheese', -20, 'done', 3, '11:00', '15:00'), V('ssv2', 'spl1', 'mocha', -20, 'done', 3, '11:00', '15:00'), V('ssv3', 'spl1', 'cheese', 9, 'plan', 2), V('ssv4', 'spl1', 'mocha', 9, 'plan', 2)],
+    notes: [N('ssn1', 'spl1', 'cheese', -19, '호텔 매니저', 1, 'ok', 1, '창가 해먹에서 바깥 구경', '첫날이라 숨숨집에 있다가 저녁에 나왔어요.', true),
+      N('ssn2', 'spl1', 'mocha', -19, '호텔 매니저', 0, 'none', 0, '놀이는 아직 싫어해요', '밥을 거의 안 먹었어요. 집에서 먹던 간식을 섞어 볼게요.', true),
+      N('ssn3', 'spl1', 'mocha', -18, '호텔 매니저', 2, 'ok', 1, '깃털 낚싯대 5분', '간식을 섞었더니 다 먹었어요.', true)] };
+  return { places: [P('pl1', '멍멍 유치원', 'day', '02-000-1234', { left: 3, exp: ds(40) }), P('pl2', '포근 펫호텔', 'hotel', '02-000-8890', null)],
+    visits: [V('sv1', 'pl1', 'bori', -6, 'done', 0, '08:40', '19:10'), V('sv2', 'pl1', 'bori', -5, 'done', 0, '08:35', '19:00'), V('sv3', 'pl1', 'bori', -2, 'done', 0, '08:50', '19:20'), V('sv4', 'pl1', 'bori', -1, 'done', 0, '08:40', '19:05'), V('sv5', 'pl1', 'bori', 0, 'in', 0, '08:40'), V('sv6', 'pl1', 'bori', 1, 'plan'), V('sv7', 'pl1', 'bori', 2, 'plan')],
+    notes: [N('syn1', 'pl1', 'bori', -6, '김하은 선생님', 2, 'ok', 2, '공 던지기·친구들과 달리기', '오늘도 씩씩했어요.', true),
+      N('syn2', 'pl1', 'bori', -5, '김하은 선생님', 1, 'ok', 1, '노즈워크 매트', '오후에 조금 피곤해 보여 일찍 쉬게 했어요.', true),
+      N('syn3', 'pl1', 'bori', -2, '김하은 선생님', 2, 'soft', 2, '친구 라떼와 터그 놀이', '간식을 친구 것까지 먹어서 변이 조금 묽었어요.', true),
+      N('syn4', 'pl1', 'bori', -1, '김하은 선생님', 2, 'ok', 2, '공 던지기 20분', '낮잠을 30분밖에 안 잤어요. 집에서 일찍 재워 주세요.', false)] };
+}
+const syPlace = id => T17.sy.places.find(x => x.id === id);
+const syPlaceN = id => (syPlace(id) || { name: '맡긴 곳' }).name;
+const syPetN = id => (t17pet(id) || { name: '반려동물' }).name;
+const syNotes = () => [...T17.sy.notes].sort((a, b) => b.date.localeCompare(a.date) || (a.read - b.read));
+const syUnread = () => T17.sy.notes.filter(n => !n.read);
+const syNow = () => T17.sy.visits.filter(v => v.st === 'in' || (v.date === TODAY && v.st !== 'cancel'));
+const syUp = () => T17.sy.visits.filter(v => v.date > TODAY && v.st === 'plan').sort((a, b) => a.date.localeCompare(b.date));
+const syNeed = pid => T17.sy.visits.filter(v => v.place === pid && (v.st === 'plan' || v.st === 'in') && v.date >= TODAY).length;
+const syPassLv = p => { if (!p.pass) return null; const free = p.pass.left - syNeed(p.id), ex = dd(p.pass.exp);
+  return p.pass.left <= 0 ? ['bad', '다 썼어요'] : ex < 0 ? ['bad', '기간이 끝났어요'] : free <= 0 ? ['warn', `${p.pass.left}회 · 예약에 다 써요`] : ex <= 14 ? ['warn', `${ex}일 뒤 끝나요`] : p.pass.left <= 3 ? ['warn', `${p.pass.left}회 남았어요`] : ['ok', `${p.pass.left}회 남았어요`]; };
+const syVisitT = v => `${fd(v.date)}${v.nights ? ` · ${v.nights}박` : ''}`;
+const syQlbl = q => `알림장 질문: ${q.t}`;
+const syQst = q => q.ans ? '답이 왔어요' : T1.rt.q.some(x => x.label === syQlbl(q)) ? '연결되면 보내요' : '보냈어요 · 답을 기다려요';
+const syNoteLv = n => { const w = []; if (n.eat === 0) w.push('밥을 남겼어요'); if (n.poo !== 'ok') w.push(`배변 ${SYPOO[n.poo]}`); if (n.mood === 0) w.push('기운이 없었어요'); return w; };
+function scrStay() {
+  const f = S.f, un = syUnread(), now = syNow(), up = syUp(), NL = syNotes().slice(0, 8), PL = T17.sy.places, kind = (syPlace(f.syplace) || {}).kind;
+  const noteRow = n => `<li><button class="row btnrow" data-a="go" data-v="stayd" data-p='${esc(JSON.stringify({ id: n.id }))}'><span class="ib ${n.read ? '' : 'warn'}">${ic('note', 's')}</span><span class="bd"><b>${esc(syPetN(n.pet))} · ${fd(n.date)}</b><small>${esc(syPlaceN(n.place))} · 밥 ${SYEAT[n.eat]} · ${SYMOOD[n.mood]}</small></span>${n.read ? '' : '<span class="badge warn">안 읽음</span>'}</button></li>`;
+  const nowRow = v => { const pl = syPlace(v.place) || { name: '맡긴 곳', kind: 'day' }, nm = syPetN(v.pet), got = T17.sy.notes.find(n => n.pet === v.pet && n.date === v.date && n.place === v.place);
+    return `<li class="row"><span class="ib ${v.st === 'in' ? 'ok' : ''}">${ic(SYK[pl.kind][1], 's')}</span><span class="bd"><b>${esc(nm)} · ${esc(pl.name)}</b><small>${v.st === 'plan' ? '오늘 맡기는 날이에요' : v.st === 'in' ? `${esc(v.inAt)}에 맡겼어요${v.nights ? ` · ${v.nights}박` : ''}` : `${esc(v.outAt)}에 데려왔어요 · ${got ? '알림장이 왔어요' : '알림장을 기다려요'}`}</small></span>
+      ${v.st === 'plan' ? `<button class="btn sm pri" data-a="syin" data-v="${v.id}">${ic('check', 's')}맡겼어요</button>` : v.st === 'in' ? `<button class="btn sm pri" data-a="syout" data-v="${v.id}">${ic('home', 's')}데려왔어요</button>` : got ? `<button class="btn sm" data-a="go" data-v="stayd" data-p='${esc(JSON.stringify({ id: got.id }))}'>알림장 보기</button>` : ''}</li>`; };
+  return `<h1 class="ttl" tabindex="-1">맡긴 곳 알림장<small>유치원·호텔·입원실에 맡긴 날을 챙기고 선생님이 보낸 하루 기록을 읽어요</small></h1>
+  ${un.length ? `<div class="t5res warn t8alert" role="status" style="margin:0 0 16px"><p><b>안 읽은 알림장 ${un.length}개</b></p><p class="mut">${un.map(n => `${esc(syPetN(n.pet))} ${fds(n.date)}`).join(', ')}</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="sy-t">${whd('sy-t', 'clock', `오늘 · ${fd(TODAY)}`)}
+      ${now.length ? `<ul class="list">${now.map(nowRow).join('')}</ul>` : `<p class="mut">오늘은 맡기는 날이 아니에요.</p>`}</section>
+    <section class="card" aria-labelledby="sy-n">${whd('sy-n', 'note', '알림장', `<span class="badge n">${T17.sy.notes.length}개</span>`)}
+      ${NL.length ? `<ul class="list">${NL.map(noteRow).join('')}</ul>` : empty('note', '아직 받은 알림장이 없어요', '맡긴 곳에서 하루 기록을 보내면 여기에 모여요.')}</section>
+    <section class="card" aria-labelledby="sy-u">${whd('sy-u', 'cal', '다가오는 맡기는 날', `<span class="badge n">${up.length}번</span>`)}
+      ${up.length ? `<ul class="list">${up.map(v => `<li class="row"><span class="ib">${ic(SYK[(syPlace(v.place) || { kind: 'day' }).kind][1], 's')}</span><span class="bd"><b>${syVisitT(v)}</b><small>${esc(syPetN(v.pet))} · ${esc(syPlaceN(v.place))}</small></span><button class="btn sm" data-a="sycancel" data-v="${v.id}" aria-label="${fds(v.date)} ${esc(syPetN(v.pet))} 맡기는 날 취소">${ic('x', 's')}취소</button></li>`).join('')}</ul>` : `<p class="mut">잡아 둔 날이 없어요. 오른쪽에서 맡기는 날을 잡아요.</p>`}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="sy-b">${whd('sy-b', 'plus', '맡기는 날 잡기')}
+      ${PL.length ? `<form data-form="synew" novalidate>
+        <div class="t6two"><div class="fld"><label for="f-syplace">맡길 곳</label><select id="f-syplace" data-f="syplace"${inv('syplace')}>${PL.map(p => `<option value="${p.id}"${f.syplace === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${fieldErr('syplace')}</div>
+        <div class="fld"><label for="f-sypet">누구</label><select id="f-sypet" data-f="sypet">${D.pets.map(q => `<option value="${q.id}"${f.sypet === q.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select></div></div>
+        <div class="t6two"><div class="fld"><label for="f-sydate">맡기는 날</label><input id="f-sydate" type="date" data-f="sydate" value="${esc(f.sydate || '')}" min="${TODAY}"${inv('sydate')}>${fieldErr('sydate')}</div>
+        <div class="fld"><label for="f-synights">몇 박 (유치원은 0)</label><input id="f-synights" inputmode="numeric" data-f="synights" value="${esc(f.synights != null ? f.synights : '0')}"${inv('synights')}>${fieldErr('synights')}</div></div>
+        <button class="btn pri wide" type="submit">${ic('cal', 's')}맡기는 날 잡기</button>${kind === 'day' ? '<p class="wd-hint" style="margin-top:8px">유치원은 데려온 날 이용권 1회를 써요</p>' : ''}</form>` : empty('sch', '먼저 맡길 곳을 더해요', '아래에서 유치원·호텔·병원을 적어요.')}</section>
+    <section class="card" aria-labelledby="sy-p">${whd('sy-p', 'sch', '맡길 곳', `<span class="badge n">${PL.length}곳</span>`)}
+      ${PL.length ? `<ul class="list">${PL.map(p => { const lv = syPassLv(p); return `<li class="row"><span class="ib ${lv && lv[0] !== 'ok' ? lv[0] : ''}">${ic(SYK[p.kind][1], 's')}</span><span class="bd"><b>${esc(p.name)}</b><small>${SYK[p.kind][0]}${p.phone ? ` · ${esc(p.phone)}` : ''}${p.pass ? ` · <span class="t17nw">이용권 ${fds(p.pass.exp)}까지</span>` : ''}</small></span>${lv ? `<span class="badge ${lv[0] === 'ok' ? 'n' : lv[0]}">${lv[1]}</span>` : ''}</li>
+        <li class="row t17acts">${p.pass ? `<button class="btn sm" data-a="sypass" data-v="${p.id}" aria-label="${esc(p.name)} 이용권 10회 충전">${ic('plus', 's')}10회 충전</button>` : ''}<button class="btn sm" data-a="sydelp" data-v="${p.id}" aria-label="${esc(p.name)} 삭제">${ic('trash', 's')}삭제</button></li>`; }).join('')}</ul>` : `<p class="mut">아직 적어 둔 곳이 없어요.</p>`}
+      <h3 class="t17sub" style="margin-top:18px">새로 더하기</h3>
+      <form data-form="syplacenew" novalidate>
+        <div class="fld"><label for="f-spname">이름</label><input id="f-spname" data-f="spname" maxlength="20" value="${esc(f.spname || '')}" placeholder="예: 동네 강아지 유치원"${inv('spname')}>${fieldErr('spname')}</div>
+        <div class="fld"><span class="lb" id="l-spkind">종류</span><div class="chips" role="group" aria-labelledby="l-spkind">${Object.entries(SYK).map(([k, v]) => `<button type="button" class="chip" data-a="spkind" data-v="${k}" aria-pressed="${(f.spkind || 'day') === k}">${v[0]}</button>`).join('')}</div></div>
+        ${(f.spkind || 'day') === 'day' ? `<div class="fld"><label for="f-sppass">이용권 횟수</label><input id="f-sppass" inputmode="numeric" data-f="sppass" value="${esc(f.sppass != null ? f.sppass : '')}"${inv('sppass')}>${fieldErr('sppass')}</div>` : ''}
+        <button class="btn wide" type="submit">${ic('plus', 's')}맡길 곳 더하기</button></form></section>
+  </div></div>`;
+}
+function scrStayd() {
+  const n = T17.sy.notes.find(y => y.id === S.prm.id), f = S.f;
+  if (!n) return `<h1 class="ttl" tabindex="-1">알림장</h1><section class="card">${empty('search', '이 알림장을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="stay">맡긴 곳 알림장으로</button>`)}</section>`;
+  const nm = syPetN(n.pet), w = syNoteLv(n), prev = T17.sy.notes.filter(y => y.pet === n.pet && y.id !== n.id && y.date <= n.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  return `<h1 class="ttl" tabindex="-1">${esc(nm)} 알림장<small>${fd(n.date)} · ${esc(syPlaceN(n.place))} · ${esc(n.by)}</small></h1>
+  <div class="t5res ${w.length ? 'warn' : 'ok'} t8alert" role="status" style="margin:0 0 16px"><p><b>${w.length ? '살펴볼 게 있어요' : '잘 지냈어요'}</b></p><p class="mut">${w.length ? esc(w.join(' · ')) : '밥·배변·기분 모두 괜찮았어요'}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="sd2-d">${whd('sd2-d', 'note', '오늘 하루')}
+      <div class="kv"><div><small>밥</small><b class="t17kv">${SYEAT[n.eat]}</b></div><div><small>배변</small><b class="t17kv">${SYPOO[n.poo]}</b></div><div><small>기분</small><b class="t17kv">${SYMOOD[n.mood]}</b></div></div>
+      ${n.play ? `<p style="margin-top:12px"><b>놀이</b> <span class="mut">· ${esc(n.play)}</span></p>` : ''}
+      <p class="t17note" style="margin-top:8px">${esc(n.body)}</p></section>
+    <section class="card" aria-labelledby="sd2-p">${whd('sd2-p', 'spark', '지난 알림장', `<span class="badge n">${prev.length}개</span>`)}
+      ${prev.length ? `<ul class="list">${prev.map(y => `<li><button class="row btnrow" data-a="go" data-v="stayd" data-p='${esc(JSON.stringify({ id: y.id }))}'><span class="ib ${syNoteLv(y).length ? 'warn' : ''}">${ic('note', 's')}</span><span class="bd"><b>${fd(y.date)}</b><small>밥 ${SYEAT[y.eat]} · 배변 ${SYPOO[y.poo]} · ${SYMOOD[y.mood]}</small></span></button></li>`).join('')}</ul>` : `<p class="mut">처음 받은 알림장이에요.</p>`}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="sd2-q">${whd('sd2-q', 'chat', '선생님께 묻기', `<span class="badge n">${n.q.length}개</span>`)}
+      ${n.q.length ? n.q.map(q => `<div class="t17q"><p><b>${esc(q.t)}</b></p><p class="mut">${esc(syQst(q))}${q.at ? ` · ${esc(q.at)}` : ''}</p>${q.ans ? `<p>${esc(q.ans)}</p>` : ''}</div>`).join('') : ''}
+      <form data-form="syq" novalidate style="margin-top:10px"><div class="fld"><label for="f-syq">물어볼 것</label><textarea id="f-syq" data-f="syq" maxlength="100" rows="2" placeholder="예: 내일은 간식을 안 주셔도 돼요"${inv('syq')}>${esc(f.syq || '')}</textarea>${fieldErr('syq')}</div>
+      <button class="btn pri wide" type="submit">${ic('chat', 's')}질문 보내기</button></form></section>
+    <section class="card" aria-labelledby="sd2-x">${whd('sd2-x', 'gear', '다음 할 일')}
+      <div class="btns" style="margin-top:0"><button class="btn" data-a="syunread" data-v="${n.id}">${ic('bell', 's')}안 읽음으로 두기</button><button class="btn" data-a="sydeln" data-v="${n.id}">${ic('trash', 's')}알림장 삭제</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종17차: 새 기능 2 · 장난감 돌려 주기 (묶음 A/B/C를 한 주씩 바꿔 꺼내기 · 반응 기록 → 좋아하는 순위 · 낡음 점검 → 버리기) ---------- */
+const TYK = { nose: ['노즈워크', 'search'], hunt: ['사냥·낚싯대', 'target'], tug: ['당기기', 'swap'], ball: ['공', 'ball'], chew: ['씹기', 'tooth'], plush: ['인형', 'heart'] };
+const TYSET = ['A', 'B', 'C'];
+const TYRE = [['시큰둥해요', 'warn'], ['조금 놀아요', 'n'], ['아주 좋아해요', 'ok']];
+const TYCOND = { ok: ['멀쩡해요', 'ok'], worn: ['조금 낡았어요', 'warn'], bad: ['망가졌어요', 'bad'] };
+const TYTIP = { nose: '간식을 조금씩 숨기고 처음엔 쉽게 찾게 해 줘요', hunt: '끝날 때 꼭 잡게 해 주고 간식으로 마무리해요', tug: '놓아 주는 연습과 함께 하고 이가 약하면 살살 당겨요', ball: '삼킬 수 없게 입보다 큰 것으로 골라요', chew: '작아져서 통째로 삼킬 크기가 되면 바꿔요', plush: '솔기가 터지거나 눈·삑삑이가 빠지면 바로 치워요' };
+function tyDef() {
+  const Y = (id, pet, name, kind, set, cond, since, res) => ({ id, pet, name, kind, set, cond, since: ds(since), log: res.map(([o, re, by], i) => ({ id: id + 'r' + i, date: ds(o), re, by: by || 'me' })) });
+  if (PER === 'jh') return { toys: [Y('jty1', 'kong', '냄새 맡는 담요', 'nose', 'A', 'ok', -200, [[-9, 2], [-2, 2]]), Y('jty2', 'kong', '말랑 오리 인형', 'plush', 'A', 'worn', -400, [[-4, 1]]), Y('jty3', 'kong', '간식 넣는 공', 'ball', 'B', 'ok', -120, [[-20, 1]]), Y('jty4', 'kong', '부드러운 당기기 끈', 'tug', 'B', 'ok', -90, [[-25, 0]])], cur: { kong: 'A' }, at: { kong: ds(-9) } };
+  if (PER === 'sa') return { toys: [Y('sty1', 'cheese', '깃털 낚싯대', 'hunt', 'A', 'worn', -150, [[-6, 2], [-3, 2], [-1, 2, 'mom']]), Y('sty2', 'cheese', '쥐돌이 인형', 'plush', 'A', 'ok', -60, [[-2, 1]]), Y('sty3', 'cheese', '바스락 터널', 'hunt', 'B', 'ok', -100, [[-15, 1]]), Y('sty4', 'mocha', '캣닢 쿠션', 'plush', 'B', 'ok', -40, [[-10, 2], [-5, 1]]), Y('sty5', 'mocha', '공 굴리는 트랙', 'ball', 'A', 'ok', -90, [[-20, 0]]), Y('sty6', 'mocha', '간식 퍼즐', 'nose', 'C', 'ok', -30, [])], cur: { cheese: 'A', mocha: 'B' }, at: { cheese: ds(-4), mocha: ds(-11) } };
+  return { toys: [Y('ty1', 'bori', '노즈워크 매트', 'nose', 'A', 'ok', -300, [[-7, 2], [-3, 2], [-1, 1, 'mom']]), Y('ty2', 'bori', '삑삑이 공', 'ball', 'A', 'bad', -200, [[-6, 2], [-2, 1]]), Y('ty3', 'bori', '밧줄 당기기', 'tug', 'A', 'ok', -150, [[-4, 1, 'bro']]), Y('ty4', 'bori', '오리 인형', 'plush', 'B', 'ok', -250, [[-15, 1]]), Y('ty5', 'bori', '간식 퍼즐', 'nose', 'B', 'ok', -100, [[-16, 2]]), Y('ty6', 'bori', '나무 개껌', 'chew', 'C', 'worn', -80, [[-25, 1]]),
+    Y('ty7', 'dubu', '깃털 낚싯대', 'hunt', 'A', 'worn', -120, [[-3, 2], [-1, 2]]), Y('ty8', 'dubu', '캣닢 쥐', 'plush', 'A', 'ok', -60, [[-2, 0]]), Y('ty9', 'dubu', '공 굴리는 트랙', 'ball', 'B', 'ok', -200, [[-12, 1]])], cur: { bori: 'A', dubu: 'A' }, at: { bori: ds(-8), dubu: ds(-3) } };
+}
+const tyOf = p => T17.ty.toys.filter(t => t.pet === p.id);
+const tyCur = p => T17.ty.cur[p.id] || 'A';
+const tyAge = p => T17.ty.at[p.id] ? -dd(T17.ty.at[p.id]) : null;
+const tySets = p => TYSET.filter(s => tyOf(p).some(t => t.set === s));
+const tyNext = p => { const ss = tySets(p), c = tyCur(p); if (!ss.length || (ss.length === 1 && ss[0] === c)) return null; return ss[(ss.indexOf(c) + 1) % ss.length]; };
+const tyScore = t => { const L = [...t.log].sort((a, b) => a.date.localeCompare(b.date)).slice(-5); return L.length ? L.reduce((a, b) => a + b.re, 0) / L.length : null; };
+const tyLast = t => t.log.length ? t.log.reduce((a, b) => (a.date >= b.date ? a : b)) : null;
+const tyBad = p => tyOf(p).filter(t => t.cond !== 'ok');
+const tyDue = p => { const a = tyAge(p); return !!tyNext(p) && (a == null || a >= 7); };
+const tyRow = t => { const l = tyLast(t), c = TYCOND[t.cond]; return `<li><button class="row btnrow" data-a="go" data-v="toyd" data-p='${esc(JSON.stringify({ id: t.id }))}'><span class="ib ${t.cond === 'ok' ? '' : c[1]}">${ic(TYK[t.kind][1], 's')}</span><span class="bd"><b>${esc(t.name)}</b><small>${TYK[t.kind][0]} · ${l ? `${fds(l.date)} ${TYRE[l.re][0]}` : '반응 기록 없음'}</small></span>${t.cond === 'ok' ? '' : `<span class="badge ${c[1]}">${c[0]}</span>`}</button></li>`; };
+function scrToy() {
+  const p = pet(), f = S.f, L = tyOf(p), cur = tyCur(p), a = tyAge(p), nx = tyNext(p), bad = tyBad(p), curL = L.filter(t => t.set === cur);
+  const rank = L.map(t => [t, tyScore(t)]).filter(x => x[1] != null).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  return `<h1 class="ttl" tabindex="-1">장난감 돌려 주기<small>${esc(p.name)} 장난감을 묶음으로 나눠 한 주씩 바꿔 꺼내면 오래 새롭게 놀아요</small></h1>
+  ${tyDue(p) ? `<div class="t5res warn t8alert" role="status" style="margin:0 0 16px"><p><b>${a == null ? '꺼낸 날을 아직 몰라요' : `${cur} 묶음을 꺼내 둔 지 ${a}일 됐어요`}</b></p><p class="mut">${nx} 묶음으로 바꾸면 익숙한 장난감도 다시 새로워져요</p><div class="btns"><button class="btn pri" data-a="tyswap" data-v="${nx}">${ic('swap', 's')}${nx} 묶음 꺼내기</button></div></div>` : ''}
+  ${bad.length ? `<div class="t5res ${bad.some(t => t.cond === 'bad') ? 'bad' : 'warn'} t8alert" role="status" style="margin:0 0 16px"><p><b>살펴볼 장난감 ${bad.length}개</b></p><p class="mut">${bad.map(t => `${esc(t.name)}(${TYCOND[t.cond][0]})`).join(', ')} · 삼키거나 다칠 수 있어요</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="ty-c">${whd('ty-c', 'ball', `지금 꺼내 둔 묶음 · ${cur}`, a != null ? `<span class="badge n">${a}일째</span>` : '')}
+      ${curL.length ? `<ul class="list">${curL.map(tyRow).join('')}</ul><p class="wd-hint" style="margin-top:10px">놀고 나서 장난감을 눌러 반응을 남겨요</p>` : empty('ball', `${cur} 묶음엔 장난감이 없어요`, L.length ? '넣어 둔 묶음을 꺼내거나 장난감을 더해요.' : '오른쪽에서 장난감을 더하면 묶음이 생겨요.', L.length ? '' : `<button class="btn pri" data-a="tyfocus">${ic('plus', 's')}장난감 더하기</button>`)}</section>
+    <section class="card" aria-labelledby="ty-s">${whd('ty-s', 'box', '넣어 둔 묶음')}
+      ${TYSET.filter(s => s !== cur && L.some(t => t.set === s)).map(s => `<h3 class="t17sub">${s} 묶음 <span class="badge n">${L.filter(t => t.set === s).length}개</span><span class="sp"></span><button class="btn sm" data-a="tyswap" data-v="${s}">${ic('swap', 's')}지금 꺼내기</button></h3><ul class="list">${L.filter(t => t.set === s).map(tyRow).join('')}</ul>`).join('') || `<p class="mut">넣어 둔 묶음이 없어요. 장난감을 B·C 묶음에 나눠 두면 돌려 줄 수 있어요.</p>`}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="ty-r">${whd('ty-r', 'star', '좋아하는 장난감')}
+      ${rank.length ? rank.map(([t, sc], i) => `<div style="margin-bottom:12px"><div class="tl"><b>${i + 1}. ${esc(t.name)}</b><span class="sp"></span><span class="mut">${TYRE[Math.round(sc)][0]}</span></div><div class="bar" style="margin-top:6px" role="img" aria-label="${esc(t.name)} 반응 ${Math.round(sc / 2 * 100)}점"><i style="width:${Math.max(6, Math.round(sc / 2 * 100))}%"></i></div></div>`).join('') : `<p class="mut">놀고 나서 반응을 남기면 순위가 생겨요.</p>`}
+      <p class="wd-hint">${isCat(p) ? '고양이는 사냥 놀이를 하루 두세 번 짧게 하면 좋아요' : '노즈워크는 혼자 있는 시간에 주면 좋아요'}</p></section>
+    <section class="card" aria-labelledby="ty-n">${whd('ty-n', 'plus', '장난감 더하기')}
+      <form data-form="tynew" novalidate>
+        <div class="fld"><label for="f-tyname">이름</label><input id="f-tyname" data-f="tyname" maxlength="20" value="${esc(f.tyname || '')}" placeholder="${isCat(p) ? '예: 깃털 낚싯대' : '예: 노즈워크 매트'}"${inv('tyname')}>${fieldErr('tyname')}</div>
+        <div class="fld"><span class="lb" id="l-tykind">종류</span><div class="chips" role="group" aria-labelledby="l-tykind">${Object.entries(TYK).map(([k, v]) => `<button type="button" class="chip" data-a="tykind" data-v="${k}" aria-pressed="${f.tykind === k}">${v[0]}</button>`).join('')}</div></div>
+        <div class="fld"><span class="lb" id="l-tyset">넣을 묶음</span><div class="seg" role="group" aria-labelledby="l-tyset">${TYSET.map(s => `<button type="button" data-a="tyset" data-v="${s}" aria-pressed="${(f.tyset || cur) === s}">${s} 묶음</button>`).join('')}</div></div>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}${esc(p.name)} 장난감에 넣기</button></form></section>
+  </div></div>`;
+}
+function scrToyd() {
+  const t = T17.ty.toys.find(y => y.id === S.prm.id);
+  if (!t) return `<h1 class="ttl" tabindex="-1">장난감</h1><section class="card">${empty('search', '이 장난감을 찾을 수 없어요', '버렸거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="toy">장난감 돌려 주기로</button>`)}</section>`;
+  const p = t17pet(t.pet) || pet(), c = TYCOND[t.cond], sc = tyScore(t), td = t.log.find(l => l.date === TODAY), logs = [...t.log].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8), out = t.set === tyCur(p);
+  return `<h1 class="ttl" tabindex="-1">${esc(t.name)}<small>${TYK[t.kind][0]} · ${esc(p.name)} · ${t.set} 묶음${out ? ' (꺼내 둠)' : ''} · ${fd(t.since)}부터</small></h1>
+  ${t.cond !== 'ok' ? `<div class="t5res ${c[1]} t8alert" role="status" style="margin:0 0 16px"><p><b>${c[0]}</b></p><p class="mut">${t.cond === 'bad' ? '삼키거나 다칠 수 있어요 · 버리고 새것으로 바꿔요' : '놀 때 곁에서 지켜보고 더 낡으면 버려요'}</p>${t.cond === 'bad' ? `<div class="btns"><button class="btn pri" data-a="tydel" data-v="${t.id}">${ic('trash', 's')}버리기</button></div>` : ''}</div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="tyd-r">${whd('tyd-r', 'ball', '오늘 놀아 본 반응', td ? '<span class="badge ok">남겼어요</span>' : '')}
+      <div class="seg" role="group" aria-labelledby="tyd-r">${TYRE.map(([n2], i) => `<button type="button" data-a="tyre" data-v="${i}" aria-pressed="${!!td && td.re === i}">${n2}</button>`).join('')}</div>
+      <p class="mut" style="margin-top:10px">${td ? `오늘 ${TYRE[td.re][0]}로 남겼어요 · 다시 누르면 바뀌어요` : '놀고 나서 하나를 눌러요'}</p></section>
+    <section class="card" aria-labelledby="tyd-c">${whd('tyd-c', 'shield', '상태 점검')}
+      <div class="seg" role="group" aria-labelledby="tyd-c">${Object.entries(TYCOND).map(([k, v]) => `<button type="button" data-a="tycond" data-v="${k}" aria-pressed="${t.cond === k}">${v[0]}</button>`).join('')}</div>
+      <p class="wd-hint" style="margin-top:10px">${TYTIP[t.kind]}</p></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="tyd-s">${whd('tyd-s', 'box', '묶음 옮기기')}
+      <div class="seg" role="group" aria-labelledby="tyd-s">${TYSET.map(s => `<button type="button" data-a="tymove" data-v="${s}" aria-pressed="${t.set === s}">${s} 묶음</button>`).join('')}</div>
+      <p class="mut" style="margin-top:10px">지금 꺼내 둔 묶음은 ${tyCur(p)} 묶음이에요</p></section>
+    <section class="card" aria-labelledby="tyd-h">${whd('tyd-h', 'note', '반응 기록', `<span class="badge n">${t.log.length}번</span>`)}
+      ${sc != null ? `<p style="margin-bottom:8px"><b>최근 평균 · ${TYRE[Math.round(sc)][0]}</b></p>` : ''}
+      ${logs.length ? `<ul class="list">${logs.map(l => `<li class="row"><span class="ib ${TYRE[l.re][1] === 'n' ? '' : TYRE[l.re][1]}">${ic('ball', 's')}</span><span class="bd"><b>${fd(l.date)}</b><small>${TYRE[l.re][0]} · ${esc(who(l.by))}</small></span></li>`).join('')}</ul>` : empty('note', '아직 반응 기록이 없어요', '놀고 나서 왼쪽에서 반응을 남겨요.')}
+      <div class="btns"><button class="btn" data-a="tydel" data-v="${t.id}">${ic('trash', 's')}버리기</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종17차: 새 기능 3 · 청소·세척 주기 (밥그릇·급수기 필터·화장실 전체 갈이·방석 빨래 — 주기마다 다음 날짜 · 했어요 · 미루기 · 누가 했나) ---------- */
+const WSIC = { bowl: '밥그릇', drop: '물·필터', box: '화장실', bag: '빨래', ball: '장난감', wash: '닦기', paw: '털' };
+const WSCYC = [1, 3, 7, 14, 30, 90];
+function wsDef() {
+  const J = (id, name, icn, cyc, logs) => ({ id, name, ic: icn, cyc, snooze: null, log: logs.map(([o, by], i) => ({ id: id + 'h' + i, date: ds(o), by })) });
+  if (PER === 'jh') return { jobs: [J('jws1', '기저귀 방석 커버 빨래', 'bag', 3, [[-6, 'me'], [-3, 'me']]), J('jws2', '물그릇 씻기', 'bowl', 1, [[-1, 'me']]), J('jws3', '눈물 자국 수건 삶기', 'wash', 7, [[-4, 'mom']]), J('jws4', '이동장·차 시트 닦기', 'wash', 30, [[-12, 'me']])] };
+  if (PER === 'sa') return { jobs: [J('sws1', '화장실 모래 전체 갈이', 'box', 14, [[-29, 'me'], [-15, 'mom']]), J('sws2', '급수기 필터 갈기', 'drop', 30, [[-10, 'me']]), J('sws3', '캣타워 털 청소', 'paw', 7, [[-7, 'mom']]), J('sws4', '스크래처 바꾸기', 'box', 90, [[-80, 'me']]), J('sws5', '밥그릇 씻기', 'bowl', 1, [[-1, 'mom'], [0, 'me']])] };
+  return { jobs: [J('ws1', '밥그릇·물그릇 씻기', 'bowl', 1, [[-3, 'bro'], [-2, 'me'], [-1, 'mom']]), J('ws2', '급수기 필터 갈기', 'drop', 30, [[-34, 'me']]), J('ws3', '두부 화장실 모래 전체 갈이', 'box', 21, [[-40, 'mom'], [-19, 'bro']]), J('ws4', '방석·담요 빨래', 'bag', 14, [[-9, 'me']]), J('ws5', '장난감 세척', 'ball', 14, [[-16, 'me']]), J('ws6', '이동장 닦기', 'wash', 30, [])] };
+}
+const wsLast = j => j.log.length ? j.log.reduce((a, b) => (a.date >= b.date ? a : b)) : null;
+const wsNext = j => { const l = wsLast(j), n = l ? addD(l.date, j.cyc) : TODAY; return j.snooze && j.snooze > n ? j.snooze : n; };
+const wsLeft = j => dd(wsNext(j));
+const wsLv = j => { const l = wsLeft(j); return l < 0 ? ['bad', `${-l}일 지났어요`] : l === 0 ? ['warn', '오늘 할 차례예요'] : ['n', `${l}일 남았어요`]; };
+const wsSorted = () => [...T17.ws.jobs].sort((a, b) => wsLeft(a) - wsLeft(b));
+const wsDue = () => wsSorted().filter(j => wsLeft(j) <= 0);
+const wsLastT = j => { const l = wsLast(j); return l ? `마지막 ${fds(l.date)} ${who(l.by)}` : '아직 한 적 없어요'; };
+const wsJob = id => T17.ws.jobs.find(j => j.id === id);
+function scrWash() {
+  const f = S.f, due = wsDue(), L = wsSorted(), mem = D.family.filter(m => !m.pending), mo = TODAY.slice(0, 7);
+  const cnt = id => T17.ws.jobs.reduce((a, j) => a + j.log.filter(l => l.by === id && l.date.slice(0, 7) === mo).length, 0), mx = Math.max(1, ...mem.map(m => cnt(m.id)));
+  const row = j => { const lv = wsLv(j); return `<li><button class="row btnrow" data-a="go" data-v="washd" data-p='${esc(JSON.stringify({ id: j.id }))}'><span class="ib ${lv[0] === 'n' ? '' : lv[0]}">${ic(j.ic, 's')}</span><span class="bd"><b>${esc(j.name)}</b><small>${j.cyc}일마다 · ${esc(wsLastT(j))}</small></span><span class="badge ${lv[0]}">${lv[1]}</span></button></li>`; };
+  return `<h1 class="ttl" tabindex="-1">청소·세척 주기<small>밥그릇·급수기 필터·화장실 전체 갈이·방석 빨래처럼 주기마다 하는 일을 놓치지 않게 챙겨요</small></h1>
+  ${due.length ? `<div class="t5res ${due.some(j => wsLeft(j) < 0) ? 'bad' : 'warn'} t8alert" role="status" style="margin:0 0 16px"><p><b>오늘 할 것 ${due.length}개</b></p><p class="mut">${due.map(j => esc(j.name)).join(', ')}</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="ws-t">${whd('ws-t', 'check', '오늘 할 것', `<span class="badge n">${due.length}개</span>`)}
+      ${due.length ? `<ul class="list">${due.map(j => { const lv = wsLv(j); return `<li class="row"><span class="ib ${lv[0]}">${ic(j.ic, 's')}</span><span class="bd"><b>${esc(j.name)}</b><small>${lv[1]} · ${esc(wsLastT(j))}</small></span><button class="btn sm pri" data-a="wsdone" data-v="${j.id}" aria-label="${esc(j.name)} 했어요">${ic('check', 's')}했어요</button></li>`; }).join('')}</ul>` : empty('check', '오늘 할 청소는 없어요', '다음 차례가 오면 여기와 알림으로 알려 드려요.')}</section>
+    <section class="card" aria-labelledby="ws-a">${whd('ws-a', 'wash', '모든 주기', `<span class="badge n">${L.length}개</span>`)}
+      ${L.length ? `<ul class="list">${L.map(row).join('')}</ul>` : empty('wash', '적어 둔 주기가 없어요', '급수기 필터처럼 잊기 쉬운 것부터 더해요.', `<button class="btn pri" data-a="wsfocus">${ic('plus', 's')}주기 더하기</button>`)}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="ws-m">${whd('ws-m', 'users', '이번 달 누가 했나')}
+      ${mem.map(m => `<div style="margin-bottom:12px"><div class="tl"><b>${esc(m.name)}</b><span class="sp"></span><span class="mut num">${cnt(m.id)}번</span></div><div class="bar" style="margin-top:6px" role="img" aria-label="${esc(m.name)} ${cnt(m.id)}번"><i style="width:${Math.round(cnt(m.id) / mx * 100)}%;background:${m.color}"></i></div></div>`).join('')}</section>
+    <section class="card" aria-labelledby="ws-n">${whd('ws-n', 'plus', '주기 더하기')}
+      <form data-form="wsnew" novalidate>
+        <div class="fld"><label for="f-wsname">할 일</label><input id="f-wsname" data-f="wsname" maxlength="20" value="${esc(f.wsname || '')}" placeholder="예: 급수기 필터 갈기"${inv('wsname')}>${fieldErr('wsname')}</div>
+        <div class="fld"><span class="lb" id="l-wsic">종류</span><div class="chips" role="group" aria-labelledby="l-wsic">${Object.entries(WSIC).map(([k, v]) => `<button type="button" class="chip" data-a="wsic" data-v="${k}" aria-pressed="${(f.wsic || 'bowl') === k}">${v}</button>`).join('')}</div></div>
+        <div class="fld"><label for="f-wscyc">며칠마다</label><input id="f-wscyc" inputmode="numeric" data-f="wscyc" value="${esc(f.wscyc != null ? f.wscyc : '')}"${inv('wscyc')}>${fieldErr('wscyc')}
+          <div class="chips" role="group" aria-label="자주 쓰는 주기" style="margin-top:8px">${WSCYC.map(n => `<button type="button" class="chip" data-a="wscycp" data-v="${n}" aria-pressed="${String(f.wscyc) === String(n)}">${n}일</button>`).join('')}</div></div>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}주기에 넣기</button></form></section>
+  </div></div>`;
+}
+function scrWashd() {
+  const j = wsJob(S.prm.id), f = S.f;
+  if (!j) return `<h1 class="ttl" tabindex="-1">청소 주기</h1><section class="card">${empty('search', '이 주기를 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="wash">청소·세척 주기로</button>`)}</section>`;
+  const lv = wsLv(j), mem = D.family.filter(m => !m.pending), logs = [...j.log].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8), today = j.log.some(l => l.date === TODAY);
+  return `<h1 class="ttl" tabindex="-1">${esc(j.name)}<small>${j.cyc}일마다 · 다음 차례 ${fd(wsNext(j))}</small></h1>
+  <div class="t5res ${lv[0] === 'n' ? 'ok' : lv[0]} t8alert" role="status" style="margin:0 0 16px"><p><b>${lv[1]}</b></p><p class="mut">${esc(wsLastT(j))}${j.snooze && j.snooze === wsNext(j) ? ` · ${fds(j.snooze)}로 미뤄 뒀어요` : ''}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="wd-l">${whd('wd-l', 'check', '했어요 남기기', today ? '<span class="badge ok">오늘 했어요</span>' : '')}
+      <form data-form="wslog" novalidate>
+        <div class="fld"><span class="lb" id="l-wswhen">언제</span><div class="seg" role="group" aria-labelledby="l-wswhen">${[['0', '오늘'], ['1', '어제']].map(([v, t]) => `<button type="button" data-a="wswhen" data-v="${v}" aria-pressed="${String(f.wswhen || '0') === v}">${t}</button>`).join('')}</div></div>
+        <div class="fld"><label for="f-wsby">누가</label><select id="f-wsby" data-f="wsby">${mem.map(m => `<option value="${m.id}"${(f.wsby || 'me') === m.id ? ' selected' : ''}>${esc(m.name)}${m.id === 'me' ? ' (나)' : ''}</option>`).join('')}</select></div>
+        ${fieldErr('wslog')}
+        <button class="btn pri wide" type="submit">${ic('check', 's')}했어요</button></form></section>
+    <section class="card" aria-labelledby="wd-s">${whd('wd-s', 'clock', '미루기')}
+      <div class="btns" style="margin-top:0">${[1, 3, 7].map(n => `<button class="btn" data-a="wssnooze" data-v="${n}">${n}일 미루기</button>`).join('')}</div>
+      <p class="mut" style="margin-top:10px">미뤄도 주기는 그대로예요. 하고 나면 그날부터 다시 셈해요.</p></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="wd-e">${whd('wd-e', 'edit', '주기 바꾸기')}
+      <form data-form="wsedit" novalidate><div class="t6two"><div class="fld"><label for="f-wsename">할 일</label><input id="f-wsename" data-f="wsename" maxlength="20" value="${esc(f.wsename != null ? f.wsename : '')}"${inv('wsename')}>${fieldErr('wsename')}</div>
+      <div class="fld"><label for="f-wsecyc">며칠마다</label><input id="f-wsecyc" inputmode="numeric" data-f="wsecyc" value="${esc(f.wsecyc != null ? f.wsecyc : '')}"${inv('wsecyc')}>${fieldErr('wsecyc')}</div></div>
+      <button class="btn wide" type="submit">${ic('edit', 's')}고친 내용 저장</button></form></section>
+    <section class="card" aria-labelledby="wd-h">${whd('wd-h', 'note', '기록', `<span class="badge n">${j.log.length}번</span>`)}
+      ${logs.length ? `<ul class="list">${logs.map(l => `<li class="row"><span class="ib">${ic(j.ic, 's')}</span><span class="bd"><b>${fd(l.date)}</b><small>${esc(who(l.by))} 님이 했어요</small></span><button class="icbtn" data-a="wslogdel" data-v="${l.id}" aria-label="${fds(l.date)} 기록 삭제">${ic('trash', 's')}</button></li>`).join('')}</ul>` : empty('note', '아직 기록이 없어요', '하고 나서 왼쪽에서 했어요를 눌러요.')}
+      <div class="btns"><button class="btn" data-a="wsdel" data-v="${j.id}">${ic('trash', 's')}주기 삭제</button></div></section>
+  </div></div>`;
+}
+
+// 10종17차: 저장 불러오기(상수 정의 뒤에)
+Object.keys(T17K).forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(T17K[k])); } catch (e) {} T17[k] = v && typeof v === 'object' ? v : T17DEF[k](); });
+
+/* ---------- 10종17차: 홈 위젯 3개 · 화면 · 메뉴 묶음 · 이어서 하기 · 알림 분류 ---------- */
+NCAT.stay = ['맡긴 곳', 'sch'];
+W_DEF.push(['stay', '맡긴 곳 알림장', 'sch'], ['toy', '장난감 돌려 주기', 'ball'], ['wash', '청소·세척 주기', 'wash']);
+W.stay = () => { const un = syUnread(), now = syNow().filter(v => v.st !== 'done'), up = syUp()[0];
+  return `<section class="card" aria-labelledby="w-sy">${whd('w-sy', 'sch', '맡긴 곳 알림장', moreBtn(un.length === 1 ? 'stayd' : 'stay', '열기', un.length === 1 ? { id: un[0].id } : undefined))}
+    ${un.length ? `<p><b>안 읽은 알림장 ${un.length}개</b> <span class="mut">· ${un.map(n => esc(syPetN(n.pet))).join(', ')}</span></p>` : `<p class="mut">새 알림장이 없어요</p>`}
+    <p class="mut">${now.length ? `${now.map(v => `${esc(syPetN(v.pet))} ${v.st === 'in' ? '맡겨 둠' : '오늘 맡기는 날'}`).join(', ')}` : up ? `다음 ${fds(up.date)} ${esc(syPetN(up.pet))} · ${esc(syPlaceN(up.place))}` : '잡아 둔 날이 없어요'}</p></section>`; };
+W.toy = p => { const L = tyOf(p), a = tyAge(p), nx = tyNext(p), bad = tyBad(p);
+  return `<section class="card" aria-labelledby="w-ty">${whd('w-ty', 'ball', '장난감 돌려 주기', moreBtn('toy', '열기', { pet: p.id }))}
+    ${L.length ? `<p><b>${tyCur(p)} 묶음 꺼내 둠${a != null ? ` · ${a}일째` : ''}</b>${tyDue(p) ? ` <span class="mut">· ${nx} 묶음으로 바꿀 때예요</span>` : ''}</p><p class="mut">${bad.length ? `살펴볼 장난감 ${bad.length}개` : '낡은 장난감은 없어요'}</p>` : `<p class="mut">${esc(p.name)} 장난감 기록이 없어요</p><p class="mut">묶음으로 나눠 한 주씩 바꿔 꺼내요</p>`}</section>`; };
+W.wash = () => { const due = wsDue(), nx = wsSorted().find(j => wsLeft(j) > 0);
+  return `<section class="card" aria-labelledby="w-ws">${whd('w-ws', 'wash', '청소·세척 주기', moreBtn(due.length === 1 ? 'washd' : 'wash', '열기', due.length === 1 ? { id: due[0].id } : undefined))}
+    ${due.length ? `<p><b>오늘 할 것 ${due.length}개</b> <span class="mut">· ${esc(due[0].name)}${due.length > 1 ? ` 외 ${due.length - 1}개` : ''}</span></p>` : `<p class="mut">오늘 할 청소는 없어요</p>`}<p class="mut">${nx ? `다음 ${esc(nx.name)} · ${fds(wsNext(nx))}` : T17.ws.jobs.length ? '모두 오늘 차례예요' : '적어 둔 주기가 없어요'}</p></section>`; };
+Object.assign(SCR, { stay: scrStay, stayd: scrStayd, toy: scrToy, toyd: scrToyd, wash: scrWash, washd: scrWashd });
+Object.assign(TITLE, { stay: '맡긴 곳 알림장', stayd: '알림장', toy: '장난감 돌려 주기', toyd: '장난감', wash: '청소·세척 주기', washd: '청소 주기' });
+MORE.splice(MORE.length - 1, 0, ['stay', '맡긴 곳 알림장', 'sch'], ['toy', '장난감 돌려 주기', 'ball'], ['wash', '청소·세척 주기', 'wash']);
+NAVG[1][3].push('toy', 'wash'); NAVG[2][3].push('stay');
+D.home.order.push(...W_DEF.map(w => w[0]).filter(id => !D.home.order.includes(id)));
+REC_ON.push('stay', 'stayd', 'toy', 'toyd', 'wash', 'washd');
+Object.assign(SICON, { stay: 'sch', stayd: 'sch', toy: 'ball', toyd: 'ball', wash: 'wash', washd: 'wash' });
+const recLabelT16 = recLabel;
+recLabel = function (r) {
+  if (r.scr === 'stayd') { const x = T17.sy.notes.find(y => y.id === r.prm.id); return x ? `${syPetN(x.pet)} ${fds(x.date)} 알림장` : null; }
+  if (r.scr === 'toyd') { const x = T17.ty.toys.find(y => y.id === r.prm.id); return x ? `${x.name} 장난감` : null; }
+  if (r.scr === 'washd') { const x = wsJob(r.prm.id); return x ? `${x.name} 주기` : null; }
+  return recLabelT16(r);
+};
+Object.assign(T1INIT, {
+  stay: () => ({ syplace: (T17.sy.places[0] || {}).id || '', sypet: pet().id, sydate: ds(1), synights: '0', spname: '', spkind: 'day', sppass: '10' }),
+  stayd: () => { const n = T17.sy.notes.find(y => y.id === S.prm.id); if (n && !n.read) { n.read = true; t17save('sy'); } return { syq: '' }; },
+  toy: () => ({ tyname: '', tykind: isCat() ? 'hunt' : 'nose', tyset: tyCur(pet()) }),
+  toyd: () => ({}),
+  wash: () => ({ wsname: '', wsic: 'bowl', wscyc: '7' }),
+  washd: () => { const j = wsJob(S.prm.id); return { wswhen: '0', wsby: 'me', wsename: j ? j.name : '', wsecyc: j ? String(j.cyc) : '' }; }
+});
+// 10종17차: ⌘K 항목 추가
+const cmdItemsT16 = cmdItems;
+cmdItems = function () {
+  const q = S.q.replace(/\s/g, '').toLowerCase();
+  const mine = [
+    { t: '맡긴 곳 알림장', k: '알림장 유치원 데이케어 호텔 입원 맡긴 맡기기 이용권 선생님 등원 하원', i: 'sch', g: '화면', run: () => go('stay') },
+    { t: '장난감 돌려 주기', k: '장난감 묶음 놀이 노즈워크 낚싯대 공 인형 낡음 지루', i: 'ball', g: '화면', run: () => go('toy') },
+    { t: '청소·세척 주기', k: '청소 세척 필터 급수기 빨래 방석 밥그릇 물그릇 화장실 전체 갈이 위생', i: 'wash', g: '화면', run: () => go('wash') },
+    { t: '안 읽은 알림장 보기', k: '알림장 안 읽음 유치원 호텔 선생님', i: 'note', g: '바로 실행', run: () => { const u = syUnread()[0]; if (u) go('stayd', { id: u.id }); else { go('stay'); toast('안 읽은 알림장이 없어요'); } } },
+    { t: '장난감 묶음 바꾸기', k: '장난감 묶음 바꾸기 돌려 주기 꺼내기', i: 'swap', g: '바로 실행', run: () => { go('toy'); focusSel('[data-a="tyswap"]'); } },
+    { t: '오늘 할 청소 보기', k: '청소 오늘 할 것 세척 했어요', i: 'wash', g: '바로 실행', run: () => { go('wash'); focusSel('[data-a="wsdone"]'); } }];
+  return [...cmdItemsT16(), ...mine.filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q))];
+};
+// 10종17차: 펫 도우미 — 알림장·장난감·청소 질문에 답하기
+const aiAnswerT16 = aiAnswer;
+aiAnswer = function (q0) {
+  const q = q0.replace(/\s/g, ''), p = pet(), has = re => re.test(q);
+  const R = (a, acts = []) => ({ a: a + (T1.rt.net === 'off' ? ' (오프라인이라 이 기기에 저장된 기록으로 답했어요)' : ''), acts });
+  if (has(/알림장|유치원|데이케어|호텔|입원실|맡긴곳|이용권/)) { const un = syUnread(), up = syUp()[0], pl = T17.sy.places.find(x => x.pass);
+    return R(`${un.length ? `안 읽은 알림장이 ${un.length}개 있어요(${un.map(n => `${syPetN(n.pet)} ${fds(n.date)}`).join(', ')}).` : '새 알림장은 없어요.'}${up ? ` 다음 맡기는 날은 ${fd(up.date)} ${syPetN(up.pet)}예요.` : ''}${pl ? ` ${pl.name} 이용권은 ${pl.pass.left}회 남았어요.` : ''}`, [['맡긴 곳 알림장', un.length === 1 ? 'stayd' : 'stay', un.length === 1 ? { id: un[0].id } : undefined]]); }
+  if (has(/장난감|놀잇감|지루해/)) { const nx = tyNext(p), bad = tyBad(p), a = tyAge(p);
+    return R(`${p.name}${__jo(p.name, '은(는)')} 지금 ${tyCur(p)} 묶음을 ${a != null ? `${a}일째 ` : ''}꺼내 두었어요.${tyDue(p) ? ` ${nx} 묶음으로 바꿀 때예요.` : ''}${bad.length ? ` 낡은 장난감 ${bad.length}개(${bad.map(t => t.name).join(', ')})는 살펴보고 버려요.` : ''} 한 주씩 돌려 주면 같은 장난감도 새롭게 느껴요.`, [['장난감 돌려 주기', 'toy']]); }
+  if (has(/청소|세척|필터|빨래|씻기|전체갈이|급수기/)) { const due = wsDue();
+    return R(due.length ? `오늘 할 청소가 ${due.length}개예요: ${due.map(j => `${j.name}(${wsLv(j)[1]})`).join(', ')}.` : '오늘 할 청소는 없어요.', [['청소·세척 주기', due.length === 1 ? 'washd' : 'wash', due.length === 1 ? { id: due[0].id } : undefined]]); }
+  return aiAnswerT16(q0);
+};
+// 10종17차: 실시간 데모 이벤트 2개(맡긴 곳에서 알림장 도착 · 가족이 청소를 함) — 오프라인이면 받을 소식으로 대기
+const rtApplyT16 = rtApply, rtEmitT16 = rtEmit;
+rtApply = function (k) {
+  const t = nowHM();
+  if (k === 'sy17') { const v = T17.sy.visits.find(y => y.st === 'in') || T17.sy.visits.find(y => y.date === TODAY && y.st !== 'cancel'), pl = v ? syPlace(v.place) : T17.sy.places[0];
+    if (!pl) { D.noti.unshift({ id: uid(), cat: 'stay', title: '맡긴 곳 소식', body: '적어 둔 맡길 곳이 없어요', when: `오늘 ${t}`, go: ['stay', {}], r: false }); save(); return; }
+    const pid = v ? v.pet : pet().id, n = { id: 'sn' + uid(), place: pl.id, pet: pid, date: TODAY, by: '담당 선생님', eat: 2, poo: 'ok', mood: 2, play: '친구들과 공놀이 15분', body: '실시간으로 받은 알림장이에요. 오늘도 잘 지냈어요.', read: false, q: [] };
+    T17.sy.notes.push(n); T17.sy.notes.forEach(y => y.q.forEach(x => { if (!x.ans) { x.ans = '네, 그렇게 할게요.'; x.at = `오늘 ${t}`; } })); t17save('sy');
+    D.noti.unshift({ id: uid(), cat: 'stay', title: `${syPetN(pid)} 알림장이 왔어요`, body: `${pl.name} · 밥 다 먹었어요 · 신나 했어요`, when: `오늘 ${t}`, go: ['stayd', { id: n.id }], r: false }); save(); return; }
+  if (k === 'ws17') { const by = D.family.find(m => m.id !== 'me' && !m.pending) || { id: 'me' }, j = wsDue()[0] || wsSorted()[0];
+    if (j) { j.log.push({ id: 'wh' + uid(), date: TODAY, by: by.id }); j.snooze = null; t17save('ws');
+      D.noti.unshift({ id: uid(), cat: 'care', title: `${who(by.id)} 님이 ${j.name}${__jo(j.name, '을(를)')} 했어요`, body: `다음 차례 ${fds(wsNext(j))} · 실시간으로 받은 기록`, when: `오늘 ${t}`, go: ['washd', { id: j.id }], r: false }); }
+    else D.noti.unshift({ id: uid(), cat: 'care', title: '청소·세척 소식', body: '적어 둔 주기가 없어요', when: `오늘 ${t}`, go: ['wash', {}], r: false });
+    save(); return; }
+  return rtApplyT16(k);
+};
+rtEmit = function (k) {
+  if (k !== 'sy17' && k !== 'ws17') return rtEmitT16(k);
+  if (T1.rt.net === 'off') { T1.rt.pend.push(k); t1save('rt'); render(); toast('오프라인이라 연결되면 받을게요'); return; }
+  rtApply(k); render(); toast(k === 'sy17' ? '맡긴 곳에서 알림장이 왔어요' : '가족이 청소를 했어요');
+};
+
+/* ---------- 10종17차: 동작 · 입력 검증 ---------- */
+const syVis = id => T17.sy.visits.find(y => y.id === id);
+const tyCurT = () => T17.ty.toys.find(y => y.id === S.prm.id);
+const wsCur = () => wsJob(S.prm.id);
+Object.assign(A, {
+  /* 맡긴 곳 알림장 */
+  syin: v => { const x = syVis(v); if (!x || x.st !== 'plan') return; const sent = rtSend(`${syPetN(x.pet)} 맡김 가족에게 알림`);
+    t17undo(`${syPetN(x.pet)}${__jo(syPetN(x.pet), '을(를)')} ${syPlaceN(x.place)}에 맡겼어요${sent ? ' · 가족에게 알렸어요' : ' · 연결되면 가족에게 알릴게요'}`, 'sy', () => { x.st = 'in'; x.inAt = nowHM(); }); render(); t17focus('[data-a="syout"]'); },
+  syout: v => { const x = syVis(v); if (!x || x.st !== 'in') return; const pl = syPlace(x.place), sent = rtSend(`${syPetN(x.pet)} 데려옴 가족에게 알림`);
+    t17undo(`${syPetN(x.pet)}${__jo(syPetN(x.pet), '을(를)')} 데려왔어요${pl && pl.pass ? ` · 이용권 ${Math.max(0, pl.pass.left - 1)}회 남음` : ''}${sent ? '' : ' · 연결되면 가족에게 알릴게요'}`, 'sy', () => { x.st = 'done'; x.outAt = nowHM(); if (pl && pl.pass) pl.pass.left = Math.max(0, pl.pass.left - 1); }); render(); focusH1(); },
+  sycancel: v => { const x = syVis(v); if (!x || x.st !== 'plan') return; const sent = rtSend(`${syPlaceN(x.place)} 예약 취소`);
+    t17undo(`${fds(x.date)} ${syPetN(x.pet)} 맡기는 날을 취소했어요${sent ? '' : ' · 연결되면 맡길 곳에 알릴게요'}`, 'sy', () => { x.st = 'cancel'; }); render(); t17focus('[data-a="sycancel"]'); },
+  sypass: v => { const p = syPlace(v); if (!p || !p.pass) return; t17undo(`${p.name} 이용권을 10회 충전했어요 · ${p.pass.left + 10}회`, 'sy', () => { p.pass.left += 10; if (dd(p.pass.exp) < 60) p.pass.exp = ds(90); }); render(); focusKey(`sypass|${v}`); },
+  sydelp: v => { const p = syPlace(v); if (!p) return; const fut = T17.sy.visits.filter(x => x.place === v && x.st === 'plan').length;
+    confirmDlg({ title: '맡길 곳을 삭제할까요?', body: `${p.name}${fut ? `${__jo(p.name, '와(과)')} 잡아 둔 날 ${fut}번` : ''}${__jo(fut ? '번' : p.name, '이(가)')} 사라져요. 받은 알림장은 남아요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+      t17undo('맡길 곳을 삭제했어요', 'sy', () => { T17.sy.places = T17.sy.places.filter(x => x.id !== v); T17.sy.visits = T17.sy.visits.filter(x => !(x.place === v && x.st === 'plan')); }); S.f.syplace = (T17.sy.places[0] || {}).id || ''; render(); focusH1(); } }); },
+  spkind: v => { if (!SYK[v]) return; S.f.spkind = v; render(); focusKey(`spkind|${v}`); },
+  syunread: v => { const n = T17.sy.notes.find(y => y.id === v); if (!n) return; t17undo('안 읽음으로 두었어요', 'sy', () => { n.read = false; }); go('stay', {}, { replace: true }); },
+  sydeln: v => { const n = T17.sy.notes.find(y => y.id === v); if (!n) return; confirmDlg({ title: '알림장을 삭제할까요?', body: `${fd(n.date)} ${syPetN(n.pet)} 알림장과 질문 ${n.q.length}개가 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t17undo('알림장을 삭제했어요', 'sy', () => { T17.sy.notes = T17.sy.notes.filter(y => y.id !== v); }); go('stay', {}, { replace: true }); } }); },
+  /* 장난감 돌려 주기 */
+  tyswap: v => { const p = pet(); if (!TYSET.includes(v) || !tyOf(p).some(t => t.set === v)) return; const old = tyCur(p);
+    t17undo(`${p.name} ${v} 묶음을 꺼냈어요 · ${old} 묶음은 넣어 두세요`, 'ty', () => { T17.ty.cur[p.id] = v; T17.ty.at[p.id] = TODAY; }); render(); focusH1(); },
+  tyfocus: () => focusSel('#f-tyname'),
+  tykind: v => { if (!TYK[v]) return; S.f.tykind = v; render(); focusKey(`tykind|${v}`); },
+  tyset: v => { if (!TYSET.includes(v)) return; S.f.tyset = v; render(); focusKey(`tyset|${v}`); },
+  tyre: v => { const t = tyCurT(), n = +v; if (!t || ![0, 1, 2].includes(n)) return;
+    t17undo(`${t.name} 반응을 남겼어요 · ${TYRE[n][0]}`, 'ty', () => { const td = t.log.find(l => l.date === TODAY); if (td) { td.re = n; td.by = 'me'; } else t.log.push({ id: 'tr' + uid(), date: TODAY, re: n, by: 'me' }); }); render(); focusKey(`tyre|${v}`); },
+  tycond: v => { const t = tyCurT(); if (!t || !TYCOND[v] || t.cond === v) return; t17undo(`상태를 바꿨어요 · ${TYCOND[v][0]}`, 'ty', () => { t.cond = v; }); render(); focusKey(`tycond|${v}`); },
+  tymove: v => { const t = tyCurT(); if (!t || !TYSET.includes(v) || t.set === v) return; t17undo(`${v} 묶음으로 옮겼어요`, 'ty', () => { t.set = v; }); render(); focusKey(`tymove|${v}`); },
+  tydel: v => { const t = T17.ty.toys.find(y => y.id === v); if (!t) return; confirmDlg({ title: '장난감을 버릴까요?', body: `${t.name}${__jo(t.name, '와(과)')} 반응 기록 ${t.log.length}개가 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '버리기', danger: true, run: () => {
+    t17undo(`${t.name}${__jo(t.name, '을(를)')} 버렸어요`, 'ty', () => { T17.ty.toys = T17.ty.toys.filter(y => y.id !== v); }); go('toy', {}, { replace: true }); } }); },
+  /* 청소·세척 주기 */
+  wsdone: v => { const j = wsJob(v); if (!j) return; const sent = rtSend(`${j.name} 했어요`);
+    t17undo(`${j.name} 했어요 · 다음 ${fds(addD(TODAY, j.cyc))}${sent ? ' · 가족에게 알렸어요' : ' · 연결되면 가족에게 알릴게요'}`, 'ws', () => { j.log.push({ id: 'wh' + uid(), date: TODAY, by: 'me' }); j.snooze = null; }); render(); t17focus('[data-a="wsdone"]'); },
+  wsfocus: () => focusSel('#f-wsname'),
+  wsic: v => { if (!WSIC[v]) return; S.f.wsic = v; render(); focusKey(`wsic|${v}`); },
+  wscycp: v => { if (!WSCYC.includes(+v)) return; S.f.wscyc = String(v); delete S.err.wscyc; render(); focusKey(`wscycp|${v}`); },
+  wswhen: v => { if (!['0', '1'].includes(v)) return; S.f.wswhen = v; render(); focusKey(`wswhen|${v}`); },
+  wssnooze: v => { const j = wsCur(), n = +v; if (!j || ![1, 3, 7].includes(n)) return; const base = wsLeft(j) < 0 ? TODAY : wsNext(j), to = addD(base, n);
+    t17undo(`${fd(to)}로 미뤘어요`, 'ws', () => { j.snooze = to; }); render(); focusH1(); },
+  wslogdel: v => { const j = wsCur(); if (!j || !j.log.some(l => l.id === v)) return; t17undo('기록을 지웠어요', 'ws', () => { j.log = j.log.filter(l => l.id !== v); }); render(); focusH1(); },
+  wsdel: v => { const j = wsJob(v); if (!j) return; confirmDlg({ title: '주기를 삭제할까요?', body: `${j.name}${__jo(j.name, '와(과)')} 기록 ${j.log.length}개가 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t17undo('주기를 삭제했어요', 'ws', () => { T17.ws.jobs = T17.ws.jobs.filter(y => y.id !== v); }); go('wash', {}, { replace: true }); } }); }
+});
+Object.assign(SUBMIT, {
+  synew: () => { const f = S.f, e = {}, pl = syPlace(f.syplace), pt = D.pets.some(y => y.id === f.sypet) ? f.sypet : pet().id, ni = t17int(f.synights);
+    if (!pl) e.syplace = '맡길 곳을 골라 주세요.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.sydate || '')) e.sydate = '맡기는 날을 골라 주세요.'; else if (f.sydate < TODAY) e.sydate = '오늘이나 그 뒤로 골라 주세요.'; else if (T17.sy.visits.some(v => v.pet === pt && v.date === f.sydate && v.st !== 'cancel')) e.sydate = `그날은 이미 ${syPetN(pt)} 맡기는 날이 있어요.`;
+    else if (pl && pl.pass && pl.pass.left - syNeed(pl.id) <= 0) e.sydate = '이용권이 모자라요. 아래 맡길 곳에서 충전해 주세요.';
+    if (!Number.isFinite(ni) || ni > 30) e.synights = '0에서 30 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const v = { id: 'sv' + uid(), place: pl.id, pet: pt, date: f.sydate, nights: pl.kind === 'day' ? 0 : ni, st: 'plan', inAt: '', outAt: '' }, sent = rtSend(`${pl.name} 예약 요청`);
+    t17undo(`${fd(v.date)} ${syPetN(pt)} 맡기는 날을 잡았어요${sent ? ' · 맡길 곳에 보냈어요' : ' · 연결되면 맡길 곳에 보낼게요'}`, 'sy', () => { T17.sy.visits.push(v); }); S.f.sydate = addD(f.sydate, 1); render(); focusH1(); },
+  syplacenew: () => { const f = S.f, e = {}, nm = String(f.spname || '').trim(), kd = SYK[f.spkind] ? f.spkind : 'day', ps = t17int(f.sppass);
+    if (!nm) e.spname = '이름을 적어 주세요.'; else if (T17.sy.places.some(p => p.name === nm)) e.spname = '같은 이름의 곳이 이미 있어요.';
+    if (kd === 'day' && (!Number.isFinite(ps) || ps > 100)) e.sppass = '0에서 100 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const p = { id: 'pl' + uid(), name: nm, kind: kd, phone: '', pass: kd === 'day' ? { left: ps, exp: ds(90) } : null };
+    t17undo(`${nm}${__jo(nm, '을(를)')} 맡길 곳에 더했어요`, 'sy', () => { T17.sy.places.push(p); }); Object.assign(S.f, { spname: '', syplace: p.id }); render(); focusH1(); },
+  syq: () => { const f = S.f, e = {}, n = T17.sy.notes.find(y => y.id === S.prm.id); if (!n) return; const t = String(f.syq || '').trim();
+    if (!t) e.syq = '물어볼 것을 적어 주세요.'; else if (n.q.some(x => x.t === t)) e.syq = '같은 질문을 이미 보냈어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const x = { id: 'q' + uid(), t, ans: null, at: `오늘 ${nowHM()}` }, sent = rtSend(syQlbl(x));
+    t17undo(sent ? '질문을 보냈어요' : '오프라인이라 연결되면 보낼게요', 'sy', () => { n.q.push(x); }); S.f.syq = ''; render(); focusH1(); },
+  tynew: () => { const f = S.f, e = {}, p = pet(), nm = String(f.tyname || '').trim();
+    if (!nm) e.tyname = '이름을 적어 주세요.'; else if (tyOf(p).some(t => t.name === nm)) e.tyname = '같은 이름의 장난감이 이미 있어요.'; else if (tyOf(p).length >= 18) e.tyname = '장난감은 18개까지 적을 수 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const t = { id: 'ty' + uid(), pet: p.id, name: nm, kind: TYK[f.tykind] ? f.tykind : 'nose', set: TYSET.includes(f.tyset) ? f.tyset : tyCur(p), cond: 'ok', since: TODAY, log: [] };
+    t17undo(`${nm}${__jo(nm, '을(를)')} ${t.set} 묶음에 넣었어요`, 'ty', () => { T17.ty.toys.push(t); if (!T17.ty.at[p.id]) { T17.ty.cur[p.id] = t.set; T17.ty.at[p.id] = TODAY; } }); S.f.tyname = ''; render(); focusH1(); },
+  wsnew: () => { const f = S.f, e = {}, nm = String(f.wsname || '').trim(), cy = t17int(f.wscyc);
+    if (!nm) e.wsname = '할 일을 적어 주세요.'; else if (T17.ws.jobs.some(j => j.name === nm)) e.wsname = '같은 이름의 주기가 이미 있어요.';
+    if (!Number.isFinite(cy) || cy < 1 || cy > 365) e.wscyc = '1에서 365 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const j = { id: 'ws' + uid(), name: nm, ic: WSIC[f.wsic] ? f.wsic : 'bowl', cyc: cy, snooze: null, log: [] };
+    t17undo(`${nm}${__jo(nm, '을(를)')} 주기에 넣었어요 · 오늘부터 챙겨요`, 'ws', () => { T17.ws.jobs.push(j); }); go('washd', { id: j.id }); },
+  wslog: () => { const f = S.f, j = wsCur(); if (!j) return; const d = f.wswhen === '1' ? ds(-1) : TODAY, by = D.family.some(m => m.id === f.wsby) ? f.wsby : 'me';
+    if (j.log.some(l => l.date === d && l.by === by)) { S.err = { wslog: `${d === TODAY ? '오늘' : '어제'} ${who(by)} 님 기록이 이미 있어요.` }; render(); focusSel('[data-a="wswhen"]'); return; }
+    S.err = {}; const sent = by === 'me' ? rtSend(`${j.name} 했어요`) : true;
+    const lastD = [d, ...j.log.map(l => l.date)].sort().pop();
+    t17undo(`${who(by)} 님이 ${d === TODAY ? '오늘' : '어제'} 했어요 · 다음 ${fds(addD(lastD, j.cyc))}${sent ? '' : ' · 연결되면 가족에게 알릴게요'}`, 'ws', () => { j.log.push({ id: 'wh' + uid(), date: d, by }); j.snooze = null; }); render(); focusH1(); },
+  wsedit: () => { const f = S.f, e = {}, j = wsCur(); if (!j) return; const nm = String(f.wsename || '').trim(), cy = t17int(f.wsecyc);
+    if (!nm) e.wsename = '할 일을 적어 주세요.'; else if (T17.ws.jobs.some(y => y.id !== j.id && y.name === nm)) e.wsename = '같은 이름의 주기가 이미 있어요.';
+    if (!Number.isFinite(cy) || cy < 1 || cy > 365) e.wsecyc = '1에서 365 사이 숫자로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    t17undo('고친 내용을 저장했어요', 'ws', () => { j.name = nm; j.cyc = cy; }); render(); focusH1(); }
+});
+window.__t17 = { state: () => JSON.parse(JSON.stringify(T17)), keys: () => ({ ...T17K }), reset: () => { t17Reset(); render(); } };
+
 /* ===== 렌더 · 포커스 관리 ===== */
 let lastScr = '';
 function vis(el) { return el && el.offsetParent !== null; }
@@ -6107,6 +6985,7 @@ function render() {
   if (S.ov && !ovWas) { const d = ov.querySelector('.dlg'); const first = S.ov.k === 'cmdk' ? ov.querySelector('#cmdk-q') : S.ov.k === 'confirm' ? ov.querySelector('[data-a="close"]') : (ov.querySelector('.btn.pri') || ov.querySelector('[aria-checked="true"]') || ov.querySelector('button')); (first || d).focus(); }
   else if (key) focusKey(key) || focusKey('o-' + key);
   tick(); renderToast(); saveUI();
+  if (typeof dzPlace === 'function') dzPlace(); // 10종15차
 }
 function renderToast(force) {
   const t = document.getElementById('toast');
@@ -6131,7 +7010,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => { const fm = e.target.closest('[data-form]'); if (!fm) return; e.preventDefault(); const f = SUBMIT[fm.dataset.form]; if (f) f(); });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'cmdk-q') { S.q = t.value; S.qi = 0; const pos = t.selectionStart; render(); const q = document.getElementById('cmdk-q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
+  if (t.id === 'cmdk-q') { S.q = t.value; S.qi = 0; S.ckOpen = []; ckSay(); const pos = t.selectionStart; render(); const q = document.getElementById('cmdk-q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
   if (t.dataset.f) { S.f[t.dataset.f] = t.value; if (S.err[t.dataset.f] && t.value) { delete S.err[t.dataset.f]; t.removeAttribute('aria-invalid'); const er = document.getElementById('e-' + t.dataset.f); if (er) er.remove(); } }
 });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset.f && t.tagName === 'SELECT') S.f[t.dataset.f] = t.value; });
@@ -6140,7 +7019,7 @@ document.addEventListener('keydown', e => {
   if (!S.ov) return;
   if (e.key === 'Escape') { e.preventDefault(); if (S.ov.k === 'onb') A.onbskip(); else closeOv(); return; }
   if (S.ov.k === 'cmdk' && e.target.id === 'cmdk-q') {
-    const n = cmdItems().length;
+    const n = cmdRows().rows.length; // 10종15차: 더 보기 줄도 거침
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!n) return; S.qi = (S.qi + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; render(); const q = document.getElementById('cmdk-q'); q.focus(); const sel = document.getElementById('ck-' + S.qi); if (sel) sel.scrollIntoView({ block: 'nearest' }); return; }
     if (e.key === 'Enter') { e.preventDefault(); A.cmdrun(String(S.qi)); return; }
   }
@@ -6185,7 +7064,7 @@ document.documentElement.dataset.concept = concept;
 document.documentElement.lang = 'ko';
 const dswEl = document.createElement('div'); dswEl.id = 'dsw'; document.body.appendChild(dswEl);
 function renderDsw() {
-  dswEl.innerHTML = `<button class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인</button>
+  dswEl.innerHTML = `<button class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인<span class="dsw-cn" aria-hidden="true">· ${(CONCEPTS.find(x => x[0] === concept) || CONCEPTS[0])[1] /* 10종15차: 1024 이상에서 현재 컨셉 */}</span></button>
     ${dswOpen ? `<div class="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h">디자인 컨셉 ${CONCEPTS.length}가지</div>
       ${CONCEPTS.map(([id, n, era, d]) => `<button role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}">${cswatch(id) /* 10종14차: 견본 */}<span class="dsw-tx"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
@@ -6207,6 +7086,20 @@ dswEl.addEventListener('keydown', e => {
 document.addEventListener('click', e => { if (dswOpen && !e.target.closest('#dsw')) { dswOpen = false; renderDsw(); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && dswOpen) { dswOpen = false; renderDsw(); const t = dswEl.querySelector('.dsw-btn'); if (t) t.focus(); e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 renderDsw();
+/* 10종15차: 디자인 버튼 자리 — 768 이상 오른쪽 아래 16px, 767 이하 실제 탭바 바로 위 12px. 아래 고정 막대([data-dz-lift])가 있으면 그 위로.
+   --dz-b(버튼 아래), --dz-top(버튼 위 = 토스트·본문 여백 기준)을 :root에 둔다 */
+var dzLast = ''; // var: render()가 먼저 불려도 안전
+function dzPlace() {
+  const mob = innerWidth < 768, tb = document.querySelector('.tabbar');
+  let b = mob ? 12 : 16, viaRect = false;
+  if (mob && tb && tb.getClientRects().length) { b = Math.round(innerHeight - tb.getBoundingClientRect().top + 12); viaRect = true; }
+  document.querySelectorAll('[data-dz-lift]').forEach(el => { if (!el.getClientRects().length || el.closest('[inert]')) return; const t = Math.round(innerHeight - el.getBoundingClientRect().top + 12); if (t > b) { b = t; viaRect = true; } });
+  const btn = dswEl.querySelector('.dsw-btn'), h = btn ? Math.round(btn.getBoundingClientRect().height) || 40 : 40;
+  const vb = viaRect ? b + 'px' : `calc(${b}px + env(safe-area-inset-bottom, 0px))`, vt = viaRect ? (b + h) + 'px' : `calc(${b + h}px + env(safe-area-inset-bottom, 0px))`;
+  if (vb + vt === dzLast) return; dzLast = vb + vt;
+  const st = document.documentElement.style; st.setProperty('--dz-b', vb); st.setProperty('--dz-top', vt);
+}
+addEventListener('resize', () => { dzLast = ''; dzPlace(); });
 
 /* ===== 시작 · 저장된 화면 복원 · 첫 실행 온보딩 ===== */
 if (!SCR[S.scr]) S.scr = 'home';

@@ -5438,7 +5438,7 @@ details.bill[open] summary { margin-bottom: 8px; }
 :is([data-concept="deco"], [data-concept="editorial"], [data-concept="blueprint"], [data-concept="cyber"], [data-concept="brutal"]) :is(.pguide, .mgrmsg, .wqreq, .rfcode, .t2sub, .rctmp) { border-radius: 0; }
 [data-concept="hanji"] :is(.pguide, .mgrmsg, .wqreq, .rfcode, .t2sub, .rctmp, .vrdet, .plsum, .kpcard, .pmic, .spth, .pvph) { border-radius: 4px; }
 [data-concept="cyber"] :is(.pmic, .spth, .pvph, .pzi) { border-radius: var(--r-md); }
-[data-concept="brutal"] :is(.t9rq, .t9rn, .t9cb, .t10lm, .t10qa, .t12tn, .t12pc) .vrdet { border-radius: 0; border: 2px solid var(--bk); } /* 10종11차: 새 화면 세부 칸도 각지고 굵은 선 · 10종12차: 새 화면(.t12tn·.t12pc) 추가 */
+[data-concept="brutal"] :is(.t9rq, .t9rn, .t9cb, .t10lm, .t10qa, .t12tn, .t12pc, .t16ab, .t16cd, .t17sg, .t17pt) .vrdet { border-radius: 0; border: 2px solid var(--bk); } /* 10종11차: 새 화면 세부 칸도 각지고 굵은 선 · 10종12차: 새 화면(.t12tn·.t12pc) 추가 · 10종16차: .t16ab·.t16cd 추가 · 10종17차: .t17sg·.t17pt 추가 */
 [data-concept="brutal"] :is(.hfbar, .psbar, .t10lm .lmmeter > i) { border: 2px solid var(--bk); } /* 10종11차: 진행 막대는 다른 막대(.trkbar)처럼 굵은 검정 선 */
 /* 10종11차: bento·cyber 글꼴 기준 맞춤(워크톡·스터디와 같은 기준) — 고정폭 글꼴 스택(--mono·--numf)에 IBM Plex Sans KR을 넣어 숫자·영문은 고정폭, 한글 글자만 IBM Plex Sans KR(시스템 고정폭 대체 방지).
    한글 문구가 주인 입력 라벨(.lbl)·상태 배지(.st)·인사말(.hey)·바로가기 칩(.hot)·표 머리 칸은 일반 글꼴(고정폭이면 띄어쓰기가 고정폭 폭으로 벌어짐). 숫자·날짜(.num·.bnum)·kbd·아바타 글자는 고정폭 그대로 */
@@ -5487,6 +5487,79 @@ details.bill[open] summary { margin-bottom: 8px; }
 /* 10종12차: 자주 쓰는 기능 칸(.pzfq) — '소프트웨어 업데이트'처럼 긴 이름이 nowrap으로 칸 밖으로 3~8px 넘침 → 낱말 단위로 줄바꿈 */
 .pzfq .qt { max-width: 100%; }
 .pzfq .qt b { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+/* ================= 10종16차: 집에 없을 때 방문 받기 · 기기 상태 사진 기록 · 전시·리퍼 제품 특가 ================= */
+.t16ab, .t16cd, .t16rf { display: flex; flex-direction: column; gap: 16px; }
+:is(.t16ab, .t16cd, .t16rf) > .aib { align-self: flex-start; }
+:is(.t16ab, .t16cd, .t16rf) .lbl { display: block; margin-top: 4px; }
+:is(.t16ab, .t16cd, .t16rf) :is(.seg, .chips) { margin-top: 4px; }
+:is(.t16ab, .t16cd, .t16rf) .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+:is(.t16ab, .t16cd, .t16rf) .oacts { flex-wrap: wrap; align-items: center; }
+:is(.t16ab, .t16cd, .t16rf) :is(.tmrow > span, .row > span, .mut) { word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+:is(.t16ab, .t16cd, .t16rf) .setrow > span:first-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t16ab, .t16cd, .t16rf) .sec { flex-wrap: wrap; gap: 4px 12px; }
+:is(.t16ab, .t16cd, .t16rf) .sec > :is(h3, b) { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t16ab, .t16cd, .t16rf) .sec > h3 { white-space: nowrap; }
+:is(.t16ab, .t16cd, .t16rf) .tmrow .costack { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+:is(.t16ab, .t16cd, .t16rf) .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.t16ab, .t16cd, .t16rf) .tmrow .oacts .btn { flex: none; padding-inline: 18px; }
+:is(.t16ab, .t16cd) .vrdet { background: transparent; border: 1px solid var(--ln); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--r-sm, 10px); }
+/* 10종16차: 사진 자리(목업) — 면 이름·전후를 붙인 작은 칸 */
+.ph16 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ph16 .ph16i { width: 56px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px dashed var(--ln); border-radius: var(--r-sm, 10px); font-size: 12px; line-height: 1.2; }
+.ph16 .ph16i small { font-size: 12px; }
+/* 10종16차: 상태 기록 — 면마다 한 줄 */
+.t16cd .tmrow > .seg { max-width: 360px; }
+/* 10종16차: 리퍼 특가 — 값 · 내 목록 · 설치 날 네 칸 */
+.t16rf .rzpr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.t16rf .rzpr > b { font-size: 18px; white-space: nowrap; }
+.t16rf .rzpr s { white-space: nowrap; }
+.t16rf .rzmine { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.t16rf .rzmine li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.t16rf .rzmine li > span { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.t16rf .rzdays { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.t16rf .rzdays > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.25; padding-block: 6px; min-height: 44px; min-width: 0; }
+@media (max-width: 560px) { .t16rf .rzdays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 10종16차: 컨셉 예외(짧게) */
+[data-concept="win98"] :is(.t16ab, .t16cd, .t16rf) .ferr { color: #800000; }
+[data-concept="win98"] #app :is(.t16ab, .t16cd, .t16rf) .seg > button:focus-visible { outline: 2px dotted var(--txt); outline-offset: -5px; }
+[data-concept="skeuo"] :is(.t16ab, .t16cd, .t16rf) .ferr { color: #A3301A; }
+[data-concept="brutal"] .ph16 .ph16i { border: 2px solid var(--bk); border-radius: 0; }
+[data-concept="pixel"] .ph16 .ph16i { border: 2px dashed var(--px-line); border-radius: 0; }
+@media (prefers-color-scheme: dark) { :root[data-concept="skeuo"] :is(.t16ab, .t16cd, .t16rf) .ferr { color: #FF9C86; } :root[data-concept="win98"] :is(.t16ab, .t16cd, .t16rf) .ferr { color: #FF9C9C; } }
+/* ================= 10종17차: 단수·정전 뒤 다시 켜기 · 가끔 생기는 이상 기록 · 부모님 댁 함께 챙기기 ================= */
+.t17rs, .t17sg, .t17pt { display: flex; flex-direction: column; gap: 16px; }
+:is(.t17rs, .t17sg, .t17pt) > .aib { align-self: flex-start; }
+:is(.t17rs, .t17sg, .t17pt) .lbl { display: block; margin-top: 4px; }
+:is(.t17rs, .t17sg, .t17pt) :is(.seg, .chips) { margin-top: 4px; }
+:is(.t17rs, .t17sg, .t17pt) .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+:is(.t17rs, .t17sg, .t17pt) .oacts { flex-wrap: wrap; align-items: center; }
+:is(.t17rs, .t17sg, .t17pt) :is(.tmrow > span, .row > span, .mut) { word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+:is(.t17rs, .t17sg, .t17pt) .setrow > span:first-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t17rs, .t17sg, .t17pt) .sec { flex-wrap: wrap; gap: 4px 12px; }
+:is(.t17rs, .t17sg, .t17pt) .sec > :is(h3, b) { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t17rs, .t17sg, .t17pt) .sec > h3 { white-space: nowrap; }
+:is(.t17rs, .t17sg, .t17pt) .tmrow .costack { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+:is(.t17rs, .t17sg, .t17pt) .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.t17rs, .t17sg, .t17pt) .tmrow .oacts .btn { flex: none; padding-inline: 18px; }
+:is(.t17sg, .t17pt) .vrdet { background: transparent; border: 1px solid var(--ln); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--r-sm, 10px); }
+/* 10종17차: 날짜·시각 두 칸 */
+:is(.t17rs, .t17sg) .rsrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* 10종17차: 단수·정전 — 기기마다 묶음 · 타이머 */
+.t17rs .rsdev { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid var(--ln); min-width: 0; }
+.t17rs .rsdev > b { word-break: keep-all; }
+.t17rs .rstm .num { font-size: 18px; min-width: 3.2em; }
+/* 10종17차: 부모님 댁 — 네 칸 고르기 · 기기 줄 */
+.t17pt .ptseg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 560px) { .t17pt .ptseg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.t17pt .ptdev { display: flex; flex-direction: column; gap: 4px; }
+.t17pt .ptdev .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.t17pt .ptdev .row > .num { white-space: nowrap; flex: none; }
+.t17pt .ptlow { color: var(--warn-t, var(--txt)); font-weight: 700; }
+/* 10종17차: 컨셉 예외(짧게) */
+[data-concept="win98"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #800000; }
+[data-concept="win98"] #app :is(.t17rs, .t17sg, .t17pt) .seg > button:focus-visible { outline: 2px dotted var(--txt); outline-offset: -5px; }
+[data-concept="skeuo"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #A3301A; }
+@media (prefers-color-scheme: dark) { :root[data-concept="skeuo"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #FF9C86; } :root[data-concept="win98"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #FF9C9C; } }
 /* 10종14차: 컨셉 견본 */
 .csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
   position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
@@ -5546,6 +5619,33 @@ details.bill[open] summary { margin-bottom: 8px; }
 #dz .dz-nb { background: #0064D2; } /* 10종14차: '새 기본' 흰 글자 대비 3.6 → 5.8:1 */
 [data-concept="lg"] #app .pall button:is(.on, :hover) :is(small, em) { color: var(--ink2); } /* 10종14차: 고른 줄 보조 글 대비 4.2 → 4.5:1 이상 */
 #app .pall button > .csw, #dz .dz-item > .csw { flex: none; display: inline-block; position: relative; width: 46px; height: 32px; min-width: 0; padding: 0; margin-left: 0; margin-right: 0; border: 0; transform: none; filter: none; opacity: 1; }
+/* 10종15차: 디자인 버튼 공통 규칙 — 화면 오른쪽 아래 고정(768+ right·bottom 16px / 767↓ 탭 바 바로 위 right 12px),
+   아래 고정 막대(홈 주 행동 · 아래 CTA 막대)가 있으면 그 위로(--dz-b는 dzPlace가 재요), 컨셉에 영향받지 않는 어두운 알약,
+   모달·시트·⌘K·온보딩·코치마크가 열려 있으면 숨김(디자인 패널이 열려 있을 땐 보임) */
+#dz#dz#dz { left: auto; right: 16px; top: auto; bottom: max(var(--dz-b, 16px), calc(16px + env(safe-area-inset-bottom, 0px))); flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+@media (max-width: 767px) { #dz#dz#dz { right: 12px; bottom: max(var(--dz-b, calc(var(--tb-h) + 12px)), calc(12px + env(safe-area-inset-bottom, 0px))); } }
+#dz#dz .dz-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 13px; border-radius: 999px; background: #15171C; color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 22px -8px rgba(0,0,0,.55); font: 700 14px/1 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: 0; text-shadow: none; corner-shape: round; }
+/* (#dz#dz#dz: 13차 'body:has(#app .tb) #dz'(특이도 2,1,1)보다 앞서게) */
+#dz#dz .dz-dot { width: 14px; height: 14px; flex: none; border: 0; border-radius: 50%; transform: none; box-shadow: none; background: conic-gradient(#FF4F2E, #FFD43B, #2F9E44, #228BE6, #7048E8, #FF4F2E); }
+#dz#dz .dz-cur { display: none; font-weight: 500; color: rgba(255,255,255,.72); font-family: inherit; }
+#dz#dz .dz-cur::before { content: "· "; }
+@media (min-width: 1024px) { #dz#dz .dz-cur { display: inline; } }
+#dz#dz .dz-btn:focus-visible { outline: 3px solid #4C8DFF; outline-offset: 2px; }
+#dz#dz.dzmin .dz-btn { border-radius: 12px 0 0 12px; }
+#dz#dz .dz-panel { max-height: min(74vh, var(--dz-avail, 74vh)); }
+body:has(#app :is([aria-modal="true"], .scrim)) #dz:not(:has(.dz-panel)) { visibility: hidden; }
+/* 맨 아래까지 내려도 마지막 줄(바닥글 링크)이 버튼에 가리지 않게 — --dz-room = 화면 아래에서 버튼 위끝까지 + 24px */
+#app > footer, #app > footer.nobar { padding-bottom: max(calc(var(--tb-h) + env(safe-area-inset-bottom, 0px) + 28px), var(--dz-room, 0px)); }
+@media (min-width: 768px) { #app > footer, #app > footer.nobar { padding-bottom: max(28px, var(--dz-room, 0px)); } }
+/* 토스트가 버튼과 겹치면 버튼 위로 */
+body.dz-tup #app > .toast { bottom: var(--dz-top, 80px); }
+/* 10종15차: ⌘K 결과 묶음 머리 · 더 보기 줄 · 결과 수 */
+.palgh { flex: none; font-size: 12px; font-weight: 700; color: var(--g2); padding: 10px 10px 4px; }
+.palcnt { font-size: 12px; color: var(--g2); padding: 6px 16px 0; }
+#app .pall button.palmore { justify-content: flex-start; min-height: 40px; color: var(--c-ink, var(--ink)); font-weight: 600; }
+#app .pall button.palmore > svg { color: currentColor; }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 
 <!-- 14차: 본문 바로가기(키보드 첫 Tab) · 공용 알림 영역(토스트·되돌리기·기기 제어·AI 응답을 한 곳에서 읽어 줘요) · 15차: 케어온(렌탈 가전 케어) -->
@@ -5973,7 +6073,9 @@ function vDev() {
       <button class="setrow" data-a="hfeat"><span><span>숨은 기능 써 보기</span><span class="mut">${hfLine()}</span></span>${ic('chev', 16)}</button><!-- 10종8차 -->
       <button class="setrow" data-a="reno"><span><span>집 공사 중 기기 보호</span><span class="mut">${rnLine()}</span></span>${ic('chev', 16)}</button><!-- 10종9차 -->
       <button class="setrow" data-a="qna"><span><span>제품 묻고 답하기</span><span class="mut">${qaLine()}</span></span>${ic('chev', 16)}</button><!-- 10종10차 -->
-      <button class="setrow" data-a="showroom"><span><span>체험 매장 방문 예약</span><span class="mut">${srLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 --></section></div>`;
+      <button class="setrow" data-a="showroom"><span><span>체험 매장 방문 예약</span><span class="mut">${srLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
+      <button class="setrow" data-a="cond"><span><span>기기 상태 사진 기록</span><span class="mut">${cdLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
+      <button class="setrow" data-a="restart"><span><span>단수·정전 뒤 다시 켜기</span><span class="mut">${rsLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 --></section></div>`;
 }
 /* 기기 탭 › 검색: 기기·가이드·메뉴를 함께 찾아요 */
 function vSearch() {
@@ -6104,6 +6206,8 @@ function vCare() {
       <button class="setrow" data-a="repq"><span><span>수리 견적 확인</span><span class="mut">${rqLine()}</span></span>${ic('chev', 16)}</button><!-- 10종9차 -->
       <button class="setrow" data-a="lemon"><span><span>반복 고장 교환 요청</span><span class="mut">${lmLine()}</span></span>${ic('chev', 16)}</button><!-- 10종10차 -->
       <button class="setrow" data-a="precheck"><span><span>방문 전 기기 상태 알리기</span><span class="mut">${pcLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
+      <button class="setrow" data-a="absent"><span><span>집에 없을 때 방문 받기</span><span class="mut">${abLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
+      <button class="setrow" data-a="sign"><span><span>가끔 생기는 이상 기록</span><span class="mut">${sgLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 -->
       <button class="setrow" data-a="wq"><span><span>정수기 수질 리포트</span><span class="mut">정수 TDS ${WATER.tout}ppm · 잔류염소 · 무료 수질 검사</span></span>${ic('chev', 16)}</button><!-- 22차 --></section>
     <section class="cosec" aria-label="고장 자가 진단"><div class="sec"><h3>고장 자가 진단</h3></div><div class="mut">증상을 고르면 순서대로 해결 방법을 보여 드려요. 해결되지 않으면 바로 A/S를 접수할 수 있어요.</div>
       <div class="chips">${s.devs.slice(0, 6).map(d => `<button class="chip" data-a="diag" data-v="${d.id}">${ic(KI[d.k], 14, 2)}${d.n}</button>`).join('')}</div><button class="setrow" data-a="urgent"><span><span>물이 새거나 타는 냄새가 나면</span><span class="mut">${ugLine()}</span></span>${ic('chev', 16)}</button><!-- 10종5차 -->
@@ -6114,7 +6218,7 @@ function vCare() {
 function vVisit() {
   const v = s.visit;
   return `<div class="wrap cartp"><h1>방문 일정</h1><div class="cg"><div class="costack">
-    <section class="cosec" aria-label="방문 일정">${visitCard(1)}<div class="oacts"><button class="btn sub" data-a="visitchg">일정 변경</button>${v.ok ? '' : '<button class="btn" data-a="visitok">이 일정으로 확인</button>'}<button class="chip" data-a="verify">${ic('shield', 16, 2)} 방문자 본인 확인</button><!-- 10종3차 --><button class="chip" data-a="precheck">${ic('check', 16, 2)} 방문 전 기기 상태 알리기</button><!-- 10종12차 --></div></section>
+    <section class="cosec" aria-label="방문 일정">${visitCard(1)}<div class="oacts"><button class="btn sub" data-a="visitchg">일정 변경</button>${v.ok ? '' : '<button class="btn" data-a="visitok">이 일정으로 확인</button>'}<button class="chip" data-a="verify">${ic('shield', 16, 2)} 방문자 본인 확인</button><!-- 10종3차 --><button class="chip" data-a="precheck">${ic('check', 16, 2)} 방문 전 기기 상태 알리기</button><!-- 10종12차 --><button class="chip" data-a="absent">${ic('lock', 16, 2)} 집에 없을 때 방문 받기</button><!-- 10종16차 --></div></section>
     <section class="cosec" aria-label="요청사항"><h3>관리사에게 요청사항</h3><form data-form="memo"><label class="fld" for="f-memo"><span class="sr">요청사항</span><textarea class="inp" id="f-memo" data-f="memo" rows="3" maxlength="200" placeholder="예: 주차는 지하 2층에 해 주세요">${esc(s.f.memo || '')}</textarea></label>
       <div class="row"><span class="mut" id="memocnt">${(s.f.memo || '').length}/200</span><button class="btn sub" type="submit" style="flex:none;padding:10px 18px">저장</button></div></form>
       <div class="chips">${['주차는 지하 2층', '방문 30분 전 연락 주세요', '아이가 자고 있어요'].map(x => `<button class="chip" data-a="memoadd" data-v="${x}">+ ${x}</button>`).join('')}</div></section></div>
@@ -6190,6 +6294,8 @@ function vRent() {
       <button class="setrow" data-a="callbk"><span><span>상담 전화 예약</span><span class="mut">${cbLine()}</span></span>${ic('chev', 16)}</button><!-- 10종9차 -->
       <button class="setrow" data-a="paysp"><span><span>기기별 결제 나누기</span><span class="mut">${psLine()}</span></span>${ic('chev', 16)}</button><!-- 10종10차 -->
       <button class="setrow" data-a="tnc"><span><span>약관·요금 변경 안내</span><span class="mut">${tnLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
+      <button class="setrow" data-a="refurb"><span><span>전시·리퍼 제품 특가</span><span class="mut">${rzLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
+      <button class="setrow" data-a="parent"><span><span>부모님 댁 함께 챙기기</span><span class="mut">${ptLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 -->
       <button class="setrow" data-a="trial"><span><span>신제품 무료 체험</span><span class="mut">${trLine()}</span></span>${ic('chev', 16)}</button><!-- 10종2차 -->
       <button class="setrow" data-a="expiry"><span><span>렌탈 만기 플래너</span><span class="mut">${exLine()}</span></span>${ic('chev', 16)}</button><!-- 10종3차 -->
       <button class="setrow" data-a="site"><span><span>설치 공간 사전 확인</span><span class="mut">${stLine()}</span></span>${ic('chev', 16)}</button><!-- 10종3차 -->
@@ -6257,8 +6363,8 @@ const vPay = () => `<div class="wrap pg payp"><h1 class="d-only">결제 수단</
   <section class="cosec"><button class="setrow" data-a="paym"><span><span>결제 수단 등록·관리</span><span class="mut">새 카드·계좌 등록 · 지우기 · 청구서 받는 방법</span></span>${ic('chev', 16)}</button></section><!-- 26차 --></div>`;
 /* ---------- MY ---------- */
 function vMy() {
-  const G = [['케어', [[`방문 일정 (${s.visit.d})`, 'visit'], ['방문 관리 평가', 'review'] /* 18차 */, ['케어 이력', 'hist'], ['고장 자가 진단 · A/S', 'diag'], ['필터 정기배송', 'subs'], ['소모품 스토어', 'shop'] /* 26차 */, ['홈케어 서비스', 'hcs'] /* 27차 */, ['필터 수거·재활용', 'eco'] /* 28차 */, ['관리사·방문 선호', 'mgp'] /* 29차 */, ['방문 관리 결과', 'vrep'] /* 10종1차 */, ['A/S 대체 기기', 'loan'] /* 10종2차 */, ['방문자 본인 확인', 'verify'] /* 10종3차 */, ['긴급 출동 A/S', 'urgent'] /* 10종5차 */, ['여분 소모품 보관함', 'spare'] /* 10종6차 */, ['서비스 약속 보상', 'promise'] /* 10종8차 */, ['수리 견적 확인', 'repq'], ['상담 전화 예약', 'callbk'] /* 10종9차 */, ['반복 고장 교환 요청', 'lemon'] /* 10종10차 */, ['방문 전 기기 상태 알리기', 'precheck'] /* 10종12차 */, ['케어 달력', 'cal'], ['수질 리포트', 'wq'] /* 22차 */]],
-    ['렌탈', [[`렌탈 계약 (${s.ctr.length})`, 'go', 'rent'], ['청구 내역', 'bills'], ['결제 수단 · 결제일', 'pay'], ['위약금 계산기', 'calc'], ['기기 교체·추가 견적', 'quote'] /* 18차 */, ['멤버십 · 포인트', 'mem'], ['친구 추천', 'ref'] /* 22차 */, ['증명서·서류 발급', 'docs'], ['관리 플랜 변경', 'plan'] /* 24차 */, ['쿠폰함', 'coupon'], ['반납·해지 신청', 'term'] /* 25차 */, ['결제 수단 관리', 'paym'], ['명의 변경·계약 승계', 'xfer'] /* 26차 */, ['안심 케어 보장', 'prot'] /* 28차 */, ['케어 선물하기', 'gift'] /* 29차 */, ['납부 유예·분할', 'dfr'] /* 10종1차 */, ['신제품 무료 체험', 'trial'] /* 10종2차 */, ['렌탈 만기 플래너', 'expiry'], ['설치 공간 사전 확인', 'site'] /* 10종3차 */, ['요금 확인 요청', 'billq'] /* 10종5차 */, ['받을 수 있는 할인 찾기', 'perk'] /* 10종6차 */, ['렌탈·구매 비교', 'buyvs'] /* 10종8차 */, ['기기별 결제 나누기', 'paysp'] /* 10종10차 */, ['약관·요금 변경 안내', 'tnc'], ['체험 매장 방문 예약', 'showroom'] /* 10종12차 */]],
+  const G = [['케어', [[`방문 일정 (${s.visit.d})`, 'visit'], ['방문 관리 평가', 'review'] /* 18차 */, ['케어 이력', 'hist'], ['고장 자가 진단 · A/S', 'diag'], ['필터 정기배송', 'subs'], ['소모품 스토어', 'shop'] /* 26차 */, ['홈케어 서비스', 'hcs'] /* 27차 */, ['필터 수거·재활용', 'eco'] /* 28차 */, ['관리사·방문 선호', 'mgp'] /* 29차 */, ['방문 관리 결과', 'vrep'] /* 10종1차 */, ['A/S 대체 기기', 'loan'] /* 10종2차 */, ['방문자 본인 확인', 'verify'] /* 10종3차 */, ['긴급 출동 A/S', 'urgent'] /* 10종5차 */, ['여분 소모품 보관함', 'spare'] /* 10종6차 */, ['서비스 약속 보상', 'promise'] /* 10종8차 */, ['수리 견적 확인', 'repq'], ['상담 전화 예약', 'callbk'] /* 10종9차 */, ['반복 고장 교환 요청', 'lemon'] /* 10종10차 */, ['방문 전 기기 상태 알리기', 'precheck'] /* 10종12차 */, ['집에 없을 때 방문 받기', 'absent'], ['기기 상태 사진 기록', 'cond'] /* 10종16차 */, ['단수·정전 뒤 다시 켜기', 'restart'], ['가끔 생기는 이상 기록', 'sign'] /* 10종17차 */, ['케어 달력', 'cal'], ['수질 리포트', 'wq'] /* 22차 */]],
+    ['렌탈', [[`렌탈 계약 (${s.ctr.length})`, 'go', 'rent'], ['청구 내역', 'bills'], ['결제 수단 · 결제일', 'pay'], ['위약금 계산기', 'calc'], ['기기 교체·추가 견적', 'quote'] /* 18차 */, ['멤버십 · 포인트', 'mem'], ['친구 추천', 'ref'] /* 22차 */, ['증명서·서류 발급', 'docs'], ['관리 플랜 변경', 'plan'] /* 24차 */, ['쿠폰함', 'coupon'], ['반납·해지 신청', 'term'] /* 25차 */, ['결제 수단 관리', 'paym'], ['명의 변경·계약 승계', 'xfer'] /* 26차 */, ['안심 케어 보장', 'prot'] /* 28차 */, ['케어 선물하기', 'gift'] /* 29차 */, ['납부 유예·분할', 'dfr'] /* 10종1차 */, ['신제품 무료 체험', 'trial'] /* 10종2차 */, ['렌탈 만기 플래너', 'expiry'], ['설치 공간 사전 확인', 'site'] /* 10종3차 */, ['요금 확인 요청', 'billq'] /* 10종5차 */, ['받을 수 있는 할인 찾기', 'perk'] /* 10종6차 */, ['렌탈·구매 비교', 'buyvs'] /* 10종8차 */, ['기기별 결제 나누기', 'paysp'] /* 10종10차 */, ['약관·요금 변경 안내', 'tnc'], ['체험 매장 방문 예약', 'showroom'] /* 10종12차 */, ['전시·리퍼 제품 특가', 'refurb'] /* 10종16차 */, ['부모님 댁 함께 챙기기', 'parent'] /* 10종17차 */]],
     ['우리 집', [['가족 구성원 · 권한', 'fam'], ['월간 케어 리포트', 'report'], ['1년 케어 리포트', 'yrep'] /* 24차 */, ['제품 후기', 'prv'] /* 25차 */, ['이사 · 설치 이전', 'move'], ['장기 부재 케어', 'away'] /* 18차 */, ['전기 사용량·절약', 'enrg'], ['소프트웨어 업데이트', 'fw'] /* 27차 */, ['예약 운전', 'sch'] /* 28차 */, ['안전 점검·리콜', 'rcl'] /* 29차 */, ['집 안 위치 변경', 'relo'] /* 10종1차 */, ['꽃가루·황사 케어', 'allergy'] /* 10종5차 */, ['아이 안전 모드', 'kids'] /* 10종6차 */, ['숨은 기능 써 보기', 'hfeat'] /* 10종8차 */, ['집 공사 중 기기 보호', 'reno'] /* 10종9차 */]], /* 16차 */
     ['계정·도움', [['알림', 'noti'], ['고객센터', 'cs'], ['1:1 상담 채팅', 'chat'] /* 22차 */, ['제품 묻고 답하기', 'qna'] /* 10종10차 */, ['개인정보·동의 관리', 'priv'] /* 10종2차 */, ['설정', 'set']]]];
   const mm = `<nav class="mymenu" aria-label="MY 메뉴"><h4>MY 케어온</h4>${G.map(([g, L]) => `<span class="mgh">${g}</span>${L.map(([m, a, v]) => `<button data-a="${a}"${v ? ` data-v="${v}"` : ''}>${m}${ic('chev', 16)}</button>`).join('')}`).join('')}
@@ -6308,6 +6414,8 @@ const MENU = () => [
     ['고장 자가 진단', '증상 → 해결 단계 → A/S', 'diag', '', '고장 진단 에러 안됨 소음 냄새'], ['A/S 접수', `접수 ${s.as.length}건`, 'as', '', 'AS 수리 접수 고장'], ['케어 이력', `${s.clog.length}건`, 'hist', '', '이력 기록 타임라인'], ['필터 정기배송', `진행 중 ${s.subs.filter(x => x.st === 'on').length}개`, 'subs', '', '정기배송 구독 필터 소모품'],
     /* 26차 */ ['소모품 스토어', spOpen().length ? `주문 ${spOpen().length}건 진행 중 · 장바구니 ${spCnt()}개` : `내 기기 맞춤 필터·세척 키트 · 장바구니 ${spCnt()}개`, 'shop', '', '소모품 스토어 쇼핑 구매 주문 장바구니 필터 사기 배송 단품'],
     /* 27차 */ ['홈케어 서비스', hcOpen().length ? `예약 ${hcOpen().length}건 진행 중` : '매트리스 딥클리닝 · 에어컨·세탁기 분해 세척 · 소파 살균', 'hcs', '', '홈케어 청소 세척 딥클리닝 에어컨 세탁기 소파 매트리스 후드 예약 서비스'],
+    /* 10종17차 */ ['단수·정전 뒤 다시 켜기', rsLine(), 'restart', '', '단수 정전 물 끊김 전기 끊김 관리사무소 공지 물탱크 청소 첫 물 버리기 녹물 다시 켜기 재가동'], ['가끔 생기는 이상 기록', sgLine(), 'sign', '', '가끔 간헐 이상 소리 냄새 물 샘 누수 오류 표시 녹음 기록 일지 패턴 밤마다'], ['부모님 댁 함께 챙기기', ptLine(), 'parent', '', '부모님 댁 부모님 집 시댁 친정 효도 대신 확인 대신 결제 떨어져 사는 가족 연결'],
+    /* 10종16차 */ ['집에 없을 때 방문 받기', abLine(), 'absent', '', '집에 없을 때 부재 중 방문 비대면 맞벌이 출입 번호 도어락 열쇠 경비실 대신 맞이 입실 퇴실 사진'], ['기기 상태 사진 기록', cdLine(), 'cond', '', '상태 기록 사진 흠집 긁힘 외관 겉모습 반납 전 이사 전 파손비 증거 관리사 확인'], ['전시·리퍼 제품 특가', rzLine(), 'refurb', '', '리퍼 전시 제품 전시품 특가 할인 싸게 빌리기 반품 재고 입고 알림 잡아 두기'],
     /* 10종12차 */ ['약관·요금 변경 안내', tnLine(), 'tnc', '', '약관 변경 요금 인상 가격 조정 렌탈료 조정 서비스 개편 바뀌는 내용 동의 이의 제기 위약금 없이 해지'], ['방문 전 기기 상태 알리기', pcLine(), 'precheck', '', '방문 전 미리 알리기 사전 점검 기기 상태 증상 관리사 부품 챙겨 오기 체크'], ['체험 매장 방문 예약', srLine(), 'showroom', '', '체험 매장 쇼룸 체험관 매장 방문 예약 안마의자 매트리스 직접 앉아 누워 보기 상담'],
     /* 10종10차 */ ['반복 고장 교환 요청', lmLine(), 'lemon', '', '반복 고장 같은 고장 자꾸 고장 또 고장 교환 새 제품 위약금 없이 해지 수리 3번'], ['제품 묻고 답하기', qaLine(), 'qna', '', '질문 묻고 답하기 문의 써 본 사람 제품 전문가 답변 궁금 QnA'], ['기기별 결제 나누기', psLine(), 'paysp', '', '결제 나누기 카드 따로 기기별 결제 수단 남편 카드 가족 카드 동의 나눠 내기'],
     /* 10종9차 */ ['수리 견적 확인', rqLine(), 'repq', '', '수리 견적 유상 수리비 승인 파손 과실 부품 교체 기사 견적 다시 확인'], ['집 공사 중 기기 보호', rnLine(), 'reno', '', '공사 인테리어 리모델링 도배 장판 바닥 욕실 주방 분리 보관 재설치 먼지'], ['상담 전화 예약', cbLine(), 'callbk', '', '전화 예약 콜백 상담 전화 받기 시간 예약 상담사 통화'],
@@ -6359,16 +6467,39 @@ function palItems(q) {
   }
   return L;
 }
-const palList = () => { const L = palItems(s.pal.q), i = Math.min(s.pal.i, L.length - 1);
-  return L.length ? L.map((x, j) => `<button type="button" role="option" id="po-${j}" class="${j === i ? 'on' : ''}" aria-selected="${j === i}" data-a="${x.a}" data-v="${esc(x.v)}">${x.sw ? cswatch(x.sw) : ic(x.i, 16, 2)}<span><b>${esc(x.n)}</b>${x.d ? `<small class="mut">${x.d}</small>` : ''}</span><em>${x.k}</em></button>`).join('') : '<div class="ach">찾는 화면이 없어요</div>'; };
+/* 10종15차: ⌘K 결과 묶음 — 검색어가 있으면 묶음(전체 메뉴 묶음 · 디자인 · 셀프 가이드)마다 처음 5개, 더 있으면 '더 보기 (+N)' 줄.
+   누르거나 Enter면 그 묶음만 다 펼쳐요(s.pal.ex). 전체 상한 없음. AI·검색 줄은 묶음 밖(기존 자리). 순서는 기존 그대로 */
+const PALN = 5, PALX = ['AI', '검색'];
+const palHits = q => palItems(q).filter(x => !PALX.includes(x.k)).length; /* 결과 수 = 실제 일치 전체(펼치지 않은 것 포함) */
+function palView(q) {
+  const L = palItems(q); if (!(q || '').trim()) return L;
+  const ex = (s.pal && s.pal.ex) || [], V = [], cnt = {};
+  L.forEach(x => { if (PALX.includes(x.k)) { V.push(x); return; }
+    const n = cnt[x.k] = (cnt[x.k] || 0) + 1;
+    if (n === 1) V.push({ head: x.k });
+    if (n <= PALN || ex.includes(x.k)) V.push(x); });
+  Object.keys(cnt).forEach(k => { if (cnt[k] > PALN && !ex.includes(k)) { let j = -1; V.forEach((x, i) => { if (x.k === k && !x.head) j = i; }); V.splice(j + 1, 0, { more: k, n: cnt[k] - PALN, k }); } });
+  return V;
+}
+const palOpts = q => palView(q).filter(x => !x.head);
+const palList = () => { const V = palView(s.pal.q), n = V.filter(x => !x.head).length, i = Math.min(s.pal.i, n - 1); let j = -1;
+  return n ? V.map(x => { if (x.head) return `<div class="palgh" role="presentation">${esc(x.head)}</div>`; j++;
+    if (x.more) return `<button type="button" role="option" id="po-${j}" class="palmore${j === i ? ' on' : ''}" aria-selected="${j === i}" data-pm="${esc(x.more)}">${ic('chev', 16, 2)}<span><b>더 보기 (+${x.n})</b><small class="mut">${esc(x.more)} 묶음 모두 보기</small></span></button>`;
+    return `<button type="button" role="option" id="po-${j}" class="${j === i ? 'on' : ''}" aria-selected="${j === i}" data-a="${x.a}" data-v="${esc(x.v)}">${x.sw ? cswatch(x.sw) : ic(x.i, 16, 2)}<span><b>${esc(x.n)}</b>${x.d ? `<small class="mut">${x.d}</small>` : ''}</span><em>${x.k}</em></button>`; }).join('') : '<div class="ach">찾는 화면이 없어요</div>'; };
+/* 더 보기: 그 묶음만 펼치고, 고른 줄은 펼쳐진 첫 새 항목(더 보기 줄이 있던 자리) */
+function palMore(k) { if (!s.pal) return; const O = palOpts(s.pal.q), at = O.findIndex(x => x.more === k); s.pal.ex = [...(s.pal.ex || []), k]; if (at >= 0) s.pal.i = at; palFill(); const q = $('#palq'); if (q && document.activeElement !== q) q.focus(); }
+let palSayT = 0;
+const palCnt = () => { const q = s.pal && s.pal.q.trim(); return q ? `검색 결과 ${palHits(q)}개` : ''; };
+function palAnnounce() { clearTimeout(palSayT); palSayT = setTimeout(() => { if (s.pal && s.pal.q.trim()) say(palCnt()); }, 600); }
+document.addEventListener('click', e => { const m = e.target.closest && e.target.closest('#pallist [data-pm]'); if (m) { e.preventDefault(); palMore(m.dataset.pm); } });
 const palHtml = () => s.pal ? `<div class="scrim" data-a="palx"></div><div class="dlg pal" role="dialog" aria-modal="true" aria-label="검색 · 바로가기">
   <div class="palh">${ic('search', 20, 2)}<input id="palq" type="text" aria-label="화면·기능·기기 찾기" role="combobox" aria-expanded="true" aria-controls="pallist" aria-activedescendant="po-${s.pal.i}" aria-autocomplete="list" value="${esc(s.pal.q)}" placeholder="화면·기능·기기 찾기 (예: 필터, 방문, 정수기)" autocomplete="off"><button class="ib" data-a="palx" aria-label="닫기">${ic('x', 18)}</button></div>
-  <div class="pall" id="pallist" role="listbox" aria-label="검색 결과">${palList()}</div><div class="palf mut">↑↓ 이동 · Enter 열기 · Esc 닫기 · Ctrl/⌘+K 어디서든</div></div>` : '';
-function palFill() { const el = $('#pallist'); if (!el) return; el.innerHTML = palList(); const q = $('#palq'), on = el.querySelector('.on'); if (q) q.setAttribute('aria-activedescendant', on ? on.id : ''); if (on) on.scrollIntoView({ block: 'nearest' }); }
+  <div class="palcnt" id="palcnt"${s.pal.q.trim() ? '' : ' hidden'}>${palCnt()}</div><div class="pall" id="pallist" role="listbox" aria-label="검색 결과">${palList()}</div><div class="palf mut">↑↓ 이동 · Enter 열기 · Esc 닫기 · Ctrl/⌘+K 어디서든</div></div>` : '';
+function palFill() { const el = $('#pallist'); if (!el) return; el.innerHTML = palList(); const pc = $('#palcnt'); if (pc) { pc.textContent = palCnt(); pc.hidden = !s.pal.q.trim(); } /* 10종15차 */ const q = $('#palq'), on = el.querySelector('.on'); if (q) q.setAttribute('aria-activedescendant', on ? on.id : ''); if (on) on.scrollIntoView({ block: 'nearest' }); }
 let palRet = null;
 function palOpen() { palRet = document.activeElement; s.pal = { q: '', i: 0 }; render(); }
 function palClose() { s.pal = null; render(); if (palRet && document.body.contains(palRet)) palRet.focus(); else { const b = [...document.querySelectorAll('.kbd, .msrch')].find(x => x.getClientRects().length); if (b) b.focus(); } palRet = null; }
-function palRun() { const L = palItems(s.pal.q), x = L[Math.min(s.pal.i, L.length - 1)]; if (!x) return; s.pal = null; palRet = null; ACT[x.a](String(x.v)); render(); save(); syncHist(); }
+function palRun() { const L = palOpts(s.pal.q), x = L[Math.min(s.pal.i, L.length - 1)]; if (!x) return; if (x.more) return palMore(x.more); /* 10종15차 */ s.pal = null; palRet = null; ACT[x.a](String(x.v)); render(); save(); syncHist(); }
 /* ---------- 첫 방문 안내(코치마크) — 위치는 render 후 placeCoach()가 잡아요 ---------- */
 const coachHtml = () => s.coach == null ? '' : `<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coacht" aria-describedby="coachd"><div class="coachring" aria-hidden="true"></div>
   <div class="coachtip"><span class="mut num">${s.coach + 1} / ${COACH.length}</span><b id="coacht">${COACH[s.coach][1]}</b><div id="coachd">${COACH[s.coach][2]}</div>
@@ -6428,7 +6559,7 @@ function paint() {
   if (s.loading) main = vSkel();
   /* 15차: 깊은 화면 = 기기 상세·기기 추가·방문·가이드·진단·A/S·이력·계약·청구·위약금·정기배송·멤버십·결제 + 공통(알림·설정·전체 메뉴·고객센터) */
   else if (t) main = { dev: vDevD, pair: vPair, visit: vVisit, guide: vGuide, diag: vDiag, as: vAs, hist: vHist, ctr: vCtr, bills: vBills, calc: vCalc, subs: vSubs, mem: vMem, pay: vPay,
-    noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone /* 16차 */, quote: vQuote, review: vReview, away: vAway /* 18차 */, ...V22 /* 22차: 상담 채팅·수질·달력·친구 추천 */, ...V24 /* 24차: 1년 리포트·서류·관리 플랜 */, ...V25 /* 25차: 쿠폰함·제품 후기·반납·해지 */, ...V26 /* 26차: 결제 수단 관리·소모품 스토어·명의 변경 */, ...V27 /* 27차: 전기 사용량·소프트웨어 업데이트·홈케어 서비스 */, ...V28, ...VT2 /* 10종2차: 무료 체험·대체 기기·개인정보 동의 */, ...VT3 /* 10종3차: 렌탈 만기·방문자 확인·설치 공간 */, ...VT5 /* 10종5차: 요금 확인·꽃가루 케어·긴급 출동 */, ...VT6 /* 10종6차: 아이 안전·할인 찾기·여분 보관함 */, ...VT8 /* 10종8차: 렌탈·구매 비교·약속 보상·숨은 기능 */, ...VT9 /* 10종9차: 수리 견적·공사 보호·전화 예약 */, ...VT10 /* 10종10차: 반복 고장 교환·묻고 답하기·결제 나누기 */, ...VT12 /* 10종12차: 약관·요금 변경 안내·방문 전 상태·체험 매장 */, ...VT1 /* 10종1차: 방문 결과·납부 유예·위치 변경 */, ...V29 /* 29차: 케어 선물하기·관리사·방문 선호·안전 점검 */ /* 28차: 예약 운전·안심 케어 보장·필터 수거 */ }[t.t](t);
+    noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone /* 16차 */, quote: vQuote, review: vReview, away: vAway /* 18차 */, ...V22 /* 22차: 상담 채팅·수질·달력·친구 추천 */, ...V24 /* 24차: 1년 리포트·서류·관리 플랜 */, ...V25 /* 25차: 쿠폰함·제품 후기·반납·해지 */, ...V26 /* 26차: 결제 수단 관리·소모품 스토어·명의 변경 */, ...V27 /* 27차: 전기 사용량·소프트웨어 업데이트·홈케어 서비스 */, ...V28, ...VT2 /* 10종2차: 무료 체험·대체 기기·개인정보 동의 */, ...VT3 /* 10종3차: 렌탈 만기·방문자 확인·설치 공간 */, ...VT5 /* 10종5차: 요금 확인·꽃가루 케어·긴급 출동 */, ...VT6 /* 10종6차: 아이 안전·할인 찾기·여분 보관함 */, ...VT8 /* 10종8차: 렌탈·구매 비교·약속 보상·숨은 기능 */, ...VT9 /* 10종9차: 수리 견적·공사 보호·전화 예약 */, ...VT10 /* 10종10차: 반복 고장 교환·묻고 답하기·결제 나누기 */, ...VT12 /* 10종12차: 약관·요금 변경 안내·방문 전 상태·체험 매장 */, ...VT16 /* 10종16차: 집에 없을 때 방문·상태 사진 기록·리퍼 특가 */, ...VT17 /* 10종17차: 단수·정전 뒤 다시 켜기·이상 기록·부모님 댁 */, ...VT1 /* 10종1차: 방문 결과·납부 유예·위치 변경 */, ...V29 /* 29차: 케어 선물하기·관리사·방문 선호·안전 점검 */ /* 28차: 예약 운전·안심 케어 보장·필터 수거 */ }[t.t](t);
   /* 9차 틀: 탭 = 홈·기기·케어·렌탈·MY, 하위 뷰 = 검색(기기) */
   else main = { home: vHome, dev: vDev, search: vSearch, care: vCare, rent: vRent, my: vMy }[s.tab]();
   main = rtNetBar() /* 21차: 오프라인·느림·오류 띠 */ + crumbH() + main;
@@ -6598,7 +6729,7 @@ const ACT = {
   noti: () => push('noti'),
   notiall: () => s.noti.forEach(n => n.rd = true), notidel: v => { const i = +v, n = s.noti[i]; if (!n) return; s.noti.splice(i, 1); /* 13차: 되돌리기 */ aiToast('알림을 지웠어요', () => s.noti.splice(Math.min(i, s.noti.length), 0, n)); },
   notigo: v => { const n = s.noti[+v]; if (!n) return; n.rd = true;
-    if (n.dev && devBy(n.dev)) return ACT.dev(n.dev); if (n.go === 'visit') return ACT.visit(); if (['fam', 'move', 'report', 'quote', 'review', 'away' /* 18차 */, 'chat', 'wq', 'cal', 'ref' /* 22차 */, 'yrep', 'docs', 'plan' /* 24차 */, 'coupon', 'prv', 'term' /* 25차 */, 'paym', 'shop', 'xfer' /* 26차 */, 'enrg', 'fw', 'hcs' /* 27차 */, 'sch', 'prot', 'eco' /* 28차 */, 'gift', 'mgp', 'rcl' /* 29차 */, 'vrep', 'dfr', 'relo' /* 10종1차 */, 'trial', 'loan', 'priv' /* 10종2차 */, 'expiry', 'verify', 'site' /* 10종3차 */, 'billq', 'allergy', 'urgent' /* 10종5차 */, 'kids', 'perk', 'spare' /* 10종6차 */, 'buyvs', 'promise', 'hfeat' /* 10종8차 */, 'repq', 'reno', 'callbk' /* 10종9차 */, 'lemon', 'qna', 'paysp' /* 10종10차 */, 'tnc', 'precheck', 'showroom' /* 10종12차 */].includes(n.go)) return ACT[n.go](); /* 16차 */ if (n.go === 'bills') return ACT.bills(); ACT.go(n.go || 'care'); },
+    if (n.dev && devBy(n.dev)) return ACT.dev(n.dev); if (n.go === 'visit') return ACT.visit(); if (['fam', 'move', 'report', 'quote', 'review', 'away' /* 18차 */, 'chat', 'wq', 'cal', 'ref' /* 22차 */, 'yrep', 'docs', 'plan' /* 24차 */, 'coupon', 'prv', 'term' /* 25차 */, 'paym', 'shop', 'xfer' /* 26차 */, 'enrg', 'fw', 'hcs' /* 27차 */, 'sch', 'prot', 'eco' /* 28차 */, 'gift', 'mgp', 'rcl' /* 29차 */, 'vrep', 'dfr', 'relo' /* 10종1차 */, 'trial', 'loan', 'priv' /* 10종2차 */, 'expiry', 'verify', 'site' /* 10종3차 */, 'billq', 'allergy', 'urgent' /* 10종5차 */, 'kids', 'perk', 'spare' /* 10종6차 */, 'buyvs', 'promise', 'hfeat' /* 10종8차 */, 'repq', 'reno', 'callbk' /* 10종9차 */, 'lemon', 'qna', 'paysp' /* 10종10차 */, 'tnc', 'precheck', 'showroom' /* 10종12차 */, 'absent', 'cond', 'refurb' /* 10종16차 */, 'restart', 'sign', 'parent' /* 10종17차 */].includes(n.go)) return ACT[n.go](); /* 16차 */ if (n.go === 'bills') return ACT.bills(); ACT.go(n.go || 'care'); },
   set: () => push('set'), all: () => { if (!topPage() || topPage().t !== 'all') { s.allq = ''; s.stack.push({ t: 'all' }); } }, cs: () => push('cs'),
   faq: v => s.faqOpen = s.faqOpen === +v ? -1 : +v,
   fset: v => { const i = v.indexOf(','), k = v.slice(0, i), x = v.slice(i + 1); s.f[k] = x === '-' ? '' : /^\d+$/.test(x) ? +x : x; delete s.fErr[k]; },
@@ -6618,7 +6749,7 @@ const ACT = {
   hwshow: v => { const st = hwSt(); st.hide = st.hide.filter(x => x !== v); s.hw = st; hwF = [`hw-hd-${v}`]; toast(`${hwName(v)} 위젯을 다시 보여요`); },
   hwreset: () => { s.hw = null; toast(pzAny(pz.a) ? '홈 위젯을 맞춤 추천 구성으로 되돌렸어요' : '홈 위젯을 기본 구성으로 되돌렸어요'); /* 20차 */ },
   resetdemo: () => ask('데모 데이터를 초기화할까요?', '기기 설정·방문 일정·케어 기록·A/S 등 이 브라우저에 저장된 예시 데이터가 처음 상태로 돌아가요. 디자인 컨셉은 그대로예요.', '초기화', () => {
-    try { localStorage.removeItem(SKEY); localStorage.removeItem(PZKEY); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차 */ Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차 */ Object.values(KT1).forEach(k => localStorage.removeItem(k)); /* 10종1차 */ Object.values(KT2).forEach(k => localStorage.removeItem(k)); /* 10종2차 */ Object.values(KT3).forEach(k => localStorage.removeItem(k)); /* 10종3차 */ Object.values(KT5).forEach(k => localStorage.removeItem(k)); /* 10종5차 */ Object.values(KT6).forEach(k => localStorage.removeItem(k)); /* 10종6차 */ Object.values(KT8).forEach(k => localStorage.removeItem(k)); /* 10종8차 */ Object.values(KT9).forEach(k => localStorage.removeItem(k)); /* 10종9차 */ Object.values(KT10).forEach(k => localStorage.removeItem(k)); /* 10종10차 */ Object.values(KT12).forEach(k => localStorage.removeItem(k)); /* 10종12차 */ } catch (e) {} try { history.replaceState(null, ''); } catch (e) {} location.reload(); })
+    try { localStorage.removeItem(SKEY); localStorage.removeItem(PZKEY); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차 */ Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차 */ Object.values(KT1).forEach(k => localStorage.removeItem(k)); /* 10종1차 */ Object.values(KT2).forEach(k => localStorage.removeItem(k)); /* 10종2차 */ Object.values(KT3).forEach(k => localStorage.removeItem(k)); /* 10종3차 */ Object.values(KT5).forEach(k => localStorage.removeItem(k)); /* 10종5차 */ Object.values(KT6).forEach(k => localStorage.removeItem(k)); /* 10종6차 */ Object.values(KT8).forEach(k => localStorage.removeItem(k)); /* 10종8차 */ Object.values(KT9).forEach(k => localStorage.removeItem(k)); /* 10종9차 */ Object.values(KT10).forEach(k => localStorage.removeItem(k)); /* 10종10차 */ Object.values(KT12).forEach(k => localStorage.removeItem(k)); /* 10종12차 */ Object.values(KT16).forEach(k => localStorage.removeItem(k)); /* 10종16차 */ Object.values(KT17).forEach(k => localStorage.removeItem(k)); /* 10종17차 */ } catch (e) {} try { history.replaceState(null, ''); } catch (e) {} location.reload(); })
 };
 /* 15차: 폼 제출 → 동작 (요청사항 · A/S · Wi-Fi 비밀번호 · 기기 이름) */
 const FORMS = { memo: 'memosub', as: 'assub', pair: 'pairnext', pairname: 'pairname' };
@@ -6645,7 +6776,7 @@ const jo = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); 
 /* 15차: 질문 해석 — 낱말 규칙으로 의도(고장 진단 · 공기 · 필터 · 방문 · 요금 · 수면 · 물)를 골라요 */
 function aiParse(q) {
   const t = String(q || ''), has = re => re.test(t);
-  const k = has(/오류/) ? 'fail' : has(/약관|(요금|가격|렌탈료).{0,4}(인상|조정|오른|올라|바뀐|바뀌)|변경 ?안내/) ? 'tnc' : has(/(방문|관리사).{0,8}(전에|오기 ?전).{0,12}(알리|알려|미리)|미리 ?알리|사전 ?(점검|체크)/) ? 'precheck' : has(/매장|쇼룸|체험관|직접 ?(앉아|누워)/) ? 'showroom' /* 10종12차 */ : has(/(같은|자꾸|또|계속|반복).{0,6}(고장|고쳐|수리)|새 ?제품으로 ?(교환|바꿔)/) ? 'lemon' : has(/써 ?본 ?사람|묻고 ?답|제품.{0,6}질문|질문.{0,4}(남기|올리)/) ? 'qna' : has(/(카드|결제).{0,10}(나눠|나누|따로|각각)|(남편|아내|배우자|가족).{0,6}카드/) ? 'paysp' /* 10종10차 */ : has(/수리비|유상|견적.{0,8}(승인|왔|확인|비싸|내야)/) ? 'repq' : has(/공사|인테리어|리모델링|도배|장판/) ? 'reno' : has(/(전화|통화).{0,10}(예약|원하는 ?시간|받을 ?수|받고 ?싶)|콜백|상담.{0,4}예약/) ? 'callbk' /* 10종9차 */ : has(/숨은 ?기능|기능.{0,6}(더 ?있|모르|안 ?써|알려|추천)|잘 ?쓰는 ?법|활용 ?법/) ? 'hfeat' : has(/보상|지각|(관리사|기사|방문|배송|택배|연락).{0,8}(늦|안 ?왔|안 ?와|오지 ?않|없었)/) ? 'promise' : has(/(사는|구매|일시불|사서|살까).{0,10}(렌탈|나아|나을|유리|비교|싸)|렌탈.{0,8}(구매|사는|비교|유리)|사는 ?게 ?나/) ? 'buyvs' /* 10종8차 */ : has(/아이 ?안전|어린이|키즈|아이가 ?(정수기|온수|버튼|만져|만지|눌러|누르)|온수 ?잠금|차일드/) ? 'kids' : has(/할인.{0,6}(더|찾|받을 ?수|신청|자격)|다자녀|복지 ?할인|장애인|국가유공자|수급|차상위|출산|어르신 ?할인|렌탈료.{0,6}(줄이|아끼|낮추)/) ? 'perk' : has(/여분|재고|쌓였|쌓여|보관 ?기한|필터가 ?(너무 ?)?많/) ? 'spare' /* 10종6차 */ : has(/(두 ?번|이중) ?(청구|결제|나갔|나간|빠져|빠졌)|잘못 ?(청구|나갔|나간|결제)|요금 ?(확인 ?요청|이의|정정)|청구.{0,6}(이상|틀|잘못)|요금이 ?(이상|틀|더 ?나)|할인이 ?(빠졌|안 ?됐)/) ? 'billq' : has(/꽃가루|황사|알레르기|알러지|비염|재채기|콧물/) ? 'allergy' : has(/물이 ?(새|샌|넘쳐|흘러)|누수|타는 ?냄새|연기가|불꽃|스파크|차단기|감전|전기가 ?튀|긴급|멈추지 ?않|끼었|끼여/) ? 'urgent' /* 10종5차 */ : has(/만기|약정 ?(끝|만료|다 ?되)|렌탈 ?(끝|끝나)|소유권|인수(하|할|해)?/) ? 'expiry' : has(/사칭|본인 ?확인|진짜 ?(직원|관리사|기사)|(직원|관리사|기사)[가이]? ?진짜|가짜|확인 ?코드|낯선 ?사람|문 ?열(어|기)/) ? 'verify' : has(/들어갈|설치 ?(공간|자리|가능)|치수|공간이 ?(되|있|충분)|자리가 ?(되|있|충분)|크기가 ?맞/) ? 'site' /* 10종3차 */ : has(/무료 ?체험|체험 ?(신청|해 ?볼|하고|가능|할 ?수)|미리 ?써|써 ?보고 ?(싶|정|결정)/) ? 'trial' : has(/대체 ?기기|임시 ?기기|대여|빌려 ?(주|줄|쓸|써)|수리 ?(동안|하는 ?동안|맡긴)|고치는 ?동안/) ? 'loan' : has(/개인 ?정보|마케팅|광고 ?(문자|메일|전화)|수신 ?(동의|거부)|정보 ?제공 ?동의|내 ?정보 ?(열람|내려|다운|받)|동의 ?(철회|관리|거두)/) ? 'priv' /* 10종2차 */ : has(/방문 ?(결과|보고서)|관리 ?결과|결과지|(지난|저번) ?방문.*(뭘|무엇|뭐)|뭘 ?(했|바꿨|교체했)/) ? 'vrep' : has(/유예|분할|나눠 ?(내|낼)|미뤄|미룰|형편|(요금|렌탈료).*(내기|낼 ?수|내기가) ?(어려|힘들|없)|내기 ?어려/) ? 'dfr' : !has(/이사/) && has(/(다른 ?방|옆 ?방|안방|거실|주방|욕실|베란다)(으)?로 ?(옮|이동)|위치 ?(변경|이동|옮|바꾸)|자리 ?(옮|바꾸|이동)|옮길 ?수|옮기고|옮기려/) ? 'relo' /* 10종1차 */ : has(/선물/) ? 'gift' : has(/관리사 ?(를 |을 )?(바꾸|바꿔|변경|교체)|다른 ?관리사|방문 ?선호|편한 ?(요일|시간)/) ? 'mgp' : has(/리콜|안전 ?점검|무상 ?(부품 ?)?(교체|점검)|결함|시리얼/) ? 'rcl' /* 29차 */ : has(/예약 ?운전|운전 ?예약|타이머|(켜짐|꺼짐) ?예약|시에 ?(자동으로 ?)?(켜|꺼)|매일 .*(켜|꺼)|요일마다/) ? 'sch' : has(/보장|보험|파손|깨졌|깨뜨|떨어뜨|물에 ?(젖|빠)|침수|망가뜨|부서졌/) ? 'prot' : has(/재활용|다 ?쓴 ?(필터|소모품)|쓴 ?필터|필터 ?(수거|버리|버려|반납)|친환경|분리 ?배출/) ? 'eco' /* 28차 */ : has(/전기|전력|kWh|에너지/) ? 'enrg' : has(/업데이트|펌웨어|소프트웨어|최신 ?버전/) ? 'fw' : has(/홈케어|딥 ?클리닝|에어컨|소파|세탁기|후드|청소 ?(서비스|예약)|세척 ?(서비스|예약)|분해 ?세척/) ? 'hcs' /* 27차 */ : has(/명의|승계|양도|계약을? ?(넘기|넘겨)/) ? 'xfer' : has(/결제 ?수단|카드 ?(등록|추가|바꾸)|계좌 ?(등록|추가)|청구서|자동 ?이체 ?실패|결제 ?실패/) ? 'paym' : has(/소모품 ?(사|구매|주문|스토어|뭐|살)|스토어|장바구니|주문|사야|살 ?수|구매/) ? 'shop' /* 26차 */ : has(/쿠폰/) ? 'coupon' : has(/반납|중도 ?해지|해지 ?신청|해약 ?신청|수거/) ? 'term' : has(/제품 ?(후기|리뷰)|사용 ?후기|후기 ?(어때|모아|좋)|리뷰/) || (has(/후기/) && has(/정수기|공기청정기|비데|매트리스|안마의자/)) ? 'prv' /* 25차 */ : has(/상담원|1:1|채팅|사람이랑|사람과/) ? 'chat' : has(/수질|TDS|잔류|염소/) ? 'wq' : has(/달력|캘린더|이번 ?(주|달) ?(케어 ?)?일정|일정 ?한눈/) ? 'cal' : has(/친구|추천 ?코드|지인/) ? 'ref' /* 22차 */ : has(/1년|일 ?년|연간|한 ?해|올해 ?(케어|결산)|결산/) ? 'yrep' : has(/증명서|서류|확인서|계약서|연말 ?정산/) ? 'docs' : has(/관리 ?(플랜|방식|주기)|방문 ?주기|셀프 ?관리로|주기 ?바꾸/) ? 'plan' /* 24차 */ : has(/가족|초대|권한/) ? 'fam' : has(/이사|이전 ?설치|주소 ?이전/) ? 'move' : has(/리포트|보고서|한 ?달 ?케어/) ? 'rep' /* 16차 */ : has(/견적|기기 ?바꾸|업그레이드|신제품|새 ?제품|가습기/) ? 'quote' : has(/평가|후기|별점|만족도/) ? 'review' : has(/여행|부재|출장|휴가|집을? ?비/) ? 'away' /* 18차 */ : has(/안 ?나와|고장|안 ?돼|안돼|소음|소리|멈춰|에러|이상해|냄새 ?나/) ? 'diag' : has(/공기|먼지|미세|VOC|환기|탁해|숨/) ? 'air'
+  const k = has(/오류/) ? 'fail' : has(/단수|정전|물이? ?(안 ?나와|끊)|전기가? ?(나가|끊)|녹물/) ? 'restart' : has(/(가끔|간헐|때때로|밤마다|가끔씩|어쩌다|이따금).{0,16}(소리|냄새|물이? ?새|오류|이상)|이상 ?(기록|일지)/) ? 'sign' : has(/부모님 ?(댁|집)|(엄마|아빠|시댁|친정|본가).{0,4}(집|정수기|비데|기기|렌탈)|떨어져 ?사(는|시)/) ? 'parent' /* 10종17차 */ : has(/집에 ?없(을|는|어도|으면).{0,12}(방문|관리)|부재 ?중 ?방문|비대면 ?방문|출입 ?번호|도어락|열쇠 ?맡|대신 ?맞이/) ? 'absent' : has(/흠집|긁힘|외관|겉모습|상태 ?(사진|기록)|사진.{0,4}(남겨|기록)|파손비/) ? 'cond' : has(/리퍼|전시 ?(제품|품|상품)|싸게 ?빌리/) ? 'refurb' /* 10종16차 */ : has(/약관|(요금|가격|렌탈료).{0,4}(인상|조정|오른|올라|바뀐|바뀌)|변경 ?안내/) ? 'tnc' : has(/(방문|관리사).{0,8}(전에|오기 ?전).{0,12}(알리|알려|미리)|미리 ?알리|사전 ?(점검|체크)/) ? 'precheck' : has(/매장|쇼룸|체험관|직접 ?(앉아|누워)/) ? 'showroom' /* 10종12차 */ : has(/(같은|자꾸|또|계속|반복).{0,6}(고장|고쳐|수리)|새 ?제품으로 ?(교환|바꿔)/) ? 'lemon' : has(/써 ?본 ?사람|묻고 ?답|제품.{0,6}질문|질문.{0,4}(남기|올리)/) ? 'qna' : has(/(카드|결제).{0,10}(나눠|나누|따로|각각)|(남편|아내|배우자|가족).{0,6}카드/) ? 'paysp' /* 10종10차 */ : has(/수리비|유상|견적.{0,8}(승인|왔|확인|비싸|내야)/) ? 'repq' : has(/공사|인테리어|리모델링|도배|장판/) ? 'reno' : has(/(전화|통화).{0,10}(예약|원하는 ?시간|받을 ?수|받고 ?싶)|콜백|상담.{0,4}예약/) ? 'callbk' /* 10종9차 */ : has(/숨은 ?기능|기능.{0,6}(더 ?있|모르|안 ?써|알려|추천)|잘 ?쓰는 ?법|활용 ?법/) ? 'hfeat' : has(/보상|지각|(관리사|기사|방문|배송|택배|연락).{0,8}(늦|안 ?왔|안 ?와|오지 ?않|없었)/) ? 'promise' : has(/(사는|구매|일시불|사서|살까).{0,10}(렌탈|나아|나을|유리|비교|싸)|렌탈.{0,8}(구매|사는|비교|유리)|사는 ?게 ?나/) ? 'buyvs' /* 10종8차 */ : has(/아이 ?안전|어린이|키즈|아이가 ?(정수기|온수|버튼|만져|만지|눌러|누르)|온수 ?잠금|차일드/) ? 'kids' : has(/할인.{0,6}(더|찾|받을 ?수|신청|자격)|다자녀|복지 ?할인|장애인|국가유공자|수급|차상위|출산|어르신 ?할인|렌탈료.{0,6}(줄이|아끼|낮추)/) ? 'perk' : has(/여분|재고|쌓였|쌓여|보관 ?기한|필터가 ?(너무 ?)?많/) ? 'spare' /* 10종6차 */ : has(/(두 ?번|이중) ?(청구|결제|나갔|나간|빠져|빠졌)|잘못 ?(청구|나갔|나간|결제)|요금 ?(확인 ?요청|이의|정정)|청구.{0,6}(이상|틀|잘못)|요금이 ?(이상|틀|더 ?나)|할인이 ?(빠졌|안 ?됐)/) ? 'billq' : has(/꽃가루|황사|알레르기|알러지|비염|재채기|콧물/) ? 'allergy' : has(/물이 ?(새|샌|넘쳐|흘러)|누수|타는 ?냄새|연기가|불꽃|스파크|차단기|감전|전기가 ?튀|긴급|멈추지 ?않|끼었|끼여/) ? 'urgent' /* 10종5차 */ : has(/만기|약정 ?(끝|만료|다 ?되)|렌탈 ?(끝|끝나)|소유권|인수(하|할|해)?/) ? 'expiry' : has(/사칭|본인 ?확인|진짜 ?(직원|관리사|기사)|(직원|관리사|기사)[가이]? ?진짜|가짜|확인 ?코드|낯선 ?사람|문 ?열(어|기)/) ? 'verify' : has(/들어갈|설치 ?(공간|자리|가능)|치수|공간이 ?(되|있|충분)|자리가 ?(되|있|충분)|크기가 ?맞/) ? 'site' /* 10종3차 */ : has(/무료 ?체험|체험 ?(신청|해 ?볼|하고|가능|할 ?수)|미리 ?써|써 ?보고 ?(싶|정|결정)/) ? 'trial' : has(/대체 ?기기|임시 ?기기|대여|빌려 ?(주|줄|쓸|써)|수리 ?(동안|하는 ?동안|맡긴)|고치는 ?동안/) ? 'loan' : has(/개인 ?정보|마케팅|광고 ?(문자|메일|전화)|수신 ?(동의|거부)|정보 ?제공 ?동의|내 ?정보 ?(열람|내려|다운|받)|동의 ?(철회|관리|거두)/) ? 'priv' /* 10종2차 */ : has(/방문 ?(결과|보고서)|관리 ?결과|결과지|(지난|저번) ?방문.*(뭘|무엇|뭐)|뭘 ?(했|바꿨|교체했)/) ? 'vrep' : has(/유예|분할|나눠 ?(내|낼)|미뤄|미룰|형편|(요금|렌탈료).*(내기|낼 ?수|내기가) ?(어려|힘들|없)|내기 ?어려/) ? 'dfr' : !has(/이사/) && has(/(다른 ?방|옆 ?방|안방|거실|주방|욕실|베란다)(으)?로 ?(옮|이동)|위치 ?(변경|이동|옮|바꾸)|자리 ?(옮|바꾸|이동)|옮길 ?수|옮기고|옮기려/) ? 'relo' /* 10종1차 */ : has(/선물/) ? 'gift' : has(/관리사 ?(를 |을 )?(바꾸|바꿔|변경|교체)|다른 ?관리사|방문 ?선호|편한 ?(요일|시간)/) ? 'mgp' : has(/리콜|안전 ?점검|무상 ?(부품 ?)?(교체|점검)|결함|시리얼/) ? 'rcl' /* 29차 */ : has(/예약 ?운전|운전 ?예약|타이머|(켜짐|꺼짐) ?예약|시에 ?(자동으로 ?)?(켜|꺼)|매일 .*(켜|꺼)|요일마다/) ? 'sch' : has(/보장|보험|파손|깨졌|깨뜨|떨어뜨|물에 ?(젖|빠)|침수|망가뜨|부서졌/) ? 'prot' : has(/재활용|다 ?쓴 ?(필터|소모품)|쓴 ?필터|필터 ?(수거|버리|버려|반납)|친환경|분리 ?배출/) ? 'eco' /* 28차 */ : has(/전기|전력|kWh|에너지/) ? 'enrg' : has(/업데이트|펌웨어|소프트웨어|최신 ?버전/) ? 'fw' : has(/홈케어|딥 ?클리닝|에어컨|소파|세탁기|후드|청소 ?(서비스|예약)|세척 ?(서비스|예약)|분해 ?세척/) ? 'hcs' /* 27차 */ : has(/명의|승계|양도|계약을? ?(넘기|넘겨)/) ? 'xfer' : has(/결제 ?수단|카드 ?(등록|추가|바꾸)|계좌 ?(등록|추가)|청구서|자동 ?이체 ?실패|결제 ?실패/) ? 'paym' : has(/소모품 ?(사|구매|주문|스토어|뭐|살)|스토어|장바구니|주문|사야|살 ?수|구매/) ? 'shop' /* 26차 */ : has(/쿠폰/) ? 'coupon' : has(/반납|중도 ?해지|해지 ?신청|해약 ?신청|수거/) ? 'term' : has(/제품 ?(후기|리뷰)|사용 ?후기|후기 ?(어때|모아|좋)|리뷰/) || (has(/후기/) && has(/정수기|공기청정기|비데|매트리스|안마의자/)) ? 'prv' /* 25차 */ : has(/상담원|1:1|채팅|사람이랑|사람과/) ? 'chat' : has(/수질|TDS|잔류|염소/) ? 'wq' : has(/달력|캘린더|이번 ?(주|달) ?(케어 ?)?일정|일정 ?한눈/) ? 'cal' : has(/친구|추천 ?코드|지인/) ? 'ref' /* 22차 */ : has(/1년|일 ?년|연간|한 ?해|올해 ?(케어|결산)|결산/) ? 'yrep' : has(/증명서|서류|확인서|계약서|연말 ?정산/) ? 'docs' : has(/관리 ?(플랜|방식|주기)|방문 ?주기|셀프 ?관리로|주기 ?바꾸/) ? 'plan' /* 24차 */ : has(/가족|초대|권한/) ? 'fam' : has(/이사|이전 ?설치|주소 ?이전/) ? 'move' : has(/리포트|보고서|한 ?달 ?케어/) ? 'rep' /* 16차 */ : has(/견적|기기 ?바꾸|업그레이드|신제품|새 ?제품|가습기/) ? 'quote' : has(/평가|후기|별점|만족도/) ? 'review' : has(/여행|부재|출장|휴가|집을? ?비/) ? 'away' /* 18차 */ : has(/안 ?나와|고장|안 ?돼|안돼|소음|소리|멈춰|에러|이상해|냄새 ?나/) ? 'diag' : has(/공기|먼지|미세|VOC|환기|탁해|숨/) ? 'air'
     : has(/필터|교체|소모품|바꿔|갈아/) ? 'fil' : has(/방문|관리사|일정|점검|박지은|코디/) ? 'visit' : has(/물 |물을|음수|마셨|TDS|수질/) ? 'water'
     : has(/요금|결제|청구|얼마|렌탈료|위약금|약정|할인/) ? 'bill' : has(/수면|잠|매트리스|잘 ?잤/) ? 'sleep' : has(/물|정수/) ? 'water' : 'help';
   const d = s.devs.find(x => t.includes(x.n) || t.includes(KN[x.k]));
@@ -6714,7 +6845,7 @@ function aiGen(m) {
   if (aiCfg.fail || (o.k === 'fail' && !m.tries)) return null;
   /* 기기 화면의 ✨ 버튼: 그 기기 종류에 맞는 답 */
   if (m.ctx && m.ctx.dev) { const d = devBy(m.ctx.dev); o.dev = d.id; if (o.k === 'help') o.k = { ap: 'air', wp: 'water', mt: 'sleep' }[d.k] || 'fil'; }
-  return ({ air: aiAir, fil: aiFil, visit: aiVisit, bill: aiBill, water: aiWater, sleep: aiSleep, diag: aiDiag, fam: aiFam, rep: aiRep, move: aiMove /* 16차 */, quote: aiQuote, review: aiRev, away: aiAway /* 18차 */, chat: aiChat22, wq: aiWq, cal: aiCal, ref: aiRef /* 22차 */, yrep: aiYr, docs: aiDocs, plan: aiPlan /* 24차 */, coupon: aiCp, prv: aiPv, term: aiTm /* 25차 */, paym: aiPm, shop: aiSp, xfer: aiXf /* 26차 */, enrg: aiEn, fw: aiFw, hcs: aiHc /* 27차 */, sch: aiSc, prot: aiPr, eco: aiEc /* 28차 */, gift: aiGf, mgp: aiMp, rcl: aiRc /* 29차 */, vrep: aiVr, dfr: aiDf, relo: aiRl /* 10종1차 */, trial: aiTr, loan: aiLn, priv: aiPvT2 /* 10종2차 */, expiry: aiEx, verify: aiVf, site: aiSt /* 10종3차 */, billq: aiBq, allergy: aiAl, urgent: aiUg /* 10종5차 */, kids: aiKd, perk: aiPk, spare: aiSr /* 10종6차 */, buyvs: aiBv, promise: aiVw, hfeat: aiHf /* 10종8차 */, repq: aiRq, reno: aiRn, callbk: aiCb /* 10종9차 */, lemon: aiLm, qna: aiQa, paysp: aiPs /* 10종10차 */, tnc: aiTn, precheck: aiPc, showroom: aiShw /* 10종12차 */ }[o.k] || aiHelp)(o, m);
+  return ({ air: aiAir, fil: aiFil, visit: aiVisit, bill: aiBill, water: aiWater, sleep: aiSleep, diag: aiDiag, fam: aiFam, rep: aiRep, move: aiMove /* 16차 */, quote: aiQuote, review: aiRev, away: aiAway /* 18차 */, chat: aiChat22, wq: aiWq, cal: aiCal, ref: aiRef /* 22차 */, yrep: aiYr, docs: aiDocs, plan: aiPlan /* 24차 */, coupon: aiCp, prv: aiPv, term: aiTm /* 25차 */, paym: aiPm, shop: aiSp, xfer: aiXf /* 26차 */, enrg: aiEn, fw: aiFw, hcs: aiHc /* 27차 */, sch: aiSc, prot: aiPr, eco: aiEc /* 28차 */, gift: aiGf, mgp: aiMp, rcl: aiRc /* 29차 */, vrep: aiVr, dfr: aiDf, relo: aiRl /* 10종1차 */, trial: aiTr, loan: aiLn, priv: aiPvT2 /* 10종2차 */, expiry: aiEx, verify: aiVf, site: aiSt /* 10종3차 */, billq: aiBq, allergy: aiAl, urgent: aiUg /* 10종5차 */, kids: aiKd, perk: aiPk, spare: aiSr /* 10종6차 */, buyvs: aiBv, promise: aiVw, hfeat: aiHf /* 10종8차 */, repq: aiRq, reno: aiRn, callbk: aiCb /* 10종9차 */, lemon: aiLm, qna: aiQa, paysp: aiPs /* 10종10차 */, tnc: aiTn, precheck: aiPc, showroom: aiShw /* 10종12차 */, absent: aiAb16, cond: aiCd16, refurb: aiRz16 /* 10종16차 */, restart: aiRs17, sign: aiSg17, parent: aiPt17 /* 10종17차 */ }[o.k] || aiHelp)(o, m);
 }
 
 /* ---------- 12차: 대화 · 스트리밍 표시(점 3개 → 글자가 흘러나옴, 중지 가능, 동작 줄이기면 한 번에) ---------- */
@@ -6916,7 +7047,7 @@ document.addEventListener('input', e => {
     return; }
   if (e.target.matches('#qd, #q1')) acFill(e.target);
   /* 9차: 팔레트·전체 메뉴 검색은 목록만 다시 그려요 */
-  if (e.target.id === 'palq' && s.pal) { s.pal.q = e.target.value; s.pal.i = 0; palFill(); }
+  if (e.target.id === 'palq' && s.pal) { s.pal.q = e.target.value; s.pal.i = 0; s.pal.ex = []; palFill(); palAnnounce(); /* 10종15차: 새 검색어면 펼침 초기화 · 멈춘 뒤 결과 수 읽기 */ }
   if (e.target.id === 'allq') { s.allq = e.target.value; $('#alllist').innerHTML = allList(); }
 });
 document.addEventListener('focusin', e => { if (e.target.matches('#qd, #q1')) { if (acMute) { acMute = false; return; } acFill(e.target); } });
@@ -6927,7 +7058,7 @@ document.addEventListener('keydown', e => {
   if (!s.pal) return;
   if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); palClose(); return; }
   if (e.target.id !== 'palq') return;
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = palItems(s.pal.q).length; if (n) { s.pal.i = (Math.min(s.pal.i, n - 1) + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; palFill(); } }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = palOpts(s.pal.q).length; if (n) { s.pal.i = (Math.min(s.pal.i, n - 1) + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; palFill(); } }
   else if (e.key === 'Enter') { e.preventDefault(); palRun(); }
 }, true);
 document.addEventListener('keydown', e => {
@@ -6985,6 +7116,32 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && dzOpen) { dzOpen = false; renderDz(); const btn = $('#dz .dz-btn'); if (btn) btn.focus(); }
 });
+/* 10종15차: 디자인 버튼 자리 — 탭 바·홈 주 행동(.hcta)·아래 CTA 막대(.mvnav)가 버튼 줄에 있으면 그 위로(탭 바 12px, 그 밖 8px 간격).
+   --dz-b = 버튼 아래끝 높이, --dz-avail = 패널이 쓸 수 있는 높이, --dz-room = 바닥글 아래 여백, 토스트가 겹치면 body.dz-tup */
+let dzRaf = 0;
+const dzQ = () => { if (!dzRaf) dzRaf = requestAnimationFrame(dzPlace); };
+function dzPlace() {
+  dzRaf = 0; if (vtBusy) { dzQ(); return; } /* 화면 전환 준비 중엔 다음 프레임에 */ const dz = $('#dz'), b = dz && dz.querySelector('.dz-btn'); if (!b) return;
+  const H = innerHeight, Wd = document.documentElement.clientWidth, mob = innerWidth < 768, R = mob ? 12 : 16, bw = b.offsetWidth || 90, bh = b.offsetHeight || 40, x0 = Wd - R - bw, x1 = Wd - R;
+  let lift = mob ? 12 : 16;
+  document.querySelectorAll('#app > .tb, #app .hcta.on, #app .mvnav').forEach(el => {
+    if (!el.getClientRects().length) return; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') return;
+    const r = el.getBoundingClientRect(); if (r.right <= x0 || r.left >= x1) return;
+    const fx = cs.position === 'fixed', top = fx ? H - (parseFloat(cs.bottom) || 0) - el.offsetHeight : r.top; /* 고정 막대는 움직임(transform) 빼고 제자리로 */
+    if (top >= H || top < H / 2 || (!fx && r.bottom < H - (parseFloat(cs.bottom) || 0) - 2)) return; /* 화면 아래쪽 고정 막대 · 붙어 있는(sticky) 막대만 */
+    lift = Math.max(lift, H - top + (el.classList.contains('tb') ? 12 : 8));
+  });
+  if (dz.style.getPropertyValue('--dz-b') !== lift + 'px') dz.style.setProperty('--dz-b', lift + 'px');
+  const btop = H - Math.max(lift, mob ? 12 : 16) - bh;
+  const av = Math.max(160, btop - 8 - 16) + 'px'; if (dz.style.getPropertyValue('--dz-avail') !== av) dz.style.setProperty('--dz-avail', av);
+  const rm = (lift + bh + 24) + 'px'; if (document.documentElement.style.getPropertyValue('--dz-room') !== rm) document.documentElement.style.setProperty('--dz-room', rm); /* 올라간 버튼(홈 주 행동 위)까지 */
+  const t = $('#app > .toast'), was = document.body.classList.contains('dz-tup'); let up = false; /* 이미 올렸으면 토스트가 있는 동안 유지(클래스를 뺐다 넣으며 전체 스타일을 다시 계산하지 않게) */
+  if (t) { if (was) up = true; else { const tr = t.getBoundingClientRect(); up = tr.right > x0 && tr.left < x1 && tr.bottom > btop && tr.top < btop + bh; } }
+  const dt = (H - btop + 8) + 'px'; if (document.documentElement.style.getPropertyValue('--dz-top') !== dt) document.documentElement.style.setProperty('--dz-top', dt); if (up !== was) document.body.classList.toggle('dz-tup', up);
+}
+new MutationObserver(dzQ).observe(document.getElementById('app'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+new MutationObserver(dzQ).observe(document.getElementById('dz'), { childList: true });
+addEventListener('resize', dzQ); addEventListener('scroll', dzQ, { passive: true });
 
 /* ================= 13차: 모션·인터랙션 엔진 =================
    ① 화면 전환: 탭 = 짧은 페이드+살짝 위로, 깊은 화면 = 오른쪽에서 push / 뒤로 = pop. View Transitions API가 있으면 쓰고, 없으면 main에 CSS 애니메이션
@@ -13845,6 +14002,755 @@ Object.assign(ACT, {
 });
 /* 10종12차: 헤드리스 점검용 */
 window.__t12 = { TNS, PCS, SRV, saveT12, KT12, tnAll, tnTodo, pcBad, pcLeft, srStores, srFull, srDays, TNL, SRL };
+
+/* =====================================================================
+   10종16차: 새 기능 3가지 — ① 집에 없을 때 방문 받기(들어오는 방법: 1회용 출입 번호·열쇠 맡기기·가족/이웃 대신 맞이 → 이번만/앞으로 계속 → 입·퇴실 알림·작업 사진 → 끝난 뒤 이상 없음/문제 알리기)
+   ② 기기 상태 사진 기록(기기·이유 → 앞·옆·위·뒤 면마다 사진·깨끗함/흠집 크기 → 기록 보관 → 관리사 확인 받기 → 지난 기록과 비교)
+   ③ 전시·리퍼 제품 특가(매장 전시품·반납 리퍼 기기 → 등급·흠 설명·아끼는 금액 → 24시간 잡아 두기 → 렌탈 신청 → 설치 확정 · 다 나간 제품은 입고 알림)
+   방문자 본인 확인 · 장기 부재 케어 · 관리사·방문 선호(집 안 주의) · 반납·해지 신청 · 안심 케어 보장 · 견적 · 체험 매장과는 따로예요(필요하면 그 화면으로 이어 줘요)
+   저장: careon-t16-absent · careon-t16-cond · careon-t16-refurb (앱 초기화 때 함께 지워요)
+   ===================================================================== */
+const KT16 = { ab: 'careon-t16-absent', cd: 'careon-t16-cond', rz: 'careon-t16-refurb' }; // 10종16차
+const ldT16 = k => { try { const o = JSON.parse(localStorage.getItem(KT16[k]) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; } }; // 10종16차
+const offT16 = () => RT.net === 'off'; // 10종16차
+const hm16 = (t, n) => { const [h, m] = String(t).split(':').map(Number), x = h * 60 + m + n; return `${String(Math.floor(x / 60) % 24).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; }; // 10종16차
+const okHM16 = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || '')); // 10종16차
+const phOk16 = v => /^01\d-?(\d{3,4}|\*{4})-?\d{4}$/.test(String(v || '').trim()); // 10종16차: 가족 목록의 가린 번호(010-****-3381)도 그대로 받아요
+/* 10종16차: 사진 자리(목업) — 면 이름이나 번호를 붙인 작은 칸 */
+const ph16 = (L, lab) => `<div class="ph16">${L.map((t, i) => `<span class="ph16i" role="img" aria-label="${esc(lab)} ${i + 1} · ${esc(String(t))}">${ic('cam', 16)}<small>${esc(String(t))}</small></span>`).join('')}</div>`;
+
+/* ---------- 10종16차 ① 집에 없을 때 방문 받기 ---------- */
+const ABHOW = { code: ['1회용 출입 번호', '방문 30분 전에 문자로 보내고 방문이 끝나면 바뀌어요 · 임시 번호를 쓸 수 있는 도어락만'], key: ['열쇠 맡기기', '관리사가 신분증을 보여 주고 받아 가요 · 끝나면 같은 곳에 돌려놔요'], proxy: ['가족·이웃이 대신 맞이', '대신 맞을 분에게 관리사 이름·사진을 문자로 보내요'] };
+const ABKP = [['guard', '경비실'], ['office', '관리사무소'], ['box', '무인 택배함']];
+const ABST = { ok: '허락함', q: '보낼 예정' };
+const ABH0 = [{ id: 'ah1', d: '06.27', how: 'code', tin: '10:05', tout: '10:48', ph: 4, rv: 'ok', memo: '', sq: 0 }];
+const AB = (() => { const o = ldT16('ab') || {}, x = o.a; let a = null;
+  if (x && typeof x === 'object' && ABHOW[x.how] && ['once', 'all'].includes(x.sc) && ABST[x.st] && okMD8(x.at))
+    a = { how: x.how, kp: ABKP.some(k => k[0] === x.kp) ? x.kp : 'guard', pn: str25(x.pn, 20), pp: str25(x.pp, 20), sc: x.sc, io: x.io ? 1 : 0, ph: x.ph ? 1 : 0, st: x.st, at: x.at, vd: okMD8(x.vd) ? x.vd : s.visit.d };
+  if (a && a.how === 'proxy' && (a.pn.length < 2 || !phOk16(a.pp))) a = null;
+  const H = Array.isArray(o.H) ? o.H.filter(h => h && typeof h.id === 'string' && okMD8(h.d) && ABHOW[h.how] && okHM16(h.tin) && okHM16(h.tout) && [null, 'ok', 'bad'].includes(h.rv == null ? null : h.rv))
+    .map(h => ({ id: h.id.slice(0, 24), d: h.d, how: h.how, tin: h.tin, tout: h.tout, ph: Math.max(0, Math.min(8, Math.floor(+h.ph) || 0)), rv: h.rv || null, memo: str25(h.memo, 200), sq: h.rv === 'bad' && h.sq ? 1 : 0 })).slice(0, 12) : ABH0.map(h => ({ ...h }));
+  const live = a && a.st === 'ok' && o.live && okHM16(o.live.tin) ? { tin: o.live.tin } : null;
+  return { a, H, live, ev: o.ev ? 1 : 0, ed: false, how: null, kp: 'guard', sc: 'once', io: true, ph: true, ag: false, rvo: null, err: {} }; })();
+const abLocked = () => dLeft(s.visit.d) < 1;
+const abHowTxt = a => a.how === 'key' ? `${ABKP.find(k => k[0] === a.kp)[1]}에 열쇠 맡기기` : a.how === 'proxy' ? `${a.pn}${__jo(a.pn, '이(가)')} 대신 맞이` : ABHOW.code[0];
+const abScTxt = a => a.sc === 'once' ? `${s.visit.d} 방문만` : '앞으로 계속';
+const abLine = () => AB.live ? `지금 방문 중 · ${AB.live.tin} 입실` : AB.a ? `${abHowTxt(AB.a)} · ${abScTxt(AB.a)}${AB.a.st === 'q' ? ' · 보낼 예정' : ''}` : abLocked() ? '방문 당일엔 상담 전화로 알려 주세요' : `${s.visit.d} 방문 날 집에 없으면 미리 허락해 두기`;
+const abWidget = () => `<div class="billw"><span class="mut">집에 없을 때 방문</span><b>${AB.live ? '지금 방문 중' : AB.a ? ABST[AB.a.st] : '허락 안 함'}</b><span class="mut">${AB.a ? `${esc(abHowTxt(AB.a))} · ${s.visit.d} 방문` : `${s.visit.d} 방문 · <span class="num">${ddT12(s.visit.d)}</span>`}</span></div>`;
+function abForm() { const E = AB.err, ed = !!AB.a, F = (s.fam && Array.isArray(s.fam.mem) ? s.fam.mem : []).filter(m => !m.own && m.ph);
+  return `<form class="cosec costack" data-form="ab16" aria-labelledby="abfh" novalidate><div class="sec"><h3 id="abfh" tabindex="-1">${ed ? '허락 내용 바꾸기' : '집에 없을 때 방문 허락하기'}</h3>${ed ? '<button type="button" class="chip" data-a="abedit" data-v="">바꾸지 않기</button>' : ''}</div>
+    <span class="lbl" id="abhl">1. 관리사가 들어오는 방법</span><div role="radiogroup" aria-labelledby="abhl" ${E.how ? 'aria-describedby="e-abhow"' : ''}>${Object.entries(ABHOW).map(([k, [t, d]]) => rad3(AB.how === k, 'abhow', k, t, d)).join('')}</div>
+    ${E.how ? `<em class="ferr" id="e-abhow" role="alert">${E.how}</em>` : ''}
+    ${AB.how === 'key' ? `<span class="lbl" id="abkl">열쇠 맡길 곳</span>${seg28('열쇠 맡길 곳', 'abkp', AB.kp, ABKP).replace('aria-label="열쇠 맡길 곳"', 'aria-labelledby="abkl"')}` : ''}
+    ${AB.how === 'proxy' ? `${F.length ? `<div class="chips" role="group" aria-label="가족에서 고르기">${F.map(m => `<button type="button" class="chip" data-a="abfam" data-v="${m.id}">${esc(m.n)} (${esc(m.rel)})</button>`).join('')}</div>` : ''}
+      ${fld('abpn', '대신 맞을 분 이름', 'text', '예: 이준호', 'maxlength="20"')}${ferr('abpn')}${fld('abpp', '대신 맞을 분 연락처', 'tel', '010-0000-0000', 'maxlength="13" inputmode="tel"')}${ferr('abpp')}` : ''}
+    <span class="lbl" id="abscl">2. 언제까지</span>${seg26('언제까지', 'absc', AB.sc, [['once', `이번 방문만 (${s.visit.d})`], ['all', '앞으로 계속']]).replace('aria-label="언제까지"', 'aria-labelledby="abscl"')}
+    <span class="lbl">3. 받을 소식</span>
+    ${chk26('abio', AB.io, '들어가고 나올 때 알림', '입실·퇴실 시각을 바로 알려 드려요', '', '')}
+    ${chk26('abph', AB.ph, '작업 전후 사진 받기', '기기 주변만 찍어 방문 결과에 붙여요', '', '')}
+    ${chk26('abag', AB.ag, '집에 없는 동안 방문하는 데 동의해요', '관리사는 기기가 있는 곳만 들어가요 · 문제가 생기면 방문 뒤 바로 알려 주세요', E.ag, 'abag')}
+    ${E.ag ? `<em class="ferr" id="e-abag" role="alert">${E.ag}</em>` : ''}
+    ${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">${ed ? '바꾼 내용 보내기' : '허락 보내기'}</button><span class="mut">집 안에서 조심할 것은 관리사·방문 선호에서 적어요</span></div></form>`; }
+function abHist(h) { const op = AB.rvo === h.id, nm = `${h.d} 방문`;
+  return `<li class="tmrow" id="abh-${h.id}"><div class="sec"><b>${h.d}(${dow(h.d)}) 방문</b><span class="st${h.rv === 'ok' ? ' go' : ''}">${h.rv === 'ok' ? '이상 없음' : h.rv === 'bad' ? (h.sq ? '보낼 예정' : '확인 요청함') : '확인 전'}</span></div>
+    <span class="mut">${ABHOW[h.how][0]} · 입실 <span class="num">${h.tin}</span> · 퇴실 <span class="num">${h.tout}</span> · 사진 ${h.ph}장</span>
+    ${h.ph ? ph16(Array.from({ length: h.ph }, (_, i) => i < h.ph / 2 ? '전' : '후'), `${nm} 작업 사진`) : ''}
+    ${h.memo ? `<span class="mut">남긴 내용 · ${esc(h.memo)}</span>` : ''}
+    ${h.rv === 'bad' ? `<span class="mut">${h.sq ? '연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요' : '케어센터가 사진과 기록을 보고 하루 안에 연락드려요'}</span><div class="oacts"><button type="button" class="chip" data-a="promise" aria-label="${nm} · 서비스 약속 보상으로">서비스 약속 보상</button></div>` : ''}
+    ${!h.rv ? op ? `<form class="costack" data-form="abrv16" aria-label="${nm} 문제 알리기" novalidate>${fld('abmemo', '어떤 문제인가요', 'text', '예: 욕실 바닥에 물기가 남아 있어요', 'maxlength="200"')}${ferr('abmemo')}
+        ${AB.err.rnet ? `<em class="ferr" role="alert">${AB.err.rnet}</em>` : ''}<div class="oacts"><button class="btn" type="submit">케어센터에 알리기</button><button type="button" class="chip" data-a="abrvx">닫기</button></div></form>`
+      : `<div class="oacts"><button type="button" class="btn sub" data-a="abrv" data-v="${h.id}:ok" aria-label="${nm} 이상 없어요">이상 없어요</button><button type="button" class="chip" data-a="abrv" data-v="${h.id}:bad" aria-label="${nm} 문제가 있어요">문제가 있어요</button></div>` : ''}</li>`; }
+function vAbsent() {
+  const v = s.visit, a = AB.a, E = AB.err, lk = abLocked(), moved = a && a.sc === 'once' && a.vd !== v.d;
+  return `<div class="wrap pg t16ab"><h1 class="d-only">집에 없을 때 방문 받기</h1>${errBan26('방문 소식을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="absh"><div class="sec"><h3 id="absh" tabindex="-1">다음 방문</h3><span class="st${a ? ' go' : ''}">${AB.live ? '지금 방문 중' : a ? ABST[a.st] : '집에서 맞이'}</span></div>
+      <div class="alnow"><div><span class="mut">방문 날</span><b><span class="num">${v.d}</span>(${dow(v.d)}) <span class="num">${v.tm}</span></b></div><div><span class="mut">들어오는 방법</span><b>${a ? ABHOW[a.how][0] : '집에서 맞이'}</b></div></div>
+      ${a ? `<span class="mut">${esc(abHowTxt(a))}${a.how === 'proxy' ? ` · <span class="num">${esc(a.pp)}</span>` : ''} · ${abScTxt(a)} · ${a.io ? '입·퇴실 알림 켬' : '입·퇴실 알림 끔'} · ${a.ph ? '사진 받기' : '사진 안 받기'}</span>`
+        : `<span class="mut">맞벌이·출장으로 방문 날 집에 없으면, 들어오는 방법을 미리 정해 두고 ${MGR.n} 관리사가 혼자 관리해요. 끝나면 입·퇴실 시각과 사진으로 확인해요.</span>`}
+      ${AB.live ? `<div class="vrdet" role="status"><b>지금 방문 중</b><span>${MGR.n} 관리사가 <span class="num">${AB.live.tin}</span>에 들어왔어요 · 끝나면 알려 드려요</span></div>` : ''}
+      ${moved ? `<span class="mut">방문 날짜가 ${a.vd}에서 ${v.d}${__jo(v.d, '(으)로')} 바뀌었어요 · 허락은 새 날짜에 그대로 적용해요</span>` : ''}
+      ${a && a.st === 'q' ? '<span class="mut">연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요</span>' : ''}
+      ${E.pnet ? `<em class="ferr" role="alert">${E.pnet}</em>` : ''}
+      ${lk ? '<span class="mut">방문 당일이라 앱에서 바꿀 수 없어요 · 상담 전화를 예약하거나 관리사에게 직접 알려 주세요.</span>' : a && !AB.ed ? `<div class="oacts"><button type="button" class="btn sub" data-a="abedit" data-v="1">허락 내용 바꾸기</button><button type="button" class="chip" data-a="abcx">허락 거두기</button></div>` : ''}</section>
+    ${!lk && (!a || AB.ed) ? abForm() : ''}
+    <section class="cosec" aria-labelledby="abhh"><div class="sec"><h3 id="abhh" tabindex="-1">지난 부재 중 방문</h3><span class="mut">${AB.H.length}건</span></div>
+      ${AB.H.length ? `<ul class="rvlist tmlist">${AB.H.map(abHist).join('')}</ul>` : emptyH('empty', '집에 없을 때 받은 방문이 아직 없어요', '허락해 두면 방문이 끝난 뒤 입·퇴실 시각과 사진이 여기에 모여요.', '', 1)}</section>
+    <section class="cosec"><button class="setrow" data-a="verify"><span><span>방문자 본인 확인</span><span class="mut">오늘 오는 관리사가 맞는지 확인</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="mgp"><span><span>관리사·방문 선호</span><span class="mut">아기 수면·덧신처럼 집 안에서 조심할 것</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="away"><span><span>장기 부재 케어</span><span class="mut">여행·출장으로 며칠 비울 때는 방문 미루기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '방문 날 집에 없으면 관리 못 받아?', 'AI에게 부재 중 방문 묻기')}</div>`;
+}
+function abEv() { /* 10종16차 데모 이벤트: 허락했으면 입실 → 퇴실(사진·확인 요청) / 안 했으면 방문 전 알림 */
+  let n; const a = AB.a;
+  if (a && a.st === 'ok' && !AB.live) { AB.live = { tin: hm16(s.visit.tm, 3) }; AB.ev = 1; saveT16();
+    if (!a.io) { rtSoft(); return `입실 알림을 꺼 두어 알림 없이 기록만 남겼어요 · ${AB.live.tin} 입실`; }
+    n = rtNotify('visit', `${MGR.n} 관리사가 들어왔어요 · ${AB.live.tin} · ${abHowTxt(a)}`, { go: 'absent', bt: '부재 중 방문' }); rtSoft(); return rtNote(n, 'visit'); }
+  if (AB.live && a) { const h = { id: id25('ah'), d: s.visit.d, how: a.how, tin: AB.live.tin, tout: hm16(AB.live.tin, 41), ph: a.ph ? 4 : 0, rv: null, memo: '', sq: 0 };
+    AB.H.unshift(h); if (AB.H.length > 12) AB.H.length = 12; AB.live = null; if (a.sc === 'once') AB.a = null; saveT16();
+    n = rtNotify('visit', `방문 관리가 끝났어요 · ${h.tout} 퇴실${h.ph ? ` · 사진 ${h.ph}장` : ''} · 이상이 없는지 확인해 주세요`, { go: 'absent', bt: '부재 중 방문', imp: true }); rtSoft(); return rtNote(n, 'visit'); }
+  if (!a && !AB.ev && !abLocked()) { AB.ev = 1; saveT16();
+    n = rtNotify('visit', `${s.visit.d} 방문 날 집에 없으면 미리 허락해 두세요 · 1회용 출입 번호·열쇠 맡기기·대신 맞이`, { go: 'absent', bt: '부재 중 방문' }); rtSoft(); return rtNote(n, 'visit'); }
+  return a ? '허락한 방문을 기다리는 중이에요' : '허락한 부재 중 방문이 없어요 · 허락하면 입·퇴실 소식이 와요';
+}
+
+/* ---------- 10종16차 ② 기기 상태 사진 기록 ---------- */
+const CDF = [['front', '앞'], ['side', '옆'], ['top', '위'], ['back', '뒤']];
+const CDW = [['inst', '설치 직후'], ['move', '이사 전'], ['ret', '반납 전'], ['xfer', '명의 변경 전'], ['etc', '그냥 남겨 두기']];
+const CDSZ = [['s', '작음'], ['m', '중간'], ['l', '큼']];
+const CDSZD = { s: '1cm 미만', m: '1~5cm', l: '5cm 넘게' };
+const CDST = { saved: '내 기록', req: '확인 요청함', q: '보낼 예정', ack: '관리사 확인' };
+const CDR0 = [{ id: 'cr1', dev: 3, at: '03.14', w: 'inst', F: { front: { ok: 1 }, side: { ok: 0, sz: 's', memo: '오른쪽 옆 아래 작은 긁힘' }, top: { ok: 1 }, back: { ok: 1 } }, st: 'ack', ack: '설치 때 함께 확인했어요 · 설치 전부터 있던 긁힘으로 남겼어요' }];
+const cdFOk = F => !!F && typeof F === 'object' && CDF.every(([k]) => F[k] && [0, 1].includes(F[k].ok) && (F[k].ok === 1 || CDSZ.some(z => z[0] === F[k].sz)));
+const CD = (() => { const o = ldT16('cd') || {};
+  const R = Array.isArray(o.R) ? o.R.filter(r => r && typeof r.id === 'string' && devBy(r.dev) && okMD8(r.at) && CDW.some(w => w[0] === r.w) && CDST[r.st] && cdFOk(r.F))
+    .map(r => ({ id: r.id.slice(0, 24), dev: +r.dev, at: r.at, w: r.w, F: Object.fromEntries(CDF.map(([k]) => [k, r.F[k].ok ? { ok: 1 } : { ok: 0, sz: r.F[k].sz, memo: str25(r.F[k].memo, 60) }])), st: r.st, ack: str25(r.ack, 200) })).slice(0, 20)
+    : CDR0.map(r => JSON.parse(JSON.stringify(r)));
+  return { R, ev: o.ev ? 1 : 0, dev: null, w: null, F: {}, P: [], err: {} }; })();
+const cdW = k => (CDW.find(w => w[0] === k) || [0, '기록'])[1];
+const cdRs = () => CD.R.filter(r => devBy(r.dev));
+const cdFl = r => CDF.filter(([k]) => r.F[k].ok === 0);
+const cdSum = r => { const L = cdFl(r); return L.length ? `흠집·얼룩 ${L.length}곳 · ${L.map(([k, n]) => `${n}(${CDSZ.find(z => z[0] === r.F[k].sz)[1]})`).join(' · ')}` : '흠집 없이 깨끗해요'; };
+const cdPrev = r => { const L = cdRs(), i = L.indexOf(r); return L.slice(i + 1).find(y => y.dev === r.dev) || null; };
+const cdNew = r => { const p = cdPrev(r); if (!p) return ''; const N = cdFl(r).filter(([k]) => p.F[k].ok === 1); return N.length ? `${p.at} 기록보다 새로 생긴 곳 · ${N.map(f => f[1]).join(' · ')}` : `${p.at} 기록과 견줘 새로 생긴 흠집은 없어요`; };
+const cdLast = id => { const r = cdRs().find(y => y.dev === id); return r ? `마지막 기록 ${r.at}` : '기록 없음'; };
+const cdLine = () => { const L = cdRs(), q = L.filter(r => r.st === 'req' || r.st === 'q').length; return L.length ? `기록 ${L.length}건 · 마지막 ${L[0].at} ${devN12(L[0].dev)}${q ? ` · 확인 기다림 ${q}건` : ''}` : '반납·이사 전에 기기 겉모습 사진으로 남기기'; };
+function cdRow(r) { const nm = `${devN12(r.dev)} ${r.at}`, nw = cdNew(r);
+  return `<li class="tmrow" id="cdr-${r.id}"><div class="sec"><b>${esc(devN12(r.dev))} · ${cdW(r.w)}</b><span class="st${r.st === 'ack' ? ' go' : ''}">${CDST[r.st]}</span></div>
+    <span class="mut"><span class="num">${r.at}</span> 기록 · 사진 4장 · ${cdSum(r)}</span>
+    ${ph16(CDF.map(f => f[1]), `${nm} 사진`)}
+    ${cdFl(r).filter(([k]) => r.F[k].memo).map(([k, n]) => `<span class="mut">${n} · ${esc(r.F[k].memo)}</span>`).join('')}
+    ${nw ? `<span class="mut">${nw}</span>` : ''}
+    ${r.st === 'ack' && r.ack ? `<div class="vrdet"><b>관리사 확인</b><span>${esc(r.ack)}</span></div>` : ''}
+    ${r.st === 'q' ? '<span class="mut">연결이 없어 확인 요청을 보내지 못했어요 · 연결되면 자동으로 보내요</span>' : r.st === 'req' ? `<span class="mut">${s.visit.d} 방문 때 ${MGR.n} 관리사가 직접 보고 확인해요</span>` : ''}
+    <div class="oacts">${r.st === 'saved' ? `<button type="button" class="btn sub" data-a="cdreq" data-v="${r.id}" aria-label="${esc(nm)} 기록 관리사 확인 받기">관리사 확인 받기</button>` : ''}<button type="button" class="chip" data-a="cddel" data-v="${r.id}" aria-label="${esc(nm)} 기록 지우기">기록 지우기</button></div></li>`; }
+function cdFace([k, n]) { const x = CD.F[k], tk = CD.P.includes(k), er = CD.err['f' + k];
+  return `<li class="tmrow" id="cdf-${k}"><div class="sec"><b>${n}면</b><span class="st${tk && x ? ' go' : ''}">${tk ? '사진 찍음' : '사진 전'}</span></div>
+    <div class="oacts"><button type="button" class="chip${tk ? ' on' : ''}" aria-pressed="${tk}" data-a="cdph" data-v="${k}">${ic('cam', 16, 2)} ${tk ? `${n}면 다시 찍기` : `${n}면 사진 찍기`}</button></div>
+    ${seg26(`${n}면 상태`, 'cdok', x ? `${k}:${x.ok}` : '', [[`${k}:1`, '깨끗해요'], [`${k}:0`, '흠집·얼룩 있어요']]).replace('class="seg"', `class="seg"${er ? ` aria-describedby="e-cd${k}"` : ''}`)}
+    ${x && x.ok === 0 ? `<span class="lbl" id="cdzl-${k}">${n}면 흠집 크기</span>${seg28(`${n}면 흠집 크기`, 'cdsz', x.sz ? `${k}:${x.sz}` : '', CDSZ.map(([z, t]) => [`${k}:${z}`, t])).replace(`aria-label="${n}면 흠집 크기"`, `aria-labelledby="cdzl-${k}"`)}
+      <span class="mut">작음 ${CDSZD.s} · 중간 ${CDSZD.m} · 큼 ${CDSZD.l}</span>${fld(`cdm${k}`, `${n}면 메모 (선택)`, 'text', '예: 왼쪽 아래 긁힘', 'maxlength="60"')}` : ''}
+    ${er ? `<em class="ferr" id="e-cd${k}" role="alert">${er}</em>` : ''}</li>`; }
+function vCond() {
+  const E = CD.err, L = cdRs(), D = s.devs.filter(d => devBy(d.id)), q = L.filter(r => r.st === 'req' || r.st === 'q').length;
+  return `<div class="wrap pg t16cd"><h1 class="d-only">기기 상태 사진 기록</h1>${errBan26('관리사 확인 소식을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="cdsh"><div class="sec"><h3 id="cdsh" tabindex="-1">남겨 둔 기록</h3><span class="mut">${L.length}건</span></div>
+      <div class="alnow"><div><span class="mut">마지막 기록</span><b>${L.length ? `<span class="num">${L[0].at}</span>` : '없음'}</b></div><div><span class="mut">확인 기다림</span><b><span class="num">${q}</span>건</b></div></div>
+      <span class="mut">반납·이사·명의 변경 전에 기기 겉모습을 면마다 찍어 두면, 반납할 때 원래 있던 흠집으로 파손비를 내는 일을 막을 수 있어요. 관리사 확인을 받으면 기록이 계약에 함께 남아요.</span>
+      ${E.pnet ? `<em class="ferr" role="alert">${E.pnet}</em>` : ''}
+      ${L.length ? `<ul class="rvlist tmlist">${L.map(cdRow).join('')}</ul>` : emptyH('empty', '남겨 둔 기록이 없어요', '아래에서 기기를 고르고 앞·옆·위·뒤를 차례로 찍어 주세요.', '', 1)}</section>
+    <form class="cosec costack" data-form="cd16" aria-labelledby="cdfh" novalidate><div class="sec"><h3 id="cdfh" tabindex="-1">새로 기록하기</h3><span class="mut">${CD.P.length}/4면 찍음</span></div>
+      ${D.length ? `<span class="lbl" id="cddl">1. 기기</span><div role="radiogroup" aria-labelledby="cddl" ${E.dev ? 'aria-describedby="e-cddev"' : ''}>${D.map(d => rad3(CD.dev === d.id, 'cddev', d.id, esc(d.n), `${esc(d.room || '')} · ${cdLast(d.id)}`)).join('')}</div>
+      ${E.dev ? `<em class="ferr" id="e-cddev" role="alert">${E.dev}</em>` : ''}
+      <span class="lbl" id="cdwl">2. 왜 남기나요</span><div class="chips cdwhy" role="radiogroup" aria-labelledby="cdwl" ${E.w ? 'aria-describedby="e-cdw"' : ''}>${CDW.map(([k, t]) => `<button type="button" class="chip${CD.w === k ? ' on' : ''}" role="radio" aria-checked="${CD.w === k}" data-a="cdw" data-v="${k}">${t}</button>`).join('')}</div>
+      ${E.w ? `<em class="ferr" id="e-cdw" role="alert">${E.w}</em>` : ''}
+      ${CD.dev ? `<span class="lbl">3. 면마다 찍고 상태 고르기</span><ul class="rvlist tmlist">${CDF.map(cdFace).join('')}</ul>` : ''}
+      <div class="oacts"><button class="btn" type="submit">기록 남기기</button>${CD.dev ? '<button type="button" class="chip" data-a="cdclr">처음부터</button>' : ''}<span class="mut">사진은 이 계정에만 보관해요</span></div>`
+        : emptyH('empty', '등록된 기기가 없어요', '기기를 추가하면 상태를 기록할 수 있어요.', '<button type="button" class="btn sub" data-a="pair">기기 추가</button>', 1)}</form>
+    <section class="cosec"><button class="setrow" data-a="term"><span><span>반납·해지 신청</span><span class="mut">반납 전에 기록해 두면 파손비 다툼이 줄어요</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="move"><span><span>이사·설치 이전</span><span class="mut">옮기기 전후 상태를 견줘 보기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="prot"><span><span>안심 케어 보장</span><span class="mut">떨어뜨림·물에 젖음 같은 파손 보장</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '반납할 때 흠집 때문에 돈 물까 봐 걱정돼', 'AI에게 상태 기록 묻기')}</div>`;
+}
+function cdEv() { /* 10종16차 데모 이벤트: 확인 요청한 기록에 관리사 확인 / 없으면 기록 권유 */
+  let n; const r = cdRs().find(y => y.st === 'req');
+  if (r) { r.st = 'ack'; CD.ev = 1; r.ack = cdFl(r).length ? `${s.visit.d} 방문 때 함께 봤어요 · 적어 주신 흠집은 이번 기록 전부터 있던 것으로 남겼어요` : `${s.visit.d} 방문 때 함께 봤어요 · 흠집 없이 깨끗한 상태로 남겼어요`; saveT16();
+    n = rtNotify('care', `${MGR.n} 관리사가 ${devN12(r.dev)} 상태 기록을 확인했어요`, { go: 'cond', bt: '상태 기록' }); rtSoft(); return rtNote(n, 'care'); }
+  if (!CD.ev) { CD.ev = 1; saveT16(); n = rtNotify('care', '반납·이사 전에 기기 겉모습을 사진으로 남겨 두면 파손비 다툼을 막을 수 있어요', { go: 'cond', bt: '상태 기록' }); rtSoft(); return rtNote(n, 'care'); }
+  return '확인을 기다리는 기록이 없어요 · 관리사 확인을 받으면 소식이 와요';
+}
+
+/* ---------- 10종16차 ③ 전시·리퍼 제품 특가 ---------- */
+const RZL = [
+  { id: 'rz1', k: 'mc', n: '안마의자 릴렉스 MC-11', g: 'A', why: '매장 전시 4개월 · 팔걸이 가죽에 작은 눌림', fee: 79900, base: 99900, n0: 1, at: '홍대 체험 매장 전시품' },
+  { id: 'rz2', k: 'mt', n: '매트리스 슬립핏 M9 퀸', g: 'A', why: '포장만 뜯은 전시품 · 커버는 새것으로 바꿔 드려요', fee: 39900, base: 49900, n0: 2, at: '여의도 체험 매장 전시품' },
+  { id: 'rz3', k: 'wp', n: '얼음 정수기 아쿠아 WP-50', g: 'B', why: '반납 뒤 정밀 세척 · 물 닿는 부품은 모두 새것 · 옆면에 긁힘', fee: 29900, base: 38900, n0: 3, at: '반납 리퍼' },
+  { id: 'rz4', k: 'ap', n: '대형 공기청정기 에어케어 AP-120', g: 'A', why: '체험 14일 안에 돌아온 제품 · 쓴 흔적이 거의 없어요', fee: 27900, base: 34900, n0: 0, at: '체험 반품 리퍼' },
+  { id: 'rz5', k: 'hm', n: '가습기 미스트 HM-30', g: 'B', why: '전시 8개월 · 물통은 새것 · 윗면 색이 조금 바랬어요', fee: 9900, base: 14900, n0: 4, at: '신촌 백화점 코너 전시품' }];
+const RZG = { A: '등급 A · 거의 새것', B: '등급 B · 겉에 작은 흠' };
+const RZK = [['all', '모두'], ['mc', '안마의자'], ['mt', '매트리스'], ['wp', '정수기'], ['ap', '공기청정기'], ['hm', '가습기']];
+const RZST = { hold: '잡아 둠', req: '신청함', q: '보낼 예정', ok: '설치 확정', x: '취소함' };
+const RZMAX = 2;
+const RZ = (() => { const o = ldT16('rz') || {};
+  const O = Array.isArray(o.O) ? o.O.filter(x => x && typeof x.id === 'string' && RZL.some(i => i.id === x.it) && RZST[x.st] && okMD8(x.at) && (!x.d || okMD8(x.d)) && (!['req', 'q', 'ok'].includes(x.st) || okMD8(x.d)))
+    .map(x => ({ id: x.id.slice(0, 24), it: x.it, st: x.st, at: x.at, exp: okMD8(x.exp) ? x.exp : md(x.at, 1), d: x.d || '', no: str25(x.no, 20) })).slice(0, 12) : [];
+  const L = {}; RZL.forEach(i => { const v = o.L && Number.isInteger(o.L[i.id]) ? o.L[i.id] : i.n0; L[i.id] = Math.max(0, Math.min(9, v)); });
+  const al = Array.isArray(o.al) ? [...new Set(o.al.filter(k => k !== 'all' && RZK.some(x => x[0] === k)))] : [];
+  return { O, L, al, ev: o.ev ? 1 : 0, f: 'all', open: null, d: null, ag: false, err: {} }; })();
+const rzIt = id => RZL.find(i => i.id === id);
+const rzLive = () => RZ.O.filter(x => ['hold', 'req', 'q', 'ok'].includes(x.st));
+const rzMine = id => rzLive().find(x => x.it === id) || null;
+const rzHolds = () => RZ.O.filter(x => x.st === 'hold');
+const rzSave = () => Math.max(...RZL.map(i => i.base - i.fee));
+const rzLine = () => { const H = rzHolds(), Q = rzLive().filter(x => x.st !== 'hold'); return H.length ? `잡아 둔 제품 ${H.length}개 · ${H[0].exp}까지 신청${Q.length ? ` · 신청 ${Q.length}건` : ''}` : Q.length ? `신청 ${Q.length}건 · ${RZST[Q[0].st]}` : `${RZL.filter(i => RZ.L[i.id] > 0).length}개 제품 · 새 제품보다 월 최대 ${won(rzSave())} 싸요`; };
+const rzWidget = () => { const M = rzLive(); return `<div class="billw"><span class="mut">전시·리퍼 특가</span><b>${M.length ? `${RZST[M[0].st]} ${M.length}건` : `${RZL.filter(i => RZ.L[i.id] > 0).length}개 제품`}</b><span class="mut">${M.length ? esc(rzIt(M[0].it).n) : `월 최대 <span class="num">${won(rzSave())}</span> 아껴요`}</span></div>`; };
+const rzNo16 = () => `RF-${TODAY.replace('.', '')}${String(RZ.O.filter(x => x.no).length + 1).padStart(2, '0')}`;
+function rzForm(i) { const E = RZ.err, D = [3, 4, 5, 6].map(n => md(TODAY, n));
+  return `<form class="costack" data-form="rz16" aria-label="${esc(i.n)} 렌탈 신청" novalidate>
+    <span class="lbl" id="rzdl-${i.id}">설치 희망 날</span><div class="seg rzdays" role="radiogroup" aria-labelledby="rzdl-${i.id}" ${E.d ? 'aria-describedby="e-rzd"' : ''}>${D.map(d => `<button type="button" role="radio" aria-checked="${RZ.d === d}" class="${RZ.d === d ? 'on' : ''}" data-a="rzd" data-v="${d}"><span class="num">${d}</span><span>${dow(d)}</span></button>`).join('')}</div>
+    ${E.d ? `<em class="ferr" id="e-rzd" role="alert">${E.d}</em>` : ''}
+    ${chk26('rzag', RZ.ag, '제품 상태 설명을 확인했어요', `${RZG[i.g]} · ${esc(i.why)} · 받은 뒤 7일 안에는 위약금 없이 돌려보낼 수 있어요`, E.ag, 'rzag')}
+    ${E.ag ? `<em class="ferr" id="e-rzag" role="alert">${E.ag}</em>` : ''}${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">렌탈 신청하기</button><button type="button" class="chip" data-a="rzopen" data-v="">닫기</button></div></form>`; }
+function rzCard(i) { const x = rzMine(i.id), left = RZ.L[i.id], al = RZ.al.includes(i.k), kn = RZK.find(k => k[0] === i.k)[1];
+  return `<li class="tmrow" id="rz-${i.id}"><div class="sec"><b>${esc(i.n)}</b><span class="st${x ? ' go' : ''}">${x ? RZST[x.st] : left ? `남은 ${left}대` : '다 나갔어요'}</span></div>
+    <span class="mut">${RZG[i.g]} · ${esc(i.at)}</span><span class="mut">${esc(i.why)}</span>
+    <div class="rzpr"><b class="num">월 ${won(i.fee)}</b><span class="mut">새 제품 <s class="num">월 ${won(i.base)}</s> · 월 <span class="num">${won(i.base - i.fee)}</span> 아껴요</span></div>
+    ${x && x.st === 'hold' ? `<span class="mut"><span class="num">${x.exp}</span>(${dow(x.exp)}) 이 시간까지 잡아 둬요 · 그 뒤엔 다른 분이 신청할 수 있어요</span>` : ''}
+    ${x && x.st !== 'hold' ? `<span class="mut">${esc(x.no)} · 설치 ${x.st === 'ok' ? '확정' : '희망'} <span class="num">${x.d}</span>(${dow(x.d)}) · ${x.st === 'ok' ? '설치 기사가 전날 연락해요' : '상담사가 하루 안에 전화로 계약 내용을 확인해요'}</span>` : ''}
+    ${x && x.st === 'q' ? '<span class="mut">연결이 없어 신청을 보내지 못했어요 · 연결되면 자동으로 보내요</span>' : ''}
+    ${x && x.st === 'hold' && RZ.open === i.id ? rzForm(i) : `<div class="oacts">${x ? x.st === 'hold' ? `<button type="button" class="btn sub" data-a="rzopen" data-v="${i.id}" aria-label="${esc(i.n)} 렌탈 신청">렌탈 신청</button><button type="button" class="chip" data-a="rzrel" data-v="${x.id}" aria-label="${esc(i.n)} 잡아 두기 풀기">잡아 두기 풀기</button>`
+      : ['req', 'q'].includes(x.st) ? `<button type="button" class="chip" data-a="rzcx" data-v="${x.id}" aria-label="${esc(i.n)} 신청 취소">신청 취소</button>` : ''
+      : left ? `<button type="button" class="btn sub" data-a="rzhold" data-v="${i.id}" aria-label="${esc(i.n)} 24시간 잡아 두기">24시간 잡아 두기</button>`
+      : `<button type="button" class="chip${al ? ' on' : ''}" aria-pressed="${al}" data-a="rzal" data-v="${i.k}" aria-label="${kn} 입고 알림">${al ? '입고 알림 받는 중' : '입고 알림 받기'}</button>`}</div>`}</li>`; }
+function vRefurb() {
+  const L = RZ.f === 'all' ? RZL : RZL.filter(i => i.k === RZ.f), M = rzLive(), H = rzHolds();
+  return `<div class="wrap pg t16rf"><h1 class="d-only">전시·리퍼 제품 특가</h1>${errBan26('남은 수량을 새로 불러오지 못했어요', '마지막으로 받은 수량으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="rzsh"><div class="sec"><h3 id="rzsh" tabindex="-1">내 잡아 둔 것·신청</h3><span class="mut">${M.length}건</span></div>
+      <div class="alnow"><div><span class="mut">잡아 둔 제품</span><b><span class="num">${H.length}/${RZMAX}</span>개</b></div><div><span class="mut">신청</span><b><span class="num">${M.length - H.length}</span>건</b></div></div>
+      <span class="mut">매장 전시품과 반납 뒤 새로 손본 리퍼 제품을 새 제품보다 싸게 빌려요. 무상 A/S 1년과 정기 관리는 새 제품과 같고, 의무 사용은 3년이에요.</span>
+      ${RZ.err.pnet ? `<em class="ferr" role="alert">${RZ.err.pnet}</em>` : ''}
+      ${M.length ? `<ul class="rzmine">${M.map(x => `<li><span>${esc(rzIt(x.it).n)} · <b>${RZST[x.st]}</b></span><button type="button" class="chip" data-a="rzgo" data-v="${x.it}" aria-label="${esc(rzIt(x.it).n)} 보기">보기</button></li>`).join('')}</ul>` : '<span class="mut">아직 잡아 둔 제품이 없어요 · 아래에서 마음에 드는 제품을 24시간 잡아 둘 수 있어요.</span>'}</section>
+    <section class="cosec" aria-labelledby="rzlh"><div class="sec"><h3 id="rzlh" tabindex="-1">지금 있는 제품</h3><span class="mut">${L.length}개</span></div>
+      <div class="chips rzcat" role="radiogroup" aria-label="제품 종류">${RZK.map(([k, t]) => `<button type="button" class="chip${RZ.f === k ? ' on' : ''}" role="radio" aria-checked="${RZ.f === k}" data-a="rzf" data-v="${k}">${t}</button>`).join('')}</div>
+      ${L.length ? `<ul class="rvlist tmlist">${L.map(rzCard).join('')}</ul>` : emptyH('empty', '이 종류는 지금 특가 제품이 없어요', '입고 알림을 켜 두면 들어올 때 알려 드려요.', '<button type="button" class="btn sub" data-a="rzf" data-v="all">모든 제품 보기</button>', 1)}</section>
+    <section class="cosec" aria-labelledby="rzah"><div class="sec"><h3 id="rzah" tabindex="-1">입고 알림</h3><span class="mut">${RZ.al.length}종류</span></div>
+      <span class="mut">원하는 종류의 전시·리퍼 제품이 들어오면 알림으로 알려 드려요.</span>
+      <div class="chips" role="group" aria-label="입고 알림 받을 종류">${RZK.filter(k => k[0] !== 'all').map(([k, t]) => `<button type="button" class="chip${RZ.al.includes(k) ? ' on' : ''}" aria-pressed="${RZ.al.includes(k)}" data-a="rzal" data-v="${k}">${t}</button>`).join('')}</div></section>
+    <section class="cosec"><button class="setrow" data-a="showroom"><span><span>체험 매장 방문 예약</span><span class="mut">전시품을 매장에서 먼저 앉아 보고 누워 보기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="quote"><span><span>기기 교체·추가 견적</span><span class="mut">새 제품으로 견적 받기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="buyvs"><span><span>렌탈·구매 비교</span><span class="mut">빌릴지 살지 총액으로 견줘 보기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '안마의자 좀 싸게 빌리는 방법 없어? 전시 제품 같은 거', 'AI에게 리퍼 특가 묻기')}</div>`;
+}
+function rzEv() { /* 10종16차 데모 이벤트: 신청 → 설치 확정 / 입고 알림 켠 종류 다시 들어옴 / 이번 주 특가 소식 */
+  let n; const x = RZ.O.find(y => y.st === 'req');
+  if (x) { const i = rzIt(x.it); x.st = 'ok'; RZ.ev = 1; saveT16();
+    n = rtNotify('care', `${i.n} 설치가 ${x.d}${__jo(x.d, '(으)로')} 확정됐어요 · 설치 기사가 전날 연락해요`, { go: 'refurb', bt: '리퍼 특가' }); rtSoft(); return rtNote(n, 'care'); }
+  const r = RZL.find(i => RZ.al.includes(i.k) && !RZ.L[i.id] && !rzMine(i.id));
+  if (r) { RZ.L[r.id] = 1; RZ.ev = 1; saveT16();
+    n = rtNotify('care', `${r.n}${__jo(r.n, '이(가)')} 다시 들어왔어요 · 1대뿐이라 먼저 잡아 두세요`, { go: 'refurb', bt: '리퍼 특가', imp: true }); rtSoft(); return rtNote(n, 'care'); }
+  if (!RZ.ev) { RZ.ev = 1; saveT16(); n = rtNotify('care', `이번 주 전시·리퍼 특가 ${RZL.filter(i => RZ.L[i.id] > 0).length}개 · 새 제품보다 월 최대 ${won(rzSave())} 싸요`, { go: 'refurb', bt: '리퍼 특가' }); rtSoft(); return rtNote(n, 'care'); }
+  return '새 특가 소식이 없어요 · 입고 알림을 켜 두면 들어올 때 알려 드려요';
+}
+
+/* ---------- 10종16차: 저장 ---------- */
+function saveT16() { try {
+  localStorage.setItem(KT16.ab, JSON.stringify({ a: AB.a, H: AB.H, live: AB.live, ev: AB.ev }));
+  localStorage.setItem(KT16.cd, JSON.stringify({ R: CD.R, ev: CD.ev }));
+  localStorage.setItem(KT16.rz, JSON.stringify({ O: RZ.O, L: RZ.L, al: RZ.al, ev: RZ.ev })); } catch (e) {} }
+const saveT12b = save; save = function () { saveT12b(); saveT16(); }; // 10종16차: 기존 저장 뒤에 새 기능 키도 함께
+
+/* ---------- 10종16차: AI 답(목업) ---------- */
+function aiAb16() { const a = AB.a;
+  return { txt: `아니요, 집에 없어도 관리를 받을 수 있어요. 집에 없을 때 방문 받기에서 1회용 출입 번호·열쇠 맡기기·가족이나 이웃이 대신 맞이 중에 들어오는 방법을 고르면, ${MGR.n} 관리사가 혼자 관리하고 입·퇴실 시각과 작업 사진을 보내 드려요.${a ? ` 지금은 ‘${abHowTxt(a)}’${__jo(abHowTxt(a), '(으)로')} 허락해 두었어요.` : ` 다음 방문은 ${s.visit.d}이에요.`}`,
+    plain: a ? `허락함 · ${abHowTxt(a)}` : '집에 없을 때 방문 받기', body: () => `<div class="chips"><button class="chip" data-a="aigo" data-v="absent,">집에 없을 때 방문 받기</button></div>`, src: [['집에 없을 때 방문 받기', 'absent'], ['방문자 본인 확인', 'verify']], act: null }; }
+function aiCd16() { const L = cdRs();
+  return { txt: `반납하기 전에 기기 상태 사진 기록에서 앞·옆·위·뒤를 찍고 흠집 크기를 남겨 두세요. 관리사 확인을 받으면 기록이 계약에 함께 남아서, 원래 있던 흠집으로 파손비를 내지 않아요.${L.length ? ` 지금 기록이 ${L.length}건 있어요.` : ''}`,
+    plain: L.length ? `기록 ${L.length}건` : '기기 상태 사진 기록', body: () => `<div class="chips"><button class="chip" data-a="aigo" data-v="cond,">기기 상태 사진 기록</button></div>`, src: [['기기 상태 사진 기록', 'cond'], ['반납·해지 신청', 'term']], act: null }; }
+function aiRz16() { const i = rzIt('rz1');
+  return { txt: `네, 전시·리퍼 제품 특가에서 매장 전시품과 반납 뒤 손본 리퍼 제품을 새 제품보다 싸게 빌릴 수 있어요. 예를 들어 ${i.n}${__jo(i.n, '은(는)')} 월 ${won(i.fee)}로 새 제품보다 월 ${won(i.base - i.fee)} 싸요. 24시간 잡아 둔 뒤 신청하면 돼요.`,
+    plain: rzLive().length ? `잡아 둔 것·신청 ${rzLive().length}건` : '전시·리퍼 제품 특가', body: () => `<div class="chips"><button class="chip" data-a="aigo" data-v="refurb,">전시·리퍼 제품 특가</button></div>`, src: [['전시·리퍼 제품 특가', 'refurb'], ['체험 매장 방문 예약', 'showroom']], act: null }; }
+AISUG.push('방문 날 집에 없으면 관리 못 받아?', '반납할 때 흠집 때문에 돈 물까 봐 걱정돼', '안마의자 좀 싸게 빌리는 방법 없어? 전시 제품 같은 거');
+
+/* ---------- 10종16차: 화면 제목 · 위젯 · 데모 이벤트 · 폼 ---------- */
+Object.assign(PT, { absent: '집에 없을 때 방문 받기', cond: '기기 상태 사진 기록', refurb: '전시·리퍼 제품 특가' });
+const VT16 = { absent: vAbsent, cond: vCond, refurb: vRefurb };
+HW.push(['abw', '집에 없을 때 방문', 1], ['rzw', '전시·리퍼 특가', 1]);
+const wBodyT12 = wBody;
+wBody = function (id, big) { if (id === 'abw') return ['<button class="lnk" data-a="absent">허락 ›</button>', abWidget()]; if (id === 'rzw') return ['<button class="lnk" data-a="refurb">특가 ›</button>', rzWidget()]; return wBodyT12(id, big); };
+PZPG.push('absent', 'cond', 'refurb'); Object.assign(PZIC, { absent: 'lock', cond: 'cam', refurb: 'ticket' });
+RTEV.push(['abt16', '부재 중 방문 소식'], ['cdt16', '상태 기록 확인'], ['rzt16', '리퍼 특가 소식']);
+const rtEmitT12 = rtEmit;
+rtEmit = function (k) {
+  if (!['abt16', 'cdt16', 'rzt16'].includes(k)) return rtEmitT12(k);
+  if (RT.net === 'off') return '오프라인이라 새 소식을 받을 수 없어요 · 연결되면 다시 와요';
+  return k === 'abt16' ? abEv() : k === 'cdt16' ? cdEv() : rzEv();
+};
+FORMS.ab16 = 'absub'; FORMS.abrv16 = 'abrvsub'; FORMS.cd16 = 'cdsub'; FORMS.rz16 = 'rzsub';
+FORMINIT.absent = () => ({ abpn: '', abpp: '', abmemo: '' });
+FORMINIT.cond = () => Object.fromEntries(CDF.map(([k]) => [`cdm${k}`, '']));
+FORMINIT.refurb = () => ({});
+const abDraft0 = () => { Object.assign(AB, { ed: false, how: null, kp: 'guard', sc: 'once', io: true, ph: true, ag: false }); s.f.abpn = ''; s.f.abpp = ''; };
+const cdDraft0 = () => { Object.assign(CD, { dev: null, w: null, F: {}, P: [] }); CDF.forEach(([k]) => { s.f[`cdm${k}`] = ''; }); clr26(...CDF.map(([k]) => `cdm${k}`)); };
+
+Object.assign(ACT, {
+  /* ① 집에 없을 때 방문 받기 */
+  absent: () => { AB.err = {}; AB.rvo = null; if (!AB.a) abDraft0(); push('absent'); },
+  abhow: v => { if (!ABHOW[v]) return; AB.how = v; delete AB.err.how; clr26('abpn', 'abpp'); foc26(`#main [data-a="abhow"][data-v="${v}"]`); },
+  abkp: v => { if (ABKP.some(k => k[0] === v)) AB.kp = v; },
+  absc: v => { if (['once', 'all'].includes(v)) AB.sc = v; },
+  abio: () => { AB.io = !AB.io; },
+  abph: () => { AB.ph = !AB.ph; },
+  abag: () => { AB.ag = !AB.ag; delete AB.err.ag; },
+  abfam: v => { const m = s.fam && s.fam.mem.find(y => y.id === v && !y.own); if (!m) return; s.f.abpn = m.n; s.f.abpp = m.ph; clr26('abpn', 'abpp'); foc26('#f-abpp'); },
+  abedit: v => { AB.err = {}; const a = AB.a;
+    if (!v || !a) { abDraft0(); return foc26('#absh'); }
+    if (abLocked()) return toast('방문 당일엔 앱에서 바꿀 수 없어요 · 상담 전화를 예약해 주세요');
+    if (AB.live) return toast('지금 방문 중이라 바꿀 수 없어요 · 방문이 끝난 뒤 바꿔 주세요');
+    Object.assign(AB, { ed: true, how: a.how, kp: a.kp, sc: a.sc, io: !!a.io, ph: !!a.ph, ag: true }); s.f.abpn = a.pn; s.f.abpp = a.pp; foc26('#abfh'); },
+  absub: () => { if (abLocked()) return; AB.err = {}; clr26('abpn', 'abpp'); const pn = String(s.f.abpn || '').trim(), pp = String(s.f.abpp || '').trim();
+    if (!AB.how) AB.err.how = '들어오는 방법을 골라 주세요';
+    if (AB.how === 'proxy') { if (pn.length < 2) s.fErr.abpn = pn ? '두 글자 넘게 적어 주세요' : '대신 맞을 분 이름을 적어 주세요'; if (!phOk16(pp)) s.fErr.abpp = pp ? '010-0000-0000 모양으로 적어 주세요' : '연락처를 적어 주세요'; }
+    if (!AB.ag) AB.err.ag = '동의해야 집에 없을 때 방문할 수 있어요';
+    const bad = AB.err.how || s.fErr.abpn || s.fErr.abpp || AB.err.ag; if (!bad) netErr2(AB.err, 'net', '방문 허락');
+    const f = AB.err.how ? '#main [data-a="abhow"]' : s.fErr.abpn ? '#f-abpn' : s.fErr.abpp ? '#f-abpp' : AB.err.ag ? '#main [data-a="abag"]' : AB.err.net ? '#main [data-form="ab16"] [type="submit"]' : ''; if (f) return foc26(f);
+    const na = { how: AB.how, kp: AB.kp, pn: AB.how === 'proxy' ? pn.slice(0, 20) : '', pp: AB.how === 'proxy' ? pp.slice(0, 20) : '', sc: AB.sc, io: AB.io ? 1 : 0, ph: AB.ph ? 1 : 0, st: 'ok', at: TODAY, vd: s.visit.d }, prev = AB.a;
+    ask(prev ? '바꾼 내용을 보낼까요?' : '집에 없을 때 방문을 허락할까요?', `${abHowTxt(na)} · ${abScTxt(na)} · ${MGR.n} 관리사에게 알려요`, '보내기', () => {
+      AB.a = na; abDraft0();
+      if (offT16()) { na.st = 'q'; RT.q = RT.q.filter(y => y.a !== 'abq'); RT.q.push({ a: 'abq', v: '1', l: '집에 없을 때 방문 허락', at: rtNow() }); qMsg2(); return foc26('#absh'); }
+      clogAdd(null, `부재 중 방문 허락 · ${abHowTxt(na)}`, '고객');
+      aiToast(prev ? '바꾼 내용을 보냈어요' : `방문을 허락했어요 · ${abHowTxt(na)}`, () => { AB.a = prev; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.startsWith('부재 중 방문 허락'))); }); foc26('#absh'); }, '취소'); },
+  abq: () => { const a = AB.a; if (!a || a.st !== 'q') return; a.st = 'ok'; clogAdd(null, `부재 중 방문 허락 · ${abHowTxt(a)}`, '고객'); notiAdd('visit', `집에 없을 때 방문 허락을 보냈어요 · ${abHowTxt(a)}`, { go: 'absent' }); },
+  abcx: () => { const a = AB.a; if (!a || abLocked()) return; AB.err = {};
+    if (AB.live) return toast('지금 방문 중이라 거둘 수 없어요 · 급하면 상담 전화를 예약해 주세요');
+    if (a.st !== 'q' && offT16()) return toast('연결이 없어 지금은 거둘 수 없어요 · 연결되면 다시 시도해 주세요');
+    if (a.st !== 'q' && netErr2(AB.err, 'pnet', '거두기 요청')) return foc26('#absh');
+    ask('허락을 거둘까요?', `${s.visit.d} 방문은 집에서 맞이해요 · ${MGR.n} 관리사에게 알려요`, '허락 거두기', () => { AB.a = null; abDraft0(); RT.q = RT.q.filter(y => y.a !== 'abq');
+      aiToast('허락을 거뒀어요 · 집에서 맞이해요', () => { AB.a = a; if (a.st === 'q') RT.q.push({ a: 'abq', v: '1', l: '집에 없을 때 방문 허락', at: rtNow() }); }); foc26('#absh'); }, '그대로 두기'); },
+  abrv: v => { const [id, k] = String(v).split(':'), h = AB.H.find(y => y.id === id); if (!h || h.rv || !['ok', 'bad'].includes(k)) return; AB.err = {};
+    if (k === 'bad') { AB.rvo = id; s.f.abmemo = ''; clr26('abmemo'); return foc26('#f-abmemo'); }
+    h.rv = 'ok'; AB.rvo = null; aiToast(`${h.d} 방문을 이상 없음으로 남겼어요`, () => { h.rv = null; }); foc26(`#abh-${id}`); },
+  abrvx: () => { const id = AB.rvo; AB.rvo = null; AB.err = {}; clr26('abmemo'); foc26(`#abh-${id} [data-a="abrv"]`); },
+  abrvsub: () => { const h = AB.H.find(y => y.id === AB.rvo); if (!h || h.rv) return; AB.err = {}; clr26('abmemo'); const m = String(s.f.abmemo || '').trim();
+    if (m.length < 5) s.fErr.abmemo = m ? '다섯 글자 넘게 적어 주세요' : '어떤 문제인지 적어 주세요';
+    if (!s.fErr.abmemo) netErr2(AB.err, 'rnet', '문제 알림');
+    if (s.fErr.abmemo) return foc26('#f-abmemo'); if (AB.err.rnet) return foc26(`#abh-${h.id} [type="submit"]`);
+    h.rv = 'bad'; h.memo = m.slice(0, 200); AB.rvo = null; s.f.abmemo = '';
+    if (offT16()) { h.sq = 1; RT.q.push({ a: 'abrvq', v: h.id, l: `${h.d} 부재 중 방문 문제 알림`, at: rtNow() }); qMsg2(); return foc26(`#abh-${h.id}`); }
+    clogAdd(null, `부재 중 방문 문제 알림 · ${h.d}`, '고객');
+    aiToast('케어센터에 알렸어요 · 하루 안에 연락드려요', () => { h.rv = null; h.memo = ''; AB.rvo = h.id; s.f.abmemo = m; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.startsWith('부재 중 방문 문제 알림'))); }); foc26(`#abh-${h.id}`); },
+  abrvq: v => { const h = AB.H.find(y => y.id === v); if (!h || h.rv !== 'bad' || !h.sq) return; h.sq = 0; clogAdd(null, `부재 중 방문 문제 알림 · ${h.d}`, '고객'); notiAdd('visit', `부재 중 방문 문제를 케어센터에 알렸어요 · ${h.d}`, { go: 'absent' }); },
+  /* ② 기기 상태 사진 기록 */
+  cond: () => { CD.err = {}; push('cond'); },
+  cddev: v => { const d = devBy(v); if (!d) return; if (CD.dev !== d.id) { CD.F = {}; CD.P = []; CDF.forEach(([k]) => { s.f[`cdm${k}`] = ''; }); } CD.dev = d.id; delete CD.err.dev; foc26(`#main [data-a="cddev"][data-v="${d.id}"]`); },
+  cdw: v => { if (CDW.some(w => w[0] === v)) { CD.w = v; delete CD.err.w; foc26(`#main [data-a="cdw"][data-v="${v}"]`); } },
+  cdph: v => { const f = CDF.find(x => x[0] === v); if (!f || !CD.dev) return; const re = CD.P.includes(v); if (!re) CD.P.push(v);
+    if (CD.err['f' + v] && CD.F[v]) delete CD.err['f' + v]; say(`${f[1]}면 사진을 ${re ? '다시 ' : ''}찍었어요`); foc26(`#cdf-${v} [data-a="cdph"]`); },
+  cdok: v => { const [k, o] = String(v).split(':'); if (!CDF.some(f => f[0] === k) || !['0', '1'].includes(o)) return; const x = CD.F[k] || {};
+    CD.F[k] = +o ? { ok: 1 } : { ok: 0, sz: x.sz || null }; if (CD.P.includes(k)) delete CD.err['f' + k]; foc26(`#cdf-${k} [data-a="cdok"][data-v="${k}:${o}"]`); },
+  cdsz: v => { const [k, z] = String(v).split(':'), x = CD.F[k]; if (!x || x.ok !== 0 || !CDSZ.some(y => y[0] === z)) return; x.sz = z; if (CD.P.includes(k)) delete CD.err['f' + k]; foc26(`#cdf-${k} [data-a="cdsz"][data-v="${k}:${z}"]`); },
+  cdclr: () => { cdDraft0(); CD.err = {}; foc26('#cdfh'); },
+  cdsub: () => { CD.err = {}; const E = CD.err;
+    if (!CD.dev || !devBy(CD.dev)) E.dev = '기록할 기기를 골라 주세요';
+    if (!CD.w) E.w = '왜 남기는지 골라 주세요';
+    if (CD.dev) CDF.forEach(([k, n]) => { const x = CD.F[k]; if (!CD.P.includes(k)) E['f' + k] = `${n}면 사진을 찍어 주세요`; else if (!x) E['f' + k] = `${n}면 상태를 골라 주세요`; else if (x.ok === 0 && !x.sz) E['f' + k] = `${n}면 흠집 크기를 골라 주세요`; });
+    const ff = CDF.find(([k]) => E['f' + k]);
+    const f = E.dev ? '#main [data-a="cddev"]' : E.w ? '#main [data-a="cdw"]' : ff ? (CD.P.includes(ff[0]) ? `#cdf-${ff[0]} [data-a="${CD.F[ff[0]] ? 'cdsz' : 'cdok'}"]` : `#cdf-${ff[0]} [data-a="cdph"]`) : ''; if (f) return foc26(f);
+    const r = { id: id25('cr'), dev: CD.dev, at: TODAY, w: CD.w, F: Object.fromEntries(CDF.map(([k]) => [k, CD.F[k].ok ? { ok: 1 } : { ok: 0, sz: CD.F[k].sz, memo: str25(String(s.f[`cdm${k}`] || '').trim(), 60) }])), st: 'saved', ack: '' };
+    const keep = { dev: CD.dev, w: CD.w, F: JSON.parse(JSON.stringify(CD.F)), P: CD.P.slice(), m: Object.fromEntries(CDF.map(([k]) => [k, s.f[`cdm${k}`] || ''])) };
+    CD.R.unshift(r); if (CD.R.length > 20) CD.R.length = 20; cdDraft0(); clogAdd(r.dev, `상태 사진 기록 · ${cdW(r.w)}`, '고객');
+    aiToast(`${devN12(r.dev)} 상태를 기록했어요 · ${cdSum(r)}`, () => { CD.R = CD.R.filter(y => y.id !== r.id); Object.assign(CD, { dev: keep.dev, w: keep.w, F: keep.F, P: keep.P }); CDF.forEach(([k]) => { s.f[`cdm${k}`] = keep.m[k]; }); s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.startsWith('상태 사진 기록'))); }); foc26(`#cdr-${r.id}`); },
+  cdreq: v => { const r = CD.R.find(y => y.id === v); if (!r || r.st !== 'saved') return; CD.err = {};
+    if (offT16()) { r.st = 'q'; RT.q.push({ a: 'cdq', v: r.id, l: `${devN12(r.dev)} 상태 기록 확인 요청`, at: rtNow() }); qMsg2(); return foc26(`#cdr-${r.id}`); }
+    if (netErr2(CD.err, 'pnet', '확인 요청')) return foc26('#cdsh');
+    r.st = 'req'; aiToast(`확인을 요청했어요 · ${s.visit.d} 방문 때 관리사가 직접 봐요`, () => { r.st = 'saved'; }); foc26(`#cdr-${r.id}`); },
+  cdq: v => { const r = CD.R.find(y => y.id === v); if (!r || r.st !== 'q') return; r.st = 'req'; notiAdd('care', `${devN12(r.dev)} 상태 기록 확인을 요청했어요`, { go: 'cond' }); },
+  cddel: v => { const r = CD.R.find(y => y.id === v); if (!r) return;
+    ask('기록을 지울까요?', `${devN12(r.dev)} · ${r.at} · ${cdW(r.w)} · 지우면 반납 때 근거로 쓸 수 없어요`, '지우기', () => { const i = CD.R.indexOf(r), wq = RT.q.some(y => y.a === 'cdq' && y.v === r.id); CD.R.splice(i, 1); RT.q = RT.q.filter(y => !(y.a === 'cdq' && y.v === r.id));
+      aiToast('기록을 지웠어요', () => { CD.R.splice(i, 0, r); if (wq) RT.q.push({ a: 'cdq', v: r.id, l: `${devN12(r.dev)} 상태 기록 확인 요청`, at: rtNow() }); }); foc26('#cdsh'); }, '그대로 두기'); },
+  /* ③ 전시·리퍼 제품 특가 */
+  refurb: () => { RZ.err = {}; RZ.open = null; push('refurb'); },
+  rzf: v => { if (RZK.some(k => k[0] === v)) { RZ.f = v; RZ.open = null; foc26(`#main [data-a="rzf"][data-v="${v}"]`); } },
+  rzgo: v => { if (!rzIt(v)) return; RZ.f = 'all'; foc26(`#rz-${v}`); },
+  rzhold: v => { const i = rzIt(v); if (!i || rzMine(i.id)) return; RZ.err = {};
+    if (!RZ.L[i.id]) return toast('다 나간 제품이에요 · 입고 알림을 켜 두세요');
+    if (rzHolds().length >= RZMAX) return toast(`잡아 둘 수 있는 건 ${RZMAX}개까지예요 · 하나를 풀거나 신청한 뒤 다시 해 주세요`);
+    if (offT16()) return toast('연결이 없어 지금은 잡아 둘 수 없어요 · 남은 수량을 확인해야 해요');
+    if (netErr2(RZ.err, 'pnet', '잡아 두기 요청')) return foc26('#rzsh');
+    const x = { id: id25('ro'), it: i.id, st: 'hold', at: TODAY, exp: md(TODAY, 1), d: '', no: '' }; RZ.O.unshift(x); if (RZ.O.length > 12) RZ.O.length = 12; RZ.L[i.id]--;
+    aiToast(`24시간 잡아 뒀어요 · ${x.exp} 이 시간까지 신청할 수 있어요`, () => { RZ.O = RZ.O.filter(y => y.id !== x.id); RZ.L[i.id]++; RZ.open = null; }); foc26(`#rz-${i.id} [data-a="rzopen"]`); },
+  rzrel: v => { const x = RZ.O.find(y => y.id === v && y.st === 'hold'); if (!x) return; const i = rzIt(x.it);
+    ask('잡아 두기를 풀까요?', `${i.n} · 풀면 다른 분이 바로 신청할 수 있어요`, '풀기', () => { x.st = 'x'; RZ.L[i.id]++; if (RZ.open === i.id) RZ.open = null;
+      aiToast('잡아 두기를 풀었어요', () => { x.st = 'hold'; RZ.L[i.id]--; }); foc26(`#rz-${i.id}`); }, '그대로 두기'); },
+  rzopen: v => { RZ.err = {}; const was = RZ.open;
+    if (!v) { RZ.open = null; return foc26(was ? `#rz-${was} [data-a="rzopen"]` : '#rzlh'); }
+    const x = rzMine(v); if (!x || x.st !== 'hold') return; RZ.open = v; RZ.d = null; RZ.ag = false; RZ.f = 'all'; foc26(`#rz-${v} [data-a="rzd"]`); },
+  rzd: v => { if (!RZ.open || !okMD8(v)) return; RZ.d = v; delete RZ.err.d; foc26(`#rz-${RZ.open} [data-a="rzd"][data-v="${v}"]`); },
+  rzag: () => { RZ.ag = !RZ.ag; delete RZ.err.ag; },
+  rzsub: () => { const i = rzIt(RZ.open), x = i && rzMine(i.id); if (!x || x.st !== 'hold') return; RZ.err = {};
+    if (!RZ.d) RZ.err.d = '설치 희망 날을 골라 주세요';
+    if (!RZ.ag) RZ.err.ag = '제품 상태 설명을 확인해 주세요';
+    if (!RZ.err.d && !RZ.err.ag) netErr2(RZ.err, 'net', '렌탈 신청');
+    const f = RZ.err.d ? `#rz-${i.id} [data-a="rzd"]` : RZ.err.ag ? `#rz-${i.id} [data-a="rzag"]` : RZ.err.net ? `#rz-${i.id} [type="submit"]` : ''; if (f) return foc26(f);
+    const d = RZ.d;
+    ask('렌탈을 신청할까요?', `${i.n} · 월 ${won(i.fee)} · 설치 희망 ${d}(${dow(d)}) · 의무 사용 3년`, '신청하기', () => {
+      Object.assign(x, { st: 'req', d, no: rzNo16() }); RZ.open = null; RZ.d = null; RZ.ag = false;
+      if (offT16()) { x.st = 'q'; RT.q.push({ a: 'rzq', v: x.id, l: `${i.n} 렌탈 신청`, at: rtNow() }); qMsg2(); return foc26(`#rz-${i.id}`); }
+      clogAdd(null, `리퍼 특가 렌탈 신청 · ${i.n}`, '고객');
+      aiToast(`렌탈을 신청했어요 · ${x.no}`, () => { Object.assign(x, { st: 'hold', d: '', no: '' }); RZ.open = i.id; RZ.d = d; RZ.ag = true; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.startsWith('리퍼 특가 렌탈 신청'))); }); foc26(`#rz-${i.id}`); }, '취소'); },
+  rzq: v => { const x = RZ.O.find(y => y.id === v); if (!x || x.st !== 'q') return; x.st = 'req'; const i = rzIt(x.it); clogAdd(null, `리퍼 특가 렌탈 신청 · ${i.n}`, '고객'); notiAdd('care', `렌탈 신청을 보냈어요 · ${i.n}`, { go: 'refurb' }); },
+  rzcx: v => { const x = RZ.O.find(y => y.id === v && ['req', 'q'].includes(y.st)); if (!x) return; const i = rzIt(x.it); RZ.err = {};
+    if (x.st !== 'q' && offT16()) return toast('연결이 없어 지금은 취소할 수 없어요 · 연결되면 다시 시도해 주세요');
+    if (x.st !== 'q' && netErr2(RZ.err, 'pnet', '취소 요청')) return foc26('#rzsh');
+    ask('신청을 취소할까요?', `${i.n} · 취소 수수료는 없어요 · 제품은 다른 분이 신청할 수 있게 풀려요`, '신청 취소', () => { const was = x.st; x.st = 'x'; RZ.L[i.id]++; RT.q = RT.q.filter(y => !(y.a === 'rzq' && y.v === x.id));
+      aiToast('신청을 취소했어요', () => { x.st = was; RZ.L[i.id]--; if (was === 'q') RT.q.push({ a: 'rzq', v: x.id, l: `${i.n} 렌탈 신청`, at: rtNow() }); }); foc26(`#rz-${i.id}`); }, '유지'); },
+  rzal: v => { const k = RZK.find(y => y[0] === v && v !== 'all'); if (!k) return; const on = !RZ.al.includes(v); RZ.al = on ? [...RZ.al, v] : RZ.al.filter(y => y !== v);
+    toast(`${k[1]} 입고 알림을 ${on ? '켰어요' : '껐어요'}`); foc26(`#main [data-a="rzal"][data-v="${v}"]`); }
+});
+/* 10종16차: 헤드리스 점검용 */
+window.__t16 = { AB, CD, RZ, saveT16, KT16, RZL, CDF, abLocked, cdRs, rzLive, rzHolds };
+
+/* =====================================================================
+   10종17차: 새 기능 3가지 — ① 단수·정전 뒤 다시 켜기(공지 등록 → 기기별 미리 할 일 → 끝나면 다시 켜는 순서·첫 물 2분 타이머 → 이상 있으면 케어센터에 알리기 → 다 켰어요)
+   ② 가끔 생기는 이상 기록(소리·냄새·물 샘·오류 표시를 날짜·시각·세기·녹음과 함께 남김 → 기기별 패턴(시간대·종류) → 기록 묶어 케어센터에 보내기 → 방문 때 확인 답)
+   ③ 부모님 댁 함께 챙기기(계약자 동의로 연결 요청 → 부모님 댁 기기·필터·다음 방문·이번 달 요금 보기 → 대신 방문 확인·대신 내기 → 받을 알림 고르기 · 연결 끊기)
+   고장 자가 진단(즉석 점검) · 알레르기 증상 일지(사람) · 가족 구성원·권한(내 계정에 초대)과는 따로예요(필요하면 그 화면으로 이어 줘요)
+   저장: careon-t17-restart · careon-t17-sign · careon-t17-parent (앱 초기화 때 함께 지워요)
+   ===================================================================== */
+const KT17 = { rs: 'careon-t17-restart', sg: 'careon-t17-sign', pt: 'careon-t17-parent' }; // 10종17차
+const ldT17 = k => { try { const o = JSON.parse(localStorage.getItem(KT17[k]) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; } }; // 10종17차
+const offT17 = () => RT.net === 'off'; // 10종17차
+const hmN17 = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; }; // 10종17차
+const nowHM17 = () => { const d = new Date(rtNow()); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }; // 10종17차
+const mdTxt17 = d => `${d}(${dow(d)})`; // 10종17차
+
+/* ---------- 10종17차 ① 단수·정전 뒤 다시 켜기 ---------- */
+const RSK = { water: ['단수', '물이 끊겨요'], power: ['정전', '전기가 끊겨요'] };
+/* 기기 종류 → 끊김 종류 → { b: 미리 할 일, a: 끝난 뒤 다시 켜기 } · [할 일, 이유, 타이머 초] */
+const RSS = {
+  wp: { water: { b: [['정수기 온수 끄기', '물 없이 데우면 히터가 상할 수 있어요'], ['마실 물 미리 받아 두기', '끝난 뒤 첫 물은 버려요']], a: [['첫 물 2분 흘려 버리기', '배관에 남은 녹물·공기를 빼요', 120], ['온수 다시 켜기', '탱크가 찬 뒤 켜야 해요'], ['물맛·냄새 확인', '이상하면 아래에서 알려 주세요']] },
+        power: { b: [['정수기 전원 플러그 뽑기', '다시 들어올 때 센 전기가 흐를 수 있어요']], a: [['전원 꽂고 1분 기다리기', '냉각기가 스스로 점검해요'], ['고온 살균 한 번 돌리기', '멈춘 사이 고인 물을 살균해요']] } },
+  bd: { water: { b: [['비데 노즐 쓰지 않기', '물 없이 노즐이 나오면 고장 날 수 있어요']], a: [['물 한 번 내리고 노즐 세척', '관에 찬 공기를 빼요']] },
+        power: { b: [], a: [['시계·물 온도 다시 맞추기', '설정이 처음으로 돌아가요']] } },
+  ap: { power: { b: [], a: [['자동 모드로 켜기', '멈춘 동안 나빠진 공기부터 걸러요']] } },
+  mt: { power: { b: [], a: [['온열 온도 다시 맞추기', '안전을 위해 꺼진 채로 켜져요']] } },
+  mc: { power: { b: [['안마의자 쓰지 않기', '도중에 멈추면 몸이 끼일 수 있어요']], a: [['처음 자리로 되돌리기', '리모컨 정지 버튼을 3초 눌러요']] } }
+};
+const RSH0 = [{ id: 'rn1', k: 'power', d: '09.12', f: '13:00', t: '15:00', src: 'mgmt', st: 'ok', B: {}, A: {}, bad: {}, n: 6 }];
+const rsDevs = k => s.devs.filter(d => RSS[d.k] && RSS[d.k][k] && (RSS[d.k][k].b.length || RSS[d.k][k].a.length));
+const rsOkN = x => x && typeof x === 'object' && RSK[x.k] && okMD8(x.d) && okHM16(x.f) && okHM16(x.t) && hmN17(x.t) > hmN17(x.f) && ['up', 'done', 'ok'].includes(x.st);
+const rsMap = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.entries(o).filter(([k, v]) => /^\d+:\d$/.test(k) && v === 1).slice(0, 40)) : {};
+const RS = (() => { const o = ldT17('rs') || {};
+  const N = Array.isArray(o.N) ? o.N.filter(rsOkN).map(x => ({ id: String(x.id || id25('rn')).slice(0, 24), k: x.k, d: x.d, f: x.f, t: x.t, src: x.src === 'mgmt' ? 'mgmt' : 'me', st: x.st, al: x.al ? 1 : 0, B: rsMap(x.B), A: rsMap(x.A),
+    bad: x.bad && typeof x.bad === 'object' ? Object.fromEntries(Object.entries(x.bad).filter(([k, v]) => devBy(k) && v && ['sent', 'q'].includes(v.st)).map(([k, v]) => [k, { st: v.st, memo: str25(v.memo, 120) }])) : {}, n: Math.max(0, Math.min(9, Math.floor(+x.n) || 0)) })).slice(0, 12)
+    : RSH0.map(x => JSON.parse(JSON.stringify(x)));
+  return { N, ev: o.ev ? 1 : 0, add: false, k: 'water', al: true, bo: null, tm: null, err: {} }; })();
+const rsAct = () => RS.N.filter(x => x.st !== 'ok');
+const rsHist = () => RS.N.filter(x => x.st === 'ok');
+const rsBy = id => RS.N.find(x => x.id === id);
+const rsSteps = (x, w) => rsDevs(x.k).flatMap(d => RSS[d.k][x.k][w].map((st, i) => ({ d, i, st, key: `${d.id}:${i}` })));
+const rsLeft = x => rsSteps(x, 'a').filter(y => !x.A[y.key]).length;
+const rsTit = x => `${mdTxt17(x.d)} ${RSK[x.k][0]}`;
+const rsLine = () => { const L = rsAct(), x = L[0]; return x ? `${x.d} ${RSK[x.k][0]} ${x.f}~${x.t} · ${x.st === 'up' ? '미리 할 일 확인' : `다시 켜기 ${rsLeft(x)}개 남음`}` : '아파트 단수·정전 공지를 받으면 기기 다시 켜는 순서 챙기기'; };
+function rsForm() { const E = RS.err;
+  return `<form class="cosec costack" data-form="rs17" aria-labelledby="rsfh" novalidate><div class="sec"><h3 id="rsfh" tabindex="-1">공지 등록하기</h3><button type="button" class="chip" data-a="rsadd" data-v="">닫기</button></div>
+    <span class="lbl" id="rskl">무엇이 끊기나요</span>${seg26('무엇이 끊기나요', 'rsk', RS.k, Object.entries(RSK).map(([k, [t]]) => [k, t])).replace('aria-label="무엇이 끊기나요"', 'aria-labelledby="rskl"')}
+    <span class="mut">${RS.k === 'water' ? '정수기·비데처럼 물을 쓰는 기기만 챙겨요' : '전기를 쓰는 기기 모두를 챙겨요'} · 이 집 기기 ${rsDevs(RS.k).length}대</span>
+    ${fld('rsd', '날짜', 'text', `예: ${TODAY}`, 'maxlength="5" inputmode="numeric"')}${ferr('rsd')}
+    <div class="rsrow">${fld('rsf', '시작 시각', 'text', '09:00', 'maxlength="5" inputmode="numeric"')}${fld('rst', '끝 시각', 'text', '13:00', 'maxlength="5" inputmode="numeric"')}</div>${ferr('rsf')}${ferr('rst')}
+    ${chk26('rsal', RS.al, '전날 저녁에 미리 할 일 알림', '저녁 8시에 기기별로 미리 할 일을 알려 드려요', '', '')}
+    ${E.dup ? `<em class="ferr" role="alert">${E.dup}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">등록하기</button><span class="mut">관리사무소 공지 문자를 보고 날짜와 시각을 적어 주세요</span></div></form>`; }
+function rsStepBtn(x, y, w) { const on = !!x[w.toUpperCase()][y.key], nm = `${y.d.n} · ${y.st[0]}`;
+  return `<button type="button" class="setrow tmok" data-a="rsck" data-v="${x.id}:${w}:${y.key}" role="checkbox" aria-checked="${on}" aria-label="${esc(nm)}"><span><span>${esc(y.st[0])}</span><span class="mut">${esc(y.st[1])}</span></span><span class="tmck ${on ? 'on' : ''}" aria-hidden="true">${on ? ic('check', 16, 3) : ''}</span></button>`; } /* 10종17차: 체크 칸은 기존 동의 체크(.tmck) 모양 그대로 */
+function rsCard(x) { const w = x.st === 'up' ? 'b' : 'a', D = rsDevs(x.k), left = rsLeft(x);
+  return `<li class="tmrow" id="rsn-${x.id}"><div class="sec"><b>${rsTit(x)}</b><span class="st${x.st === 'done' && !left ? ' go' : ''}">${x.st === 'up' ? (dLeft(x.d) > 0 ? `D-${dLeft(x.d)}` : '오늘') : left ? '다시 켜는 중' : '다 켰어요'}</span></div>
+    <span class="mut"><span class="num">${x.f}~${x.t}</span> · ${x.src === 'mgmt' ? '관리사무소 공지' : '직접 등록'} · 기기 ${D.length}대${x.al && x.st === 'up' ? ' · 전날 알림 켬' : ''}</span>
+    ${x.k === 'water' && x.d === s.visit.d ? `<span class="mut">이날 ${s.visit.tm} 방문이 있어요 · ${hmN17(x.t) <= hmN17(s.visit.tm) ? '단수가 먼저 끝나서 방문은 그대로예요' : '단수 시간과 겹쳐요 · 일정 변경을 눌러 옮길 수 있어요'}</span>` : ''}
+    <span class="lbl">${x.st === 'up' ? '미리 할 일' : '끝난 뒤 다시 켜기'}</span>
+    ${D.map(d => { const L = RSS[d.k][x.k][w].map((st, i) => ({ d, i, st, key: `${d.id}:${i}` })), bd = x.bad[d.id];
+      if (!L.length && w === 'b') return '';
+      return `<div class="rsdev"><b>${esc(d.n)}</b>${L.length ? L.map(y => rsStepBtn(x, y, w) + (w === 'a' && y.st[2] && !x.A[y.key] ? rsTimer(x, y) : '')).join('') : '<span class="mut">따로 할 일은 없어요</span>'}
+        ${w === 'a' ? bd ? `<span class="mut">${bd.st === 'q' ? '연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요' : '케어센터에 알렸어요 · 오늘 안에 연락드려요'}${bd.memo ? ` · ${esc(bd.memo)}` : ''}</span>`
+          : RS.bo === `${x.id}:${d.id}` ? `<form class="costack" data-form="rsbad17" aria-label="${esc(d.n)} 이상 알리기" novalidate>${fld('rsmemo', '어떤 이상인가요', 'text', '예: 물에서 쇠 냄새가 나요', 'maxlength="120"')}${ferr('rsmemo')}${RS.err.bnet ? `<em class="ferr" role="alert">${RS.err.bnet}</em>` : ''}<div class="oacts"><button class="btn" type="submit">케어센터에 알리기</button><button type="button" class="chip" data-a="rsbo" data-v="">닫기</button></div></form>`
+          : `<div class="oacts"><button type="button" class="chip" data-a="rsbo" data-v="${x.id}:${d.id}" aria-label="${esc(d.n)} 이상 있어요">이상 있어요</button></div>` : ''}</div>`; }).join('')}
+    <div class="oacts">${x.st === 'up' ? `<button type="button" class="btn sub" data-a="rsend" data-v="${x.id}" aria-label="${rsTit(x)} 끝났어요 · 다시 켜기 시작">끝났어요 · 다시 켜기</button>` : left ? `<span class="mut">${left}개 남았어요</span>` : `<button type="button" class="btn" data-a="rsfin" data-v="${x.id}" aria-label="${rsTit(x)} 다 켰어요">다 켰어요</button>`}<button type="button" class="chip" data-a="rsdel" data-v="${x.id}" aria-label="${rsTit(x)} 공지 지우기">지우기</button></div></li>`; }
+function rsTimer(x, y) { const t = RS.tm && RS.tm.k === `${x.id}:${y.key}` ? RS.tm : null, sec = t ? Math.max(0, Math.ceil((t.end - Date.now()) / 1000)) : y.st[2];
+  return `<div class="oacts rstm"><button type="button" class="chip" data-a="rstm" data-v="${x.id}:${y.key}" aria-label="${esc(y.d.n)} ${t ? '타이머 멈추기' : '2분 타이머 시작'}">${ic('clock', 16, 2)} ${t ? '타이머 멈추기' : '2분 타이머'}</button><span class="num" id="rstm-${x.id}-${y.d.id}" role="timer" aria-live="off">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span></div>`; }
+let rsTick = null;
+function rsTickRun() { clearInterval(rsTick); rsTick = setInterval(() => { const t = RS.tm; if (!t) { clearInterval(rsTick); rsTick = null; return; }
+  const sec = Math.max(0, Math.ceil((t.end - Date.now()) / 1000)), [nid, did] = t.k.split(':'), el = document.getElementById(`rstm-${nid}-${did}`);
+  if (el) el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  if (!sec) { const x = rsBy(nid); RS.tm = null; clearInterval(rsTick); rsTick = null; if (x) { x.A[t.k.split(':').slice(1).join(':')] = 1; saveT17(); } say('2분이 지났어요 · 첫 물 흘려 버리기를 끝냈어요'); render(); } }, 1000); }
+function vRestart() {
+  const A = rsAct(), H = rsHist();
+  return `<div class="wrap pg t17rs"><h1 class="d-only">단수·정전 뒤 다시 켜기</h1>${errBan26('관리사무소 공지를 새로 불러오지 못했어요', '등록해 둔 공지로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="rssh"><div class="sec"><h3 id="rssh" tabindex="-1">다가오는 단수·정전</h3><span class="mut">${A.length}건</span></div>
+      <span class="mut">물이나 전기가 끊겼다 다시 들어오면 정수기는 첫 물을 버리고, 비데·매트리스는 설정이 처음으로 돌아가요. 공지를 등록하면 이 집 기기에 맞는 순서를 챙겨 드려요.</span>
+      ${A.length ? `<ul class="rvlist tmlist">${A.map(rsCard).join('')}</ul>` : emptyH('empty', '다가오는 단수·정전이 없어요', '관리사무소 공지를 받으면 날짜와 시각을 등록해 두세요.', RS.add ? '' : '<button class="btn" data-a="rsadd" data-v="1">공지 등록하기</button>', 1)}
+      ${A.length && !RS.add && A.length < 3 ? '<div class="oacts"><button type="button" class="btn sub" data-a="rsadd" data-v="1">공지 더 등록하기</button></div>' : ''}</section>
+    ${RS.add ? rsForm() : ''}
+    <section class="cosec" aria-labelledby="rshh"><div class="sec"><h3 id="rshh" tabindex="-1">지난 단수·정전</h3><span class="mut">${H.length}건</span></div>
+      ${H.length ? `<ul class="rvlist tmlist">${H.map(x => `<li class="tmrow"><div class="sec"><b>${rsTit(x)}</b><span class="st go">다 켰어요</span></div><span class="mut"><span class="num">${x.f}~${x.t}</span> · 기기 ${x.n || rsDevs(x.k).length}대 다시 켬${Object.keys(x.bad).length ? ` · 이상 알림 ${Object.keys(x.bad).length}건` : ''}</span></li>`).join('')}</ul>` : '<span class="mut">아직 없어요</span>'}</section>
+    <section class="cosec"><button class="setrow" data-a="diag"><span><span>고장 자가 진단</span><span class="mut">다시 켰는데도 이상하면 바로 점검</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="away"><span><span>장기 부재 케어</span><span class="mut">며칠 집을 비울 때는 방문 미루기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '내일 단수래 정수기 어떻게 해?', 'AI에게 단수·정전 묻기')}</div>`;
+}
+function rsEv() { /* 10종17차 데모 이벤트: 공지 없으면 관리사무소 단수 공지 도착 / 예정 공지가 있으면 끝남 알림 */
+  let n; const up = rsAct().find(x => x.st === 'up');
+  if (up) { up.st = 'done'; RS.ev = 1; saveT17();
+    n = rtNotify('dev', `${RSK[up.k][0]}${__jo(RSK[up.k][0], '이(가)')} 끝났어요 · 기기 ${rsDevs(up.k).length}대 다시 켜는 순서를 확인해 주세요`, { go: 'restart', bt: '다시 켜기', imp: true }); rtSoft(); return rtNote(n, 'dev'); }
+  if (rsAct().length < 3 && !rsAct().some(x => x.src === 'mgmt')) { const x = { id: id25('rn'), k: 'water', d: s.visit.d, f: '09:00', t: '13:00', src: 'mgmt', st: 'up', al: 1, B: {}, A: {}, bad: {}, n: 0 };
+    RS.N.unshift(x); RS.ev = 1; saveT17();
+    n = rtNotify('dev', `관리사무소 공지 · ${x.d} ${x.f}~${x.t} 물탱크 청소로 단수예요 · 정수기·비데 미리 할 일을 확인해 주세요`, { go: 'restart', bt: '단수 준비' }); rtSoft(); return rtNote(n, 'dev'); }
+  return '새 단수·정전 공지가 없어요';
+}
+
+/* ---------- 10종17차 ② 가끔 생기는 이상 기록 ---------- */
+const SGK = [['sound', '이상한 소리'], ['smell', '냄새'], ['leak', '물 샘'], ['err', '오류 표시'], ['etc', '기타']];
+const SGLV = [['1', '약함'], ['2', '보통'], ['3', '심함']];
+const SGB = [['night', '밤·새벽'], ['morn', '아침'], ['day', '낮'], ['eve', '저녁']];
+const sgBand = t => { const h = Math.floor(hmN17(t) / 60); return h >= 21 || h < 6 ? 'night' : h < 11 ? 'morn' : h < 17 ? 'day' : 'eve'; };
+const SGE0 = [{ id: 'se3', dev: 3, k: 'sound', d: '10.26', t: '23:55', lv: 2, memo: '10초쯤 딱딱 이어져요', rec: 1, pid: '' }, { id: 'se2', dev: 3, k: 'sound', d: '10.24', t: '00:10', lv: 2, memo: '', rec: 1, pid: '' }, { id: 'se1', dev: 3, k: 'sound', d: '10.21', t: '23:40', lv: 1, memo: '냉수 쪽에서 딱딱 소리', rec: 0, pid: '' }];
+const SGST = { sent: '보냄', q: '보낼 예정', ack: '케어센터 답' };
+const SG = (() => { const o = ldT17('sg') || {};
+  const E = Array.isArray(o.E) ? o.E.filter(e => e && typeof e.id === 'string' && devBy(e.dev) && SGK.some(k => k[0] === e.k) && okMD8(e.d) && okHM16(e.t) && [1, 2, 3].includes(e.lv))
+    .map(e => ({ id: e.id.slice(0, 24), dev: +e.dev, k: e.k, d: e.d, t: e.t, lv: e.lv, memo: str25(e.memo, 80), rec: e.rec ? 1 : 0, pid: str25(e.pid, 24) })).slice(0, 40) : SGE0.map(e => ({ ...e }));
+  const P = Array.isArray(o.P) ? o.P.filter(p => p && typeof p.id === 'string' && devBy(p.dev) && okMD8(p.at) && SGST[p.st] && Array.isArray(p.ids))
+    .map(p => ({ id: p.id.slice(0, 24), dev: +p.dev, at: p.at, st: p.st, ids: p.ids.filter(x => typeof x === 'string').slice(0, 40), ack: str25(p.ack, 160) })).slice(0, 12) : [];
+  return { E, P, ev: o.ev ? 1 : 0, fd: 0, dev: null, k: null, lv: '2', rec: false, add: false, err: {} }; })();
+const sgOf = id => SG.E.filter(e => e.dev === id && devBy(e.dev));
+const sgK = k => (SGK.find(x => x[0] === k) || [0, '이상'])[1];
+const sgRecent = id => sgOf(id).filter(e => dLeft(e.d) >= -14);
+function sgPat(id) { const L = sgRecent(id); if (L.length < 2) return null;
+  const cnt = (arr, f) => arr.reduce((m, e) => (m[f(e)] = (m[f(e)] || 0) + 1, m), {}), top = m => Object.entries(m).sort((a, b) => b[1] - a[1])[0];
+  const [b, bn] = top(cnt(L, e => sgBand(e.t))), [k, kn] = top(cnt(L, e => e.k)), d = devBy(id);
+  const hint = d.k === 'wp' && k === 'sound' && b === 'night' ? '밤에 냉각기가 돌거나 얼음이 녹을 때 나는 소리일 수 있어요 · 녹음이 있으면 관리사가 바로 알아봐요'
+    : k === 'leak' ? '물 샘은 바닥이 상할 수 있어요 · 두 번 넘게 남았으면 빨리 보내 주세요' : k === 'smell' ? '냄새는 필터나 고인 물 때문일 때가 많아요 · 필터 수명도 함께 봐 주세요' : '같은 때 되풀이되면 원인을 찾기 쉬워요 · 기록을 묶어 보내 주세요';
+  return { n: L.length, b: (SGB.find(x => x[0] === b) || [0, ''])[1], bn: +bn, k: sgK(k), kn: +kn, hint }; }
+const sgLine = () => { const L = SG.E.filter(e => devBy(e.dev)), un = L.filter(e => !e.pid).length, a = SG.P.find(p => p.st === 'ack'); return L.length ? `기록 ${L.length}건 · ${devN12(L[0].dev)} ${sgK(L[0].k)} ${L[0].d}${un ? ` · 안 보낸 것 ${un}건` : ''}${a ? ' · 케어센터 답 있음' : ''}` : '방문 때는 멀쩡한 소리·냄새·물 샘을 그때그때 남기기'; };
+const sgWidget = () => { const L = SG.E.filter(e => devBy(e.dev)), d = L[0] && L[0].dev, p = d ? sgPat(d) : null; return `<div class="billw"><span class="mut">가끔 생기는 이상</span><b>${L.length ? `기록 ${L.length}건` : '기록 없음'}</b><span class="mut">${p ? `${esc(devN12(d))} · ${p.b}에 ${p.k} ${p.n}번` : L.length ? `${esc(devN12(d))} · ${L[0].d}` : '소리·냄새가 날 때 바로 남겨요'}</span></div>`; };
+function sgForm() { const E = SG.err, D = s.devs;
+  return `<form class="cosec costack" data-form="sg17" aria-labelledby="sgfh" novalidate><div class="sec"><h3 id="sgfh" tabindex="-1">지금 남기기</h3><button type="button" class="chip" data-a="sgadd" data-v="">닫기</button></div>
+    <span class="lbl" id="sgdl">어느 기기인가요</span><div class="chips" role="radiogroup" aria-labelledby="sgdl" ${E.dev ? 'aria-describedby="e-sgdev"' : ''}>${D.map(d => `<button type="button" class="chip${SG.dev === d.id ? ' on' : ''}" role="radio" aria-checked="${SG.dev === d.id}" data-a="sgdev" data-v="${d.id}">${esc(d.n)}</button>`).join('')}</div>
+    ${E.dev ? `<em class="ferr" id="e-sgdev" role="alert">${E.dev}</em>` : ''}
+    <span class="lbl" id="sgkl">어떤 이상인가요</span><div class="chips" role="radiogroup" aria-labelledby="sgkl" ${E.k ? 'aria-describedby="e-sgk"' : ''}>${SGK.map(([k, t]) => `<button type="button" class="chip${SG.k === k ? ' on' : ''}" role="radio" aria-checked="${SG.k === k}" data-a="sgk" data-v="${k}">${t}</button>`).join('')}</div>
+    ${E.k ? `<em class="ferr" id="e-sgk" role="alert">${E.k}</em>` : ''}
+    <span class="lbl" id="sglvl">세기</span>${seg28('세기', 'sglv', SG.lv, SGLV).replace('aria-label="세기"', 'aria-labelledby="sglvl"')}
+    <div class="rsrow">${fld('sgd', '날짜', 'text', TODAY, 'maxlength="5" inputmode="numeric"')}${fld('sgt', '시각', 'text', '23:40', 'maxlength="5" inputmode="numeric"')}</div>${ferr('sgd')}${ferr('sgt')}
+    ${fld('sgmemo', SG.k === 'etc' ? '어떤 이상인지 적어 주세요' : '메모 (선택)', 'text', '예: 냉수 받을 때 딱딱 소리', 'maxlength="80"')}${ferr('sgmemo')}
+    ${SG.k === 'sound' ? `<div class="oacts"><button type="button" class="chip${SG.rec ? ' on' : ''}" aria-pressed="${SG.rec}" data-a="sgrec">${ic('chat', 16, 2)} ${SG.rec ? '녹음 10초 붙였어요' : '소리 녹음 붙이기 (10초)'}</button></div>` : ''}
+    <div class="oacts"><button class="btn" type="submit">남기기</button><span class="mut">시각은 지금으로 채워 두었어요 · 나중에 떠올려 적어도 돼요</span></div></form>`; }
+function sgRow(e) { const nm = `${devN12(e.dev)} ${e.d} ${e.t}`;
+  return `<li class="tmrow" id="sge-${e.id}"><div class="sec"><b>${esc(devN12(e.dev))} · ${sgK(e.k)}</b><span class="st${e.pid ? ' go' : ''}">${e.pid ? '보냄' : SGLV.find(l => +l[0] === e.lv)[1]}</span></div>
+    <span class="mut"><span class="num">${mdTxt17(e.d)} ${e.t}</span> · ${SGB.find(b => b[0] === sgBand(e.t))[1]}${e.rec ? ' · 녹음 10초' : ''}${e.pid ? '' : ` · 세기 ${SGLV.find(l => +l[0] === e.lv)[1]}`}</span>
+    ${e.memo ? `<span class="mut">${esc(e.memo)}</span>` : ''}
+    ${e.pid ? '' : `<div class="oacts"><button type="button" class="chip" data-a="sgdel" data-v="${e.id}" aria-label="${esc(nm)} 기록 지우기">지우기</button></div>`}</li>`; }
+function vSign() {
+  const D = s.devs.filter(d => sgOf(d.id).length), fd = SG.fd && devBy(SG.fd) ? SG.fd : 0, L = SG.E.filter(e => devBy(e.dev) && (!fd || e.dev === fd)), E = SG.err;
+  const pd = fd || (D[0] && D[0].id), pat = pd ? sgPat(pd) : null, un = pd ? sgOf(pd).filter(e => !e.pid) : [], P = SG.P.filter(p => devBy(p.dev));
+  return `<div class="wrap pg t17sg"><h1 class="d-only">가끔 생기는 이상 기록</h1>${errBan26('케어센터 답을 새로 불러오지 못했어요', '남긴 기록은 그대로 있어요.')}
+    <section class="cosec" aria-labelledby="sgsh"><div class="sec"><h3 id="sgsh" tabindex="-1">${pd ? `${esc(devN12(pd))} 패턴` : '패턴'}</h3>${pat ? `<span class="st">최근 2주 ${pat.n}번</span>` : ''}</div>
+      ${pat ? `<div class="alnow"><div><span class="mut">자주 생기는 때</span><b>${pat.b} <span class="num">${pat.bn}</span>번</b></div><div><span class="mut">자주 생기는 이상</span><b>${pat.k} <span class="num">${pat.kn}</span>번</b></div></div><span class="mut">${pat.hint}</span>`
+        : '<span class="mut">방문 때는 멀쩡한데 가끔 나는 소리·냄새·물 샘은 관리사가 보기 어려워요. 생길 때마다 남겨 두면 언제·얼마나 자주인지 모아서 보여 드려요.</span>'}
+      ${E.pnet ? `<em class="ferr" role="alert">${E.pnet}</em>` : ''}
+      <div class="oacts">${SG.add ? '' : '<button type="button" class="btn" data-a="sgadd" data-v="1">지금 남기기</button>'}${un.length ? `<button type="button" class="btn sub" data-a="sgsend" data-v="${pd}">기록 ${un.length}건 케어센터에 보내기</button>` : ''}</div></section>
+    ${SG.add ? sgForm() : ''}
+    <section class="cosec" aria-labelledby="sglh"><div class="sec"><h3 id="sglh" tabindex="-1">남긴 기록</h3><span class="mut">${L.length}건</span></div>
+      ${D.length > 1 || fd ? `<div class="chips" role="group" aria-label="기기로 거르기"><button type="button" class="chip${!fd ? ' on' : ''}" aria-pressed="${!fd}" data-a="sgfd" data-v="0">전체</button>${D.map(d => `<button type="button" class="chip${fd === d.id ? ' on' : ''}" aria-pressed="${fd === d.id}" data-a="sgfd" data-v="${d.id}">${esc(d.n)}</button>`).join('')}</div>` : ''}
+      ${L.length ? `<ul class="rvlist tmlist">${L.map(sgRow).join('')}</ul>` : emptyH('empty', '남긴 기록이 없어요', '이상한 소리나 냄새가 나면 바로 남겨 두세요. 시각은 자동으로 채워져요.', '', 1)}</section>
+    ${P.length ? `<section class="cosec" aria-labelledby="sgph"><div class="sec"><h3 id="sgph" tabindex="-1">케어센터에 보낸 것</h3><span class="mut">${P.length}건</span></div><ul class="rvlist tmlist">${P.map(p => `<li class="tmrow" id="sgp-${p.id}"><div class="sec"><b>${esc(devN12(p.dev))} 기록 ${p.ids.length}건</b><span class="st${p.st === 'ack' ? ' go' : ''}">${SGST[p.st]}</span></div><span class="mut"><span class="num">${p.at}</span> 보냄${p.st === 'q' ? ' · 연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요' : p.st === 'sent' ? ' · 케어센터가 기록과 녹음을 듣고 알려 드려요' : ''}</span>${p.st === 'ack' && p.ack ? `<div class="vrdet"><b>케어센터 답</b><span>${esc(p.ack)}</span></div>` : ''}</li>`).join('')}</ul></section>` : ''}
+    <section class="cosec"><button class="setrow" data-a="diag"><span><span>고장 자가 진단</span><span class="mut">지금 바로 이상하면 단계별로 점검</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="precheck"><span><span>방문 전 기기 상태 알리기</span><span class="mut">다음 방문 때 볼 것 미리 적기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '정수기에서 밤마다 가끔 딱딱 소리가 나', 'AI에게 가끔 생기는 이상 묻기')}</div>`;
+}
+function sgEv() { /* 10종17차 데모 이벤트: 보낸 기록에 케어센터 답 / 안 보낸 기록이 쌓였으면 보내기 권유 */
+  let n; const p = SG.P.find(x => x.st === 'sent' && devBy(x.dev));
+  if (p) { const rc = SG.E.filter(e => p.ids.includes(e.id) && e.rec).length; p.st = 'ack'; p.ack = `${rc ? `기록 ${p.ids.length}건과 녹음 ${rc}개를` : `기록 ${p.ids.length}건을`} 들었어요 · ${s.visit.d} 방문 때 ${MGR.n} 관리사가 직접 확인할게요`; SG.ev = 1; saveT17();
+    n = rtNotify('as', `케어센터 답이 왔어요 · ${devN12(p.dev)} 이상 기록 ${p.ids.length}건 · ${s.visit.d} 방문 때 확인해요`, { go: 'sign', bt: '이상 기록' }); rtSoft(); return rtNote(n, 'as'); }
+  const un = SG.E.filter(e => !e.pid && devBy(e.dev));
+  if (un.length >= 2 && !SG.ev) { SG.ev = 1; saveT17(); n = rtNotify('as', `${devN12(un[0].dev)} 이상 기록이 ${un.length}건 모였어요 · 케어센터에 보내면 방문 때 함께 봐요`, { go: 'sign', bt: '이상 기록' }); rtSoft(); return rtNote(n, 'as'); }
+  return '새 소식이 없어요 · 기록을 보내면 케어센터 답이 와요';
+}
+
+/* ---------- 10종17차 ③ 부모님 댁 함께 챙기기 ---------- */
+const PHREL = [['p', '부모님'], ['ip', '시부모님'], ['gp', '조부모님'], ['etc', '다른 가족']];
+const PHST = { wait: '수락 기다림', q: '보낼 예정', ok: '연결됨' };
+const PHAL = [['v', '방문 전날 알림', '부모님 댁 방문 하루 전에 같이 알려 드려요'], ['b', '결제 안 됐을 때', '자동 결제가 안 되면 바로 알려 드려요'], ['e', '기기 이상·필터 교체', '고장 신호나 필터 교체 시기를 알려 드려요']];
+const PHMAX = 2;
+const ptDemo = () => ({ D: [{ n: '정수기', m: '아쿠아 WP-20', f: 12 }, { n: '비데', m: '클린핏 BD-10', f: 64 }], v: { d: '11.04', tm: '10:00', ok: 0 }, bill: { fee: 52800, due: '10.31', paid: 0 } });
+const PH = (() => { const o = ldT17('pt') || {};
+  const L = Array.isArray(o.L) ? o.L.filter(h => h && typeof h.id === 'string' && PHREL.some(r => r[0] === h.rel) && PHST[h.st] && typeof h.who === 'string' && h.who.trim().length >= 2 && phOk16(h.ph)).map(h => { const x = { id: h.id.slice(0, 24), rel: h.rel, nm: str25(h.nm, 20) || '부모님 댁', who: h.who.slice(0, 20), ph: String(h.ph).slice(0, 13), st: h.st, at: okMD8(h.at) ? h.at : TODAY,
+    al: Object.fromEntries(PHAL.map(([k]) => [k, h.al && h.al[k] === 0 ? 0 : 1])), ew: h.ew ? 1 : 0 };
+    if (h.st === 'ok') { const dm = ptDemo(); x.D = dm.D; x.v = { ...dm.v, ok: h.v && h.v.ok ? 1 : 0 }; x.bill = { ...dm.bill, paid: h.bill && [1, 2].includes(h.bill.paid) ? h.bill.paid : 0 }; }
+    return x; }).slice(0, PHMAX) : [];
+  return { L, add: false, rel: 'p', ag: false, err: {} }; })();
+const ptBy = id => PH.L.find(h => h.id === id);
+const ptRel = k => (PHREL.find(r => r[0] === k) || [0, '가족'])[1];
+const ptLine = () => { const h = PH.L[0]; return !h ? '떨어져 사는 부모님 댁 렌탈 기기도 함께 보기' : h.st !== 'ok' ? `${h.nm} · ${PHST[h.st]}` : `${h.nm} · 다음 방문 ${h.v.d}${h.v.ok ? ' 확인함' : ''} · ${h.bill.paid ? '이번 달 냈어요' : `${h.bill.due} 결제 예정`}`; };
+const ptWidget = () => { const h = PH.L[0]; return `<div class="billw"><span class="mut">부모님 댁</span><b>${h ? h.st === 'ok' ? `${esc(h.nm)} 기기 ${h.D.length}대` : PHST[h.st] : '연결 안 함'}</b><span class="mut">${h && h.st === 'ok' ? `다음 방문 ${h.v.d}${h.D.some(d => d.f <= 15) ? ' · 필터 교체 시기' : ''}` : h ? `${esc(h.who)} 님 수락을 기다려요` : '부모님 댁 기기도 함께 챙겨요'}</span></div>`; };
+function ptForm() { const E = PH.err;
+  return `<form class="cosec costack" data-form="pt17" aria-labelledby="ptfh" novalidate><div class="sec"><h3 id="ptfh" tabindex="-1">부모님 댁 연결하기</h3>${PH.L.length ? '<button type="button" class="chip" data-a="ptadd" data-v="">닫기</button>' : ''}</div>
+    <span class="lbl" id="ptrl">누구네 집인가요</span>${seg26('누구네 집인가요', 'ptrel', PH.rel, PHREL).replace('aria-label="누구네 집인가요"', 'aria-labelledby="ptrl"').replace('class="seg"', 'class="seg ptseg"')}
+    ${fld('ptnm', '집 이름 (선택)', 'text', `예: ${ptRel(PH.rel)} 댁`, 'maxlength="20"')}
+    ${fld('ptwho', '계약하신 분 이름', 'text', '예: 김정숙', 'maxlength="20"')}${ferr('ptwho')}
+    ${fld('ptph', '계약하신 분 연락처', 'tel', '010-0000-0000', 'maxlength="13" inputmode="tel"')}${ferr('ptph')}
+    ${chk26('ptag', PH.ag, '계약하신 분께 동의 문자를 보낼게요', '문자에서 수락하시면 연결돼요 · 결제 정보와 주소는 일부만 보여요', E.ag, 'ptag')}
+    ${E.ag ? `<em class="ferr" id="e-ptag" role="alert">${E.ag}</em>` : ''}${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">연결 요청 보내기</button><span class="mut">내 계정에 가족을 들이는 것은 가족 구성원·권한에서 해요</span></div></form>`; }
+function ptCard(h) {
+  if (h.st !== 'ok') return `<li class="tmrow" id="pth-${h.id}"><div class="sec"><b>${esc(h.nm)}</b><span class="st">${PHST[h.st]}</span></div>
+    <span class="mut">${ptRel(h.rel)} · ${esc(h.who)} 님 · <span class="num">${esc(h.ph)}</span> · ${h.at} 요청</span>
+    <span class="mut">${h.st === 'q' ? '연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요' : `${esc(h.who)} 님이 문자에서 수락하시면 기기와 일정이 보여요 · 7일 안에 수락하지 않으면 요청이 사라져요`}</span>
+    <div class="oacts"><button type="button" class="chip" data-a="ptcut" data-v="${h.id}" aria-label="${esc(h.nm)} 연결 요청 취소">요청 취소</button></div></li>`;
+  const v = h.v, b = h.bill, vl = dLeft(v.d);
+  return `<li class="tmrow" id="pth-${h.id}"><div class="sec"><b>${esc(h.nm)}</b><span class="st go">연결됨</span></div>
+    <span class="mut">${ptRel(h.rel)} · ${esc(h.who)} 님 계약 · 기기 ${h.D.length}대</span>
+    <div class="ptdev">${h.D.map(d => `<div class="row"><span><b>${esc(d.n)}</b> <span class="mut">${esc(d.m)}</span></span><span class="num${d.f <= 15 ? ' ptlow' : ''}">필터 ${d.f}%</span></div>`).join('')}</div>
+    ${h.D.some(d => d.f <= 15) ? `<span class="mut">${h.D.filter(d => d.f <= 15).map(d => d.n).join('·')} 필터가 얼마 안 남았어요 · ${v.d} 방문 때 갈아요</span>` : ''}
+    <div class="alnow"><div><span class="mut">다음 방문</span><b><span class="num">${mdTxt17(v.d)} ${v.tm}</span></b></div><div><span class="mut">이번 달 요금</span><b><span class="num">${won(b.fee)}</span></b></div></div>
+    <span class="mut">${v.ok ? '방문 일정을 대신 확인했어요 · 관리사에게 알렸어요' : vl >= 1 ? `${esc(h.who)} 님이 아직 일정을 확인하지 않으셨어요` : '방문 당일이에요'} · ${b.paid === 2 ? '연결이 없어 대신 내기를 보내지 못했어요 · 연결되면 자동으로 보내요' : b.paid ? '이번 달 요금을 냈어요' : `${b.due}에 자동 결제돼요`}</span>
+    <div class="oacts">${!v.ok && vl >= 1 ? `<button type="button" class="btn sub" data-a="ptvok" data-v="${h.id}" aria-label="${esc(h.nm)} 방문 일정 대신 확인">방문 대신 확인</button>` : ''}${!b.paid ? `<button type="button" class="btn sub" data-a="ptpay" data-v="${h.id}" aria-label="${esc(h.nm)} 이번 달 요금 대신 내기">요금 대신 내기</button>` : ''}</div>
+    <span class="lbl">받을 알림</span>${PHAL.map(([k, t, d]) => chk26('ptal', !!h.al[k], t, d, '', '').replace('data-a="ptal"', `data-a="ptal" data-v="${h.id}:${k}"`)).join('')}
+    <div class="oacts"><button type="button" class="chip" data-a="ptcut" data-v="${h.id}" aria-label="${esc(h.nm)} 연결 끊기">연결 끊기</button></div></li>`; }
+function vParent() {
+  return `<div class="wrap pg t17pt"><h1 class="d-only">부모님 댁 함께 챙기기</h1>${errBan26('부모님 댁 소식을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="ptsh"><div class="sec"><h3 id="ptsh" tabindex="-1">연결한 집</h3><span class="mut">${PH.L.length}/${PHMAX}</span></div>
+      <span class="mut">떨어져 사시는 부모님 댁 렌탈 기기도 계약하신 분 동의를 받아 함께 볼 수 있어요. 필터·방문 일정·요금을 보고, 바쁘실 땐 방문 확인이나 요금을 대신 챙겨요.</span>
+      ${PH.err.pnet ? `<em class="ferr" role="alert">${PH.err.pnet}</em>` : ''}
+      ${PH.L.length ? `<ul class="rvlist tmlist">${PH.L.map(ptCard).join('')}</ul>` : emptyH('empty', '연결한 집이 없어요', '부모님 연락처로 동의 문자를 보내면, 수락하신 뒤 기기와 일정이 여기에 보여요.', '', 1)}
+      ${PH.L.length && PH.L.length < PHMAX && !PH.add ? '<div class="oacts"><button type="button" class="btn sub" data-a="ptadd" data-v="1">다른 집 더 연결하기</button></div>' : ''}</section>
+    ${!PH.L.length || PH.add ? ptForm() : ''}
+    <section class="cosec"><button class="setrow" data-a="fam"><span><span>가족 구성원·권한</span><span class="mut">내 기기를 가족과 함께 쓰기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="gift"><span><span>케어 선물하기</span><span class="mut">부모님 댁에 홈케어 서비스 선물</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '부모님 댁 정수기도 내가 챙길 수 있어?', 'AI에게 부모님 댁 챙기기 묻기')}</div>`;
+}
+function ptEv() { /* 10종17차 데모 이벤트: 수락 기다리면 수락 / 연결됐으면 필터 교체 시기 알림 */
+  let n; const w = PH.L.find(h => h.st === 'wait');
+  if (w) { Object.assign(w, { st: 'ok' }, ptDemo()); saveT17();
+    n = rtNotify('fam', `${w.who} 님이 연결을 수락했어요 · ${w.nm} 기기 ${w.D.length}대를 함께 볼 수 있어요`, { go: 'parent', bt: '부모님 댁' }); rtSoft(); return rtNote(n, 'fam'); }
+  const h = PH.L.find(y => y.st === 'ok' && !y.ew && y.al.e);
+  if (h) { h.ew = 1; saveT17(); const d = h.D.find(y => y.f <= 15) || h.D[0];
+    n = rtNotify('fam', `${h.nm} ${d.n} 필터가 ${d.f}% 남았어요 · ${h.v.d} 방문 때 갈아요`, { go: 'parent', bt: '부모님 댁', imp: true }); rtSoft(); return rtNote(n, 'fam'); }
+  return PH.L.length ? '부모님 댁 새 소식이 없어요' : '연결한 부모님 댁이 없어요 · 연결하면 소식이 와요';
+}
+
+/* ---------- 10종17차: 저장 ---------- */
+function saveT17() { try {
+  localStorage.setItem(KT17.rs, JSON.stringify({ N: RS.N, ev: RS.ev }));
+  localStorage.setItem(KT17.sg, JSON.stringify({ E: SG.E, P: SG.P, ev: SG.ev }));
+  localStorage.setItem(KT17.pt, JSON.stringify({ L: PH.L.map(h => ({ id: h.id, rel: h.rel, nm: h.nm, who: h.who, ph: h.ph, st: h.st, at: h.at, al: h.al, ew: h.ew, v: h.v ? { ok: h.v.ok } : null, bill: h.bill ? { paid: h.bill.paid } : null })) })); } catch (e) {} }
+const saveT16b = save; save = function () { saveT16b(); saveT17(); }; // 10종17차: 기존 저장 뒤에 새 기능 키도 함께
+
+/* ---------- 10종17차: AI 답(목업) ---------- */
+function aiRs17() { const x = rsAct()[0];
+  return { txt: `단수 전에는 정수기 온수를 끄고 비데 노즐을 쓰지 마세요. 물이 다시 나오면 정수기 첫 물을 2분쯤 흘려 버리고 온수를 다시 켜면 돼요. 단수·정전 뒤 다시 켜기에 공지를 등록하면 이 집 기기 ${rsDevs('water').length}대에 맞춰 순서를 챙겨 드려요.${x ? ` 지금 ${x.d} ${RSK[x.k][0]}${__jo(RSK[x.k][0], '이(가)')} 등록돼 있어요.` : ''}`,
+    plain: x ? `${x.d} ${RSK[x.k][0]} 등록됨` : '단수·정전 뒤 다시 켜기', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="restart,">단수·정전 뒤 다시 켜기</button></div>', src: [['단수·정전 뒤 다시 켜기', 'restart'], ['고장 자가 진단', 'diag']], act: null }; }
+function aiSg17() { const p = sgPat(3);
+  return { txt: `가끔만 생기는 소리는 방문 때 재현이 안 돼서 놓치기 쉬워요. 가끔 생기는 이상 기록에 날 때마다 시각과 녹음을 남겨 두고, 모이면 케어센터에 한 번에 보내 주세요.${p ? ` 정수기는 최근 2주에 ${p.b} ${p.k}${__jo(p.k, '이(가)')} ${p.n}번 남아 있어요. ${p.hint}.` : ''}`,
+    plain: p ? `정수기 ${p.b} ${p.k} ${p.n}번` : '가끔 생기는 이상 기록', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="sign,">가끔 생기는 이상 기록</button></div>', src: [['가끔 생기는 이상 기록', 'sign'], ['고장 자가 진단', 'diag']], act: null }; }
+function aiPt17() { const h = PH.L[0];
+  return { txt: `네, 부모님 댁 함께 챙기기에서 계약하신 분께 동의 문자를 보내 수락받으면, 부모님 댁 기기의 필터 수명·다음 방문·이번 달 요금을 함께 볼 수 있어요. 방문 일정을 대신 확인하거나 요금을 대신 낼 수도 있어요.${h ? ` 지금 ${h.nm}${__jo(h.nm, '은(는)')} ${PHST[h.st]} 상태예요.` : ''}`,
+    plain: h ? `${h.nm} · ${PHST[h.st]}` : '부모님 댁 함께 챙기기', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="parent,">부모님 댁 함께 챙기기</button></div>', src: [['부모님 댁 함께 챙기기', 'parent'], ['가족 구성원·권한', 'fam']], act: null }; }
+AISUG.push('내일 단수래 정수기 어떻게 해?', '정수기에서 밤마다 가끔 딱딱 소리가 나', '부모님 댁 정수기도 내가 챙길 수 있어?');
+
+/* ---------- 10종17차: 화면 제목 · 위젯 · 데모 이벤트 · 폼 ---------- */
+
+/* ---------- 10종17차: 화면 제목 · 위젯 · 데모 이벤트 · 폼 ---------- */
+Object.assign(PT, { restart: '단수·정전 뒤 다시 켜기', sign: '가끔 생기는 이상 기록', parent: '부모님 댁 함께 챙기기' });
+const VT17 = { restart: vRestart, sign: vSign, parent: vParent };
+HW.push(['sgw', '가끔 생기는 이상', 1], ['phw', '부모님 댁', 1]);
+const wBodyT16 = wBody;
+wBody = function (id, big) { if (id === 'sgw') return ['<button class="lnk" data-a="sign">기록 ›</button>', sgWidget()]; if (id === 'phw') return ['<button class="lnk" data-a="parent">보기 ›</button>', ptWidget()]; return wBodyT16(id, big); };
+PZPG.push('restart', 'sign', 'parent'); Object.assign(PZIC, { restart: 'power', sign: 'edit', parent: 'heart' });
+RTEV.push(['rst17', '단수·정전 공지'], ['sgt17', '이상 기록 답'], ['pht17', '부모님 댁 소식']);
+const rtEmitT16 = rtEmit;
+rtEmit = function (k) {
+  if (!['rst17', 'sgt17', 'pht17'].includes(k)) return rtEmitT16(k);
+  if (RT.net === 'off') return '오프라인이라 새 소식을 받을 수 없어요 · 연결되면 다시 와요';
+  return k === 'rst17' ? rsEv() : k === 'sgt17' ? sgEv() : ptEv();
+};
+FORMS.rs17 = 'rssub'; FORMS.rsbad17 = 'rsbadsub'; FORMS.sg17 = 'sgsub'; FORMS.pt17 = 'ptsub';
+FORMINIT.restart = () => ({ rsd: '', rsf: '', rst: '', rsmemo: '' });
+FORMINIT.sign = () => ({ sgd: TODAY, sgt: nowHM17(), sgmemo: '' });
+FORMINIT.parent = () => ({ ptnm: '', ptwho: '', ptph: '' });
+const rsDraft0 = () => { Object.assign(RS, { add: false, k: 'water', al: true }); s.f.rsd = ''; s.f.rsf = ''; s.f.rst = ''; clr26('rsd', 'rsf', 'rst'); };
+const sgDraft0 = () => { Object.assign(SG, { add: false, dev: null, k: null, lv: '2', rec: false }); s.f.sgd = TODAY; s.f.sgt = nowHM17(); s.f.sgmemo = ''; clr26('sgd', 'sgt', 'sgmemo'); };
+const ptDraft0 = () => { Object.assign(PH, { add: false, rel: 'p', ag: false }); s.f.ptnm = ''; s.f.ptwho = ''; s.f.ptph = ''; clr26('ptwho', 'ptph'); };
+
+Object.assign(ACT, {
+  /* ① 단수·정전 뒤 다시 켜기 */
+  restart: () => { RS.err = {}; RS.bo = null; push('restart'); },
+  rsadd: v => { RS.err = {}; if (v) { if (rsAct().length >= 3) return toast('다가오는 공지는 3건까지 등록할 수 있어요'); rsDraft0(); RS.add = true; return foc26('#rsfh'); } rsDraft0(); foc26('#rssh'); },
+  rsk: v => { if (RSK[v]) { RS.k = v; delete RS.err.dup; } },
+  rsal: () => { RS.al = !RS.al; },
+  rssub: () => { RS.err = {}; clr26('rsd', 'rsf', 'rst'); const d = String(s.f.rsd || '').trim(), f = String(s.f.rsf || '').trim(), t = String(s.f.rst || '').trim();
+    if (!okMD8(d)) s.fErr.rsd = d ? `${TODAY} 모양으로 적어 주세요` : '날짜를 적어 주세요'; else if (dLeft(d) < 0) s.fErr.rsd = '지난 날짜는 등록할 수 없어요'; else if (dLeft(d) > 60) s.fErr.rsd = '두 달 안의 공지만 등록할 수 있어요';
+    if (!okHM16(f)) s.fErr.rsf = f ? '시작 시각을 09:00 모양으로 적어 주세요' : '시작 시각을 적어 주세요';
+    if (!okHM16(t)) s.fErr.rst = t ? '끝 시각을 13:00 모양으로 적어 주세요' : '끝 시각을 적어 주세요'; else if (okHM16(f) && hmN17(t) <= hmN17(f)) s.fErr.rst = '끝 시각은 시작보다 늦어야 해요';
+    if (!s.fErr.rsd && rsAct().some(x => x.d === d && x.k === RS.k)) RS.err.dup = `${d} ${RSK[RS.k][0]}${__jo(RSK[RS.k][0], '은(는)')} 이미 등록돼 있어요`;
+    const fc = s.fErr.rsd ? '#f-rsd' : s.fErr.rsf ? '#f-rsf' : s.fErr.rst ? '#f-rst' : RS.err.dup ? '#main [data-form="rs17"] [type="submit"]' : ''; if (fc) return foc26(fc);
+    const x = { id: id25('rn'), k: RS.k, d, f, t, src: 'me', st: 'up', al: RS.al ? 1 : 0, B: {}, A: {}, bad: {}, n: 0 };
+    RS.N.unshift(x); rsDraft0(); aiToast(`${d} ${RSK[x.k][0]}${__jo(RSK[x.k][0], '을(를)')} 등록했어요 · 기기 ${rsDevs(x.k).length}대 순서를 챙겨요`, () => { RS.N = RS.N.filter(y => y.id !== x.id); }); foc26(`#rsn-${x.id}`); },
+  rsck: v => { const [id, w, ...k] = String(v).split(':'), x = rsBy(id), key = k.join(':'); if (!x || !['b', 'a'].includes(w) || !/^\d+:\d$/.test(key)) return;
+    if ((w === 'a') !== (x.st === 'done')) return; const M = x[w.toUpperCase()]; if (M[key]) delete M[key]; else M[key] = 1;
+    if (RS.tm && RS.tm.k === `${id}:${key}`) RS.tm = null; foc26(`#main [data-a="rsck"][data-v="${v}"]`); },
+  rstm: v => { const [id, ...k] = String(v).split(':'), x = rsBy(id); if (!x || x.st !== 'done') return; const kk = `${id}:${k.join(':')}`;
+    if (RS.tm && RS.tm.k === kk) { RS.tm = null; say('타이머를 멈췄어요'); } else { RS.tm = { k: kk, end: Date.now() + 120000 }; rsTickRun(); say('2분 타이머를 시작했어요 · 물을 계속 흘려 주세요'); }
+    foc26(`#main [data-a="rstm"][data-v="${v}"]`); },
+  rsend: v => { const x = rsBy(v); if (!x || x.st !== 'up') return; x.st = 'done'; aiToast(`${RSK[x.k][0]}${__jo(RSK[x.k][0], '이(가)')} 끝났어요 · 다시 켜는 순서를 따라 해 주세요`, () => { x.st = 'up'; x.A = {}; }); foc26(`#rsn-${x.id}`); },
+  rsfin: v => { const x = rsBy(v); if (!x || x.st !== 'done' || rsLeft(x)) return; x.st = 'ok'; x.n = rsDevs(x.k).length; RS.tm = null; clogAdd(null, `${RSK[x.k][0]} 뒤 기기 다시 켬 · ${x.d}`, '고객');
+    aiToast(`기기 ${x.n}대를 다 켰어요 · 지난 단수·정전에 남겼어요`, () => { x.st = 'done'; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.endsWith(`뒤 기기 다시 켬 · ${x.d}`))); }); foc26('#rshh'); },
+  rsdel: v => { const x = rsBy(v); if (!x) return; ask('이 공지를 지울까요?', `${rsTit(x)} ${x.f}~${x.t} · 체크한 내용도 함께 지워져요`, '지우기', () => { const i = RS.N.indexOf(x); RS.N.splice(i, 1); if (RS.tm && RS.tm.k.startsWith(x.id + ':')) RS.tm = null;
+    RT.q = RT.q.filter(y => !(y.a === 'rsq' && String(y.v).startsWith(x.id + ':'))); aiToast('공지를 지웠어요', () => { RS.N.splice(i, 0, x); Object.entries(x.bad).forEach(([d, b]) => { if (b.st === 'q') RT.q.push({ a: 'rsq', v: `${x.id}:${d}`, l: `${devN12(d)} 이상 알림`, at: rtNow() }); }); }); foc26('#rssh'); }, '그대로 두기'); },
+  rsbo: v => { RS.err = {}; clr26('rsmemo'); const prev = RS.bo; if (!v) { RS.bo = null; return prev && foc26(`#main [data-a="rsbo"][data-v="${prev}"]`); } const [id, d] = String(v).split(':'), x = rsBy(id); if (!x || x.st !== 'done' || !devBy(d) || x.bad[d]) return; RS.bo = v; s.f.rsmemo = ''; foc26('#f-rsmemo'); },
+  rsbadsub: () => { const [id, d] = String(RS.bo || '').split(':'), x = rsBy(id); if (!x || !devBy(d) || x.bad[d]) return; RS.err = {}; clr26('rsmemo'); const m = String(s.f.rsmemo || '').trim();
+    if (m.length < 2) s.fErr.rsmemo = m ? '두 글자 넘게 적어 주세요' : '어떤 이상인지 적어 주세요';
+    if (!s.fErr.rsmemo) netErr2(RS.err, 'bnet', '이상 알림'); if (s.fErr.rsmemo) return foc26('#f-rsmemo'); if (RS.err.bnet) return foc26('#main [data-form="rsbad17"] [type="submit"]');
+    const nm = devN12(d); ask(`${nm} 이상을 알릴까요?`, `${RSK[x.k][0]} 뒤 · ${m} · 케어센터가 오늘 안에 연락드려요`, '알리기', () => { RS.bo = null; s.f.rsmemo = '';
+      if (offT17()) { x.bad[d] = { st: 'q', memo: m.slice(0, 120) }; RT.q.push({ a: 'rsq', v: `${x.id}:${d}`, l: `${nm} 이상 알림`, at: rtNow() }); qMsg2(); return foc26(`#rsn-${x.id}`); }
+      x.bad[d] = { st: 'sent', memo: m.slice(0, 120) }; clogAdd(+d, `${RSK[x.k][0]} 뒤 이상 알림 · ${m.slice(0, 30)}`, '고객');
+      aiToast(`${nm} 이상을 알렸어요 · 오늘 안에 연락드려요`, () => { delete x.bad[d]; RS.bo = `${x.id}:${d}`; s.f.rsmemo = m; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t.startsWith(`${RSK[x.k][0]} 뒤 이상 알림`))); }); foc26(`#rsn-${x.id}`); }, '취소'); },
+  rsq: v => { const [id, d] = String(v).split(':'), x = rsBy(id); if (!x || !x.bad[d] || x.bad[d].st !== 'q') return; x.bad[d].st = 'sent'; clogAdd(+d, `${RSK[x.k][0]} 뒤 이상 알림 · ${x.bad[d].memo.slice(0, 30)}`, '고객'); notiAdd('as', `${devN12(d)} 이상을 케어센터에 알렸어요 · 오늘 안에 연락드려요`, { go: 'restart' }); },
+  /* ② 가끔 생기는 이상 기록 */
+  sign: () => { SG.err = {}; push('sign'); },
+  sgadd: v => { SG.err = {}; if (v) { sgDraft0(); SG.add = true; if (SG.fd) SG.dev = SG.fd; return foc26('#sgfh'); } sgDraft0(); foc26('#sgsh'); },
+  sgdev: v => { const d = devBy(v); if (!d) return; SG.dev = d.id; delete SG.err.dev; foc26(`#main [data-a="sgdev"][data-v="${d.id}"]`); },
+  sgk: v => { if (!SGK.some(k => k[0] === v)) return; SG.k = v; if (v !== 'sound') SG.rec = false; delete SG.err.k; clr26('sgmemo'); foc26(`#main [data-a="sgk"][data-v="${v}"]`); },
+  sglv: v => { if (SGLV.some(l => l[0] === v)) SG.lv = v; },
+  sgrec: () => { SG.rec = !SG.rec; say(SG.rec ? '10초 녹음을 붙였어요' : '녹음을 뺐어요'); foc26('#main [data-a="sgrec"]'); },
+  sgfd: v => { const n = +v; SG.fd = n && devBy(n) ? n : 0; foc26(`#main [data-a="sgfd"][data-v="${SG.fd}"]`); },
+  sgsub: () => { SG.err = {}; clr26('sgd', 'sgt', 'sgmemo'); const E = SG.err, d = String(s.f.sgd || '').trim(), t = String(s.f.sgt || '').trim(), m = String(s.f.sgmemo || '').trim();
+    if (!SG.dev || !devBy(SG.dev)) E.dev = '기기를 골라 주세요'; if (!SG.k) E.k = '어떤 이상인지 골라 주세요';
+    if (!okMD8(d)) s.fErr.sgd = d ? `${TODAY} 모양으로 적어 주세요` : '날짜를 적어 주세요'; else if (dLeft(d) > 0) s.fErr.sgd = '앞으로의 날짜는 남길 수 없어요'; else if (dLeft(d) < -60) s.fErr.sgd = '두 달 안의 일만 남길 수 있어요';
+    if (!okHM16(t)) s.fErr.sgt = t ? '23:40 모양으로 적어 주세요' : '시각을 적어 주세요';
+    if (SG.k === 'etc' && m.length < 2) s.fErr.sgmemo = '기타는 어떤 이상인지 두 글자 넘게 적어 주세요';
+    const fc = E.dev ? '#main [data-a="sgdev"]' : E.k ? '#main [data-a="sgk"]' : s.fErr.sgd ? '#f-sgd' : s.fErr.sgt ? '#f-sgt' : s.fErr.sgmemo ? '#f-sgmemo' : ''; if (fc) return foc26(fc);
+    const e = { id: id25('se'), dev: SG.dev, k: SG.k, d, t, lv: +SG.lv, memo: m.slice(0, 80), rec: SG.k === 'sound' && SG.rec ? 1 : 0, pid: '' };
+    const i = SG.E.findIndex(y => y.d < d || (y.d === d && y.t <= t)); SG.E.splice(i < 0 ? SG.E.length : i, 0, e); if (SG.E.length > 40) SG.E.length = 40;
+    sgDraft0(); const p = sgPat(e.dev); aiToast(`${devN12(e.dev)} ${sgK(e.k)}${__jo(sgK(e.k), '을(를)')} 남겼어요${p ? ` · 최근 2주 ${p.n}번째` : ''}`, () => { SG.E = SG.E.filter(y => y.id !== e.id); }); foc26(`#sge-${e.id}`); },
+  sgdel: v => { const e = SG.E.find(y => y.id === v); if (!e || e.pid) return; const i = SG.E.indexOf(e); SG.E.splice(i, 1); aiToast('기록을 지웠어요', () => { SG.E.splice(i, 0, e); }); foc26('#sglh'); },
+  sgsend: v => { const d = devBy(v); if (!d) return; SG.err = {}; const L = sgOf(d.id).filter(e => !e.pid); if (!L.length) return;
+    if (netErr2(SG.err, 'pnet', '기록')) return foc26('#sgsh');
+    const rc = L.filter(e => e.rec).length;
+    ask(`${d.n} 기록 ${L.length}건을 보낼까요?`, `${L[L.length - 1].d}~${L[0].d}${rc ? ` · 녹음 ${rc}개` : ''} · 케어센터가 듣고 방문 때 함께 봐요`, '보내기', () => { const p = { id: id25('sp'), dev: d.id, at: TODAY, st: offT17() ? 'q' : 'sent', ids: L.map(e => e.id), ack: '' };
+      L.forEach(e => { e.pid = p.id; }); SG.P.unshift(p); if (SG.P.length > 12) SG.P.length = 12;
+      if (p.st === 'q') { RT.q.push({ a: 'sgq', v: p.id, l: `${d.n} 이상 기록 보내기`, at: rtNow() }); qMsg2(); return foc26(`#sgp-${p.id}`); }
+      clogAdd(d.id, `이상 기록 ${L.length}건 보냄`, '고객');
+      aiToast(`기록 ${L.length}건을 보냈어요 · 케어센터가 듣고 알려 드려요`, () => { SG.P = SG.P.filter(y => y.id !== p.id); L.forEach(e => { e.pid = ''; }); s.clog = s.clog.filter(y => !(y.d === TODAY && y.t === `이상 기록 ${L.length}건 보냄`)); }); foc26(`#sgp-${p.id}`); }, '취소'); },
+  sgq: v => { const p = SG.P.find(y => y.id === v); if (!p || p.st !== 'q') return; p.st = 'sent'; clogAdd(p.dev, `이상 기록 ${p.ids.length}건 보냄`, '고객'); notiAdd('as', `${devN12(p.dev)} 이상 기록 ${p.ids.length}건을 케어센터에 보냈어요`, { go: 'sign' }); },
+  /* ③ 부모님 댁 함께 챙기기 */
+  parent: () => { PH.err = {}; if (!PH.L.length) ptDraft0(); push('parent'); },
+  ptadd: v => { PH.err = {}; if (v) { if (PH.L.length >= PHMAX) return toast(`집은 ${PHMAX}곳까지 연결할 수 있어요`); ptDraft0(); PH.add = true; return foc26('#ptfh'); } ptDraft0(); foc26('#ptsh'); },
+  ptrel: v => { if (PHREL.some(r => r[0] === v)) PH.rel = v; },
+  ptag: () => { PH.ag = !PH.ag; delete PH.err.ag; },
+  ptsub: () => { PH.err = {}; clr26('ptwho', 'ptph'); const who = String(s.f.ptwho || '').trim(), ph = String(s.f.ptph || '').trim(), nm = String(s.f.ptnm || '').trim() || `${ptRel(PH.rel)} 댁`;
+    if (PH.L.length >= PHMAX) return toast(`집은 ${PHMAX}곳까지 연결할 수 있어요`);
+    if (who.length < 2) s.fErr.ptwho = who ? '두 글자 넘게 적어 주세요' : '계약하신 분 이름을 적어 주세요';
+    if (!phOk16(ph) || /\*/.test(ph)) s.fErr.ptph = ph ? '010-0000-0000 모양으로 적어 주세요' : '연락처를 적어 주세요'; else if (PH.L.some(h => h.ph.replace(/-/g, '') === ph.replace(/-/g, ''))) s.fErr.ptph = '이미 연결했거나 요청한 연락처예요';
+    if (!PH.ag) PH.err.ag = '동의 문자를 보내야 연결할 수 있어요';
+    if (!s.fErr.ptwho && !s.fErr.ptph && !PH.err.ag) netErr2(PH.err, 'net', '연결 요청');
+    const fc = s.fErr.ptwho ? '#f-ptwho' : s.fErr.ptph ? '#f-ptph' : PH.err.ag ? '#main [data-a="ptag"]' : PH.err.net ? '#main [data-form="pt17"] [type="submit"]' : ''; if (fc) return foc26(fc);
+    ask(`${who} 님께 동의 문자를 보낼까요?`, `${nm} · ${ph} · 수락하시면 기기와 일정이 보여요`, '보내기', () => { const h = { id: id25('ph'), rel: PH.rel, nm: nm.slice(0, 20), who: who.slice(0, 20), ph: ph.slice(0, 13), st: offT17() ? 'q' : 'wait', at: TODAY, al: { v: 1, b: 1, e: 1 }, ew: 0 };
+      PH.L.push(h); ptDraft0();
+      if (h.st === 'q') { RT.q.push({ a: 'ptq', v: h.id, l: `${h.nm} 연결 요청`, at: rtNow() }); qMsg2(); return foc26(`#pth-${h.id}`); }
+      aiToast(`${who} 님께 동의 문자를 보냈어요`, () => { PH.L = PH.L.filter(y => y.id !== h.id); }); foc26(`#pth-${h.id}`); }, '취소'); },
+  ptq: v => { const h = ptBy(v); if (!h || h.st !== 'q') return; h.st = 'wait'; notiAdd('fam', `${h.who} 님께 연결 동의 문자를 보냈어요`, { go: 'parent' }); },
+  ptvok: v => { const h = ptBy(v); if (!h || h.st !== 'ok' || h.v.ok) return; if (dLeft(h.v.d) < 1) return toast('방문 당일엔 관리사에게 직접 알려 주세요');
+    h.v.ok = 1; aiToast(`${h.nm} ${h.v.d} 방문을 대신 확인했어요`, () => { h.v.ok = 0; }); foc26(`#pth-${h.id}`); },
+  ptpay: v => { const h = ptBy(v); if (!h || h.st !== 'ok' || h.bill.paid) return; PH.err = {}; if (netErr2(PH.err, 'pnet', '결제')) return foc26('#ptsh');
+    ask(`${h.nm} 이번 달 요금을 대신 낼까요?`, `${won(h.bill.fee)} · 내 기본 결제 수단으로 내요 · ${h.who} 님께 문자로 알려요`, '대신 내기', () => {
+      if (offT17()) { h.bill.paid = 2; RT.q.push({ a: 'ptpq', v: h.id, l: `${h.nm} 요금 대신 내기`, at: rtNow() }); qMsg2(); return foc26(`#pth-${h.id}`); }
+      h.bill.paid = 1; aiToast(`${won(h.bill.fee)}을 대신 냈어요`, () => { h.bill.paid = 0; }); foc26(`#pth-${h.id}`); }, '취소'); },
+  ptpq: v => { const h = ptBy(v); if (!h || h.st !== 'ok' || h.bill.paid !== 2) return; h.bill.paid = 1; notiAdd('bill', `${h.nm} 이번 달 요금 ${won(h.bill.fee)}을 대신 냈어요`, { go: 'parent' }); },
+  ptal: v => { const [id, k] = String(v).split(':'), h = ptBy(id); if (!h || h.st !== 'ok' || !PHAL.some(a => a[0] === k)) return; h.al[k] = h.al[k] ? 0 : 1;
+    toast(`${PHAL.find(a => a[0] === k)[1]}${__jo(PHAL.find(a => a[0] === k)[1], '을(를)')} ${h.al[k] ? '켰어요' : '껐어요'}`); foc26(`#main [data-a="ptal"][data-v="${v}"]`); },
+  ptcut: v => { const h = ptBy(v); if (!h) return; const ok = h.st === 'ok';
+    ask(ok ? `${h.nm} 연결을 끊을까요?` : '연결 요청을 취소할까요?', ok ? `${h.who} 님 기기·일정이 더는 보이지 않아요 · 다시 연결하려면 동의를 새로 받아야 해요` : `${h.who} 님께 보낸 동의 문자가 효력을 잃어요`, ok ? '연결 끊기' : '요청 취소', () => { const i = PH.L.indexOf(h); PH.L.splice(i, 1); const hadQ = RT.q.some(y => ['ptq', 'ptpq'].includes(y.a) && y.v === h.id); RT.q = RT.q.filter(y => !(['ptq', 'ptpq'].includes(y.a) && y.v === h.id));
+      aiToast(ok ? '연결을 끊었어요' : '연결 요청을 취소했어요', () => { PH.L.splice(i, 0, h); if (hadQ) RT.q.push(h.st === 'q' ? { a: 'ptq', v: h.id, l: `${h.nm} 연결 요청`, at: rtNow() } : { a: 'ptpq', v: h.id, l: `${h.nm} 요금 대신 내기`, at: rtNow() }); }); foc26('#ptsh'); }, '그대로 두기'); }
+});
+/* 10종17차: 헤드리스 점검용 */
+window.__t17 = { RS, SG, PH, saveT17, KT17, rsAct, rsDevs, rsLeft, sgPat, sgOf, RSS };
 
 /* 시작: 새로고침이면 history에 남은 화면을 복원, 첫 방문이면 사용 안내 */
 try { const h = history.state; if (h && h.k) { s.tab = h.tab || 'home'; s.stack = sanitize(h.stack); } history.replaceState({ ...histSt(), d: (h && h.d) || 0 }, ''); } catch (e) {}

@@ -5437,6 +5437,14 @@ button.lrow.ph22-row:hover b, button.lrow.h22-row:hover b, button.lrow.hp22-opt:
 .t12-phs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; }
 .t12-phs .t8-ph { min-height: 72px; }
 /* 10종12차: 새 기능 끝 */
+/* 10종16차: 연휴 방문 정리 / 품질 점검 소명 / 고객 정보 바뀜 — 기존 상자 · 목록 · 칩(.tag) · 보낸 상자(.h22-sent)를 재사용하고 '고객 답 ↔ 내 기록' 나란히 보기 격자만 더함 */
+.t16-vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.t16-vs > .h22-sent { margin: 0; }
+/* 10종16차: 새 기능 끝 */
+/* 10종17차: 소득 · 세금 서류 / 방문 맞바꾸기 / 고객 칭찬 모음 — 기존 상자 · 목록 · 칩 · 막대(.lv25-bar)를 재사용, 월별 지급 줄의 막대 폭만 더함 */
+.py24-row .lrt .lv25-bar { max-width: 220px; }
+.t17-nw { white-space: nowrap; }
+/* 10종17차: 새 기능 끝 */
 /* 10종11차: bento·cyber 글꼴 기준 맞춤(다른 9개 앱과 같은 기준) — 벤토 고정폭 스택(--mono)에 한글 글꼴이 없어 한글이 시스템 고정폭으로 나오던 것 → IBM Plex Sans KR 추가(숫자·영문은 고정폭, 한글 글자만).
    사이버 --cy-mono는 이미 IBM Plex Sans KR 포함이라 유지. 한글 문구가 주인 구역 제목(.side-h·h3.sec)·칩(.pchip)·상태 배지(.st)·AI 배지·지도 지명은 본문 글꼴(--sans)로 — 고정폭이면 띄어쓰기가 고정폭 폭으로 벌어짐.
    숫자·날짜(.num·.meta.num·.cn-time)·kbd·순위 번호(.rk b)·통계 숫자는 고정폭 그대로 */
@@ -5499,6 +5507,27 @@ button.lrow.ph22-row:hover b, button.lrow.h22-row:hover b, button.lrow.hp22-opt:
 #dz .dz-panel { width: 352px; }
 .cmdl .mi.cmd-dz { grid-template-columns: 46px minmax(0, 1fr); }
 :is(.cmdl .mi, #dz .dz-item) > .csw { flex: none; display: inline-block; position: relative; width: 46px; height: 32px; min-width: 0; padding: 0; margin-left: 0; margin-right: 0; border: 0; transform: none; filter: none; opacity: 1; }
+/* 10종15차: 디자인 버튼 공통 규칙 — 화면 오른쪽 아래 고정(768+ right·bottom 16px / 767↓ 탭 바 바로 위 right 12px),
+   아래 고정 막대(엄지 버튼 · 메시지 입력칸)가 있으면 그 위로(--dz-b는 dzPlace가 재요), 컨셉에 영향받지 않는 어두운 알약,
+   모달·시트·⌘K·온보딩이 열려 있으면 숨김(디자인 패널이 열려 있을 땐 보임). 패널은 버튼 위 · 오른쪽 끝 맞춤 */
+#dz#dz#dz { left: auto; right: 16px; top: auto; bottom: max(var(--dz-b, 16px), calc(16px + env(safe-area-inset-bottom, 0px))); }
+@media (max-width: 767px) { #dz#dz#dz { right: 12px; bottom: max(var(--dz-b, calc(86px + env(safe-area-inset-bottom, 0px))), calc(12px + env(safe-area-inset-bottom, 0px))); } }
+#dz#dz .dz-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 13px; border-radius: 999px; background: #15171C; color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 22px -8px rgba(0,0,0,.55); font: 700 14px/1 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: 0; text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none; corner-shape: round; }
+#dz#dz .dz-btn:hover { background: #2A2D35; color: #FFFFFF; }
+#dz#dz .dz-dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: conic-gradient(#FF4F2E, #FFD43B, #2F9E44, #228BE6, #7048E8, #FF4F2E); }
+#dz#dz .dz-cur { display: none; font-weight: 500; color: rgba(255,255,255,.72); }
+#dz#dz .dz-cur::before { content: "· "; }
+@media (min-width: 1024px) { #dz#dz .dz-cur { display: inline; } }
+#dz#dz .dz-btn:focus-visible { outline: 3px solid #4C8DFF; outline-offset: 2px; box-shadow: 0 8px 22px -8px rgba(0,0,0,.55); }
+#dz#dz .dz-panel { left: auto; right: 0; bottom: calc(100% + 8px); max-height: min(74vh, var(--dz-avail, 74vh)); max-width: calc(100vw - 24px); }
+body:has(#app :is([aria-modal="true"], .scrim)) #dz:not(:has(.dz-panel)) { visibility: hidden; }
+/* 토스트가 버튼과 겹치면 버튼 위로 */
+body.dz-tup #app > .toast { bottom: var(--dz-top, 96px); }
+/* 10종15차: ⌘K 묶음 '더 보기' 줄 · 결과 수 */
+.cmdl .mi.cmd-more b { color: var(--c); }
+.cmd-cnt { font-size: 12px; color: var(--mut); padding: 4px 4px 0; }
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 
 <div id="app"></div>
@@ -5894,7 +5923,7 @@ function custDetail() {
   return `<div class="back"><button class="ib" data-a="close" aria-label="뒤로">${ic('back')}</button><span class="t">${crumb(esc(u.n) + ' 고객')}</span></div>
     <div class="art"><div class="who"><span class="av" aria-hidden="true">${esc(u.n.slice(1))}</span><span><b style="font-size:14px">${esc(u.tier)} 고객 · ${esc(u.since)}부터</b><span class="meta" style="display:block">${esc(u.ad)}</span></span></div>
     <h2>${esc(u.n)} 고객</h2>${aiCtx('aitip', c, 'AI 대화 팁')}
-    <div class="bigbtns"><button class="go" data-a="call" data-v="${c}">${ic('phone', 16, 2)} 전화 ${esc(u.ph)}</button><button class="tag" data-a="room" data-v="${c}">${ic('chat', 16)} 메시지</button><button class="tag" data-a="voice" data-v="${c}">${ic('mic', 16)} 음성 메모</button><button class="tag" data-a="h22c" data-v="${c}">${ic('hist', 16)} 이력 · 재방문 예측</button><!-- 22차 --><button class="tag" data-a="ld25new" data-v="${c}">${ic('uplus', 16)} 지인 소개 등록</button><!-- 25차 --><button class="tag" data-a="cn26go" data-v="${c}">${ic('note', 16)} 선호 · 주의 메모 ${cnOf(c).length}</button><!-- 26차 -->${cus27(c)}<!-- 27차 -->${cus28(c)}<!-- 28차 -->${cus29(c)}<!-- 29차 -->${cusT1(c)}<!-- 10종1차: 해지 상담 -->${cusT2(c)}<!-- 10종2차: 인수인계 · 소통 도우미 -->${cusT3(c)}<!-- 10종3차: 부재 기록 -->${cusT5(c)}<!-- 10종5차: 기념일 -->${cusT6(c)}<!-- 10종6차: 앞당김 대기 · 살핌 -->${cusT8(c)}<!-- 10종8차: 악천후 안내 · 업무폰 기록 -->${cusT9(c)}<!-- 10종9차: 서류 보완 · 선물 · 사례 -->${cusT10(c)}<!-- 10종10차: 첫 주 케어 · 정정 -->${cusT12(c)}<!-- 10종12차: 약속 · A/S 미리 확인 -->${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 16)} 오늘 ${vtm(tv)} 방문</button>` : ''}</div>
+    <div class="bigbtns"><button class="go" data-a="call" data-v="${c}">${ic('phone', 16, 2)} 전화 ${esc(u.ph)}</button><button class="tag" data-a="room" data-v="${c}">${ic('chat', 16)} 메시지</button><button class="tag" data-a="voice" data-v="${c}">${ic('mic', 16)} 음성 메모</button><button class="tag" data-a="h22c" data-v="${c}">${ic('hist', 16)} 이력 · 재방문 예측</button><!-- 22차 --><button class="tag" data-a="ld25new" data-v="${c}">${ic('uplus', 16)} 지인 소개 등록</button><!-- 25차 --><button class="tag" data-a="cn26go" data-v="${c}">${ic('note', 16)} 선호 · 주의 메모 ${cnOf(c).length}</button><!-- 26차 -->${cus27(c)}<!-- 27차 -->${cus28(c)}<!-- 28차 -->${cus29(c)}<!-- 29차 -->${cusT1(c)}<!-- 10종1차: 해지 상담 -->${cusT2(c)}<!-- 10종2차: 인수인계 · 소통 도우미 -->${cusT3(c)}<!-- 10종3차: 부재 기록 -->${cusT5(c)}<!-- 10종5차: 기념일 -->${cusT6(c)}<!-- 10종6차: 앞당김 대기 · 살핌 -->${cusT8(c)}<!-- 10종8차: 악천후 안내 · 업무폰 기록 -->${cusT9(c)}<!-- 10종9차: 서류 보완 · 선물 · 사례 -->${cusT10(c)}<!-- 10종10차: 첫 주 케어 · 정정 -->${cusT12(c)}<!-- 10종12차: 약속 · A/S 미리 확인 -->${cusT16(c)}<!-- 10종16차: 연휴 · 품질 점검 · 정보 바뀜 -->${cusT17(c)}<!-- 10종17차: 맞바꾸기 · 칭찬 -->${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 16)} 오늘 ${vtm(tv)} 방문</button>` : ''}</div>
     ${u.as ? `<p class="nx-warn" role="note"><b>${ic('wrench', 14)} A/S 대기</b><span>${esc(u.as)}</span></p>` : ''}
     ${u.opp ? `<div class="oppc"><b>${ic('gift', 15)} 상담 기회</b><span>${esc(u.opp)}</span>${S.opp[c] ? `<span class="ver">${esc(S.opp[c])}</span>` : `<div class="bigbtns"><button class="tag" data-a="oppdo" data-v="${c}|상담 예약함">상담 예약</button><button class="tag" data-a="oppdo" data-v="${c}|관심 없음">관심 없음</button></div>`}</div>` : ''}</div>
     <div class="ch">보유 기기 <span class="num">${ds.length}</span>대</div><div class="pad"><div class="rowl">${ds.map(d => `<button class="rowc" data-a="dev" data-v="${d.id}"><span class="sic" aria-hidden="true">${ic(DT[d.k][1], 16)}</span><span style="min-width:0"><b>${DT[d.k][0]} · ${esc(d.rm)}</b><span class="meta" style="display:block">${esc(d.n)}${d.k === 'chair' ? ' · 약정 ' + d.left + '개월 남음' : d.k === 'mat' ? ' · ' + esc(d.due) : ` · 필터 ${d.fl}% · ${esc(d.due)}`}</span></span>${d.w ? '<span class="st s1">경고</span>' : '<span class="ver">정상</span>'}</button>`).join('')}</div></div>
@@ -5931,7 +5960,7 @@ function visitView() {
     <div class="art"><button class="who lkn" data-a="user" data-v="${v.c}"><span class="av" aria-hidden="true">${esc(u.n.slice(1))}</span><span><b style="font-size:14px">${esc(u.n)} 고객 · ${esc(u.tier)}</b><span class="meta" style="display:block">${esc(u.ad)}</span></span></button>
     <h2><span class="num">${vNo(v)}. ${vtm(v)}</span> ${esc(u.n)} 고객 · ${esc(v.cat)}</h2><p>${esc(v.task)} · 작업 약 ${v.dur}분</p>
     ${dn ? '' : `<div class="bigbtns"><button class="tag" data-a="call" data-v="${v.c}">${ic('phone', 16)} 전화</button><button class="tag" data-a="room" data-v="${v.c}">${ic('chat', 16)} 메시지</button><button class="tag" data-a="navi" data-v="${v.id}">${ic('nav', 16)} 길 안내</button><button class="tag" data-a="late" data-v="${v.id}">${ic('clock', 16)} 늦어요${S.late[v.id] ? ` · ${S.late[v.id]}분 안내함` : ''}</button><button class="tag" data-a="hpnew" data-v="${v.id}">${ic('users', 16)} 동료 지원 요청</button><!-- 22차 --><button class="tag" data-a="sf25new" data-v="${v.id}">${ic('shield', 16)} 안전 신고</button><!-- 25차 --></div>`}
-    ${v.req ? `<p class="nx-req">${ic('chat', 14)} <span><b>요청사항</b> ${esc(v.req)}</span></p>` : ''}${u.memo ? `<p class="meta" style="margin:0">${ic('pen', 12)} 메모 · ${esc(S.memo[v.c] != null ? S.memo[v.c] : u.memo)}</p>` : ''}${cn26Brief(v.c) /* 26차: 고정한 주의 메모 · 메모 화면으로 */}${vis27(v) /* 27차: 수질 측정 · 미납 · 유상 견적 */}${vis28(v) /* 28차: 반납할 것 · 불만 접수 */}${vis29(v) /* 29차: 관리 주기 변경 · 설치 실측 */}${visT1(v) /* 10종1차: 파손 접수 · 해지 상담 */}${visT2(v) /* 10종2차: 판촉물 지급 · 소통 도우미 */}${visT3(v) /* 10종3차: 고객 부재 · 오류 코드 · 노하우 */}${visT5(v) /* 10종5차: 기념일 · 신입 동행 기록 */}${visT6(v) /* 10종6차: 살핌 · 장비 예약 */}${visT8(v) /* 10종8차: 악천후 조정 · 불량 신고 */}${visT9(v) /* 10종9차: 서류 보완 · 선물 기록 */}${visT10(v) /* 10종10차: 첫 주 케어 · 결과 정정 · 부품 빌리기 */}${visT12(v) /* 10종12차: 체크인 · A/S 미리 확인 · 약속 */}<button class="tag" data-a="voice" data-v="${v.c}" style="align-self:flex-start">${ic('mic', 15)} 음성 상담 메모${(S.vnotes[v.c] || []).length ? ` · ${(S.vnotes[v.c] || []).length}개` : ''}</button>
+    ${v.req ? `<p class="nx-req">${ic('chat', 14)} <span><b>요청사항</b> ${esc(v.req)}</span></p>` : ''}${u.memo ? `<p class="meta" style="margin:0">${ic('pen', 12)} 메모 · ${esc(S.memo[v.c] != null ? S.memo[v.c] : u.memo)}</p>` : ''}${cn26Brief(v.c) /* 26차: 고정한 주의 메모 · 메모 화면으로 */}${vis27(v) /* 27차: 수질 측정 · 미납 · 유상 견적 */}${vis28(v) /* 28차: 반납할 것 · 불만 접수 */}${vis29(v) /* 29차: 관리 주기 변경 · 설치 실측 */}${visT1(v) /* 10종1차: 파손 접수 · 해지 상담 */}${visT2(v) /* 10종2차: 판촉물 지급 · 소통 도우미 */}${visT3(v) /* 10종3차: 고객 부재 · 오류 코드 · 노하우 */}${visT5(v) /* 10종5차: 기념일 · 신입 동행 기록 */}${visT6(v) /* 10종6차: 살핌 · 장비 예약 */}${visT8(v) /* 10종8차: 악천후 조정 · 불량 신고 */}${visT9(v) /* 10종9차: 서류 보완 · 선물 기록 */}${visT10(v) /* 10종10차: 첫 주 케어 · 결과 정정 · 부품 빌리기 */}${visT12(v) /* 10종12차: 체크인 · A/S 미리 확인 · 약속 */}${visT16(v) /* 10종16차: 고객 정보 바뀜 */}<button class="tag" data-a="voice" data-v="${v.c}" style="align-self:flex-start">${ic('mic', 15)} 음성 상담 메모${(S.vnotes[v.c] || []).length ? ` · ${(S.vnotes[v.c] || []).length}개` : ''}</button>
     <div class="diagc"><b>${ic('air', 15)} 원격 진단 결과 <span class="meta">방문 전 오늘 07:00 자동 진단</span></b>${wn.length ? wn.map(([id, t]) => `<button class="lkn dg-r" data-a="dev" data-v="${id}"><span class="st s1">경고</span> ${DT[DV(id).k][0]}(${esc(DV(id).rm)}) · ${esc(t)} ›</button>`).join('') : '<span class="meta">이상 신호가 없어요</span>'}
       <span class="meta">필요할 부품(예상): ${np.map(id => `${PT(id).code} <span class="${S.stock[id] ? '' : 'hot'}">(재고 ${S.stock[id]})</span>`).join(' · ') || '없음'}</span></div></div>
     ${steps}
@@ -5963,7 +5992,7 @@ const DUTY = ['근무 중', '이동 중', '휴식', '업무 종료'];
 function meView() {
   return `<div class="me"><span class="ver">${TEAM} · 방문 관리사 6년차</span><h2>${ME}</h2><div class="stats"><span>오늘 완료 <b data-cu="m1">${doneN()}</b></span><span>이번 달 <b data-cu="m2">${perfDone()}</b></span><span>만족도 <b class="num">${PERF.sat}</b></span><button class="lkn" data-a="go" data-v="parts">재고 부족 <b class="num">${lowParts().length}</b></button></div>
     <div class="segw"><span class="meta" id="duty-l">근무 상태</span><span class="seg" role="radiogroup" aria-labelledby="duty-l">${DUTY.map(d => `<button role="radio" aria-checked="${S.duty === d}" class="${S.duty === d ? 'on' : ''}" data-a="dutyset" data-v="${d}">${d}</button>`).join('')}</span></div>
-    <div class="pbtns"><button class="tag" data-a="go" data-v="parts">${ic('box', 15)} 부품 재고</button><button class="tag" data-a="go" data-v="route">${ic('map', 15)} 오늘 경로</button><button class="tag" data-a="go" data-v="leave">${ic('leave', 15)} 휴가 · 근무 신청</button><button class="tag" data-a="go" data-v="safe">${ic('shield', 15)} 안전 신고</button><!-- 25차 --><button class="tag" data-a="go" data-v="talk">${ic('talk', 15)} 응대 문구</button><button class="tag" data-a="go" data-v="goal">${ic('target', 15)} 실적 목표</button><!-- 26차 --><button class="tag" data-a="go" data-v="dues">${ic('coin', 15)} 미납 안내</button><button class="tag" data-a="go" data-v="quote">${ic('calc', 15)} A/S 견적</button><!-- 27차 --><button class="tag" data-a="go" data-v="cfm">${ic('calok', 15)} 방문 확정 연락</button><button class="tag" data-a="go" data-v="voc">${ic('flag', 15)} 불만 처리</button><button class="tag" data-a="go" data-v="ret">${ic('truck', 15)} 회수품 반납</button><!-- 28차 --><button class="tag" data-a="go" data-v="chk">${ic('car', 15)} 출발 전 점검</button><button class="tag" data-a="go" data-v="cyc">${ic('refresh', 15)} 관리 주기 변경</button><button class="tag" data-a="go" data-v="site">${ic('ruler', 15)} 설치 전 실측</button><!-- 29차 --><button class="tag" data-a="go" data-v="keep">${ic('heart', 15)} 해지 상담</button><button class="tag" data-a="go" data-v="away">${ic('moon', 15)} 근무 외 자동 응답</button><button class="tag" data-a="go" data-v="dmg">${ic('crack', 15)} 파손 접수</button><!-- 10종1차 --><button class="tag" data-a="go" data-v="hand">${ic('users', 15)} 담당 고객 인수인계</button><button class="tag" data-a="go" data-v="gift">${ic('gift', 15)} 판촉물 · 사은품</button><button class="tag" data-a="go" data-v="lang">${ic('talk', 15)} 소통 도우미</button><!-- 10종2차 --><button class="tag" data-a="go" data-v="nshow">${ic('door', 15)} 부재 방문 처리</button><button class="tag" data-a="go" data-v="qna">${ic('bulb', 15)} 현장 노하우</button><button class="tag" data-a="go" data-v="ecode">${ic('code', 15)} 오류 코드 찾기</button><!-- 10종3차 --><button class="tag" data-a="go" data-v="greet">${ic('cake', 15)} 기념일 · 안부</button><button class="tag" data-a="go" data-v="rest">${ic('cup', 15)} 휴식 · 몸 상태</button><button class="tag" data-a="go" data-v="coach">${ic('cap', 15)} 신입 동행 코칭</button><!-- 10종5차 --><button class="tag" data-a="go" data-v="slot">${ic('calp', 15)} 빈 시간 채우기</button><button class="tag" data-a="go" data-v="watch">${ic('care', 15)} 고객 살핌</button><button class="tag" data-a="go" data-v="tool">${ic('wrench', 15)} 공용 장비 예약</button><!-- 10종6차 --><button class="tag" data-a="go" data-v="wx">${ic('rain', 15)} 악천후 방문 조정</button><button class="tag" data-a="go" data-v="priv">${ic('shield', 15)} 업무폰 정보 정리</button><button class="tag" data-a="go" data-v="bad">${ic('boxx', 15)} 부품 불량 신고</button><!-- 10종8차 --><button class="tag" data-a="go" data-v="cnt">${ic('calc', 15)} 차량 재고 실사</button><button class="tag" data-a="go" data-v="favor">${ic('gift', 15)} 선물 · 사례 신고</button><button class="tag" data-a="go" data-v="redoc">${ic('doc', 15)} 계약 서류 보완</button><!-- 10종9차 --><button class="tag" data-a="go" data-v="fw">${ic('care', 15)} 첫 주 케어</button><button class="tag" data-a="go" data-v="fixr">${ic('pen', 15)} 방문 결과 정정</button><button class="tag" data-a="go" data-v="brw">${ic('swap', 15)} 부품 빌리고 갚기</button><!-- 10종10차 --><button class="tag" data-a="go" data-v="solo">${ic('shield', 15)} 안전 체크인</button><button class="tag" data-a="go" data-v="prom">${ic('flag', 15)} 고객 약속</button><button class="tag" data-a="go" data-v="prec">${ic('camera', 15)} A/S 미리 확인</button><!-- 10종12차 --><button class="tag" data-a="settings">${ic('gear', 15)} 설정</button><button class="tag" data-a="go" data-v="all">${ic('menu', 15)} 전체 메뉴</button></div></div>
+    <div class="pbtns"><button class="tag" data-a="go" data-v="parts">${ic('box', 15)} 부품 재고</button><button class="tag" data-a="go" data-v="route">${ic('map', 15)} 오늘 경로</button><button class="tag" data-a="go" data-v="leave">${ic('leave', 15)} 휴가 · 근무 신청</button><button class="tag" data-a="go" data-v="safe">${ic('shield', 15)} 안전 신고</button><!-- 25차 --><button class="tag" data-a="go" data-v="talk">${ic('talk', 15)} 응대 문구</button><button class="tag" data-a="go" data-v="goal">${ic('target', 15)} 실적 목표</button><!-- 26차 --><button class="tag" data-a="go" data-v="dues">${ic('coin', 15)} 미납 안내</button><button class="tag" data-a="go" data-v="quote">${ic('calc', 15)} A/S 견적</button><!-- 27차 --><button class="tag" data-a="go" data-v="cfm">${ic('calok', 15)} 방문 확정 연락</button><button class="tag" data-a="go" data-v="voc">${ic('flag', 15)} 불만 처리</button><button class="tag" data-a="go" data-v="ret">${ic('truck', 15)} 회수품 반납</button><!-- 28차 --><button class="tag" data-a="go" data-v="chk">${ic('car', 15)} 출발 전 점검</button><button class="tag" data-a="go" data-v="cyc">${ic('refresh', 15)} 관리 주기 변경</button><button class="tag" data-a="go" data-v="site">${ic('ruler', 15)} 설치 전 실측</button><!-- 29차 --><button class="tag" data-a="go" data-v="keep">${ic('heart', 15)} 해지 상담</button><button class="tag" data-a="go" data-v="away">${ic('moon', 15)} 근무 외 자동 응답</button><button class="tag" data-a="go" data-v="dmg">${ic('crack', 15)} 파손 접수</button><!-- 10종1차 --><button class="tag" data-a="go" data-v="hand">${ic('users', 15)} 담당 고객 인수인계</button><button class="tag" data-a="go" data-v="gift">${ic('gift', 15)} 판촉물 · 사은품</button><button class="tag" data-a="go" data-v="lang">${ic('talk', 15)} 소통 도우미</button><!-- 10종2차 --><button class="tag" data-a="go" data-v="nshow">${ic('door', 15)} 부재 방문 처리</button><button class="tag" data-a="go" data-v="qna">${ic('bulb', 15)} 현장 노하우</button><button class="tag" data-a="go" data-v="ecode">${ic('code', 15)} 오류 코드 찾기</button><!-- 10종3차 --><button class="tag" data-a="go" data-v="greet">${ic('cake', 15)} 기념일 · 안부</button><button class="tag" data-a="go" data-v="rest">${ic('cup', 15)} 휴식 · 몸 상태</button><button class="tag" data-a="go" data-v="coach">${ic('cap', 15)} 신입 동행 코칭</button><!-- 10종5차 --><button class="tag" data-a="go" data-v="slot">${ic('calp', 15)} 빈 시간 채우기</button><button class="tag" data-a="go" data-v="watch">${ic('care', 15)} 고객 살핌</button><button class="tag" data-a="go" data-v="tool">${ic('wrench', 15)} 공용 장비 예약</button><!-- 10종6차 --><button class="tag" data-a="go" data-v="wx">${ic('rain', 15)} 악천후 방문 조정</button><button class="tag" data-a="go" data-v="priv">${ic('shield', 15)} 업무폰 정보 정리</button><button class="tag" data-a="go" data-v="bad">${ic('boxx', 15)} 부품 불량 신고</button><!-- 10종8차 --><button class="tag" data-a="go" data-v="cnt">${ic('calc', 15)} 차량 재고 실사</button><button class="tag" data-a="go" data-v="favor">${ic('gift', 15)} 선물 · 사례 신고</button><button class="tag" data-a="go" data-v="redoc">${ic('doc', 15)} 계약 서류 보완</button><!-- 10종9차 --><button class="tag" data-a="go" data-v="fw">${ic('care', 15)} 첫 주 케어</button><button class="tag" data-a="go" data-v="fixr">${ic('pen', 15)} 방문 결과 정정</button><button class="tag" data-a="go" data-v="brw">${ic('swap', 15)} 부품 빌리고 갚기</button><!-- 10종10차 --><button class="tag" data-a="go" data-v="solo">${ic('shield', 15)} 안전 체크인</button><button class="tag" data-a="go" data-v="prom">${ic('flag', 15)} 고객 약속</button><button class="tag" data-a="go" data-v="prec">${ic('camera', 15)} A/S 미리 확인</button><!-- 10종12차 --><button class="tag" data-a="go" data-v="hol">${ic('calp', 15)} 연휴 방문 정리</button><button class="tag" data-a="go" data-v="qc">${ic('target', 15)} 품질 점검 소명</button><button class="tag" data-a="go" data-v="cinfo">${ic('pen', 15)} 고객 정보 바뀜</button><!-- 10종16차 --><button class="tag" data-a="go" data-v="tax">${ic('receipt', 15)} 소득 · 세금 서류</button><button class="tag" data-a="go" data-v="swap">${ic('swap', 15)} 방문 맞바꾸기</button><button class="tag" data-a="go" data-v="thx">${ic('heart', 15)} 고객 칭찬 모음</button><!-- 10종17차 --><button class="tag" data-a="settings">${ic('gear', 15)} 설정</button><button class="tag" data-a="go" data-v="all">${ic('menu', 15)} 전체 메뉴</button></div></div>
     <div class="tt" role="tablist" aria-label="MY 보기">${['오늘 방문', '공지 · 교육'].map((t, i) => `<button role="tab" aria-selected="${S.meTab === i}" class="${S.meTab === i ? 'on' : ''}" data-a="metab" data-v="${i}">${t}</button>`).join('')}</div>
     ${S.meTab === 0 ? ORD().map(visitHtml).join('') : `<div class="pad"><button class="lrow cn-lrb" data-a="go" data-v="edu"><span class="sic" aria-hidden="true">${ic('cap', 16)}</span><span class="lrt"><b>교육 · 자격 관리</b><span class="meta">필수 교육 ${eLeft().length}개 남음${cSoon().length ? ` · 만료 예정 자격 ${cSoon().length}개` : ''}</span></span><span class="ver">열기 ›</span></button><!-- 18차 --><div class="mlist">${[['11월 5일 09:00', '월간 실적 회의', '지점 2층 회의실'], ['10월 27일', '에어케어 AP-90 2세대 교육 자료', '필터 구조가 바뀌었어요 · 헤파 필터 코드 AF-90H 그대로'], ['10월 20일', '겨울철 정수기 온수 살균 안내', '온수 사용이 많은 고객께 살균 주기 안내하기']].map(([d, t, x]) => `<div class="lrow"><span class="lrt"><b>${t}</b><span class="meta">${d} · ${x}</span></span></div>`).join('')}</div></div>`}`;
 }
@@ -6018,26 +6047,41 @@ function cmdItems() {
   aiMenu() /* 12차 */.forEach(x => { if (m(x[0] + ' ' + x[1] + ' ' + x[5])) out.push({ g: x[0], l: x[1], i: x[2], a: x[3], v: x[4], d: x[5] }); });
   if (q) {
     ORD().filter(v => m(CN(v.c) + v.cat + v.task + vtm(v) + ' 방문')).forEach(v => out.push({ g: '오늘 방문', l: `${vtm(v)} ${CN(v.c)} 고객 · ${v.cat}`, i: 'clock', a: 'det', v: v.id, d: v.task }));
-    Object.keys(CUS).filter(c => m(CUS[c].n + CUS[c].ar + CUS[c].ad + ' 고객')).slice(0, 5).forEach(c => out.push({ g: '고객', l: CUS[c].n + ' 고객', i: 'user', a: 'user', v: c, d: CUS[c].ad }));
-    DEVS.filter(d => m(d.n + DT[d.k][0] + CN(d.c))).slice(0, 4).forEach(d => out.push({ g: '기기', l: `${CN(d.c)} · ${DT[d.k][0]}(${d.rm})`, i: DT[d.k][1], a: 'dev', v: d.id, d: `${d.n} · 필터 ${d.fl}%` }));
+    Object.keys(CUS).filter(c => m(CUS[c].n + CUS[c].ar + CUS[c].ad + ' 고객')).forEach(c => out.push({ g: '고객', l: CUS[c].n + ' 고객', i: 'user', a: 'user', v: c, d: CUS[c].ad }));
+    DEVS.filter(d => m(d.n + DT[d.k][0] + CN(d.c))).forEach(d => out.push({ g: '기기', l: `${CN(d.c)} · ${DT[d.k][0]}(${d.rm})`, i: DT[d.k][1], a: 'dev', v: d.id, d: `${d.n} · 필터 ${d.fl}%` }));
     PARTS.filter(p => m(p.code + p.n + ' 부품')).forEach(p => out.push({ g: '부품', l: `${p.code} · ${p.n}`, i: 'box', a: 'go', v: 'parts', d: `재고 ${S.stock[p.id]}개` }));
     /* 10종14차: 디자인 컨셉 20가지 — 이름·시대 표기·'디자인/컨셉/테마'로 찾고, 고르면 바로 바꿔요(낱말 여러 개는 모두 맞으면) */
     CONCEPTS.forEach(c => { const h = `디자인 컨셉 테마 ${c.name} ${c.era}`.toLowerCase(); if (lq.split(/\s+/).every(w => h.includes(w))) out.push({ g: '디자인', l: `디자인: ${c.name}`, sw: c.id, a: 'dzset', v: c.id, d: c.id === concept ? `사용 중 · ${c.era}` : c.era }); });
-    MAN.filter(x => m(x.t + ' ' + x.md + ' ' + DT[x.k][0] + ' 매뉴얼 절차 ' + x.ps.map(id => PT(id).code).join(' '))).slice(0, 3).forEach(x => out.push({ g: '정비 매뉴얼', l: x.t, i: 'book', a: 'manopen', v: x.id, d: `${x.md} · ${x.st.length}단계 · 약 ${x.min}분` })); /* 16차 */
+    MAN.filter(x => m(x.t + ' ' + x.md + ' ' + DT[x.k][0] + ' 매뉴얼 절차 ' + x.ps.map(id => PT(id).code).join(' '))).forEach(x => out.push({ g: '정비 매뉴얼', l: x.t, i: 'book', a: 'manopen', v: x.id, d: `${x.md} · ${x.st.length}단계 · 약 ${x.min}분` })); /* 16차 */
     /* 12차: 입력한 문장을 그대로 AI에게 — 질문처럼 보이면 맨 위 */
     if (S.aiOn) { const ai = { g: 'AI', l: `‘${q}’ AI에게 묻기`, i: 'spark', a: 'aiask', v: q, d: '경로 · 고객 대화 팁 · 증상별 조치' };
       if (/\?|까|나요|어떻게|왜|언제|뭐|짜|알려|요약|팁|안 나와|냄새|소음|고장/.test(q)) out.unshift(ai); else out.push(ai); }
   }
-  return out.slice(0, q ? 16 : 12);
+  return q ? cmdGroup(out) : out.slice(0, 12); /* 10종15차: 검색어가 있으면 전체 상한(16) 대신 묶음마다 5개 + 더 보기 · 고객 5 · 기기 4 · 매뉴얼 3 앞자르기도 묶음 규칙으로 */
 }
+/* 10종15차: ⌘K 결과 묶음 — 묶음(g)은 처음 나온 순서, 묶음 안은 기존 순서. 처음 5개, 더 있으면 '더 보기 (+N)' 줄(누르거나 Enter면 그 묶음만 펼침, S.cmdx).
+   AI 줄은 묶음 밖 기존 자리(질문처럼 보이면 맨 위, 아니면 맨 아래). cmdN = 실제 일치 전체 수(펼치지 않은 것 포함, AI 줄 빼고) */
+const CMDN = 5; let cmdN = 0;
+function cmdGroup(L) {
+  const ex = S.cmdx || [], G = [], by = {}, out = [];
+  L.forEach(x => { if (x.g === 'AI') { G.push({ ai: x }); return; } if (!by[x.g]) { by[x.g] = []; G.push({ g: x.g, L: by[x.g] }); } by[x.g].push(x); });
+  cmdN = L.filter(x => x.g !== 'AI').length;
+  G.forEach(e => { if (e.ai) { out.push(e.ai); return; } const all = ex.includes(e.g); out.push(...(all ? e.L : e.L.slice(0, CMDN)));
+    if (!all && e.L.length > CMDN) out.push({ g: e.g, more: e.g, l: `더 보기 (+${e.L.length - CMDN})`, i: 'chev', d: `${e.g} 묶음 모두 보기` }); });
+  return out;
+}
+let cmdSayT = 0;
+const cmdCnt = () => `검색 결과 ${cmdN}개`;
+function cmdAnnounce() { clearTimeout(cmdSayT); cmdSayT = setTimeout(() => { if (S.cmd && (S.drafts.cmdq || '').trim()) announce(cmdCnt()); }, 600); }
 function cmdDialog() {
   if (!S.cmd) return '';
   cmdRes = cmdItems(); if (S.cmdi >= cmdRes.length) S.cmdi = Math.max(0, cmdRes.length - 1);
   let g = '';
   return `<div class="scrim cmdsc" data-a="cmdbg"><div class="dlg cmdp" role="dialog" aria-modal="true" aria-label="검색 및 바로가기">
     <div class="cmd-in"><span style="color:var(--mut)" aria-hidden="true">${ic('search', 18)}</span><input class="fld" id="cmdq" value="${draft('cmdq')}" placeholder="화면 · 기능 · 고객 · 기기 · 부품 찾기" aria-label="검색어" role="combobox" aria-expanded="true" aria-controls="cmdl" aria-activedescendant="cmd-${S.cmdi}" autocomplete="off"><kbd class="kbd">Esc</kbd></div>
+    ${(S.drafts.cmdq || '').trim() && cmdRes.length ? `<div class="cmd-cnt" id="cmdcnt">${cmdCnt()}</div>` : '' /* 10종15차: 결과 수(펼치지 않은 것 포함) */}
     <div class="mlist cmdl" id="cmdl" role="listbox" aria-label="결과">${cmdRes.length ? cmdRes.map((x, i) => { const hd = x.g !== g ? `<div class="cmd-g" role="presentation">${esc(x.g)}</div>` : ''; g = x.g;
-      return hd + `<button class="mi${i === S.cmdi ? ' on' : ''}${x.sw ? ' cmd-dz' : ''}" id="cmd-${i}" role="option" aria-selected="${i === S.cmdi}" data-a="cmdrun" data-v="${i}">${x.sw ? cswatch(x.sw) : `<span class="sic" aria-hidden="true">${ic(x.i, 15)}</span>`}<span class="cmd-t"><b>${esc(x.l)}</b>${x.d ? `<span class="meta">${esc(x.d)}</span>` : ''}</span></button>`; }).join('') : '<div class="empty" style="padding:24px">찾는 항목이 없어요</div>'}</div>
+      return hd + `<button class="mi${i === S.cmdi ? ' on' : ''}${x.sw ? ' cmd-dz' : ''}${x.more ? ' cmd-more' : ''}" id="cmd-${i}"${x.more ? ` data-more="${esc(x.more)}"` : ''} role="option" aria-selected="${i === S.cmdi}" data-a="cmdrun" data-v="${i}">${x.sw ? cswatch(x.sw) : `<span class="sic" aria-hidden="true">${ic(x.i, 15)}</span>`}<span class="cmd-t"><b>${esc(x.l)}</b>${x.d ? `<span class="meta">${esc(x.d)}</span>` : ''}</span></button>`; }).join('') : '<div class="empty" style="padding:24px">찾는 항목이 없어요</div>'}</div>
     <span class="meta cmd-k"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 고르기 · <kbd class="kbd">Enter</kbd> 이동 · <kbd class="kbd">${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'}K</kbd> 열고 닫기</span></div></div>`;
 }
 function mainView() {
@@ -6045,7 +6089,7 @@ function mainView() {
   if (S.user && CUS[S.user]) return custDetail();
   if (S.dev && DV(S.dev)) return devView();
   if (S.det && V(S.det)) return visitView();
-  return ({ home: homeView, sched: schedView, cust: custView, perf: perfView, me: meView, route: routeView, chat: chatView, alarm: alarmView, parts: partsView, manual: manualView, eod: eodView /* 16차 */, drive: driveView, edu: eduView /* 18차 */, photo: photoView, hist: histView, help: helpView /* 22차 */, plan: planView, pay: payView, cert: certView /* 24차 */, leave: leaveView, safe: safeView, lead: leadView /* 25차 */, cnote: cnoteView, talk: talkView, goal: goalView /* 26차 */, tds: tdsView, dues: duesView, quote: quoteView /* 27차 */, cfm: cfmView, voc: vocView, ret: retView /* 28차 */, chk: chkView, cyc: cycView, site: siteView /* 29차 */, keep: keepView, away: awayView, dmg: dmgView /* 10종1차 */, hand: handView, gift: giftView, lang: langView /* 10종2차 */, nshow: nshowView, qna: qnaView, ecode: ecodeView /* 10종3차 */, greet: greetView, rest: restView, coach: coachView /* 10종5차 */, slot: slotView, watch: watchView, tool: toolView /* 10종6차 */, wx: wxView, priv: privView, bad: badView /* 10종8차 */, cnt: cntView, favor: favorView, redoc: redocView /* 10종9차 */, fw: fwView, fixr: fixrView, brw: brwView /* 10종10차 */, solo: soView, prom: pmView, prec: pcView /* 10종12차 */, all: allView }[S.nav] || homeView)();
+  return ({ home: homeView, sched: schedView, cust: custView, perf: perfView, me: meView, route: routeView, chat: chatView, alarm: alarmView, parts: partsView, manual: manualView, eod: eodView /* 16차 */, drive: driveView, edu: eduView /* 18차 */, photo: photoView, hist: histView, help: helpView /* 22차 */, plan: planView, pay: payView, cert: certView /* 24차 */, leave: leaveView, safe: safeView, lead: leadView /* 25차 */, cnote: cnoteView, talk: talkView, goal: goalView /* 26차 */, tds: tdsView, dues: duesView, quote: quoteView /* 27차 */, cfm: cfmView, voc: vocView, ret: retView /* 28차 */, chk: chkView, cyc: cycView, site: siteView /* 29차 */, keep: keepView, away: awayView, dmg: dmgView /* 10종1차 */, hand: handView, gift: giftView, lang: langView /* 10종2차 */, nshow: nshowView, qna: qnaView, ecode: ecodeView /* 10종3차 */, greet: greetView, rest: restView, coach: coachView /* 10종5차 */, slot: slotView, watch: watchView, tool: toolView /* 10종6차 */, wx: wxView, priv: privView, bad: badView /* 10종8차 */, cnt: cntView, favor: favorView, redoc: redocView /* 10종9차 */, fw: fwView, fixr: fixrView, brw: brwView /* 10종10차 */, solo: soView, prom: pmView, prec: pcView /* 10종12차 */, hol: hdView, qc: qcView, cinfo: ciView /* 10종16차 */, tax: txView, swap: swView, thx: thView /* 10종17차 */, all: allView }[S.nav] || homeView)();
 }
 const offB = () => S.offline ? `<span class="ver offb" role="status">${ic('cloud', 12, 2)} ${isMob() ? `<span class="vh">오프라인 · 보낼 기록 ${S.queue}건</span>` : `<span class="offt">오프라인 · 보낼 기록 ${S.queue}건</span>`}</span>` : ''; /* 15차: 오프라인 표시(목업) · 21차: 모바일은 아이콘만(제목이 잘리지 않게, 자세한 건 화면 위 연결 상태 띠) · 10종4차 보완: 글자를 .offt로 감싸 태블릿 폭에선 아이콘만 */
 function mobileHeader() {
@@ -6158,9 +6202,35 @@ function setConcept(id) {
 window.setConcept = setConcept;
 function renderDz() {
   const cur = CONCEPTS.find(x => x.id === concept);
-  document.getElementById('dz').innerHTML = `<button class="dz-btn" data-dz="toggle" aria-expanded="${dzOpen}" aria-haspopup="true">디자인 · ${cur.name}</button>
+  document.getElementById('dz').innerHTML = `<button class="dz-btn" data-dz="toggle" aria-expanded="${dzOpen}" aria-haspopup="true" aria-label="디자인 바꾸기 · 지금 ${cur.name}"><span class="dz-dot" aria-hidden="true"></span>디자인<span class="dz-cur" aria-hidden="true">${cur.name}</span></button>
     ${dzOpen ? `<div class="dz-panel" role="dialog" aria-label="디자인 컨셉 선택"><div class="dz-h">디자인 컨셉</div>${CONCEPTS.map(c => `<button class="dz-item ${c.id === concept ? 'on' : ''}" data-dz="${c.id}" aria-pressed="${c.id === concept}">${cswatch(c.id) /* 10종14차: 견본 */}<span class="dz-n">${c.name}${c.id === 'lg' ? '<em class="dz-new">새 기본</em>' : ''}${c.id === concept ? '<em>사용 중</em>' : ''}</span><span class="dz-era">${c.era}</span><span class="dz-d">${c.d}</span></button>`).join('')}</div>` : ''}`;
 }
+/* 10종15차: 디자인 버튼 자리 — 아래 탭 바(.bn)·메시지 입력칸(.cin)·엄지 버튼(.cn-thumb)이 버튼 줄에 걸리면 그 위로(탭 바 12px, 그 밖 8px).
+   --dz-b = 버튼 아래끝 높이, --dz-avail = 패널이 쓸 수 있는 높이. 맨 아래까지 내려도 마지막 줄이 가리지 않게 .shell 아래 여백을 버튼 위끝 + 24px 이상으로, 토스트가 겹치면 body.dz-tup */
+let dzRaf = 0;
+const dzQ = () => { if (!dzRaf) dzRaf = requestAnimationFrame(dzPlace); };
+function dzPlace() {
+  dzRaf = 0; const dz = document.getElementById('dz'), b = dz && dz.querySelector('.dz-btn'); if (!b) return;
+  const H = innerHeight, Wd = document.documentElement.clientWidth, mob = innerWidth < 768, R = mob ? 12 : 16, bw = b.offsetWidth || 90, bh = b.offsetHeight || 40, x0 = Wd - R - bw, x1 = Wd - R;
+  let lift = mob ? 12 : 16;
+  const bars = [...document.querySelectorAll('#app .bn, #app .cin, #app .cn-thumb')].map(el => {
+    if (!el.getClientRects().length) return null; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || cs.position !== 'fixed') return null;
+    const r = el.getBoundingClientRect(); if (r.right <= x0 || r.left >= x1) return null;
+    const top = H - (parseFloat(cs.bottom) || 0) - el.offsetHeight; /* 움직임(transform) 빼고 제자리 */
+    return top < H && top > H / 2 ? { top, bot: top + el.offsetHeight, gap: el.classList.contains('bn') ? 12 : 8 } : null; }).filter(Boolean).sort((p, q) => q.bot - p.bot);
+  bars.forEach(x => { const yb = H - lift, yt = yb - bh; if (x.top < yb + 0.5 && x.bot > yt - x.gap) lift = Math.max(lift, H - x.top + x.gap); }); /* 버튼 줄에 걸리는 막대만, 아래부터 차례로 */
+  if (dz.style.getPropertyValue('--dz-b') !== lift + 'px') dz.style.setProperty('--dz-b', lift + 'px');
+  const btop = H - lift - bh;
+  const av = Math.max(160, btop - 8 - 16) + 'px'; if (dz.style.getPropertyValue('--dz-avail') !== av) dz.style.setProperty('--dz-avail', av);
+  const sh = document.querySelector('#app > .shell'); if (sh) { const need = lift + bh + 24; sh.style.paddingBottom = ''; if (parseFloat(getComputedStyle(sh).paddingBottom) < need) sh.style.paddingBottom = need + 'px'; }
+  const t = document.querySelector('#app > .toast'), was = document.body.classList.contains('dz-tup'); let up = false; /* 이미 올렸으면 토스트가 있는 동안 유지(클래스를 뺐다 넣으며 전체 스타일을 다시 계산하지 않게) */
+  if (t) { if (was) up = true; else { const tr = t.getBoundingClientRect(); up = tr.right > x0 && tr.left < x1 && tr.bottom > btop && tr.top < btop + bh; } }
+  const dt = (H - btop + 8) + 'px'; if (document.documentElement.style.getPropertyValue('--dz-top') !== dt) document.documentElement.style.setProperty('--dz-top', dt); if (up !== was) document.body.classList.toggle('dz-tup', up);
+}
+new MutationObserver(dzQ).observe(document.getElementById('app'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+new MutationObserver(dzQ).observe(document.getElementById('dz'), { childList: true });
+new MutationObserver(dzQ).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); /* 엄지 버튼(html.cn-ctaoff) */
+addEventListener('resize', dzQ); addEventListener('scroll', dzQ, { passive: true });
 const winBar = () => concept !== 'win98' ? '' : `<div class="w98bar"><span>${S.room ? '고객 메시지 - ' + esc(CN(S.room)) : S.user ? '고객 카드 - ' + esc(CN(S.user)) : S.dev && DV(S.dev) ? '원격 진단 - ' + DT[DV(S.dev).k][0] : S.det ? '방문 작업' : { home: '코디노트 - 오늘', sched: '일정', cust: '담당 고객', perf: '실적', me: '내 정보', route: '오늘 경로', alarm: '알림', chat: '고객 메시지', parts: '부품 재고', manual: '정비 매뉴얼', eod: '퇴근 보고', all: '전체 메뉴' }[S.nav] || TABN[S.nav] /* 22차: 18 · 22차 보조 화면도 제목 막대에 이름 */} - Microsoft Internet Explorer</span><span class="w98b" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>`;
 /* 15차: 윈도우 98 컨셉 — 오늘 경로를 옛날 표(방문 대장)로 */
 function boardView(list) {
@@ -6357,9 +6427,9 @@ const ACT = {
   whide: v => { if (!HOME.hidden.includes(v)) HOME.hidden.push(v); saveHome(); toast(`‘${WIDGETS.find(w => w[0] === v)[1]}’ 위젯을 숨겼어요`); },
   wshow: v => { HOME.hidden = HOME.hidden.filter(i => i !== v); saveHome(); },
   hreset: () => { HOME = H0(); saveHome(); toast('홈을 기본 구성으로 되돌렸어요'); },
-  cmd: () => { S.cmd = true; S.cmdi = 0; S.drafts.cmdq = ''; S.bell = false; S.sheet = null; },
+  cmd: () => { S.cmd = true; S.cmdi = 0; S.cmdx = []; S.drafts.cmdq = ''; S.bell = false; S.sheet = null; },
   cmdbg: (v, el, e) => { if (e.target === el) S.cmd = false; },
-  cmdrun: v => { const x = cmdRes[+v]; S.cmd = false; S.drafts.cmdq = ''; if (x && ACT[x.a]) ACT[x.a](x.v); }
+  cmdrun: v => { const x = cmdRes[+v]; if (x && x.more) { S.cmdx = [...(S.cmdx || []), x.more]; S.cmdi = +v; setTimeout(() => { const q = document.getElementById('cmdq'); if (q && document.activeElement !== q) q.focus(); }); return; } /* 10종15차: 더 보기 = 그 묶음 펼치기, 고른 줄은 펼쳐진 첫 새 항목(더 보기가 있던 자리) */ S.cmd = false; S.drafts.cmdq = ''; if (x && ACT[x.a]) ACT[x.a](x.v); }
 };
 /* 15차: 고객 메모 입력은 어느 고객 것인지 함께 기억 */
 document.addEventListener('input', e => { if (e.target.id === 'cmemo') S.drafts.cmemoC = S.user; });
@@ -6608,8 +6678,8 @@ document.addEventListener('click', e => {
 });
 /* 9차: 팔레트 · 전체 메뉴 찾기 칸은 입력할 때마다 결과를 다시 그림(한글 조합 중에는 조합이 끝난 뒤) */
 const liveQ = id => id === 'cmdq' || id === 'allq' || id === 'cq' || id === 'manq'; /* 16차: 매뉴얼 찾기 */ /* 15차: 고객 찾기도 입력하면서 거름 */
-document.addEventListener('compositionend', e => { if (liveQ(e.target.id)) { S.drafts[e.target.id] = e.target.value; S.cmdi = 0; render(); } });
-document.addEventListener('input', e => { if (liveQ(e.target.id)) { S.drafts[e.target.id] = e.target.value; if (!e.isComposing) { S.cmdi = 0; render(); } return; }
+document.addEventListener('compositionend', e => { if (liveQ(e.target.id)) { S.drafts[e.target.id] = e.target.value; S.cmdi = 0; if (e.target.id === 'cmdq') { S.cmdx = []; cmdAnnounce(); } render(); } });
+document.addEventListener('input', e => { if (liveQ(e.target.id)) { S.drafts[e.target.id] = e.target.value; if (!e.isComposing) { S.cmdi = 0; if (e.target.id === 'cmdq') { S.cmdx = []; cmdAnnounce(); } /* 10종15차: 새 검색어면 펼침 초기화 · 멈춘 뒤 결과 수 읽기 */ render(); } return; }
   if (e.target.id && e.target.type !== 'file') S.drafts[e.target.id] = e.target.value; });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && dzOpen) { dzOpen = false; renderDz(); const zb = document.querySelector('.dz-btn'); if (zb) zb.focus(); return; }
@@ -12965,6 +13035,619 @@ Object.assign(ACT, {
 { const _goT12 = ACT.go; ACT.go = v => { if (v !== 'solo') { soReset(); S.sof.sel = null; } if (v !== 'prom') { pmReset(); S.pmf.sel = null; } if (v !== 'prec') { pcReset(); S.pcf.sel = null; } _goT12(v); }; }
 // 10종12차: 초기화하면 새 기능 저장도 지움
 { const _rsT12 = ACT.reset; ACT.reset = () => { noSave = true; lsD(SOK12); lsD(PMK12); lsD(PCK12); _rsT12(); }; }
+
+/* ===================== 10종16차: 새 기능 3개 — ① 명절 · 연휴 방문 미리 정리(연휴에 걸린 방문 고객에게 확인 문자 한 번에 → 답장 · 전화 답 → 연휴 전 앞당김 / 연휴 뒤로 / 그대로 → 남은 자리 보고 날짜 정해 고객에게 알림 → 팀장에게 연휴 일정 공유) ② 본사 품질 점검 소명(본사가 고객에게 건 품질 점검 전화에서 '필터 안 바꿨다' · '10분 만에 끝났다' 같은 불일치 → 고객 답과 내 기록 비교 → 증빙 고르고 설명 → 소명 · 결과(인정 / 감점 확정) 또는 받아들이기) ③ 고객 정보 바뀜 접수(연락처 · 동호수 · 방문 희망 시간 · 보호자 연락처가 바뀌었다고 들으면 → 본사 반영 요청 → 반영 확인 · 문자 반송이면 새 번호 확인) =====================
+   10종16차: 탭 5개 IA는 그대로 — 보조 화면(SUBK) 3개(hol · qc · cinfo)를 더하고 ⌘K · 위젯 · 고객 카드 · 방문 화면 · MY 버튼 · 알림 딥링크 · AI로 들어옴. 저장 키는 기능마다 따로(codinote-t16-holiday · codinote-t16-audit · codinote-t16-info) */
+SUBK.push('hol', 'qc', 'cinfo'); Object.assign(TABN, { hol: '연휴 방문 정리', qc: '품질 점검 소명', cinfo: '고객 정보 바뀜' }); // 10종16차
+const HDK16 = 'codinote-t16-holiday', QCK16 = 'codinote-t16-audit', CIK16 = 'codinote-t16-info'; // 10종16차: 저장 키
+
+/* ---------- 10종16차: ① 명절 · 연휴 방문 미리 정리 ---------- */
+const HDP16 = { n: '연말연시', d: '12월 31일(목) ~ 1월 3일(일)' }; // 10종16차: 연휴(예시)
+const HDE16 = ['12월 28일(월)', '12월 29일(화)', '12월 30일(수)'], HDA16 = ['1월 4일(월)', '1월 5일(화)', '1월 6일(수)']; // 10종16차: 앞당길 날 · 미룰 날
+const HDB16 = { '12월 28일(월)': 6, '12월 29일(화)': 8, '12월 30일(수)': 7, '1월 4일(월)': 5, '1월 5일(화)': 7, '1월 6일(수)': 6 }, HDMAX16 = 8; // 10종16차: 그날 이미 잡힌 방문 · 하루 최대
+const HDAN16 = [['early', '연휴 전으로 앞당기기'], ['after', '연휴 뒤로 미루기'], ['keep', '원래 날짜 그대로']];
+const hdAn = k => (HDAN16.find(x => x[0] === k) || ['', '답 없음'])[1];
+const HDST16 = [['확인 전', ''], ['답 기다림', ''], ['날짜 정할 차례', ' s1'], ['정함', ' s2']];
+const HDRP16 = { c2: ['early', '연휴엔 시골 내려가요. 연휴 전에 와 주시면 좋겠어요.'], c11: ['after', '연휴 끝나고 와 주세요~'], c6: ['after', '1월 첫 주 평일 저녁이면 좋아요.'], c4: ['keep', '저희는 집에 있어요. 그날 그대로 와 주세요.'] }; // 10종16차: 고객 답장(예시)
+const HD0 = () => ({ set: { work: 'off' }, shared: null, it: [
+  { id: 'h1', c: 'c2', task: '정수기 정기 관리', d0: '12월 31일(목)', st: 0, ans: null, nd: null, log: [] },
+  { id: 'h2', c: 'c11', task: '비데 정기 관리', d0: '1월 1일(금)', st: 0, ans: null, nd: null, log: [] },
+  { id: 'h3', c: 'c6', task: '정수기 필터 교체', d0: '1월 2일(토)', st: 1, ans: null, nd: null, log: [['10월 29일', '확인 문자 보냄']] },
+  { id: 'h4', c: 'c9', task: '공기청정기 관리', d0: '12월 31일(목)', st: 2, ans: 'early', nd: null, rep: '연휴 전 오전이면 언제든 괜찮아요.', log: [['10월 29일', '확인 문자 보냄'], ['10월 29일', '고객 답장 · 연휴 전으로 앞당기기']] },
+  { id: 'h5', c: 'c12', task: '안마의자 점검', d0: '1월 2일(토)', st: 3, ans: 'after', nd: '1월 4일(월)', log: [['10월 29일', '전화로 물어봄 · 연휴 뒤로 미루기'], ['10월 29일', '1월 4일(월)로 정하고 알림']] }], n: 10 });
+S.hd16 = ld22(HDK16, HD0()); if (!arr28(S.hd16.it)) S.hd16 = HD0();
+S.hd16.it = arr28(S.hd16.it).filter(x => CUS[x.c] && typeof x.d0 === 'string' && [0, 1, 2, 3].includes(x.st)); S.hd16.it.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (x.ans && !HDAN16.some(a => a[0] === x.ans)) x.ans = null; if (x.st >= 2 && !x.ans) x.st = 1; if (x.st === 3 && typeof x.nd !== 'string') x.st = 2; });
+if (!S.hd16.set || typeof S.hd16.set !== 'object' || !['off', 'on'].includes(S.hd16.set.work)) S.hd16.set = { work: 'off' }; if (S.hd16.shared && typeof S.hd16.shared !== 'object') S.hd16.shared = null; if (typeof S.hd16.n !== 'number') S.hd16.n = 10; // 10종16차: 깨진 값 거르기
+S.hdf = { f: 'todo', sel: null, tel: false, ans: null, nd: null, err: '' }; // 10종16차: 고른 고객 · 전화 답 · 날짜(저장 안 함)
+const hdLeft = d => HDMAX16 - (HDB16[d] || 0) - S.hd16.it.filter(x => x.st === 3 && x.nd === d).length; // 10종16차: 그날 남은 자리
+const hdTodo = () => S.hd16.it.filter(x => x.st < 3);
+const hdOfC = c => S.hd16.it.find(x => x.c === c) || null;
+const hdAskT = x => `${CN(x.c)} 고객님, 관리사 ${ME}입니다. ${HDP16.n} 연휴(${HDP16.d.replace(/\(.\)/g, '')})에 ${x.d0} 방문이 잡혀 있어요. 연휴 전(12월 28~30일)으로 앞당길지, 연휴 뒤(1월 4~6일)로 미룰지 편하신 쪽을 답장 주세요.`;
+const hdOkT = x => `${CN(x.c)} 고객님, ${x.task} 방문을 ${x.nd}${__jo(x.nd, '(으)로')} 정했어요. 그날 오전에 도착 시간을 다시 알려 드릴게요. 따뜻한 연휴 보내세요.`;
+const hdChip = x => x.st === 3 ? [x.nd === x.d0 ? '그대로' : `${x.nd.replace(/\(.\)/, '')}로`, ' s2'] : HDST16[x.st];
+function hdDet(x) {
+  const F = S.hdf, ch = hdChip(x), days = x.ans === 'early' ? HDE16 : x.ans === 'after' ? HDA16 : [];
+  return `<section class="box cn-sec ld25-det" aria-labelledby="hd16-dh"><div class="ph22-hh"><h3 class="sec" id="hd16-dh" tabindex="-1">${esc(CN(x.c))} 고객 · ${esc(x.task)}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>원래 날짜</dt><dd class="num">${esc(x.d0)}</dd><dt>고객 답</dt><dd>${x.ans ? hdAn(x.ans) : x.st === 1 ? '답장 기다리는 중' : '아직 묻지 않았어요'}</dd>${x.rep ? `<dt>답장</dt><dd>${esc(x.rep)}</dd>` : ''}${x.st === 3 ? `<dt>정한 날짜</dt><dd class="num">${esc(x.nd)}</dd>` : ''}<dt>연락처</dt><dd>${esc(CUS[x.c].ph)}</dd>${x.q ? '<dt>문자</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.st <= 1 && !F.tel ? `${x.st === 0 ? `<div class="cn-vlab">보낼 확인 문자 미리 보기</div><p class="vc28-q">${esc(hdAskT(x))}</p>` : ''}
+    <div class="btns2">${x.st === 0 ? `<button class="go" data-a="hd16ask" data-v="${x.id}">${ic('chat', 15, 2.2)} 확인 문자 보내기</button>` : ''}<button class="tag" data-a="hd16tel" data-v="${x.id}">${ic('phone', 15)} 전화로 물어봤어요</button></div>` : ''}
+    ${F.tel && x.st <= 2 ? `${radios28('고객이 뭐라고 했나요', 'hd-an', HDAN16, F.ans, 'hd16ans')}${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="hd16telx" data-v="">그만두기</button><button class="go" data-a="hd16tel2" data-v="${x.id}">${ic('check', 15, 2.4)} 전화 답 남기기</button></div>` : ''}
+    ${x.st === 2 && !F.tel ? `${x.ans === 'keep' ? `<p class="nx-req">${ic('cal', 14)} <span><b>원래 날짜 그대로</b> ${S.hd16.set.work === 'on' ? '12월 31일(목)만 근무하기로 했어요 · 그날 방문이면 그대로 둘 수 있어요' : '연휴엔 쉬기로 했어요 · 앞당기거나 미뤄야 해요'}</span></p>` : radios28(x.ans === 'early' ? '연휴 전 어느 날로 앞당길까요' : '연휴 뒤 어느 날로 미룰까요', 'hd-nd', days.map(d => [d, `${d} · 남은 자리 ${Math.max(0, hdLeft(d))}`]), F.nd, 'hd16nd')}
+    ${F.nd ? `<div class="cn-vlab">알림 문자 미리 보기</div><p class="vc28-q">${esc(hdOkT(Object.assign({}, x, { nd: F.nd })))}</p>` : ''}
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="hd16tel" data-v="${x.id}">${ic('phone', 15)} 답 다시 받기</button><button class="go" data-a="hd16ok" data-v="${x.id}">${ic('send', 15, 2.2)} 정하고 고객에게 알리기</button></div>` : ''}
+    ${x.st === 3 ? `<div class="h22-sent" role="status"><b>${ic('calok', 16)} ${esc(x.nd)}${__jo(x.nd, '(으)로')} 정했어요</b><span class="meta">고객에게 알림 문자를 보냈어요${x.q ? ' · 연결되면 보내요' : ''}</span></div><button class="tag" data-a="hd16re" data-v="${x.id}" style="align-self:flex-start">${ic('refresh', 15)} 다시 정하기</button>` : ''}
+    <div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button><button class="tag" data-a="room" data-v="${x.c}">${ic('chat', 15)} 메시지</button></div>
+    ${logHtml28(x)}<button class="tag" data-a="hd16sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function hdView() {
+  const F = S.hdf, A = S.hd16.it, sel = A.find(x => x.id === F.sel), L = F.f === 'todo' ? hdTodo() : A.filter(x => x.st === 3), n0 = A.filter(x => x.st === 0).length, sh = S.hd16.shared;
+  const row = x => { const ch = hdChip(x); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="hd16sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic('calp', 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${esc(x.task)}</b><span class="meta"><span class="num">${esc(x.d0)}</span>${x.ans ? ' · ' + hdAn(x.ans) : ''}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('연휴 방문 정리') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="hd16-h" tabindex="-1">명절 · 연휴 방문 미리 정리</h3>${aiCtx('aihd16', '', 'AI 연휴 일정 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${A.length}</b><span class="meta">연휴에 걸린 방문</span></span><span><b class="num">${hdTodo().length}</b><span class="meta">정할 고객</span></span><span><b class="num">${A.filter(x => x.st === 3).length}</b><span class="meta">정한 고객</span></span></div>
+  ${MOCK27(`연휴 날짜 · 고객은 예시예요 · ${HDP16.n} 연휴 ${HDP16.d}에 걸린 방문은 2주 전까지 고객에게 물어 앞당기거나 미루고, 정한 일정은 팀장에게 공유하는 게 지점 기준이에요`)}
+  ${n0 ? `<div class="btns2"><button class="go" data-a="hd16all" data-v="">${ic('send', 15, 2.2)} 확인 문자 한 번에 보내기 (${n0}명)</button></div>` : ''}
+  <section class="box cn-sec" aria-labelledby="hd-set"><h3 class="side-h" id="hd-set">연휴에 나는</h3>
+    ${radios28('연휴 근무', 'hd-w', [['off', '연휴엔 쉬어요'], ['on', '12월 31일(목)만 근무']], S.hd16.set.work, 'hd16w')}</section>
+  ${tabs2('연휴 방문 걸러 보기', [['todo', '정할 고객'], ['done', '정한 고객']], F.f, 'hd16f')}
+  ${sel ? hdDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="hd-lh"><h3 class="side-h" id="hd-lh" tabindex="-1">${F.f === 'todo' ? '정할 고객' : '정한 고객'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'todo' ? '모두 정했어요' : '아직 정한 고객이 없어요'}</b><span class="meta">${F.f === 'todo' ? '팀장에게 연휴 일정을 공유해 주세요' : '고객 답을 받아 날짜를 정하면 여기에 남아요'}</span></div>`}</section>
+  <section class="box cn-sec" aria-labelledby="hd-sh"><h3 class="side-h" id="hd-sh" tabindex="-1">팀장에게 연휴 일정 공유</h3>
+    ${sh ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} ${esc(sh.at)} 공유했어요</b><span class="meta">${sh.ok ? '김민서 팀장이 확인했어요' : sh.q ? '연결되면 보내요' : '팀장 확인을 기다려요'}</span></div>` : `<p class="meta" style="margin:0">${hdTodo().length ? `정할 고객이 ${hdTodo().length}명 남았어요 · 모두 정하면 공유할 수 있어요` : '모두 정했어요 · 연휴 일정을 공유해 주세요'}</p>${S.hdf.serr ? err28(S.hdf.serr) : ''}<button class="go" data-a="hd16share" data-v="" style="align-self:flex-start">${ic('users', 15, 2.2)} 연휴 일정 공유하기</button>`}</section></div>`;
+}
+
+/* ---------- 10종16차: ② 본사 품질 점검 소명 ---------- */
+const QCKD16 = { filter: ['필터 교체', 'boxx'], time: ['방문 시간', 'clock'], clean: ['세척 · 살균', 'care'], guide: ['사용 안내', 'talk'] };
+const QCEV16 = [['photo', '작업 전 · 후 사진'], ['cert', '작업 확인서 서명'], ['ret', '교체 필터 반납 기록'], ['gps', '방문 시작 · 끝 시각 기록'], ['msg', '고객에게 보낸 완료 문자']];
+const qcEvN = k => (QCEV16.find(e => e[0] === k) || ['', ''])[1];
+const QCST16 = [['소명 필요', ' s1'], ['검토 중', ''], ['인정 · 감점 취소', ' s2'], ['감점 확정', ' s1'], ['받아들임', '']];
+const QCM16 = { m: '10월', calls: 12, same: 9 }; // 10종16차: 이번 달 점검 통화(예시)
+const QC0 = () => ({ it: [
+  { id: 'q1', c: 'c3', k: 'filter', vd: '10월 14일 방문', ans: '필터는 안 바꾼 것 같아요.', mine: '헤파 필터 교체 · 반납 봉투 R-1014에 담아 반납', has: ['photo', 'cert', 'ret'], dd: 3, st: 0, ev: [], why: '', log: [['10월 29일', '본사 점검 결과 · 소명 요청']] },
+  { id: 'q2', c: 'c8', k: 'time', vd: '10월 20일 방문', ans: '10분 만에 끝나서 대충 한 것 같아요.', mine: '09:40 도착 · 10:22 끝 · 42분 기록', has: ['gps', 'cert', 'msg'], dd: 5, st: 0, ev: [], why: '', log: [['10월 29일', '본사 점검 결과 · 소명 요청']] },
+  { id: 'q3', c: 'c4', k: 'clean', vd: '10월 9일 방문', ans: '살균은 안 한 것 같아요.', mine: '코크 살균 · 물통 세척 사진 2장', has: ['photo', 'cert'], dd: 0, st: 2, ev: ['photo', 'cert'], why: '고객이 외출 중일 때 살균했어요 · 사진과 확인서로 확인돼요', log: [['10월 27일', '본사 점검 결과 · 소명 요청'], ['10월 28일', '소명 보냄 · 증빙 2개'], ['10월 29일', '인정 · 감점 취소']] },
+  { id: 'q4', c: 'c10', k: 'guide', vd: '10월 11일 방문', ans: '절전 모드 쓰는 법은 못 들었어요.', mine: '안내 기록 없음', has: ['msg'], dd: 0, st: 4, ev: [], why: '', log: [['10월 27일', '본사 점검 결과 · 소명 요청'], ['10월 27일', '받아들임 · 다음 방문 때 안내']] }], n: 10 });
+const QCNEW16 = { id: '', c: 'c1', k: 'guide', vd: '10월 27일 방문', ans: '정수기 살균 주기를 안내받지 못했어요.', mine: '완료 문자에 살균 주기 안내 포함', has: ['msg', 'cert'], dd: 7, st: 0, ev: [], why: '' }; // 10종16차: 데모로 새로 오는 점검 결과
+S.qc16 = ld22(QCK16, QC0()); if (!arr28(S.qc16.it)) S.qc16 = QC0();
+S.qc16.it = arr28(S.qc16.it).filter(x => CUS[x.c] && QCKD16[x.k] && typeof x.ans === 'string' && typeof x.dd === 'number' && [0, 1, 2, 3, 4].includes(x.st)); S.qc16.it.forEach(x => { if (!Array.isArray(x.log)) x.log = []; x.has = Array.isArray(x.has) ? x.has.filter(qcEvN) : []; x.ev = Array.isArray(x.ev) ? x.ev.filter(k => x.has.includes(k)) : []; if (typeof x.why !== 'string') x.why = ''; }); if (typeof S.qc16.n !== 'number') S.qc16.n = 10; // 10종16차: 깨진 값 거르기
+S.qcf = { f: 'todo', sel: null, ev: [], cf: false, err: '' }; // 10종16차: 고른 결과 · 고른 증빙 · 받아들이기 확인(저장 안 함)
+const qcTodo = () => S.qc16.it.filter(x => x.st <= 1).sort((a, b) => a.st - b.st || a.dd - b.dd);
+const qcOfC = c => S.qc16.it.find(x => x.c === c && x.st <= 1) || null;
+const qcPen = () => S.qc16.it.filter(x => x.st === 3 || x.st === 4).length;
+const qcChip = x => x.st === 0 ? [x.dd <= 0 ? '오늘 마감' : `소명 D-${x.dd}`, ' s1'] : QCST16[x.st];
+function qcDet(x) {
+  const F = S.qcf, ch = qcChip(x), K = QCKD16[x.k];
+  return `<section class="box cn-sec ld25-det" aria-labelledby="qc16-dh"><div class="ph22-hh"><h3 class="sec" id="qc16-dh" tabindex="-1">${esc(CN(x.c))} 고객 · ${K[0]}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <div class="t16-vs"><div class="h22-sent"><b>${ic('phone', 16)} 고객 답 (본사 점검 전화)</b><span class="meta">“${esc(x.ans)}”</span></div><div class="h22-sent"><b>${ic('note', 16)} 내 기록 · ${esc(x.vd)}</b><span class="meta">${esc(x.mine)}</span></div></div>
+    ${x.st === 0 ? `<div class="cn-vlab" id="qc-ev">붙일 증빙 (있는 기록만 보여요)</div><div class="tags" role="group" aria-labelledby="qc-ev">${x.has.map(k => `<button class="tag${F.ev.includes(k) ? ' on' : ''}" aria-pressed="${F.ev.includes(k)}" data-a="qc16ev" data-v="${k}">${qcEvN(k)}</button>`).join('')}</div>
+    <label class="cn-vlab" for="qc16w">설명 (열 글자 이상)</label><textarea class="fld" id="qc16w" rows="3" maxlength="200" placeholder="예) 고객이 외출 중일 때 교체했어요 · 반납 봉투에 교체한 필터가 있어요">${draft('qc16w')}</textarea>
+    ${err28(F.err)}
+    ${F.cf ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span><b>소명하지 않고 받아들일까요?</b> 품질 점수가 2점 내려가요 · 다음 방문 때 고객에게 다시 안내해 주세요</span></p>
+    <div class="btns2"><button class="tag" data-a="qc16accx" data-v="">아니에요</button><button class="go danger" data-a="qc16acc2" data-v="${x.id}">받아들이기</button></div>` : `<div class="btns2"><button class="go" data-a="qc16send" data-v="${x.id}">${ic('send', 15, 2.2)} 소명 보내기</button><button class="tag" data-a="qc16acc" data-v="${x.id}">받아들이기</button></div>`}`
+    : `<dl class="ct24-dl">${x.ev.length ? `<dt>증빙</dt><dd>${x.ev.map(qcEvN).join(' · ')}</dd>` : ''}${x.why ? `<dt>설명</dt><dd>${esc(x.why)}</dd>` : ''}${x.q ? '<dt>소명</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    <div class="h22-sent" role="status"><b>${ic(x.st === 2 ? 'check' : x.st === 3 ? 'alert' : x.st === 1 ? 'clock' : 'note', 16, 2.2)} ${QCST16[x.st][0]}</b><span class="meta">${x.st === 1 ? '본사 품질팀이 증빙을 보고 있어요 · 보통 하루 걸려요' : x.st === 2 ? '불일치가 풀려 감점이 없어요' : x.st === 3 ? '증빙이 모자라 감점이 확정됐어요 · 품질 점수 -2' : '감점을 받아들였어요 · 품질 점수 -2'}</span></div>`}
+    <div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button></div>
+    ${logHtml28(x)}<button class="tag" data-a="qc16sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function qcView() {
+  const F = S.qcf, A = S.qc16.it, sel = A.find(x => x.id === F.sel), L = F.f === 'todo' ? qcTodo() : A.filter(x => x.st >= 2);
+  const row = x => { const ch = qcChip(x), K = QCKD16[x.k]; return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="qc16sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(K[1], 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${K[0]}</b><span class="meta">${esc(x.vd)} · “${esc(x.ans)}”</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('품질 점검 소명') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="qc16-h" tabindex="-1">본사 품질 점검 소명</h3>${aiCtx('aiqc16', '', 'AI 소명 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${QCM16.same}/${QCM16.calls}</b><span class="meta">${QCM16.m} 점검 일치</span></span><span><b class="num">${A.filter(x => x.st === 0).length}</b><span class="meta">소명 필요</span></span><span><b class="num">${100 - qcPen() * 2}</b><span class="meta">품질 점수</span></span></div>
+  ${MOCK27('점검 결과 · 점수는 예시예요 · 본사가 고객에게 건 품질 점검 전화에서 내 기록과 다른 답이 나오면 일주일 안에 증빙을 붙여 소명할 수 있어요')}
+  ${tabs2('점검 결과 걸러 보기', [['todo', '소명할 것'], ['done', '끝난 것']], F.f, 'qc16f')}
+  ${sel ? qcDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="qc-lh"><h3 class="side-h" id="qc-lh" tabindex="-1">${F.f === 'todo' ? '소명할 것' : '끝난 것'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'todo' ? '소명할 점검 결과가 없어요' : '끝난 점검 결과가 없어요'}</b><span class="meta">${F.f === 'todo' ? '본사 점검에서 내 기록과 다른 답이 나오면 여기로 와요' : '소명 결과가 나오면 여기에 남아요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종16차: ③ 고객 정보 바뀜 접수 ---------- */
+const CIF16 = [['ph', '연락처', 'phone'], ['unit', '동 · 호수 · 주소', 'home'], ['time', '방문 희망 시간', 'clock'], ['guard', '보호자 연락처', 'users']];
+const ciF = k => CIF16.find(x => x[0] === k) || CIF16[0];
+const CIHW16 = [['visit', '방문 중 들음'], ['call', '통화로 들음'], ['bounce', '문자 반송']];
+const CITM16 = [['am', '평일 오전'], ['pm', '평일 오후'], ['eve', '평일 저녁 6시 이후'], ['sat', '토요일']];
+const CIST16 = [['새 정보 확인 필요', ' s1'], ['반영 요청함', ''], ['반영됨', ' s2']];
+const ciOld = (c, f) => f === 'ph' ? CUS[c].ph : f === 'unit' ? CUS[c].ad : f === 'time' ? ((CUS[c].memo || '').split(' · ').find(t => /선호|이후|가능/.test(t) && /오전|오후|시/.test(t)) || '정해진 시간 없음') : '없음';
+const ciMask = p => { const d = String(p).replace(/\D/g, ''); return `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-****`; }; // 10종16차: 업무폰엔 뒤 4자리를 가려서 남김
+const PH16 = /^01[016789]-?\d{3,4}-?\d{4}$/;
+const CI0 = () => ({ it: [
+  { id: 'i1', c: 'c11', f: 'ph', old: '010-6650-****', nw: '', how: 'bounce', st: 0, log: [['10월 29일', '안부 문자 반송 · 번호가 바뀌었을 수 있어요']] },
+  { id: 'i2', c: 'c9', f: 'time', old: '오전 방문 선호', nw: '평일 오후', how: 'call', st: 1, log: [['10월 28일', '통화로 들음 · 아이 하원 시간이 바뀜'], ['10월 28일', '본사 반영 요청']] },
+  { id: 'i3', c: 'c3', f: 'guard', old: '없음', nw: '010-9921-****', how: 'visit', st: 2, log: [['10월 27일', '방문 중 들음 · 남편 연락처 추가'], ['10월 27일', '본사 반영 요청'], ['10월 28일', '반영됨']] }], n: 10, bc: [] });
+S.ci16 = ld22(CIK16, CI0()); if (!arr28(S.ci16.it)) S.ci16 = CI0();
+S.ci16.it = arr28(S.ci16.it).filter(x => CUS[x.c] && CIF16.some(f => f[0] === x.f) && typeof x.nw === 'string' && [0, 1, 2, 9].includes(x.st)); S.ci16.it.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (typeof x.old !== 'string') x.old = ciOld(x.c, x.f); if (!CIHW16.some(h => h[0] === x.how)) x.how = 'call'; }); if (typeof S.ci16.n !== 'number') S.ci16.n = 10; if (!Array.isArray(S.ci16.bc)) S.ci16.bc = []; // 10종16차: 깨진 값 거르기
+S.cif = { f: 'open', sel: null, nw: false, c: null, fd: null, how: null, tm: null, me: false, err: '' }; // 10종16차: 고른 건 · 새 접수 입력(저장 안 함)
+const ciOpen = () => S.ci16.it.filter(x => x.st === 0 || x.st === 1);
+const ciOfC = c => S.ci16.it.find(x => x.c === c && x.st !== 9) || null;
+const ciChip = x => x.st === 9 ? ['취소', ''] : CIST16[x.st];
+const ciVal = (f, F) => f === 'time' ? (CITM16.find(t => t[0] === F.tm) || ['', ''])[1] : (S.drafts.ci16n || '').trim();
+function ciForm() {
+  const F = S.cif, isPh = F.fd === 'ph' || F.fd === 'guard';
+  return `<section class="box cn-sec ld25-det" aria-labelledby="ci16-fh"><div class="ph22-hh"><h3 class="sec" id="ci16-fh" tabindex="-1">바뀐 고객 정보 남기기</h3></div>
+    ${radios28('어느 고객인가요', 'ci-c', pmCands().map(c => [c, `${esc(CN(c))} 고객`]), F.c, 'ci16c')}
+    ${radios28('무엇이 바뀌었나요', 'ci-f', CIF16.map(([k, t]) => [k, t]), F.fd, 'ci16f2')}
+    ${F.c && F.fd ? `<p class="meta" style="margin:0">지금 정보 · ${esc(ciOld(F.c, F.fd))}</p>` : ''}
+    ${radios28('어떻게 들었나요', 'ci-h', CIHW16.filter(h => h[0] !== 'bounce'), F.how, 'ci16h')}
+    ${F.fd === 'time' ? radios28('새 방문 희망 시간', 'ci-tm', CITM16, F.tm, 'ci16tm') : `<label class="cn-vlab" for="ci16n">${F.fd ? `새 ${ciF(F.fd)[1]}` : '새 정보'} (필수)</label><input class="fld" id="ci16n" autocomplete="off" maxlength="60" ${isPh ? 'inputmode="tel" ' : ''}data-enter="ci16add" value="${draft('ci16n')}" placeholder="${isPh ? '예) 010-1234-5678' : '예) 마포구 공덕동 254, 1203호'}">`}
+    ${isPh ? `<div class="tags"><button class="tag${F.me ? ' on' : ''}" aria-pressed="${F.me}" data-a="ci16me" data-v="">${ic('check', 15, 2.4)} 고객 본인에게 직접 들었어요</button></div>` : ''}
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="ci16cxf" data-v="">취소</button><button class="go" data-a="ci16add" data-v="">${ic('send', 15, 2.2)} 본사에 반영 요청</button></div></section>`;
+}
+function ciDet(x) {
+  const F = S.cif, ch = ciChip(x), K = ciF(x.f);
+  return `<section class="box cn-sec ld25-det" aria-labelledby="ci16-dh"><div class="ph22-hh"><h3 class="sec" id="ci16-dh" tabindex="-1">${esc(CN(x.c))} 고객 · ${K[1]}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>전</dt><dd>${esc(x.old)}</dd><dt>새 정보</dt><dd>${x.nw ? esc(x.nw) : '아직 몰라요'}</dd><dt>어떻게</dt><dd>${(CIHW16.find(h => h[0] === x.how) || ['', ''])[1]}</dd>${x.q ? '<dt>요청</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.st === 0 ? `<p class="nx-req">${ic('alert', 14)} <span><b>문자가 반송됐어요</b> 번호가 바뀌었을 수 있어요 · 전화로 확인하거나 다음 방문 때 여쭤봐 주세요</span></p>
+    <label class="cn-vlab" for="ci16n2">새 연락처 (확인한 번호)</label><input class="fld" id="ci16n2" autocomplete="off" maxlength="13" inputmode="tel" data-enter="ci16fix" value="${draft('ci16n2')}" placeholder="예) 010-1234-5678">
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="call" data-v="${x.c}">${ic('phone', 15)} 전화 걸기</button><button class="go" data-a="ci16fix" data-v="${x.id}">${ic('send', 15, 2.2)} 새 번호로 반영 요청</button></div>`
+    : x.st === 1 ? `<div class="h22-sent" role="status"><b>${ic('clock', 16)} 본사가 확인하고 있어요</b><span class="meta">보통 하루 안에 반영돼요 · 반영되면 알림이 와요${x.q ? ' · 연결되면 보내요' : ''}</span></div><button class="tag" data-a="ci16cx" data-v="${x.id}" style="align-self:flex-start">${ic('x', 15)} 요청 취소</button>`
+    : x.st === 2 ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} 반영됐어요</b><span class="meta">고객 정보 · 방문 알림에 새 정보가 쓰여요</span></div>` : `<div class="h22-sent" role="status"><b>${ic('x', 16)} 취소한 요청이에요</b><span class="meta">다시 바뀌면 새로 남겨 주세요</span></div>`}
+    <div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button></div>
+    ${logHtml28(x)}<button class="tag" data-a="ci16sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function ciView() {
+  const F = S.cif, A = S.ci16.it, sel = A.find(x => x.id === F.sel), L = F.f === 'open' ? ciOpen() : A.filter(x => x.st === 2 || x.st === 9);
+  const row = x => { const ch = ciChip(x), K = ciF(x.f); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="ci16sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(K[2], 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${K[1]}</b><span class="meta">${x.nw ? esc(x.nw) : '새 정보 확인 필요'}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('고객 정보 바뀜') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="ci16-h" tabindex="-1">고객 정보 바뀜 접수</h3>${aiCtx('aici16', '', 'AI 정보 바뀜 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${A.filter(x => x.st === 0).length}</b><span class="meta">확인 필요</span></span><span><b class="num">${A.filter(x => x.st === 1).length}</b><span class="meta">반영 요청함</span></span><span><b class="num">${A.filter(x => x.st === 2).length}</b><span class="meta">반영됨</span></span></div>
+  ${MOCK27('고객 · 번호는 예시예요 · 고객이 “번호 바뀌었어요” · “이사했어요”라고 하면 그 자리에서 남겨 본사에 반영해요 · 업무폰엔 연락처 뒤 4자리를 가려서 남겨요')}
+  ${F.nw ? ciForm() : `<button class="go" data-a="ci16new" data-v="" style="align-self:flex-start">${ic('plus', 15, 2.2)} 바뀐 정보 남기기</button>`}
+  ${tabs2('접수 걸러 보기', [['open', '처리 중'], ['done', '반영 · 취소']], F.f, 'ci16fl')}
+  ${sel ? ciDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="ci-lh"><h3 class="side-h" id="ci-lh" tabindex="-1">${F.f === 'open' ? '처리 중' : '반영 · 취소'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'open' ? '처리 중인 접수가 없어요' : '반영된 접수가 없어요'}</b><span class="meta">${F.f === 'open' ? '고객 정보가 바뀌었다고 들으면 ‘바뀐 정보 남기기’로 남겨 주세요' : '본사에 반영되면 여기에 남아요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종16차: 방문 화면 · 고객 카드에 넣는 바로가기 ---------- */
+const visT16 = v => { const x = ciOfC(v.c); return `<div class="tags vis27">${x && x.st <= 1 ? `<button class="tag" data-a="ci16sel" data-v="${x.id}">${ic('pen', 15)} 고객 정보 · ${CIST16[x.st][0]}</button>` : `<button class="tag" data-a="ci16new" data-v="${v.c}">${ic('pen', 15)} 고객 정보 바뀜 남기기</button>`}</div>`; };
+const cusT16 = c => { const h = hdOfC(c), q = qcOfC(c), x = ciOfC(c); return `${h ? `<button class="tag" data-a="hd16sel" data-v="${h.id}">${ic('calp', 16)} 연휴 방문 · ${hdChip(h)[0]}</button>` : ''}${q ? `<button class="tag" data-a="qc16sel" data-v="${q.id}">${ic('target', 16)} 품질 점검 · ${qcChip(q)[0]}</button>` : ''}${x ? `<button class="tag" data-a="ci16sel" data-v="${x.id}">${ic('pen', 16)} 정보 바뀜 · ${ciChip(x)[0]}</button>` : ''}`; };
+
+/* ---------- 10종16차: 위젯 · 메뉴 · 팔레트 · AI 연결 ---------- */
+WIDGETS.push(['hol', '연휴 방문 정리', 'calp', 's'], ['qc', '품질 점검 소명', 'target', 's'], ['cinfo', '고객 정보 바뀜', 'pen', 's']); WID.push('hol', 'qc', 'cinfo'); // 10종16차: 새 위젯 3개(기존 저장 홈에는 끝에 붙음)
+Object.assign(WBODY, {
+  hol: () => { const t = hdTodo().sort((a, b) => b.st - a.st); return t.length ? t.slice(0, 2).map(x => { const ch = hdChip(x); return wli('hd16sel', x.id, 'calp', `${esc(CN(x.c))} 고객 · ${esc(x.d0)}`, x.ans ? hdAn(x.ans) : esc(x.task), `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty(S.hd16.shared ? '연휴 일정을 공유했어요' : '연휴 방문을 모두 정했어요', 'go', 'hol', '연휴 일정 보기'); },
+  qc: () => { const t = qcTodo(); return t.length ? t.slice(0, 2).map(x => { const ch = qcChip(x); return wli('qc16sel', x.id, QCKD16[x.k][1], `${esc(CN(x.c))} 고객 · ${QCKD16[x.k][0]}`, `“${esc(x.ans)}”`, `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty('소명할 점검 결과가 없어요', 'go', 'qc', '점검 결과 보기'); },
+  cinfo: () => { const t = ciOpen().sort((a, b) => a.st - b.st); return t.length ? t.slice(0, 2).map(x => { const ch = ciChip(x); return wli('ci16sel', x.id, ciF(x.f)[2], `${esc(CN(x.c))} 고객 · ${ciF(x.f)[1]}`, x.nw ? esc(x.nw) : '새 정보 확인 필요', `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty('처리 중인 정보 바뀜이 없어요', 'ci16new', '', '바뀐 정보 남기기'); } });
+Object.assign(WMORE, { hol: ['go', 'hol', '연휴 방문 전체'], qc: ['go', 'qc', '점검 결과 전체'], cinfo: ['go', 'cinfo', '정보 바뀜 전체'] });
+{ const ins = (k, it) => { const i = MENU.findIndex(x => x[1] === k || x[4] === k); MENU.splice(i < 0 ? MENU.length : i + 1, 0, it); }; // 10종16차: 같은 묶음 옆에 넣음
+  ins('wx', ['일정', '명절 · 연휴 방문 미리 정리', 'calp', 'go', 'hol', '연휴 · 명절 · 설 · 추석 · 연말연시 · 휴무 · 앞당기기 · 연휴 뒤로 미루기 · 확인 문자 · 남은 자리 · 일정 공유']);
+  ins('voc', ['고객', '본사 품질 점검 소명', 'target', 'go', 'qc', '품질 점검 · 본사 점검 전화 · 해피콜 결과 · 모니터링 · 불일치 · 소명 · 증빙 · 감점 · 품질 점수']);
+  ins('priv', ['고객', '고객 정보 바뀜 접수', 'pen', 'go', 'cinfo', '고객 정보 변경 · 번호 바뀜 · 연락처 · 주소 · 동 호수 · 방문 희망 시간 · 보호자 연락처 · 문자 반송 · 본사 반영']); }
+Object.assign(RTQL, { hd16all: '연휴 확인 문자', hd16ask: '연휴 확인 문자', hd16ok: '연휴 일정 알림', hd16share: '연휴 일정 공유', qc16send: '품질 점검 소명', ci16add: '고객 정보 반영 요청', ci16fix: '고객 정보 반영 요청' }); // 10종16차: 오프라인 대기열 이름
+Object.assign(AKC, { hol: 'cus', qc: 'imp', cinfo: 'cus' }); RTEV.hol = ['연휴 방문 · 고객 답장', 'calp', 'cus', '']; RTEV.qc = ['품질 점검 결과', 'target', 'imp', '']; RTEV.cinfo = ['고객 정보 바뀜', 'pen', 'cus', '']; // 10종16차: 알림 센터 분류 · 데모 이벤트
+function aiHdA(s) { const t = hdTodo();
+  return { text: `${aiPick(['연휴 방문을 정리했어요.', `${HDP16.n} 연휴에 걸린 방문이에요.`], s)}\n` + (t.length ? t.map(x => `· ${CN(x.c)} 고객 ${x.d0} — ${x.ans ? hdAn(x.ans) : HDST16[x.st][0]}`).join('\n') : '· 정할 고객이 없어요 · 팀장에게 공유만 하면 돼요.') + `\n· 남은 자리가 많은 날 · ${[...HDE16, ...HDA16].sort((a, b) => hdLeft(b) - hdLeft(a))[0]}\n· 답장이 없는 고객은 연휴 1주 전까지 전화로 물어보세요.`,
+    src: [{ t: '연휴 방문 정리', a: 'go', v: 'hol' }], chips: ['품질 점검 소명 어떻게 해?', '고객 번호 바뀌었대'] }; }
+function aiQcA(s) { const t = qcTodo();
+  return { text: `${aiPick(['본사 품질 점검 결과예요.', '소명할 점검 결과를 골랐어요.'], s)}\n` + (t.length ? t.map(x => `· ${CN(x.c)} 고객 ${QCKD16[x.k][0]} — ${qcChip(x)[0]} · 있는 증빙 ${x.has.map(qcEvN).join(' · ')}`).join('\n') : '· 소명할 결과가 없어요.') + '\n· 증빙은 두 가지 이상 붙이면 인정될 때가 많아요 · 사진과 확인서가 가장 강해요.\n· 내 실수가 맞으면 받아들이고 다음 방문 때 다시 안내하는 게 나아요.',
+    src: [{ t: '품질 점검 소명', a: 'go', v: 'qc' }], chips: ['연휴 방문 어떻게 정리해?', '고객 번호 바뀌었대'] }; }
+function aiCiA(s) { const t = ciOpen();
+  return { text: `${aiPick(['고객 정보 바뀜 접수예요.', '바뀐 고객 정보를 정리했어요.'], s)}\n` + (t.length ? t.map(x => `· ${CN(x.c)} 고객 ${ciF(x.f)[1]} — ${CIST16[x.st][0]}`).join('\n') : '· 처리 중인 접수가 없어요.') + '\n· 연락처는 고객 본인에게 직접 들은 것만 반영할 수 있어요.\n· 문자가 반송되면 번호가 바뀌었을 수 있으니 다음 방문 전에 확인해 주세요.',
+    src: [{ t: '고객 정보 바뀜', a: 'go', v: 'cinfo' }], chips: ['연휴 방문 어떻게 정리해?', '품질 점검 소명 어떻게 해?'] }; }
+{ const _aiT16 = aiAnswer; aiAnswer = function (m) { const q = m.q || '', s = m.seed || 0;
+    if (!S.aiOff && /연휴|명절|연말연시/.test(q)) return aiHdA(s);
+    if (!S.aiOff && /품질 점검|소명|본사 점검/.test(q)) return aiQcA(s);
+    if (!S.aiOff && /번호 바뀌|정보 바뀜|연락처 바뀌|주소 바뀌|문자 반송/.test(q)) return aiCiA(s);
+    return _aiT16(m); }; }
+
+/* ---------- 10종16차: 알림 — 연휴 고객 답장 · 팀장 확인 · 품질 점검 결과 · 새 점검 결과 · 고객 정보 반영 · 문자 반송 ---------- */
+const hdRep16 = id => { const x = S.hd16.it.find(y => y.id === id && y.st === 1 && !y.q) || S.hd16.it.find(y => y.st === 1 && !y.q); if (!x) return null; const r = HDRP16[x.c] || ['after', '연휴 끝나고 와 주세요.'];
+  x.st = 2; x.ans = r[0]; x.rep = r[1]; log28(x, `고객 답장 · ${hdAn(r[0])}`); const ch = S.chats.find(c => c.who === x.c) || (S.chats.unshift({ who: x.c, unread: 0, msgs: [] }), S.chats[0]); ch.msgs.push({ me: false, t: r[1], time: nowT() }); ch.unread = (ch.unread || 0) + 1;
+  return refAl5(al24('hol', '연휴 방문 · 고객 답장', `${CN(x.c)} 고객 · ${hdAn(r[0])} · “${r[1]}”`), x.id); };
+const hdLead16 = () => { const h = S.hd16.shared; if (!h || h.ok || h.q) return null; h.ok = true; return refAl5(al24('hol', '연휴 일정 · 팀장 확인', `김민서 팀장 · ${HDP16.n} 연휴 일정 확인했어요 · 수고했어요`), ''); };
+const qcRes16 = id => { const x = S.qc16.it.find(y => y.id === id && y.st === 1 && !y.q) || S.qc16.it.find(y => y.st === 1 && !y.q); if (!x) return null; x.st = x.ev.length >= 2 ? 2 : 3; log28(x, x.st === 2 ? '인정 · 감점 취소' : '감점 확정 · 증빙 부족');
+  return refAl5(al24('qc', '품질 점검 결과', `${CN(x.c)} 고객 ${QCKD16[x.k][0]} · ${QCST16[x.st][0]}`), x.id); };
+const qcNew16 = () => { if (S.qc16.it.some(x => x.c === QCNEW16.c && x.st <= 1) || S.qc16.nw) return null; S.qc16.nw = true; const x = Object.assign(JSON.parse(JSON.stringify(QCNEW16)), { id: 'q' + (++S.qc16.n), log: [] }); log28(x, '본사 점검 결과 · 소명 요청'); S.qc16.it.unshift(x);
+  return refAl5(al24('qc', '새 품질 점검 결과', `${CN(x.c)} 고객 · “${x.ans}” · 일주일 안에 소명할 수 있어요`), x.id); };
+const ciDone16 = id => { const x = S.ci16.it.find(y => y.id === id && y.st === 1 && !y.q) || S.ci16.it.find(y => y.st === 1 && !y.q); if (!x) return null; x.st = 2; log28(x, '반영됨');
+  return refAl5(al24('cinfo', '고객 정보 반영됨', `${CN(x.c)} 고객 ${ciF(x.f)[1]} · ${x.nw}`), x.id); };
+const ciBounce16 = () => { const c = ['c4', 'c8'].find(k => !S.ci16.bc.includes(k) && !S.ci16.it.some(x => x.c === k && x.f === 'ph' && x.st <= 1)); if (!c) return null; S.ci16.bc.push(c);
+  const x = { id: 'i' + (++S.ci16.n), c, f: 'ph', old: CUS[c].ph, nw: '', how: 'bounce', st: 0, log: [] }; log28(x, '문자 반송 · 번호가 바뀌었을 수 있어요'); S.ci16.it.unshift(x);
+  return refAl5(al24('cinfo', '문자 반송', `${CN(c)} 고객에게 보낸 문자가 반송됐어요 · 번호를 확인해 주세요`), x.id); };
+{ const _emT16 = rtEmit; rtEmit = function (type) {
+    if (type === 'hol') return hdRep16() || hdLead16() || _emT16('team');
+    if (type === 'qc') return qcRes16() || qcNew16() || _emT16('team');
+    if (type === 'cinfo') return ciDone16() || ciBounce16() || _emT16('team');
+    return _emT16(type); }; }
+
+/* ---------- 10종16차: 저장 — 기능마다 따로(saveState와 같은 때 저장, 초기화 시 함께 지움) ---------- */
+const svT16 = () => { if (noSave) return; lsS(HDK16, JSON.stringify(S.hd16)); lsS(QCK16, JSON.stringify(S.qc16)); lsS(CIK16, JSON.stringify(S.ci16)); };
+{ const _ssT16 = saveState; saveState = function () { _ssT16(); svT16(); }; }
+
+/* ---------- 10종16차: 동작 ---------- */
+const hdReset = () => Object.assign(S.hdf, { tel: false, ans: null, nd: null, err: '', serr: '' });
+const qcReset = () => { Object.assign(S.qcf, { ev: [], cf: false, err: '' }); delete S.drafts.qc16w; };
+const ciReset = () => { Object.assign(S.cif, { nw: false, c: null, fd: null, how: null, tm: null, me: false, err: '' }); delete S.drafts.ci16n; delete S.drafts.ci16n2; };
+Object.assign(ACT, {
+  // 10종16차: ① 명절 · 연휴 방문 미리 정리
+  hd16f: v => { if (v === 'todo' || v === 'done') { S.hdf.f = v; S.hdf.sel = null; hdReset(); } },
+  hd16sel: v => { go2('hol'); const x = S.hd16.it.find(y => y.id === v); hdReset(); S.hdf.sel = x ? v : null; if (x) S.hdf.f = x.st === 3 ? 'done' : 'todo'; focus22(x ? '#hd16-dh' : '#hd-lh'); },
+  hd16w: v => { if (v === 'off' || v === 'on') { S.hd16.set.work = v; S.hdf.err = ''; saveState(); toast(v === 'on' ? '12월 31일(목)만 근무해요' : '연휴엔 쉬어요'); } },
+  hd16all: () => { const t = S.hd16.it.filter(x => x.st === 0); if (!t.length) return; const pv = t.map(x => JSON.stringify(x)), ms = t.map(x => { const ch = pushMsg(x.c, hdAskT(x)); return [ch, ch.msgs[ch.msgs.length - 1]]; });
+    t.forEach(x => { x.st = 1; x.q = !!S.offline; log28(x, `확인 문자 보냄${S.offline ? ' · 연결되면 보냄' : ''}`); }); offQ(); if (!S.offline) later24(() => hdRep16(t[0].id), 3000); saveState();
+    undoToast(`${t.length}명에게 확인 문자를 보냈어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { t.forEach((x, i) => rest27(x, pv[i])); ms.forEach(([ch, m]) => { ch.msgs = ch.msgs.filter(y => y !== m); }); }); focus22('#hd-lh'); },
+  hd16ask: v => { const x = S.hd16.it.find(y => y.id === v); if (!x || x.st !== 0) return; const pv = JSON.stringify(x), ch = pushMsg(x.c, hdAskT(x)), m = ch.msgs[ch.msgs.length - 1];
+    x.st = 1; x.q = !!S.offline; offQ(); log28(x, `확인 문자 보냄${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => hdRep16(x.id), 3000); saveState();
+    undoToast(`${CN(x.c)} 고객에게 확인 문자를 보냈어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); ch.msgs = ch.msgs.filter(y => y !== m); }); focus22('#hd16-dh'); },
+  hd16tel: v => { const x = S.hd16.it.find(y => y.id === v); if (!x || x.st > 2) return; Object.assign(S.hdf, { tel: true, ans: x.ans || null, nd: null, err: '' }); focus22('#hd-an'); },
+  hd16telx: () => { S.hdf.tel = false; S.hdf.err = ''; focus22('#hd16-dh'); },
+  hd16ans: v => { if (HDAN16.some(a => a[0] === v)) { S.hdf.ans = v; S.hdf.err = ''; } },
+  hd16tel2: v => { const x = S.hd16.it.find(y => y.id === v), F = S.hdf; if (!x || x.st > 2) return; if (!F.ans) return errT9(F, '고객이 뭐라고 했는지 골라 주세요', '#hd-an');
+    const pv = JSON.stringify(x); x.st = 2; x.ans = F.ans; x.q = false; log28(x, `전화로 물어봄 · ${hdAn(F.ans)}`); hdReset(); saveState(); undoToast('전화 답을 남겼어요 · 날짜를 정해 주세요', () => rest27(x, pv)); focus22('#hd16-dh'); },
+  hd16nd: v => { if ([...HDE16, ...HDA16].includes(v)) { S.hdf.nd = v; S.hdf.err = ''; } },
+  hd16ok: v => { const x = S.hd16.it.find(y => y.id === v), F = S.hdf; if (!x || x.st !== 2) return; let nd = F.nd;
+    if (x.ans === 'keep') { if (S.hd16.set.work !== 'on' || x.d0 !== '12월 31일(목)') return errT9(F, S.hd16.set.work !== 'on' ? '연휴엔 쉬기로 했어요 · 고객에게 다시 물어 앞당기거나 미뤄 주세요' : `${x.d0}엔 근무하지 않아요 · 앞당기거나 미뤄 주세요`, '[data-a="hd16tel"]'); nd = x.d0; }
+    else { if (!nd) return errT9(F, '날짜를 골라 주세요', '#hd-nd'); if (hdLeft(nd) <= 0) return errT9(F, `${nd}엔 방문이 꽉 찼어요 (${HDMAX16}건) · 다른 날을 골라 주세요`, '#hd-nd'); }
+    const pv = JSON.stringify(x); x.nd = nd; x.st = 3; x.q = !!S.offline; offQ(); const ch = pushMsg(x.c, hdOkT(x)), m = ch.msgs[ch.msgs.length - 1]; log28(x, `${nd}${__jo(nd, '(으)로')} 정하고 알림${S.offline ? ' · 연결되면 보냄' : ''}`); if (S.hd16.shared) S.hd16.shared = null; hdReset(); saveState();
+    undoToast(`${nd}${__jo(nd, '(으)로')} 정하고 알렸어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); ch.msgs = ch.msgs.filter(y => y !== m); }); focus22('#hd16-dh'); },
+  hd16re: v => { const x = S.hd16.it.find(y => y.id === v); if (!x || x.st !== 3) return; const pv = JSON.stringify(x), sh = S.hd16.shared; x.st = 2; x.nd = null; log28(x, '다시 정하기'); S.hd16.shared = null; hdReset(); saveState(); undoToast('다시 정할 수 있어요', () => { rest27(x, pv); S.hd16.shared = sh; }); S.hdf.f = 'todo'; focus22('#hd16-dh'); },
+  hd16share: () => { const n = hdTodo().length; if (n) { S.hdf.serr = `아직 정하지 않은 고객이 ${n}명 있어요 · 모두 정한 뒤 공유해 주세요`; announce(S.hdf.serr); return focus22('#hd-sh'); }
+    S.hd16.shared = { at: ldDay(), q: !!S.offline, ok: false }; offQ(); if (!S.offline) later24(hdLead16, 3000); S.hdf.serr = ''; saveState(); undoToast(`연휴 일정을 공유했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { S.hd16.shared = null; }); focus22('#hd-sh'); },
+  aihd16: (v, b) => aiAsk('연휴 방문 어떻게 정리해?', {}, b),
+  // 10종16차: ② 본사 품질 점검 소명
+  qc16f: v => { if (v === 'todo' || v === 'done') { S.qcf.f = v; S.qcf.sel = null; qcReset(); } },
+  qc16sel: v => { go2('qc'); const x = S.qc16.it.find(y => y.id === v); qcReset(); S.qcf.sel = x ? v : null; if (x) S.qcf.f = x.st <= 1 ? 'todo' : 'done'; focus22(x ? '#qc16-dh' : '#qc-lh'); },
+  qc16ev: v => { const x = S.qc16.it.find(y => y.id === S.qcf.sel), F = S.qcf; if (!x || !x.has.includes(v)) return; F.ev = F.ev.includes(v) ? F.ev.filter(k => k !== v) : [...F.ev, v]; F.err = ''; },
+  qc16send: v => { const x = S.qc16.it.find(y => y.id === v), F = S.qcf, w = (S.drafts.qc16w || '').trim(); if (!x || x.st !== 0) return; F.cf = false;
+    if (!F.ev.length) return errT9(F, '붙일 증빙을 하나 이상 골라 주세요', '#qc-ev'); if (w.length < 10) return errT9(F, '설명을 열 글자 이상 적어 주세요', '#qc16w');
+    const pv = JSON.stringify(x); x.st = 1; x.ev = F.ev.slice(); x.why = w; x.q = !!S.offline; offQ(); log28(x, `소명 보냄 · 증빙 ${x.ev.length}개${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => qcRes16(x.id), 3500); qcReset(); saveState();
+    undoToast(`소명을 보냈어요${S.offline ? ' · 연결되면 보내요' : ' · 결과가 나오면 알려요'}`, () => rest27(x, pv)); focus22('#qc16-dh'); },
+  qc16acc: v => { const x = S.qc16.it.find(y => y.id === v); if (!x || x.st !== 0) return; S.qcf.cf = true; S.qcf.err = ''; focus22('[data-a="qc16acc2"]'); },
+  qc16accx: () => { S.qcf.cf = false; focus22('[data-a="qc16acc"]'); },
+  qc16acc2: v => { const x = S.qc16.it.find(y => y.id === v); if (!x || x.st !== 0) return; const pv = JSON.stringify(x); x.st = 4; log28(x, '받아들임 · 다음 방문 때 다시 안내'); qcReset(); saveState(); undoToast('감점을 받아들였어요', () => rest27(x, pv)); focus22('#qc16-dh'); },
+  aiqc16: (v, b) => aiAsk('품질 점검 소명 어떻게 해?', {}, b),
+  // 10종16차: ③ 고객 정보 바뀜 접수
+  ci16fl: v => { if (v === 'open' || v === 'done') { S.cif.f = v; S.cif.sel = null; S.cif.err = ''; } },
+  ci16sel: v => { go2('cinfo'); const x = S.ci16.it.find(y => y.id === v); S.cif.sel = x ? v : null; S.cif.err = ''; delete S.drafts.ci16n2; if (x) S.cif.f = x.st <= 1 ? 'open' : 'done'; focus22(x ? '#ci16-dh' : '#ci-lh'); },
+  ci16new: v => { go2('cinfo'); ciReset(); Object.assign(S.cif, { nw: true, sel: null, c: CUS[v] ? v : null }); focus22('#ci16-fh'); },
+  ci16cxf: () => { ciReset(); focus22('#ci16-h'); },
+  ci16c: v => { if (CUS[v]) { S.cif.c = v; S.cif.err = ''; } },
+  ci16f2: v => { if (CIF16.some(f => f[0] === v)) { S.cif.fd = v; S.cif.err = ''; } },
+  ci16h: v => { if (v === 'visit' || v === 'call') { S.cif.how = v; S.cif.err = ''; } },
+  ci16tm: v => { if (CITM16.some(t => t[0] === v)) { S.cif.tm = v; S.cif.err = ''; } },
+  ci16me: () => { S.cif.me = !S.cif.me; S.cif.err = ''; },
+  ci16add: () => { const F = S.cif; if (!F.c) return errT9(F, '어느 고객인지 골라 주세요', '#ci-c'); if (!F.fd) return errT9(F, '무엇이 바뀌었는지 골라 주세요', '#ci-f'); if (!F.how) return errT9(F, '어떻게 들었는지 골라 주세요', '#ci-h');
+    let nw = ciVal(F.fd, F); const isPh = F.fd === 'ph' || F.fd === 'guard';
+    if (F.fd === 'time') { if (!nw) return errT9(F, '새 방문 희망 시간을 골라 주세요', '#ci-tm'); }
+    else if (isPh) { if (!PH16.test(nw)) return errT9(F, '번호는 010-1234-5678처럼 적어 주세요', '#ci16n'); nw = ciMask(nw); if (nw === ciOld(F.c, F.fd)) return errT9(F, '지금 번호와 같아요 · 바뀐 번호를 적어 주세요', '#ci16n'); if (!F.me) return errT9(F, '연락처는 고객 본인에게 직접 들은 것만 반영할 수 있어요', '[data-a="ci16me"]'); }
+    else if (nw.length < 4) return errT9(F, '새 주소를 네 글자 이상 적어 주세요', '#ci16n');
+    if (S.ci16.it.some(x => x.c === F.c && x.f === F.fd && x.st <= 1)) return errT9(F, `이 고객 ${ciF(F.fd)[1]}${__jo(ciF(F.fd)[1], '은(는)')} 이미 처리 중이에요`, '#ci-f');
+    const x = { id: 'i' + (++S.ci16.n), c: F.c, f: F.fd, old: ciOld(F.c, F.fd), nw, how: F.how, st: 1, q: !!S.offline, log: [] }; log28(x, `${(CIHW16.find(h => h[0] === x.how) || ['', ''])[1]} · 본사 반영 요청${S.offline ? ' · 연결되면 보냄' : ''}`);
+    S.ci16.it.unshift(x); offQ(); if (!S.offline) later24(() => ciDone16(x.id), 3500); ciReset(); Object.assign(F, { f: 'open', sel: x.id }); saveState();
+    undoToast(`${CN(x.c)} 고객 ${ciF(x.f)[1]} 반영을 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { S.ci16.it = S.ci16.it.filter(y => y !== x); if (F.sel === x.id) F.sel = null; }); focus22('#ci16-dh'); },
+  ci16fix: v => { const x = S.ci16.it.find(y => y.id === v), F = S.cif, n = (S.drafts.ci16n2 || '').trim(); if (!x || x.st !== 0) return; if (!PH16.test(n)) return errT9(F, '번호는 010-1234-5678처럼 적어 주세요', '#ci16n2');
+    const pv = JSON.stringify(x); x.nw = ciMask(n); x.st = 1; x.q = !!S.offline; offQ(); log28(x, `전화로 새 번호 확인 · 본사 반영 요청${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => ciDone16(x.id), 3500); delete S.drafts.ci16n2; F.err = ''; saveState();
+    undoToast(`새 번호 반영을 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => rest27(x, pv)); focus22('#ci16-dh'); },
+  ci16cx: v => { const x = S.ci16.it.find(y => y.id === v); if (!x || x.st !== 1) return; const pv = JSON.stringify(x); x.st = 9; log28(x, '요청 취소'); saveState(); undoToast('반영 요청을 취소했어요', () => rest27(x, pv)); focus22('#ci16-dh'); },
+  aici16: (v, b) => aiAsk('고객 번호 바뀌었대', {}, b)
+});
+// 10종16차: 오프라인 중 보낸 것들은 연결되면 실제로 보내고 응답이 옴(21차 rtFlush 뒤)
+{ const _flT16 = rtFlush; rtFlush = function () { const r = _flT16.apply(this, arguments); setTimeout(() => {
+    S.hd16.it.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 1) later24(() => hdRep16(x.id), 2600); });
+    if (S.hd16.shared && S.hd16.shared.q) { S.hd16.shared.q = false; later24(hdLead16, 2600); }
+    S.qc16.it.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 1) later24(() => qcRes16(x.id), 2600); });
+    S.ci16.it.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 1) later24(() => ciDone16(x.id), 2600); });
+    saveState(); if (typeof rtSafe !== 'function' || rtSafe()) render(); else RT.dirty = true; }, 1300); return r; }; }
+// 10종16차: 알림 딥링크 — 그 건으로 바로
+{ const _alT16 = ACT.alarm; ACT.alarm = v => { const a = S.alarms[+v]; if (a && (a.k === 'hol' || a.k === 'qc' || a.k === 'cinfo')) { a.read = true; S.bell = false; ACT.go(a.k);
+      if (a.k === 'hol') ACT.hd16sel(a.ref || '');
+      if (a.k === 'qc') ACT.qc16sel(a.ref || '');
+      if (a.k === 'cinfo') ACT.ci16sel(a.ref || ''); return; } return _alT16(v); }; }
+// 10종16차: 다른 화면으로 가면 임시 선택 · 입력 오류는 접음(저장된 기록은 그대로)
+{ const _goT16 = ACT.go; ACT.go = v => { if (v !== 'hol') { hdReset(); S.hdf.sel = null; } if (v !== 'qc') { qcReset(); S.qcf.sel = null; } if (v !== 'cinfo') { ciReset(); S.cif.sel = null; } _goT16(v); }; }
+// 10종16차: 초기화하면 새 기능 저장도 지움
+{ const _rsT16 = ACT.reset; ACT.reset = () => { noSave = true; lsD(HDK16); lsD(QCK16); lsD(CIK16); _rsT16(); }; }
+
+/* ===================== 10종17차: 새 기능 3개 — ① 소득 · 세금 서류 챙기기(올해 월별 수수료 · 3.3% 원천징수 합계 → 소득 증명 · 원천징수 영수증 발급 요청(대출 · 어린이집 · 임대 · 신고 용도) → 발급 알림 · 내려받기 → 5월 종합소득세 준비 점검) ② 방문 맞바꾸기(동선에서 먼 내 방문을 근처 동료 방문과 바꾸자고 제안 → 동료 수락 · 거절 → 고객 안내 → 팀장 확인 → 확정) ③ 고객 칭찬 모음(만족도 평가 · 문자 · 본사 접수 · 방문 중 들은 칭찬을 모아 보기 → 감사 답장 · 고정 · 지점 칭찬 사례 추천 · 자주 듣는 말 요약)
+   10종17차: 탭 5개 IA는 그대로 — 보조 화면(SUBK) 3개(tax · swap · thx)를 더하고 ⌘K · 위젯 · 고객 카드 · MY 버튼 · 알림 딥링크 · AI로 들어옴. 저장 키는 기능마다 따로(codinote-t17-tax · codinote-t17-swap · codinote-t17-thx) */
+SUBK.push('tax', 'swap', 'thx'); Object.assign(TABN, { tax: '소득 · 세금 서류', swap: '방문 맞바꾸기', thx: '고객 칭찬 모음' }); // 10종17차
+const TXK17 = 'codinote-t17-tax', SWK17 = 'codinote-t17-swap', THK17 = 'codinote-t17-thx'; // 10종17차: 저장 키
+
+/* ---------- 10종17차: ① 소득 · 세금 서류 챙기기 ---------- */
+const TXM17 = { 1: 2310000, 2: 2050000, 3: 2480000, 4: 2390000, 5: 2620000, 6: 2550000, 7: 2700000 }; // 10종17차: 1~7월 지급(예시) · 8~9월은 수당 명세서 값
+const txAmt = m => m in TXM17 ? TXM17[m] : pySum(m);
+const TXMS17 = Array.from({ length: TD.m - 1 }, (_, i) => i + 1); // 10종17차: 지급이 끝난 달(1월 ~ 지난달)
+const man17 = n => `${Math.round(n / 10000).toLocaleString('ko-KR')}만원`; // 10종17차: 요약 칸은 만원 단위(390에서 '원'만 떨어지지 않게)
+const txTot = () => TXMS17.reduce((s, m) => s + txAmt(m), 0);
+const TXD17 = [['inc', '소득 증명(사업소득 지급 명세)', 'doc'], ['wh', '원천징수 영수증', 'receipt'], ['mon', '월별 수수료 지급 내역', 'chart']];
+const TXU17 = [['loan', '대출 · 전세 서류'], ['kid', '어린이집 · 학교 제출'], ['rent', '임대 계약'], ['tax', '종합소득세 신고'], ['etc', '기타']];
+const TXP17 = [['y25', '2025년 1~12월'], ['y26', `2026년 1~${TD.m - 1}월`], ['m3', `최근 3개월(${TD.m - 3}~${TD.m - 1}월)`]];
+const TXTO17 = [['app', '앱에서 내려받기'], ['mail', '이메일로 받기']];
+const TXC17 = [['wh', '원천징수 영수증 받기', 'receipt'], ['exp', '업무 경비 영수증 모으기(주차비 · 통행료)', 'car'], ['car', '차량 유지비 · 보험료 영수증', 'car'], ['ph', '업무폰 요금 명세', 'phone'], ['edu', '교육 · 자격 비용 영수증', 'cap'], ['how', '신고 방법 정하기', 'pen']];
+const TXST17 = [['발급 요청함', ''], ['발급됨', ' s2']];
+const txN = (l, k) => (l.find(x => x[0] === k) || ['', ''])[1];
+const EM17 = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+const TX0 = () => ({ req: [
+  { id: 'x1', doc: 'inc', use: 'kid', per: 'm3', to: 'app', st: 1, no: 'IC-26-1027', log: [['10월 26일', '발급 요청 · 어린이집 · 학교 제출'], ['10월 27일', '발급됨']] },
+  { id: 'x2', doc: 'wh', use: 'loan', per: 'y25', to: 'mail', em: 'jieun.p@example.com', st: 0, log: [['10월 29일', '발급 요청 · 대출 · 전세 서류']] }], chk: { exp: true }, how: null, n: 10 });
+S.tx17 = ld22(TXK17, TX0()); if (!arr28(S.tx17.req)) S.tx17 = TX0();
+S.tx17.req = arr28(S.tx17.req).filter(x => TXD17.some(d => d[0] === x.doc) && TXU17.some(u => u[0] === x.use) && TXP17.some(p => p[0] === x.per) && [0, 1, 9].includes(x.st)); S.tx17.req.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (x.to !== 'mail') x.to = 'app'; });
+if (!S.tx17.chk || typeof S.tx17.chk !== 'object') S.tx17.chk = {}; if (!['self', 'agent', null].includes(S.tx17.how)) S.tx17.how = null; if (typeof S.tx17.n !== 'number') S.tx17.n = 10; // 10종17차: 깨진 값 거르기
+S.txf = { f: 'open', sel: null, nw: false, doc: null, use: null, per: null, to: 'app', cf: false, err: '' }; // 10종17차: 고른 요청 · 새 요청 입력(저장 안 함)
+const txOpen = () => S.tx17.req.filter(x => x.st === 0);
+const txWhOk = () => S.tx17.req.some(x => x.doc === 'wh' && x.st === 1);
+const txDone = k => k === 'wh' ? txWhOk() : k === 'how' ? !!S.tx17.how : !!S.tx17.chk[k];
+const txChkN = () => TXC17.filter(c => txDone(c[0])).length;
+const txChip = x => x.st === 9 ? ['취소', ''] : TXST17[x.st];
+const txSum = per => { const ms = per === 'm3' ? TXMS17.slice(-3) : per === 'y26' ? TXMS17 : null; if (!ms) return { tot: 30120000, tax: 993960 }; const tot = ms.reduce((s, m) => s + txAmt(m), 0); return { tot, tax: ms.reduce((s, m) => s + pyTax(txAmt(m)), 0) }; }; // 10종17차: 2025년 값은 예시
+function txForm() {
+  const F = S.txf;
+  return `<section class="box cn-sec ld25-det" aria-labelledby="tx17-fh"><div class="ph22-hh"><h3 class="sec" id="tx17-fh" tabindex="-1">서류 발급 요청</h3></div>
+    ${radios28('어떤 서류인가요', 'tx-d', TXD17.map(([k, t]) => [k, t]), F.doc, 'tx17d')}
+    ${radios28('어디에 쓰나요', 'tx-u', TXU17, F.use, 'tx17u')}
+    ${radios28('기간', 'tx-p', TXP17, F.per, 'tx17p')}
+    ${radios28('받는 방법', 'tx-to', TXTO17, F.to, 'tx17to')}
+    ${F.to === 'mail' ? `<label class="cn-vlab" for="tx17em">받을 이메일 (필수)</label><input class="fld" id="tx17em" type="email" autocomplete="email" maxlength="60" data-enter="tx17add" value="${draft('tx17em')}" placeholder="예) name@example.com">` : ''}
+    ${F.doc && F.per ? `<p class="meta" style="margin:0">담기는 금액 · 지급 ${won(txSum(F.per).tot)} · 원천징수 ${won(txSum(F.per).tax)}</p>` : ''}
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="tx17cxf" data-v="">취소</button><button class="go" data-a="tx17add" data-v="">${ic('send', 15, 2.2)} 발급 요청</button></div></section>`;
+}
+function txDet(x) {
+  const F = S.txf, ch = txChip(x), s = txSum(x.per);
+  return `<section class="box cn-sec ld25-det" aria-labelledby="tx17-dh"><div class="ph22-hh"><h3 class="sec" id="tx17-dh" tabindex="-1">${txN(TXD17, x.doc)}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>용도</dt><dd>${txN(TXU17, x.use)}</dd><dt>기간</dt><dd>${txN(TXP17, x.per)}</dd><dt>받는 방법</dt><dd>${x.to === 'mail' ? `이메일 · ${esc(x.em || '')}` : '앱에서 내려받기'}</dd><dt>지급 합계</dt><dd class="num">${won(s.tot)}</dd><dt>원천징수</dt><dd class="num">${won(s.tax)}</dd>${x.q ? '<dt>요청</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.st === 0 ? `<div class="h22-sent" role="status"><b>${ic('clock', 16)} 지점 정산 담당이 만들고 있어요</b><span class="meta">보통 하루 안에 발급돼요 · 발급되면 알림이 와요${x.q ? ' · 연결되면 보내요' : ''}</span></div>
+    ${F.cf ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span><b>발급 요청을 취소할까요?</b> 필요하면 다시 요청할 수 있어요</span></p><div class="btns2"><button class="tag" data-a="tx17cxx" data-v="">아니에요</button><button class="go danger" data-a="tx17cx2" data-v="${x.id}">요청 취소</button></div>` : `<button class="tag" data-a="tx17cx" data-v="${x.id}" style="align-self:flex-start">${ic('x', 15)} 요청 취소</button>`}`
+    : x.st === 1 ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} 발급됐어요 · 발급 번호 <span class="num">${esc(x.no || '')}</span></b><span class="meta">${x.to === 'mail' ? '이메일로 보냈어요 · 앱에서도 내려받을 수 있어요' : '내려받아 제출할 곳에 내 주세요'} · 주민등록번호 뒷자리는 가려져 있어요</span></div>
+    <div class="btns2"><button class="go" data-a="tx17dl" data-v="${x.id}">${ic('down', 15, 2.2)} 내려받기</button></div>`
+    : `<div class="h22-sent" role="status"><b>${ic('x', 16)} 취소한 요청이에요</b><span class="meta">필요하면 새로 요청해 주세요</span></div>`}
+    ${logHtml28(x)}<button class="tag" data-a="tx17sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function txView() {
+  const F = S.txf, A = S.tx17.req, sel = A.find(x => x.id === F.sel), L = F.f === 'open' ? txOpen() : A.filter(x => x.st !== 0), tot = txTot(), mx = Math.max(...TXMS17.map(txAmt));
+  const row = x => { const ch = txChip(x); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="tx17sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(txN(TXD17.map(d => [d[0], d[2]]), x.doc), 16)}</span><span class="lrt"><b>${txN(TXD17, x.doc)}</b><span class="meta">${txN(TXU17, x.use)} · ${txN(TXP17, x.per)}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  const mrow = m => `<div class="lrow py24-row"><span class="lrt"><b class="num">${m}월</b><span class="lv25-bar" role="img" aria-label="${m}월 지급 ${won(txAmt(m))}"><i style="width:${Math.round(txAmt(m) / mx * 100)}%"></i></span></span><span class="py24-amt"><b class="num">${won(txAmt(m))}</b><span class="meta num">원천징수 ${won(pyTax(txAmt(m)))}</span></span></div>`;
+  return subHead('소득 · 세금 서류') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="tx17-h" tabindex="-1">소득 · 세금 서류</h3>${aiCtx('aitx17', '', 'AI 세금 서류 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num t17-nw">${man17(tot)}</b><span class="meta">올해 지급(1~${TD.m - 1}월)</span></span><span><b class="num t17-nw">${man17(TXMS17.reduce((s, m) => s + pyTax(txAmt(m)), 0))}</b><span class="meta">원천징수 3.3%</span></span><span><b class="num">${txChkN()}/${TXC17.length}</b><span class="meta">신고 준비</span></span></div>
+  ${MOCK27(`금액은 예시예요 · 관리사 수수료는 사업소득이라 매달 3.3%가 떼어지고, 다음 해 5월에 종합소득세를 직접 신고해요 · ${TD.m}월 수수료는 ${pyPayDay(TD.m)}에 지급돼요`)}
+  ${F.nw ? txForm() : `<button class="go" data-a="tx17new" data-v="" style="align-self:flex-start">${ic('plus', 15, 2.2)} 서류 발급 요청</button>`}
+  ${tabs2('서류 요청 걸러 보기', [['open', '발급 기다림'], ['done', '받은 서류 · 취소']], F.f, 'tx17fl')}
+  ${sel ? txDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="tx-lh"><h3 class="side-h" id="tx-lh" tabindex="-1">${F.f === 'open' ? '발급 기다림' : '받은 서류 · 취소'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'open' ? '기다리는 서류가 없어요' : '받은 서류가 없어요'}</b><span class="meta">${F.f === 'open' ? '대출 · 어린이집 · 임대 서류가 필요하면 ‘서류 발급 요청’을 눌러 주세요' : '발급된 서류가 여기에 남아요'}</span></div>`}</section>
+  <section class="box cn-sec" aria-labelledby="tx-ch"><h3 class="side-h" id="tx-ch" tabindex="-1">5월 종합소득세 준비 <span class="num">${txChkN()}/${TXC17.length}</span></h3>
+    <div class="mlist">${TXC17.map(([k, t, i]) => { const d = txDone(k), auto = k === 'wh' || k === 'how';
+      return `<div class="lrow"><span class="sic" aria-hidden="true">${ic(d ? 'check' : i, 16)}</span><span class="lrt"><b>${t}</b><span class="meta">${k === 'wh' ? (d ? '발급받은 영수증이 있어요' : '원천징수 영수증을 요청하면 저절로 채워져요') : k === 'how' ? (S.tx17.how ? txN([['self', '직접 신고'], ['agent', '세무 대리 맡기기']], S.tx17.how) : '아래에서 골라 주세요') : k === 'exp' ? '운행 일지 · 경비 정산에 모아 둔 영수증을 써요' : k === 'edu' ? '교육 · 자격에 있는 수강료 영수증을 써요' : d ? '챙겼어요' : '아직이에요'}</span></span>${auto ? `<span class="st${d ? ' s2' : ''}">${d ? '됨' : k === 'wh' && S.tx17.req.some(x => x.doc === 'wh' && x.st === 0) ? '요청함' : '아직'}</span>` : `<button class="tag${d ? ' on' : ''}" aria-pressed="${d}" data-a="tx17chk" data-v="${k}" aria-label="${t} ${d ? '챙김 · 누르면 풀기' : '챙겼어요로 표시'}">${d ? '챙김' : '챙겼어요'}</button>`}</div>`; }).join('')}</div>
+    ${radios28('신고 방법', 'tx-how', [['self', '직접 신고'], ['agent', '세무 대리 맡기기']], S.tx17.how, 'tx17how')}
+    <div class="btns2"><button class="tag" data-a="go" data-v="drive">${ic('car', 15)} 경비 영수증 보기</button><button class="tag" data-a="go" data-v="pay">${ic('receipt', 15)} 수당 명세서</button></div></section>
+  <section class="box cn-sec" aria-labelledby="tx-mh"><h3 class="side-h" id="tx-mh">올해 월별 지급</h3><div class="mlist">${TXMS17.slice().reverse().map(mrow).join('')}</div></section></div>`;
+}
+
+/* ---------- 10종17차: ② 방문 맞바꾸기 ---------- */
+const SWST17 = [['제안 전', ' s1'], ['동료 답 기다림', ''], ['고객 안내 차례', ' s1'], ['팀장 확인 기다림', ''], ['확정', ' s2'], [], [], [], ['동료 거절', ''], ['취소', '']];
+const SW0 = () => ({ it: [
+  { id: 's1', c: 'c6', d: '11월 3일(화) 14:00', task: '정수기 정기 관리', why: '그날 동선은 공덕 · 도화 쪽 · 상암동만 7.2km 떨어져 있어요', st: 0, op: [
+    { id: 'a', peer: '문가람', pa: '도화동', pd: '11월 3일(화) 14:00', pt: '비데 정기 관리', km: 9.1 },
+    { id: 'b', peer: '김도형', pa: '아현동', pd: '11월 3일(화) 11:00', pt: '공기청정기 관리', km: 6.4, clash: '윤가은 고객(공덕동) 11:00 방문과 겹쳐요' }], pick: null, log: [['10월 30일', '동선 점검 · 바꿀 만한 방문']] },
+  { id: 's2', c: 'c12', d: '11월 5일(목) 16:00', task: '안마의자 점검', why: '그날 마지막 방문인데 용강동만 강 건너 쪽이에요', st: 0, op: [
+    { id: 'a', peer: '정해란', pa: '신수동', pd: '11월 5일(목) 16:30', pt: '정수기 필터 교체', km: 4.3 }], pick: null, log: [['10월 30일', '동선 점검 · 바꿀 만한 방문']] },
+  { id: 's3', c: 'c11', d: '11월 4일(수) 10:00', task: '비데 정기 관리', why: '오전 동선과 반대 방향이에요', st: 1, op: [{ id: 'a', peer: '김도형', pa: '염리동', pd: '11월 4일(수) 10:00', pt: '정수기 정기 관리', km: 3.8 }], pick: 'a', log: [['10월 29일', '김도형 관리사에게 교환 요청']] },
+  { id: 's4', c: 'c4', d: '10월 27일(화) 15:00', task: '정수기 정기 관리', why: '', st: 4, op: [{ id: 'a', peer: '문가람', pa: '서교동', pd: '10월 27일(화) 15:00', pt: '비데 정기 관리', km: 5.2 }], pick: 'a', log: [['10월 23일', '문가람 관리사에게 교환 요청'], ['10월 23일', '동료 수락'], ['10월 24일', '고객 안내 · 팀장 확인 요청'], ['10월 24일', '김민서 팀장 확인 · 확정']] }], n: 10 });
+S.sw17 = ld22(SWK17, SW0()); if (!arr28(S.sw17.it)) S.sw17 = SW0();
+S.sw17.it = arr28(S.sw17.it).filter(x => CUS[x.c] && Array.isArray(x.op) && x.op.length && [0, 1, 2, 3, 4, 8, 9].includes(x.st)); S.sw17.it.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (x.pick && !x.op.some(o => o.id === x.pick)) x.pick = null; if (x.st >= 1 && x.st <= 4 && !x.pick) x.st = 0; }); if (typeof S.sw17.n !== 'number') S.sw17.n = 10; // 10종17차: 깨진 값 거르기
+S.swf = { f: 'open', sel: null, op: null, cf: false, err: '' }; // 10종17차: 고른 건 · 고른 동료 방문(저장 안 함)
+const swOpen = () => S.sw17.it.filter(x => x.st <= 3 || x.st === 8);
+const swOp = x => x.op.find(o => o.id === x.pick) || null;
+const swOfC = c => S.sw17.it.find(x => x.c === c && (x.st <= 3 || x.st === 8)) || null;
+const swKm = () => S.sw17.it.filter(x => x.st === 4).reduce((s, x) => s + ((swOp(x) || {}).km || 0), 0);
+const swChip = x => SWST17[x.st] || ['', ''];
+const swAskT = (x, o) => `${o.peer} 관리사님, ${ME}예요. ${x.d} ${CN(x.c)} 고객(${CUS[x.c].ar}) ${x.task}${__jo(x.task, '와(과)')} ${o.pd} ${o.pa} ${o.pt}${__jo(o.pt, '을(를)')} 서로 바꿔 가면 둘 다 동선이 줄어요(약 ${o.km}km). 괜찮으시면 수락 눌러 주세요.`;
+const swCusT = (x, o) => `${CN(x.c)} 고객님, 관리사 ${ME}입니다. ${x.d} ${x.task}${__jo(x.task, '은(는)')} 같은 지점 ${o.peer} 관리사가 대신 방문드려요. 관리 내용과 시간은 그대로이고, 다음 방문부터는 다시 제가 찾아뵐게요.`;
+function swDet(x) {
+  const F = S.swf, ch = swChip(x), o = swOp(x);
+  return `<section class="box cn-sec ld25-det" aria-labelledby="sw17-dh"><div class="ph22-hh"><h3 class="sec" id="sw17-dh" tabindex="-1">${esc(CN(x.c))} 고객 · ${esc(x.task)}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>내 방문</dt><dd>${esc(x.d)} · ${esc(CUS[x.c].ar)}</dd>${x.why ? `<dt>왜</dt><dd>${esc(x.why)}</dd>` : ''}${o && x.st >= 1 ? `<dt>바꿀 방문</dt><dd>${esc(o.peer)} 관리사 · ${esc(o.pd)} · ${esc(o.pa)} ${esc(o.pt)}</dd><dt>줄어드는 거리</dt><dd class="num">약 ${o.km}km</dd>` : ''}${x.q ? '<dt>요청</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.st === 0 || x.st === 8 ? `${x.st === 8 ? `<p class="nx-req">${ic('alert', 14)} <span><b>${esc((o || {}).peer || '')} 관리사가 어렵대요</b> 다른 동료 방문을 고르거나 원래대로 가 주세요</span></p>` : ''}
+    <div class="cn-vlab" id="sw-op">바꿀 동료 방문 고르기</div><div class="mlist" role="radiogroup" aria-labelledby="sw-op">${x.op.map(p => `<button class="lrow ph22-row${F.op === p.id ? ' on' : ''}" role="radio" aria-checked="${F.op === p.id}" data-a="sw17op" data-v="${p.id}"><span class="sic" aria-hidden="true">${ic('swap', 16)}</span><span class="lrt"><b>${esc(p.peer)} 관리사 · ${esc(p.pa)} ${esc(p.pt)}</b><span class="meta">${esc(p.pd)}${p.clash ? ' · 시간 겹침 확인 필요' : ''}</span></span><span class="st s2">-${p.km}km</span></button>`).join('')}</div>
+    ${F.op ? `<div class="cn-vlab">보낼 요청 미리 보기</div><p class="vc28-q">${esc(swAskT(x, x.op.find(p => p.id === F.op)))}</p>` : ''}
+    ${err28(F.err)}
+    <div class="btns2">${x.st === 8 ? `<button class="tag" data-a="sw17keep" data-v="${x.id}">원래대로 가기</button>` : ''}<button class="go" data-a="sw17ask" data-v="${x.id}">${ic('send', 15, 2.2)} 교환 요청 보내기</button></div>`
+    : x.st === 1 ? `<div class="h22-sent" role="status"><b>${ic('clock', 16)} ${esc(o.peer)} 관리사 답을 기다려요</b><span class="meta">수락하면 고객 안내 차례가 돼요${x.q ? ' · 연결되면 보내요' : ''}</span></div>`
+    : x.st === 2 ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} ${esc(o.peer)} 관리사가 수락했어요</b><span class="meta">고객에게 알리고 팀장 확인을 받으면 확정돼요</span></div>
+    <div class="cn-vlab">고객 안내 문자 미리 보기</div><p class="vc28-q">${esc(swCusT(x, o))}</p>
+    <div class="btns2"><button class="go" data-a="sw17cus" data-v="${x.id}">${ic('send', 15, 2.2)} 고객에게 알리고 팀장 확인 받기</button></div>`
+    : x.st === 3 ? `<div class="h22-sent" role="status"><b>${ic('clock', 16)} 김민서 팀장 확인을 기다려요</b><span class="meta">고객에게는 안내했어요${x.q ? ' · 연결되면 보내요' : ''}</span></div>`
+    : x.st === 4 ? `<div class="h22-sent" role="status"><b>${ic('calok', 16)} 맞바꾸기 확정</b><span class="meta">${esc(o.pd)}엔 ${esc(o.pa)} ${esc(o.pt)}${__jo(o.pt, '을(를)')} 내가 가요 · 수당은 실제로 간 사람에게 붙어요</span></div>`
+    : `<div class="h22-sent" role="status"><b>${ic('x', 16)} 취소한 맞바꾸기예요</b><span class="meta">원래대로 내가 방문해요</span></div>`}
+    ${x.st >= 1 && x.st <= 3 ? (F.cf ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span><b>맞바꾸기를 취소할까요?</b> ${x.st >= 2 ? '동료와 고객에게 취소 안내가 가요' : '동료에게 보낸 요청이 거둬져요'}</span></p><div class="btns2"><button class="tag" data-a="sw17cxx" data-v="">아니에요</button><button class="go danger" data-a="sw17cx2" data-v="${x.id}">맞바꾸기 취소</button></div>` : `<button class="tag" data-a="sw17cx" data-v="${x.id}" style="align-self:flex-start">${ic('x', 15)} 맞바꾸기 취소</button>`) : ''}
+    <div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button><button class="tag" data-a="go" data-v="route">${ic('map', 15)} 동선 보기</button></div>
+    ${logHtml28(x)}<button class="tag" data-a="sw17sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function swView() {
+  const F = S.swf, A = S.sw17.it, sel = A.find(x => x.id === F.sel), L = F.f === 'open' ? swOpen() : A.filter(x => x.st === 4 || x.st === 9);
+  const row = x => { const ch = swChip(x), o = swOp(x); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="sw17sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic('swap', 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${esc(x.d)}</b><span class="meta">${o && x.st >= 1 ? `${esc(o.peer)} 관리사 ${esc(o.pa)} 방문과` : `바꿀 후보 ${x.op.length}건`} · ${esc(x.task)}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('방문 맞바꾸기') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="sw17-h" tabindex="-1">동료와 방문 맞바꾸기</h3>${aiCtx('aisw17', '', 'AI 맞바꾸기 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${A.filter(x => x.st === 0 || x.st === 8).length}</b><span class="meta">바꿀 만한 방문</span></span><span><b class="num">${A.filter(x => x.st >= 1 && x.st <= 3).length}</b><span class="meta">진행 중</span></span><span><b class="num">${swKm().toFixed(1)}km</b><span class="meta">줄인 거리</span></span></div>
+  ${MOCK27('동료 · 거리는 예시예요 · 같은 날 비슷한 시간 방문끼리만 바꿀 수 있고, 동료 수락 → 고객 안내 → 팀장 확인을 거쳐 확정돼요 · 한 번만 바꾸고 다음 방문은 원래 담당이 가요')}
+  ${tabs2('맞바꾸기 걸러 보기', [['open', '진행 중 · 후보'], ['done', '확정 · 취소']], F.f, 'sw17fl')}
+  ${sel ? swDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="sw-lh"><h3 class="side-h" id="sw-lh" tabindex="-1">${F.f === 'open' ? '진행 중 · 후보' : '확정 · 취소'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'open' ? '바꿀 만한 방문이 없어요' : '확정된 맞바꾸기가 없어요'}</b><span class="meta">${F.f === 'open' ? '동선에서 많이 떨어진 방문이 생기면 여기에 후보로 와요' : '확정되거나 취소한 맞바꾸기가 여기에 남아요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종17차: ③ 고객 칭찬 모음 ---------- */
+const THS17 = { sat: ['만족도 평가', 'star'], msg: ['고객 문자', 'chat'], hq: ['본사 칭찬 접수', 'flag'], talk: ['방문 중 들음', 'talk'] };
+const THK = ['친절', '꼼꼼', '설명', '시간 약속', '깔끔'];
+const THR17 = [['thx', '고마움 전하기'], ['more', '더 잘하겠다는 말'], ['care', '건강 · 계절 인사']];
+const thRepT = (c, k) => `${CN(c)} 고객님, 관리사 ${ME}입니다. ` + (k === 'more' ? '좋게 봐 주셔서 힘이 나요. 불편하신 점은 언제든 편하게 말씀해 주세요. 더 꼼꼼히 챙길게요.' : k === 'care' ? '따뜻한 말씀 정말 고마워요. 날이 많이 쌀쌀해졌어요. 건강 잘 챙기시고 다음 방문 때 뵐게요.' : '따뜻한 말씀 정말 고마워요. 덕분에 오늘 하루가 든든해요. 다음 방문 때 뵐게요.');
+const TH0 = () => ({ it: [
+  { id: 't1', c: 'c3', src: 'sat', at: '10월 28일', t: '아이방 공기청정기 소리까지 신경 써 주셔서 감사해요. 설명도 쉽게 해 주셨어요.', kw: ['꼼꼼', '설명'], rep: null, pin: false, rec: null, log: [['10월 28일', '만족도 평가 5점 · 한 줄 남김']] },
+  { id: 't2', c: 'c6', src: 'hq', at: '10월 21일', t: '늘 시간 약속을 잘 지켜 주세요. 맞벌이라 큰 도움이 돼요.', kw: ['시간 약속'], rep: null, pin: false, rec: null, log: [['10월 21일', '본사 고객센터 칭찬 접수']] },
+  { id: 't3', c: 'c1', src: 'msg', at: '10월 15일', t: '고양이 놀라지 않게 조용히 해 주셔서 고마워요!', kw: ['친절'], rep: 'thx', pin: true, rec: null, log: [['10월 15일', '고객 문자'], ['10월 15일', '감사 답장 보냄']] },
+  { id: 't4', c: 'c12', src: 'sat', at: '9월 30일', t: '안마의자 구석구석 꼼꼼하게 봐 주셨어요. 정리도 깔끔해요.', kw: ['꼼꼼', '깔끔'], rep: 'care', pin: false, rec: 1, log: [['9월 30일', '만족도 평가 5점 · 한 줄 남김'], ['10월 1일', '감사 답장 보냄'], ['10월 2일', '지점 칭찬 사례로 추천'], ['10월 5일', '이달의 칭찬 사례로 뽑힘']] }], n: 10 });
+const THNEW17 = { c: 'c5', src: 'sat', t: '처음 설치라 걱정했는데 차근차근 알려 주셔서 좋았어요.', kw: ['설명', '친절'] }; // 10종17차: 데모로 새로 오는 칭찬
+S.th17 = ld22(THK17, TH0()); if (!arr28(S.th17.it)) S.th17 = TH0();
+S.th17.it = arr28(S.th17.it).filter(x => CUS[x.c] && THS17[x.src] && typeof x.t === 'string'); S.th17.it.forEach(x => { if (!Array.isArray(x.log)) x.log = []; x.kw = Array.isArray(x.kw) ? x.kw.filter(k => THK.includes(k)) : []; if (x.rep && !THR17.some(r => r[0] === x.rep)) x.rep = null; if (![null, 0, 1].includes(x.rec)) x.rec = null; x.pin = !!x.pin; }); if (typeof S.th17.n !== 'number') S.th17.n = 10; // 10종17차: 깨진 값 거르기
+S.thf = { f: 'all', sel: null, nw: false, c: null, kw: [], rp: null, err: '' }; // 10종17차: 고른 칭찬 · 새 칭찬 입력 · 답장 문구(저장 안 함)
+const thTodo = () => S.th17.it.filter(x => !x.rep && x.src !== 'talk');
+const thOfC = c => S.th17.it.filter(x => x.c === c);
+const thKw = () => THK.map(k => [k, S.th17.it.filter(x => x.kw.includes(k)).length]).filter(k => k[1]).sort((a, b) => b[1] - a[1]);
+const thChip = x => x.rec === 1 ? ['칭찬 사례', ' s2'] : x.rec === 0 ? ['추천함', ''] : x.rep ? ['답장함', ''] : x.src === 'talk' ? ['기록', ''] : ['답장 전', ' s1'];
+function thForm() {
+  const F = S.thf;
+  return `<section class="box cn-sec ld25-det" aria-labelledby="th17-fh"><div class="ph22-hh"><h3 class="sec" id="th17-fh" tabindex="-1">방문 중 들은 칭찬 남기기</h3></div>
+    ${radios28('어느 고객인가요', 'th-c', pmCands().map(c => [c, `${esc(CN(c))} 고객`]), F.c, 'th17c')}
+    <label class="cn-vlab" for="th17t">고객이 한 말 (다섯 글자 이상)</label><textarea class="fld" id="th17t" rows="2" maxlength="120" placeholder="예) 늘 꼼꼼히 봐 주셔서 믿음이 가요">${draft('th17t')}</textarea>
+    <div class="cn-vlab" id="th-kw">어떤 점이었나요 (하나 이상)</div><div class="tags" role="group" aria-labelledby="th-kw">${THK.map(k => `<button class="tag${F.kw.includes(k) ? ' on' : ''}" aria-pressed="${F.kw.includes(k)}" data-a="th17kw" data-v="${k}">${k}</button>`).join('')}</div>
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="th17cxf" data-v="">취소</button><button class="go" data-a="th17add" data-v="">${ic('check', 15, 2.4)} 칭찬 남기기</button></div></section>`;
+}
+function thDet(x) {
+  const F = S.thf, ch = thChip(x), s = THS17[x.src];
+  return `<section class="box cn-sec ld25-det" aria-labelledby="th17-dh"><div class="ph22-hh"><h3 class="sec" id="th17-dh" tabindex="-1">${esc(CN(x.c))} 고객의 칭찬</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <div class="h22-sent"><b>${ic(s[1], 16)} ${s[0]} · ${esc(x.at)}</b><span class="meta">“${esc(x.t)}”</span></div>
+    ${x.kw.length ? `<div class="tags" aria-label="칭찬받은 점">${x.kw.map(k => `<span class="st">${k}</span>`).join('')}</div>` : ''}
+    ${!x.rep && x.src !== 'talk' ? `${radios28('감사 답장 문구', 'th-rp', THR17, F.rp, 'th17rp')}
+    ${F.rp ? `<div class="cn-vlab">보낼 답장 미리 보기</div><p class="vc28-q">${esc(thRepT(x.c, F.rp))}</p>` : ''}
+    ${err28(F.err)}
+    <div class="btns2"><button class="go" data-a="th17rep" data-v="${x.id}">${ic('send', 15, 2.2)} 감사 답장 보내기</button></div>` : x.rep ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} 감사 답장을 보냈어요</b><span class="meta">${txN(THR17, x.rep)}${x.q ? ' · 연결되면 보내요' : ''}</span></div>` : ''}
+    ${x.rec === null ? `<button class="tag" data-a="th17rec" data-v="${x.id}" style="align-self:flex-start">${ic('flag', 15)} 지점 칭찬 사례로 추천</button>` : `<div class="h22-sent" role="status"><b>${ic(x.rec === 1 ? 'star' : 'clock', 16)} ${x.rec === 1 ? '이달의 칭찬 사례로 뽑혔어요' : '김민서 팀장에게 추천했어요'}</b><span class="meta">${x.rec === 1 ? '월간 실적 회의 때 지점에 소개돼요' : `팀장이 보고 뽑으면 알림이 와요${x.rq ? ' · 연결되면 보내요' : ''}`}</span></div>`}
+    <div class="btns2"><button class="tag${x.pin ? ' on' : ''}" aria-pressed="${x.pin}" data-a="th17pin" data-v="${x.id}">${ic('bookmark', 15)} ${x.pin ? '고정함' : '맨 위에 고정'}</button><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button></div>
+    ${logHtml28(x)}<button class="tag" data-a="th17sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function thView() {
+  const F = S.thf, A = S.th17.it, sel = A.find(x => x.id === F.sel), kw = thKw();
+  const L = (F.f === 'todo' ? thTodo() : F.f === 'pin' ? A.filter(x => x.pin) : A.slice()).sort((a, b) => (b.pin - a.pin));
+  const row = x => { const ch = thChip(x), s = THS17[x.src]; return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="th17sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(x.pin ? 'bookmark' : s[1], 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${s[0]}</b><span class="meta">${esc(x.at)} · “${esc(x.t)}”</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('고객 칭찬 모음') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="th17-h" tabindex="-1">고객 칭찬 모음</h3>${aiCtx('aith17', '', 'AI 칭찬 요약')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${A.length}</b><span class="meta">받은 칭찬</span></span><span><b class="num">${A.filter(x => x.at.startsWith(TD.m + '월')).length}</b><span class="meta">${TD.m}월</span></span><span><b class="num">${thTodo().length}</b><span class="meta">답장 전</span></span></div>
+  ${MOCK27('칭찬은 예시예요 · 만족도 평가 한 줄 · 고객 문자 · 본사 칭찬 접수가 저절로 모이고, 방문 중 들은 말도 남길 수 있어요 · 연말 평가 때 그대로 낼 수 있어요')}
+  <section class="box cn-sec" aria-labelledby="th-kh"><h3 class="side-h" id="th-kh">자주 듣는 말</h3>${kw.length ? `<div class="tags">${kw.map(([k, n]) => `<span class="st s2">${k} <span class="num">${n}</span></span>`).join('')}</div><p class="meta" style="margin:0">고객이 가장 많이 말한 건 ‘${kw[0][0]}’이에요</p>` : '<p class="meta" style="margin:0">칭찬이 쌓이면 자주 듣는 말을 보여 드려요</p>'}</section>
+  ${F.nw ? thForm() : `<button class="go" data-a="th17new" data-v="" style="align-self:flex-start">${ic('plus', 15, 2.2)} 들은 칭찬 남기기</button>`}
+  ${tabs2('칭찬 걸러 보기', [['all', '전체'], ['todo', '답장 전'], ['pin', '고정']], F.f, 'th17fl')}
+  ${sel ? thDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="th-lh"><h3 class="side-h" id="th-lh" tabindex="-1">${F.f === 'todo' ? '답장 전' : F.f === 'pin' ? '고정한 칭찬' : '받은 칭찬'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'todo' ? '답장할 칭찬이 없어요' : F.f === 'pin' ? '고정한 칭찬이 없어요' : '아직 받은 칭찬이 없어요'}</b><span class="meta">${F.f === 'pin' ? '힘이 되는 칭찬을 맨 위에 고정해 두세요' : '고객이 칭찬을 남기면 여기로 모여요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종17차: 고객 카드에 넣는 바로가기 ---------- */
+const cusT17 = c => { const w = swOfC(c), t = thOfC(c); return `${w ? `<button class="tag" data-a="sw17sel" data-v="${w.id}">${ic('swap', 16)} 맞바꾸기 · ${swChip(w)[0]}</button>` : ''}${t.length ? `<button class="tag" data-a="th17sel" data-v="${t[0].id}">${ic('heart', 16)} 받은 칭찬 ${t.length}개</button>` : ''}`; };
+
+/* ---------- 10종17차: 위젯 · 메뉴 · 팔레트 · AI 연결 ---------- */
+WIDGETS.push(['tax', '소득 · 세금 서류', 'receipt', 's'], ['swap', '방문 맞바꾸기', 'swap', 's'], ['thx', '고객 칭찬 모음', 'heart', 's']); WID.push('tax', 'swap', 'thx'); // 10종17차: 새 위젯 3개(기존 저장 홈에는 끝에 붙음)
+Object.assign(WBODY, {
+  tax: () => { const t = txOpen(); return (t.length ? t.slice(0, 1).map(x => wli('tx17sel', x.id, 'receipt', txN(TXD17, x.doc), `${txN(TXU17, x.use)} · ${txN(TXP17, x.per)}`, `<span class="st">발급 기다림</span>`)).join('') : '') + wli('go', 'tax', 'check', `5월 신고 준비 ${txChkN()}/${TXC17.length}`, `올해 지급 ${won(txTot())}`, ''); },
+  swap: () => { const t = swOpen().sort((a, b) => b.st - a.st); return t.length ? t.slice(0, 2).map(x => { const ch = swChip(x); return wli('sw17sel', x.id, 'swap', `${esc(CN(x.c))} 고객 · ${esc(x.d)}`, esc(x.task), `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty('바꿀 만한 방문이 없어요', 'go', 'swap', '맞바꾸기 보기'); },
+  thx: () => { const t = thTodo(); return t.length ? t.slice(0, 2).map(x => wli('th17sel', x.id, THS17[x.src][1], `${esc(CN(x.c))} 고객 · ${THS17[x.src][0]}`, `“${esc(x.t)}”`, '<span class="st s1">답장 전</span>')).join('') : wempty(`받은 칭찬 ${S.th17.it.length}개 · 모두 답장했어요`, 'go', 'thx', '칭찬 모음 보기'); } });
+Object.assign(WMORE, { tax: ['go', 'tax', '세금 서류 전체'], swap: ['go', 'swap', '맞바꾸기 전체'], thx: ['go', 'thx', '칭찬 전체'] });
+{ const ins = (k, it) => { const i = MENU.findIndex(x => x[1] === k || x[4] === k); MENU.splice(i < 0 ? MENU.length : i + 1, 0, it); }; // 10종17차: 같은 묶음 옆에 넣음
+  ins('drive', ['업무 마감', '소득 · 세금 서류 챙기기', 'receipt', 'go', 'tax', '세금 · 종합소득세 · 5월 신고 · 원천징수 영수증 · 3.3% · 소득 증명 · 사업소득 · 대출 서류 · 어린이집 서류 · 연간 수수료']);
+  ins('hol', ['일정', '동료와 방문 맞바꾸기', 'swap', 'go', 'swap', '방문 교환 · 맞바꾸기 · 동선 · 먼 방문 · 동료 · 대신 방문 · 거리 줄이기 · 팀장 확인']);
+  ins('qc', ['고객', '고객 칭찬 모음', 'heart', 'go', 'thx', '칭찬 · 감사 · 고객 후기 · 만족도 한 줄 · 감사 답장 · 칭찬 사례 · 연말 평가']); }
+Object.assign(RTQL, { tx17add: '서류 발급 요청', sw17ask: '맞바꾸기 요청', sw17cus: '맞바꾸기 고객 안내', th17rep: '칭찬 감사 답장', th17rec: '칭찬 사례 추천' }); // 10종17차: 오프라인 대기열 이름
+Object.assign(AKC, { tax: 'work', swap: 'work', thx: 'cus' }); RTEV.tax = ['소득 서류 발급', 'receipt', 'work', '']; RTEV.swap = ['방문 맞바꾸기 · 동료 답', 'swap', 'work', '']; RTEV.thx = ['고객 칭찬', 'heart', 'cus', '']; // 10종17차: 알림 센터 분류 · 데모 이벤트
+function aiTxA(s) { const t = txOpen();
+  return { text: `${aiPick(['소득 · 세금 서류를 정리했어요.', '올해 수수료와 세금 서류예요.'], s)}\n· 올해 지급 ${won(txTot())} · 원천징수 ${won(TXMS17.reduce((a, m) => a + pyTax(txAmt(m)), 0))}\n` + (t.length ? t.map(x => `· ${txN(TXD17, x.doc)} — 발급 기다림 (${txN(TXU17, x.use)})`).join('\n') : '· 기다리는 서류가 없어요.') + `\n· 5월 신고 준비 ${txChkN()}/${TXC17.length} · 경비 영수증은 운행 일지에 모아 두면 신고 때 그대로 써요.\n· 대출 · 어린이집엔 보통 ‘소득 증명(최근 3개월)’을 내요.`,
+    src: [{ t: '소득 · 세금 서류', a: 'go', v: 'tax' }], chips: ['방문 맞바꾸기 어떻게 해?', '받은 칭찬 요약해 줘'] }; }
+function aiSwA(s) { const t = swOpen();
+  return { text: `${aiPick(['바꿀 만한 방문을 골랐어요.', '방문 맞바꾸기 현황이에요.'], s)}\n` + (t.length ? t.map(x => `· ${CN(x.c)} 고객 ${x.d} — ${swChip(x)[0]}${x.st === 0 ? ` · 가장 많이 줄면 ${Math.max(...x.op.map(o => o.km))}km` : ''}`).join('\n') : '· 진행 중인 맞바꾸기가 없어요.') + '\n· 같은 날 비슷한 시간 방문끼리 바꾸고, 내 다른 방문과 겹치지 않는지 먼저 봐 주세요.\n· 고객에게는 한 번만 대신 간다고 꼭 알려 주세요.',
+    src: [{ t: '방문 맞바꾸기', a: 'go', v: 'swap' }], chips: ['세금 서류 뭐 챙겨?', '받은 칭찬 요약해 줘'] }; }
+function aiThA(s) { const k = thKw(), t = thTodo();
+  return { text: `${aiPick(['받은 칭찬을 모아 봤어요.', '고객 칭찬 요약이에요.'], s)}\n· 받은 칭찬 ${S.th17.it.length}개${k.length ? ` · 가장 많이 들은 말 ‘${k[0][0]}’(${k[0][1]}번)` : ''}\n` + (t.length ? `· 답장 전 ${t.length}개 — ${t.map(x => CN(x.c) + ' 고객').join(', ')}` : '· 모두 답장했어요.') + '\n· 짧게라도 감사 답장을 보내면 다음 만족도 평가에도 도움이 돼요.\n· 마음에 남는 칭찬은 지점 칭찬 사례로 추천해 보세요.',
+    src: [{ t: '고객 칭찬 모음', a: 'go', v: 'thx' }], chips: ['세금 서류 뭐 챙겨?', '방문 맞바꾸기 어떻게 해?'] }; }
+{ const _aiT17 = aiAnswer; aiAnswer = function (m) { const q = m.q || '', s = m.seed || 0;
+    if (!S.aiOff && /세금|종합소득세|원천징수|소득 증명|소득 서류/.test(q)) return aiTxA(s);
+    if (!S.aiOff && /맞바꾸|방문 교환|바꿔 가/.test(q)) return aiSwA(s);
+    if (!S.aiOff && /칭찬|감사 답장/.test(q)) return aiThA(s);
+    return _aiT17(m); }; }
+
+/* ---------- 10종17차: 알림 — 서류 발급 · 동료 답 · 팀장 확인 · 새 칭찬 · 칭찬 사례 선정 ---------- */
+const txIss17 = id => { const x = id ? S.tx17.req.find(y => y.id === id && y.st === 0 && !y.q) : S.tx17.req.find(y => y.st === 0 && !y.q); /* 10종17차: 되돌린 요청에 늦은 응답이 다른 건으로 가지 않게 */ if (!x) return null; x.st = 1; x.no = `${x.doc === 'wh' ? 'WH' : x.doc === 'mon' ? 'PM' : 'IC'}-26-${1000 + (++S.tx17.n)}`; log28(x, '발급됨');
+  return refAl5(al24('tax', '소득 서류 발급', `${txN(TXD17, x.doc)} · ${txN(TXP17, x.per)} · 내려받을 수 있어요`), x.id); };
+const swRep17 = id => { const x = id ? S.sw17.it.find(y => y.id === id && y.st === 1 && !y.q) : S.sw17.it.find(y => y.st === 1 && !y.q); if (!x) return null; const o = swOp(x), no = o && o.peer === '김도형' && !S.sw17.dn; if (no) S.sw17.dn = true;
+  x.st = no ? 8 : 2; log28(x, no ? `${o.peer} 관리사 거절 · 그날 오전 교육이 있어요` : `${o.peer} 관리사 수락`);
+  return refAl5(al24('swap', no ? '맞바꾸기 · 동료 거절' : '맞바꾸기 · 동료 수락', `${o.peer} 관리사 · ${CN(x.c)} 고객 ${x.d} ${no ? '방문은 어렵대요 · 다른 방문을 골라 주세요' : '방문과 바꾸는 데 수락했어요'}`), x.id); };
+const swLead17 = id => { const x = id ? S.sw17.it.find(y => y.id === id && y.st === 3 && !y.q) : S.sw17.it.find(y => y.st === 3 && !y.q); if (!x) return null; x.st = 4; log28(x, '김민서 팀장 확인 · 확정');
+  return refAl5(al24('swap', '맞바꾸기 확정', `김민서 팀장 확인 · ${CN(x.c)} 고객 ${x.d} 방문은 ${swOp(x).peer} 관리사가 가요`), x.id); };
+const thRec17 = id => { const x = id ? S.th17.it.find(y => y.id === id && y.rec === 0 && !y.rq) : S.th17.it.find(y => y.rec === 0 && !y.rq); if (!x) return null; x.rec = 1; log28(x, '이달의 칭찬 사례로 뽑힘');
+  return refAl5(al24('thx', '칭찬 사례로 뽑혔어요', `${CN(x.c)} 고객 칭찬이 이달의 칭찬 사례가 됐어요 · 월간 실적 회의 때 소개돼요`), x.id); };
+const thNew17 = () => { if (S.th17.nw) return null; S.th17.nw = true; const x = Object.assign({ id: 't' + (++S.th17.n), at: ldDay(), rep: null, pin: false, rec: null, log: [] }, JSON.parse(JSON.stringify(THNEW17))); log28(x, `${THS17[x.src][0]} · 한 줄 남김`); S.th17.it.unshift(x);
+  return refAl5(al24('thx', '새 고객 칭찬', `${CN(x.c)} 고객 · “${x.t}”`), x.id); };
+{ const _emT17 = rtEmit; rtEmit = function (type) {
+    if (type === 'tax') return txIss17() || _emT17('team');
+    if (type === 'swap') return swRep17() || swLead17() || _emT17('team');
+    if (type === 'thx') return thRec17() || thNew17() || _emT17('team');
+    return _emT17(type); }; }
+
+/* ---------- 10종17차: 저장 — 기능마다 따로(saveState와 같은 때 저장, 초기화 시 함께 지움) ---------- */
+const svT17 = () => { if (noSave) return; lsS(TXK17, JSON.stringify(S.tx17)); lsS(SWK17, JSON.stringify(S.sw17)); lsS(THK17, JSON.stringify(S.th17)); };
+{ const _ssT17 = saveState; saveState = function () { _ssT17(); svT17(); }; }
+
+/* ---------- 10종17차: 동작 ---------- */
+const txReset = () => { Object.assign(S.txf, { nw: false, doc: null, use: null, per: null, to: 'app', cf: false, err: '' }); delete S.drafts.tx17em; };
+const swReset = () => Object.assign(S.swf, { op: null, cf: false, err: '' });
+const thReset = () => { Object.assign(S.thf, { nw: false, c: null, kw: [], rp: null, err: '' }); delete S.drafts.th17t; };
+Object.assign(ACT, {
+  // 10종17차: ① 소득 · 세금 서류
+  tx17fl: v => { if (v === 'open' || v === 'done') { S.txf.f = v; S.txf.sel = null; S.txf.cf = false; } },
+  tx17sel: v => { go2('tax'); const x = S.tx17.req.find(y => y.id === v); S.txf.sel = x ? v : null; S.txf.cf = false; if (x) S.txf.f = x.st === 0 ? 'open' : 'done'; focus22(x ? '#tx17-dh' : '#tx-lh'); },
+  tx17new: () => { go2('tax'); txReset(); S.txf.nw = true; S.txf.sel = null; focus22('#tx17-fh'); },
+  tx17cxf: () => { txReset(); focus22('#tx17-h'); },
+  tx17d: v => { if (TXD17.some(d => d[0] === v)) { S.txf.doc = v; S.txf.err = ''; } },
+  tx17u: v => { if (TXU17.some(d => d[0] === v)) { S.txf.use = v; S.txf.err = ''; } },
+  tx17p: v => { if (TXP17.some(d => d[0] === v)) { S.txf.per = v; S.txf.err = ''; } },
+  tx17to: v => { if (v === 'app' || v === 'mail') { S.txf.to = v; S.txf.err = ''; } },
+  tx17add: () => { const F = S.txf, em = (S.drafts.tx17em || '').trim(); if (!F.doc) return errT9(F, '어떤 서류인지 골라 주세요', '#tx-d'); if (!F.use) return errT9(F, '어디에 쓰는지 골라 주세요', '#tx-u'); if (!F.per) return errT9(F, '기간을 골라 주세요', '#tx-p');
+    if (F.to === 'mail' && !EM17.test(em)) return errT9(F, '이메일은 name@example.com처럼 적어 주세요', '#tx17em');
+    if (F.doc === 'wh' && F.per === 'm3') return errT9(F, '원천징수 영수증은 연 단위로만 나와요 · 2025년이나 올해를 골라 주세요', '#tx-p');
+    if (S.tx17.req.some(x => x.doc === F.doc && x.per === F.per && x.st === 0)) return errT9(F, '같은 서류 · 기간으로 이미 요청했어요 · 발급을 기다려 주세요', '#tx-d');
+    const x = { id: 'x' + (++S.tx17.n), doc: F.doc, use: F.use, per: F.per, to: F.to, st: 0, q: !!S.offline, log: [] }; if (F.to === 'mail') x.em = em; log28(x, `발급 요청 · ${txN(TXU17, x.use)}${S.offline ? ' · 연결되면 보냄' : ''}`);
+    S.tx17.req.unshift(x); offQ(); if (!S.offline) later24(() => txIss17(x.id), 3500); txReset(); Object.assign(F, { f: 'open', sel: x.id }); saveState();
+    undoToast(`${txN(TXD17, x.doc)} 발급을 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { S.tx17.req = S.tx17.req.filter(y => y !== x); if (F.sel === x.id) F.sel = null; }); focus22('#tx17-dh'); },
+  tx17cx: v => { const x = S.tx17.req.find(y => y.id === v); if (!x || x.st !== 0) return; S.txf.cf = true; focus22('[data-a="tx17cx2"]'); },
+  tx17cxx: () => { S.txf.cf = false; focus22('[data-a="tx17cx"]'); },
+  tx17cx2: v => { const x = S.tx17.req.find(y => y.id === v); if (!x || x.st !== 0) return; const pv = JSON.stringify(x); x.st = 9; x.q = false; log28(x, '요청 취소'); S.txf.cf = false; saveState(); undoToast('발급 요청을 취소했어요', () => rest27(x, pv)); focus22('#tx17-dh'); },
+  tx17dl: v => { const x = S.tx17.req.find(y => y.id === v); if (!x || x.st !== 1) return; log28(x, '내려받음'); saveState(); toast(`${txN(TXD17, x.doc)}${__jo(txN(TXD17, x.doc), '을(를)')} 내려받았어요 (예시 파일)`); },
+  tx17chk: v => { if (!TXC17.some(c => c[0] === v) || v === 'wh' || v === 'how') return; const on = !S.tx17.chk[v]; S.tx17.chk[v] = on; saveState(); const t = txN(TXC17, v); undoToast(on ? `‘${t}’ 챙겼어요` : `‘${t}’ 표시를 풀었어요`, () => { S.tx17.chk[v] = !on; }); },
+  tx17how: v => { if (v === 'self' || v === 'agent') { S.tx17.how = v; saveState(); toast(v === 'self' ? '5월에 직접 신고해요' : '세무 대리에게 맡겨요 · 경비 영수증을 함께 넘겨 주세요'); } },
+  aitx17: (v, b) => aiAsk('세금 서류 뭐 챙겨?', {}, b),
+  // 10종17차: ② 방문 맞바꾸기
+  sw17fl: v => { if (v === 'open' || v === 'done') { S.swf.f = v; S.swf.sel = null; swReset(); } },
+  sw17sel: v => { go2('swap'); const x = S.sw17.it.find(y => y.id === v); swReset(); S.swf.sel = x ? v : null; if (x) S.swf.f = x.st === 4 || x.st === 9 ? 'done' : 'open'; focus22(x ? '#sw17-dh' : '#sw-lh'); },
+  sw17op: v => { const x = S.sw17.it.find(y => y.id === S.swf.sel); if (!x || !x.op.some(o => o.id === v)) return; S.swf.op = v; S.swf.err = ''; },
+  sw17ask: v => { const x = S.sw17.it.find(y => y.id === v), F = S.swf; if (!x || !(x.st === 0 || x.st === 8)) return; const o = x.op.find(p => p.id === F.op);
+    if (!o) return errT9(F, '바꿀 동료 방문을 골라 주세요', '#sw-op'); if (o.clash) return errT9(F, `그 시간엔 안 돼요 · ${o.clash}`, '#sw-op'); if (x.st === 8 && x.pick === o.id) return errT9(F, `${o.peer} 관리사는 이미 어렵다고 했어요 · 다른 방문을 골라 주세요`, '#sw-op');
+    const pv = JSON.stringify(x); x.pick = o.id; x.st = 1; x.q = !!S.offline; offQ(); log28(x, `${o.peer} 관리사에게 교환 요청${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => swRep17(x.id), 3200); swReset(); saveState();
+    undoToast(`${o.peer} 관리사에게 맞바꾸기를 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => rest27(x, pv)); focus22('#sw17-dh'); },
+  sw17cus: v => { const x = S.sw17.it.find(y => y.id === v); if (!x || x.st !== 2) return; const o = swOp(x), pv = JSON.stringify(x), ch = pushMsg(x.c, swCusT(x, o)), m = ch.msgs[ch.msgs.length - 1];
+    x.st = 3; x.q = !!S.offline; offQ(); log28(x, `고객 안내 · 팀장 확인 요청${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => swLead17(x.id), 3200); saveState();
+    undoToast(`고객에게 알리고 팀장 확인을 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); ch.msgs = ch.msgs.filter(y => y !== m); }); focus22('#sw17-dh'); },
+  sw17keep: v => { const x = S.sw17.it.find(y => y.id === v); if (!x || x.st !== 8) return; const pv = JSON.stringify(x); x.st = 9; log28(x, '원래대로 가기로 함'); swReset(); saveState(); undoToast('원래대로 내가 방문해요', () => rest27(x, pv)); focus22('#sw17-dh'); },
+  sw17cx: v => { const x = S.sw17.it.find(y => y.id === v); if (!x || x.st < 1 || x.st > 3) return; S.swf.cf = true; focus22('[data-a="sw17cx2"]'); },
+  sw17cxx: () => { S.swf.cf = false; focus22('[data-a="sw17cx"]'); },
+  sw17cx2: v => { const x = S.sw17.it.find(y => y.id === v); if (!x || x.st < 1 || x.st > 3) return; const pv = JSON.stringify(x); x.st = 9; x.q = false; log28(x, '맞바꾸기 취소'); swReset(); saveState(); undoToast('맞바꾸기를 취소했어요', () => rest27(x, pv)); focus22('#sw17-dh'); },
+  aisw17: (v, b) => aiAsk('방문 맞바꾸기 어떻게 해?', {}, b),
+  // 10종17차: ③ 고객 칭찬 모음
+  th17fl: v => { if (['all', 'todo', 'pin'].includes(v)) { S.thf.f = v; S.thf.sel = null; S.thf.rp = null; S.thf.err = ''; } },
+  th17sel: v => { go2('thx'); const x = S.th17.it.find(y => y.id === v); S.thf.sel = x ? v : null; S.thf.rp = null; S.thf.err = ''; if (x && S.thf.f === 'pin' && !x.pin) S.thf.f = 'all'; if (x && S.thf.f === 'todo' && !thTodo().includes(x)) S.thf.f = 'all'; focus22(x ? '#th17-dh' : '#th-lh'); },
+  th17new: () => { go2('thx'); thReset(); S.thf.nw = true; S.thf.sel = null; focus22('#th17-fh'); },
+  th17cxf: () => { thReset(); focus22('#th17-h'); },
+  th17c: v => { if (CUS[v]) { S.thf.c = v; S.thf.err = ''; } },
+  th17kw: v => { if (!THK.includes(v)) return; const F = S.thf; F.kw = F.kw.includes(v) ? F.kw.filter(k => k !== v) : [...F.kw, v]; F.err = ''; },
+  th17add: () => { const F = S.thf, t = (S.drafts.th17t || '').trim(); if (!F.c) return errT9(F, '어느 고객인지 골라 주세요', '#th-c'); if (t.length < 5) return errT9(F, '고객이 한 말을 다섯 글자 이상 적어 주세요', '#th17t'); if (!F.kw.length) return errT9(F, '어떤 점이었는지 하나 이상 골라 주세요', '#th-kw');
+    const x = { id: 't' + (++S.th17.n), c: F.c, src: 'talk', at: ldDay(), t, kw: F.kw.slice(), rep: null, pin: false, rec: null, log: [] }; log28(x, '방문 중 들은 칭찬 남김'); S.th17.it.unshift(x); thReset(); Object.assign(F, { f: 'all', sel: x.id }); saveState();
+    undoToast(`${CN(x.c)} 고객 칭찬을 남겼어요`, () => { S.th17.it = S.th17.it.filter(y => y !== x); if (F.sel === x.id) F.sel = null; }); focus22('#th17-dh'); },
+  th17rp: v => { if (THR17.some(r => r[0] === v)) { S.thf.rp = v; S.thf.err = ''; } },
+  th17rep: v => { const x = S.th17.it.find(y => y.id === v), F = S.thf; if (!x || x.rep || x.src === 'talk') return; if (!F.rp) return errT9(F, '답장 문구를 골라 주세요', '#th-rp');
+    const pv = JSON.stringify(x), ch = pushMsg(x.c, thRepT(x.c, F.rp)), m = ch.msgs[ch.msgs.length - 1]; x.rep = F.rp; x.q = !!S.offline; offQ(); log28(x, `감사 답장 보냄${S.offline ? ' · 연결되면 보냄' : ''}`); F.rp = null; F.err = ''; saveState();
+    undoToast(`${CN(x.c)} 고객에게 감사 답장을 보냈어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); ch.msgs = ch.msgs.filter(y => y !== m); }); focus22('#th17-dh'); },
+  th17pin: v => { const x = S.th17.it.find(y => y.id === v); if (!x) return; x.pin = !x.pin; saveState(); toast(x.pin ? '맨 위에 고정했어요' : '고정을 풀었어요'); focus22('[data-a="th17pin"]'); },
+  th17rec: v => { const x = S.th17.it.find(y => y.id === v); if (!x || x.rec !== null) return; const pv = JSON.stringify(x); x.rec = 0; x.rq = !!S.offline; offQ(); log28(x, `지점 칭찬 사례로 추천${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => thRec17(x.id), 3500); saveState();
+    undoToast(`김민서 팀장에게 칭찬 사례로 추천했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => rest27(x, pv)); focus22('#th17-dh'); },
+  aith17: (v, b) => aiAsk('받은 칭찬 요약해 줘', {}, b)
+});
+// 10종17차: 오프라인 중 보낸 것들은 연결되면 실제로 보내고 응답이 옴(21차 rtFlush 뒤)
+{ const _flT17 = rtFlush; rtFlush = function () { const r = _flT17.apply(this, arguments); setTimeout(() => {
+    S.tx17.req.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 0) later24(() => txIss17(x.id), 2600); });
+    S.sw17.it.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 1) later24(() => swRep17(x.id), 2600); if (x.st === 3) later24(() => swLead17(x.id), 2600); });
+    S.th17.it.filter(x => x.q || x.rq).forEach(x => { x.q = false; if (x.rq) { x.rq = false; if (x.rec === 0) later24(() => thRec17(x.id), 2600); } });
+    saveState(); if (typeof rtSafe !== 'function' || rtSafe()) render(); else RT.dirty = true; }, 1300); return r; }; }
+// 10종17차: 알림 딥링크 — 그 건으로 바로
+{ const _alT17 = ACT.alarm; ACT.alarm = v => { const a = S.alarms[+v]; if (a && (a.k === 'tax' || a.k === 'swap' || a.k === 'thx')) { a.read = true; S.bell = false; ACT.go(a.k);
+      if (a.k === 'tax') ACT.tx17sel(a.ref || '');
+      if (a.k === 'swap') ACT.sw17sel(a.ref || '');
+      if (a.k === 'thx') ACT.th17sel(a.ref || ''); return; } return _alT17(v); }; }
+// 10종17차: 다른 화면으로 가면 임시 선택 · 입력 오류는 접음(저장된 기록은 그대로)
+{ const _goT17 = ACT.go; ACT.go = v => { if (v !== 'tax') { txReset(); S.txf.sel = null; } if (v !== 'swap') { swReset(); S.swf.sel = null; } if (v !== 'thx') { thReset(); S.thf.sel = null; } _goT17(v); }; }
+// 10종17차: 초기화하면 새 기능 저장도 지움
+{ const _rsT17 = ACT.reset; ACT.reset = () => { noSave = true; lsD(TXK17); lsD(SWK17); lsD(THK17); _rsT17(); }; }
 
 loadState(); loadHome(); /* 9차: 홈 위젯 설정 */ if (S.offline) RT.net = 'off'; /* 21차: 저장된 오프라인 상태면 연결 없음으로 시작 */
 if (PER) HOME = pzLayout(PERA); else pzHomeReal(); /* 20차: 데모 페르소나 또는 답에 맞춘 홈(직접 편집한 홈은 그대로) */

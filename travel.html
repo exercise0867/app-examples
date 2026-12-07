@@ -50,14 +50,14 @@ a { color: var(--act); }
 .shell { display: flex; min-height: 100vh; }
 .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sb { display: none; }
-.hd { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 8px 104px 8px 12px; background: var(--hd);
+.hd { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 8px 12px 8px 12px; background: var(--hd); /* 10종15차: 디자인 버튼이 아래로 가서 오른쪽 자리 반환 */
   -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); border-bottom: 1px solid var(--ln); }
 .hd h1 { font: 700 19px/1.25 var(--disp); letter-spacing: -.02em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hd .sub { display: block; font: 500 12px/1.3 var(--font); color: var(--mut); letter-spacing: 0; }
 .ib { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; border-radius: var(--rb); color: var(--ink); flex: none; }
 .ib:hover { background: var(--sf2); }
 .ib .dot { position: absolute; top: 7px; right: 7px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #C8102E; color: #fff; font: 700 11px/18px var(--font); text-align: center; }
-main.scr { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 16px 120px; outline: none; }
+main.scr { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 16px 144px; outline: none; } /* 10종15차: 탭바 + 디자인 버튼 + 24px */
 .tb { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--nav);
   -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); border-top: 1px solid var(--ln); }
 .tb button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; padding: 6px 2px; border: 0; background: transparent; color: var(--nav-ink); border-radius: 16px; font: 600 11.5px/1.2 var(--font); }
@@ -74,7 +74,7 @@ main.scr { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14p
   .sb .grp { display: none; }
   .sb .more { display: none; }
   .sb .sp { flex: 1; }
-  main.scr { padding: 20px 24px 60px; }
+  main.scr { padding: 20px 24px 84px; } /* 10종15차: 디자인 버튼 높이 + 여백 */
   /* 10종3차: 820 감사 — 태블릿 좁은 사이드에서 여행 바꾸기 버튼 글자가 양옆으로 잘리던 것 → 여행 이름만 말줄임, 날짜·화살표 숨김 */
   .sb .trip-sw { padding: 8px 4px; }
   .sb .trip-sw .grow { width: 100%; min-width: 0; text-align: center; }
@@ -354,9 +354,10 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 .pal li.o { display: flex; align-items: center; gap: 12px; padding: 10px; min-height: 48px; border-radius: 12px; cursor: pointer; }
 .pal li.o[aria-selected="true"] { background: var(--ac2); color: var(--ink); }
 .pal li.o .s { font-size: 12.5px; color: var(--mut); }
+.pal li.o.more b { font-weight: 700; } .pal .pal-n:empty { display: none; } .pal .pal-n { font-weight: 700; } /* 10종15차: 더 보기 줄·결과 수 */
 .pal .foot { padding: 8px 14px; border-top: 1px solid var(--ln); font-size: 12px; color: var(--mut); display: flex; gap: 14px; flex-wrap: wrap; }
-#ts { position: fixed; z-index: 120; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
-@media (min-width: 768px) { #ts { bottom: 28px; } }
+#ts { position: fixed; z-index: 120; left: 50%; bottom: calc(var(--dz-b) + 52px); /* 10종15차: 디자인 버튼 위 */ transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
+
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; min-height: 48px; border-radius: 14px; background: #1E1E22; color: #FFFFFF; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: 14.5px; font-weight: 600; animation: tsIn .28s var(--ease); }
 .toast button { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #9FF0E6; font-weight: 800; }
 .toast :focus-visible { outline-color: currentColor; }   /* 10종11차: 토스트 단추 포커스 링을 단추 글자색으로(어두운 토스트 위 파란 링 1.9~2.9:1이던 것) */
@@ -565,6 +566,31 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 .ls-list .ibtn[aria-pressed="true"] { background: var(--ac); color: var(--on-ac); border-color: var(--ac); }   /* 10종12차: 막차 알림 켜짐은 단추를 채움(예약 열리는 날과 같게) */
 .lv-msg { margin: 8px 0 12px; font-size: 18px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }   /* 10종12차: 숙소에 보낼 현지어 문의 문장 — 크게 */
 .rc-list .num, .ls-list .num { white-space: nowrap; }   /* 10종12차: 390에서 '엔·원'·'분'만 다음 줄로 떨어지지 않게 */
+/* ===== 10종16차: 준비 나누기 · 현금 지갑 · 꼭 남길 사진 (기존 .card·.li·.ps-li·.dp-hd·.stat3·.chips·.ckb·.bg-cnt 재사용 — 컨셉 모양은 기존 묶음을 그대로 받음) ===== */
+.td-list .grow, .cs-list .grow, .sh-list .grow { min-width: 0; flex-basis: 170px; word-break: keep-all; }
+.td-list .li, .cs-list .li, .sh-list .li { flex-wrap: wrap; }
+.td-list .acts, .cs-list .acts, .sh-list .acts { margin-left: auto; flex-wrap: wrap; }
+.td-list .tag, .cs-list .tag, .sh-list .tag { margin-top: 4px; margin-right: 4px; }
+.td-h { margin: 12px 0 4px; }   /* 10종16차: '끝낸 일' 소제목 */
+.sh-list .li > .grow { flex: 1 1 calc(100% - 64px); }   /* 10종16차: 사진 장면은 단추가 4개라 글을 한 줄 넓게, 단추는 아래 줄 오른쪽 */
+.chips.t16w { flex-wrap: wrap; overflow: visible; }   /* 10종16차: 사람·일차·자주 쓰는 항목 칩은 줄바꿈(가로 스크롤에 숨지 않게) */
+.btn.sec.cs-al[aria-pressed="true"] { background: var(--ac); background-image: none; color: var(--on-ac); border-color: var(--ac); }   /* 10종16차: 동전 알림 켜짐은 단추를 채움(막차 알림과 같게) */
+.cs-list .num, .sh-list .num, .cs-sum .num, .td-list .num { white-space: nowrap; }   /* 10종16차: 390에서 '엔·원'만 다음 줄로 떨어지지 않게 */
+/* ===== 10종17차: 빨래 계획 · 가족 치수 카드 · 면세 쇼핑 (기존 .card·.li·.ps-li·.dp-hd·.stat3·.ckb·.tag·.ckrow 재사용 — 컨셉 모양은 기존 묶음을 그대로 받음) ===== */
+.wa-list .grow, .sz-list .grow, .tf-list .grow { min-width: 0; flex-basis: 170px; word-break: keep-all; }
+.wa-list .li, .sz-list .li, .tf-list .li { flex-wrap: wrap; }
+.wa-list .acts, .sz-list .acts, .tf-list .acts { margin-left: auto; flex-wrap: wrap; }
+.wa-list .tag, .sz-list .tag, .tf-list .tag { margin-top: 4px; margin-right: 4px; white-space: normal; text-align: left; }   /* 10종17차: 사람별 치수처럼 긴 꼬리표는 390에서 줄바꿈 */
+.wa-list .num, .sz-list .num, .tf-list .num, .sz-big .num, .tf-sum .num { white-space: nowrap; }   /* 10종17차: 390에서 '엔·cm·mm'만 다음 줄로 떨어지지 않게 */
+.sz-acts .li > .grow, .wa-plan .li > .grow { flex: 1 1 calc(100% - 64px); }   /* 10종17차: 단추가 3~4개인 줄은 글을 한 줄 넓게, 단추는 아래 줄 오른쪽(꼭 남길 사진과 같게) */
+.tf-g + .tf-g { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--ln); }   /* 10종17차: 가게 묶음 사이 구분 */
+.tf-g > .tf-gh { padding-bottom: 0; }
+.tf-g > ul.tf-list { margin-left: 14px; }   /* 10종17차: 가게 아래 물건은 한 칸 들여 씀 */
+.sz-big { display: grid; gap: 10px; }   /* 10종17차: 대여점에 보여 줄 큰 치수 카드 */
+.sz-big > div { padding: 12px 14px; border: 1px solid var(--ln); border-radius: var(--rb); background: var(--sf); }   /* 10종17차: 경고 꼬리표 대비 4.5:1 위해 카드 바탕(sf) */
+.sz-big b { display: block; font-size: 15px; }
+.sz-big .ps-big { margin-top: 4px; line-height: 1.35; word-break: keep-all; }
+[data-concept="blueprint"] .md.alert > h2 { font-family: var(--font) !important; letter-spacing: 0; }   /* 10종17차: 지울까요? 같은 확인 창 제목(한글 문장)은 blueprint에서도 본문 글꼴 */
 
 /* ===== 모션: 화면 전환 · 접근성(움직임 줄이기) ===== */
 .scr.in { animation: scrIn .32s var(--ease); }
@@ -579,12 +605,14 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ===== 디자인 전환 버튼 (모든 컨셉에서 같은 중립 스타일 · 오른쪽 위) ===== */
-#dsw { position: fixed; z-index: 80; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+/* ===== 디자인 전환 버튼 (모든 컨셉에서 같은 중립 스타일 · 10종15차: 오른쪽 아래, 390은 탭바 바로 위 · 패널은 버튼 위로) ===== */
+:root { --dz-b: calc(16px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 767px) { :root { --dz-b: calc(var(--dz-tb, 65px) + 12px); } /* 탭바 실제 높이(--dz-tb: 탭바 위 끝~화면 아래, 컨셉마다 다름·safe-area 포함 — JS가 잼) + 12px */ }
+#dsw { position: fixed; z-index: 80; right: 16px; bottom: var(--dz-b); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px;
   font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
 #dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px 7px 10px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 340px; max-width: calc(100vw - 24px); max-height: 74vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; max-width: calc(100vw - 24px); max-height: min(74vh, calc(100vh - var(--dz-b) - 40px - 8px - 16px)); overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
 #dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
@@ -595,8 +623,12 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 #dsw .dsw-new { margin-left: 6px; font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: #075F5A; color: #fff; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
 #dsw .dsw-tx { flex: 1; min-width: 0; } #dsw .dsw-new { display: inline-block; white-space: nowrap; } #dsw .dsw-panel .csw { margin-top: 2px; } /* 10종14차: 견본(46×32) + 이름·시대·설명 */
-#dsw button:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
-.md-open #dsw { display: none; }
+#dsw button:focus-visible { outline: 3px solid #0A66C2; outline-offset: 2px; } /* 10종15차: 포커스 링 3px */
+/* 10종15차: 대화상자·시트·⌘K·온보딩·크게 보기(.md-open)면 숨김 — 디자인 패널이 열려 있으면 보임 */
+.md-open #dsw:not(.open) { visibility: hidden; }
+#dsw .dsw-cn { display: none; font-weight: 500; color: #C3C6D0; }
+@media (min-width: 1024px) { #dsw .dsw-cn { display: inline; } }
+@media (max-width: 767px) { #dsw { right: 12px; } }
 #pgT:focus, main.scr:focus { outline: none; }
 @media (max-width: 480px) { .stat3 b { font-size: 15px; } .stat3 > div { padding: 9px 10px; } }
 @media (max-width: 600px) {
@@ -1964,6 +1996,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
 .pal li.o .csw { flex: none; } /* 10종14차: ⌘K 디자인 항목 아이콘 자리 */
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 </style>
 
 <div id="app"></div>
@@ -2129,6 +2163,14 @@ function seed() {
       { id: 'a24', cat: 'book', title: '한이준님이 어른 옆자리가 아니에요', body: '하늘항공 HN712 · 32E · 온라인 체크인에서 자리를 바꿔 보세요', r: 'ckin', t: '10분 전', read: false },
       { id: 'a25', cat: 'book', title: '마지막 날 10:00~11:50 짐 둘 곳을 안 정했어요', body: '호텔 유키노하나 체크아웃 뒤 · 짐 맡기기에서 정하세요', r: 'bag', t: '2시간 전', read: false },
       { id: 'a26', cat: 'plan', title: '내년 5월, 연차 2일로 5일 쉬어요', body: '어린이날 연휴 · 다음 여행 찾기에서 가고 싶은 곳과 맞춰 보세요', r: 'hol', t: '어제', read: true },
+      /* 10종17차: 새 기능 알림 */
+      { id: 'a43', cat: 'plan', title: '이준이는 회전 썰매 키 기준보다 4cm 작아요', body: '실내 놀이터 · 키 120cm 이상 · 가족 치수 카드에서 다른 체험을 찾아보세요', r: 'size', t: '30분 전', read: false },
+      { id: 'a44', cat: 'plan', title: '3일차 밤 빨래 당번은 윤서하님이에요', body: '숙소 코인 세탁실 · 2통 · 빨래 계획에서 시작을 누르면 끝나는 시각을 알려 드려요', r: 'wash', t: '3시간 전', read: false },
+      { id: 'a45', cat: 'money', title: '오르골 가게는 800엔만 더 사면 면세예요', body: '4일차 오타루 · 면세 쇼핑에서 가게별 합계를 확인하세요', r: 'tfree', t: '어제', read: true },
+      /* 10종16차: 새 기능 알림 */
+      { id: 'a40', cat: 'mate', title: '‘아이 방한 부츠·장갑 사기’ 마감이 지났어요', body: '윤서하님 담당 · 11월 20일까지 · 준비 나누기에서 알려 보세요', r: 'todo', t: '20분 전', read: false },
+      { id: 'a41', cat: 'money', title: '라멘 요코초는 현금만 받아요', body: '2일차 13:00 · 6,000엔 · 현금 지갑에서 남은 현금을 확인하세요', r: 'cash', t: '2시간 전', read: false },
+      { id: 'a42', cat: 'plan', title: '삿포로는 16:03에 해가 져요', body: '4일차 오타루 운하 해 질 녘 · 꼭 남길 사진에서 시간을 맞춰 보세요', r: 'shot', t: '어제', read: true },
       /* 10종12차: 새 기능 알림 */
       { id: 'a30', cat: 'book', title: '렌터카 카시트가 1개 모자라요', body: '아이 2명 · 카시트·부스터 1개 요청 · 렌터카에서 더 요청하세요', r: 'rcar', t: '15분 전', read: false },
       { id: 'a31', cat: 'plan', title: '1일차 저녁 막차 시각을 안 적었어요', body: '카레 공방 미소라 18:00 · 막차·귀갓길에서 적어 두세요', r: 'last', t: '1시간 전', read: false },
@@ -2161,7 +2203,7 @@ function seed() {
 /* ===== 저장 · 불러오기 (localStorage 키는 모두 trip- 로 시작) ===== */
 let D, H, S;
 const WIDGETS = [['hero', '다가오는 여행'], ['today', '첫날 일정'], ['prep', '출발 전 준비'], ['next', '다음 예약'], ['budget', '경비 요약'], ['fx', '환율 계산기'], ['weather', '현지 날씨'], ['mates', '함께 가는 사람'], ['memo', '지난 여행 기록'], ['recent', '이어서 하기'], ['vote', '가족 투표']];   /* 10종1차: 이어서 하기 · 가족 투표 위젯 */
-const homeDefault = () => ({ order: WIDGETS.map(w => w[0]), off: ['memo', 'net', 'arrive', 'diet', 'apart', 'pace', 'wrap', 'bag', 'hol', 'addr', 'bingo', 'rcar', 'last', 'leave'] });   /* 10종12차: 렌터카·막차·퇴실 위젯도 기본 꺼 둠 */   /* 10종10차: 주소 카드·빙고 위젯도 기본 꺼 둠 */   /* 10종9차: 짐 맡기기·다음 여행 위젯도 기본 꺼 둠 */   /* 10종8차: 하루 강도·마무리 위젯도 기본 꺼 둠 */   /* 10종6차: 식사 카드·따로 다니기 위젯도 기본 꺼 둠 */   /* 10종5차: 숙소 도착 위젯도 기본 꺼 둠 */   /* 10종3차: 데이터·로밍 위젯은 기본 꺼 둠 */
+const homeDefault = () => ({ order: WIDGETS.map(w => w[0]), off: ['memo', 'net', 'arrive', 'diet', 'apart', 'pace', 'wrap', 'bag', 'hol', 'addr', 'bingo', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree'] });   /* 10종17차: 빨래·치수·면세 위젯도 기본 꺼 둠 */   /* 10종16차: 준비 나누기·현금 지갑·사진 위젯도 기본 꺼 둠 */   /* 10종12차: 렌터카·막차·퇴실 위젯도 기본 꺼 둠 */   /* 10종10차: 주소 카드·빙고 위젯도 기본 꺼 둠 */   /* 10종9차: 짐 맡기기·다음 여행 위젯도 기본 꺼 둠 */   /* 10종8차: 하루 강도·마무리 위젯도 기본 꺼 둠 */   /* 10종6차: 식사 카드·따로 다니기 위젯도 기본 꺼 둠 */   /* 10종5차: 숙소 도착 위젯도 기본 꺼 둠 */   /* 10종3차: 데이터·로밍 위젯은 기본 꺼 둠 */
 function load() {
   // 10종1차: 페르소나별 데이터 키 (p1 = 기존 'trip-data', p2 = 'trip-t1-pdata-p2')
   try { P = localStorage.getItem('trip-t1-persona') === 'p2' ? 'p2' : 'p1'; } catch (e) { P = 'p1'; }
@@ -2184,6 +2226,8 @@ function load() {
   t9Load();   // 10종9차: 짐 맡기기·온라인 체크인·다음 여행 찾기 저장소
   t10Load();   // 10종10차: 여행 빙고·주소 카드·예약 열리는 날 저장소
   t12Load();   // 10종12차: 렌터카·막차·퇴실 점검 저장소
+  t16Load();   // 10종16차: 준비 나누기·현금 지갑·꼭 남길 사진 저장소
+  t17Load();   // 10종17차: 빨래 계획·가족 치수 카드·면세 쇼핑 저장소
 }
 function save() { try { localStorage.setItem(KEYS.data, JSON.stringify(D)); localStorage.setItem(KEYS.home, JSON.stringify(H)); } catch (e) {} }
 function saveUi() { try { localStorage.setItem(KEYS.ui, JSON.stringify({ r: S.r, p: S.p, day: S.day })); } catch (e) {} }
@@ -2230,7 +2274,13 @@ const SCR = {
   ropen: { t: '예약 열리는 날', tab: 'book', ic: 'ropen', d: '인기 식당·체험 예약 여는 시각' },
   /* 10종12차: 새 화면 */
   rcar: { t: '렌터카', tab: 'book', ic: 'car', d: '운전 서류·차 상태·반납 시각' }, last: { t: '막차·귀갓길', tab: 'plan', ic: 'moon', d: '밤 일정과 숙소 가는 막차' }   /* 10종12차: 390 머리글에서 말줄임 안 되게 짧은 이름 */,
-  leave: { t: '퇴실 점검', tab: 'book', ic: 'door', d: '체크아웃 전 방 둘러보기·두고 온 물건' }
+  leave: { t: '퇴실 점검', tab: 'book', ic: 'door', d: '체크아웃 전 방 둘러보기·두고 온 물건' },
+  /* 10종16차: 새 화면 */
+  todo: { t: '준비 나누기', tab: 'menu', ic: 'task', d: '출발 전 할 일을 동행자에게 맡기기' }, cash: { t: '현금 지갑', tab: 'money', ic: 'bill', d: '현금만 받는 곳·지갑 세기·남은 동전' },
+  shot: { t: '꼭 남길 사진', tab: 'plan', ic: 'camera', d: '찍을 장면·좋은 시간·찍을 사람' },
+  /* 10종17차: 새 화면 */
+  wash: { t: '빨래 계획', tab: 'plan', ic: 'wash', d: '옷 며칠 치·빨래하는 밤·담당' }, size: { t: '가족 치수 카드', tab: 'book', ic: 'ruler', d: '키·신발·옷 치수와 대여·키 제한' },
+  tfree: { t: '면세 쇼핑', tab: 'money', ic: 'tag', d: '가게별 면세 합계·여권·뜯지 말 봉투' }
 };
 const ROOT = { home: 1, plan: 1, book: 1, money: 1, menu: 1 };
 const mqWide = matchMedia('(min-width: 1024px)'), mqTab = matchMedia('(min-width: 768px)');
@@ -2258,7 +2308,7 @@ function shell() {
   const sc = SCR[S.r], tab = sc.tab, t = T(), n = unread();
   const navBtn = (r, label, icn, cls) => `<button type="button" class="${cls || ''}" data-a="go" data-v="${r}"${(ROOT[r] ? tab === r : S.r === r) ? ' aria-current="page"' : ''}>${ic(icn)}<span>${label}</span></button>`;
   const title = S.r === 'home' ? '트립' : S.r === 'trip' ? esc((D.trips.find(x => x.id === S.p) || t || {}).name || '여행') : sc.t;
-  const sub = S.r === 'home' ? '' : (['plan', 'places', 'book', 'money', 'settle', 'pack', 'journal', 'mates', 'docs', 'vote', 'sos', 'dep', 'gift', 'duty', 'pass', 'ins', 'net', 'cxl', 'arrive', 'wxalt', 'lug', 'diet', 'apart', 'hours', 'pace', 'ckin', 'bag', 'bingo', 'addr', 'ropen', 'rcar', 'last', 'leave'].includes(S.r)   /* 10종12차 */   /* 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ && t ? esc(t.name) : '');
+  const sub = S.r === 'home' ? '' : (['plan', 'places', 'book', 'money', 'settle', 'pack', 'journal', 'mates', 'docs', 'vote', 'sos', 'dep', 'gift', 'duty', 'pass', 'ins', 'net', 'cxl', 'arrive', 'wxalt', 'lug', 'diet', 'apart', 'hours', 'pace', 'ckin', 'bag', 'bingo', 'addr', 'ropen', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree'].includes(S.r)   /* 10종17차 */   /* 10종16차 */   /* 10종12차 */   /* 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ && t ? esc(t.name) : '');
   return `<a class="skip" href="#main" data-a="skip">본문 바로가기</a>
   <div class="shell">
     <nav class="sb" aria-label="주 메뉴">
@@ -2276,6 +2326,8 @@ function shell() {
       <div class="grp" aria-hidden="true">체크인·짐·다음 여행</div>${[['ckin', '온라인 체크인', 'seat'], ['bag', '짐 맡기기', 'locker'], ['hol', '다음 여행 찾기', 'cald']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종9차 */}
       <div class="grp" aria-hidden="true">빙고·주소·예약 열림</div>${[['bingo', '여행 빙고', 'bingo'], ['addr', '주소 카드', 'pin'], ['ropen', '예약 열리는 날', 'ropen']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종10차 */}
       <div class="grp" aria-hidden="true">렌터카·막차·퇴실</div>${[['rcar', '렌터카', 'car'], ['last', '막차·귀갓길', 'moon'], ['leave', '퇴실 점검', 'door']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종12차 */}
+      <div class="grp" aria-hidden="true">준비·현금·사진</div>${[['todo', '준비 나누기', 'task'], ['cash', '현금 지갑', 'bill'], ['shot', '꼭 남길 사진', 'camera']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종16차 */}
+      <div class="grp" aria-hidden="true">빨래·치수·면세</div>${[['wash', '빨래 계획', 'wash'], ['size', '가족 치수 카드', 'ruler'], ['tfree', '면세 쇼핑', 'tag']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종17차 */}
       <div class="sp"></div>
       ${navBtn('settings', '설정', 'gear', 'more')}
     </nav>
@@ -2345,7 +2397,7 @@ const W = {
     const pk = of('pack', t), done = pk.filter(k => k.done).length, wait = of('bookings', t).filter(b => b.status === '대기').length, p = pk.length ? done / pk.length : 0;
     return `<section class="card"><div class="ch"><h2>출발 전 준비</h2></div>
       <div class="row">${ring(p)}<div class="grow"><b>짐 ${done}/${pk.length}개 챙김</b><p class="sm mut">${pk.length - done ? `남은 짐 ${pk.length - done}개` : '모두 챙겼어요'}${wait ? ` · 확정 대기 예약 ${wait}건` : ''}</p></div></div>
-      <div class="acts" style="margin-top:12px"><button type="button" class="btn sm sec" data-a="go" data-v="pack">${ic('bag', 'sm')}짐 챙기기</button>${wait ? `<button type="button" class="btn sm sec" data-a="go" data-v="book">${ic('ticket', 'sm')}대기 예약 보기</button>` : ''}</div></section>`;
+      <div class="acts" style="margin-top:12px"><button type="button" class="btn sm sec" data-a="go" data-v="pack">${ic('bag', 'sm')}짐 챙기기</button><button type="button" class="btn sm sec" data-a="go" data-v="todo">${ic('task', 'sm')}준비 나누기</button>${'' /* 10종16차 */}${wait ? `<button type="button" class="btn sm sec" data-a="go" data-v="book">${ic('ticket', 'sm')}대기 예약 보기</button>` : ''}</div></section>`;
   },
   next(t) {
     if (!t) return '';
@@ -2460,7 +2512,7 @@ SCREENS.plan = () => {
       ${unplaced.length ? `<ul class="list">${unplaced.map(p => `<li><div class="li"><span class="ico">${ic(PC[p.cat][1])}</span><span class="grow"><b class="ell">${esc(p.name)}</b><span class="s">${PC[p.cat][0]}</span></span><button type="button" class="btn sm sec" data-a="plToDay" data-v="${p.id}" data-p="${sel}" aria-label="${esc(p.name)}, ${sel + 1}일차에 넣기">넣기</button></div></li>`).join('')}</ul>` : '<p class="sm mut">모든 장소가 일정에 들어 있어요.</p>'}</section>
     <section class="card"><div class="ch"><h2>정하기 어려우면</h2></div><p class="sm mut" style="margin-bottom:10px">식당·장소 후보를 올리고 가족 투표로 정해요.</p><button type="button" class="btn sm sec" data-a="go" data-v="vote">${ic('users', 'sm')}가족 투표 열기</button></section>
     <section class="card"><div class="ch"><h2>일정 점검</h2></div><p class="sm mut" style="margin-bottom:10px">문 닫는 날에 가지 않는지, 아이에게 너무 빡빡하지 않은지 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="hours">${ic('store', 'sm')}운영 시간 점검</button><button type="button" class="btn sm sec" data-a="go" data-v="pace">${ic('gauge', 'sm')}하루 강도</button></div></section>${'' /* 10종8차: 일정 점검 진입 */}
-    <section class="card"><div class="ch"><h2>여행 빙고</h2></div><p class="sm mut" style="margin-bottom:10px">여행 중 찾을 것·해 볼 것을 3×3 판에 찍어요. 아이들이 지루할 틈이 없어요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="bingo">${ic('bingo', 'sm')}빙고 판 열기</button></div></section><section class="card"><div class="ch"><h2>밤에 돌아가는 길</h2></div><p class="sm mut" style="margin-bottom:10px">늦게 끝나는 날 숙소로 가는 막차를 놓치지 않게 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="last">${ic('moon', 'sm')}막차·귀갓길</button></div></section>${'' /* 10종12차: 일정 화면 진입 */}${'' /* 10종10차: 일정 화면 진입 */}</div></div>`;   /* 10종1차: 가족 투표 진입 */
+    <section class="card"><div class="ch"><h2>여행 빙고</h2></div><p class="sm mut" style="margin-bottom:10px">여행 중 찾을 것·해 볼 것을 3×3 판에 찍어요. 아이들이 지루할 틈이 없어요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="bingo">${ic('bingo', 'sm')}빙고 판 열기</button></div></section><section class="card"><div class="ch"><h2>밤에 돌아가는 길</h2></div><p class="sm mut" style="margin-bottom:10px">늦게 끝나는 날 숙소로 가는 막차를 놓치지 않게 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="last">${ic('moon', 'sm')}막차·귀갓길</button></div></section><section class="card"><div class="ch"><h2>꼭 남길 사진</h2></div><p class="sm mut" style="margin-bottom:10px">단체 사진·해 질 녘 풍경처럼 놓치기 싫은 장면을 좋은 시간에 맞춰 둬요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="shot">${ic('camera', 'sm')}꼭 남길 사진</button></div></section><section class="card"><div class="ch"><h2>빨래하는 밤</h2></div><p class="sm mut" style="margin-bottom:10px">옷을 며칠 치만 챙기고 어느 날 밤에 빨래할지 정해 짐을 줄여요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="wash">${ic('wash', 'sm')}빨래 계획</button></div></section>${'' /* 10종17차: 일정 화면 진입 */}${'' /* 10종16차: 일정 화면 진입 */}${'' /* 10종12차: 일정 화면 진입 */}${'' /* 10종10차: 일정 화면 진입 */}</div></div>`;   /* 10종1차: 가족 투표 진입 */
 };
 const noTrip = () => `<section class="card">${empty('globe', '선택한 여행이 없어요', '여행을 먼저 만들어 주세요', `<button type="button" class="btn" data-a="newTrip">${ic('plus')}새 여행 만들기</button>`)}</section>`;
 
@@ -2493,6 +2545,7 @@ SCREENS.book = () => {
       <section class="card"><div class="ch"><h2>출발 전 챙길 것</h2></div><p class="sm mut" style="margin-bottom:10px">체크인 열리는 시각과 가족 자리, 숙소에 짐을 못 두는 시간을 미리 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="ckin">${ic('seat', 'sm')}온라인 체크인</button><button type="button" class="btn sm sec" data-a="go" data-v="bag">${ic('locker', 'sm')}짐 맡기기</button></div></section>${'' /* 10종9차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>예약·길 찾기 준비</h2></div><p class="sm mut" style="margin-bottom:10px">인기 식당·체험이 예약을 여는 시각과, 택시에서 보여 줄 현지어 주소를 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="ropen">${ic('ropen', 'sm')}예약 열리는 날</button><button type="button" class="btn sm sec" data-a="go" data-v="addr">${ic('pin', 'sm')}주소 카드</button></div></section>${'' /* 10종10차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>차 빌리기·숙소 나서기</h2></div><p class="sm mut" style="margin-bottom:10px">렌터카 서류·차 상태·반납 시각과, 체크아웃 전에 방에 두고 가는 물건이 없는지 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="rcar">${ic('car', 'sm')}렌터카</button><button type="button" class="btn sm sec" data-a="go" data-v="leave">${ic('door', 'sm')}퇴실 점검</button></div></section>${'' /* 10종12차: 예약 화면 진입 */}
+      <section class="card"><div class="ch"><h2>대여·키 제한</h2></div><p class="sm mut" style="margin-bottom:10px">스키·방한복 대여와 놀이기구 키 제한을 가족 치수와 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="size">${ic('ruler', 'sm')}가족 치수 카드</button></div></section>${'' /* 10종17차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>도움말</h2></div><p class="sm mut">바우처 화면은 인터넷이 없어도 열려요. 공항·호텔에서 화면을 그대로 보여 주세요.</p></section></div></div>`;
 };
 function barcode(code) { let h = ''; for (let i = 0; i < 46; i++) { const c = code.charCodeAt(i % code.length) + i * 7; h += `<i style="width:${(c % 3) + 1}px;margin-right:${((c >> 2) % 3) + 1}px"></i>`; } return h; }
@@ -2529,7 +2582,9 @@ SCREENS.money = () => {
       <div class="stat3" style="margin-top:12px"><div><span>1인당</span><b>${won(s / splitN)}</b></div><div><span>기록</span><b>${ex.length}건</b></div><div><span>현지 통화</span><b>${CUR[t.cur][0]}</b></div></div>
       ${bycat.length ? `<div class="catbar" role="img" aria-label="분류별 지출: ${bycat.map(x => EC[x[0]][0] + ' ' + won(x[1])).join(', ')}">${bycat.map(x => `<i style="width:${x[1] / s * 100}%;background:${EC[x[0]][1]}"></i>`).join('')}</div><div class="legend" aria-hidden="true">${bycat.map(x => `<span><i style="background:${EC[x[0]][1]}"></i>${EC[x[0]][0]} ${Math.round(x[1] / s * 100)}%</span>`).join('')}</div>` : ''}</section>
     <section class="card"><div class="ch"><h2>나눠 내기</h2><button type="button" class="link" data-a="go" data-v="settle">정산 보기</button></div><p class="sm mut">${transfers(t).length ? `보낼 돈이 ${transfers(t).length}건 남아 있어요.` : '모두 정산했어요.'}</p></section>
-    <section class="card"><div class="ch"><h2>선물·귀국 준비</h2></div><p class="sm mut" style="margin-bottom:10px">선물 예산을 챙기고, 산 물건이 면세 한도를 넘는지 확인해요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="gift">${ic('gift', 'sm')}기념품·선물</button><button type="button" class="btn sm sec" data-a="go" data-v="duty">${ic('receipt', 'sm')}면세·귀국 신고</button></div></section></div>
+    <section class="card"><div class="ch"><h2>선물·귀국 준비</h2></div><p class="sm mut" style="margin-bottom:10px">선물 예산을 챙기고, 산 물건이 면세 한도를 넘는지 확인해요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="gift">${ic('gift', 'sm')}기념품·선물</button><button type="button" class="btn sm sec" data-a="go" data-v="duty">${ic('receipt', 'sm')}면세·귀국 신고</button></div></section>
+    <section class="card"><div class="ch"><h2>현금 챙기기</h2></div><p class="sm mut" style="margin-bottom:10px">현금만 받는 곳에 낼 돈과 지갑 속 지폐·동전을 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="cash">${ic('bill', 'sm')}현금 지갑</button></div></section>${'' /* 10종16차: 경비 화면 진입 */}
+    <section class="card"><div class="ch"><h2>면세 쇼핑</h2></div><p class="sm mut" style="margin-bottom:10px">같은 가게에서 같은 날 산 합계로 면세가 되는지 미리 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="tfree">${ic('tag', 'sm')}면세 쇼핑</button></div></section>${'' /* 10종17차: 경비 화면 진입 */}</div>
     <section class="card"><div class="ch"><h2>지출 내역</h2></div><div class="chips" role="group" aria-label="지출 분류"><button type="button" class="chip" data-a="set" data-k="mnF" data-v="all" aria-pressed="${S.mnF === 'all'}">전체</button>${Object.keys(EC).map(k => `<button type="button" class="chip" data-a="set" data-k="mnF" data-v="${k}" aria-pressed="${S.mnF === k}">${EC[k][0]}</button>`).join('')}</div>
       ${list.length ? Object.keys(groups).map(d => `<h3 class="sec-t">${md(d)}</h3><ul class="list">${groups[d].map(e => `<li><button type="button" class="li" data-a="editExp" data-v="${e.id}"><span class="ico" style="color:${EC[e.cat][1]}" aria-hidden="true">${ic(e.cat === 'move' ? 'plane' : e.cat === 'stay' ? 'bed' : e.cat === 'food' ? 'food' : e.cat === 'tour' ? 'flag' : e.cat === 'shop' ? 'shop' : 'coin')}</span><span class="grow"><b class="ell">${esc(e.title)}</b><span class="s">${esc(first(mate(e.payer).name))} 결제 · ${e.split.length}명 나눔${e.cur !== 'KRW' ? ' · ' + money(e.amt, e.cur) : ''}</span></span><span class="amt">${won(krw(e))}</span></button></li>`).join('')}</ul>`).join('')
         : empty('wallet', '이 분류 지출이 없어요', '쓴 돈을 바로 적어 두면 정산이 쉬워요', `<button type="button" class="btn" data-a="addExp">${ic('plus')}경비 추가</button>`)}</section></div>`;
@@ -2614,7 +2669,7 @@ SCREENS.settings = () => {
 
 /* ===== 전체 메뉴 ===== */
 SCREENS.menu = () => {
-  const grp = [['여행', ['trips', 'plan', 'places', 'book']], ['돈', ['money', 'settle']], ['준비·기록', ['pack', 'journal', 'mates']], ['안전·도움', ['vote', 'docs', 'sos', 'ai']], ['출발·귀국', ['dep', 'gift', 'duty']], ['현지·안심', ['pass', 'ins', 'net']], ['변경·대비', ['cxl', 'arrive', 'wxalt']], ['짐·식사·동선', ['lug', 'diet', 'apart']], ['점검·마무리', ['hours', 'pace', 'wrap']], ['체크인·짐·다음 여행', ['ckin', 'bag', 'hol']], ['빙고·주소·예약 열림', ['bingo', 'addr', 'ropen']] /* 10종10차 */, ['렌터카·막차·퇴실', ['rcar', 'last', 'leave']] /* 10종12차 */, ['앱', ['alerts', 'settings']]];   /* 10종1차 · 10종2차: 출발·귀국 */
+  const grp = [['여행', ['trips', 'plan', 'places', 'book']], ['돈', ['money', 'settle']], ['준비·기록', ['pack', 'journal', 'mates']], ['안전·도움', ['vote', 'docs', 'sos', 'ai']], ['출발·귀국', ['dep', 'gift', 'duty']], ['현지·안심', ['pass', 'ins', 'net']], ['변경·대비', ['cxl', 'arrive', 'wxalt']], ['짐·식사·동선', ['lug', 'diet', 'apart']], ['점검·마무리', ['hours', 'pace', 'wrap']], ['체크인·짐·다음 여행', ['ckin', 'bag', 'hol']], ['빙고·주소·예약 열림', ['bingo', 'addr', 'ropen']] /* 10종10차 */, ['렌터카·막차·퇴실', ['rcar', 'last', 'leave']] /* 10종12차 */, ['준비·현금·사진', ['todo', 'cash', 'shot']] /* 10종16차 */, ['빨래·치수·면세', ['wash', 'size', 'tfree']] /* 10종17차 */, ['앱', ['alerts', 'settings']]];   /* 10종1차 · 10종2차: 출발·귀국 */
   return `<button type="button" class="btn sec full" style="justify-content:flex-start;margin-bottom:14px" data-a="pal">${ic('search')}화면·기능 검색<span class="grow"></span><span class="kbd">Ctrl K</span></button>
     ${grp.map(g => `<h2 class="sec-t" style="margin:14px 2px 8px">${g[0]}</h2><div class="mgrid">${g[1].map(r => `<button type="button" data-a="go" data-v="${r}"><span class="ico">${ic(SCR[r].ic)}</span><span class="grow">${SCR[r].t}<small>${SCR[r].d || ''}</small></span></button>`).join('')}</div>`).join('')}`;
 };
@@ -2917,35 +2972,59 @@ function palItems(q) {
     /* 10종5차 */ ['무료 취소 마감 보기', 'hour', () => go('cxl')], ['취소 규정 적기', 'hour', () => A.cxEdit()], ['숙소 도착 시각 알리기', 'key', () => go('arrive')], ['숙소 도착 정보 적기', 'key', () => A.stInfo()], ['날씨 대안 일정', 'cloud', () => go('wxalt')], ['실내 대안 직접 추가', 'cloud', () => A.waNew()],
     /* 10종10차 */ ['여행 빙고', 'bingo', () => go('bingo')], ['빙고 칸 고치기', 'bingo', () => A.bnEdit()], ['주소 카드', 'pin', () => go('addr')], ['택시에 보여 줄 주소', 'pin', () => A.adShow({ dataset: {} })], ['주소 카드 만들기', 'pin', () => A.adNew()], ['예약 열리는 날', 'ropen', () => go('ropen')], ['예약 오픈 시각 적기', 'ropen', () => A.roNew()],
     /* 10종12차 */ ['렌터카 인수·반납', 'car', () => go('rcar')], ['렌터카 적기', 'car', () => A.rcNew()], ['운전자 넣기', 'car', () => A.rcDrvAdd()], ['막차·귀갓길', 'moon', () => go('last')], ['막차 시각 적기', 'moon', () => A.lsEd()], ['퇴실 점검', 'door', () => go('leave')], ['두고 온 물건 문의', 'door', () => A.lvLostNew()],
+    /* 10종16차 */ ['준비 나누기', 'task', () => go('todo')], ['할 일 맡기기', 'task', () => A.tdNew()], ['현금 지갑', 'bill', () => go('cash')], ['환전 적기', 'bill', () => A.csExNew()], ['꼭 남길 사진', 'camera', () => go('shot')], ['찍을 장면 적기', 'camera', () => A.shNew()],
+    /* 10종17차 */ ['빨래 계획', 'wash', () => go('wash')], ['빨래 넣기', 'wash', () => A.waNew()], ['가족 치수 카드', 'ruler', () => go('size')], ['대여·체험 적기', 'ruler', () => A.szANew()], ['면세 쇼핑', 'tag', () => go('tfree')], ['면세 살 것 적기', 'tag', () => A.tfNew()],
     /* 10종9차 */ ['온라인 체크인', 'seat', () => go('ckin')], ['가족 자리 확인', 'seat', () => go('ckin')], ['짐 맡기기', 'locker', () => go('bag')], ['짐 비는 시간 추가', 'locker', () => A.bgNew()], ['다음 여행 찾기', 'cald', () => go('hol')], ['연휴 찾기', 'cald', () => go('hol')], ['가고 싶은 곳 추가', 'star', () => A.hlWish()], ['찜한 연휴 보내기', 'share', () => A.hlShare()],
     /* 10종8차 */ ['운영 시간 점검', 'store', () => go('hours')], ['운영 시간 적기', 'store', () => A.hrNew()], ['운영 시간 물어보기', 'store', () => A.hrAsk()], ['하루 강도 보기', 'gauge', () => go('pace')], ['하루 강도 알리기', 'gauge', () => A.pcShare()], ['돌아와서 마무리', 'inbox', () => go('wrap')], ['돌려받을 돈 적기', 'coin', () => A.wpMoney()], ['마무리 할 일 추가', 'inbox', () => A.wpTask()],
     /* 10종6차 */ ['수하물 무게 재기', 'scale', () => go('lug')], ['가방 무게 추가', 'scale', () => A.luNew()], ['식사 카드 보기', 'food', () => go('diet')], ['식사 카드 크게 보여 주기', 'food', () => A.diShow()], ['알레르기·못 먹는 음식 적기', 'food', () => A.diEdit()], ['따로 다니기', 'split', () => go('apart')], ['따로 다니기 계획 만들기', 'split', () => A.apNew()], ['와이파이 정보 보내기', 'wifi', () => A.netWf()],
     ['사용자 전환', 'users', () => go('settings')], [RT.on ? '오프라인 데모 (연결 끊기)' : '다시 연결', 'info', () => rtSet(!RT.on)]].forEach(a => { if (m(a[0])) out.push({ g: '기능', t: a[0], s: '', ic: a[1], run: a[2] }); });
   if (q && t) {
-    D.items.filter(i => i.trip === t.id && m(i.title + ' ' + i.place)).slice(0, 5).forEach(i => out.push({ g: '일정', t: i.title, s: `${i.day + 1}일차 ${i.time}`, ic: IT[i.type][1], run: () => go('plan', i.day) }));
-    D.bookings.filter(b => m(b.title + ' ' + b.code)).slice(0, 4).forEach(b => out.push({ g: '예약', t: b.title, s: b.code, ic: BT[b.type][1], run: () => { D.active = b.trip; go('voucher', b.id); } }));
-    D.places.filter(p => p.trip === t.id && m(p.name)).slice(0, 4).forEach(p => out.push({ g: '장소', t: p.name, s: PC[p.cat][0], ic: 'pin', run: () => { S.plSel = p.id; go('places'); } }));
+    D.items.filter(i => i.trip === t.id && m(i.title + ' ' + i.place)).forEach(i => out.push({ g: '일정', t: i.title, s: `${i.day + 1}일차 ${i.time}`, ic: IT[i.type][1], run: () => go('plan', i.day) }));
+    D.bookings.filter(b => m(b.title + ' ' + b.code)).forEach(b => out.push({ g: '예약', t: b.title, s: b.code, ic: BT[b.type][1], run: () => { D.active = b.trip; go('voucher', b.id); } }));
+    D.places.filter(p => p.trip === t.id && m(p.name)).forEach(p => out.push({ g: '장소', t: p.name, s: PC[p.cat][0], ic: 'pin', run: () => { S.plSel = p.id; go('places'); } }));
     D.trips.filter(x => m(x.name + ' ' + x.city)).forEach(x => out.push({ g: '여행', t: x.name, s: range(x), ic: 'globe', run: () => go('trip', x.id) }));
   }
   /* 10종14차: 디자인 컨셉 20개 — 검색어가 있을 때만(이름·시대·디자인·컨셉·테마), 아이콘 자리에 견본 */
   if (q) CONCEPTS.filter(([id, n, era]) => m(`디자인 컨셉 테마 ${n} ${era} ${id}`)).forEach(([id, n, era]) => out.push({ g: '디자인', t: '디자인: ' + n, s: era + (id === concept ? ' · 사용 중' : ''), cs: id, run: () => { window.setConcept(id); toast(`디자인을 ${n}${__jo(n, '(으)로')} 바꿨어요`); } }));
   return out;
 }
+/* 10종15차: ⌘K 결과 규칙 — 검색어가 있으면 묶음(화면 → 기능 → 일정 → 예약 → 장소 → 여행 → 디자인, 기존 순서)마다 처음 5개 + "더 보기 (+N)" 줄.
+   전체 상한 없음(일정 5·예약 4·장소 4 제한도 이 규칙으로), "검색 결과 N개" = 펼치지 않은 것까지 실제 일치 수, 입력이 멈추면 한 번 읽어 줌 */
+const PAL_N = 5; let palOpenG = {}, palAll = 0, palT = 0, palQs = '';
+function palRows(q) {
+  const all = palItems(q); palAll = all.length;
+  if (!q.trim()) return all; // 빈 검색 기본 화면은 그대로
+  const cnt = {}, rows = []; all.forEach(o => cnt[o.g] = (cnt[o.g] || 0) + 1);
+  const seen = {}; all.forEach((o, i) => {
+    const k = seen[o.g] = (seen[o.g] || 0) + 1;
+    if (k <= PAL_N || palOpenG[o.g]) rows.push(o);
+    if (!palOpenG[o.g] && cnt[o.g] > PAL_N && k === cnt[o.g]) rows.push({ g: o.g, more: 1, t: `더 보기 (+${cnt[o.g] - PAL_N})`, ic: 'plus' });
+  });
+  return rows;
+}
 function palRender(q) {
-  palList = palItems(q); if (palIdx >= palList.length) palIdx = Math.max(0, palList.length - 1);
+  if (q !== palQs) { palQs = q; palOpenG = {}; }
+  palList = palRows(q); if (palIdx >= palList.length) palIdx = Math.max(0, palList.length - 1);
   let g = '', h = '';
-  palList.forEach((o, i) => { if (o.g !== g) { g = o.g; h += `<li class="g" role="presentation">${g}</li>`; } h += `<li class="o" role="option" id="po${i}" aria-selected="${i === palIdx}" data-pi="${i}">${o.cs ? cswatch(o.cs) : ic(o.ic)}<span class="grow"><b>${esc(o.t)}</b>${o.s ? `<span class="s"> · ${esc(o.s)}</span>` : ''}</span></li>`; });
+  palList.forEach((o, i) => { if (o.g !== g) { g = o.g; h += `<li class="g" role="presentation">${g}</li>`; } h += `<li class="o${o.more ? ' more' : ''}" role="option" id="po${i}" aria-selected="${i === palIdx}" data-pi="${i}">${o.cs ? cswatch(o.cs) : ic(o.ic)}<span class="grow"><b>${esc(o.t)}</b>${o.s ? `<span class="s"> · ${esc(o.s)}</span>` : ''}</span></li>`; });
   const ul = $('#palL'); ul.innerHTML = h || `<li class="g" role="presentation">‘${esc(q)}’ 결과가 없어요</li>`;
   const inp = $('#palQ'); inp.setAttribute('aria-activedescendant', palList.length ? 'po' + palIdx : '');
+  const n = $('#palN'); if (n) n.textContent = q.trim() && palAll ? `검색 결과 ${palAll}개` : '';
   const cur = document.getElementById('po' + palIdx); if (cur) cur.scrollIntoView({ block: 'nearest' });
 }
+function palSay(q) { clearTimeout(palT); palT = setTimeout(() => { const l = $('#palLive'); if (!l || !q.trim()) return; l.textContent = ''; setTimeout(() => { l.textContent = palAll ? `검색 결과 ${palAll}개` : `‘${q.trim()}’ 결과가 없어요`; }, 30); }, 700); }
+function palMore(g) { // "더 보기" → 그 묶음만 다 펼치고 활성 항목 = 펼쳐진 첫 새 항목(더 보기 줄이 있던 자리)
+  const i = palList.findIndex(o => o.more && o.g === g); if (i < 0) return;
+  palOpenG = Object.assign({}, palOpenG, { [g]: 1 }); palIdx = i; const inp = $('#palQ'); palRender(inp ? inp.value : '');
+  if (inp && document.activeElement !== inp) inp.focus({ preventScroll: true });
+}
 function openPal() {
-  palIdx = 0;
+  palIdx = 0; palQs = ''; palOpenG = {};
   openMd(`<div class="pal" role="dialog" aria-modal="true" aria-label="검색 및 바로가기"><div class="pin-in">${ic('search')}<input id="palQ" role="combobox" aria-expanded="true" aria-controls="palL" aria-autocomplete="list" aria-label="화면, 기능, 일정, 예약 검색" placeholder="화면·기능·일정·예약 검색" autocomplete="off"><button type="button" class="ib" data-a="mdX" aria-label="닫기">${ic('x')}</button></div>
-    <ul id="palL" role="listbox" aria-label="검색 결과"></ul><div class="foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> 이동</span><span><span class="kbd">Enter</span> 열기</span><span><span class="kbd">Esc</span> 닫기</span></div></div>`, { pal: true, kind: 'pal' });
+    <ul id="palL" role="listbox" aria-label="검색 결과"></ul><p class="vh" id="palLive" aria-live="polite"></p><div class="foot"><span id="palN" class="pal-n"></span><span><span class="kbd">↑</span> <span class="kbd">↓</span> 이동</span><span><span class="kbd">Enter</span> 열기·펼치기</span><span><span class="kbd">Esc</span> 닫기</span></div></div>`, { pal: true, kind: 'pal' });
   palRender('');
 }
-function palRun(i) { const o = palList[i]; if (!o) return; closeMd(true); o.run(); }
+function palRun(i) { const o = palList[i]; if (!o) return; if (o.more) return palMore(o.g); closeMd(true); o.run(); }
 
 /* ===== 온보딩 (첫 실행 3장) ===== */
 let onbStep = 0;
@@ -2975,7 +3054,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const fn = SUBMIT[f.dataset.form]; if (fn && fn(f) === false) { const bad = f.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); } });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.id === 'palQ') { palIdx = 0; palRender(el.value); return; }
+  if (el.id === 'palQ') { palIdx = 0; palRender(el.value); palSay(el.value); return; }
   if (el.dataset.in === 'fx') { S.fxAmt = el.value; const o = $('#fxOut'); if (o) { const t = T(), cur = t && t.cur !== 'KRW' ? t.cur : 'JPY', a = parseFloat(el.value.replace(/,/g, '')) || 0; o.textContent = S.fxDir === 'f2k' ? won(a * FX[cur]) : money(a / FX[cur], cur); } return; }
   if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const er = document.getElementById(el.id + 'E') || (el.id === 'pkIn' ? $('#pkErr') : null); if (er) er.textContent = ''; }
 });
@@ -3035,7 +3114,9 @@ try { if (!localStorage.getItem('design-r10')) { concept = 'lg'; localStorage.se
 document.documentElement.dataset.concept = concept;
 const dswEl = document.createElement('div'); dswEl.id = 'dsw';
 function renderDsw() {
-  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인</button>
+  dswEl.classList.toggle('open', dswOpen); // 10종15차: 패널이 열려 있으면 겹침 화면 숨김 규칙에서 제외
+  const cn = (CONCEPTS.find(x => x[0] === concept) || [])[1] || '';
+  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인<span class="dsw-cn">· ${cn}</span></button>
     ${dswOpen ? `<div class="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h" aria-hidden="true">디자인 컨셉 ${CONCEPTS.length}가지</div>
       ${CONCEPTS.map(([id, n, era, d]) => `<button type="button" role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}">${cswatch(id)}<span class="dsw-tx"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">새 기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
@@ -3097,6 +3178,8 @@ function seed2() {
     { id: 'a24', cat: 'book', title: '게스트하우스에서 체크인 전에 짐을 맡아 준대요', body: '1일차 12:00부터 · 짐 맡기기에서 확인하세요', r: 'bag', t: '2시간 전', read: false },   /* 10종9차 */
     { id: 'a25', cat: 'book', title: '레트로 찻집 푸딩 자리 예약은 12월 18일에 열려요', body: '10:00 · 30일 전 · 예약 열리는 날에서 알림을 켜 두세요', r: 'ropen', t: '30분 전', read: false },   /* 10종10차 */
     { id: 'a26', cat: 'plan', title: '3일차 밤 막차를 놓칠 수 있어요', body: '나카자키초역 막차 23:58 · 끝 23:50 · 막차·귀갓길에서 확인하세요', r: 'last', t: '20분 전', read: false },   /* 10종12차 */
+    { id: 'a40', cat: 'mate', title: '강다은님이 맛집 목록 정리를 맡았어요', body: '1월 1일까지 · 준비 나누기에서 확인하세요', r: 'todo', t: '1시간 전', read: false },   /* 10종16차 */
+    { id: 'a43', cat: 'money', title: '드러그스토어 합계가 4,600엔이에요', body: '1일차 난바 · 400엔만 더 사면 면세 · 면세 쇼핑에서 확인하세요', r: 'tfree', t: '2시간 전', read: false },   /* 10종17차 */
     { id: 'a3', cat: 'safe', title: '강다은님 여권 남은 기간이 짧아요', body: '2027년 5월 만료 · 귀국 후 6개월이 안 남아요', r: 'docs', t: '2일 전', read: true }];
   return d;
 }
@@ -3580,7 +3663,8 @@ SCREENS.duty = () => {
     <section class="card"><div class="ch"><h2>귀국 전 체크</h2><span class="xs mut">${chk.length}/${DCHK.length}</span></div>
       <ul class="list">${DCHK.map(r => `<li><label class="li" style="cursor:pointer"><input type="checkbox" class="chk-in" id="dc-${r[0]}" data-in="dtChk" data-v="${r[0]}" ${chk.includes(r[0]) ? 'checked' : ''}><span class="grow"><b>${r[1]}</b><span class="s">${r[2]}</span></span></label></li>`).join('')}</ul>
       <button type="button" class="btn full${c.over > 0 ? '' : ' sec'}" style="margin-top:10px" data-a="dtSend">${ic('share', 'sm')}${sent ? '신고서 다시 보내기' : '모바일 신고서 미리 보내기'}</button>
-      ${sent ? `<p class="sm" style="margin-top:8px">${esc(sent.at)} · 신고 ${sent.n}명 <span class="tag ${sent.pend ? 'warn' : ''}">${sent.pend ? '보낼 예정' : '보냄'}</span></p>` : ''}</section></div></div>`;
+      ${sent ? `<p class="sm" style="margin-top:8px">${esc(sent.at)} · 신고 ${sent.n}명 <span class="tag ${sent.pend ? 'warn' : ''}">${sent.pend ? '보낼 예정' : '보냄'}</span></p>` : ''}</section>
+    <section class="card"><div class="ch"><h2>현지 면세 쇼핑</h2></div><p class="sm mut" style="margin-bottom:10px">가게에서 바로 세금을 빼 주는 면세는 가게별 합계로 따로 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="tfree">${ic('tag', 'sm')}면세 쇼핑</button></div></section>${'' /* 10종17차 */}</div></div>`;
 };
 function dtForm() {
   const t = T();
@@ -6286,10 +6370,709 @@ Object.assign(SUBMIT, {
   }
 });
 
+/* ===== 10종16차: 새 기능 3개 — ① 준비 나누기(출발 전 할 일을 동행자에게 맡기기) ② 현금 지갑(현금만 받는 곳·지갑 세기·환전 기록·남은 동전) ③ 꼭 남길 사진(장면·좋은 시간·찍을 사람) ===== */
+// 10종16차: 저장 키 trip-t16-{todo,cash,shot} (서지우는 -p2). 앱 초기화의 'trip-' 지우기에 함께 지워짐
+Object.assign(I, { task: 'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 13l2.5 2.5 4.5-5', bill: 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6.5 10v4M17.5 10v4' });
+const tk16 = n => 'trip-t16-' + n + (P === 'p1' ? '' : '-' + P);
+const T16K = ['todo', 'cash', 'shot'];
+function t16Seed(k) {
+  const p2 = P === 'p2';
+  if (k === 'todo') return { list: (p2 ? [['맛집 목록 정리해서 공유', 'm2', 14, ''], ['간사이 공항 열차 표 알아보기', 'm1', 10, ''], ['eSIM 2명분 신청', 'm1', 7, '11월 21일']]
+    : [['아이 방한 부츠·장갑 사기', 'm2', 30, ''], ['공항 주차 예약', 'm3', 21, ''], ['여행자 보험 가입', 'm1', 14, '11월 18일'], ['엔화 현금 바꾸기', 'm2', 7, ''], ['eSIM 5명분 신청', 'm3', 5, '11월 20일'], ['내 배낭 직접 싸기', 'm4', 2, ''], ['보일러 외출 모드·우편물 멈추기', 'm1', 1, '']])
+    .map((r, i) => ({ id: 'td' + (i + 1), trip: 't1', n: r[0], who: r[1], due: r[2], done: r[3], memo: '', nag: '' })) };
+  if (k === 'cash') return { d: p2 ? { t1: { ex: [{ id: 'cx1', krw: 150000, amt: 16300, where: '공항 환전소', at: '11월 22일' }], cnt: { 10000: 1, 5000: 1, 1000: 1, 100: 3 }, cntAt: '11월 22일', need: { i4: 3000, i5: 1500 }, coin: false, sent: [] } }
+    : { t1: { ex: [{ id: 'cx1', krw: 200000, amt: 21800, where: '은행 앱 환전 · 공항 수령', at: '11월 20일' }], cnt: { 10000: 2, 1000: 1, 500: 1, 100: 3 }, cntAt: '11월 20일', need: { i8: 6000, i14: 5000 }, coin: false, sent: [] } } };
+  return { list: (p2 ? [['도톤보리 강변 야경 둘이', 0, '도톤보리', 'night', 'm2'], ['레트로 찻집 푸딩', 2, '나카자키초', 'any', 'm1']]
+    : [['첫날 공항 출국장 가족 사진', 0, '인천공항 1터미널', 'any', 'm2'], ['다섯 식구 단체 사진 · 시계탑 앞', 1, '시내 중심가', 'any', 'm3'], ['빛 축제 불빛 아래 아이들', 1, '오도리 공원', 'blue', 'm2'], ['청의 호수 설경', 2, '비에이', 'any', 'm1'], ['오타루 운하 해 질 녘', 3, '오타루', 'gold', 'm1']])
+    .map((r, i) => ({ id: 'sh' + (i + 1), trip: 't1', n: r[0], day: r[1], pl: r[2], tm: r[3], who: r[4], done: '', ask: '' })) };
+}
+function t16Load() {
+  T16K.forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(tk16(k))); } catch (e) {} F[k] = v && typeof v === 'object' ? v : t16Seed(k); });
+  if (!Array.isArray(F.todo.list)) F.todo.list = [];
+  if (!F.cash.d || typeof F.cash.d !== 'object') F.cash.d = {};
+  if (!Array.isArray(F.shot.list)) F.shot.list = [];
+  S.tdW = ''; S.shD = '';
+}
+function t16Save(k) { try { localStorage.setItem(tk16(k), JSON.stringify(F[k])); } catch (e) {} }
+const t16Undo = ref => { F.rt.q = F.rt.q.filter(x => x.ref !== ref); rtSave(); };
+
+/* ---------- 10종16차: ① 준비 나누기 — 할 일마다 맡을 사람·마감(출발 n일 전), 사람별 거르기, 끝냄(되돌리기), 챙겨 달라고 알리기(오프라인 대기열), 자주 나누는 준비, 고치기·지우기 ---------- */
+const TD_DUE = [30, 21, 14, 7, 3, 1, 0];
+const TD_TPL = ['환전하기', 'eSIM·로밍 신청', '여행자 보험 가입', '공항 주차 예약', '우편물·택배 멈추기', '상비약 챙기기', '보조 배터리 충전'];
+const TD_ST = { done: ['끝냄', ''], late: ['마감 지남', 'neg'], soon: ['곧 마감', 'warn'], open: ['남음', 'mutd'] };
+const tdList = t => F.todo.list.filter(x => x.trip === t.id);
+const tdDate = (t, x) => { const d = pd(t.start); d.setDate(d.getDate() - x.due); return d; };
+const tdLeft = (t, x) => dDiff(TODAY, tdDate(t, x));
+const tdSt = (t, x) => x.done ? 'done' : tdLeft(t, x) < 0 ? 'late' : tdLeft(t, x) <= 3 ? 'soon' : 'open';
+const tdDueL = (t, x) => { const d = tdDate(t, x); return `${d.getMonth() + 1}월 ${d.getDate()}일까지 · ${x.due ? `출발 ${x.due}일 전` : '출발 당일'}`; };
+const tdLeftL = n => n < 0 ? `${-n}일 지남` : n === 0 ? '오늘까지' : `D-${n}`;
+const tdTop = t => tdList(t).filter(x => !x.done).sort((a, b) => b.due - a.due)[0] || null;
+SCREENS.todo = () => {
+  const t = T(); if (!t) return noTrip();
+  const all = tdList(t), w = S.tdW && t.mates.includes(S.tdW) ? S.tdW : '', l = all.filter(x => !w || x.who === w);
+  const late = all.filter(x => tdSt(t, x) === 'late'), open = all.filter(x => !x.done), done = all.filter(x => x.done), dl = dDiff(TODAY, pd(t.start)), top = tdTop(t);
+  const big = !all.length ? '아직 나눈 일이 없어요' : !open.length ? '준비를 다 마쳤어요' : late.length ? `마감 지난 일 ${late.length}개` : `남은 일 ${open.length}개`;
+  const sub = !all.length ? '환전·eSIM·보험처럼 출발 전에 할 일을 동행자에게 맡겨요' : late.length ? `${esc(late[0].n)} · ${esc(first(mate(late[0].who).name))}님이 맡았어요` : top ? `가장 급한 일: ${esc(top.n)} · ${tdLeftL(tdLeft(t, top))}` : '이제 출발만 남았어요';
+  const sum = `<section class="card"><div class="ch"><h2>준비 나누기</h2><button type="button" class="btn sm" data-a="tdNew">${ic('plus', 'sm')}할 일</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${dl > 0 ? `출발 D-${dl}` : dl === 0 ? '오늘 출발' : '이미 떠난 여행'}</span><b class="ps-big">${big}</b><span class="sm">${sub}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>남은 일</span><b>${open.length}개</b></div><div><span>마감 지남</span><b>${late.length}개</b></div><div><span>끝낸 일</span><b>${done.length}/${all.length}</b></div></div></section>`;
+  const ppl = `<section class="card"><div class="ch"><h2>사람별로 보기</h2></div><div class="chips t16w" role="group" aria-label="맡은 사람으로 거르기"><button type="button" class="chip" data-a="set" data-k="tdW" data-v="" aria-pressed="${!w}">모두 ${all.length}개</button>${t.mates.map(id => `<button type="button" class="chip" data-a="set" data-k="tdW" data-v="${id}" aria-pressed="${w === id}">${esc(first(mate(id).name))} ${all.filter(x => x.who === id && !x.done).length}개</button>`).join('')}</div>
+      <p class="xs mut" style="margin-top:8px">이름 옆 숫자는 그 사람이 아직 안 끝낸 일이에요.</p></section>`;
+  const row = x => { const s = tdSt(t, x), nm = first(mate(x.who).name);
+    return `<li><div class="li ps-li"><button type="button" class="ckb" data-a="tdCk" data-v="${x.id}" aria-pressed="${!!x.done}" aria-label="${esc(x.n)} 끝냄">${ic('check', 'sm')}</button><span class="grow"><b>${esc(x.n)}</b><span class="s">${esc(mate(x.who).name)}${x.who === D.me ? ' (나)' : ''} · ${tdDueL(t, x)}</span>${x.memo ? `<span class="s">${esc(x.memo)}</span>` : ''}
+      <span class="tag ${TD_ST[s][1]}">${x.done ? `${esc(x.done)} 끝냄` : `${TD_ST[s][0]} · ${tdLeftL(tdLeft(t, x))}`}</span>${x.nag && !x.done ? `<span class="tag ${x.pend ? 'warn' : ''}">${x.pend ? '알림 보낼 예정' : `${esc(x.nag)} 알림`}</span>` : ''}</span>
+      <span class="acts">${!x.done && x.who !== D.me ? `<button type="button" class="btn sm sec" data-a="tdNag" data-v="${x.id}" aria-label="${esc(nm)}님에게 ${esc(x.n)} 챙겨 달라고 알리기">알리기</button>` : ''}<button type="button" class="btn sm sec" data-a="tdEd" data-v="${x.id}" aria-label="${esc(x.n)} 고치기">고치기</button><button type="button" class="ibtn" data-a="tdDel" data-v="${x.id}" aria-label="${esc(x.n)} 지우기">${ic('trash', 'sm')}</button></span></div></li>`; };
+  const ord = (a, b) => b.due - a.due, todoL = l.filter(x => !x.done).sort(ord), doneL = l.filter(x => x.done).sort(ord);
+  const list = `<section class="card"><div class="ch"><h2>${w ? `${esc(first(mate(w).name))}님이 맡은 일` : '할 일'}</h2></div>${l.length ? `${todoL.length ? `<ul class="list wp-ck td-list">${todoL.map(row).join('')}</ul>` : '<p class="sm mut">남은 일이 없어요.</p>'}${doneL.length ? `<p class="sm mut td-h">끝낸 일 ${doneL.length}개</p><ul class="list wp-ck td-list">${doneL.map(row).join('')}</ul>` : ''}`
+    : empty('task', w ? '맡은 일이 없어요' : '아직 나눈 일이 없어요', w ? '이 사람에게 새로 맡기거나 다른 일을 옮겨요' : '할 일을 적고 맡을 사람과 마감을 정해요', `<button type="button" class="btn sm" data-a="tdNew">${ic('plus', 'sm')}할 일 맡기기</button>`)}</section>`;
+  const tpl = TD_TPL.filter(n => !all.some(x => x.n === n)).slice(0, 5);
+  const tc = `<section class="card"><div class="ch"><h2>자주 나누는 준비</h2></div>${tpl.length ? `<div class="chips t16w" role="group" aria-label="자주 나누는 준비 넣기">${tpl.map(n => `<button type="button" class="chip" data-a="tdTpl" data-v="${esc(n)}">${ic('plus', 'sm')}${esc(n)}</button>`).join('')}</div><p class="xs mut" style="margin-top:8px">누르면 맡을 사람과 마감을 정하는 창이 열려요.</p>` : '<p class="sm mut">자주 하는 준비는 모두 넣었어요.</p>'}
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="go" data-v="pack">${ic('bag', 'sm')}짐 체크리스트</button><button type="button" class="btn sm sec" data-a="go" data-v="mates">${ic('users', 'sm')}동행자</button></div></section>`;
+  return `<div class="grid2"><div class="stack">${sum}${list}</div><div class="stack">${ppl}${tc}</div></div>`;
+};
+W.todo = t => {
+  const all = t ? tdList(t) : [], open = all.filter(x => !x.done), late = t ? open.filter(x => tdSt(t, x) === 'late') : [], top = late[0] || (t ? tdTop(t) : null);
+  return `<section class="card"><div class="ch"><h2>준비 나누기</h2><button type="button" class="link" data-a="go" data-v="todo">자세히</button></div>
+    ${all.length ? `<span class="sm mut">끝낸 일 ${all.length - open.length}/${all.length}</span><div class="ps-big" style="margin-top:4px">${late.length ? `마감 지난 일 ${late.length}개` : open.length ? `남은 일 ${open.length}개` : '준비 끝'}</div><p class="sm mut" style="margin:2px 0 0">${top ? `${esc(top.n)} · ${esc(first(mate(top.who).name))}` : '이제 출발만 남았어요'}</p>` : '<p class="sm mut">나눈 일이 없어요</p>'}</section>`;
+};
+function tdForm(x, pre) {
+  const t = T(), o = x || { n: pre || '', who: D.me, due: 7, memo: '' }, s0 = pd(t.start);
+  const opt = d => { const dd = new Date(s0); dd.setDate(dd.getDate() - d); return `${d ? `출발 ${d}일 전` : '출발 당일'} · ${dd.getMonth() + 1}월 ${dd.getDate()}일`; };
+  const ds = TD_DUE.includes(o.due) ? TD_DUE : TD_DUE.concat([o.due]).sort((a, b) => b - a);
+  openMd(`${mdHead(x ? '할 일 고치기' : '할 일 맡기기')}<form data-form="tdForm" data-v="${x ? x.id : ''}" novalidate>
+    ${fld('tdfN', '할 일', `<input id="tdfN" class="inp" maxlength="30" value="${esc(o.n)}" placeholder="예: 엔화 현금 바꾸기">`)}
+    <div class="ap-two">${fld('tdfW', '맡을 사람', `<select id="tdfW" class="inp">${t.mates.map(id => `<option value="${id}" ${o.who === id ? 'selected' : ''}>${esc(mate(id).name)}${id === D.me ? ' (나)' : ''}</option>`).join('')}</select>`)}${fld('tdfD', '언제까지', `<select id="tdfD" class="inp">${ds.map(d => `<option value="${d}" ${o.due === d ? 'selected' : ''}>${opt(d)}</option>`).join('')}</select>`)}</div>
+    ${fld('tdfM', '메모', `<input id="tdfM" class="inp" maxlength="40" value="${esc(o.memo || '')}" placeholder="예: 공항 수령, 5명분">`, '비워도 돼요')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">${x ? '저장' : '맡기기'}</button></div></form>`);
+}
+
+/* ---------- 10종16차: ② 현금 지갑 — 지폐·동전 세기(+/−), 현금만 받는 곳(일정에 표시·낼 돈), 모자람/넉넉, 환전 기록·평균 환율, 남은 동전 쓰기·마지막 날 알림, 남은 현금 알리기(오프라인 대기열) ---------- */
+const CS_DEN = { JPY: [10000, 5000, 1000, 500, 100, 50, 10, 5, 1], VND: [500000, 200000, 100000, 50000, 20000, 10000], USD: [100, 50, 20, 10, 5, 1], KRW: [50000, 10000, 5000, 1000, 500, 100] };
+const csCur = t => CS_DEN[t.cur] ? t.cur : 'KRW';
+const csCoin = (cur, v) => (cur === 'JPY' || cur === 'KRW') && v < 1000;
+const csGet = t => {
+  if (!F.cash.d[t.id] || typeof F.cash.d[t.id] !== 'object') F.cash.d[t.id] = { ex: [], cnt: {}, cntAt: '', need: {}, coin: false, sent: [] };
+  const c = F.cash.d[t.id]; ['ex', 'sent'].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; }); ['cnt', 'need'].forEach(k => { if (!c[k] || typeof c[k] !== 'object') c[k] = {}; }); return c;
+};
+const csSum = (t, c) => CS_DEN[csCur(t)].reduce((s, v) => s + v * (+c.cnt[v] || 0), 0);
+const csCoins = (t, c) => CS_DEN[csCur(t)].filter(v => csCoin(csCur(t), v)).reduce((a, v) => [a[0] + (+c.cnt[v] || 0), a[1] + v * (+c.cnt[v] || 0)], [0, 0]);
+const csItems = t => D.items.filter(x => x.trip === t.id && x.type !== 'move' && x.type !== 'stay').sort((a, b) => a.day - b.day || hm(a.time) - hm(b.time));
+const csNeedL = (t, c) => csItems(t).filter(x => c.need[x.id] != null);
+const csNeed = (t, c) => csNeedL(t, c).reduce((s, x) => s + (+c.need[x.id] || 0), 0);
+const csDen = (cur, v) => `${v.toLocaleString('ko-KR')}${CUR[cur][0]} ${csCoin(cur, v) ? '동전' : '지폐'}`;
+SCREENS.cash = () => {
+  const t = T(); if (!t) return noTrip();
+  const cur = csCur(t), c = csGet(t), sum = csSum(t, c), need = csNeed(t, c), gap = sum - need, co = csCoins(t, c), nl = csNeedL(t, c), dom = cur === 'KRW', its = csItems(t);
+  const big = !sum && !need ? '지갑이 비어 있어요' : need && gap < 0 ? `현금이 <span class="num">${money(-gap, cur)}</span> 모자라요` : `지갑에 <span class="num">${money(sum, cur)}</span>`;
+  const sub = need ? `현금만 받는 곳 ${nl.length}곳에 <span class="num">${money(need, cur)}</span> · ${gap < 0 ? '환전하거나 ATM에서 더 찾아 두세요' : `내고도 <span class="num">${money(gap, cur)}</span> 남아요`}` : dom ? '국내 여행이라 원화 현금이에요 · 현금만 받는 곳을 표시해 두세요' : '일정에서 현금만 받는 곳을 표시하면 모자란지 알려 드려요';
+  const hd = `<section class="card cs-sum"><div class="ch"><h2>현금 지갑</h2></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${CUR[cur][1]}${!dom && sum ? ` · 약 <span class="num">${won(Math.round(sum * FX[cur]))}</span>` : ''}</span><b class="ps-big">${big}</b><span class="sm">${sub}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>현금만 받는 곳</span><b>${nl.length}곳</b></div><div><span>동전</span><b>${co[0]}개</b></div><div><span>환전</span><b>${dom ? '필요 없음' : `${c.ex.length}번`}</b></div></div></section>`;
+  const nd = `<section class="card"><div class="ch"><h2>현금만 받는 곳</h2></div><p class="sm mut" style="margin-bottom:8px">카드가 안 되는 식당·체험·자판기를 표시하고 낼 돈을 적어요.</p>
+      ${its.length ? `<ul class="list cs-list">${its.map(x => { const on = c.need[x.id] != null, it = IT[x.type] || ['', 'pin', ''];
+        return `<li><div class="li ps-li"><span class="ico ${it[2]}">${ic(it[1])}</span><span class="grow"><b>${esc(x.title)}</b><span class="s">${x.day + 1}일차 <span class="num">${x.time}</span>${x.place ? ` · ${esc(x.place)}` : ''}</span>${on ? `<span class="tag warn">현금만 · <span class="num">${money(+c.need[x.id] || 0, cur)}</span></span>` : ''}</span>
+          <span class="acts">${on ? `<button type="button" class="btn sm sec" data-a="csNeedEd" data-v="${x.id}" aria-label="${esc(x.title)} 낼 돈 고치기">금액</button><button type="button" class="btn sm sec" data-a="csNeed" data-v="${x.id}" aria-label="${esc(x.title)} 현금만 표시 빼기">표시 빼기</button>` : `<button type="button" class="btn sm sec" data-a="csNeed" data-v="${x.id}" aria-label="${esc(x.title)} 현금만 받는 곳으로 표시">현금만</button>`}</span></div></li>`; }).join('')}</ul>`
+        : empty('cal', '일정이 없어요', '일정을 넣으면 현금만 받는 곳을 표시할 수 있어요', `<button type="button" class="btn sm" data-a="go" data-v="plan">${ic('cal', 'sm')}일정 보기</button>`)}
+      ${need ? `<div class="dp-hd cs-sum" style="margin-top:10px"><span class="k">현금으로 낼 돈</span><b class="ps-big"><span class="num">${money(need, cur)}</span></b><span class="sm">${gap < 0 ? `지갑보다 <span class="num">${money(-gap, cur)}</span> 많아요` : `지갑에 <span class="num">${money(gap, cur)}</span> 남아요`}</span></div>` : ''}</section>`;
+  const wal = `<section class="card"><div class="ch"><h2>지갑 세기</h2><button type="button" class="link" data-a="csZero" ${sum ? '' : 'disabled'}>모두 0으로</button></div><p class="sm mut" style="margin-bottom:8px">${c.cntAt ? `${esc(c.cntAt)}에 센 대로예요. 쓸 때마다 고쳐요.` : '가진 지폐·동전 수를 눌러 세요.'}</p>
+      <ul class="list cs-list">${CS_DEN[cur].map(v => { const n = +c.cnt[v] || 0, nm = csDen(cur, v), cn = csCoin(cur, v);
+        return `<li><div class="li ps-li"><span class="ico ${cn ? 'c4' : 'c3'}">${ic(cn ? 'coin' : 'bill')}</span><span class="grow"><b><span class="num">${money(v, cur)}</span></b><span class="s">${cn ? '동전' : '지폐'}${n ? ` · <span class="num">${money(v * n, cur)}</span>` : ''}</span></span>
+          <span class="acts bg-cnt"><button type="button" class="ibtn" data-a="csCnt" data-k="${v}" data-v="-1" aria-label="${nm} 하나 빼기" ${n <= 0 ? 'disabled' : ''}>−</button><b class="num" aria-live="polite" aria-label="${nm} ${n}개">${n}</b><button type="button" class="ibtn" data-a="csCnt" data-k="${v}" data-v="1" aria-label="${nm} 하나 더하기">+</button></span></div></li>`; }).join('')}</ul>
+      <div class="dp-hd cs-sum" style="margin-top:10px"><span class="k">합계</span><b class="ps-big"><span class="num">${money(sum, cur)}</span></b></div></section>`;
+  const exK = c.ex.reduce((s, x) => s + x.krw, 0), exA = c.ex.reduce((s, x) => s + x.amt, 0);
+  const exC = dom ? '' : `<section class="card"><div class="ch"><h2>환전 기록</h2>${c.ex.length ? `<button type="button" class="btn sm sec" data-a="csExNew">${ic('plus', 'sm')}적기</button>` : ''}</div>
+      ${c.ex.length ? `<ul class="list cs-list">${c.ex.map(x => `<li><div class="li ps-li"><span class="ico c3">${ic('swap')}</span><span class="grow"><b><span class="num">${won(x.krw)}</span> → <span class="num">${money(x.amt, cur)}</span></b><span class="s">${esc(x.at)} · ${esc(x.where || '바꾼 곳 안 적음')}</span><span class="s">1${CUR[cur][0]}당 <span class="num">${(x.krw / x.amt).toFixed(2)}원</span> · 오늘 <span class="num">${FX[cur]}원</span> (모의)</span></span><span class="acts"><button type="button" class="ibtn" data-a="csExDel" data-v="${x.id}" aria-label="${esc(x.at)} 환전 기록 지우기">${ic('trash', 'sm')}</button></span></div></li>`).join('')}</ul>
+        <p class="sm mut" style="margin-top:8px">모두 원화 <span class="num">${won(exK)}</span> → <span class="num">${money(exA, cur)}</span> · 평균 1${CUR[cur][0]}당 <span class="num">${(exK / exA).toFixed(2)}원</span></p>`
+        : empty('swap', '환전 기록이 없어요', '낸 원화와 받은 돈을 적으면 평균 환율을 계산해요', `<button type="button" class="btn sm" data-a="csExNew">${ic('plus', 'sm')}환전 적기</button>`)}</section>`;
+  const coinC = `<section class="card"><div class="ch"><h2>남은 동전 쓰기</h2></div>
+      <div class="dp-hd cs-sum"><span class="k">동전 ${co[0]}개</span><b class="ps-big"><span class="num">${money(co[1], cur)}</span></b><span class="sm">${co[0] ? '동전은 원화로 다시 바꾸기 어려워요 · 마지막 날 먼저 써요' : cur === 'JPY' || cur === 'KRW' ? '지금은 동전이 없어요' : `${CUR[cur][1]}${__jo(CUR[cur][1], '은(는)')} 동전을 거의 안 써요`}</span></div>
+      <ul class="list" style="margin-top:8px"><li><div class="li ps-li"><span class="ico">${ic('shop')}</span><span class="grow"><b>편의점·자판기에서 동전부터 내기</b><span class="s">큰 지폐는 남겨 두면 다음 여행에 써요</span></span></div></li>
+        <li><div class="li ps-li"><span class="ico c1">${ic('plane')}</span><span class="grow"><b>공항 모금함에 넣기</b><span class="s">남은 동전을 기부할 수 있어요 (모의)</span></span></div></li></ul>
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec cs-al" data-a="csCoinAl" aria-pressed="${!!c.coin}">${ic('bell', 'sm')}마지막 날 아침 알림</button><button type="button" class="btn sm sec" data-a="csShare">${ic('share', 'sm')}남은 현금 알리기</button></div>
+      ${c.sent.length ? `<ul class="list" style="margin-top:8px">${c.sent.slice(0, 3).map(a => `<li><div class="li ps-li"><span class="ico">${ic('share')}</span><span class="grow"><b>${esc(a.txt)}</b><span class="s">${esc(a.at)}</span></span><span class="tag ${a.pend ? 'warn' : ''}">${a.pend ? '보낼 예정' : '보냄'}</span></div></li>`).join('')}</ul>` : ''}</section>`;
+  return `<div class="grid2"><div class="stack">${hd}${nd}</div><div class="stack">${wal}${exC}${coinC}</div></div>`;
+};
+W.cash = t => {
+  if (!t) return '';
+  const c = csGet(t), cur = csCur(t), s = csSum(t, c), n = csNeed(t, c);
+  return `<section class="card"><div class="ch"><h2>현금 지갑</h2><button type="button" class="link" data-a="go" data-v="cash">자세히</button></div><span class="sm mut">지갑</span><div class="ps-big" style="margin-top:4px"><span class="num">${money(s, cur)}</span></div>
+    <p class="sm mut" style="margin:2px 0 0">${n ? (s < n ? `현금만 받는 곳에 <span class="num">${money(n - s, cur)}</span> 모자라요` : `현금만 받는 곳 <span class="num">${money(n, cur)}</span> · 넉넉해요`) : '현금만 받는 곳을 표시해 보세요'}</p></section>`;
+};
+function csNeedForm(id) {
+  const t = T(), c = csGet(t), x = D.items.find(i => i.id === id), cur = csCur(t); if (!x) return;
+  openMd(`${mdHead('현금으로 낼 돈')}<form data-form="csNeedF" data-v="${id}" novalidate><p class="sm mut" style="margin-bottom:10px">${x.day + 1}일차 ${x.time} · ${esc(x.title)}</p>
+    ${fld('csnA', `얼마쯤 (${CUR[cur][0]})`, `<input id="csnA" class="inp num" inputmode="numeric" maxlength="9" value="${c.need[id] != null ? +c.need[id] : ''}" placeholder="예: 6000">`, '모르면 넉넉히 어림잡아 적어요')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+function csExForm() {
+  const t = T(), cur = csCur(t);
+  openMd(`${mdHead('환전 적기')}<form data-form="csExF" novalidate>
+    <div class="ap-two">${fld('csxK', '낸 원화 (원)', `<input id="csxK" class="inp num" inputmode="numeric" maxlength="10" placeholder="예: 200000">`)}${fld('csxA', `받은 돈 (${CUR[cur][0]})`, `<input id="csxA" class="inp num" inputmode="numeric" maxlength="10" placeholder="예: 21800">`)}</div>
+    ${fld('csxW', '어디서', `<input id="csxW" class="inp" maxlength="24" placeholder="예: 은행 앱 · 공항 수령">`, '비워도 돼요')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종16차: ③ 꼭 남길 사진 — 장면마다 날·장소·좋은 시간(해 뜨고 지는 시각 모의)·찍을 사람, 그날 일정과 맞춰 보기, 찍음(되돌리기)·내일로 미루기·찍어 달라고 부탁(오프라인 대기열), 일차 거르기, 고치기·지우기 ---------- */
+const SH_TM = { any: ['아무 때나', ''], morn: ['아침 햇살', 'c4'], gold: ['해 질 녘', 'c2'], blue: ['해 진 뒤 푸른빛', 'c1'], night: ['밤 야경', 'c3'] };
+const SH_SUN = { 삿포로: ['07:03', '16:03'], 오사카: ['07:05', '17:12'], 다낭: ['06:12', '17:35'], 제주: ['05:45', '19:35'], 부산: ['05:55', '19:05'] };
+const SH_TPL = ['가족 모두 나온 단체 사진', '아이 키 재기 · 같은 자리 같은 포즈', '숙소 창밖 첫 풍경', '첫 끼 음식', '돌아오는 비행기 창밖'];
+const shSun = t => SH_SUN[t.city] || ['06:40', '18:00'];
+function shWin(t, tm) { const r = hm(shSun(t)[0]), s = hm(shSun(t)[1]); return tm === 'morn' ? [r, r + 60] : tm === 'gold' ? [s - 40, s] : tm === 'blue' ? [s, s + 25] : tm === 'night' ? [s + 60, Math.max(s + 120, 1260)] : null; }
+const shList = t => F.shot.list.filter(x => x.trip === t.id);
+function shFit(t, x) {   // 10종16차: 그날 일정과 장소·시간 맞춰 보기 { ok: true(맞음)/false(시간 다름)/null(일정 밖), txt }
+  const its = D.items.filter(i => i.trip === t.id && i.day === x.day).sort((a, b) => hm(a.time) - hm(b.time)), p = (x.pl || '').replace(/\s/g, '');
+  const hit = p ? its.filter(i => { const a = ((i.place || '') + (i.title || '')).replace(/\s/g, ''), b = (i.place || '').replace(/\s/g, ''); return a.indexOf(p) >= 0 || (b && p.indexOf(b) >= 0); }) : [];
+  const w = shWin(t, x.tm);
+  if (!w) return hit.length ? { ok: true, txt: `${hit[0].time} ${hit[0].title} 때 찍어요` } : { ok: null, txt: '그날 일정에 없는 곳이에요' };
+  const same = hit.filter(i => hm(i.time) <= w[0]).pop() || hit[0], at = its.filter(i => hm(i.time) <= w[0]).pop();
+  if (same && at && same.id === at.id) return { ok: true, txt: `${same.title} 일정과 시간이 맞아요` };
+  if (same) return { ok: false, txt: `${same.title}${__jo(same.title, '은(는)')} ${same.time} 일정이에요 · 좋은 시간은 ${fm8(w[0])}부터` };
+  return { ok: null, txt: at ? `그 시간엔 ${at.title} 일정이에요` : '그날 일정에 없는 곳이에요' };
+}
+SCREENS.shot = () => {
+  const t = T(); if (!t) return noTrip();
+  const all = shList(t), days = tripDays(t), d = S.shD !== '' && S.shD != null && +S.shD < days.length ? +S.shD : -1, l = all.filter(x => d < 0 || x.day === d).sort((a, b) => a.day - b.day || (a.done ? 1 : 0) - (b.done ? 1 : 0));
+  const done = all.filter(x => x.done), sun = shSun(t), bad = all.filter(x => !x.done && shFit(t, x).ok === false);
+  const sum = `<section class="card"><div class="ch"><h2>꼭 남길 사진</h2><button type="button" class="btn sm" data-a="shNew">${ic('plus', 'sm')}장면</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.city)} 해 뜨는 시각 <span class="num">${sun[0]}</span> · 지는 시각 <span class="num">${sun[1]}</span> (모의)</span><b class="ps-big">${!all.length ? '찍을 장면을 정해 보세요' : done.length === all.length ? '다 찍었어요' : `${all.length - done.length}장면 남았어요`}</b><span class="sm">${bad.length ? `${esc(bad[0].n)} · 좋은 시간과 일정이 안 맞아요` : all.length ? '장면마다 좋은 시간과 찍을 사람을 정해 두면 놓치지 않아요' : '가족 단체 사진처럼 꼭 남길 장면을 적어요'}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>찍음</span><b>${done.length}/${all.length}</b></div><div><span>시간 확인</span><b>${bad.length}개</b></div><div><span>부탁함</span><b>${all.filter(x => x.ask).length}개</b></div></div></section>`;
+  const chips = `<div class="chips t16w" role="group" aria-label="일차 고르기"><button type="button" class="chip" data-a="set" data-k="shD" data-v="" aria-pressed="${d < 0}">모두</button>${days.map((x, i) => `<button type="button" class="chip" data-a="set" data-k="shD" data-v="${i}" aria-pressed="${d === i}">${i + 1}일차</button>`).join('')}</div>`;
+  const row = x => { const f = shFit(t, x), w = shWin(t, x.tm), last = x.day >= days.length - 1, nm = first(mate(x.who).name), tm = SH_TM[x.tm] || SH_TM.any;
+    return `<li><div class="li ps-li"><button type="button" class="ckb" data-a="shCk" data-v="${x.id}" aria-pressed="${!!x.done}" aria-label="${esc(x.n)} 찍음">${ic('check', 'sm')}</button><span class="grow"><b>${esc(x.n)}</b><span class="s">${dayLbl(t, x.day)} · ${esc(x.pl || '장소 미정')} · 찍을 사람 ${esc(nm)}</span>
+      <span class="s">${tm[0]}${w ? ` <span class="num">${fm8(w[0])}~${fm8(w[1])}</span>` : ''}${x.done ? '' : ` · ${esc(f.txt)}`}</span>
+      <span class="tag ${x.done ? '' : f.ok === false ? 'warn' : 'mutd'}">${x.done ? `${esc(x.done)} 찍음` : f.ok === false ? '시간 확인' : f.ok ? '일정과 맞음' : '일정 밖'}</span>${x.ask && !x.done ? `<span class="tag ${x.pend ? 'warn' : ''}">${x.pend ? '부탁 보낼 예정' : '부탁함'}</span>` : ''}</span>
+      <span class="acts">${!x.done && x.who !== D.me && !x.ask ? `<button type="button" class="btn sm sec" data-a="shAsk" data-v="${x.id}" aria-label="${esc(nm)}님에게 ${esc(x.n)} 찍어 달라고 부탁">부탁</button>` : ''}${!x.done && !last ? `<button type="button" class="btn sm sec" data-a="shNext" data-v="${x.id}" aria-label="${esc(x.n)} 다음 날로 미루기">내일로</button>` : ''}<button type="button" class="btn sm sec" data-a="shEd" data-v="${x.id}" aria-label="${esc(x.n)} 고치기">고치기</button><button type="button" class="ibtn" data-a="shDel" data-v="${x.id}" aria-label="${esc(x.n)} 지우기">${ic('trash', 'sm')}</button></span></div></li>`; };
+  const list = `<section class="card"><div class="ch"><h2>찍을 장면</h2></div>${chips}${l.length ? `<ul class="list wp-ck sh-list" style="margin-top:10px">${l.map(row).join('')}</ul>`
+    : `<div style="margin-top:10px">${empty('camera', d < 0 ? '찍을 장면이 없어요' : `${d + 1}일차에 찍을 장면이 없어요`, '꼭 남기고 싶은 장면과 좋은 시간을 적어요', `<button type="button" class="btn sm" data-a="shNew">${ic('plus', 'sm')}장면 적기</button>`)}</div>`}</section>`;
+  const win = `<section class="card"><div class="ch"><h2>빛이 좋은 시간</h2></div><ul class="list sh-list">${['morn', 'gold', 'blue', 'night'].map(k => { const w = shWin(t, k);
+      return `<li><div class="li ps-li"><span class="ico ${SH_TM[k][1]}">${ic(k === 'morn' ? 'sun' : k === 'night' ? 'star' : 'camera')}</span><span class="grow"><b>${SH_TM[k][0]}</b><span class="s"><span class="num">${fm8(w[0])}~${fm8(w[1])}</span></span></span></div></li>`; }).join('')}</ul>
+      <p class="xs mut" style="margin-top:8px">${esc(t.city)} 기준 모의 시각이에요. 겨울엔 해가 일찍 져요.</p></section>`;
+  const tpl = SH_TPL.filter(n => !all.some(x => x.n === n));
+  const tc = `<section class="card"><div class="ch"><h2>자주 남기는 장면</h2></div>${tpl.length ? `<div class="chips t16w" role="group" aria-label="자주 남기는 장면 넣기">${tpl.map(n => `<button type="button" class="chip" data-a="shTpl" data-v="${esc(n)}">${ic('plus', 'sm')}${esc(n)}</button>`).join('')}</div>` : '<p class="sm mut">자주 남기는 장면은 모두 넣었어요.</p>'}
+      <p class="xs mut" style="margin-top:8px">같은 자리 같은 포즈로 해마다 찍으면 아이가 자란 게 보여요.</p>
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="go" data-v="journal">${ic('book', 'sm')}여행 기록</button><button type="button" class="btn sm sec" data-a="go" data-v="wrap">${ic('inbox', 'sm')}돌아와서 사진 모으기</button></div></section>`;
+  return `<div class="grid2"><div class="stack">${sum}${list}</div><div class="stack">${win}${tc}</div></div>`;
+};
+W.shot = t => {
+  const all = t ? shList(t) : [], left = all.filter(x => !x.done), nx = left.slice().sort((a, b) => a.day - b.day)[0];
+  return `<section class="card"><div class="ch"><h2>꼭 남길 사진</h2><button type="button" class="link" data-a="go" data-v="shot">자세히</button></div>
+    ${all.length ? `<span class="sm mut">찍음 ${all.length - left.length}/${all.length}</span><div class="ps-big" style="margin-top:4px">${left.length ? `${left.length}장면 남음` : '다 찍었어요'}</div><p class="sm mut" style="margin:2px 0 0">${nx ? `${nx.day + 1}일차 · ${esc(nx.n)}` : `해 지는 시각 ${shSun(t)[1]}`}</p>` : '<p class="sm mut">찍을 장면이 없어요</p>'}</section>`;
+};
+function shForm(x, pre) {
+  const t = T(), days = tripDays(t), o = x || { n: pre || '', day: S.shD !== '' && S.shD != null && +S.shD < days.length ? +S.shD : 0, pl: '', tm: 'any', who: D.me };
+  openMd(`${mdHead(x ? '장면 고치기' : '찍을 장면 적기')}<form data-form="shForm" data-v="${x ? x.id : ''}" novalidate>
+    ${fld('shfN', '어떤 장면', `<input id="shfN" class="inp" maxlength="30" value="${esc(o.n)}" placeholder="예: 다섯 식구 단체 사진">`)}
+    <div class="ap-two">${fld('shfD', '며칠째', `<select id="shfD" class="inp">${days.map((d, i) => `<option value="${i}" ${o.day === i ? 'selected' : ''}>${i + 1}일차 · ${mdS(d)}</option>`).join('')}</select>`)}${fld('shfP', '어디서', `<input id="shfP" class="inp" maxlength="24" value="${esc(o.pl)}" placeholder="예: 오도리 공원">`, '일정의 장소와 맞추면 시간도 봐 드려요')}</div>
+    <div class="ap-two">${fld('shfT', '언제', `<select id="shfT" class="inp">${Object.keys(SH_TM).map(k => { const w = shWin(t, k); return `<option value="${k}" ${o.tm === k ? 'selected' : ''}>${SH_TM[k][0]}${w ? ` · ${fm8(w[0])}~${fm8(w[1])}` : ''}</option>`; }).join('')}</select>`)}${fld('shfW', '찍을 사람', `<select id="shfW" class="inp">${t.mates.map(id => `<option value="${id}" ${o.who === id ? 'selected' : ''}>${esc(mate(id).name)}${id === D.me ? ' (나)' : ''}</option>`).join('')}</select>`)}</div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종16차: 실시간 연결 — 데모 이벤트 '동행자가 할 일 끝냄'·'해 질 녘 30분 전', 오프라인 대기열 처리, AI 답 추가, 위젯 ---------- */
+RT_EV.tddone = ['동행자가 할 일 끝냄', 'task'];
+RT_EV.golden = ['해 질 녘 30분 전', 'camera'];
+Object.assign(RT_DONE, {
+  todo: ref => { const x = F.todo.list.find(y => y.id === ref); if (x) delete x.pend; },
+  cash: ref => { Object.values(F.cash.d).forEach(c => (c.sent || []).forEach(a => { if (a.id === ref) delete a.pend; })); },
+  shot: ref => { const x = F.shot.list.find(y => y.id === ref); if (x) delete x.pend; }
+});
+const rtFlush12 = rtFlush;
+rtFlush = function () { const n = rtFlush12(); T16K.forEach(t16Save); return n; };   // 10종16차: 대기열을 보낸 뒤 새 저장소도 함께 저장
+const rtEmit12 = rtEmit;
+rtEmit = function (k) {
+  if (k !== 'tddone' && k !== 'golden') return rtEmit12(k);
+  const t = T(); if (!t) return; let a = null;
+  if (k === 'tddone') {
+    const x = tdList(t).filter(y => !y.done && y.who !== D.me).sort((p, q) => q.due - p.due)[0];
+    if (!x) { toast('다른 사람이 맡은 남은 일이 없어요'); return; }
+    x.done = todayS(); delete x.pend; t16Save('todo');
+    a = { cat: 'mate', title: `${first(mate(x.who).name)}님이 ‘${x.n}’${__jo(x.n, '을(를)')} 끝냈어요`, body: `${t.name} · 준비 나누기 (모의)`, r: 'todo' };
+  } else {
+    const l = shList(t).filter(y => !y.done), x = l.find(y => y.tm === 'gold' || y.tm === 'blue') || null;
+    if (!x) { toast('해 질 녘에 찍을 장면이 없어요'); return; }
+    a = { cat: 'plan', title: `30분 뒤 해가 져요 · ${x.n}`, body: `${t.city} 해 지는 시각 ${shSun(t)[1]} · ${x.pl || '장소 미정'} · 찍을 사람 ${first(mate(x.who).name)} (모의)`, r: 'shot' };
+  }
+  Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
+  toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+};
+window.__rt.emit = k => rtEmit(k);   // 10종16차: 데모 훅도 새 이벤트를 쓰게
+const aiAnswer12 = aiAnswer;
+aiAnswer = function (q) {
+  const t = T(), has = (...w) => w.some(x => q.indexOf(x) >= 0);
+  if (t && has('할 일', '맡은 일', '누가 맡', '나눠 맡', '준비 나누', '맡았', '맡을')) {
+    const all = tdList(t), open = all.filter(x => !x.done), late = open.filter(x => tdSt(t, x) === 'late');
+    if (!all.length) return { a: '아직 나눈 준비가 없어요. 환전·eSIM·보험처럼 출발 전에 할 일을 동행자에게 맡겨 보세요.', links: [['준비 나누기', 'todo']] };
+    const by = t.mates.map(id => [id, open.filter(x => x.who === id).length]).filter(x => x[1]).map(x => `${first(mate(x[0]).name)} ${x[1]}개`).join(', ');
+    return { a: open.length ? `남은 일 ${open.length}개예요(${by}).${late.length ? ` ${late[0].n}${__jo(late[0].n, '은(는)')} 마감이 지났어요.` : ''}` : `나눈 일 ${all.length}개를 모두 끝냈어요.`, links: [['준비 나누기', 'todo']] };
+  }
+  if (t && has('현금', '동전', '지갑')) {
+    const c = csGet(t), cur = csCur(t), s = csSum(t, c), n = csNeed(t, c), co = csCoins(t, c);
+    return { a: `지갑에 ${money(s, cur)} 있어요.${n ? ` 현금만 받는 곳 ${csNeedL(t, c).length}곳에 ${money(n, cur)}${__jo(money(n, cur), '이(가)')} 필요해서 ${s < n ? `${money(n - s, cur)} 모자라요.` : '넉넉해요.'}` : ' 현금만 받는 곳을 표시하면 모자란지 알려 드려요.'}${co[0] ? ` 동전 ${co[0]}개는 마지막 날 먼저 쓰세요.` : ''}`, links: [['현금 지갑', 'cash']] };
+  }
+  if (t && has('사진', '노을', '해 질', '해질', '찍을')) {
+    const l = shList(t).filter(x => !x.done), b = l.find(x => shFit(t, x).ok === false);
+    return { a: `${t.city} 해 지는 시각은 ${shSun(t)[1]}이에요(모의).${l.length ? ` 아직 찍을 장면이 ${l.length}개예요.` : ' 정한 장면은 다 찍었어요.'}${b ? ` ‘${b.n}’${__jo(b.n, '은(는)')} 좋은 시간과 일정이 안 맞아요.` : ''}`, links: [['꼭 남길 사진', 'shot']] };
+  }
+  return aiAnswer12(q);
+};
+AIQ.push('누가 무슨 준비 맡았어?', '현금 얼마나 있어야 해?', '사진 언제 찍으면 좋아?');
+WIDGETS.push(['todo', '준비 나누기'], ['cash', '현금 지갑'], ['shot', '꼭 남길 사진']);
+
+/* ---------- 10종16차: 동작 · 제출 ---------- */
+const tdSave = () => { t16Save('todo'); render(); }, csSave = () => { t16Save('cash'); render(); }, shSave = () => { t16Save('shot'); render(); };
+const tdFind = id => F.todo.list.find(x => x.id === id), shFind = id => F.shot.list.find(x => x.id === id);
+Object.assign(A, {
+  tdNew: () => { if (S.r !== 'todo') go('todo'); if (T()) tdForm(); },
+  tdTpl: el => { if (T()) tdForm(null, el.dataset.v); },
+  tdEd: el => { const x = tdFind(el.dataset.v); if (x) tdForm(x); },
+  tdCk: el => { const t = T(), x = tdFind(el.dataset.v); if (!x) return; const was = x.done; x.done = was ? '' : todayS(); tdSave(); fcs(`[data-a="tdCk"][data-v="${x.id}"]`);
+    const left = tdList(t).filter(y => !y.done).length;
+    toast(was ? '끝낸 표시를 취소했어요' : left ? `‘${x.n}’ 끝냈어요 · 남은 일 ${left}개` : '준비를 다 마쳤어요', () => { x.done = was; tdSave(); }); },
+  tdNag: el => { const x = tdFind(el.dataset.v); if (!x) return; const was = { nag: x.nag, pend: x.pend }, ok = rtSend('todo', x.id, '할 일 알림'); x.nag = todayS(); if (ok) delete x.pend; else x.pend = true; tdSave(); $('#pgT').focus();
+    toast(ok ? `${first(mate(x.who).name)}님에게 ‘${x.n}’ 챙겨 달라고 알렸어요` : '오프라인이에요 · 연결되면 알릴게요', () => { x.nag = was.nag; if (was.pend) x.pend = true; else delete x.pend; t16Undo(x.id); tdSave(); }); },
+  tdDel: el => { const x = tdFind(el.dataset.v); if (!x) return;
+    confirmMd({ t: `‘${esc(x.n)}’${__jo(x.n, '을(를)')} 지울까요?`, d: '맡은 사람과 마감도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = F.todo.list.indexOf(x); F.todo.list.splice(i, 1); t16Undo(x.id); tdSave(); $('#pgT').focus();
+      toast('할 일을 지웠어요', () => { F.todo.list.splice(i, 0, x); tdSave(); }); }); },
+  csCnt: el => { const t = T(), c = csGet(t), v = +el.dataset.k, n = Math.max(0, (+c.cnt[v] || 0) + (+el.dataset.v)); c.cnt[v] = n; c.cntAt = todayS(); csSave();
+    const sel = `[data-a="csCnt"][data-k="${v}"][data-v="${el.dataset.v}"]`, b = document.querySelector(sel); if (b && !b.disabled) b.focus(); else fcs(`[data-a="csCnt"][data-k="${v}"][data-v="1"]`); },
+  csZero: () => { const c = csGet(T()), was = c.cnt; c.cnt = {}; csSave(); $('#pgT').focus(); toast('지갑을 0으로 비웠어요', () => { c.cnt = was; csSave(); }); },
+  csNeed: el => { const t = T(), c = csGet(t), id = el.dataset.v, x = D.items.find(i => i.id === id); if (!x) return;
+    if (c.need[id] != null) { const was = c.need[id]; delete c.need[id]; csSave(); fcs(`[data-a="csNeed"][data-v="${id}"]`); toast(`${x.title} 현금 표시를 뺐어요`, () => { c.need[id] = was; csSave(); }); return; }
+    csNeedForm(id); },
+  csNeedEd: el => csNeedForm(el.dataset.v),
+  csExNew: () => { if (S.r !== 'cash') go('cash'); const t = T(); if (!t) return; if (csCur(t) === 'KRW') { toast('국내 여행은 환전 기록이 필요 없어요'); return; } csExForm(); },
+  csExDel: el => { const c = csGet(T()), i = c.ex.findIndex(x => x.id === el.dataset.v); if (i < 0) return; const x = c.ex[i];
+    confirmMd({ t: '환전 기록을 지울까요?', d: `${esc(x.at)} · ${won(x.krw)} 기록이 지워져요. 지갑 금액은 그대로예요.`, ok: '지우기', danger: true }, () => { c.ex.splice(i, 1); csSave(); $('#pgT').focus(); toast('환전 기록을 지웠어요', () => { c.ex.splice(i, 0, x); csSave(); }); }); },
+  csCoinAl: () => { const c = csGet(T()); c.coin = !c.coin; csSave(); fcs('[data-a="csCoinAl"]'); toast(c.coin ? '마지막 날 아침에 남은 동전을 알려 드릴게요' : '동전 알림을 껐어요', () => { c.coin = !c.coin; csSave(); }); },
+  csShare: () => { const t = T(), c = csGet(t), cur = csCur(t), co = csCoins(t, c), s = { id: 'cs' + Date.now(), txt: `지갑 ${money(csSum(t, c), cur)} · 동전 ${co[0]}개`, at: todayS() }, ok = rtSend('cash', s.id, '남은 현금 알림'); if (!ok) s.pend = true;
+    c.sent.unshift(s); csSave(); fcs('[data-a="csShare"]');
+    toast(ok ? `${t.mates.length > 2 ? '가족' : '동행자'}에게 남은 현금을 알렸어요` : '오프라인이에요 · 연결되면 보낼게요', () => { c.sent = c.sent.filter(y => y.id !== s.id); t16Undo(s.id); csSave(); }); },
+  shNew: () => { if (S.r !== 'shot') go('shot'); if (T()) shForm(); },
+  shTpl: el => { if (T()) shForm(null, el.dataset.v); },
+  shEd: el => { const x = shFind(el.dataset.v); if (x) shForm(x); },
+  shCk: el => { const t = T(), x = shFind(el.dataset.v); if (!x) return; const was = x.done; x.done = was ? '' : todayS(); shSave(); fcs(`[data-a="shCk"][data-v="${x.id}"]`);
+    const left = shList(t).filter(y => !y.done).length;
+    toast(was ? '찍음 표시를 취소했어요' : left ? `‘${x.n}’ 찍었어요 · ${left}장면 남음` : '꼭 남길 사진을 다 찍었어요', () => { x.done = was; shSave(); }); },
+  shNext: el => { const t = T(), x = shFind(el.dataset.v); if (!x || x.day >= tripDays(t).length - 1) return; const was = x.day; x.day++; shSave(); $('#pgT').focus(); toast(`‘${x.n}’${__jo(x.n, '을(를)')} ${x.day + 1}일차로 미뤘어요`, () => { x.day = was; shSave(); }); },
+  shAsk: el => { const x = shFind(el.dataset.v); if (!x) return; const ok = rtSend('shot', x.id, '사진 부탁'); x.ask = todayS(); if (ok) delete x.pend; else x.pend = true; shSave(); $('#pgT').focus();
+    toast(ok ? `${first(mate(x.who).name)}님에게 ‘${x.n}’ 부탁했어요` : '오프라인이에요 · 연결되면 부탁할게요', () => { x.ask = ''; delete x.pend; t16Undo(x.id); shSave(); }); },
+  shDel: el => { const x = shFind(el.dataset.v); if (!x) return;
+    confirmMd({ t: `‘${esc(x.n)}’ 장면을 지울까요?`, d: '찍음 표시와 부탁 기록도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = F.shot.list.indexOf(x); F.shot.list.splice(i, 1); t16Undo(x.id); shSave(); $('#pgT').focus();
+      toast('장면을 지웠어요', () => { F.shot.list.splice(i, 0, x); shSave(); }); }); }
+});
+Object.assign(SUBMIT, {
+  tdForm(f) {
+    const t = T(), id = f.dataset.v, x = id ? tdFind(id) : null, n = val('tdfN'), who = val('tdfW'), due = +val('tdfD');
+    const ok1 = setErr('tdfN', !n ? '할 일을 적어 주세요' : n.length < 2 ? '조금 더 자세히 적어 주세요' : tdList(t).some(y => y.n === n && y !== x) ? '이미 있는 일이에요' : ''), ok2 = setErr('tdfW', !t.mates.includes(who) ? '맡을 사람을 골라 주세요' : '');
+    if (!ok1 || !ok2) return false;
+    const o = { n, who, due: TD_DUE.includes(due) || (x && x.due === due) ? due : 7, memo: val('tdfM') };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); tdSave(); toast('할 일을 고쳤어요', () => { Object.assign(x, was); tdSave(); }); return true; }
+    const y = Object.assign({ id: 'td' + Date.now(), trip: t.id, done: '', nag: '' }, o); F.todo.list.push(y); S.tdW = ''; closeMd(); tdSave(); $('#pgT').focus();
+    toast(`${who === D.me ? '나' : first(mate(who).name) + '님'}에게 ‘${n}’${__jo(n, '을(를)')} 맡겼어요`, () => { F.todo.list = F.todo.list.filter(z => z.id !== y.id); tdSave(); }); return true;
+  },
+  csNeedF(f) {
+    const t = T(), c = csGet(t), id = f.dataset.v, a = val('csnA').replace(/[,\s]/g, '');
+    if (!setErr('csnA', !/^\d{1,9}$/.test(a) || +a <= 0 ? '0보다 큰 숫자로 적어 주세요' : '')) return false;
+    const was = c.need[id]; c.need[id] = +a; closeMd(); csSave(); fcs(`[data-a="csNeedEd"][data-v="${id}"]`);
+    const s = csSum(t, c), n = csNeed(t, c), cur = csCur(t);
+    toast(s < n ? `현금이 ${money(n - s, cur)} 모자라요` : `현금만 받는 곳 ${money(n, cur)} · 지갑으로 충분해요`, () => { if (was == null) delete c.need[id]; else c.need[id] = was; csSave(); }); return true;
+  },
+  csExF() {
+    const t = T(), c = csGet(t), cur = csCur(t), k = val('csxK').replace(/[,\s]/g, ''), a = val('csxA').replace(/[,\s]/g, '');
+    const ok1 = setErr('csxK', !/^\d{3,10}$/.test(k) ? '낸 원화를 숫자로 적어 주세요' : ''), ok2 = setErr('csxA', !/^\d{1,10}$/.test(a) || +a <= 0 ? '받은 돈을 숫자로 적어 주세요' : ok1 && FX[cur] && (+k / +a > FX[cur] * 2 || +k / +a < FX[cur] / 2) ? `환율이 너무 달라요 · 오늘은 1${CUR[cur][0]}당 ${FX[cur]}원쯤이에요` : '');
+    if (!ok1 || !ok2) return false;
+    const x = { id: 'cx' + Date.now(), krw: +k, amt: +a, where: val('csxW'), at: todayS() }; c.ex.unshift(x); closeMd(); csSave(); $('#pgT').focus();
+    toast(`환전을 적었어요 · 1${CUR[cur][0]}당 ${(x.krw / x.amt).toFixed(2)}원`, () => { c.ex = c.ex.filter(y => y.id !== x.id); csSave(); }); return true;
+  },
+  shForm(f) {
+    const t = T(), id = f.dataset.v, x = id ? shFind(id) : null, n = val('shfN'), day = +val('shfD'), tm = val('shfT'), who = val('shfW');
+    const ok1 = setErr('shfN', !n ? '어떤 장면인지 적어 주세요' : n.length < 2 ? '조금 더 자세히 적어 주세요' : shList(t).some(y => y.n === n && y !== x) ? '이미 있는 장면이에요' : ''), ok2 = setErr('shfW', !t.mates.includes(who) ? '찍을 사람을 골라 주세요' : '');
+    if (!ok1 || !ok2) return false;
+    const o = { n, day: day >= 0 && day < tripDays(t).length ? day : 0, pl: val('shfP'), tm: SH_TM[tm] ? tm : 'any', who };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); shSave(); toast('장면을 고쳤어요', () => { Object.assign(x, was); shSave(); }); return true; }
+    const y = Object.assign({ id: 'sh' + Date.now(), trip: t.id, done: '', ask: '' }, o); F.shot.list.push(y); closeMd(); shSave(); $('#pgT').focus();
+    const fit = shFit(t, y); toast(`‘${n}’${__jo(n, '을(를)')} 적었어요${fit.ok === false ? ' · 좋은 시간과 일정이 달라요' : ''}`, () => { F.shot.list = F.shot.list.filter(z => z.id !== y.id); shSave(); }); return true;
+  }
+});
+
+/* ===== 10종17차: 새 기능 3개 — ① 빨래 계획(옷 며칠 치·몇 일차 밤 빨래·마르는 시간·담당) ② 가족 치수 카드(키·신발·옷 치수, 대여·키 제한 체험과 맞춰 보기, 크게 보여 주기) ③ 면세 쇼핑(같은 가게·같은 날 합계, 여권, 뜯지 말 봉투) ===== */
+// 10종17차: 저장 키 trip-t17-{wash,size,tfree} (서지우는 -p2). 앱 초기화의 'trip-' 지우기에 함께 지워짐
+Object.assign(I, { wash: 'M5 3h14v18H5zM5 7h14M8 5h.01M11 5h.01M12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', ruler: 'M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2', tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01' });
+const tk17 = n => 'trip-t17-' + n + (P === 'p1' ? '' : '-' + P);
+const T17K = ['wash', 'size', 'tfree'];
+function t17Seed(k) {
+  const p2 = P === 'p2';
+  if (k === 'wash') return { d: p2 ? { t1: { how: 'near', dry: true, packed: 2, list: [] } }
+    : { t1: { how: 'coin', dry: true, packed: 3, list: [{ id: 'wa1', day: 2, who: 'm2', loads: 2, memo: '투어 다녀와서 · 방한복은 빼고', st: '', done: '', ask: '' }] } } };
+  if (k === 'size') return p2 ? { p: { m1: { h: 162, shoe: 235, top: 'S', at: '2026-10-02' }, m2: { h: 168, shoe: 245, top: 'M', at: '2026-10-02' } },
+      acts: [{ id: 'sz1', trip: 't1', n: '기모노 대여 · 반나절', kind: 'rent', minH: 0, maxH: 0, need: ['h', 'top'], who: ['m1', 'm2'], sent: '' }, { id: 'sz2', trip: 't1', n: '놀이공원 롤러코스터', kind: 'ride', minH: 132, maxH: 195, need: ['h'], who: ['m1', 'm2'], sent: '' }] }
+    : { p: { m1: { h: 178, shoe: 270, top: 'L', at: '2026-11-01' }, m2: { h: 163, shoe: 240, top: 'M', at: '2026-11-01' }, m3: { h: 181, shoe: 280, top: 'XL', at: '2026-11-01' }, m4: { h: 134, shoe: 210, top: '140', at: '2026-05-10' }, m5: { h: 116, shoe: 180, top: '', at: '2026-05-10' } },
+      acts: [{ id: 'sz1', trip: 't1', n: '눈썰매장 방한복·부츠 대여', kind: 'rent', minH: 0, maxH: 0, need: ['shoe', 'top'], who: ['m2', 'm4', 'm5'], sent: '' },
+        { id: 'sz2', trip: 't1', n: '실내 놀이터 회전 썰매', kind: 'ride', minH: 120, maxH: 0, need: ['h'], who: ['m4', 'm5'], sent: '' },
+        { id: 'sz3', trip: 't1', n: '스키 장비 대여 · 어른', kind: 'rent', minH: 0, maxH: 0, need: ['h', 'shoe'], who: ['m1', 'm3'], sent: '' }] };
+  return { d: p2 ? { t1: { list: [['드러그스토어 · 난바', 0, '마스크팩·립밤', 2800, 'con', 'm2'], ['드러그스토어 · 난바', 0, '소화제·파스', 1800, 'con', 'm2'], ['문구 잡화점 · 우메다', 2, '만년필', 7200, 'gen', 'm1']].map((r, i) => ({ id: 'tf' + (i + 1), shop: r[0], day: r[1], n: r[2], amt: r[3], kind: r[4], who: r[5], bought: '', tf: '', open: false })), pp: {}, sent: [] } }
+    : { t1: { list: [['드러그스토어 · 역 앞', 1, '아이 감기약·파스', 3800, 'con', 'm2'], ['드러그스토어 · 역 앞', 1, '핸드크림·입욕제', 2100, 'con', 'm2'], ['오르골 가게 · 오타루', 3, '오르골 2개', 4200, 'gen', 'm1'], ['과자 가게 · 역 앞 상가', 4, '회사 선물 과자 6상자', 6400, 'con', 'm2']].map((r, i) => ({ id: 'tf' + (i + 1), shop: r[0], day: r[1], n: r[2], amt: r[3], kind: r[4], who: r[5], bought: '', tf: '', open: false })), pp: { m2: true }, sent: [] } } };
+}
+function t17Load() {
+  T17K.forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(tk17(k))); } catch (e) {} F[k] = v && typeof v === 'object' ? v : t17Seed(k); });
+  if (!F.wash.d || typeof F.wash.d !== 'object') F.wash.d = {};
+  if (!F.size.p || typeof F.size.p !== 'object') F.size.p = {};
+  if (!Array.isArray(F.size.acts)) F.size.acts = [];
+  if (!F.tfree.d || typeof F.tfree.d !== 'object') F.tfree.d = {};
+}
+function t17Save(k) { try { localStorage.setItem(tk17(k), JSON.stringify(F[k])); } catch (e) {} }
+const t17Undo = ref => { F.rt.q = F.rt.q.filter(x => x.ref !== ref); rtSave(); };
+const t17Day = (t, d) => { const x = pd(t.start); x.setDate(x.getDate() + d); return `${x.getMonth() + 1}월 ${x.getDate()}일`; };
+
+/* ---------- 10종17차: ① 빨래 계획 — 숙소 빨래 방법·건조기·옷 며칠 치, 날마다 남은 옷(모자라는 날), 몇 일차 밤 빨래(담당·통 수), 세탁 시작→끝나는 시각, 다 함(되돌리기), 담당에게 알리기(오프라인 대기열), 코인 비용 ---------- */
+const WA_HOW = { room: ['방 안 세탁기', 'c3'], coin: ['숙소 코인 세탁실', 'c1'], near: ['근처 빨래방', 'c4'], hand: ['손빨래', 'c2'], none: ['빨래할 곳 없음', ''] };
+const WA_COST = { JPY: [400, 300], KRW: [4000, 3000], VND: [40000, 30000], USD: [3, 2] };
+const waGet = t => {
+  if (!F.wash.d[t.id] || typeof F.wash.d[t.id] !== 'object') F.wash.d[t.id] = { how: 'room', dry: true, packed: 3, list: [] };
+  const w = F.wash.d[t.id]; if (!Array.isArray(w.list)) w.list = []; if (!WA_HOW[w.how]) w.how = 'room'; w.packed = Math.max(1, Math.min(14, +w.packed || 3)); return w;
+};
+const waLoads = t => Math.max(1, Math.ceil(t.mates.length / 3));
+const waPaid = w => w.how === 'coin' || w.how === 'near';
+const waCost = (t, w, x) => { const c = WA_COST[t.cur] || WA_COST.KRW; return waPaid(w) ? (c[0] + (w.dry ? c[1] : 0)) * (x ? x.loads : waLoads(t)) : 0; };
+function waSim(t, w) {   // 10종17차: 날마다 아침에 갈아입고 남은 옷(며칠 치). 빨래한 옷은 건조기면 다음 날 아침, 널어 말리면 이틀 뒤 아침에 돌아옴
+  const n = tripDays(t).length, back = {}, out = []; let clean = w.packed, worn = 0;
+  for (let d = 0; d < n; d++) {
+    clean += back[d] || 0; const short = clean <= 0; if (!short) { clean--; worn++; }
+    const p = w.how !== 'none' ? w.list.find(x => x.day === d) : null;
+    if (p && worn) { const k = d + (w.dry && w.how !== 'hand' ? 1 : 2); back[k] = (back[k] || 0) + worn; worn = 0; }
+    out.push({ d, left: clean, short, p });
+  }
+  return out;
+}
+const waNight = (t, d) => { const its = D.items.filter(x => x.trip === t.id && x.day === d);
+  return its.some(x => x.type === 'rest') ? ['쉬는 저녁', ''] : its.some(x => x.type !== 'stay' && x.type !== 'move' && hm(x.time) >= 1020) ? ['늦게 돌아오는 날', 'warn'] : null; };
+const waEnd = (w, x) => { const m = x.st + 45 + (w.dry && w.how !== 'hand' ? 40 : 0); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const waHM = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+SCREENS.wash = () => {
+  const t = T(); if (!t) return noTrip();
+  const w = waGet(t), sim = waSim(t, w), n = sim.length, sh = sim.filter(x => x.short), cur = t.cur || 'KRW', hw = WA_HOW[w.how];
+  const tot = w.list.reduce((s, x) => s + waCost(t, w, x), 0), done = w.list.filter(x => x.done).length;
+  const big = sh.length ? `${sh[0].d + 1}일차 아침에 갈아입을 옷이 없어요` : n <= w.packed ? '빨래 없이도 옷이 넉넉해요' : '계획대로면 옷이 모자라지 않아요';
+  const sub = sh.length ? `그 전날 밤에 빨래를 넣거나 옷을 하루 치 더 챙겨요 · 모자라는 날 ${sh.length}일` : n > w.packed ? `옷 ${w.packed}일 치로 ${n}일 여행 · 짐에서 ${n - w.packed}일 치를 줄였어요` : `${n}일 여행에 옷 ${w.packed}일 치를 챙겨요`;
+  const hd = `<section class="card"><div class="ch"><h2>빨래 계획</h2><button type="button" class="btn sm" data-a="waNew">${ic('plus', 'sm')}빨래 넣기</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${n}일 · ${t.mates.length}명</span><b class="ps-big">${big}</b><span class="sm">${sub}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>빨래하는 밤</span><b>${w.list.length}번</b></div><div><span>다 한 빨래</span><b>${done}/${w.list.length}</b></div><div><span>빨래 비용</span><b${waPaid(w) ? ' class="num"' : ''}>${waPaid(w) ? money(tot, cur) : '없음'}</b></div></div></section>`;
+  const how = `<section class="card"><div class="ch"><h2>숙소 빨래 방법</h2><button type="button" class="btn sm sec" data-a="waSet">${ic('pen', 'sm')}바꾸기</button></div>
+      <ul class="list wa-list"><li><div class="li ps-li"><span class="ico ${hw[1]}">${ic('wash')}</span><span class="grow"><b>${hw[0]}</b><span class="s">${w.how === 'none' ? '빨래 계획을 세워도 남은 옷 계산에서 빠져요' : w.dry && w.how !== 'hand' ? '건조기 있음 · 밤에 돌리면 다음 날 아침에 입어요' : '널어 말려요 · 이틀 뒤 아침부터 다시 입어요'}</span></span></div></li>
+        <li><div class="li ps-li"><span class="ico c2">${ic('bag')}</span><span class="grow"><b>옷 ${w.packed}일 치 챙김</b><span class="s">한 사람 기준 · 위아래·속옷·양말</span></span></div></li></ul>
+      ${waPaid(w) ? `<p class="sm mut" style="margin-top:8px">한 번에 ${waLoads(t)}통쯤 · 1통 세탁 <span class="num">${money((WA_COST[cur] || WA_COST.KRW)[0], cur)}</span>${w.dry ? ` + 건조 <span class="num">${money((WA_COST[cur] || WA_COST.KRW)[1], cur)}</span>` : ''} (모의) · 동전으로 내는 곳이 많아요</p><div class="acts" style="margin-top:8px"><button type="button" class="btn sm sec" data-a="go" data-v="cash">${ic('bill', 'sm')}현금 지갑</button></div>` : ''}</section>`;
+  const days = `<section class="card"><div class="ch"><h2>날마다 남은 옷</h2></div><p class="sm mut" style="margin-bottom:8px">아침에 갈아입고 남은 깨끗한 옷이에요.</p>
+      <ul class="list wa-list">${sim.map(x => { const nt = waNight(t, x.d), last = x.d === n - 1;
+        return `<li><div class="li ps-li"><span class="ico ${x.short ? 'c2' : x.p ? 'c1' : ''}">${ic(x.p ? 'wash' : 'cal')}</span><span class="grow"><b>${x.d + 1}일차 · ${t17Day(t, x.d)}</b><span class="s">${x.short ? '갈아입을 옷이 없어요' : `남은 옷 ${x.left}일 치`}</span>
+          ${x.short ? '<span class="tag neg">옷 모자람</span>' : ''}${x.p ? `<span class="tag">이날 밤 빨래 · ${esc(first(mate(x.p.who).name))}</span>` : ''}${nt && !last ? `<span class="tag ${nt[1]}">${nt[0]}</span>` : ''}${last ? '<span class="tag mutd">돌아오는 날</span>' : ''}</span>
+          ${!x.p && !last ? `<span class="acts"><button type="button" class="btn sm sec" data-a="waNew" data-v="${x.d}" aria-label="${x.d + 1}일차 밤에 빨래 넣기">이날 밤 빨래</button></span>` : ''}</div></li>`; }).join('')}</ul></section>`;
+  const row = x => { const nm = first(mate(x.who).name);
+    return `<li><div class="li ps-li"><button type="button" class="ckb" data-a="waCk" data-v="${x.id}" aria-pressed="${!!x.done}" aria-label="${x.day + 1}일차 밤 빨래 다 함">${ic('check', 'sm')}</button><span class="grow"><b>${x.day + 1}일차 밤 · ${x.loads}통</b><span class="s">${esc(mate(x.who).name)}${x.who === D.me ? ' (나)' : ''} 담당 · ${t17Day(t, x.day)}${waPaid(w) ? ` · <span class="num">${money(waCost(t, w, x), cur)}</span>` : ''}</span>${x.memo ? `<span class="s">${esc(x.memo)}</span>` : ''}
+      ${x.done ? `<span class="tag">${esc(x.done)} 다 함</span>` : x.st != null && x.st !== '' ? `<span class="tag warn">세탁 중 · <span class="num">${waEnd(w, x)}</span>에 끝나요</span>` : '<span class="tag mutd">아직</span>'}${x.ask && !x.done ? `<span class="tag ${x.pend ? 'warn' : ''}">${x.pend ? '알림 보낼 예정' : `${esc(x.ask)} 알림`}</span>` : ''}</span>
+      <span class="acts">${!x.done && (x.st == null || x.st === '') ? `<button type="button" class="btn sm sec" data-a="waStart" data-v="${x.id}" aria-label="${x.day + 1}일차 밤 빨래 세탁 시작">시작</button>` : ''}${!x.done && x.who !== D.me ? `<button type="button" class="btn sm sec" data-a="waAsk" data-v="${x.id}" aria-label="${esc(nm)}님에게 ${x.day + 1}일차 밤 빨래 알리기">알리기</button>` : ''}<button type="button" class="btn sm sec" data-a="waEd" data-v="${x.id}" aria-label="${x.day + 1}일차 밤 빨래 고치기">고치기</button><button type="button" class="ibtn" data-a="waDel" data-v="${x.id}" aria-label="${x.day + 1}일차 밤 빨래 지우기">${ic('trash', 'sm')}</button></span></div></li>`; };
+  const pl = w.list.slice().sort((a, b) => a.day - b.day);
+  const list = `<section class="card"><div class="ch"><h2>빨래하는 밤</h2></div>${pl.length ? `<ul class="list wp-ck wa-list wa-plan">${pl.map(row).join('')}</ul>`
+      : empty('wash', '아직 빨래 계획이 없어요', '옷이 모자라는 날 전날 밤에 빨래를 넣어요', `<button type="button" class="btn sm" data-a="waNew">${ic('plus', 'sm')}빨래 넣기</button>`)}
+      <p class="xs mut" style="margin-top:8px">세탁 시작을 누르면 끝나는 시각을 알려 드려요(세탁 45분${w.dry && w.how !== 'hand' ? ' · 건조 40분' : ''}).</p></section>`;
+  return `<div class="grid2"><div class="stack">${hd}${list}</div><div class="stack">${days}${how}</div></div>`;
+};
+W.wash = t => {
+  if (!t) return '';
+  const w = waGet(t), sh = waSim(t, w).filter(x => x.short), nx = w.list.filter(x => !x.done).sort((a, b) => a.day - b.day)[0];
+  return `<section class="card"><div class="ch"><h2>빨래 계획</h2><button type="button" class="link" data-a="go" data-v="wash">자세히</button></div><span class="sm mut">옷 ${w.packed}일 치 · 빨래 ${w.list.length}번</span>
+    <div class="ps-big" style="margin-top:4px">${sh.length ? `${sh[0].d + 1}일차에 옷 모자람` : '옷 넉넉해요'}</div><p class="sm mut" style="margin:2px 0 0">${nx ? `다음 빨래 ${nx.day + 1}일차 밤 · ${esc(first(mate(nx.who).name))}` : '남은 빨래가 없어요'}</p></section>`;
+};
+function waForm(x, preDay) {
+  const t = T(), w = waGet(t), n = tripDays(t).length, o = x || { day: preDay != null ? preDay : Math.max(0, Math.min(n - 2, w.packed - 1)), who: D.me, loads: waLoads(t), memo: '' };
+  openMd(`${mdHead(x ? '빨래 고치기' : '빨래 넣기')}<form data-form="waForm" data-v="${x ? x.id : ''}" novalidate>
+    <div class="ap-two">${fld('wafD', '언제', `<select id="wafD" class="inp">${Array.from({ length: Math.max(1, n - 1) }, (_, d) => `<option value="${d}" ${o.day === d ? 'selected' : ''}>${d + 1}일차 밤 · ${t17Day(t, d)}</option>`).join('')}</select>`, '마지막 날 밤은 집에 가요')}${fld('wafW', '담당', `<select id="wafW" class="inp">${t.mates.map(id => `<option value="${id}" ${o.who === id ? 'selected' : ''}>${esc(mate(id).name)}${id === D.me ? ' (나)' : ''}</option>`).join('')}</select>`)}</div>
+    ${fld('wafL', '몇 통', `<select id="wafL" class="inp">${[1, 2, 3, 4].map(k => `<option value="${k}" ${o.loads === k ? 'selected' : ''}>${k}통</option>`).join('')}</select>`, `${t.mates.length}명이면 ${waLoads(t)}통쯤이에요`)}
+    ${fld('wafM', '메모', `<input id="wafM" class="inp" maxlength="40" value="${esc(o.memo || '')}" placeholder="예: 아이 내복은 따로">`, '비워도 돼요')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">${x ? '저장' : '넣기'}</button></div></form>`);
+}
+function waSetForm() {
+  const t = T(), w = waGet(t);
+  openMd(`${mdHead('숙소 빨래 방법')}<form data-form="waSetF" novalidate>
+    ${fld('wasH', '빨래할 곳', `<select id="wasH" class="inp">${Object.keys(WA_HOW).map(k => `<option value="${k}" ${w.how === k ? 'selected' : ''}>${WA_HOW[k][0]}</option>`).join('')}</select>`)}
+    <div class="ap-two">${fld('wasR', '말리기', `<select id="wasR" class="inp"><option value="1" ${w.dry ? 'selected' : ''}>건조기 있음</option><option value="0" ${w.dry ? '' : 'selected'}>널어 말리기</option></select>`)}${fld('wasP', '옷 며칠 치 챙기나', `<input id="wasP" class="inp num" inputmode="numeric" maxlength="2" value="${w.packed}">`, '1~14일')}</div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종17차: ② 가족 치수 카드 — 사람마다 키·신발·옷 치수(잰 날, 6개월 지난 아이는 다시 재기), 체험·대여마다 키 제한·필요한 치수와 맞춰 보기, 대여점에 크게 보여 주기, 예약 맡은 동행자에게 보내기(오프라인 대기열) ---------- */
+const SZ_TOP = ['90', '100', '110', '120', '130', '140', '150', '160', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const SZ_KIND = { ride: ['키 제한 체험', 'c2'], rent: ['장비·옷 대여', 'c1'] };
+const SZ_NEED = { h: '키', shoe: '신발', top: '옷' };
+const szP = id => F.size.p[id] || {};
+const szV = (k, p) => k === 'h' ? `${p.h}cm` : k === 'shoe' ? `${p.shoe}mm` : `${p.top}`;
+const szAge = p => p.at ? dDiff(pd(p.at), TODAY) : null;
+const szOld = id => { const m = mate(id), a = szAge(szP(id)); return /살/.test(m.rel || '') && a != null && a > 180 ? Math.floor(a / 30) : 0; };
+const szActs = t => F.size.acts.filter(a => a.trip === t.id);
+const szLim = a => a.minH && a.maxH ? `키 ${a.minH}~${a.maxH}cm` : a.minH ? `키 ${a.minH}cm 이상` : a.maxH ? `키 ${a.maxH}cm 이하` : '';
+function szChk(a, id) {
+  const p = szP(id), nd = a.need.slice(); if ((a.minH || a.maxH) && !nd.includes('h')) nd.unshift('h');
+  if (p.h && a.minH && p.h < a.minH) return { st: 'no', txt: `키가 ${a.minH - p.h}cm 모자라요` };
+  if (p.h && a.maxH && p.h > a.maxH) return { st: 'no', txt: `키가 ${p.h - a.maxH}cm 넘어요` };
+  const miss = nd.filter(k => !p[k]); if (miss.length) return { st: 'miss', txt: `${miss.map(k => SZ_NEED[k]).join('·')} 비어 있음` };
+  return { st: 'ok', txt: nd.map(k => `${SZ_NEED[k]} ${szV(k, p)}`).join(' · ') };
+}
+const szTag = { ok: '', no: 'neg', miss: 'warn' };
+SCREENS.size = () => {
+  const t = T(); if (!t) return noTrip();
+  const acts = szActs(t), res = acts.map(a => a.who.filter(id => t.mates.includes(id)).map(id => szChk(a, id))).flat();
+  const no = res.filter(r => r.st === 'no').length, miss = res.filter(r => r.st === 'miss').length, filled = t.mates.filter(id => szP(id).h || szP(id).shoe || szP(id).top).length, old = t.mates.filter(szOld).length;
+  const big = !acts.length ? '대여·체험을 적어 두면 맞춰 봐요' : no ? `못 하는 체험이 ${no}건 있어요` : miss ? `비어 있는 치수 ${miss}곳` : '모두 문제없어요';
+  const sub = no ? (() => { const a = acts.find(z => z.who.some(id => szChk(z, id).st === 'no')), id = a.who.find(i => szChk(a, i).st === 'no'); return `${esc(first(mate(id).name))} · ${esc(a.n)} · ${szChk(a, id).txt}`; })() : miss ? '치수를 채우면 대여점에서 바로 보여 줄 수 있어요' : '대여점에서 ‘보여 주기’를 눌러 화면을 그대로 보여 주세요';
+  const hd = `<section class="card"><div class="ch"><h2>가족 치수 카드</h2></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${t.mates.length}명</span><b class="ps-big">${big}</b><span class="sm">${sub}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>치수 적은 사람</span><b>${filled}/${t.mates.length}명</b></div><div><span>대여·체험</span><b>${acts.length}개</b></div><div><span>다시 잴 아이</span><b>${old}명</b></div></div></section>`;
+  const ppl = `<section class="card"><div class="ch"><h2>사람별 치수</h2></div><ul class="list sz-list">${t.mates.map(id => { const m = mate(id), p = szP(id), o = szOld(id), has = p.h || p.shoe || p.top;
+      return `<li><div class="li ps-li"><span class="ico c${m.c % 5}">${ic('ruler')}</span><span class="grow"><b>${esc(m.name)}${id === D.me ? ' (나)' : ''}</b><span class="s">${has ? ['h', 'shoe', 'top'].map(k => p[k] ? `${SZ_NEED[k]} <span class="num">${szV(k, p)}</span>` : `${SZ_NEED[k]} 모름`).join(' · ') : '아직 안 적었어요'}</span>${p.at ? `<span class="s">${t17Day({ start: p.at }, 0)}에 잼${m.rel && m.rel !== '나' ? ` · ${esc(m.rel)}` : ''}</span>` : ''}
+        ${o ? `<span class="tag warn">잰 지 ${o}개월 · 다시 재 보세요</span>` : ''}</span><span class="acts"><button type="button" class="btn sm sec" data-a="szEd" data-v="${id}" aria-label="${esc(m.name)} 치수 ${has ? '고치기' : '적기'}">${has ? '고치기' : '적기'}</button></span></div></li>`; }).join('')}</ul></section>`;
+  const row = a => { const k = SZ_KIND[a.kind] || SZ_KIND.rent, ws = a.who.filter(id => t.mates.includes(id));
+    return `<li><div class="li ps-li"><span class="ico ${k[1]}">${ic(a.kind === 'ride' ? 'ruler' : 'tag')}</span><span class="grow"><b>${esc(a.n)}</b><span class="s">${k[0]}${szLim(a) ? ` · ${szLim(a)}` : ''}${a.need.length ? ` · ${a.need.map(z => SZ_NEED[z]).join('·')} 필요` : ''}</span>
+      ${ws.map(id => { const r = szChk(a, id); return `<span class="tag ${szTag[r.st]}">${esc(first(mate(id).name))} · ${r.st === 'ok' && a.kind === 'ride' ? '탈 수 있어요' : r.txt}</span>`; }).join('')}${a.sent ? `<span class="tag ${a.pend ? 'warn' : 'mutd'}">${a.pend ? '보낼 예정' : `${esc(a.sent)} 보냄`}</span>` : ''}</span>
+      <span class="acts"><button type="button" class="btn sm sec" data-a="szShow" data-v="${a.id}" aria-label="${esc(a.n)} 치수 크게 보여 주기">보여 주기</button><button type="button" class="btn sm sec" data-a="szSend" data-v="${a.id}" aria-label="${esc(a.n)} 치수 동행자에게 보내기">보내기</button><button type="button" class="btn sm sec" data-a="szAEd" data-v="${a.id}" aria-label="${esc(a.n)} 고치기">고치기</button><button type="button" class="ibtn" data-a="szADel" data-v="${a.id}" aria-label="${esc(a.n)} 지우기">${ic('trash', 'sm')}</button></span></div></li>`; };
+  const al = `<section class="card"><div class="ch"><h2>대여·체험</h2><button type="button" class="btn sm" data-a="szANew">${ic('plus', 'sm')}적기</button></div>
+      ${acts.length ? `<ul class="list sz-list sz-acts">${acts.map(row).join('')}</ul>` : empty('tag', '적어 둔 대여·체험이 없어요', '스키·방한복 대여나 키 제한 놀이기구를 적으면 누가 되는지 맞춰 봐요', `<button type="button" class="btn sm" data-a="szANew">${ic('plus', 'sm')}대여·체험 적기</button>`)}</section>`;
+  const tip = `<section class="card"><div class="ch"><h2>대여할 때 알아 두기</h2></div><ul class="list"><li><div class="li ps-li"><span class="ico">${ic('ruler')}</span><span class="grow"><b>신발은 mm로 말해요</b><span class="s">230mm는 23cm예요 · 두꺼운 양말이면 5mm 크게</span></span></div></li>
+      <li><div class="li ps-li"><span class="ico c4">${ic('users')}</span><span class="grow"><b>아이는 6개월마다 다시 재요</b><span class="s">키 제한은 신발을 신고 재는 곳이 많아요 (모의)</span></span></div></li></ul>
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="go" data-v="book">${ic('ticket', 'sm')}예약 보기</button><button type="button" class="btn sm sec" data-a="go" data-v="mates">${ic('users', 'sm')}동행자</button></div></section>`;
+  return `<div class="grid2"><div class="stack">${hd}${al}</div><div class="stack">${ppl}${tip}</div></div>`;
+};
+W.size = t => {
+  if (!t) return '';
+  const acts = szActs(t), no = acts.reduce((s, a) => s + a.who.filter(id => szChk(a, id).st === 'no').length, 0), old = t.mates.filter(szOld).length;
+  return `<section class="card"><div class="ch"><h2>가족 치수 카드</h2><button type="button" class="link" data-a="go" data-v="size">자세히</button></div><span class="sm mut">대여·체험 ${acts.length}개</span>
+    <div class="ps-big" style="margin-top:4px">${no ? `못 하는 체험 ${no}건` : '모두 문제없어요'}</div><p class="sm mut" style="margin:2px 0 0">${old ? `다시 잴 아이 ${old}명` : '치수가 최근 거예요'}</p></section>`;
+};
+function szForm(id) {
+  const m = mate(id), p = szP(id);
+  openMd(`${mdHead(`${esc(m.name)} 치수`)}<form data-form="szF" data-v="${id}" novalidate>
+    <div class="ap-two">${fld('szfH', '키 (cm)', `<input id="szfH" class="inp num" inputmode="numeric" maxlength="3" value="${p.h || ''}" placeholder="예: 134">`)}${fld('szfS', '신발 (mm)', `<input id="szfS" class="inp num" inputmode="numeric" maxlength="3" value="${p.shoe || ''}" placeholder="예: 210">`, '5mm 단위')}</div>
+    ${fld('szfT', '옷', `<select id="szfT" class="inp"><option value="">모름</option>${SZ_TOP.map(s => `<option value="${s}" ${p.top === s ? 'selected' : ''}>${/^\d/.test(s) ? `${s} (아이)` : s}</option>`).join('')}</select>`)}
+    <p class="xs mut">저장하면 오늘 잰 치수로 적어요.</p>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+function szActForm(x) {
+  const t = T(), o = x || { n: '', kind: 'rent', minH: 0, maxH: 0, need: ['shoe'], who: t.mates.slice() };
+  openMd(`${mdHead(x ? '대여·체험 고치기' : '대여·체험 적기')}<form data-form="szAF" data-v="${x ? x.id : ''}" novalidate>
+    ${fld('szaN', '이름', `<input id="szaN" class="inp" maxlength="30" value="${esc(o.n)}" placeholder="예: 눈썰매장 방한복 대여">`)}
+    ${fld('szaK', '종류', `<select id="szaK" class="inp">${Object.keys(SZ_KIND).map(k => `<option value="${k}" ${o.kind === k ? 'selected' : ''}>${SZ_KIND[k][0]}</option>`).join('')}</select>`)}
+    <div class="ap-two">${fld('szaMin', '키 몇 cm 이상', `<input id="szaMin" class="inp num" inputmode="numeric" maxlength="3" value="${o.minH || ''}" placeholder="없으면 비움">`)}${fld('szaMax', '키 몇 cm 이하', `<input id="szaMax" class="inp num" inputmode="numeric" maxlength="3" value="${o.maxH || ''}" placeholder="없으면 비움">`)}</div>
+    <fieldset class="fld"><legend>필요한 치수</legend><div class="ckrow" id="szaNeed">${Object.keys(SZ_NEED).map(k => `<label class="ck"><input type="checkbox" value="${k}" ${o.need.includes(k) ? 'checked' : ''}>${SZ_NEED[k]}</label>`).join('')}</div><span class="err" id="szaNeedE"></span></fieldset>
+    <fieldset class="fld"><legend>누가 하나요</legend><div class="ckrow" id="szaWho">${t.mates.map(id => `<label class="ck"><input type="checkbox" value="${id}" ${o.who.includes(id) ? 'checked' : ''}>${esc(first(mate(id).name))}</label>`).join('')}</div><span class="err" id="szaWhoE"></span></fieldset>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종17차: ③ 면세 쇼핑 — 같은 가게·같은 날 합계 면세 기준(모의), 조금 더 사면 되는 곳, 산 것 표시·면세 받음, 쇼핑 가는 날 산 사람 여권 챙김, 출국까지 뜯지 말 소모품 봉투, 영수증 모음 보내기(오프라인 대기열) ---------- */
+const TF_RULE = { JPY: { min: 5000, rate: 0.1, bag: true }, VND: { min: 2000000, rate: 0.085, bag: false } };
+const TF_KIND = { gen: ['일반 물건', 'c4'], con: ['소모품', 'c1'] };
+const tfGet = t => {
+  if (!F.tfree.d[t.id] || typeof F.tfree.d[t.id] !== 'object') F.tfree.d[t.id] = { list: [], pp: {}, sent: [] };
+  const c = F.tfree.d[t.id]; if (!Array.isArray(c.list)) c.list = []; if (!Array.isArray(c.sent)) c.sent = []; if (!c.pp || typeof c.pp !== 'object') c.pp = {}; return c;
+};
+function tfGroups(t, c) {
+  const r = TF_RULE[t.cur], m = {};
+  c.list.forEach(x => { const k = x.day + '|' + x.shop; (m[k] = m[k] || { key: k, day: x.day, shop: x.shop, items: [] }).items.push(x); });
+  return Object.values(m).map(g => { g.sum = g.items.reduce((s, x) => s + (+x.amt || 0), 0); g.ok = !!r && g.sum >= r.min; g.save = g.ok ? Math.round(g.sum * r.rate) : 0; g.tf = g.items.every(x => x.tf); return g; }).sort((a, b) => a.day - b.day || (a.shop > b.shop ? 1 : -1));
+}
+const tfBags = (t, c) => TF_RULE[t.cur] && TF_RULE[t.cur].bag ? c.list.filter(x => x.kind === 'con' && x.tf) : [];
+SCREENS.tfree = () => {
+  const t = T(); if (!t) return noTrip();
+  const r = TF_RULE[t.cur];
+  if (!r) return `<section class="card"><div class="ch"><h2>면세 쇼핑</h2></div>${empty('tag', t.cur === 'KRW' ? '국내 여행은 면세 쇼핑이 없어요' : '이 나라 면세 기준은 아직 준비 중이에요', '해외 여행을 고르면 가게별 면세 합계를 맞춰 봐요', `<button type="button" class="btn sm" data-a="go" data-v="trips">${ic('globe', 'sm')}여행 고르기</button>`)}</section>`;
+  const c = tfGet(t), cur = t.cur, gs = tfGroups(t, c), okG = gs.filter(g => g.ok), near = gs.filter(g => !g.ok && g.sum >= r.min * 0.7), bags = tfBags(t, c), opened = bags.filter(x => x.open);
+  const save = okG.reduce((s, g) => s + g.save, 0), buyers = [...new Set(c.list.map(x => x.who))].filter(id => t.mates.includes(id));
+  const big = !c.list.length ? '살 것을 적으면 면세를 맞춰 봐요' : save ? `면세로 약 <span class="num">${money(save, cur)}</span> 아껴요` : '아직 면세 기준을 넘은 가게가 없어요';
+  const sub = opened.length ? `뜯은 면세 봉투 ${opened.length}개 · 출국 때 세금을 낼 수 있어요 (모의)` : near.length ? `${esc(near[0].shop)}${__jo(near[0].shop, '은(는)')} <span class="num">${money(r.min - near[0].sum, cur)}</span>만 더 사면 면세예요 · 필요한 것만 사요` : `같은 가게에서 같은 날 <span class="num">${money(r.min, cur)}</span> 이상 사면 면세예요 (모의)`;
+  const hd = `<section class="card tf-sum"><div class="ch"><h2>면세 쇼핑</h2><button type="button" class="btn sm" data-a="tfNew">${ic('plus', 'sm')}살 것</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · 약 <span class="num">${Math.round(r.rate * 100)}%</span> 면세 (모의)</span><b class="ps-big">${big}</b><span class="sm">${sub}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>가게</span><b>${gs.length}곳</b></div><div><span>면세 되는 곳</span><b>${okG.length}곳</b></div><div><span>뜯지 말 봉투</span><b>${bags.filter(x => !x.open).length}개</b></div></div></section>`;
+  const item = x => `<li><div class="li ps-li"><button type="button" class="ckb" data-a="tfCk" data-v="${x.id}" aria-pressed="${!!x.bought}" aria-label="${esc(x.n)} 샀음">${ic('check', 'sm')}</button><span class="grow"><b>${esc(x.n)}</b><span class="s">${TF_KIND[x.kind][0]} · ${esc(first(mate(x.who).name))} · <span class="num">${money(x.amt, cur)}</span></span>${x.tf ? '<span class="tag">면세 받음</span>' : x.bought ? '<span class="tag mutd">샀음</span>' : ''}</span>
+      <span class="acts"><button type="button" class="btn sm sec" data-a="tfEd" data-v="${x.id}" aria-label="${esc(x.n)} 고치기">고치기</button><button type="button" class="ibtn" data-a="tfDel" data-v="${x.id}" aria-label="${esc(x.n)} 지우기">${ic('trash', 'sm')}</button></span></div></li>`;
+  const grp = g => `<div class="tf-g"><div class="li ps-li tf-gh tf-list"><span class="ico ${g.ok ? 'c3' : 'c2'}">${ic('shop')}</span><span class="grow"><b>${esc(g.shop)}</b><span class="s">${g.day + 1}일차 · ${t17Day(t, g.day)} · ${g.items.length}개 · 합계 <span class="num">${money(g.sum, cur)}</span></span>
+      <span class="tag ${g.ok ? '' : 'warn'}">${g.ok ? `면세 돼요 · 약 <span class="num">${money(g.save, cur)}</span> 아낌` : `<span class="num">${money(r.min - g.sum, cur)}</span> 더 사면 면세`}</span></span>
+      ${g.ok ? `<span class="acts"><button type="button" class="btn sm sec cs-al" data-a="tfTf" data-v="${esc(g.key)}" aria-pressed="${g.tf}" aria-label="${esc(g.shop)} 면세 받음">${g.tf ? '면세 받음' : '면세 받기'}</button></span>` : ''}</div>
+      <ul class="list wp-ck tf-list">${g.items.map(item).join('')}</ul></div>`;
+  const list = `<section class="card"><div class="ch"><h2>가게별 합계</h2></div><p class="sm mut" style="margin-bottom:8px">가격표의 세금 빼기 전 금액으로 적어요. 같은 가게라도 날이 다르면 따로 계산해요.</p>
+      ${gs.length ? gs.map(grp).join('') : empty('tag', '아직 적은 살 것이 없어요', '가게·날짜·금액을 적으면 면세 기준을 넘는지 알려 드려요', `<button type="button" class="btn sm" data-a="tfNew">${ic('plus', 'sm')}살 것 적기</button>`)}</section>`;
+  const pp = `<section class="card"><div class="ch"><h2>쇼핑 가는 날 챙길 것</h2></div><p class="sm mut" style="margin-bottom:8px">면세는 산 사람의 여권 원본을 계산대에 보여 줘야 해요 (모의).</p>
+      ${buyers.length ? `<ul class="list wp-ck tf-list">${buyers.map(id => `<li><div class="li ps-li"><button type="button" class="ckb" data-a="tfPp" data-v="${id}" aria-pressed="${!!c.pp[id]}" aria-label="${esc(mate(id).name)} 여권 원본 챙김">${ic('check', 'sm')}</button><span class="grow"><b>${esc(mate(id).name)} 여권 원본</b><span class="s">살 것 ${c.list.filter(x => x.who === id).length}개${c.pp[id] ? ' · 챙겼어요' : ''}</span></span></div></li>`).join('')}</ul>` : '<p class="sm mut">살 것을 적으면 여권을 챙길 사람이 보여요.</p>'}
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="tfSend" ${c.list.length ? '' : 'disabled'}>${ic('share', 'sm')}영수증 모음 보내기</button><button type="button" class="btn sm sec" data-a="go" data-v="duty">${ic('receipt', 'sm')}귀국 면세 한도</button></div>
+      ${c.sent.length ? `<ul class="list tf-list" style="margin-top:8px">${c.sent.slice(0, 3).map(a => `<li><div class="li ps-li"><span class="ico">${ic('share')}</span><span class="grow"><b>${esc(a.txt)}</b><span class="s">${esc(a.at)}</span></span><span class="tag ${a.pend ? 'warn' : ''}">${a.pend ? '보낼 예정' : '보냄'}</span></div></li>`).join('')}</ul>` : ''}</section>`;
+  const bg = r.bag ? `<section class="card"><div class="ch"><h2>출국까지 뜯지 말 봉투</h2></div><p class="sm mut" style="margin-bottom:8px">면세로 산 화장품·과자·약은 봉투째 받아요. 출국 전에 뜯으면 세금을 낼 수 있어요 (모의).</p>
+      ${bags.length ? `<ul class="list tf-list">${bags.map(x => `<li><div class="li ps-li"><span class="ico ${x.open ? 'c2' : 'c1'}">${ic('bag')}</span><span class="grow"><b>${esc(x.n)}</b><span class="s">${esc(x.shop)} · ${esc(first(mate(x.who).name))}</span>${x.open ? '<span class="tag neg">뜯었어요</span>' : '<span class="tag">그대로 있어요</span>'}</span>
+        <span class="acts"><button type="button" class="btn sm sec cs-al" data-a="tfOpen" data-v="${x.id}" aria-pressed="${!!x.open}" aria-label="${esc(x.n)} 봉투 뜯음">뜯었어요</button></span></div></li>`).join('')}</ul>` : empty('bag', '면세 받은 소모품이 없어요', '소모품 가게에서 ‘면세 받기’를 누르면 여기에 모여요')}</section>` : '';
+  return `<div class="grid2"><div class="stack">${hd}${list}</div><div class="stack">${pp}${bg}</div></div>`;
+};
+W.tfree = t => {
+  if (!t) return '';
+  const r = TF_RULE[t.cur]; if (!r) return `<section class="card"><div class="ch"><h2>면세 쇼핑</h2><button type="button" class="link" data-a="go" data-v="tfree">자세히</button></div><p class="sm mut">국내 여행은 해당 없어요</p></section>`;
+  const c = tfGet(t), gs = tfGroups(t, c), s = gs.reduce((a, g) => a + g.save, 0), near = gs.filter(g => !g.ok);
+  return `<section class="card"><div class="ch"><h2>면세 쇼핑</h2><button type="button" class="link" data-a="go" data-v="tfree">자세히</button></div><span class="sm mut">가게 ${gs.length}곳</span>
+    <div class="ps-big" style="margin-top:4px">약 <span class="num">${money(s, t.cur)}</span> 아낌</div><p class="sm mut" style="margin:2px 0 0">${near.length ? `${esc(near[0].shop)} · <span class="num">${money(r.min - near[0].sum, t.cur)}</span> 모자람` : '면세 기준을 모두 넘었어요'}</p></section>`;
+};
+function tfForm(x) {
+  const t = T(), c = tfGet(t), n = tripDays(t).length, o = x || { shop: '', day: 0, n: '', amt: '', kind: 'con', who: D.me }, shops = [...new Set(c.list.map(y => y.shop))];
+  openMd(`${mdHead(x ? '살 것 고치기' : '살 것 적기')}<form data-form="tfF" data-v="${x ? x.id : ''}" novalidate>
+    ${fld('tffS', '가게', `<input id="tffS" class="inp" maxlength="24" list="tffSL" value="${esc(o.shop)}" placeholder="예: 드러그스토어 · 역 앞"><datalist id="tffSL">${shops.map(s => `<option value="${esc(s)}"></option>`).join('')}</datalist>`, '같은 가게는 이름을 똑같이 적어요')}
+    <div class="ap-two">${fld('tffD', '언제', `<select id="tffD" class="inp">${Array.from({ length: n }, (_, d) => `<option value="${d}" ${o.day === d ? 'selected' : ''}>${d + 1}일차 · ${t17Day(t, d)}</option>`).join('')}</select>`)}${fld('tffW', '산 사람', `<select id="tffW" class="inp">${t.mates.map(id => `<option value="${id}" ${o.who === id ? 'selected' : ''}>${esc(mate(id).name)}${id === D.me ? ' (나)' : ''}</option>`).join('')}</select>`)}</div>
+    ${fld('tffN', '물건', `<input id="tffN" class="inp" maxlength="30" value="${esc(o.n)}" placeholder="예: 핸드크림·입욕제">`)}
+    <div class="ap-two">${fld('tffA', `금액 (${CUR[t.cur][0]})`, `<input id="tffA" class="inp num" inputmode="numeric" maxlength="9" value="${o.amt || ''}" placeholder="예: 2100">`, '세금 빼기 전')}${fld('tffK', '종류', `<select id="tffK" class="inp">${Object.keys(TF_KIND).map(k => `<option value="${k}" ${o.kind === k ? 'selected' : ''}>${TF_KIND[k][0]}</option>`).join('')}</select>`)}</div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종17차: 실시간 연결 — 데모 이벤트 '세탁기 끝남'·'출국 전 면세 봉투 확인', 오프라인 대기열 처리, AI 답 추가, 위젯 ---------- */
+RT_EV.washend = ['세탁기 끝남', 'wash'];
+RT_EV.tfbag = ['출국 전 면세 봉투 확인', 'tag'];
+Object.assign(RT_DONE, {
+  wash: ref => { Object.values(F.wash.d).forEach(w => (w.list || []).forEach(x => { if (x.id === ref) delete x.pend; })); },
+  size: ref => { const a = F.size.acts.find(y => y.id === ref); if (a) delete a.pend; },
+  tfree: ref => { Object.values(F.tfree.d).forEach(c => (c.sent || []).forEach(a => { if (a.id === ref) delete a.pend; })); }
+});
+const rtFlush16 = rtFlush;
+rtFlush = function () { const n = rtFlush16(); T17K.forEach(t17Save); return n; };   // 10종17차: 대기열을 보낸 뒤 새 저장소도 함께 저장
+const rtEmit16 = rtEmit;
+rtEmit = function (k) {
+  if (k !== 'washend' && k !== 'tfbag') return rtEmit16(k);
+  const t = T(); if (!t) return; let a = null;
+  if (k === 'washend') {
+    const w = waGet(t), x = w.list.filter(y => !y.done).sort((p, q) => (q.st !== '' && q.st != null) - (p.st !== '' && p.st != null) || p.day - q.day)[0];
+    if (!x) { toast('남은 빨래가 없어요'); return; }
+    a = { cat: 'plan', title: `세탁기가 끝났어요 · ${x.day + 1}일차 밤 ${x.loads}통`, body: `${WA_HOW[w.how][0]} · ${first(mate(x.who).name)} 담당 · ${w.dry && w.how !== 'hand' ? '건조기로 옮기거나 꺼내 주세요' : '널어 말려 주세요'} (모의)`, r: 'wash' };
+  } else {
+    if (!TF_RULE[t.cur]) { toast('이 여행은 면세 봉투가 없어요'); return; }
+    const c = tfGet(t), b = tfBags(t, c), n = b.filter(x => !x.open).length;
+    a = { cat: 'money', title: n ? `출국 전 면세 봉투 ${n}개를 확인하세요` : '출국 전 면세 영수증을 확인하세요', body: `${t.name} · 봉투는 뜯지 말고 기내 수하물로 (모의)`, r: 'tfree' };
+  }
+  Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
+  toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+};
+window.__rt.emit = k => rtEmit(k);   // 10종17차: 데모 훅도 새 이벤트를 쓰게
+const aiAnswer16 = aiAnswer;
+aiAnswer = function (q) {
+  const t = T(), has = (...w) => w.some(x => q.indexOf(x) >= 0);
+  if (t && has('빨래', '세탁', '갈아입을')) {
+    const w = waGet(t), sim = waSim(t, w), sh = sim.filter(x => x.short), nx = w.list.filter(x => !x.done).sort((a, b) => a.day - b.day)[0];
+    return { a: `옷 ${w.packed}일 치로 ${sim.length}일 여행이에요.${sh.length ? ` 지금 계획이면 ${sh[0].d + 1}일차 아침에 갈아입을 옷이 없어요. ${sh[0].d}일차 밤에 빨래를 넣어 보세요.` : ' 계획대로면 옷이 모자라지 않아요.'}${nx ? ` 다음 빨래는 ${nx.day + 1}일차 밤 ${first(mate(nx.who).name)} 담당이에요.` : ''}`, links: [['빨래 계획', 'wash']] };
+  }
+  if (t && has('치수', '사이즈', '키 제한', '신발 크기', '탈 수 있')) {
+    const acts = szActs(t), bad = []; acts.forEach(a => a.who.forEach(id => { const r = szChk(a, id); if (r.st === 'no') bad.push(`${first(mate(id).name)}${__jo(first(mate(id).name), '은(는)')} ${a.n}(${r.txt})`); }));
+    const old = t.mates.filter(szOld).map(id => first(mate(id).name));
+    return { a: acts.length ? `대여·체험 ${acts.length}개를 맞춰 봤어요.${bad.length ? ` ${bad.join(', ')} 어려워요.` : ' 모두 할 수 있어요.'}${old.length ? ` ${old.join('·')} 치수는 6개월이 넘어서 다시 재 보세요.` : ''}` : '적어 둔 대여·체험이 없어요. 치수와 키 제한을 적으면 누가 되는지 알려 드려요.', links: [['가족 치수 카드', 'size']] };
+  }
+  if (t && has('면세 쇼핑', '면세 기준', '면세 봉투', '세금 환급', '얼마나 아껴')) {
+    const r = TF_RULE[t.cur]; if (!r) return { a: '이 여행은 면세 쇼핑 기준이 없어요.', links: [['면세 쇼핑', 'tfree']] };
+    const gs = tfGroups(t, tfGet(t)), s = gs.reduce((a, g) => a + g.save, 0), near = gs.filter(g => !g.ok);
+    return { a: `가게 ${gs.length}곳 중 ${gs.length - near.length}곳이 면세 기준을 넘어 약 ${money(s, t.cur)} 아껴요(모의).${near.length ? ` ${near[0].shop}${__jo(near[0].shop, '은(는)')} ${money(r.min - near[0].sum, t.cur)} 모자라요.` : ''} 산 사람 여권 원본을 챙기세요.`, links: [['면세 쇼핑', 'tfree']] };
+  }
+  return aiAnswer16(q);
+};
+AIQ.push('빨래 언제 하면 돼?', '아이가 탈 수 있어?', '면세 쇼핑 얼마나 아껴?');
+WIDGETS.push(['wash', '빨래 계획'], ['size', '가족 치수 카드'], ['tfree', '면세 쇼핑']);
+
+/* ---------- 10종17차: 동작 · 제출 ---------- */
+const waSv = () => { t17Save('wash'); render(); }, szSv = () => { t17Save('size'); render(); }, tfSv = () => { t17Save('tfree'); render(); };
+const waFind = id => { const t = T(); return t ? waGet(t).list.find(x => x.id === id) : null; }, tfFind = id => { const t = T(); return t ? tfGet(t).list.find(x => x.id === id) : null; }, szAFind = id => F.size.acts.find(x => x.id === id);
+Object.assign(A, {
+  waNew: el => { if (S.r !== 'wash') go('wash'); const t = T(); if (!t) return; if (tripDays(t).length < 2) { toast('하루 여행은 빨래할 밤이 없어요'); return; } waForm(null, el && el.dataset && el.dataset.v !== undefined && el.dataset.v !== '' ? +el.dataset.v : null); },
+  waSet: () => { if (T()) waSetForm(); },
+  waEd: el => { const x = waFind(el.dataset.v); if (x) waForm(x); },
+  waCk: el => { const x = waFind(el.dataset.v); if (!x) return; const was = x.done; x.done = was ? '' : todayS(); waSv(); fcs(`[data-a="waCk"][data-v="${x.id}"]`);
+    toast(was ? '다 함 표시를 취소했어요' : `${x.day + 1}일차 밤 빨래를 다 했어요`, () => { x.done = was; waSv(); }); },
+  waStart: el => { const t = T(), w = waGet(t), x = waFind(el.dataset.v); if (!x) return; const now = new Date(); x.st = now.getHours() * 60 + now.getMinutes(); waSv(); fcs(`[data-a="waCk"][data-v="${x.id}"]`);
+    toast(`세탁을 시작했어요 · ${waEnd(w, x)}에 끝나요`, () => { x.st = ''; waSv(); }); },
+  waAsk: el => { const x = waFind(el.dataset.v); if (!x) return; const was = { ask: x.ask, pend: x.pend }, ok = rtSend('wash', x.id, '빨래 당번 알림'); x.ask = todayS(); if (ok) delete x.pend; else x.pend = true; waSv(); $('#pgT').focus();
+    toast(ok ? `${first(mate(x.who).name)}님에게 ${x.day + 1}일차 밤 빨래를 알렸어요` : '오프라인이에요 · 연결되면 알릴게요', () => { x.ask = was.ask; if (was.pend) x.pend = true; else delete x.pend; t17Undo(x.id); waSv(); }); },
+  waDel: el => { const t = T(), w = waGet(t), x = waFind(el.dataset.v); if (!x) return;
+    confirmMd({ t: `${x.day + 1}일차 밤 빨래를 지울까요?`, d: '담당과 메모도 함께 지워져요. 남은 옷 계산이 바뀌어요.', ok: '지우기', danger: true }, () => { const i = w.list.indexOf(x); w.list.splice(i, 1); t17Undo(x.id); waSv(); $('#pgT').focus();
+      toast('빨래 계획을 지웠어요', () => { w.list.splice(i, 0, x); waSv(); }); }); },
+  szEd: el => { if (T()) szForm(el.dataset.v); },
+  szANew: () => { if (S.r !== 'size') go('size'); if (T()) szActForm(); },
+  szAEd: el => { const a = szAFind(el.dataset.v); if (a) szActForm(a); },
+  szShow: el => { const t = T(), a = szAFind(el.dataset.v); if (!a) return; const ws = a.who.filter(id => t.mates.includes(id));
+    openMd(`${mdHead(`${esc(a.n)} · 보여 주기`)}<p class="sm mut" style="margin-bottom:10px">${SZ_KIND[a.kind][0]}${szLim(a) ? ` · ${szLim(a)}` : ''} · 이 화면을 직원에게 보여 주세요</p>
+      <div class="sz-big">${ws.map(id => { const p = szP(id), nd = a.need.length ? a.need : ['h'], r = szChk(a, id); return `<div><b>${esc(mate(id).name)}</b><div class="ps-big">${nd.map(k => p[k] ? `${SZ_NEED[k]} <span class="num">${szV(k, p)}</span>` : `${SZ_NEED[k]} 모름`).join(' · ')}</div>${r.st !== 'ok' ? `<span class="tag ${szTag[r.st]}">${r.txt}</span>` : ''}</div>`; }).join('') || '<p class="sm mut">하는 사람이 없어요.</p>'}</div>
+      <div class="md-f"><button type="button" class="btn" data-a="mdX">닫기</button></div>`); },
+  szSend: el => { const t = T(), a = szAFind(el.dataset.v); if (!a) return; const was = { sent: a.sent, pend: a.pend }, ok = rtSend('size', a.id, '치수 보내기'); a.sent = todayS(); if (ok) delete a.pend; else a.pend = true; szSv(); fcs(`[data-a="szSend"][data-v="${a.id}"]`);
+    toast(ok ? `${t.mates.length > 2 ? '가족' : '동행자'}에게 ‘${a.n}’ 치수를 보냈어요` : '오프라인이에요 · 연결되면 보낼게요', () => { a.sent = was.sent; if (was.pend) a.pend = true; else delete a.pend; t17Undo(a.id); szSv(); }); },
+  szADel: el => { const a = szAFind(el.dataset.v); if (!a) return;
+    confirmMd({ t: `‘${esc(a.n)}’${__jo(a.n, '을(를)')} 지울까요?`, d: '사람별 치수는 그대로 남아요.', ok: '지우기', danger: true }, () => { const i = F.size.acts.indexOf(a); F.size.acts.splice(i, 1); t17Undo(a.id); szSv(); $('#pgT').focus();
+      toast('대여·체험을 지웠어요', () => { F.size.acts.splice(i, 0, a); szSv(); }); }); },
+  tfNew: () => { if (S.r !== 'tfree') go('tfree'); const t = T(); if (!t) return; if (!TF_RULE[t.cur]) { toast(t.cur === 'KRW' ? '국내 여행은 면세 쇼핑이 없어요' : '이 나라 면세 기준은 아직 준비 중이에요'); return; } tfForm(); },
+  tfEd: el => { const x = tfFind(el.dataset.v); if (x) tfForm(x); },
+  tfCk: el => { const x = tfFind(el.dataset.v); if (!x) return; const was = x.bought; x.bought = was ? '' : todayS(); tfSv(); fcs(`[data-a="tfCk"][data-v="${x.id}"]`);
+    toast(was ? '샀음 표시를 취소했어요' : `‘${x.n}’ 샀어요`, () => { x.bought = was; tfSv(); }); },
+  tfTf: el => { const t = T(), c = tfGet(t), g = tfGroups(t, c).find(z => z.key === el.dataset.v); if (!g || !g.ok) return; const was = g.items.map(x => [x, x.tf, x.bought]), on = !g.tf;
+    g.items.forEach(x => { x.tf = on ? todayS() : ''; if (on && !x.bought) x.bought = todayS(); }); tfSv(); fcs(`[data-a="tfTf"][data-v="${g.key}"]`);
+    toast(on ? `${g.shop}에서 면세를 받았어요 · 약 ${money(g.save, t.cur)} 아낌` : '면세 받음 표시를 취소했어요', () => { was.forEach(w => { w[0].tf = w[1]; w[0].bought = w[2]; }); tfSv(); }); },
+  tfPp: el => { const c = tfGet(T()), id = el.dataset.v; c.pp[id] = !c.pp[id]; tfSv(); fcs(`[data-a="tfPp"][data-v="${id}"]`); },
+  tfOpen: el => { const x = tfFind(el.dataset.v); if (!x) return; x.open = !x.open; tfSv(); fcs(`[data-a="tfOpen"][data-v="${x.id}"]`);
+    toast(x.open ? '뜯은 봉투로 표시했어요 · 출국 때 세금을 낼 수 있어요' : '그대로 있는 봉투로 바꿨어요', () => { x.open = !x.open; tfSv(); }); },
+  tfSend: () => { const t = T(), c = tfGet(t), gs = tfGroups(t, c); if (!c.list.length) return; const s = { id: 'tfs' + Date.now(), txt: `영수증 ${gs.length}곳 · 면세 약 ${money(gs.reduce((a, g) => a + g.save, 0), t.cur)}`, at: todayS() }, ok = rtSend('tfree', s.id, '면세 영수증 모음'); if (!ok) s.pend = true;
+    c.sent.unshift(s); tfSv(); fcs('[data-a="tfSend"]');
+    toast(ok ? `${t.mates.length > 2 ? '가족' : '동행자'}에게 영수증 모음을 보냈어요` : '오프라인이에요 · 연결되면 보낼게요', () => { c.sent = c.sent.filter(y => y.id !== s.id); t17Undo(s.id); tfSv(); }); },
+  tfDel: el => { const c = tfGet(T()), x = tfFind(el.dataset.v); if (!x) return;
+    confirmMd({ t: `‘${esc(x.n)}’${__jo(x.n, '을(를)')} 지울까요?`, d: '가게 합계와 면세 계산이 바뀌어요.', ok: '지우기', danger: true }, () => { const i = c.list.indexOf(x); c.list.splice(i, 1); tfSv(); $('#pgT').focus();
+      toast('살 것을 지웠어요', () => { c.list.splice(i, 0, x); tfSv(); }); }); }
+});
+Object.assign(SUBMIT, {
+  waForm(f) {
+    const t = T(), w = waGet(t), id = f.dataset.v, x = id ? waFind(id) : null, day = +val('wafD'), who = val('wafW'), loads = +val('wafL'), n = tripDays(t).length;
+    const ok1 = setErr('wafD', !(day >= 0 && day < n - 1) ? '빨래할 밤을 골라 주세요' : w.list.some(y => y.day === day && y !== x) ? '이날 밤은 이미 빨래 계획이 있어요' : w.how === 'none' ? '빨래할 곳이 없어요 · 숙소 빨래 방법을 먼저 바꿔 주세요' : ''), ok2 = setErr('wafW', !t.mates.includes(who) ? '담당을 골라 주세요' : '');
+    if (!ok1 || !ok2) return false;
+    const o = { day, who, loads: loads >= 1 && loads <= 4 ? loads : 1, memo: val('wafM') };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); waSv(); toast('빨래 계획을 고쳤어요', () => { Object.assign(x, was); waSv(); }); return true; }
+    const y = Object.assign({ id: 'wa' + Date.now(), st: '', done: '', ask: '' }, o); w.list.push(y); closeMd(); waSv(); $('#pgT').focus();
+    const sh = waSim(t, w).filter(z => z.short);
+    toast(`${day + 1}일차 밤 빨래를 넣었어요${sh.length ? ` · ${sh[0].d + 1}일차는 아직 옷이 모자라요` : ' · 옷이 모자라지 않아요'}`, () => { w.list = w.list.filter(z => z.id !== y.id); waSv(); }); return true;
+  },
+  waSetF() {
+    const t = T(), w = waGet(t), how = val('wasH'), p = val('wasP');
+    if (!setErr('wasP', !/^\d{1,2}$/.test(p) || +p < 1 || +p > 14 ? '1~14 사이 숫자로 적어 주세요' : '')) return false;
+    const was = { how: w.how, dry: w.dry, packed: w.packed }; w.how = WA_HOW[how] ? how : 'room'; w.dry = val('wasR') === '1'; w.packed = +p; closeMd(); waSv(); fcs('[data-a="waSet"]');
+    toast(`${WA_HOW[w.how][0]} · 옷 ${w.packed}일 치로 바꿨어요`, () => { Object.assign(w, was); waSv(); }); return true;
+  },
+  szF(f) {
+    const id = f.dataset.v, h = val('szfH'), s = val('szfS'), top = val('szfT');
+    const ok1 = setErr('szfH', h && (!/^\d{2,3}$/.test(h) || +h < 50 || +h > 230) ? '50~230cm 사이로 적어 주세요' : ''), ok2 = setErr('szfS', s && (!/^\d{3}$/.test(s) || +s < 100 || +s > 330 || +s % 5) ? '100~330mm, 5mm 단위로 적어 주세요' : '');
+    if (!ok1 || !ok2) return false;
+    if (!h && !s && !top) { setErr('szfH', '키·신발·옷 중 하나는 적어 주세요'); return false; }
+    const was = F.size.p[id]; F.size.p[id] = { h: h ? +h : 0, shoe: s ? +s : 0, top: SZ_TOP.includes(top) ? top : '', at: iso(TODAY) }; closeMd(); szSv(); fcs(`[data-a="szEd"][data-v="${id}"]`);
+    toast(`${mate(id).name} 치수를 저장했어요`, () => { if (was) F.size.p[id] = was; else delete F.size.p[id]; szSv(); }); return true;
+  },
+  szAF(f) {
+    const t = T(), id = f.dataset.v, x = id ? szAFind(id) : null, n = val('szaN'), kind = SZ_KIND[val('szaK')] ? val('szaK') : 'rent', mn = val('szaMin'), mx = val('szaMax');
+    const need = [...document.querySelectorAll('#szaNeed input:checked')].map(i => i.value), who = [...document.querySelectorAll('#szaWho input:checked')].map(i => i.value).filter(i => t.mates.includes(i));
+    const bad = v => v && (!/^\d{2,3}$/.test(v) || +v < 50 || +v > 230);
+    const ok1 = setErr('szaN', !n ? '이름을 적어 주세요' : n.length < 2 ? '조금 더 자세히 적어 주세요' : ''), ok2 = setErr('szaMin', bad(mn) ? '50~230cm 사이로 적어 주세요' : ''), ok3 = setErr('szaMax', bad(mx) ? '50~230cm 사이로 적어 주세요' : mn && mx && +mn > +mx ? '이상 값보다 크게 적어 주세요' : '');
+    const e1 = document.getElementById('szaNeedE'), e2 = document.getElementById('szaWhoE'), m1 = kind === 'rent' && !need.length ? '대여에 필요한 치수를 하나 이상 골라 주세요' : kind === 'ride' && !mn && !mx && !need.length ? '키 제한이나 필요한 치수를 적어 주세요' : '', m2 = !who.length ? '하는 사람을 한 명 이상 골라 주세요' : '';
+    if (e1) e1.textContent = m1; if (e2) e2.textContent = m2;
+    if (!ok1 || !ok2 || !ok3 || m1 || m2) { const fe = f.querySelector('[aria-invalid="true"], #szaNeed input, #szaWho input'); if (m1 && !(!ok1 || !ok2 || !ok3)) { const q = f.querySelector('#szaNeed input'); if (q) q.focus(); } else if (m2 && !(!ok1 || !ok2 || !ok3)) { const q = f.querySelector('#szaWho input'); if (q) q.focus(); } else if (fe && fe.focus) fe.focus(); return false; }
+    const o = { n, kind, minH: mn ? +mn : 0, maxH: mx ? +mx : 0, need, who };
+    if (x) { const was = JSON.parse(JSON.stringify(x)); Object.assign(x, o); closeMd(); szSv(); toast('대여·체험을 고쳤어요', () => { Object.assign(x, was); szSv(); }); return true; }
+    const y = Object.assign({ id: 'sz' + Date.now(), trip: t.id, sent: '' }, o); F.size.acts.push(y); closeMd(); szSv(); $('#pgT').focus();
+    const no = who.filter(i => szChk(y, i).st === 'no').map(i => first(mate(i).name));
+    toast(`‘${n}’${__jo(n, '을(를)')} 적었어요${no.length ? ` · ${no.join('·')}${__jo(no[no.length - 1], '은(는)')} 어려워요` : ''}`, () => { F.size.acts = F.size.acts.filter(z => z.id !== y.id); szSv(); }); return true;
+  },
+  tfF(f) {
+    const t = T(), c = tfGet(t), id = f.dataset.v, x = id ? tfFind(id) : null, shop = val('tffS'), n = val('tffN'), a = val('tffA').replace(/[,\s]/g, ''), day = +val('tffD'), who = val('tffW'), kind = TF_KIND[val('tffK')] ? val('tffK') : 'gen';
+    const ok1 = setErr('tffS', !shop ? '가게 이름을 적어 주세요' : ''), ok2 = setErr('tffN', !n ? '무엇을 사는지 적어 주세요' : ''), ok3 = setErr('tffA', !/^\d{1,9}$/.test(a) || +a <= 0 ? '0보다 큰 숫자로 적어 주세요' : t.cur === 'JPY' && kind === 'con' && +a > 500000 ? '소모품은 한 가게에서 50만 엔까지 면세돼요 (모의)' : ''), ok4 = setErr('tffW', !t.mates.includes(who) ? '산 사람을 골라 주세요' : '');
+    if (!ok1 || !ok2 || !ok3 || !ok4) return false;
+    const o = { shop, n, amt: +a, day: day >= 0 && day < tripDays(t).length ? day : 0, who, kind };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); tfSv(); toast('살 것을 고쳤어요', () => { Object.assign(x, was); tfSv(); }); return true; }
+    const y = Object.assign({ id: 'tf' + Date.now(), bought: '', tf: '', open: false }, o); c.list.push(y); closeMd(); tfSv(); $('#pgT').focus();
+    const g = tfGroups(t, c).find(z => z.key === y.day + '|' + y.shop), r = TF_RULE[t.cur];
+    toast(g && g.ok ? `${shop} 합계 ${money(g.sum, t.cur)} · 면세 돼요` : `${shop} 합계 ${money(g ? g.sum : +a, t.cur)} · ${money(r.min - (g ? g.sum : +a), t.cur)} 더 사면 면세`, () => { c.list = c.list.filter(z => z.id !== y.id); tfSv(); }); return true;
+  }
+});
+
 /* ===== 시작 ===== */
 load();
 if (F.rt && F.rt.auto) rtAuto(true, true);   /* 10종1차 */
 document.body.appendChild(dswEl); renderDsw();
+/* 10종15차: 390 탭바 실제 높이를 --dz-tb로 — 디자인 버튼·토스트가 탭바 바로 위에 오게(컨셉별 탭바 높이 차이 흡수) */
+(function dzTb() { const set = () => { const n = document.querySelector('#app .tb'); const h = n && matchMedia('(max-width: 767px)').matches && getComputedStyle(n).display !== 'none' ? Math.round(innerHeight - n.getBoundingClientRect().top) : 0; if (h > 0 && document.documentElement.style.getPropertyValue('--dz-tb') !== h + 'px') document.documentElement.style.setProperty('--dz-tb', h + 'px'); };
+  set(); addEventListener('resize', set); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['data-concept'] }); new MutationObserver(set).observe(document.getElementById('app'), { childList: true }); })();
 render();
 let onbSeen = false; try { onbSeen = !!localStorage.getItem(KEYS.onb); } catch (e) {}
 if (!onbSeen) setTimeout(onboard, 300);

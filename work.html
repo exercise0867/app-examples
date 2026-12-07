@@ -45,9 +45,9 @@ a { color: var(--ct); }
 
 /* ===== 골격: 사이드 내비 · 상단 바 · 탭바 ===== */
 .side { display: none; }
-.main { min-height: 100vh; padding: 0 16px calc(104px + env(safe-area-inset-bottom, 0px)); }
+.main { min-height: 100vh; padding: 0 16px calc(var(--dz-pad, 132px) + 24px); } /* 10종15차: 맨 아래 콘텐츠가 디자인 버튼에 가리지 않게 */
 .pg { max-width: 1180px; margin: 0 auto; }
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px; min-height: 64px; margin: 0 -16px; padding: 8px 112px 8px 16px; background: var(--top-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px; min-height: 64px; margin: 0 -16px; padding: 8px 16px; /* 10종15차: 디자인 버튼이 아래로 가서 오른쪽 자리 비움 */ background: var(--top-bg); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
 .top .tt { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
 .top h1 { margin: 0; font: var(--fw-h) 21px/1.2 var(--fh); letter-spacing: var(--ls-h); color: var(--top-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top .acts { display: flex; align-items: center; gap: 2px; flex: none; }
@@ -68,7 +68,7 @@ a { color: var(--ct); }
   .side .nv { width: 100%; min-height: 58px; font-size: 11px; }
   .side .sep { height: 1px; margin: 8px 6px; background: var(--ln); }
   .side .grow { flex: 1; }
-  .main { margin-left: 88px; padding: 0 28px 48px; }
+  .main { margin-left: 88px; padding: 0 28px calc(var(--dz-pad, 60px) + 24px); } /* 10종15차 */
   .top { margin: 0 -28px; padding-left: 28px; }
 }
 @media (min-width: 1024px) {
@@ -77,7 +77,7 @@ a { color: var(--ct); }
   .side .logo span { display: inline; }
   .side .nv { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 14px; font-size: 14.5px; font-weight: 600; border-radius: 14px; }
   .side .cnt { position: static; margin-left: auto; }
-  .main { margin-left: 248px; padding: 0 40px 56px; }
+  .main { margin-left: 248px; padding: 0 40px calc(var(--dz-pad, 60px) + 24px); } /* 10종15차 */
   .top { margin: 0 -40px; padding-left: 40px; min-height: 72px; }
   .top h1 { font-size: 24px; }
 }
@@ -183,6 +183,7 @@ textarea.in { min-height: 96px; resize: vertical; }
 .room { display: flex; flex-direction: column; min-height: calc(100vh - 220px); padding: 0; overflow: clip; }
 .room .rh { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--ln); }
 .room .rh .tx { flex: 1; min-width: 0; }
+.room .msgs { padding-bottom: 64px !important; } /* 10종15차: 입력칸 위로 올라간 디자인 버튼에 마지막 메시지가 가리지 않게 */
 .msgs { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 14px; list-style: none; margin: 0; }
 .dsep { align-self: center; font-size: 12px; color: var(--mut); background: var(--sf2); border-radius: 999px; padding: 3px 12px; }
 .msg { display: flex; gap: 10px; align-items: flex-start; max-width: 100%; }
@@ -322,12 +323,13 @@ textarea.in { min-height: 96px; resize: vertical; }
 .kres button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; background: none; color: var(--ink); text-align: left; border-radius: var(--rs); }
 .kres button .tx { flex: 1; min-width: 0; } .kres button small { color: var(--mut); font-size: 12.5px; }
 .kres button[aria-selected="true"] { background: var(--tint); color: var(--ink); }
+.kn { margin: 6px 4px 0; font-size: 12.5px; color: var(--mut); } .kn:empty { display: none; } /* 10종15차 */
 .kres .kg { font-size: 12px; font-weight: 700; color: var(--mut); padding: 10px 10px 4px; }
-#toast { position: fixed; z-index: 70; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
+#toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--dz-top, 132px) + 10px); /* 10종15차: 디자인 버튼 위로 */ transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
 #toast .tst { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; min-height: 48px; border-radius: 16px; background: #1B1E24; color: #F4F6F8; box-shadow: 0 10px 30px rgba(0,0,0,.28); font-size: 14.5px; animation: toastIn .28s var(--ease); }
 #toast .tst button { min-height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: rgba(255,255,255,.14); color: #8FE3D7; font-weight: 700; }
 #toast .tst button:focus-visible { outline-color: #8FE3D7; }
-@media (min-width: 768px) { #toast { bottom: 28px; left: calc(50% + 44px); } }
+@media (min-width: 768px) { #toast { bottom: calc(var(--dz-top, 60px) + 10px); left: calc(50% + 44px); } } /* 10종15차 */
 @media (min-width: 1024px) { #toast { left: calc(50% + 124px); } }
 .onb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: var(--scrim); }
 .onb .box { width: min(460px, 100%); background: var(--dlg-bg); color: var(--ink); border-radius: var(--r); padding: 28px 24px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.3); border: var(--bd); text-align: center; animation: dlgIn .3s var(--ease); }
@@ -339,7 +341,7 @@ textarea.in { min-height: 96px; resize: vertical; }
 .onb .dots i { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--mut) 40%, transparent); }
 .onb .dots i.on { width: 22px; background: var(--c); }
 .onb .bf { display: flex; gap: 8px; } .onb .bf .btn { flex: 1; }
-.has-dlg #dsw { display: none; }
+.has-dlg #dsw { visibility: hidden; } /* 10종15차: 대화상자·⌘K·온보딩이 열리면 숨김(자리 유지) */
 
 /* ===== 10종1차: 홈 히어로 · 이어서 하기 · 연결 끊김 띠 · 워크톡 비서 · 회의록 · 주간 보고 · 투표 (기존 토큰·부품 재사용) ===== */
 .t1-hero { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -609,10 +611,14 @@ form[data-f="t3secadd"] { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* ===== 디자인 전환 버튼 (모든 컨셉에서 같은 중립 스타일 · 화면 오른쪽 위) ===== */
-#dsw { position: fixed; z-index: 80; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
-#dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 0 14px 0 11px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+/* 10종15차: 디자인 버튼 공통 규칙 — 오른쪽 아래 고정(390은 탭바 바로 위), 대화방 입력칸 등 아래 고정 막대가 있으면 그 위로, 패널은 버튼 위로. --dz-b/--dz-top은 dzPlace()가 채움 */
+#dsw { position: fixed; z-index: 80; right: 16px; bottom: var(--dz-b, calc(16px + env(safe-area-inset-bottom, 0px))); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; font: 400 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #15171C; }
+@media (max-width: 767px) { #dsw { right: 12px; bottom: var(--dz-b, calc(88px + env(safe-area-inset-bottom, 0px))); } }
+#dsw .dsw-cn { display: none; font-weight: 500; color: #B9BDC8; }
+@media (min-width: 1024px) { #dsw .dsw-cn { display: inline; } }
+#dsw .dsw-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; /* 10종15차: 터치 44 유지 */ background: #15171C; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 0 14px 0 11px; font: 600 13px/1.2 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 #dsw .dsw-btn i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#FF6B9D, #FFD23F, #3DDC97, #7AA2FF, #B48CFF, #FF6B9D); display: block; }
-#dsw .dsw-panel { width: 340px; /* 10종14차: 견본 자리만큼 넓힘 */ max-width: calc(100vw - 24px); max-height: 76vh; overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
+#dsw .dsw-panel { width: 340px; /* 10종14차: 견본 자리만큼 넓힘 */ max-width: calc(100vw - 24px); max-height: min(74vh, calc(100vh - var(--dz-top, 136px) - 24px)); overflow-y: auto; background: #FFFFFF; color: #15171C; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.3); padding: 8px; }
 #dsw .dsw-h { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 8px; }
 #dsw .dsw-panel button { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 9px 10px; color: #15171C; cursor: pointer; font: inherit; }
 #dsw .dsw-panel button:hover { background: #F3F4F7; }
@@ -624,8 +630,8 @@ form[data-f="t3secadd"] { margin-top: 12px; }
 #dsw .dsw-tx { flex: 1; min-width: 0; } /* 10종14차 */
 #dsw .dsw-panel .csw { margin-top: 2px; }
 #dsw .dsw-d { display: block; font-size: 12px; color: #4E5363; margin-top: 1px; }
-#dsw button:focus-visible { outline: 2px solid #0A6159; outline-offset: 2px; }
-@media (max-width: 767px) { #dsw .dsw-btn { padding: 0 12px 0 10px; } .top { padding-right: 104px; } }
+#dsw button:focus-visible { outline: 3px solid #0A6159; outline-offset: 2px; } /* 10종15차: 3px */
+@media (max-width: 767px) { #dsw .dsw-btn { padding: 0 12px 0 10px; } } /* 10종15차: .top 오른쪽 여백 없앰 */
 
 /* ================= 컨셉 0 · 리퀴드 글래스 (기본 · 2025) =================
    콘텐츠 카드는 밝은 불투명 면, 상단 바·사이드·탭바·시트만 떠 있는 유리(흐림+채도+안쪽 하이라이트). 알약 버튼은 누르면 스프링처럼 줄었다 돌아온다 */
@@ -1508,9 +1514,6 @@ form[data-f="t3secadd"] { margin-top: 12px; }
 [data-concept="editorial"] #toast .tst button { border-radius: 0; background: transparent; color: #F2C3B8; text-decoration: underline; text-underline-offset: 4px; }
 [data-concept="editorial"] #toast .tst button:focus-visible { outline-color: #F6F2EA; }
 [data-concept="editorial"] .t1-net { border-radius: 0; border-width: 1px 0; }
-[data-concept="editorial"] #dsw .dsw-btn { border-radius: 0; background: #1B1A18; border-color: #F6F2EA; font-family: "Playfair Display", "Noto Serif KR", serif; font-weight: 700; }
-[data-concept="editorial"] #dsw .dsw-btn i { border-radius: 0; }
-[data-concept="editorial"] #dsw .dsw-btn:focus-visible, [data-concept="blueprint"] #dsw .dsw-btn:focus-visible { outline-color: var(--focus); }   /* 10종7차: 바탕 위 버튼이라 컨셉 포커스 색 */
 [data-concept="editorial"] #dsw .dsw-panel { border-radius: 0; border-top: 3px solid #1B1A18; }
 [data-concept="editorial"] #dsw .dsw-panel button { border-radius: 0; }
 @media (min-width: 768px) and (max-width: 1023px) { [data-concept="editorial"] .hello h2 { font-size: 34px; } }
@@ -1530,7 +1533,6 @@ form[data-f="t3secadd"] { margin-top: 12px; }
   [data-concept="editorial"] #toast .tst { background: #EFE8DC; color: #151311; border-top-color: #8E1F1A; }
   [data-concept="editorial"] #toast .tst button { color: #8E1F1A; }
   [data-concept="editorial"] #toast .tst button:focus-visible { outline-color: #151311; }
-  [data-concept="editorial"] #dsw .dsw-btn { background: #EFE8DC; color: #151311; border-color: #151311; }
 }
 
 /* ================= 컨셉 18 · 청사진 설계도 (1950 청사진) =================
@@ -1616,12 +1618,10 @@ form[data-f="t3secadd"] { margin-top: 12px; }
 [data-concept="blueprint"] #toast .tst button { border-radius: 0; background: transparent; color: #FFD54A; border: 1px dashed #FFD54A; }
 [data-concept="blueprint"] #toast .tst button:focus-visible { outline-color: #FFD54A; }
 [data-concept="blueprint"] .t1-net { border-radius: 0; border-style: dashed; }
-[data-concept="blueprint"] #dsw .dsw-btn { border-radius: 0; background: #0D3B8C; border-color: #F4F8FF; font-family: "IBM Plex Mono", "IBM Plex Sans KR", monospace; font-weight: 500; letter-spacing: .04em; }
-[data-concept="blueprint"] #dsw .dsw-btn i { border-radius: 0; }
 [data-concept="blueprint"] #dsw .dsw-panel { border-radius: 0; border: 1px solid #123E8A; }
 [data-concept="blueprint"] #dsw .dsw-panel button { border-radius: 0; }
 /* 10종정리: 청사진 한글 제목·인사말·로고·버튼·토스트는 일반 글꼴(머니로그·트립 8차와 같은 방식) — 고정폭(IBM Plex Mono)의 넓은 빈칸·자간 때문에 띄어쓰기가 넓어 보이던 것. 숫자(.kpi)·배지·SHEET 라벨은 고정폭 그대로 */
-[data-concept="blueprint"] :is(.top h1, .hello h2, .hello p, .side .logo span, .btn, #toast .tst, #dsw .dsw-btn, .t1-tag) { font-family: var(--font); letter-spacing: .01em; }
+[data-concept="blueprint"] :is(.top h1, .hello h2, .hello p, .side .logo span, .btn, #toast .tst, .t1-tag) { font-family: var(--font); letter-spacing: .01em; }
 [data-concept="blueprint"] :is(.kpi, .bdg, .dsep, .t5-bn, .t6-wk small, .t6-ph small, .t6-day small, .t6-tt tr.sum, .t8-tp small, .t8-mon b, .t8-scs b, .t8-hv, .t8-tbl td) { word-spacing: -.34em; }   /* 10종정리: 숫자·배지는 고정폭 유지 — '출근 전'처럼 한글이 섞일 때 고정폭 빈칸(0.6em)이 넓어 보이지 않게 빈칸만 좁힘 */
 [data-concept="cyber"] :is(.kpi, .t5-bn, .t6-wk small, .t6-ph small, .t6-day small, .t6-tt tr.sum, .t8-tp small, .t8-mon b, .t8-scs b, .t8-hv, .t8-tbl td, .bdg), [data-concept="bento"] :is(.kpi, .t5-bn, .t6-wk small, .t6-ph small, .t6-day small, .t6-tt tr.sum, .t8-tp small, .t8-mon b, .t8-scs b, .t8-hv, .t8-tbl td) { word-spacing: -.34em; }   /* 10종정리: 숫자 글꼴(--fnum)이 고정폭인 cyber·bento(IBM Plex Mono)도 같은 방식 — 한글 섞인 숫자 자리의 넓은 빈칸만 좁힘, 글꼴 유지 */
 [data-concept="pixel"] :is(.kpi, .t5-bn, .t6-wk small, .t6-ph small, .t6-day small, .t6-tt tr.sum, .t8-tp small, .t8-mon b, .t8-scs b, .t8-hv, .t8-tbl td) { word-spacing: -.26em; }   /* 10종정리: pixel(Silkscreen) 빈칸은 0.5em이라 일반 글꼴 빈칸(약 .24em)에 맞게 -.26em */
@@ -1643,7 +1643,6 @@ form[data-f="t3secadd"] { margin-top: 12px; }
   [data-concept="blueprint"] #toast .tst { background: #F4F8FF; color: #0D3B8C; border-color: #0D3B8C; box-shadow: 0 0 0 3px #F4F8FF; }
   [data-concept="blueprint"] #toast .tst button { color: #0D3B8C; border-color: #0D3B8C; }
   [data-concept="blueprint"] #toast .tst button:focus-visible { outline-color: #0D3B8C; }
-  [data-concept="blueprint"] #dsw .dsw-btn { background: #F4F8FF; color: #0D3B8C; border-color: #0D3B8C; }
 }
 @media (prefers-color-scheme: dark) and (max-width: 767px) {
   [data-concept="blueprint"] { --bgimg: linear-gradient(rgba(244,248,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(244,248,255,.09) 1px, transparent 1px), linear-gradient(rgba(244,248,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(244,248,255,.04) 1px, transparent 1px); }
@@ -1827,7 +1826,7 @@ button.t10-cell:hover { background: var(--sf2); border-color: var(--ln); }
 [data-concept="skeuo"] :is(.top, .side, .tabbar) :focus-visible { outline-color: #FFE6C8; }
 [data-concept="deco"] .side :focus-visible { outline-color: var(--dc-g2, #D4AF37); }
 /* 10종11차: 디자인 버튼(화면 위 고정) 포커스 링이 청록 하나라 어두운 바탕에서 1.5~2.7 → 흰 링+짙은 테두리 두 겹 */
-#dsw .dsw-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 0; box-shadow: 0 0 0 4px #15171C; }
+#dsw .dsw-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 0; box-shadow: 0 0 0 5px #15171C; } /* 10종15차: 3px · 컨셉과 무관한 중립 */
 /* 10종11차: 파일 확장자 칸 모서리가 8px 고정이라 직각 컨셉(win98·스위스·사이버·브루탈 등)에서도 둥글던 것 → 컨셉 모서리(--rs)의 2/3 */
 .ext { border-radius: calc(var(--rs) * 2 / 3); }
 /* ===== 10종12차: 법인카드 정리 · 위험 관리 · 정기 업무 (기존 토큰·부품 재사용, 10종9차 t9-·10종10차 t10- 부품 함께 씀) ===== */
@@ -1962,8 +1961,6 @@ button.t10-cell:hover { background: var(--sf2); border-color: var(--ln); }
 [data-concept="scrap"] #toast .tst button:focus-visible { outline-color: #7A2E1C; }
 [data-concept="scrap"] .t1-net { border-radius: 4px; border-style: dashed; }
 /* 디자인 전환 버튼 — 흰 종이 + 재단선 */
-[data-concept="scrap"] #dsw .dsw-btn { border-radius: 6px; background: #FFFDF8; color: #2B2420; border: 1.5px dashed #6E6152; box-shadow: 0 2px 6px rgba(60,40,20,.2); font-family: var(--sc-hand); font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
-[data-concept="scrap"] #dsw .dsw-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }   /* 10종13차: 종이 바탕 위라 흰 링 대신 테라코타(다크 산호) 링 */
 [data-concept="scrap"] #dsw .dsw-panel { border-radius: 4px; background: #FFFDF8; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 14px 32px rgba(60,40,20,.3); }
 [data-concept="scrap"] #dsw .dsw-panel button { border-radius: 3px; }
 [data-concept="scrap"] #dsw .dsw-panel button.on { background: linear-gradient(transparent 0, rgba(255,207,64,.45) 0); }
@@ -1996,7 +1993,6 @@ button.t10-cell:hover { background: var(--sf2); border-color: var(--ln); }
   [data-concept="scrap"] .top { border-bottom-color: #5C5045; }
   [data-concept="scrap"] .dlg .box, [data-concept="scrap"] .onb .box { box-shadow: 0 1px 0 rgba(0,0,0,.3), 0 18px 44px rgba(0,0,0,.55); }
   [data-concept="scrap"] #toast .tst { background: #E9D592; color: #2B2420; box-shadow: 0 8px 20px rgba(0,0,0,.55); }
-  [data-concept="scrap"] #dsw .dsw-btn { background: #2E2823; color: #F1E7D6; border-color: #A39380; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
   [data-concept="scrap"] #dsw .dsw-panel { background: #FFFDF8; }
 }
 /* 10종14차: 컨셉 견본 */
@@ -2048,6 +2044,21 @@ button.t10-cell:hover { background: var(--sf2); border-color: var(--ln); }
 .csw[data-p="scrap"] .k { transform: rotate(-3deg); }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* ===== 10종16차: 외주 검수 · 업무 분장 · 고객 의견 (기존 토큰·부품 재사용, 10종9차 t9-·10종10차 t10-·10종12차 t12- 부품 함께 씀) ===== */
+.t16-bar { display: block; margin: 6px 0 4px; }   /* 10종16차: 줄 안·카드 안 진행 막대 */
+.t16-pp[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ct); }   /* 10종16차: 사람별 담당 — 고른 사람 */
+.t16-ib { flex-wrap: wrap; row-gap: 6px; } .t16-ib .tx { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; } .t16-ib .meta { margin-left: auto; }   /* 10종16차: 390에서 버튼 두 개가 글을 밀어내지 않게 */
+.t16-ib .meta .btns { flex-wrap: nowrap; gap: 6px; }
+.t16-ib .tx b, .t16-ib .tx small { white-space: normal; overflow: visible; text-overflow: clip; }   /* 10종16차: 요청 까닭·고객 의견 원문은 말줄임 없이 */
+/* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
+:is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
+/* ===== 10종17차: 팀원 떠날 때 정리 · 팀 용어집 · 팀 도구·라이선스 (기존 토큰·부품 재사용, 10종9차 t9-·10종12차 t12-·10종16차 t16- 부품 함께 씀) ===== */
+.t17-its { display: grid; gap: 2px; }   /* 10종17차: 정리 항목 — 체크 + 받을 사람·할 사람 */
+.t17-it { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 0; border-top: 1px solid var(--ln); }
+.t17-it:first-child { border-top: 0; }
+.t17-it .chk { flex: 1 1 220px; min-width: 0; min-height: 40px; overflow-wrap: anywhere; word-break: keep-all; } .t17-it .chk input { flex: none; }
+.t17-im { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }   /* 10종17차: 390에서 줄바꿈해도 오른쪽 정렬 */
+.t17-um { display: inline-flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }   /* 10종17차: 쓰는 사람 줄 — 배지와 회수 버튼을 한 줄에 */
 </style>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2588,7 +2599,7 @@ function vSettings() {
     ${Object.entries(NK).map(([k, t]) => `<div class="set-row"><span class="tx" id="np-${k}">${t} 알림<small>${{ msg: '대화·멘션', appr: '결재 요청·결과', task: '마감·담당 변경', cal: '회의 시작 전', notice: '필독 공지', work: '회의록·주간 보고·투표·목표·칭찬·인계·온보딩·문서' /* 10종1차 · 10종2차 · 10종3차 */, req: '업무 요청·설문·교육' /* 10종5차 */, duty: '당직·장애·평가·자리 예약' /* 10종6차 */, lead: '1:1 안건·면접 평가·업무 시간' /* 10종8차 */, flow: '배포 승인·핫픽스·회고·회의 조정' /* 10종9차 */, desk: '답장 도착·예약 메시지·손님 도착·역량 요청' /* 10종10차 */ }[k]}</small></span><button type="button" class="sw" role="switch" aria-checked="${S.pf.np[k] !== false}" aria-labelledby="np-${k}" data-a="np" data-v="${k}"></button></div>`).join('')}
     <div class="set-row"><span class="tx" id="dndl">방해 금지<small>19시~08시에는 알림을 울리지 않아요</small></span><button type="button" class="sw" role="switch" aria-checked="${!!S.pf.dnd}" aria-labelledby="dndl" data-a="dnd"></button></div></section></div>
     <div><section class="card" aria-labelledby="s3"><h2 id="s3" class="sec" style="margin:0 0 6px">화면</h2>
-    <div class="set-row"><span class="tx">디자인 컨셉<small>지금: ${CONCEPTS.find(c => c[0] === concept)[1]} · 오른쪽 위 ‘디자인’ 버튼으로도 바꿀 수 있어요</small></span><button type="button" class="btn sm" data-a="dswopen">바꾸기</button></div>
+    <div class="set-row"><span class="tx">디자인 컨셉<small>지금: ${CONCEPTS.find(c => c[0] === concept)[1]} · 오른쪽 아래 ‘디자인’ 버튼으로도 바꿀 수 있어요</small></span><button type="button" class="btn sm" data-a="dswopen">바꾸기</button></div>
     <div class="set-row"><span class="tx">홈 위젯<small>${S.pf.home.order.length - S.pf.home.off.length}개 켜짐</small></span><button type="button" class="btn sm" data-a="dlg" data-v="homeedit">홈 편집</button></div>
     <div class="set-row"><span class="tx">시작 안내<small>처음 실행할 때 본 안내를 다시 봐요</small></span><button type="button" class="btn sm" data-a="onbagain">다시 보기</button></div></section>
     ${perSetH() /* 10종2차: 사용자 전환 */}${rtSetH() /* 10종1차: 실시간 데모 제어판 */}
@@ -2645,7 +2656,7 @@ function fkey(el) {
   if (el.name) return `[name="${el.name}"]`;
   return null;
 }
-function openDlg(k, a) { if (!S.dlg) S.dlgRet = fkey(document.activeElement); S.dlg = { k, a: a || '', vals: null }; S.err = {}; if (k === 'search') { S.kq = ''; S.ksel = 0; } S.focusNext = '@dlg'; render(); }
+function openDlg(k, a) { if (!S.dlg) S.dlgRet = fkey(document.activeElement); S.dlg = { k, a: a || '', vals: null }; S.err = {}; if (k === 'search') { S.kq = ''; S.ksel = 0; S.kopen = []; } S.focusNext = '@dlg'; render(); }
 function closeDlg() { S.dlg = null; S.err = {}; S.focusNext = S.dlgRet || '#ttl'; S.dlgRet = null; render(); }
 function confirmDlg(t, x, ok, fn, dng = true) { const r = S.dlg ? null : fkey(document.activeElement); S.dlg = { k: 'confirm', t, x, ok, fn, dng }; if (r) S.dlgRet = r; S.focusNext = '@dlg'; render(); }
 const fv = (n, d) => S.dlg && S.dlg.vals && S.dlg.vals[n] != null ? S.dlg.vals[n] : d;
@@ -2702,7 +2713,7 @@ const DLG = {
       <button type="button" class="sw" role="switch" aria-checked="${!S.pf.home.off.includes(k)}" aria-labelledby="hw-${k}" data-a="hwtog" data-v="${k}"></button></li>`).join('')}</ul>
       <div class="bf"><button type="button" class="btn" data-a="hwreset">기본값으로</button><button type="button" class="btn pri" data-a="dlgx">완료</button></div>` }; },
   search: () => ({ t: '검색', cls: 'srch', b: `<div class="kq">${ic('search')}<input class="in" id="kin" role="combobox" aria-expanded="true" aria-controls="kres" aria-autocomplete="list" aria-activedescendant="ko-${S.ksel}" aria-label="화면·기능·사람·문서 검색" placeholder="화면, 기능, 사람, 할 일 찾기" value="${esc(S.kq)}" data-live="ks" autocomplete="off"></div>
-      <ul class="kres" id="kres" role="listbox" aria-label="검색 결과">${kList()}</ul><p class="hint" style="margin:8px 4px 0">↑↓로 고르고 Enter로 열어요 · Esc 닫기 · ⌘K / Ctrl+K로 언제든 열기</p>` })
+      <ul class="kres" id="kres" role="listbox" aria-label="검색 결과">${kList()}</ul><p class="kn" id="kn">${kCount() /* 10종15차: 실제 일치 전체 수 */}</p><p class="hint" style="margin:8px 4px 0">↑↓로 고르고 Enter로 열어요 · Esc 닫기 · ⌘K / Ctrl+K로 언제든 열기</p>` })
 };
 function dlgHtml() {
   const o = S.dlg, d = DLG[o.k](o);
@@ -2724,6 +2735,8 @@ function kItems() {
     [isLead() ? '핫픽스 등록' : '핫픽스 허락 요청', 'rocket', () => openDlg('t9hf')], ['배포 체크리스트 보기', 'rocket', () => { const r = rlAct()[0]; if (r) go('reld', r.id); else tab('rel'); }], ['회고 카드 쓰기', 'retro', () => { const b = rtCur(); if (b) go('retrod', b.id); else tab('retro'); }], ['집중 시간 잡기', 'focus', () => openDlg('t9fcadd')], ['회의 줄이기', 'focus', () => tab('focus')],   // 10종9차
     ['예약 메시지 쓰기', 'fu', () => openDlg('t10sch')], ['답할 메시지 보기', 'fu', () => tab('follow')], ['손님 방문 등록', 'badge', () => openDlg('t10vsnew')], [isLead() ? '짝 학습 만들기' : '내 역량 바꾸기 요청', 'skill', () => isLead() ? openDlg('t10skpl') : tab('skill')],   // 10종10차
     ['법인카드 정리', 'ccard', () => tab('card')], ['카드 정산 올리기', 'ccard', () => tab('card')], ['위험 등록', 'risk', () => openDlg('t12rknew')], ['정기 업무 등록', 'repeat', () => openDlg('t12rnnew')],   // 10종12차
+    ['외주 검수', 'vend', () => tab('vendor')], ['외주 계약 등록', 'vend', () => isLead() ? openDlg('t16vdnew') : tab('vendor')], ['담당 찾기 (업무 분장)', 'rnr', () => tab('rnr')], ['고객 의견 묶기', 'voc', () => tab('voc')], ['고객 의견 적기', 'voc', () => openDlg('t16vcadd')],   // 10종16차
+    ['떠날 때 정리', 'obd', () => tab('offb')], ['떠날 때 정리 시작', 'obd', () => isLead() ? openDlg('t17obnew') : tab('offb')], ['용어 찾기 (팀 용어집)', 'gls', () => tab('gloss')], ['모르는 말 물어보기', 'gls', () => openDlg('t17glask')], ['팀 도구·라이선스', 'lic', () => tab('lic')],   // 10종17차
     ...PERSONAS.filter(x => x[0] !== PER).map(([id, n, r]) => [`${n} ${r}${__jo(r, '(으)로')} 전환 (데모)`, 'users', () => perSwitch(id)])] /* 10종1차 · 10종2차 */
     .forEach(([t, i, run]) => L.push({ g: '기능', t, s: '바로 실행', i, run }));
   // 10종14차: 디자인 — 패널 열기(기능에서 옮김) + 검색어가 있으면 컨셉 20종(이름·시대·디자인/컨셉/테마로 찾기)
@@ -2745,6 +2758,12 @@ function kItems() {
     T12.cd.tx.forEach(t => L.push({ g: '카드 내역', t: t.mer, s: `${dkDay(t.d)} · ${won(t.amt)} · ${cdSt(t)[0]}`, i: 'ccard', run: () => go('cardd', t.id) }));   // 10종12차
     T12.rk.r.forEach(r => L.push({ g: '위험', t: r.ti, s: `${r.prj} · ${r.st === 'closed' ? '해소' : '등급 ' + rkG(r)[0]}`, i: 'risk', run: () => go('riskd', r.id) }));
     T12.rn.r.forEach(r => L.push({ g: '정기 업무', t: r.ti, s: `${RNCY[r.cy]} · 다음 ${dkDay(r.next)} · ${P(rnCur(r)).n}`, i: 'repeat', run: () => go('routined', r.id) }));
+    T16.vd.c.forEach(c => L.push({ g: '외주 계약', t: c.ti, s: `${c.co} · ${c.st === 'done' ? '끝남' : (vdNext(c) ? VDMS[vdNext(c).st][0] : '모두 합격')}`, k: c.co, i: 'vend', run: () => go('vendord', c.id) }));   // 10종16차
+    T16.rr.a.forEach(a => L.push({ g: '업무 분장', t: a.n, s: `주 ${t10Who(a.main)} · 부 ${a.sub ? t10Who(a.sub) : '없음'}`, k: a.ask, i: 'rnr', run: () => go('rnrd', a.id) }));
+    T16.vc.t.forEach(t => L.push({ g: '고객 의견', t: t.ti, s: `의견 ${t.it.length}건 · ${VCST[t.st][0]}`, i: 'voc', run: () => go('vocd', t.id) }));
+    T17.ob.o.forEach(o => L.push({ g: '떠날 때 정리', t: `${obName(o)} · ${OBTY[o.ty]}`, s: o.st === 'done' ? '정리 끝' : `마지막 근무 ${mdS(o.last)} · 남은 항목 ${obLeft(o).length}개`, k: '퇴사 이동 오프보딩', i: 'obd', run: () => go('offbd', o.id) }));   // 10종17차
+    T17.gl.w.forEach(w => L.push({ g: '팀 용어', t: w.t, s: w.m, k: w.full + ' 용어 약어', i: 'gls', run: () => go('glossd', w.id) }));
+    T17.lc.t.forEach(t => L.push({ g: '팀 도구', t: t.n, s: `좌석 ${t.u.length}/${t.seats} · 갱신 ${mdS(t.rn)}`, k: t.cat + ' 라이선스 구독', i: 'lic', run: () => go('licd', t.id) }));
     T9.rt.b.forEach(b => L.push({ g: '회고', t: b.ti, s: `${dkDay(b.d)} · ${RPH[b.ph][0]}`, i: 'retro', run: () => go('retrod', b.id) }));
     T8.oo.s.forEach(x => L.push({ g: '1:1', t: `${pn(x.p)} 1:1`, s: `${OOCYC[x.cyc]} · 다음 ${ooWhen(x)}`, i: 'talk2', run: () => go('oned', x.id) }));   // 10종8차
     T8.hr.c.forEach(c => L.push({ g: '지원자', t: `${c.nm} · ${c.pos}`, s: c.res ? HRES[c.res][0] : `${dkDay(c.d)} ${c.t} 면접`, i: 'hire', run: () => go('hired', c.id) }));
@@ -2757,17 +2776,37 @@ function kItems() {
     T3.nh.list.forEach(h => L.push({ g: '입사자 온보딩', t: `${nhName(h)} ${h.r}`, s: `${nhDay(h)} · ${nhDone(h)}/${h.items.length}`, i: 'uplus', run: () => go('onbd', h.id) }));
     T2.ho.list.forEach(h => L.push({ g: '업무 인계', t: `${P(h.by).n} → ${P(h.to).n} · ${hoPer(h)}`, s: hoSt(h)[0], i: 'swap', run: () => go('hand', h.id) }));
   } else L.unshift(...recItems().slice(0, 4).map(x => ({ g: '최근', t: x.t, s: `${x.k} · ${x.s}`, i: x.i, run: () => goLink(x.v, x.p) })));   // 10종1차: 검색어 없으면 최근 사용 먼저
-  return q ? L.filter(x => (x.t + ' ' + x.s + (x.k ? ' ' + x.k : '')).toLowerCase().includes(q)).slice(0, 14) : L;
+  return q ? L.filter(x => (x.t + ' ' + x.s + (x.k ? ' ' + x.k : '')).toLowerCase().includes(q)) : L;   // 10종15차: 전체 상한(14) 없앰 — 묶음별 5개는 kRows()
+}
+/* 10종15차: ⌘K 결과 규칙 — 검색어가 있으면 묶음(기존 순서)별 처음 5개, 남으면 "더 보기 (+N)" 줄(누르거나 Enter면 그 묶음만 펼침). kCache = 보이는 줄(항목·더 보기) */
+const K_N = 5; let kTotal = 0;
+function kRows() {
+  const all = kItems(); kTotal = all.length;
+  if (!S.kq.trim()) return all;
+  const order = [], by = {};
+  all.forEach(x => { if (!by[x.g]) { by[x.g] = []; order.push(x.g); } by[x.g].push(x); });
+  const rows = [];
+  order.forEach(g => { const a = by[g], open = (S.kopen || []).includes(g); (open ? a : a.slice(0, K_N)).forEach(x => rows.push(x)); if (!open && a.length > K_N) rows.push({ more: true, g, n: a.length - K_N }); });
+  return rows;
 }
 function kList() {
-  kCache = kItems(); if (S.ksel >= kCache.length) S.ksel = Math.max(0, kCache.length - 1);
+  kCache = kRows(); if (S.ksel >= kCache.length) S.ksel = Math.max(0, kCache.length - 1);
   if (!kCache.length) return `<li class="empty" role="presentation" style="padding:20px">‘${esc(S.kq)}’ 검색 결과가 없어요</li>`;
   let g = '';
   return kCache.map((x, i) => { const h = x.g !== g ? `<li class="kg" role="presentation">${x.g}</li>` : ''; g = x.g;
+    if (x.more) return `<li role="presentation"><button type="button" role="option" tabindex="-1" id="ko-${i}" class="kmore" aria-selected="${i === S.ksel}" data-a="kgo" data-v="${i}">${ic('plus', 's')}<span class="tx">더 보기 (+${x.n})<br><small>${esc(x.g)} 묶음 모두 보기</small></span></button></li>`;
     return `${h}<li role="presentation"><button type="button" role="option" tabindex="-1" id="ko-${i}" aria-selected="${i === S.ksel}" data-a="kgo" data-v="${i}">${x.sw ? cswatch(x.sw) : ic(x.i, 's')}<span class="tx">${esc(x.t)}<br><small>${esc(x.s)}</small></span></button></li>`; }).join('');
 }
-function kUpdate() { const r = $('#kres'); if (!r) return; r.innerHTML = kList(); const inp = $('#kin'); if (inp) inp.setAttribute('aria-activedescendant', 'ko-' + S.ksel); const s = $('#ko-' + S.ksel); if (s) s.scrollIntoView({ block: 'nearest' }); }
-function kRun(i) { const x = kCache[i]; if (!x) return; const r = S.dlgRet, v0 = S.nav.v + '|' + S.nav.p; S.dlg = null; S.dlgRet = null; S.focusNext = null; x.run(); if (S.dlg) S.dlgRet = r; else if (S.nav.v + '|' + S.nav.p === v0) { S.focusNext = r || '#ttl'; render(); } }
+function kCount() { return S.kq.trim() && kTotal ? `검색 결과 ${kTotal}개` : ''; }
+let kSayT = 0;
+function kSay() { // 입력이 멈춘 뒤 한 번 읽기
+  clearTimeout(kSayT); kSayT = setTimeout(() => { let l = document.getElementById('k-live'); if (!l) { l = document.createElement('div'); l.id = 'k-live'; l.className = 'sr'; l.setAttribute('aria-live', 'polite'); document.body.appendChild(l); }
+    if (!S.dlg || S.dlg.k !== 'search' || !S.kq.trim()) { l.textContent = ''; return; } kRows(); l.textContent = kTotal ? `검색 결과 ${kTotal}개` : `‘${S.kq}’ 검색 결과가 없어요`; }, 700);
+}
+function kUpdate() { const r = $('#kres'); if (!r) return; r.innerHTML = kList(); const kn = $('#kn'); if (kn) kn.textContent = kCount(); const inp = $('#kin'); if (inp) inp.setAttribute('aria-activedescendant', 'ko-' + S.ksel); const s = $('#ko-' + S.ksel); if (s) s.scrollIntoView({ block: 'nearest' }); }
+function kRun(i) { const x = kCache[i]; if (!x) return;
+  if (x.more) { S.kopen = [...(S.kopen || []), x.g]; S.ksel = i; kUpdate(); const inp = $('#kin'); if (inp) inp.focus(); return; }   // 10종15차: 더 보기 → 그 묶음만 펼치고 첫 새 항목 선택
+  const r = S.dlgRet, v0 = S.nav.v + '|' + S.nav.p; S.dlg = null; S.dlgRet = null; S.focusNext = null; x.run(); if (S.dlg) S.dlgRet = r; else if (S.nav.v + '|' + S.nav.p === v0) { S.focusNext = r || '#ttl'; render(); } }
 
 /* ===== 앱 골격 그리기 (사이드 내비 · 상단 바 · 탭바) ===== */
 function shell() {
@@ -2788,7 +2827,7 @@ function shell() {
 const ONB = [
   { i: 'chat', t: () => `${P('me').n} ${P('me').r /* 10종2차 */}님, 워크톡에 오신 걸 환영해요`, x: '대화·할 일·결재·일정을 한곳에서 챙겨요. 팀의 하루를 앱 하나로 이어 보세요.' },
   { i: 'appr', t: () => '결재와 마감을 놓치지 마세요', x: '홈 위젯에서 기다리는 결재와 마감 임박 할 일을 바로 처리할 수 있어요. 위젯은 홈 편집에서 켜고 끄세요.' },
-  { i: 'search', t: () => '⌘K로 어디든 바로', x: '검색에서 화면·사람·할 일을 찾고, 오른쪽 위 ‘디자인’ 버튼으로 20가지 디자인을 골라 보세요.' /* 10종13차: 20가지 */ }];
+  { i: 'search', t: () => '⌘K로 어디든 바로', x: '검색에서 화면·사람·할 일을 찾고, 오른쪽 아래 ‘디자인’ 버튼으로 20가지 디자인을 골라 보세요.' /* 10종13차: 20가지 */ }];
 function onbHtml() {
   const k = S.onbStep, o = ONB[k], last = k === ONB.length - 1;
   return `<div class="onb"><div class="box" role="dialog" aria-modal="true" aria-labelledby="onbt" aria-describedby="onbx"><div class="art" aria-hidden="true">${ic(o.i)}</div>
@@ -2879,7 +2918,7 @@ const ACT = {
   fdl: id => { const f = S.d.files.find(x => x.id === id); toast(`${f.n} 내려받기를 시작했어요 (목업)`); },
   froom: ch => { S.dlg = null; S.dlgRet = null; goLink('room', ch); },
   doreset: () => { try { Object.keys(localStorage).filter(k => k.indexOf('worktalk-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    S.dlg = null; S.dlgRet = null; PER = 'me'; perApply(); S.d = seed(); S.pf = defPrefs();   /* 10종2차: 초기화하면 팀장으로 */ S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.onb = true; S.onbStep = 0; t1Init(true); t2Init(true); t3Init(true); t5Init(true); t6Init(true); t8Init(true); t9Init(true); t10Init(true); t12Init(true); /* 10종12차 · */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ render(); toast('앱을 처음 상태로 되돌렸어요'); }
+    S.dlg = null; S.dlgRet = null; PER = 'me'; perApply(); S.d = seed(); S.pf = defPrefs();   /* 10종2차: 초기화하면 팀장으로 */ S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.onb = true; S.onbStep = 0; t1Init(true); t2Init(true); t3Init(true); t5Init(true); t6Init(true); t8Init(true); t9Init(true); t10Init(true); t12Init(true); t16Init(true); t17Init(true); /* 10종17차 · 10종16차 · 10종12차 · */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ render(); toast('앱을 처음 상태로 되돌렸어요'); }
 };
 
 /* ===== 입력 폼 제출 (검증 · 오류 표시) ===== */
@@ -2940,7 +2979,7 @@ const LIVE = {
   org: t => { S.q.org = t.value; $('#orgres').innerHTML = orgRes(); },
   file: t => { S.q.file = t.value; $('#fres').innerHTML = fileRes(); },
   myst: t => { S.d.myst = t.value; save(); render(); toast(`상태를 ‘${STL[t.value]}’${__jo(STL[t.value], '(으)로')} 바꿨어요`); },
-  ks: t => { S.kq = t.value; S.ksel = 0; kUpdate(); }
+  ks: t => { S.kq = t.value; S.ksel = 0; S.kopen = []; kUpdate(); kSay(); }
 };
 function setBind(t) { const [a, k] = t.dataset.bind.split(':'); if (a === 'draft') S.draft[k] = t.value; else if (a === 'dr' && S.dr) S.dr[k] = t.value;
   else if (a === 'min') { const m = minById(k); if (m) { m.notes = t.value; t1Save('min'); } } else if (a === 'wk') { T1.wk.mine[k] = t.value; t1Save('wk'); } else t2Bind(a, k, t); /* 10종2차 */ }   // 10종1차
@@ -2980,8 +3019,30 @@ function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden
 const dswEl = document.createElement('div');
 dswEl.id = 'dsw';
 document.body.appendChild(dswEl);
+/* 10종15차: 디자인 버튼 자리 — 768 이상 오른쪽 아래 16px, 767 이하 실제 탭바 바로 위 12px.
+   대화방 입력칸처럼 아래에 붙은(sticky·fixed) 막대가 버튼 자리와 겹치면 그 위 12px로 올린다.
+   :root에 --dz-b(버튼 아래) · --dz-top(버튼 위: 토스트·패널 기준) · --dz-pad(올리기 전 위치: 본문 아래 여백 기준, 되먹임 방지) */
+var dzLast = '';
+function dzPlace() {
+  const mob = innerWidth < 768, tb = $('.tabbar'), H = innerHeight;
+  let b = mob ? 12 : 16, px = false;
+  if (mob && tb && tb.getClientRects().length && getComputedStyle(tb).display !== 'none') { b = Math.round(H - tb.getBoundingClientRect().top + 12); px = true; }
+  const btn = dswEl.querySelector('.dsw-btn'), br = btn ? btn.getBoundingClientRect() : null, h = br && br.height ? Math.round(br.height) : 44, w = br && br.width ? br.width : 110;
+  const base = b, basePx = px, right = mob ? 12 : 16, x0 = document.documentElement.clientWidth - right - w;
+  document.querySelectorAll('.composer').forEach(el => {
+    if (!el.getClientRects().length || el.closest('[inert]')) return; const pos = getComputedStyle(el).position; if (pos !== 'sticky' && pos !== 'fixed') return;
+    const r = el.getBoundingClientRect(); if (r.right <= x0 || r.top >= H || r.bottom <= H - b - h - 8) return;
+    const t = Math.round(H - r.top + 12); if (t > b) { b = t; px = true; } });
+  const env = v => px ? v + 'px' : `calc(${v}px + env(safe-area-inset-bottom, 0px))`;
+  const vb = env(b), vt = env(b + h), vp = basePx ? (base + h) + 'px' : `calc(${base + h}px + env(safe-area-inset-bottom, 0px))`;
+  if (vb + vt + vp === dzLast) return; dzLast = vb + vt + vp;
+  const st = document.documentElement.style; st.setProperty('--dz-b', vb); st.setProperty('--dz-top', vt); st.setProperty('--dz-pad', vp);
+}
+let dzRaf = 0; const dzSoon = () => { if (!dzRaf) dzRaf = requestAnimationFrame(() => { dzRaf = 0; dzPlace(); }); };
+addEventListener('resize', () => { dzLast = ''; dzSoon(); }); addEventListener('scroll', dzSoon, { passive: true });
+new MutationObserver(dzSoon).observe(document.getElementById('app'), { childList: true });
 function renderDsw() {
-  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인</button>
+  dswEl.innerHTML = `<button type="button" class="dsw-btn" data-c="toggle" aria-expanded="${dswOpen}" aria-haspopup="true"><i aria-hidden="true"></i>디자인<span class="dsw-cn" aria-hidden="true">· ${(CONCEPTS.find(x => x[0] === concept) || CONCEPTS[0])[1] /* 10종15차: 1024 이상에서 현재 컨셉 */}</span></button>
     ${dswOpen ? `<div class="dsw-panel" role="menu" aria-label="디자인 컨셉"><div class="dsw-h">디자인 컨셉 ${CONCEPTS.length}가지</div>
       ${CONCEPTS.map(([id, n, era, d]) => `<button type="button" role="menuitemradio" aria-checked="${id === concept}" class="${id === concept ? 'on' : ''}" data-c="${id}">${cswatch(id) /* 10종14차: 견본 */}<span class="dsw-tx"><span class="dsw-n"><span>${n}${id === 'lg' ? '<b class="dsw-new">기본</b>' : ''}</span><em>${era}${id === concept ? ' · 사용 중' : ''}</em></span><span class="dsw-d">${d}</span></span></button>`).join('')}</div>` : ''}`;
 }
@@ -2989,7 +3050,7 @@ window.setConcept = id => {
   if (!CONCEPTS.some(x => x[0] === id)) return;
   concept = id; document.documentElement.dataset.concept = id;
   try { localStorage.setItem('design-concept', id); } catch (e) {}
-  render(); renderDsw();
+  render(); renderDsw(); dzPlace();
 };
 dswEl.addEventListener('click', e => {
   const b = e.target.closest('[data-c]'); if (!b) return;
@@ -3091,6 +3152,8 @@ function rtEvent(k) {
       ln: [{ p: who, role: '기안', st: 'done', t: mdS(TODAY) + ' ' + nowHM() }, { p: 'me', role: '결재', st: 'now' }] });
     n = { id: nid('o'), k: 'appr', x: `${pn(who)}의 지출 결재(${won(amt)})가 들어왔어요`, t: nowHM(), go: ['apprd', id] };
   } else if (k === 'wk' && !isLead()) { n = t2WkRt(); if (!n) return;   // 10종2차
+  } else if (T17RT[k]) { n = T17RT[k](); if (!n) return;   // 10종17차: 떠날 때 정리 · 용어 · 도구
+  } else if (T16RT[k]) { n = T16RT[k](); if (!n) return;   // 10종16차: 외주 · 분장 · 고객 의견
   } else if (T12RT[k]) { n = T12RT[k](); if (!n) return;   // 10종12차: 카드 · 위험 · 정기 업무
   } else if (T10RT[k]) { n = T10RT[k](); if (!n) return;   // 10종10차: 답장 · 손님 · 역량
   } else if (T9RT[k]) { n = T9RT[k](); if (!n) return;   // 10종9차: 배포 · 회고 · 회의 조정
@@ -3158,6 +3221,8 @@ function heroList() {
   L.push(...t6Hero());   // 10종6차: 장애 대응 · 당직 교대 · 자리 체크인 · 자기 평가
   L.push(...t8Hero());   // 10종8차: 오늘 1:1 · 면접 평가 · 시간 기록 승인/반려
   L.push(...t9Hero());   // 10종9차: 배포 승인 · 핫픽스 허락 · 회고 카드 · 회의 상한
+  L.push(...t17Hero());   // 10종17차: 마지막 근무 임박 · 넘겨받을 일 · 용어 질문 · 좌석 요청/갱신
+  L.push(...t16Hero());   // 10종16차: 검수할 산출물 · 계약 끝 임박 · 담당 요청 · 묶지 않은 고객 의견
   L.push(...t12Hero());   // 10종12차: 카드 정리·반려 · 위험 점검 · 내 차례 정기 업무
   L.push(...t10Hero());   // 10종10차: 답할 메시지 · 오늘 손님 · 역량 요청
   return L.filter(x => !T1.hero.skip.includes(x.k));
@@ -3174,6 +3239,8 @@ function heroH() {
 const AIQ = ['오늘 뭐부터 하면 좋을까?', '결재 대기 요약해 줘', '이번 주 팀 부재 알려 줘', '내일 오후 빈 회의실 찾아 줘', '주간 보고 안 낸 사람은?', '열린 액션 아이템 정리해 줘'];
 function aiAnswer(q) {
   const s = q.replace(/\s/g, ''), go = [];
+  { const r17 = t17Ai(s); if (r17) return r17; }   // 10종17차: 떠날 때 정리 · 용어 · 도구
+  { const r16 = t16Ai(s); if (r16) return r16; }   // 10종16차: 외주 · 분장 · 고객 의견
   { const r12 = t12Ai(s); if (r12) return r12; }   // 10종12차: 법인카드 · 위험 · 정기 업무
   { const r10 = t10Ai(s); if (r10) return r10; }   // 10종10차: 답장 · 손님 · 역량
   { const r9 = t9Ai(s); if (r9) return r9; }   // 10종9차: 배포 · 회고 · 회의 줄이기
@@ -3510,9 +3577,9 @@ function perSwitch(id) {
   if (!PERSONAS.some(x => x[0] === id)) return;
   S.dlg = null; S.dlgRet = null;
   if (id === PER) { S.focusNext = '#ttl'; render(); return; }
-  save(); t1SaveAll(); t2SaveAll(); t3SaveAll(); t5SaveAll(); t6SaveAll(); t8SaveAll(); t9SaveAll(); t10SaveAll(); t12SaveAll();   // 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
+  save(); t1SaveAll(); t2SaveAll(); t3SaveAll(); t5SaveAll(); t6SaveAll(); t8SaveAll(); t9SaveAll(); t10SaveAll(); t12SaveAll(); t16SaveAll(); t17SaveAll();   // 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
   PER = id; try { localStorage.setItem(PKEY, id); } catch (e) {}
-  perApply(); load(); t1Init(); t2Init(); t3Init(); t5Init(); t6Init(); t8Init(); t9Init(); t10Init(); t12Init();   // 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
+  perApply(); load(); t1Init(); t2Init(); t3Init(); t5Init(); t6Init(); t8Init(); t9Init(); t10Init(); t12Init(); t16Init(); t17Init();   // 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
   S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.t1av = null; S.t2kv = null; S.err = {}; S.mpop = false;
   if (T1.rt.q.length) setTimeout(() => rtFlush(), 1500);
   S.focusNext = '#ttl'; S.anim = 'in-tab'; render(); window.scrollTo(0, 0);
@@ -6802,7 +6869,7 @@ function t12Flush(it) {
   if (it.kind === 't12cd') { const r = T12.cd.rp.find(x => x.id === a) || cdById(a); if (r) delete r.pend; }
   else if (it.kind === 't12rk') { const r = rkById(a); if (r) delete r.pend; }
   else if (it.kind === 't12rn') { const r = rnById(a); if (r) delete r.pend; }
-  else return;
+  else return t16Flush(it);   // 10종16차
   t12SaveAll();
 }
 function t12Hero() {
@@ -7008,6 +7075,1027 @@ Object.assign(FORM, {
     toast(`${r.pend ? '보낼 예정 · ' : ''}등록했어요 · 첫 회차 ${mdS(r.next)} ${P(who[0]).n}`, () => { t12Back('rn', o); t10Undo('t12rn', r.id); back(); }); }
 });
 
+/* ===== 10종16차: 외주 검수 · 업무 분장 · 고객 의견 ===== */
+Object.assign(I, { // 10종16차: 서류 가방 · 조직도 · 확성기 아이콘
+  vend: 'M3 7h18v13H3zM8 7V4h8v3M3 12h18M10 12v2h4v-2',
+  rnr: 'M9 3h6v5H9zM12 8v4M5 12h14M5 12v3M19 12v3M2 15h6v5H2zM16 15h6v5h-6z',
+  voc: 'M3 10v4h3l6 4V6L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12'
+});
+NK.biz = '외주·분장·고객 의견'; NKI.biz = 'vend';   // 10종16차: 알림 센터 분류 — 산출물 제출·지급 결재·담당 요청·새 고객 의견
+const T16K0 = { vd: 'worktalk-t16-vendor', rr: 'worktalk-t16-rnr', vc: 'worktalk-t16-voc' };   // 10종16차: 기능마다 저장 키 따로
+const T16K = Object.assign({}, T16K0), T16 = {};
+const t16Save = k => { try { localStorage.setItem(T16K[k], JSON.stringify(T16[k])); } catch (e) {} };
+const t16SaveAll = () => Object.keys(T16K).forEach(t16Save);
+const t16Snap = k => JSON.stringify(T16[k]);
+const t16Back = (k, o) => { T16[k] = JSON.parse(o); t16Save(k); };
+const t16Q = (kind, label, ref) => { if (!T1.rt.off) return false; rtQueue(kind, label, ref); return true; };
+const n16 = (k, p) => p + (++T16[k].seq);
+const t16Log = (o, x, by) => o.h.unshift({ at: t3Now(), by: by == null ? 'me' : by, x });
+const t16LogL = h => `<ul class="t9-log">${h.map(l => `<li><b>${esc(l.at)}</b> ${l.by ? esc(t10Who(l.by)) + ' · ' : ''}${esc(l.x)}</li>`).join('')}</ul>`;
+
+/* ---------- 10종16차: 외주·협력사 검수 (단계별 산출물 검수 → 합격·보완 요청 → 대금 지급 결재 · 계약 끝 임박) ---------- */
+const VDMS = { wait: ['제출 전', ''], sub: ['검수 대기', 'warn'], fix: ['보완 요청', 'neg'], ok: ['합격', 'pos'] };
+const VDCK = ['산출물을 받았어요', '요구사항과 대조했어요', '담당이 직접 확인했어요'];
+const vdSeed = () => { const d = n => addD(TODAY, n), at = n => mdS(d(n));
+  return { seq: 30, c: [
+    { id: 'vc1', ti: '모바일 앱 3.4 결제 화면 개발', co: '누리소프트', pm: '김선우 실장', own: 'jh', s: d(-62), e: d(38), amt: 48000000, st: 'on', ms: [
+      { id: 'm1', ti: '화면 설계서', due: d(-35), pct: 20, st: 'ok', at: at(-33), paid: 'done', ck: ['결제 흐름 12개 화면이 모두 있어요', '오류·빈 상태 화면이 있어요', '기획 요구사항과 대조했어요'], dn: [true, true, true] },
+      { id: 'm2', ti: '1차 개발본 (결제 수단 3종)', due: d(-1), pct: 40, st: 'sub', sub: at(-1) + ' 18:40', file: '결제화면_1차_테스트결과서.pdf', ck: ['카드·계좌·간편결제 3종이 모두 동작해요', '결제 실패 안내 문구를 확인했어요', '코드 저장소에 올리고 리뷰를 요청했어요', '테스트 결과서가 붙어 있어요'], dn: [true] },
+      { id: 'm3', ti: '최종본·인수 테스트', due: d(32), pct: 40, st: 'wait', ck: ['인수 테스트 시나리오를 모두 통과했어요', '소스·문서를 넘겨받았어요', '하자 보수 기간을 확인했어요'], dn: [] }],
+      h: [{ at: at(-1) + ' 18:40', by: '', x: '누리소프트가 ‘1차 개발본’을 냈어요' }, { at: at(-33) + ' 10:00', by: 'jh', x: '‘화면 설계서’ 합격 · 대금 지급 완료' }, { at: at(-62) + ' 09:30', by: 'me', x: '계약 등록' }] },
+    { id: 'vc2', ti: '12월 회귀 테스트 대행', co: '바른검증랩', pm: '오지민 매니저', own: 'yn', s: d(-20), e: d(12), amt: 9600000, st: 'on', ms: [
+      { id: 'm1', ti: '테스트 계획서', due: d(-14), pct: 30, st: 'ok', at: at(-13), paid: 'done', ck: ['테스트 범위가 3.4 기능과 맞아요', '일정·인원이 적혀 있어요'], dn: [true, true] },
+      { id: 'm2', ti: '1차 회귀 결과 보고서', due: d(3), pct: 70, st: 'wait', ck: ['테스트 케이스 420개를 수행했어요', '결함 목록에 재현 방법이 있어요', '재테스트 결과가 있어요'], dn: [] }],
+      h: [{ at: at(-13) + ' 15:20', by: 'yn', x: '‘테스트 계획서’ 합격' }, { at: at(-20) + ' 11:00', by: 'me', x: '계약 등록' }] },
+    { id: 'vc3', ti: '앱 아이콘·일러스트 제작', co: '도담스튜디오', pm: '이나래 디자이너', own: 'sy', s: d(-80), e: d(9), amt: 6500000, st: 'on', ms: [
+      { id: 'm1', ti: '시안 3종', due: d(-50), pct: 40, st: 'ok', at: at(-48), paid: 'done', ck: ['시안 3종이 모두 왔어요', '브랜드 색 규칙을 지켰어요'], dn: [true, true] },
+      { id: 'm2', ti: '최종 파일 (아이콘 24종)', due: d(2), pct: 60, st: 'fix', fx: '다크 모드에서 아이콘 4종의 대비가 낮아요. 색을 다시 잡아 주세요.', ck: ['아이콘 24종 SVG·PNG가 다 있어요', '다크 모드 색을 확인했어요', '사용 권리 확인서가 있어요'], dn: [true, false, true] }],
+      h: [{ at: at(-2) + ' 16:10', by: 'sy', x: '‘최종 파일’ 보완 요청 · 다크 모드 대비' }, { at: at(-80) + ' 10:00', by: 'me', x: '계약 등록' }] },
+    { id: 'vc4', ti: '사용자 인터뷰 진행 대행', co: '한빛리서치', pm: '정하윤 연구원', own: 'hn', s: d(-75), e: d(-15), amt: 7200000, st: 'done', end: at(-15), ms: [
+      { id: 'm1', ti: '인터뷰 설계', due: d(-60), pct: 30, st: 'ok', at: at(-59), paid: 'done', ck: ['질문지', '모집 조건'], dn: [true, true] },
+      { id: 'm2', ti: '인터뷰 12명 결과 보고서', due: d(-18), pct: 70, st: 'ok', at: at(-17), paid: 'done', ck: ['녹취 요약 12명', '핵심 발견 5개'], dn: [true, true] }],
+      h: [{ at: at(-15) + ' 17:00', by: 'me', x: '계약을 마쳤어요' }] }] };
+};
+const vdById = id => T16.vd.c.find(x => x.id === id);
+const vdMs = (c, mid) => c && c.ms.find(m => m.id === mid);
+const vdAmt = (c, m) => Math.round(c.amt * m.pct / 100);
+const vdPct = c => c.ms.filter(m => m.st === 'ok').reduce((s, m) => s + m.pct, 0);
+const vdNext = c => c.ms.find(m => m.st !== 'ok');
+const vdOpen = () => T16.vd.c.filter(c => c.st !== 'done').sort((a, b) => a.e < b.e ? -1 : 1);
+const vdSoon = c => c.st !== 'done' && dd(c.e) <= 14 && !!vdNext(c);
+const vdLate = m => (m.st === 'wait' || m.st === 'fix') && m.due < TODAY;
+const vdRev = () => vdOpen().flatMap(c => c.ms.filter(m => m.st === 'sub').map(m => ({ c, m })));
+const vdMineRev = () => vdRev().filter(x => t12Can(x.c.own));
+const vdPayable = () => vdOpen().flatMap(c => c.ms.filter(m => m.st === 'ok' && (!m.paid || m.paid === 'rej')).map(m => ({ c, m })));
+const vdAp = () => isLead() ? null : t10Lead();
+function vdSync() {   // 지급 결재 결과를 단계에 맞춰요
+  let ch = false;
+  T16.vd.c.forEach(c => c.ms.forEach(m => { if (m.paid !== 'wait' || !m.ap) return; const a = S.d.appr.find(x => x.id === m.ap); if (!a) return;
+    if (a.st === 'done') { m.paid = 'done'; ch = true; } else if (a.st === 'rej' || a.st === 'cancel') { m.paid = 'rej'; ch = true; } }));
+  if (ch) t16Save('vd');
+}
+const vdPayTx = m => m.paid === 'done' ? ['지급 완료', 'pos'] : m.paid === 'wait' ? ['지급 결재 중', 'c'] : m.paid === 'rej' ? ['지급 반려', 'neg'] : m.st === 'ok' ? ['지급 전', 'warn'] : null;
+function vdRow(c) {
+  const nx = vdNext(c), p = vdPct(c), soon = vdSoon(c);
+  return `<button type="button" class="row t9-row" data-a="go" data-v="vendord:${c.id}"><span class="chav" aria-hidden="true">${ic('vend', 's')}</span><span class="tx"><b>${esc(c.ti)}</b><span class="bar t16-bar" aria-hidden="true"><i style="width:${p}%"></i></span><small>${esc(c.co)} · 담당 ${esc(t10Who(c.own))} · ${c.st === 'done' ? `${esc(c.end || '')} 끝남` : `계약 끝 ${mdS(c.e)}`} · 진행 ${p}%${c.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta t12-meta">${c.st === 'done' ? bdg('끝남', 'pos') : nx ? bdg(VDMS[nx.st][0], VDMS[nx.st][1]) : bdg('모두 합격', 'pos')}${soon ? bdg(`${dd(c.e)}일 뒤 끝`, 'neg') : ''}</span></button>`;
+}
+const vdRevRow = ({ c, m }) => `<button type="button" class="row t9-row" data-a="go" data-v="vendord:${c.id}"><span class="chav" aria-hidden="true">${ic('file', 's')}</span><span class="tx"><b>${esc(m.ti)}</b><small>${esc(c.co)} · ${esc(c.ti)} · 낸 때 ${esc(m.sub || '-')} · 담당 ${esc(t10Who(c.own))}</small></span><span class="meta">${bdg('검수 대기', 'warn')}</span></button>`;
+function vVendor() {
+  vdSync();
+  const O = vdOpen(), R = vdRev(), Py = vdPayable(), Sn = O.filter(vdSoon), D = T16.vd.c.filter(c => c.st === 'done');
+  return `<section class="card t9-hd" aria-labelledby="vd-h"><h2 id="vd-h" tabindex="-1">외주 검수</h2><p class="mut" style="margin:2px 0 0">협력사가 낸 산출물을 체크리스트로 검수하고, 합격한 단계만 대금 지급 결재를 올려요. 계약 끝이 다가오면 남은 단계를 알려 드려요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${R.length}</b><small>검수 대기</small></div><div><b>${Py.length}</b><small>지급 전</small></div><div><b>${Sn.length}</b><small>2주 안 계약 끝</small></div></div>
+    ${isLead() ? `<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t16vdnew">${ic('plus', 's')} 외주 계약 등록</button></div>` : ''}</section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="vdr-h">${cardH(`<span id="vdr-h" tabindex="-1">검수할 산출물 ${R.length}건</span>`, '', 'h3')}
+    ${R.length ? `<div class="list">${R.map(vdRevRow).join('')}</div>` : empty('check', '검수할 산출물이 없어요', '협력사가 산출물을 내면 여기에 올라와요.')}</section>
+    ${Sn.length ? `<section class="card" aria-labelledby="vds-h"><h3 id="vds-h" class="t9-h3">${ic('clock')}계약 끝 임박</h3><ul class="t10-ul small">${Sn.map(c => `<li>${esc(c.ti)} · ${dkDay(c.e)} 끝 · 남은 단계 ${c.ms.filter(m => m.st !== 'ok').length}개</li>`).join('')}</ul><p class="mut small" style="margin:8px 0 0">끝나는 날까지 남은 단계를 마치기 어려우면 연장 결재를 먼저 올려요.</p></section>` : ''}</div>
+  <div><section class="card" aria-labelledby="vdl-h">${cardH(`<span id="vdl-h" tabindex="-1">진행 중 계약 ${O.length}건</span>`, '', 'h3')}
+    ${O.length ? `<div class="list">${O.map(vdRow).join('')}</div>` : empty('vend', '진행 중인 계약이 없어요', isLead() ? '외주를 맡기면 계약과 단계를 등록해 두세요.' : '팀장님이 외주 계약을 등록하면 여기에 보여요.', isLead() ? `<button type="button" class="btn" data-a="dlg" data-v="t16vdnew">외주 계약 등록</button>` : '')}</section>
+    <section class="card" aria-labelledby="vdd-h">${cardH(`<span id="vdd-h">끝난 계약 ${D.length}건</span>`, '', 'h3')}${D.length ? `<div class="list">${D.map(vdRow).join('')}</div>` : `<p class="mut small" style="margin:0">끝난 계약이 없어요.</p>`}</section></div></div>`;
+}
+function vdMsSec(c, m, i) {
+  const can = t12Can(c.own) && c.st !== 'done', dn = m.dn || [], left = m.ck.filter((x, j) => !dn[j]).length, py = vdPayTx(m), late = vdLate(m);
+  let body = '';
+  if (m.st === 'sub') body = `${m.file ? `<div class="t12-rc"><span class="chav" aria-hidden="true">${ic('file', 's')}</span><span class="tx"><b>${esc(m.file)}</b><small>${esc(m.sub || '')} · ${esc(c.co)}</small></span></div>` : ''}
+      <div class="t12-ck" role="group" aria-label="${esc(m.ti)} 검수 항목" style="margin-top:8px">${m.ck.map((x, j) => `<label class="chk t3-chk"><input type="checkbox" data-a="t16vdck" data-v="${c.id}:${m.id}:${j}" ${dn[j] ? 'checked' : ''} ${can ? '' : 'disabled'}>${esc(x)}</label>`).join('')}</div>
+      ${can ? `${S.t16.vdm === m.id ? fmsg('vd') : ''}${t9Off()}<div class="btns" style="margin-top:10px"><button type="button" class="btn pri" data-a="t16vdpass" data-v="${c.id}:${m.id}" ${left ? 'aria-disabled="true"' : ''}>${ic('check', 's')} 합격 처리</button><button type="button" class="btn" data-a="dlg" data-v="t16vdfix:${c.id}:${m.id}">보완 요청</button></div>` : `<p class="mut small" style="margin:8px 0 0">담당 ${esc(pn(c.own))}${__jo(P(c.own).r, '이(가)')} 검수해요.</p>`}`;
+  else if (m.st === 'fix') body = `<p class="small t10-warn" role="note" style="margin:0">보완 요청 · ${esc(m.fx || '')}</p><p class="mut small" style="margin:6px 0 0">다시 낼 날 ${dkDay(m.due)}${late ? ` · ${-dd(m.due)}일 지남` : ''}</p>`;
+  else if (m.st === 'wait') body = `<p class="mut small" style="margin:0">${late ? `제출 기한이 ${-dd(m.due)}일 지났어요.` : `${dkDay(m.due)}까지 낼 예정이에요.`} 검수 항목 ${m.ck.length}개</p>`;
+  else body = `<p class="small" style="margin:0">${ic('check', 's')} ${esc(m.at || '')} 합격 · 검수 항목 ${m.ck.length}개 확인</p>
+      ${m.paid === 'wait' && m.ap ? `<div class="btns" style="margin-top:8px"><button type="button" class="btn" data-a="go" data-v="apprd:${m.ap}">지급 결재 보기</button></div>` : ''}
+      ${can && (!m.paid || m.paid === 'rej') ? `${m.paid === 'rej' ? `<p class="small t10-warn" role="note" style="margin:8px 0 0">지급 결재가 반려됐어요. 금액·증빙을 확인하고 다시 올려 주세요.</p>` : ''}${t9Off()}<div class="btns" style="margin-top:8px"><button type="button" class="btn pri" data-a="t16vdpay" data-v="${c.id}:${m.id}">${ic('send', 's')} 대금 지급 결재 올리기</button></div>` : ''}`;
+  return `<section class="card" aria-labelledby="vdm-${m.id}"><div class="btns" style="margin-bottom:6px">${bdg(VDMS[m.st][0], VDMS[m.st][1])}${py ? bdg(py[0], py[1]) : ''}${late ? bdg('기한 지남', 'neg') : ''}${m.pend ? bdg('보낼 예정', 'warn') : ''}</div>
+    <h3 id="vdm-${m.id}" class="t9-h3" tabindex="-1">${i + 1}단계 · ${esc(m.ti)}</h3><p class="mut small" style="margin:0 0 8px">마감 ${dkDay(m.due)} · 대금 ${m.pct}% <span class="t12-nw">${won(vdAmt(c, m))}</span></p>${body}</section>`;
+}
+function vVendord() {
+  vdSync();
+  const c = vdById(S.nav.p);
+  if (!c) return `<div class="card">${empty('vend', '계약을 찾을 수 없어요', '지웠거나 없는 계약이에요.', `<button type="button" class="btn" data-a="tab" data-v="vendor">외주 검수로</button>`)}</div>`;
+  const p = vdPct(c), all = !vdNext(c), paid = c.ms.every(m => m.paid === 'done'), soon = vdSoon(c);
+  const head = `<section class="card" aria-labelledby="vdc-h"><div class="btns" style="margin-bottom:8px">${c.st === 'done' ? bdg('끝난 계약', 'pos') : bdg('진행 중', 'c')}${soon ? bdg(`${dd(c.e)}일 뒤 계약 끝`, 'neg') : ''}${c.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="vdc-h" tabindex="-1" class="t2-h">${esc(c.ti)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>협력사</dt><dd>${esc(c.co)} · ${esc(c.pm)}</dd><dt>우리 담당</dt><dd>${esc(t10Who(c.own))}</dd><dt>기간</dt><dd>${mdS(c.s)} ~ ${mdS(c.e)}</dd><dt>계약 금액</dt><dd class="t12-nw">${won(c.amt)}</dd><dt>진행</dt><dd>${p}% · 단계 ${c.ms.filter(m => m.st === 'ok').length}/${c.ms.length} 합격</dd></dl>
+    <span class="bar t16-bar" aria-hidden="true" style="margin-top:10px"><i style="width:${p}%"></i></span>
+    ${soon ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">계약이 ${dkDay(c.e)}에 끝나요. 남은 단계 ${c.ms.filter(m => m.st !== 'ok').length}개를 그 전에 마쳐야 해요.</p>` : ''}</section>`;
+  let end = '';
+  if (isLead()) end = `<section class="card" aria-labelledby="vde-h"><h3 id="vde-h" class="t9-h3" tabindex="-1">계약 관리</h3>${c.st === 'done' ? `<p class="mut small" style="margin:0 0 8px">${esc(c.end || '')}에 마친 계약이에요.</p>` : `<p class="mut small" style="margin:0 0 8px">${all && paid ? '모든 단계가 합격하고 지급까지 끝났어요.' : '모든 단계가 합격하고 지급이 끝나면 계약을 마칠 수 있어요.'}</p>`}${fmsg('vde')}
+    <div class="btns">${c.st === 'done' ? '' : `<button type="button" class="btn ${all && paid ? 'pri' : ''}" data-a="t16vdend" data-v="${c.id}" ${all && paid ? '' : 'aria-disabled="true"'}>계약 마치기</button>`}<button type="button" class="btn dng" data-a="t16vddel" data-v="${c.id}">${ic('trash', 's')} 지우기</button></div></section>`;
+  const lg = `<section class="card" aria-labelledby="vdh-h">${cardH(`<span id="vdh-h">기록 ${c.h.length}개</span>`, '', 'h3')}${c.h.length ? t16LogL(c.h) : `<p class="mut small" style="margin:0">아직 기록이 없어요.</p>`}</section>`;
+  return `<div class="twocol"><div>${head}${c.ms.map((m, i) => vdMsSec(c, m, i)).join('')}</div><div>${end}${lg}</div></div>`;
+}
+
+/* ---------- 10종16차: 업무 분장 (영역별 주·부 담당 · 누구에게 물을지 찾기 · 부 담당 공백·몰림 경고 · 담당 요청) ---------- */
+const RRG = ['개발', '기획·디자인', '운영'];
+const rrSeed = () => { const at = n => mdS(addD(TODAY, n));
+  const A = (id, n, g, main, sub, ds, ask, h) => ({ id, n, g, main, sub, ds, ask, h: h || [{ at: at(-40) + ' 10:00', by: 'me', x: '영역 만듦' }] });   // 기록 글에 이름을 넣지 않음 — 페르소나 전환 때 id만 바뀜
+  return { seq: 30, a: [
+    A('ra1', '결제 API·서버', '개발', 'jh', '', '결제사 연동, 결제 서버 배포·장애 1차 판단', '결제 실패, 환불 API, 결제사 연동 문의'),
+    A('ra2', '모바일 앱 화면', '개발', 'mj', 'jh', '앱 화면 개발, 화면 오류 수정', '화면 깨짐, 버튼 동작, 앱 화면 수정 요청'),
+    A('ra3', '로그인·회원 계정', '개발', 'jh', 'mj', '로그인, 토큰 갱신, 회원 탈퇴 처리', '로그인 오류, 비밀번호 재설정, 탈퇴'),
+    A('ra4', '클라우드 비용·서버 계정', '운영', 'jh', 'yn', '서버 계정 발급, 월 비용 점검', '서버 접근 권한, 클라우드 비용'),
+    A('ra5', '장애 1차 대응', '운영', 'jh', 'mj', '장애 알림을 받고 1차 판단·전파', '서비스 장애, 오류 급증, 알림 폭주'),
+    A('ra6', '앱 마켓 심사·출시', '운영', 'hn', '', '마켓 심사 제출, 출시 노트, 심사 반려 대응', '앱 심사, 출시 일정, 스토어 문구'),
+    A('ra7', 'QA·배포 승인', '운영', 'yn', 'jh', '회귀 테스트, 배포 전 승인', '테스트 일정, 결함 등급, 배포 승인'),
+    A('ra8', '서비스 정책·요구사항', '기획·디자인', 'hn', 'me', '기능 요구사항, 정책 문서, 우선순위', '기능 범위, 정책 문의, 요구사항 변경'),
+    A('ra9', '디자인 시스템·아이콘', '기획·디자인', 'sy', 'mj', '색·글꼴·컴포넌트 규칙, 아이콘', '디자인 규칙, 아이콘 요청, 시안 리뷰'),
+    A('ra10', '외주 계약·검수', '운영', 'me', 'hn', '외주 계약, 단계 검수, 대금 지급', '외주 계약, 협력사 연락, 산출물 검수')],
+    rq: [{ id: 'rq1', a: 'ra6', p: 'mj', k: 'sub', to: 'mj', why: '3.3 출시 때 심사 반려 대응을 함께 해 봤어요. 부 담당으로 배우고 싶어요.', st: 'wait', at: at(-1) + ' 17:20' }] };
+};
+const rrById = id => T16.rr.a.find(x => x.id === id);
+const rrMain = p => T16.rr.a.filter(a => a.main === p);
+const rrSubOf = p => T16.rr.a.filter(a => a.sub === p);
+const rrNoSub = () => T16.rr.a.filter(a => !a.sub);
+const rrHeavy = () => TEAM.filter(p => rrMain(p).length >= 4);
+const rrWait = () => T16.rr.rq.filter(r => r.st === 'wait');
+const rrMineWait = () => rrWait().filter(r => r.p === 'me');
+const rrHit = q => { const s = q.replace(/\s/g, '').toLowerCase(); if (!s) return []; return T16.rr.a.filter(a => (a.n + a.ds + a.ask + pn(a.main) + (a.sub ? pn(a.sub) : '')).replace(/\s/g, '').toLowerCase().includes(s)); };
+const RRK = { sub: '부 담당 자원', chg: '담당 넘기기' };
+function rrRow(a) {
+  return `<button type="button" class="row t9-row" data-a="go" data-v="rnrd:${a.id}"><span class="chav" aria-hidden="true">${ic('rnr', 's')}</span><span class="tx"><b>${esc(a.n)}</b><small>주 ${esc(t10Who(a.main))} · 부 ${a.sub ? esc(t10Who(a.sub)) : '없음'} · ${esc(a.g)}${a.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta">${a.sub ? '' : bdg('부 담당 없음', 'warn')}${a.main === 'me' || a.sub === 'me' ? bdg('내 담당', 'c') : ''}</span></button>`;
+}
+function rrRes() {
+  const q = (S.t16.rrq || '').trim(), L = rrHit(q);
+  if (!q) return `<p class="mut small" style="margin:0">일 이름이나 낱말을 넣으면 주·부 담당을 찾아 드려요.</p>`;
+  return L.length ? `<p class="mut small" role="status" style="margin:0 0 6px">‘${esc(q)}’ 관련 영역 ${L.length}개</p><div class="list">${L.map(rrRow).join('')}</div>` : `<p class="mut small" role="status" style="margin:0">‘${esc(q)}’${__jo(q, '과(와)')} 맞는 영역이 없어요. 팀장 ${esc(P(t10Lead()).n)}에게 물어보세요.</p>`;
+}
+function vRnr() {
+  const A = T16.rr.a, f = S.t16.rrf || '', NS = rrNoSub(), Hv = rrHeavy(), W = rrWait();
+  const F = f === 'nosub' ? NS : f.startsWith('p:') ? A.filter(a => a.main === f.slice(2) || a.sub === f.slice(2)) : f ? A.filter(a => a.g === f) : A;
+  const fl = f === 'nosub' ? '부 담당 없음' : f.startsWith('p:') ? `${t10Who(f.slice(2))} 담당` : f || '모든 영역';
+  return `<section class="card t9-hd" aria-labelledby="rr-h"><h2 id="rr-h" tabindex="-1">업무 분장</h2><p class="mut" style="margin:2px 0 0">팀 일을 영역으로 나눠 주 담당과 부 담당을 정해 둬요. ‘이건 누구한테 물어보지?’ 할 때 찾아보고, 한 사람에게 몰리거나 부 담당이 빈 곳을 미리 채워요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${A.length}</b><small>업무 영역</small></div><div><b>${NS.length}</b><small>부 담당 없음</small></div><div><b>${isLead() ? W.length : rrMain('me').length + rrSubOf('me').length}</b><small>${isLead() ? '담당 요청' : '내 담당'}</small></div></div>
+    ${isLead() ? `<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t16rrnew">${ic('plus', 's')} 영역 추가</button></div>` : ''}</section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="rrq-h"><h3 id="rrq-h" class="t9-h3" tabindex="-1">${ic('search')}누구에게 물어볼까요?</h3><div class="fld" style="margin-bottom:8px"><label for="rrq" class="sr">일 이름이나 낱말로 담당 찾기</label><input class="in" id="rrq" type="search" placeholder="예: 환불, 앱 심사, 서버 권한" value="${esc(S.t16.rrq || '')}" data-live="t16rrq" autocomplete="off"></div><div id="rrres">${rrRes()}</div></section>
+    <section class="card" aria-labelledby="rrl-h">${cardH(`<span id="rrl-h" tabindex="-1">${esc(fl)} ${F.length}개</span>`, f ? `<button type="button" class="btn sm" data-a="t16rrf" data-v="">모두 보기</button>` : '', 'h3')}
+    <div class="chips" role="group" aria-label="영역 거르기">${[['', '전체'], ...RRG.map(g => [g, g]), ['nosub', '부 담당 없음']].map(([k, t]) => `<button type="button" class="chip" data-a="t16rrf" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    ${F.length ? `<div class="list">${F.map(rrRow).join('')}</div>` : empty('rnr', '해당하는 영역이 없어요', f === 'nosub' ? '모든 영역에 부 담당이 있어요.' : '다른 묶음을 골라 보세요.')}</section></div>
+  <div><section class="card" aria-labelledby="rrp-h"><h3 id="rrp-h" class="t9-h3" tabindex="-1">${ic('users')}사람별 담당</h3><div class="list">${TEAM.map(p => { const m = rrMain(p).length, s = rrSubOf(p).length;
+      return `<button type="button" class="row t9-row t16-pp" data-a="t16rrf" data-v="p:${p}" aria-pressed="${f === 'p:' + p}"><span class="tx"><b>${esc(t10Who(p))}</b><span class="bar t16-bar" aria-hidden="true"><i style="width:${Math.min(100, (m * 2 + s) * 10)}%"></i></span><small>주 담당 ${m}개 · 부 담당 ${s}개</small></span><span class="meta">${m >= 4 ? bdg('몰림', 'neg') : !m && !s ? bdg('담당 없음', 'warn') : ''}</span></button>`; }).join('')}</div>
+    ${Hv.length ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">${esc(Hv.map(p => t10Who(p)).join(', '))}에게 주 담당이 4개 이상 몰려 있어요. 부 담당과 나눠 맡는 것을 고려해 보세요.</p>` : ''}</section>
+    ${isLead() ? `<section class="card" aria-labelledby="rrw-h">${cardH(`<span id="rrw-h" tabindex="-1">담당 요청 ${W.length}건</span>`, '', 'h3')}${W.length ? `<div class="list">${W.map(r => { const a = rrById(r.a);
+      return `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(t10Who(r.p))} · ${RRK[r.k]}</b><small>${esc(a ? a.n : '지운 영역')}${r.k === 'chg' ? ` → ${esc(t10Who(r.to))}` : ''} · ${esc(r.at)} · ${esc(r.why)}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm pri" data-a="t16rrok" data-v="${r.id}" aria-label="${esc(P(r.p).n)} ${RRK[r.k]} 받아들이기">받기</button><button type="button" class="btn sm" data-a="t16rrno" data-v="${r.id}" aria-label="${esc(P(r.p).n)} ${RRK[r.k]} 거절">거절</button></span></span></div>`; }).join('')}</div>` : `<p class="mut small" style="margin:0">기다리는 요청이 없어요.</p>`}</section>`
+    : `<section class="card" aria-labelledby="rrw-h">${cardH(`<span id="rrw-h" tabindex="-1">내 요청 ${T16.rr.rq.filter(r => r.p === 'me').length}건</span>`, '', 'h3')}${T16.rr.rq.filter(r => r.p === 'me').length ? `<ul class="t9-log">${T16.rr.rq.filter(r => r.p === 'me').map(r => { const a = rrById(r.a); return `<li><b>${esc(r.at)}</b> ${esc(a ? a.n : '지운 영역')} · ${RRK[r.k]} · ${r.st === 'wait' ? '기다리는 중' : r.st === 'ok' ? '받아들여짐' : '거절됨'}${r.pend ? ' · 보낼 예정' : ''}</li>`; }).join('')}</ul>` : `<p class="mut small" style="margin:0">부 담당이 빈 영역에 자원하거나, 맡은 일을 넘기고 싶을 때 요청해요.</p>`}</section>`}</div></div>`;
+}
+function vRnrd() {
+  const a = rrById(S.nav.p);
+  if (!a) return `<div class="card">${empty('rnr', '영역을 찾을 수 없어요', '지웠거나 없는 영역이에요.', `<button type="button" class="btn" data-a="tab" data-v="rnr">업무 분장으로</button>`)}</div>`;
+  const mine = a.main === 'me' || a.sub === 'me', w = T16.rr.rq.find(r => r.a === a.id && r.p === 'me' && r.st === 'wait');
+  const ask = [a.main, a.sub].filter(p => p && p !== 'me');
+  const head = `<section class="card" aria-labelledby="rrd-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(a.g), 'c')}${a.sub ? '' : bdg('부 담당 없음', 'warn')}${mine ? bdg('내 담당', 'c') : ''}${a.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="rrd-h" tabindex="-1" class="t2-h">${esc(a.n)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>주 담당</dt><dd>${esc(t10Who(a.main))} · ${esc(P(a.main).job || '')}</dd><dt>부 담당</dt><dd>${a.sub ? esc(t10Who(a.sub)) : '없음 · 주 담당이 자리를 비우면 멈춰요'}</dd><dt>하는 일</dt><dd>${esc(a.ds || '-')}</dd><dt>이럴 때 물어요</dt><dd>${esc(a.ask || '-')}</dd></dl>
+    ${ask.length ? `<div class="btns" style="margin-top:12px">${ask.map((p, i) => `<button type="button" class="btn ${i ? '' : 'pri'}" data-a="dm" data-v="${p}">${ic('chat', 's')} ${esc(P(p).n)}에게 묻기</button>`).join('')}</div>` : ''}</section>`;
+  let act = '';
+  if (isLead()) act = `<section class="card" aria-labelledby="rrx-h"><h3 id="rrx-h" class="t9-h3" tabindex="-1">담당 정하기</h3><p class="mut small" style="margin:0 0 8px">사람이 바뀌면 여기서 바꾸고, 팀 채널에 알려요.</p>${t9Off()}
+    <div class="btns"><button type="button" class="btn pri" data-a="dlg" data-v="t16rred:${a.id}">${ic('edit', 's')} 담당 바꾸기</button><button type="button" class="btn dng" data-a="t16rrdel" data-v="${a.id}">${ic('trash', 's')} 지우기</button></div></section>`;
+  else act = `<section class="card" aria-labelledby="rrx-h"><h3 id="rrx-h" class="t9-h3" tabindex="-1">담당 요청</h3>${w ? `<p class="small" style="margin:0">${bdg('기다리는 중', 'c')} ${RRK[w.k]} 요청을 ${esc(w.at)}에 보냈어요${w.pend ? ' · 보낼 예정' : ''}.</p><div class="btns" style="margin-top:8px"><button type="button" class="btn gh" data-a="t16rrcancel" data-v="${w.id}">요청 취소</button></div>`
+    : `<p class="mut small" style="margin:0 0 8px">${!a.sub && a.main !== 'me' ? '부 담당이 비어 있어요. 배우면서 같이 맡고 싶다면 자원해 보세요.' : mine ? '맡기 어려워지면 다른 사람에게 넘기기를 요청해요.' : '담당은 팀장님이 정해요.'}</p>${t9Off()}
+    <div class="btns">${!a.sub && a.main !== 'me' ? `<button type="button" class="btn pri" data-a="dlg" data-v="t16rrreq:${a.id}:sub">부 담당 자원하기</button>` : ''}${mine ? `<button type="button" class="btn" data-a="dlg" data-v="t16rrreq:${a.id}:chg">담당 넘기기 요청</button>` : ''}</div>`}</section>`;
+  const lg = `<section class="card" aria-labelledby="rrh-h">${cardH(`<span id="rrh-h">바뀐 기록 ${a.h.length}개</span>`, '', 'h3')}${t16LogL(a.h)}</section>`;
+  return `<div class="twocol"><div>${head}${act}</div><div>${lg}</div></div>`;
+}
+
+/* ---------- 10종16차: 고객 의견 모음 (들어온 의견 묶기 → 건수×영향 우선순위 → 반영 상태 → 전한 사람에게 결과 알리기) ---------- */
+const VCST = { new: ['새 주제', ''], rev: ['검토 중', 'c'], plan: ['반영 예정', 'warn'], done: ['반영함', 'pos'], hold: ['보류', ''] };
+const VCCAT = ['결제', '로그인', '화면', '알림', '기타'];
+const VCIMP = ['', '작음', '보통', '큼'];
+const VCSRC = ['고객센터 상담', '앱 리뷰', '영업 미팅', '사용자 인터뷰'];
+const vcSeed = () => { const d = n => addD(TODAY, n), at = n => mdS(d(n));
+  const it = (id, src, x, n) => ({ id, src, x, d: d(n) });
+  return { seq: 40, t: [
+    { id: 'vt1', ti: '등록한 카드가 자꾸 풀려요', cat: '결제', st: 'plan', imp: 3, own: 'jh', rel: '3.4', memo: '카드 등록 토큰 유지 기간을 30일 → 180일로 늘려요.', told: false, it: [it('vi1', '고객센터 상담', '결제할 때마다 카드를 다시 등록하래요. 너무 번거로워요.', -12), it('vi2', '앱 리뷰', '카드 저장해도 다음 주면 사라짐. 별 하나.', -8), it('vi3', '고객센터 상담', '정기 결제 고객인데 카드가 풀려서 결제가 실패했어요.', -5), it('vi4', '영업 미팅', '제휴사 담당자가 같은 불만을 전했어요.', -3)], h: [{ at: at(-6) + ' 14:00', by: 'hn', x: '검토 중 → 반영 예정 · 3.4' }] },
+    { id: 'vt2', ti: '알림이 너무 늦게 와요', cat: '알림', st: 'rev', imp: 2, own: 'mj', rel: '', memo: '', told: false, it: [it('vi5', '앱 리뷰', '결재 알림이 10분 늦게 와요.', -9), it('vi6', '고객센터 상담', '배송 알림이 다음 날 와요.', -4)], h: [{ at: at(-4) + ' 11:00', by: 'hn', x: '새 주제 → 검토 중' }] },
+    { id: 'vt3', ti: '글자 크기를 키우고 싶어요', cat: '화면', st: 'done', imp: 2, own: 'sy', rel: '3.3', memo: '설정에 글자 크기 3단계를 넣었어요.', told: true, it: [it('vi7', '사용자 인터뷰', '부모님이 글자가 작아 못 읽으세요.', -40), it('vi8', '앱 리뷰', '글씨 크게 하는 메뉴 있었으면.', -35)], h: [{ at: at(-14) + ' 10:00', by: 'me', x: '한지원 팀장에게 결과를 알렸어요' }, { at: at(-15) + ' 18:00', by: 'sy', x: '반영 예정 → 반영함 · 3.3' }] },
+    { id: 'vt4', ti: '다른 기기에서 로그인하면 튕겨요', cat: '로그인', st: 'new', imp: 3, own: 'jh', rel: '', memo: '', told: false, it: [it('vi9', '고객센터 상담', '태블릿에서 로그인하면 휴대폰이 로그아웃돼요.', -2)], h: [] },
+    { id: 'vt5', ti: '어두운 화면 모드가 있었으면', cat: '화면', st: 'hold', imp: 1, own: 'sy', rel: '', memo: '디자인 시스템 개편(내년 상반기) 때 함께 해요.', told: false, it: [it('vi10', '앱 리뷰', '밤에 보기 눈부셔요.', -20)], h: [{ at: at(-10) + ' 16:00', by: 'me', x: '검토 중 → 보류 · 내년 상반기' }] }],
+    ib: [it('vi11', '앱 리뷰', '결제 화면에서 카드 등록이 또 사라졌어요.', -1), it('vi12', '고객센터 상담', '영수증을 메일로 받을 수 있나요?', 0), it('vi13', '영업 미팅', '기업 고객이 관리자용 사용 내역 내려받기를 원해요.', 0)] };
+};
+const vcById = id => T16.vc.t.find(x => x.id === id);
+const vcScore = t => t.it.length * t.imp;
+const vcOpen = () => T16.vc.t.filter(t => t.st !== 'done' && t.st !== 'hold');
+const vcSorted = L => L.slice().sort((a, b) => vcScore(b) - vcScore(a) || (a.ti < b.ti ? -1 : 1));
+const vcMon = () => T16.vc.t.reduce((s, t) => s + t.it.filter(i => i.d.slice(0, 7) === TODAY.slice(0, 7)).length, 0) + T16.vc.ib.filter(i => i.d.slice(0, 7) === TODAY.slice(0, 7)).length;
+const vcTell = () => T16.vc.t.filter(t => (t.st === 'done' || t.st === 'hold' || t.st === 'plan') && !t.told);
+const VCTO = 'jw';   // 고객 의견을 모아 전하는 창구 — 마케팅팀 한지원 팀장
+const vcCan = t => isLead() || t.own === 'me';
+function vcRow(t) {
+  const s = VCST[t.st];
+  return `<button type="button" class="row t9-row" data-a="go" data-v="vocd:${t.id}"><span class="chav" aria-hidden="true">${ic('voc', 's')}</span><span class="tx"><b>${esc(t.ti)}</b><small>${esc(t.cat)} · 의견 ${t.it.length}건 · 영향 ${VCIMP[t.imp]} · 담당 ${esc(t10Who(t.own))}${t.rel ? ` · ${esc(t.rel)} 버전` : ''}${t.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta t12-meta"><b class="t12-amt">${vcScore(t)}점</b>${bdg(s[0], s[1])}</span></button>`;
+}
+function vVoc() {
+  const f = S.t16.vcf || 'open', B = T16.vc.ib, O = vcOpen(), P2 = T16.vc.t.filter(t => t.st === 'plan');
+  const F = vcSorted(f === 'open' ? O : f === 'all' ? T16.vc.t : T16.vc.t.filter(t => t.st === f));
+  return `<section class="card t9-hd" aria-labelledby="vc-h"><h2 id="vc-h" tabindex="-1">고객 의견</h2><p class="mut" style="margin:2px 0 0">고객센터·앱 리뷰·영업에서 전해 온 고객 의견을 주제로 묶어요. 의견 수와 영향으로 우선순위를 보고, 반영 결과는 전해 준 사람에게 다시 알려요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${B.length}</b><small>묶지 않은 의견</small></div><div><b>${vcMon()}</b><small>${DT(TODAY).getMonth() + 1}월 들어온 의견</small></div><div><b>${P2.length}</b><small>반영 예정</small></div></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t16vcadd">${ic('plus', 's')} 의견 직접 적기</button></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="vci-h">${cardH(`<span id="vci-h" tabindex="-1">새로 들어온 의견 ${B.length}건</span>`, '', 'h3')}
+    ${B.length ? `<div class="list">${B.map(i => `<div class="row t9-row t16-ib"><span class="chav" aria-hidden="true">${ic('voc', 's')}</span><span class="tx"><b>${esc(i.x)}</b><small>${esc(i.src)} · ${dkDay(i.d)}${i.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm pri" data-a="dlg" data-v="t16vcgrp:${i.id}" aria-label="‘${esc(i.x.slice(0, 16))}’ 주제로 묶기">묶기</button><button type="button" class="btn sm gh" data-a="t16vcdrop" data-v="${i.id}" aria-label="‘${esc(i.x.slice(0, 16))}’ 관련 없음으로 지우기">지우기</button></span></span></div>`).join('')}</div>` : empty('check', '묶을 의견이 없어요', '새 의견이 들어오면 여기에 먼저 쌓여요.')}</section>
+    ${vcTell().length ? `<section class="card" aria-labelledby="vct-h"><h3 id="vct-h" class="t9-h3">${ic('send')}결과를 알릴 주제 ${vcTell().length}개</h3><div class="list">${vcTell().map(vcRow).join('')}</div></section>` : ''}</div>
+  <div><section class="card" aria-labelledby="vcl-h">${cardH(`<span id="vcl-h" tabindex="-1">주제 ${F.length}개 · 우선 점수 순</span>`, '', 'h3')}
+    <div class="chips" role="group" aria-label="주제 거르기">${[['open', '진행 중'], ['plan', '반영 예정'], ['done', '반영함'], ['hold', '보류'], ['all', '전체']].map(([k, t]) => `<button type="button" class="chip" data-a="t16vcf" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    ${F.length ? `<div class="list">${F.map(vcRow).join('')}</div>` : empty('voc', '해당하는 주제가 없어요', '다른 상태를 골라 보세요.')}
+    <p class="mut small" style="margin:10px 0 0">우선 점수 = 의견 수 × 영향(작음 1 · 보통 2 · 큼 3)</p></section></div></div>`;
+}
+function vVocd() {
+  const t = vcById(S.nav.p);
+  if (!t) return `<div class="card">${empty('voc', '주제를 찾을 수 없어요', '지웠거나 없는 주제예요.', `<button type="button" class="btn" data-a="tab" data-v="voc">고객 의견으로</button>`)}</div>`;
+  const s = VCST[t.st], can = vcCan(t), tk = t.tk && S.d.tasks.some(x => x.id === t.tk);
+  const head = `<section class="card" aria-labelledby="vcd-h"><div class="btns" style="margin-bottom:8px">${bdg(s[0], s[1])}${bdg(esc(t.cat))}${t.told ? bdg('결과 알림', 'pos') : ''}${t.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="vcd-h" tabindex="-1" class="t2-h">${esc(t.ti)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>의견 수</dt><dd>${t.it.length}건</dd><dt>영향</dt><dd>${VCIMP[t.imp]}</dd><dt>우선 점수</dt><dd>${vcScore(t)}점</dd><dt>담당</dt><dd>${esc(t10Who(t.own))}</dd><dt>반영 버전</dt><dd>${esc(t.rel || '-')}</dd><dt>메모</dt><dd>${esc(t.memo || '-')}</dd></dl>
+    ${can ? `${fmsg('vc')}${t9Off()}<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t16vcst:${t.id}">${ic('edit', 's')} 상태 바꾸기</button><button type="button" class="btn" data-a="t16vctask" data-v="${t.id}" ${tk ? 'aria-disabled="true"' : ''}>${tk ? '할 일에 넣었어요' : '할 일로 만들기'}</button>${isLead() ? `<button type="button" class="btn dng" data-a="t16vcdel" data-v="${t.id}">${ic('trash', 's')} 지우기</button>` : ''}</div>` : `<p class="mut small" style="margin:10px 0 0">상태는 담당 ${esc(pn(t.own))}${__jo(P(t.own).r, '이(가)')} 바꿔요.</p>`}</section>`;
+  const tell = `<section class="card" aria-labelledby="vcx-h"><h3 id="vcx-h" class="t9-h3" tabindex="-1">${ic('send')}전해 준 사람에게 알리기</h3>
+    <p class="mut small" style="margin:0 0 8px">${t.told ? '결과를 이미 알렸어요. 상태가 바뀌면 다시 알릴 수 있어요.' : t.st === 'new' || t.st === 'rev' ? '아직 검토 중이에요. 반영 예정·반영함·보류로 정해지면 알려 주세요.' : `고객 의견 창구 ${esc(pn(VCTO))}에게 ‘${s[0]}’ 결과를 메시지로 보내요. 고객센터 답변에 그대로 쓸 수 있어요.`}</p>
+    ${t.st === 'new' || t.st === 'rev' ? '' : `<div class="btns"><button type="button" class="btn ${t.told ? '' : 'pri'}" data-a="t16vctell" data-v="${t.id}">${t.told ? '다시 알리기' : '결과 알리기'}</button></div>`}</section>`;
+  const its = `<section class="card" aria-labelledby="vco-h">${cardH(`<span id="vco-h" tabindex="-1">들어온 의견 ${t.it.length}건</span>`, '', 'h3')}<ul class="t9-log">${t.it.slice().sort((a, b) => a.d < b.d ? 1 : -1).map(i => `<li><b>${dkDay(i.d)}</b> ${esc(i.src)} · “${esc(i.x)}”</li>`).join('')}</ul></section>`;
+  const lg = `<section class="card" aria-labelledby="vch-h">${cardH(`<span id="vch-h">기록 ${t.h.length}개</span>`, '', 'h3')}${t.h.length ? t16LogL(t.h) : `<p class="mut small" style="margin:0">아직 기록이 없어요.</p>`}</section>`;
+  return `<div class="twocol"><div>${head}${tell}</div><div>${its}${lg}</div></div>`;
+}
+
+/* ---------- 10종16차: 실시간 데모 · 대기열 · 히어로 · 비서 ---------- */
+RTEV.push(['vd', '외주 산출물 제출', 'vend'], ['rr', '담당 요청', 'rnr'], ['vc', '새 고객 의견', 'voc']);
+const T16RT = {
+  vd: () => { vdSync();
+    const pw = T16.vd.c.flatMap(c => c.ms.filter(m => m.paid === 'wait' && m.ap && !m.pend).map(m => ({ c, m })))[0];
+    if (pw) { const a = S.d.appr.find(x => x.id === pw.m.ap);
+      if (a) { a.st = 'done'; a.ln.forEach(l => { if (l.st !== 'done') { l.st = 'done'; l.t = mdS(TODAY) + ' ' + nowHM(); } }); save(); pw.m.paid = 'done'; t16Log(pw.c, `‘${pw.m.ti}’ 대금 지급 결재가 끝났어요`, 'de'); t16Save('vd');
+        return { id: nid('o'), k: 'biz', x: `${pw.c.co} ‘${pw.m.ti}’ 대금 ${won(vdAmt(pw.c, pw.m))} 지급 결재가 끝났어요`, t: nowHM(), go: ['vendord', pw.c.id] }; } }
+    const L = vdOpen().flatMap(c => c.ms.filter(m => m.st === 'wait' || m.st === 'fix').slice(0, 1).map(m => ({ c, m }))).sort((a, b) => a.m.due < b.m.due ? -1 : 1), x = L[0];
+    if (!x) { toast('새 외주 소식이 없어요'); return null; }
+    const re = x.m.st === 'fix'; x.m.st = 'sub'; x.m.sub = t3Now(); x.m.file = `${x.m.ti.split(' ')[0]}_${re ? '보완본' : '제출본'}.zip`; x.m.dn = []; t16Log(x.c, `${x.c.co}${__jo(x.c.co, '이(가)')} ‘${x.m.ti}’ ${re ? '보완본' : '산출물'}을 냈어요`, ''); t16Save('vd');
+    return { id: nid('o'), k: 'biz', x: `${x.c.co}${__jo(x.c.co, '이(가)')} ‘${x.m.ti}’ ${re ? '보완본을' : '산출물을'} 냈어요 · 검수해 주세요`, t: nowHM(), go: ['vendord', x.c.id] }; },
+  rr: () => {
+    if (isLead()) { const a = T16.rr.a.find(z => !z.sub && z.main !== 'hn' && !T16.rr.rq.some(r => r.a === z.id && r.st === 'wait'));
+      if (!a) { toast('새 담당 요청이 없어요'); return null; }
+      const r = { id: n16('rr', 'rq'), a: a.id, p: 'hn', k: 'sub', to: 'hn', why: '주 담당이 휴가일 때 대신 볼 수 있게 배워 둘게요.', st: 'wait', at: t3Now() }; T16.rr.rq.push(r); t16Save('rr');
+      return { id: nid('o'), k: 'biz', x: `${pn('hn')}${__jo(P('hn').r, '이(가)')} ‘${a.n}’ 부 담당을 자원했어요`, t: nowHM(), go: ['rnr', null] }; }
+    const r = rrMineWait().filter(z => !z.pend)[0]; if (!r) { toast('새 담당 소식이 없어요'); return null; }
+    const a = rrById(r.a); r.st = 'ok'; if (a) rrApply(a, r, t10Lead()); t16Save('rr');
+    return { id: nid('o'), k: 'biz', x: `${pn(t10Lead())}${__jo(P(t10Lead()).r, '이(가)')} ‘${a ? a.n : ''}’ ${RRK[r.k]} 요청을 받아들였어요`, t: nowHM(), go: a ? ['rnrd', a.id] : ['rnr', null] }; },
+  vc: () => { const C = [['고객센터 상담', '카드 등록이 또 풀렸다는 문의가 왔어요.'], ['앱 리뷰', '알림이 30분 늦게 와서 회의에 늦었어요.'], ['영업 미팅', '기업 고객이 단체 계정 관리 화면을 원해요.']];
+    const n = T16.vc.rtn = (T16.vc.rtn || 0) + 1; if (n > C.length) { toast('새 고객 의견이 없어요'); return null; }
+    const [src, x] = C[n - 1], i = { id: n16('vc', 'vi'), src, x, d: TODAY }; T16.vc.ib.unshift(i); t16Save('vc');
+    return { id: nid('o'), k: 'biz', x: `새 고객 의견 · ${src} “${x.slice(0, 24)}${x.length > 24 ? '…' : ''}”`, t: nowHM(), go: ['voc', null] }; }
+};
+function t16Flush(it) {
+  const [a, b] = String(it.ref).split(':');
+  if (it.kind === 't16vd') { const c = vdById(a), m = vdMs(c, b); if (m) delete m.pend; else if (c) delete c.pend; }
+  else if (it.kind === 't16rr') { const r = T16.rr.rq.find(x => x.id === a) || rrById(a); if (r) delete r.pend; }
+  else if (it.kind === 't16vc') { const t = vcById(a) || T16.vc.ib.find(x => x.id === a); if (t) delete t.pend; }
+  else return t17Flush(it);   // 10종17차
+  t16SaveAll();
+}
+function t16Hero() {
+  const L = [], R = vdMineRev(), W = rrWait(), B = T16.vc.ib;
+  if (R.length) { const x = R[0]; L.push({ k: 'vd:' + x.c.id + ':' + x.m.id, i: 'vend', tag: '외주 검수', t: `검수할 산출물 · ${x.m.ti}`, s: `${x.c.co} · ${x.m.sub || ''} 제출${R.length > 1 ? ` · 외 ${R.length - 1}건` : ''}`, b: '검수하기', a: 'go', v: 'vendord:' + x.c.id }); }
+  if (isLead()) { const Sn = vdOpen().filter(vdSoon)[0]; if (Sn) L.push({ k: 'vd:end:' + Sn.id, i: 'vend', tag: '외주 계약', t: `${Sn.ti} · ${dd(Sn.e)}일 뒤 계약 끝`, s: `남은 단계 ${Sn.ms.filter(m => m.st !== 'ok').length}개 · ${Sn.co}`, b: '계약 보기', a: 'go', v: 'vendord:' + Sn.id }); }
+  if (isLead() && W.length) L.push({ k: 'rr:rq', i: 'rnr', tag: '업무 분장', t: `담당 요청 ${W.length}건`, s: W.map(r => `${P(r.p).n} · ${RRK[r.k]}`).join(', '), b: '요청 보기', a: 'go', v: 'rnr' });
+  if (B.length >= 2) L.push({ k: 'vc:ib', i: 'voc', tag: '고객 의견', t: `묶지 않은 고객 의견 ${B.length}건`, s: B.slice(0, 2).map(i => i.src).join(' · '), b: '의견 묶기', a: 'go', v: 'voc' });
+  return L;
+}
+AIQ.push('외주 검수할 거 있어?', '환불 문의는 누구한테 물어?', '고객 의견 많은 순으로 알려 줘');
+function t16Ai(s) {
+  if (/외주|협력사|검수|산출물|용역/.test(s)) { vdSync(); const R = vdRev(), Py = vdPayable(), Sn = vdOpen().filter(vdSoon);
+    return { x: `검수 대기 ${R.length}건${R.length ? `:\n${R.map(({ c, m }) => `· ${c.co} ‘${m.ti}’ — 담당 ${P(c.own).n}`).join('\n')}` : ''}\n지급 전 ${Py.length}건${Sn.length ? `\n2주 안 계약 끝: ${Sn.map(c => `${c.ti}(${mdS(c.e)})`).join(', ')}` : ''}`,
+      go: [['외주 검수', 'go', 'vendor']].concat(R[0] ? [[`${R[0].m.ti} 검수`, 'go', 'vendord:' + R[0].c.id]] : []) }; }
+  if (/분장|R&R|누구한테|누구에게|누가담당|담당자찾|담당영역/.test(s)) { const q = s.replace(/(누구한테|누구에게|누가담당|담당자찾기?|담당영역).*$/, '').replace(/업무분장|분장|R&R/g, '').replace(/(은|는|이|가|을|를|관련|문의|요청)+$/, '');
+    const H = q.length >= 2 ? rrHit(q) : [], NS = rrNoSub();
+    return { x: H.length ? `‘${q}’ 관련 담당:\n${H.slice(0, 3).map(a => `· ${a.n} — 주 ${P(a.main).n}${a.sub ? ` · 부 ${P(a.sub).n}` : ''}`).join('\n')}` : `업무 영역 ${T16.rr.a.length}개 · 부 담당 없음 ${NS.length}개${NS.length ? ` (${NS.map(a => a.n).join(', ')})` : ''}${rrHeavy().length ? `\n주 담당 몰림: ${rrHeavy().map(p => `${P(p).n} ${rrMain(p).length}개`).join(', ')}` : ''}`,
+      go: [['업무 분장', 'go', 'rnr']].concat(H[0] ? [[H[0].n, 'go', 'rnrd:' + H[0].id]] : []) }; }
+  if (/고객의견|고객불만|VOC|voc|앱리뷰|고객요청/.test(s)) { const L = vcSorted(vcOpen());
+    return { x: `묶지 않은 의견 ${T16.vc.ib.length}건 · 진행 중 주제 ${L.length}개${L.length ? `:\n${L.slice(0, 3).map(t => `· ${t.ti} — 의견 ${t.it.length}건 · ${vcScore(t)}점 · ${VCST[t.st][0]}`).join('\n')}` : ''}${vcTell().length ? `\n결과를 알릴 주제 ${vcTell().length}개` : ''}`,
+      go: [['고객 의견', 'go', 'voc']].concat(L[0] ? [[L[0].ti, 'go', 'vocd:' + L[0].id]] : []) }; }
+  return null;
+}
+
+/* ---------- 10종16차: 화면 · 위젯 · 메뉴 · 최근 사용 ---------- */
+Object.assign(VIEWS, {
+  vendor: { t: '외주 검수', root: 'vendor', r: vVendor }, vendord: { t: '외주 계약', root: 'vendor', r: vVendord, sub: true },
+  rnr: { t: '업무 분장', root: 'rnr', r: vRnr }, rnrd: { t: '업무 영역', root: 'rnr', r: vRnrd, sub: true },
+  voc: { t: '고객 의견', root: 'voc', r: vVoc }, vocd: { t: '고객 의견 주제', root: 'voc', r: vVocd, sub: true }
+});
+Object.assign(WIDGETS, { vendor: '외주 검수', rnr: '업무 분장', voc: '고객 의견' });
+MENU[1][1].push(['rnr', '업무 분장', 'rnr']);
+MENU[3][1].push(['vendor', '외주 검수', 'vend'], ['voc', '고객 의견', 'voc']);
+Object.assign(REC, {
+  vendord: p => { const c = vdById(p); return c && ['외주 계약', `${c.co} · ${c.ti}`, 'vend']; },
+  rnrd: p => { const a = rrById(p); return a && ['업무 영역', a.n, 'rnr']; },
+  vocd: p => { const t = vcById(p); return t && ['고객 의견', t.ti, 'voc']; }
+});
+Object.assign(W, {
+  vendor: () => { vdSync(); const R = vdMineRev();
+    return `${cardH(`<span id="w-vendor">외주 검수</span>`, more('vendor', '', '외주 검수 열기'))}${R.length ? `<div class="list">${R.slice(0, 2).map(vdRevRow).join('')}</div>` : `<p class="mut small" style="margin:0">검수할 산출물이 없어요 · 진행 중 계약 ${vdOpen().length}건</p>`}`; },
+  rnr: () => { const NS = rrNoSub().length, W2 = rrWait().length;
+    return `${cardH(`<span id="w-rnr">업무 분장</span>`, more('rnr', '', '업무 분장 열기'))}<div class="now"><div><div class="kpi">${NS}<small class="t8-u">개</small></div><div class="mut small">부 담당 없는 영역${isLead() && W2 ? ` · 담당 요청 ${W2}건` : ''}</div></div>
+      <button type="button" class="btn" data-a="go" data-v="rnr">담당 찾기</button></div>`; },
+  voc: () => { const L = vcSorted(vcOpen()).slice(0, 2), B = T16.vc.ib.length;
+    return `${cardH(`<span id="w-voc">고객 의견</span>`, more('voc', '', '고객 의견 열기'))}${B ? `<p class="small" style="margin:0 0 6px">${bdg(`묶지 않은 의견 ${B}건`, 'warn')}</p>` : ''}${L.length ? `<div class="list">${L.map(vcRow).join('')}</div>` : `<p class="mut small" style="margin:0">진행 중인 주제가 없어요.</p>`}`; }
+});
+LIVE.t16rrq = t => { S.t16.rrq = t.value; const r = $('#rrres'); if (r) r.innerHTML = rrRes(); };   // 10종16차: 담당 찾기 — 결과만 다시 그려 입력 포커스 유지
+
+/* ---------- 10종16차: 상태 읽기 ---------- */
+const T16DEF = { vd: vdSeed, rr: rrSeed, vc: vcSeed };
+const T16OK = { vd: o => Array.isArray(o.c), rr: o => Array.isArray(o.a) && Array.isArray(o.rq), vc: o => Array.isArray(o.t) && Array.isArray(o.ib) };
+function t16Init(fresh) {
+  Object.keys(T16K0).forEach(k => { T16K[k] = pkey(T16K0[k]); });
+  Object.keys(T16K).forEach(k => { let o = null; if (!fresh) { try { o = JSON.parse(localStorage.getItem(T16K[k]) || 'null'); } catch (e) { o = null; } }
+    T16[k] = o && typeof o === 'object' && T16OK[k](o) ? o : swapIds(T16DEF[k]()); });
+  S.t16 = {};
+  Object.keys(WIDGETS).forEach(k => { if (!S.pf.home.order.includes(k)) S.pf.home.order.push(k); });
+  if (!S.d.t16) { S.d.t16 = 1;   // 저장은 다음 동작 때
+    const N = [], R = vdMineRev()[0], W2 = rrWait().length, B = T16.vc.ib.length;
+    if (R) N.push({ id: 't16o1', k: 'biz', x: `${R.c.co}${__jo(R.c.co, '이(가)')} ‘${R.m.ti}’ 산출물을 냈어요 · 검수해 주세요`, t: '08:30', go: ['vendord', R.c.id] });
+    if (isLead() && W2) N.push({ id: 't16o2', k: 'biz', x: `업무 분장 · 담당 요청 ${W2}건이 기다려요`, t: '어제', go: ['rnr', null], r: true });
+    if (B) N.push({ id: 't16o3', k: 'biz', x: `고객 의견 ${B}건이 새로 들어왔어요 · 주제로 묶어 주세요`, t: '08:05', go: ['voc', null] });
+    S.d.noti.push(...N); }
+}
+
+/* ---------- 10종16차: 대화상자 ---------- */
+Object.assign(DLG, {
+  t16vdnew: () => { const E = [30, 60, 90, 120, 180].map(n => addD(TODAY, n));
+    if (!isLead()) return { t: '외주 계약 등록', b: `${empty('vend', '등록할 수 없어요', '외주 계약은 팀장님이 등록해요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    return { t: '외주 계약 등록', b: `<form data-f="t16vdnew" novalidate><p class="mut small" style="margin:-4px 0 12px">단계마다 산출물과 대금 비율을 나눠 두면, 합격한 단계만 지급 결재를 올려요.</p>
+      <div class="fld"><label for="vdn-t">계약 이름</label><input class="in" id="vdn-t" name="ti" maxlength="40" placeholder="예: 관리자 화면 개발" value="${esc(fv('ti', ''))}" ${ferr('vdt')}>${fmsg('vdt')}</div>
+      <div class="grid2"><div class="fld"><label for="vdn-c">협력사</label><input class="in" id="vdn-c" name="co" maxlength="20" placeholder="예: 새길소프트" value="${esc(fv('co', ''))}" ${ferr('vdc')}>${fmsg('vdc')}</div>
+      <div class="fld"><label for="vdn-p">협력사 담당자</label><input class="in" id="vdn-p" name="pm" maxlength="20" placeholder="예: 김하나 매니저" value="${esc(fv('pm', ''))}"></div></div>
+      <div class="grid2"><div class="fld"><label for="vdn-o">우리 담당 (검수)</label><select class="in" id="vdn-o" name="own">${TEAM.map(p => opt(p, esc(t10Who(p)), fv('own', 'me'))).join('')}</select></div>
+      <div class="fld"><label for="vdn-e">계약 끝</label><select class="in" id="vdn-e" name="e">${E.map(d => opt(d, dkDay(d), fv('e', E[2]))).join('')}</select></div></div>
+      <div class="fld"><label for="vdn-a">계약 금액 (원)</label><input class="in" id="vdn-a" name="amt" inputmode="numeric" maxlength="14" placeholder="예: 12000000" value="${esc(fv('amt', ''))}" ${ferr('vda')}>${fmsg('vda')}</div>
+      <div class="fld"><label for="vdn-m">단계 (한 줄에 하나, 2~5개)</label><textarea class="in" id="vdn-m" name="ms" maxlength="200" placeholder="예: 화면 설계서&#10;개발본&#10;최종본·인수 테스트" ${ferr('vdm')}>${esc(fv('ms', ''))}</textarea>${fmsg('vdm')}</div>
+      <p class="hint">대금은 단계 수로 똑같이 나눠요. 단계마다 마감은 계약 끝까지 고르게 잡혀요.</p>${t9Off()}${foot('등록하기')}</form>` }; },
+  t16vdfix: o => { const [cid, mid] = sp(o.a), c = vdById(cid), m = vdMs(c, mid), D = t10Days(10);
+    if (!m || m.st !== 'sub' || !t12Can(c.own)) return { t: '보완 요청', b: `${empty('vend', '요청할 수 없어요', '검수 대기 중인 산출물만 보완을 요청해요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    return { t: '보완 요청', b: `<form data-f="t16vdfix" data-v="${c.id}:${m.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(c.co)} · ${esc(m.ti)} — 고칠 점을 적으면 협력사 담당 ${esc(c.pm)}에게 전해요.</p>
+      <div class="fld"><label for="vdf-x">고칠 점</label><textarea class="in" id="vdf-x" name="fx" maxlength="160" placeholder="예: 결제 실패 화면 문구가 기획서와 달라요" ${ferr('vdf')}>${esc(fv('fx', ''))}</textarea>${fmsg('vdf')}</div>
+      <div class="fld"><label for="vdf-d">다시 낼 날</label><select class="in" id="vdf-d" name="due">${D.map(d => opt(d, dkDay(d), fv('due', D[2]))).join('')}</select></div>${t9Off()}${foot('보완 요청 보내기')}</form>` }; },
+  t16rrnew: () => {
+    if (!isLead()) return { t: '영역 추가', b: `${empty('rnr', '추가할 수 없어요', '업무 영역은 팀장님이 정해요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    return { t: '영역 추가', b: `<form data-f="t16rrnew" novalidate><p class="mut small" style="margin:-4px 0 12px">팀이 맡는 일을 하나의 영역으로 적고 주·부 담당을 정해요.</p>
+      <div class="fld"><label for="rrn-n">영역 이름</label><input class="in" id="rrn-n" name="n" maxlength="24" placeholder="예: 푸시 알림 발송" value="${esc(fv('n', ''))}" ${ferr('rrn')}>${fmsg('rrn')}</div>
+      <div class="fld"><label for="rrn-g">묶음</label><select class="in" id="rrn-g" name="g">${RRG.map(g => opt(g, g, fv('g', RRG[0]))).join('')}</select></div>
+      <div class="grid2"><div class="fld"><label for="rrn-m">주 담당</label><select class="in" id="rrn-m" name="main">${TEAM.map(p => opt(p, esc(t10Who(p)), fv('main', 'jh'))).join('')}</select></div>
+      <div class="fld"><label for="rrn-s">부 담당</label><select class="in" id="rrn-s" name="sub" ${ferr('rrs')}>${opt('', '없음', fv('sub', ''))}${TEAM.map(p => opt(p, esc(t10Who(p)), fv('sub', ''))).join('')}</select>${fmsg('rrs')}</div></div>
+      <div class="fld"><label for="rrn-d">하는 일</label><input class="in" id="rrn-d" name="ds" maxlength="60" placeholder="예: 푸시 발송 일정, 발송 실패 확인" value="${esc(fv('ds', ''))}"></div>
+      <div class="fld"><label for="rrn-a">이럴 때 물어요 (찾기 낱말)</label><input class="in" id="rrn-a" name="ask" maxlength="60" placeholder="예: 푸시, 알림 안 옴, 발송 예약" value="${esc(fv('ask', ''))}" ${ferr('rra')}>${fmsg('rra')}</div>${foot('추가하기')}</form>` }; },
+  t16rred: o => { const a = rrById(o.a);
+    if (!a || !isLead()) return { t: '담당 바꾸기', b: `${empty('rnr', '바꿀 수 없어요', '담당은 팀장님이 바꿔요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    return { t: '담당 바꾸기', b: `<form data-f="t16rred" data-v="${a.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(a.n)} · 지금 주 ${esc(t10Who(a.main))}, 부 ${a.sub ? esc(t10Who(a.sub)) : '없음'}</p>
+      <div class="grid2"><div class="fld"><label for="rre-m">주 담당</label><select class="in" id="rre-m" name="main">${TEAM.map(p => opt(p, esc(t10Who(p)) + (rrMain(p).length >= 4 && p !== a.main ? ' · 몰림' : ''), fv('main', a.main))).join('')}</select></div>
+      <div class="fld"><label for="rre-s">부 담당</label><select class="in" id="rre-s" name="sub" ${ferr('rrs')}>${opt('', '없음', fv('sub', a.sub))}${TEAM.map(p => opt(p, esc(t10Who(p)), fv('sub', a.sub))).join('')}</select>${fmsg('rrs')}</div></div>
+      <div class="fld"><label for="rre-x">바꾸는 까닭</label><input class="in" id="rre-x" name="x" maxlength="60" placeholder="예: 1월부터 결제 개편 전담" value="${esc(fv('x', ''))}" ${ferr('rrx')}>${fmsg('rrx')}</div>
+      <label class="chk t3-chk" style="margin-bottom:12px"><input type="checkbox" name="tell" ${fv('tell', S.dlg && S.dlg.vals ? '' : 'on') ? 'checked' : ''}>팀 채널에 알리기</label>${t9Off()}${foot('바꾸기')}</form>` }; },
+  t16rrreq: o => { const [id, k] = sp(o.a), a = rrById(id), mine = a && (a.main === 'me' || a.sub === 'me');
+    if (!a || isLead() || (k === 'sub' && (a.sub || a.main === 'me')) || (k === 'chg' && !mine)) return { t: '담당 요청', b: `${empty('rnr', '요청할 수 없어요', '이미 담당이 정해졌거나 요청할 수 없는 영역이에요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    return { t: k === 'sub' ? '부 담당 자원하기' : '담당 넘기기 요청', b: `<form data-f="t16rrreq" data-v="${a.id}:${k}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(a.n)} · 팀장 ${esc(P(t10Lead()).n)}에게 요청해요.</p>
+      ${k === 'chg' ? `<div class="fld"><label for="rrr-t">넘겨받을 사람</label><select class="in" id="rrr-t" name="to">${TEAM.filter(p => p !== 'me').map(p => opt(p, esc(t10Who(p)), fv('to', a.sub && a.sub !== 'me' ? a.sub : TEAM.find(x => x !== 'me')))).join('')}</select></div>` : ''}
+      <div class="fld"><label for="rrr-x">까닭</label><textarea class="in" id="rrr-x" name="why" maxlength="120" placeholder="${k === 'sub' ? '예: 주 담당이 휴가일 때 대신 볼 수 있게 배울게요' : '예: 다음 달부터 결제 개편에 집중해야 해요'}" ${ferr('rrw')}>${esc(fv('why', ''))}</textarea>${fmsg('rrw')}</div>${t9Off()}${foot('요청 보내기')}</form>` }; },
+  t16vcgrp: o => { const i = T16.vc.ib.find(x => x.id === o.a);
+    if (!i) return { t: '주제로 묶기', b: `${empty('voc', '이미 묶은 의견이에요', '목록을 새로 확인해 주세요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    const L = vcSorted(T16.vc.t), g = fv('to', L[0] ? L[0].id : 'new');
+    return { t: '주제로 묶기', b: `<form data-f="t16vcgrp" data-v="${i.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(i.src)} · “${esc(i.x)}”</p>
+      <div class="fld"><label for="vcg-t">묶을 주제</label><select class="in" id="vcg-t" name="to">${L.map(t => opt(t.id, `${esc(t.ti)} (${t.it.length}건)`, g)).join('')}${opt('new', '새 주제 만들기', g)}</select></div>
+      <div class="fld"><label for="vcg-n">새 주제 이름 (새로 만들 때)</label><input class="in" id="vcg-n" name="nt" maxlength="30" placeholder="예: 영수증을 메일로 받고 싶어요" value="${esc(fv('nt', ''))}" ${ferr('vcn')}>${fmsg('vcn')}</div>
+      <div class="grid2"><div class="fld"><label for="vcg-c">분류 (새 주제)</label><select class="in" id="vcg-c" name="cat">${VCCAT.map(c => opt(c, c, fv('cat', '기타'))).join('')}</select></div>
+      <div class="fld"><label for="vcg-o">담당 (새 주제)</label><select class="in" id="vcg-o" name="own">${TEAM.map(p => opt(p, esc(t10Who(p)), fv('own', 'hn'))).join('')}</select></div></div>${t9Off()}${foot('묶기')}</form>` }; },
+  t16vcadd: () => ({ t: '의견 직접 적기', b: `<form data-f="t16vcadd" novalidate><p class="mut small" style="margin:-4px 0 12px">회의나 통화에서 들은 고객 의견을 받은 그대로 적어요. 새로 들어온 의견에 쌓여요.</p>
+      <div class="fld"><label for="vca-s">어디서 들었나요</label><select class="in" id="vca-s" name="src">${VCSRC.map(x => opt(x, x, fv('src', VCSRC[2]))).join('')}</select></div>
+      <div class="fld"><label for="vca-x">고객 의견</label><textarea class="in" id="vca-x" name="x" maxlength="140" placeholder="예: 결제 내역을 엑셀로 받고 싶어요" ${ferr('vcx')}>${esc(fv('x', ''))}</textarea>${fmsg('vcx')}</div>${t9Off()}${foot('적어 두기')}</form>` }),
+  t16vcst: o => { const t = vcById(o.a);
+    if (!t || !vcCan(t)) return { t: '상태 바꾸기', b: `${empty('voc', '바꿀 수 없어요', '담당이나 팀장님만 바꿔요.')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` };
+    const st = fv('st', t.st);
+    return { t: '상태 바꾸기', b: `<form data-f="t16vcst" data-v="${t.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(t.ti)} · 의견 ${t.it.length}건</p>
+      <fieldset class="fld" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="font-weight:600;font-size:13.5px;margin-bottom:6px">상태</legend><div class="t5-ops t8-rec">${Object.keys(VCST).map(k => `<label class="chk t2-rad"><input type="radio" name="st" value="${k}" ${st === k ? 'checked' : ''}><span>${VCST[k][0]}</span></label>`).join('')}</div></fieldset>
+      <div class="grid2"><div class="fld"><label for="vcs-i">영향</label><select class="in" id="vcs-i" name="imp">${[1, 2, 3].map(n => opt(n, VCIMP[n], fv('imp', t.imp))).join('')}</select></div>
+      <div class="fld"><label for="vcs-r">반영 버전 (반영 예정·반영함)</label><input class="in" id="vcs-r" name="rel" maxlength="10" placeholder="예: 3.5" value="${esc(fv('rel', t.rel || ''))}" ${ferr('vcr')}>${fmsg('vcr')}</div></div>
+      <div class="fld"><label for="vcs-m">메모 (보류면 까닭)</label><textarea class="in" id="vcs-m" name="memo" maxlength="120" placeholder="예: 카드 토큰 유지 기간을 늘려요" ${ferr('vcm')}>${esc(fv('memo', t.memo || ''))}</textarea>${fmsg('vcm')}</div>${t9Off()}${foot('저장하기')}</form>` }; }
+});
+
+/* ---------- 10종16차: 동작 ---------- */
+function rrApply(a, r, by) {   // 요청을 영역에 반영
+  if (r.k === 'sub') { a.sub = r.p; t16Log(a, `부 담당 ${P(r.p).n} · 자원 요청 받아들임`, by); }
+  else { const was = a.main === r.p ? 'main' : 'sub'; a[was] = r.to; if (a.sub === a.main) a.sub = ''; t16Log(a, `${was === 'main' ? '주' : '부'} 담당 ${P(r.p).n} → ${P(r.to).n} · 넘기기 요청 받아들임`, by); }
+}
+Object.assign(ACT, {
+  t16vdck: v => { const [cid, mid, j] = sp(v), c = vdById(cid), m = vdMs(c, mid); if (!m || m.st !== 'sub' || !t12Can(c.own) || c.st === 'done') return; m.dn = m.dn || []; m.dn[Number(j)] = !m.dn[Number(j)]; t16Save('vd'); S.err = {}; S.focusNext = `[data-a="t16vdck"][data-v="${v}"]`; render(); },
+  t16vdpass: v => { const [cid, mid] = sp(v), c = vdById(cid), m = vdMs(c, mid); if (!m || m.st !== 'sub' || !t12Can(c.own)) return;
+    const left = m.ck.filter((x, j) => !(m.dn || [])[j]).length;
+    if (left) { S.err = { vd: `확인하지 않은 검수 항목이 ${left}개 있어요. 모두 확인하거나 보완을 요청해 주세요.` }; S.t16.vdm = m.id; S.focusNext = `#vdm-${m.id}`; render(); return; }
+    confirmDlg('합격 처리할까요?', `${esc(c.co)} ‘${esc(m.ti)}’${__jo(m.ti, '을(를)')} 합격으로 처리해요. 그다음 대금 ${won(vdAmt(c, m))} 지급 결재를 올릴 수 있어요.`, '합격 처리', () => {
+      const o = t16Snap('vd'); m.st = 'ok'; m.at = t3Now(); delete m.fx; t16Log(c, `‘${m.ti}’ 합격`); if (t16Q('t16vd', `외주 합격 · ${m.ti}`, c.id + ':' + m.id)) m.pend = true; t16Save('vd'); S.err = {}; S.focusNext = `#vdm-${m.id}`;
+      toast(`${m.pend ? '보낼 예정 · ' : ''}합격 처리했어요 · 지급 결재를 올려 주세요`, () => { t16Back('vd', o); t10Undo('t16vd', c.id + ':' + m.id); render(); }); }, false); },
+  t16vdpay: v => { vdSync(); const [cid, mid] = sp(v), c = vdById(cid), m = vdMs(c, mid); if (!m || m.st !== 'ok' || !t12Can(c.own) || (m.paid && m.paid !== 'rej')) return;
+    const amt = vdAmt(c, m), ap = vdAp();
+    confirmDlg('대금 지급 결재를 올릴까요?', `${esc(c.co)} ‘${esc(m.ti)}’ 대금 ${m.pct}% ${won(amt)}. ${ap ? `${esc(pn(ap))} 검토 뒤 ` : ''}재무팀 ${esc(P('de').n)}${__jo(P('de').n, '이(가)')} 결재해요.`, '결재 올리기', () => {
+      const o = t16Snap('vd'), oa = JSON.stringify(S.d.appr), id = nid('a');
+      S.d.appr.push({ id, ty: '지출', ti: `외주 대금 · ${c.co} ${m.ti}`, by: 'me', d: TODAY, amt, bd: `${c.ti}\n${m.ti} 합격(${m.at || ''}) · 계약 금액 ${won(c.amt)}의 ${m.pct}%\n검수 항목: ${m.ck.join(', ')}`, st: 'wait',
+        ln: [{ p: 'me', role: '기안', st: 'done', t: mdS(TODAY) + ' ' + nowHM() }].concat(ap ? [{ p: ap, role: '검토', st: 'now' }, { p: 'de', role: '결재', st: 'wait' }] : [{ p: 'de', role: '결재', st: 'now' }]) });
+      m.paid = 'wait'; m.ap = id; t16Log(c, `‘${m.ti}’ 대금 지급 결재 올림 · ${won(amt)}`); if (t16Q('t16vd', `외주 대금 결재 · ${m.ti}`, c.id + ':' + m.id)) m.pend = true; t16Save('vd'); save(); S.focusNext = `#vdm-${m.id}`;
+      toast(m.pend ? '보낼 예정 · 다시 연결되면 결재를 올려요' : `지급 결재를 올렸어요 · ${P(ap || 'de').n} 차례`, () => { t16Back('vd', o); S.d.appr = JSON.parse(oa); t10Undo('t16vd', c.id + ':' + m.id); save(); render(); }); }, false); },
+  t16vdend: id => { vdSync(); const c = vdById(id); if (!c || !isLead() || c.st === 'done') return;
+    if (vdNext(c) || !c.ms.every(m => m.paid === 'done')) { S.err = { vde: `아직 ${vdNext(c) ? `합격하지 않은 단계 ${c.ms.filter(m => m.st !== 'ok').length}개` : '지급이 끝나지 않은 단계'}가 있어요.` }; S.focusNext = '#vde-h'; render(); return; }
+    confirmDlg('계약을 마칠까요?', `‘${esc(c.ti)}’ 계약을 끝난 계약으로 옮겨요. 기록은 남아요.`, '계약 마치기', () => {
+      const o = t16Snap('vd'); c.st = 'done'; c.end = mdS(TODAY); t16Log(c, '계약을 마쳤어요'); t16Save('vd'); S.err = {}; S.focusNext = '#vdc-h'; toast('계약을 마쳤어요', () => { t16Back('vd', o); render(); }); }, false); },
+  t16vddel: id => { const c = vdById(id); if (!c || !isLead()) return;
+    confirmDlg('계약을 지울까요?', `‘${esc(c.ti)}’${__jo(c.ti, '과(와)')} 검수 기록을 모두 지워요. 이미 올린 결재는 그대로 있어요.`, '지우기', () => {
+      const o = t16Snap('vd'); T16.vd.c = T16.vd.c.filter(x => x !== c); t16Save('vd'); S.nav.hist = []; S.nav.v = 'vendor'; S.nav.p = null; S.focusNext = '#vd-h'; toast('계약을 지웠어요', () => { t16Back('vd', o); render(); }); }); },
+  t16rrf: v => { S.t16.rrf = S.t16.rrf === v && v ? '' : (v || ''); S.focusNext = `[data-a="t16rrf"][data-v="${v || ''}"]`; render(); },
+  t16rrok: id => { const r = T16.rr.rq.find(x => x.id === id), a = r && rrById(r.a); if (!r || r.st !== 'wait' || !isLead()) return;
+    if (!a) { r.st = 'no'; t16Save('rr'); render(); return; }
+    const o = t16Snap('rr'); r.st = 'ok'; rrApply(a, r, 'me'); if (t16Q('t16rr', `담당 요청 받음 · ${a.n}`, r.id)) r.pend = true; t16Save('rr'); S.focusNext = '#rrw-h'; render();
+    toast(`${r.pend ? '보낼 예정 · ' : ''}${P(r.p).n}의 ${RRK[r.k]} 요청을 받아들였어요`, () => { t16Back('rr', o); t10Undo('t16rr', r.id); render(); }); },
+  t16rrno: id => { const r = T16.rr.rq.find(x => x.id === id); if (!r || r.st !== 'wait' || !isLead()) return;
+    confirmDlg('요청을 거절할까요?', `${esc(pn(r.p))}에게 거절했다고 알려요. 1:1에서 까닭을 함께 이야기해 보세요.`, '거절하기', () => {
+      const o = t16Snap('rr'); r.st = 'no'; if (t16Q('t16rr', `담당 요청 거절`, r.id)) r.pend = true; t16Save('rr'); S.focusNext = '#rrw-h'; toast('요청을 거절했어요', () => { t16Back('rr', o); t10Undo('t16rr', r.id); render(); }); }); },
+  t16rrcancel: id => { const r = T16.rr.rq.find(x => x.id === id); if (!r || r.st !== 'wait' || r.p !== 'me') return;
+    const o = t16Snap('rr'); T16.rr.rq = T16.rr.rq.filter(x => x !== r); t10Undo('t16rr', r.id); t16Save('rr'); S.focusNext = '#rrx-h'; render(); toast('요청을 취소했어요', () => { t16Back('rr', o); render(); }); },
+  t16rrdel: id => { const a = rrById(id); if (!a || !isLead()) return;
+    confirmDlg('영역을 지울까요?', `‘${esc(a.n)}’ 영역과 바뀐 기록을 지워요.`, '지우기', () => {
+      const o = t16Snap('rr'); T16.rr.a = T16.rr.a.filter(x => x !== a); t16Save('rr'); S.nav.hist = []; S.nav.v = 'rnr'; S.nav.p = null; S.focusNext = '#rr-h'; toast('영역을 지웠어요', () => { t16Back('rr', o); render(); }); }); },
+  t16vcf: v => { S.t16.vcf = v || 'open'; S.focusNext = `[data-a="t16vcf"][data-v="${S.t16.vcf}"]`; render(); },
+  t16vcdrop: id => { const i = T16.vc.ib.find(x => x.id === id); if (!i) return; const o = t16Snap('vc');
+    T16.vc.ib = T16.vc.ib.filter(x => x !== i); t16Save('vc'); S.focusNext = '#vci-h'; render(); toast('관련 없는 의견으로 지웠어요', () => { t16Back('vc', o); render(); }); },
+  t16vctask: id => { const t = vcById(id); if (!t || !vcCan(t)) return; if (t.tk && S.d.tasks.some(x => x.id === t.tk)) { toast('이미 할 일에 넣었어요'); return; }
+    const o = t16Snap('vc'), ot = JSON.stringify(S.d.tasks), tid = nid('t');
+    S.d.tasks.push({ id: tid, ti: `고객 의견 · ${t.ti}`, st: 'todo', who: t.own, due: addD(TODAY, 7), pri: t.imp >= 3 ? 'hi' : 'md', ds: `의견 ${t.it.length}건 · 우선 점수 ${vcScore(t)}점\n${t.it.slice(0, 3).map(i => `· ${i.src}: ${i.x}`).join('\n')}`, ck: [{ x: '원인 확인', ok: false }, { x: '반영 방법 정하기', ok: false }] });
+    t.tk = tid; t16Log(t, `${P(t.own).n}의 할 일로 만들었어요`); t16Save('vc'); save(); S.focusNext = `[data-a="t16vctask"][data-v="${id}"]`; render();
+    toast(`${P(t.own).n}의 할 일에 넣었어요`, () => { t16Back('vc', o); S.d.tasks = JSON.parse(ot); save(); render(); }); },
+  t16vctell: id => { const t = vcById(id); if (!t || t.st === 'new' || t.st === 'rev') return; const s = VCST[t.st][0];
+    const x = `[고객 의견 결과] ${t.ti} · ${s}${t.rel ? ` (${t.rel} 버전)` : ''}\n의견 ${t.it.length}건 · ${t.memo || '자세한 내용은 담당에게 물어 주세요.'}\n고객센터 답변에 써 주세요. 담당 ${P(t.own).n}`;
+    confirmDlg('결과를 알릴까요?', `${esc(pn(VCTO))}에게 ‘${esc(t.ti)}’ ${s} 결과를 메시지로 보내요.`, '보내기', () => {
+      const o = t16Snap('vc'), od = JSON.stringify(S.d.ch); let c = S.d.ch.find(z => z.k === 'dm' && z.who === VCTO); if (!c) { c = { id: nid('d'), k: 'dm', who: VCTO, un: 0 }; S.d.ch.push(c); S.d.msgs[c.id] = []; }
+      const m = t10Send(c.id, x); t.told = true; t16Log(t, `${P(VCTO).n} 팀장에게 결과를 알렸어요`); if (m.pend) t.pend = true; t16Save('vc'); S.focusNext = '#vcx-h';
+      toast(m.pend ? '보낼 예정 · 다시 연결되면 보낼게요' : `${P(VCTO).n} 팀장에게 결과를 보냈어요`, () => { t10Unsend(c.id, m); S.d.ch = JSON.parse(od); save(); t16Back('vc', o); render(); }); }, false); },
+  t16vcdel: id => { const t = vcById(id); if (!t || !isLead()) return;
+    confirmDlg('주제를 지울까요?', `‘${esc(t.ti)}’ 주제와 묶인 의견 ${t.it.length}건을 지워요.`, '지우기', () => {
+      const o = t16Snap('vc'); T16.vc.t = T16.vc.t.filter(x => x !== t); t16Save('vc'); S.nav.hist = []; S.nav.v = 'voc'; S.nav.p = null; S.focusNext = '#vc-h'; toast('주제를 지웠어요', () => { t16Back('vc', o); render(); }); }); }
+});
+
+/* ---------- 10종16차: 입력 폼 ---------- */
+Object.assign(FORM, {
+  t16vdnew: f => { if (!isLead()) return; const E = f.elements, ti = E.ti.value.trim(), co = E.co.value.trim(), amt = Number(String(E.amt.value).replace(/[,\s원]/g, '')), ms = E.ms.value.split('\n').map(x => x.trim()).filter(Boolean), err = {};
+    if (ti.length < 3) err.vdt = '계약 이름을 3자 이상 적어 주세요.'; else if (vdOpen().some(c => c.ti === ti)) err.vdt = '같은 이름의 진행 중 계약이 있어요.';
+    if (co.length < 2) err.vdc = '협력사 이름을 2자 이상 적어 주세요.';
+    if (!amt || isNaN(amt) || amt < 100000) err.vda = '계약 금액을 숫자로 10만 원 이상 적어 주세요.';
+    if (ms.length < 2 || ms.length > 5) err.vdm = '단계를 2~5개 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const o = t16Snap('vd'), e = E.e.value, span = Math.max(ms.length, dd(e)), base = Math.floor(100 / ms.length);
+    const c = { id: n16('vd', 'vc'), ti, co, pm: E.pm.value.trim() || '담당자 미정', own: E.own.value, s: TODAY, e, amt, st: 'on',
+      ms: ms.map((x, i) => ({ id: 'm' + (i + 1), ti: x, due: i === ms.length - 1 ? e : addD(TODAY, Math.round(span * (i + 1) / ms.length)), pct: i === ms.length - 1 ? 100 - base * (ms.length - 1) : base, st: 'wait', ck: VDCK.slice(), dn: [] })), h: [] };
+    t16Log(c, `계약 등록 · ${won(amt)} · 단계 ${ms.length}개`); T16.vd.c.push(c); if (t16Q('t16vd', `외주 계약 등록 · ${ti}`, c.id)) c.pend = true; t16Save('vd'); t10Close(); go('vendord', c.id);
+    toast(`${c.pend ? '보낼 예정 · ' : ''}계약을 등록했어요 · 첫 단계 마감 ${mdS(c.ms[0].due)}`, () => { t16Back('vd', o); t10Undo('t16vd', c.id); back(); }); },
+  t16vdfix: f => { const [cid, mid] = sp(f.dataset.v), c = vdById(cid), m = vdMs(c, mid); if (!m || m.st !== 'sub' || !t12Can(c.own)) return; const fx = f.elements.fx.value.trim();
+    if (fx.length < 6) return fail(f, { vdf: '고칠 점을 6자 이상 적어 주세요.' });
+    const o = t16Snap('vd'); m.st = 'fix'; m.fx = fx; m.due = f.elements.due.value; t16Log(c, `‘${m.ti}’ 보완 요청 · ${fx}`); if (t16Q('t16vd', `외주 보완 요청 · ${m.ti}`, c.id + ':' + m.id)) m.pend = true; t16Save('vd'); t10Close(); S.focusNext = `#vdm-${m.id}`; render();
+    toast(`${m.pend ? '보낼 예정 · ' : ''}${c.pm}에게 보완을 요청했어요 · ${mdS(m.due)}까지`, () => { t16Back('vd', o); t10Undo('t16vd', c.id + ':' + m.id); render(); }); },
+  t16rrnew: f => { if (!isLead()) return; const E = f.elements, n = E.n.value.trim(), main = E.main.value, sub = E.sub.value, ask = E.ask.value.trim(), err = {};
+    if (n.length < 2) err.rrn = '영역 이름을 2자 이상 적어 주세요.'; else if (T16.rr.a.some(a => a.n === n)) err.rrn = '같은 이름의 영역이 이미 있어요.';
+    if (sub && sub === main) err.rrs = '부 담당은 주 담당과 다른 사람으로 골라 주세요.';
+    if (ask.length < 2) err.rra = '찾을 때 쓸 낱말을 2자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const o = t16Snap('rr'), a = { id: n16('rr', 'ra'), n, g: E.g.value, main, sub, ds: E.ds.value.trim(), ask, h: [] }; t16Log(a, `영역 만듦 · 주 ${P(main).n}${sub ? ', 부 ' + P(sub).n : ''}`);
+    T16.rr.a.push(a); if (t16Q('t16rr', `업무 영역 추가 · ${n}`, a.id)) a.pend = true; t16Save('rr'); t10Close(); go('rnrd', a.id);
+    toast(`${a.pend ? '보낼 예정 · ' : ''}영역을 추가했어요${sub ? '' : ' · 부 담당을 정해 주세요'}`, () => { t16Back('rr', o); t10Undo('t16rr', a.id); back(); }); },
+  t16rred: f => { const a = rrById(f.dataset.v); if (!a || !isLead()) return; const E = f.elements, main = E.main.value, sub = E.sub.value, x = E.x.value.trim(), tell = E.tell.checked, err = {};
+    if (sub && sub === main) err.rrs = '부 담당은 주 담당과 다른 사람으로 골라 주세요.';
+    if (main === a.main && sub === a.sub) err.rrs = err.rrs || '바뀐 담당이 없어요.';
+    if (x.length < 2) err.rrx = '바꾸는 까닭을 2자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const o = t16Snap('rr'), w = `주 ${P(a.main).n}${a.sub ? `, 부 ${P(a.sub).n}` : ''} → 주 ${P(main).n}${sub ? `, 부 ${P(sub).n}` : ', 부 없음'}`;
+    a.main = main; a.sub = sub; t16Log(a, `${w} · ${x}`); let m = null;
+    if (tell) m = t10Send('c1', `[업무 분장] ${a.n} · ${w}\n까닭: ${x}`);
+    if (t16Q('t16rr', `담당 바꿈 · ${a.n}`, a.id)) a.pend = true; t16Save('rr'); t10Close(); S.focusNext = '#rrd-h'; render();
+    toast(`${a.pend ? '보낼 예정 · ' : ''}담당을 바꿨어요${m ? ' · 팀 채널에 알렸어요' : ''}${rrMain(main).length >= 4 ? ` · ${P(main).n}에게 몰려 있어요` : ''}`, () => { if (m) t10Unsend('c1', m); t16Back('rr', o); t10Undo('t16rr', a.id); render(); }); },
+  t16rrreq: f => { const [id, k] = sp(f.dataset.v), a = rrById(id); if (!a || isLead()) return; const why = f.elements.why.value.trim(), to = k === 'chg' ? f.elements.to.value : 'me';
+    if (why.length < 6) return fail(f, { rrw: '까닭을 6자 이상 적어 주세요.' });
+    if (T16.rr.rq.some(r => r.a === a.id && r.p === 'me' && r.st === 'wait')) return fail(f, { rrw: '이 영역에 기다리는 요청이 이미 있어요.' });
+    const o = t16Snap('rr'), r = { id: n16('rr', 'rq'), a: a.id, p: 'me', k, to, why, st: 'wait', at: t3Now() };
+    T16.rr.rq.push(r); if (t16Q('t16rr', `담당 요청 · ${a.n}`, r.id)) r.pend = true; t16Save('rr'); t10Close(); S.focusNext = '#rrx-h'; render();
+    toast(`${r.pend ? '보낼 예정 · ' : ''}팀장 ${P(t10Lead()).n}에게 요청했어요`, () => { t16Back('rr', o); t10Undo('t16rr', r.id); render(); }); },
+  t16vcgrp: f => { const i = T16.vc.ib.find(x => x.id === f.dataset.v); if (!i) { t10Close(); render(); return; } const E = f.elements, to = E.to.value, nt = E.nt.value.trim();
+    let t = to === 'new' ? null : vcById(to);
+    if (to === 'new' && nt.length < 4) return fail(f, { vcn: '새 주제 이름을 4자 이상 적어 주세요.' });
+    if (to === 'new' && T16.vc.t.some(x => x.ti === nt)) return fail(f, { vcn: '같은 이름의 주제가 이미 있어요. 목록에서 골라 주세요.' });
+    const o = t16Snap('vc');
+    if (!t) { t = { id: n16('vc', 'vt'), ti: nt, cat: E.cat.value, st: 'new', imp: 2, own: E.own.value, rel: '', memo: '', told: false, it: [], h: [] }; T16.vc.t.push(t); t16Log(t, '새 주제 만듦'); }
+    T16.vc.ib = T16.vc.ib.filter(x => x !== i); t.it.push(i); if (t.told) { t.told = false; } t16Log(t, `의견 묶음 · ${i.src}`); if (t16Q('t16vc', `고객 의견 묶기 · ${t.ti}`, t.id)) t.pend = true; t16Save('vc'); t10Close(); S.focusNext = '#vci-h'; render();
+    toast(`${t.pend ? '보낼 예정 · ' : ''}‘${t.ti}’에 묶었어요 · 의견 ${t.it.length}건`, () => { t16Back('vc', o); t10Undo('t16vc', t.id); render(); }); },
+  t16vcadd: f => { const E = f.elements, x = E.x.value.trim();
+    if (x.length < 6) return fail(f, { vcx: '고객 의견을 6자 이상 적어 주세요.' });
+    const o = t16Snap('vc'), i = { id: n16('vc', 'vi'), src: E.src.value, x, d: TODAY }; T16.vc.ib.unshift(i); if (t16Q('t16vc', `고객 의견 적기`, i.id)) i.pend = true; t16Save('vc'); t10Close(); S.t16.vcf = S.t16.vcf || 'open'; S.focusNext = '#vci-h'; render();
+    toast(`${i.pend ? '보낼 예정 · ' : ''}새로 들어온 의견에 적어 뒀어요`, () => { t16Back('vc', o); t10Undo('t16vc', i.id); render(); }); },
+  t16vcst: f => { const t = vcById(f.dataset.v); if (!t || !vcCan(t)) return; const E = f.elements, ck = f.querySelector('[name=st]:checked'), st = ck ? ck.value : t.st, rel = E.rel.value.trim(), memo = E.memo.value.trim(), imp = Number(E.imp.value), err = {};
+    if ((st === 'plan' || st === 'done') && !rel) err.vcr = '반영 버전을 적어 주세요.';
+    if (st === 'hold' && memo.length < 4) err.vcm = '보류하는 까닭을 4자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const o = t16Snap('vc'), s0 = t.st, ch = s0 !== st; t.st = st; t.rel = rel; t.memo = memo; t.imp = imp; if (ch) t.told = false;
+    t16Log(t, `${ch ? `${VCST[s0][0]} → ${VCST[st][0]}` : '정보 고침'}${rel ? ` · ${rel}` : ''}`); if (t16Q('t16vc', `고객 의견 상태 · ${t.ti}`, t.id)) t.pend = true; t16Save('vc'); t10Close(); S.focusNext = '#vcd-h'; render();
+    toast(`${t.pend ? '보낼 예정 · ' : ''}${ch ? `‘${VCST[st][0]}’${__jo(VCST[st][0], '(으)로')} 바꿨어요` : '저장했어요'}${ch && (st === 'plan' || st === 'done' || st === 'hold') ? ' · 결과를 알려 주세요' : ''}`, () => { t16Back('vc', o); t10Undo('t16vc', t.id); render(); }); }
+});
+
+/* ===== 10종17차: 팀원 떠날 때 정리 · 팀 용어집 · 팀 도구·라이선스 ===== */
+Object.assign(I, { // 10종17차: 나가는 문 · 책 · 열쇠 아이콘
+  obd: 'M14 3H5v18h9M10 12h11M17 8l4 4-4 4',
+  gls: 'M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h10M9 8h6',
+  lic: 'M15 4a5 5 0 1 1-4.6 7H9v2H7v2H4v-3l6.2-6.2A5 5 0 0 1 15 4zM16 8h.01'
+});
+NK.crew = '오프보딩·용어·도구'; NKI.crew = 'obd';   // 10종17차: 알림 센터 분류 — 정리 항목 끝남·넘겨받을 일·용어 질문/답·좌석 요청
+const T17K0 = { ob: 'worktalk-t17-offboard', gl: 'worktalk-t17-glossary', lc: 'worktalk-t17-license' };   // 10종17차: 기능마다 저장 키 따로
+const T17K = Object.assign({}, T17K0), T17 = {};
+const t17Save = k => { try { localStorage.setItem(T17K[k], JSON.stringify(T17[k])); } catch (e) {} };
+const t17SaveAll = () => Object.keys(T17K).forEach(t17Save);
+const t17Snap = k => JSON.stringify(T17[k]);
+const t17Back = (k, o) => { T17[k] = JSON.parse(o); t17Save(k); };
+const t17Q = (kind, label, ref) => { if (!T1.rt.off) return false; rtQueue(kind, label, ref); return true; };
+const n17 = (k, p) => p + (++T17[k].seq);
+const t17Log = (o, x, by) => o.h.unshift({ at: t3Now(), by: by == null ? 'me' : by, x });
+const t17No = (t, x, ic2) => `${empty(ic2, t, x)}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>`;
+
+/* ---------- 10종17차: 팀원 떠날 때 정리 (퇴사·팀 이동 · 업무 넘기기 → 업무 분장 반영 · 계정·좌석 회수 · 장비 반납 · 작별 인사) ---------- */
+const OBG = ['업무 넘기기', '계정·권한', '장비 반납', '인사·마무리'];
+const OBTY = { quit: '퇴사', move: '팀 이동' };
+const OBBY = { lead: '팀장', self: '본인', it: 'IT 지원', hr: '인사팀' };
+const obTpl = ty => ty === 'quit' ? [
+  ['계정·권한', '메일·메신저 계정 끄는 날 IT 지원에 알리기', 'it'], ['계정·권한', '우리 팀 저장소·배포 권한 회수', 'it'], ['계정·권한', '팀 공유 폴더·채널에서 빼기', 'lead'],
+  ['장비 반납', '노트북·충전기 반납', 'self'], ['장비 반납', '출입증 반납', 'self'],
+  ['인사·마무리', '퇴직 서류·급여 정산 확인', 'hr'], ['인사·마무리', '작별 인사 보내기', 'lead', 1]
+] : [
+  ['계정·권한', '우리 팀 저장소·배포 권한 옮기기', 'it'], ['계정·권한', '팀 공유 폴더·채널 권한 정리', 'lead'],
+  ['장비 반납', '노트북은 그대로 가져가요 — 자산 담당 바꾸기', 'it'], ['장비 반납', '팀 공용 장비 반납', 'self'],
+  ['인사·마무리', '인사 발령 확인', 'hr'], ['인사·마무리', '작별 인사 보내기', 'lead', 1]
+];
+const obSeed = () => { const d = n => addD(TODAY, n), at = n => mdS(d(n));
+  const K = (id, g, x, by, ex) => Object.assign({ id, g, x, by, dn: false }, ex || {});
+  return { seq: 40, o: [
+    { id: 'ob1', who: 'yn', ty: 'move', to: '제품개발2팀', last: d(10), st: 'on', it: [
+      K('h1', '업무 넘기기', '‘QA·배포 승인’ 주 담당 넘기기', 'lead', { area: 'ra7', role: 'main', to: 'jh' }),
+      K('h2', '업무 넘기기', '‘클라우드 비용·서버 계정’ 부 담당 넘기기', 'lead', { area: 'ra4', role: 'sub', to: '' }),
+      K('h3', '업무 넘기기', '외주 ‘12월 회귀 테스트 대행’ 검수 담당 넘기기', 'lead', { to: 'mj', dn: true, at: at(-2) + ' 14:00' }),
+      K('h4', '업무 넘기기', '회귀 테스트 케이스 문서 넘기기', 'lead', { to: 'mj' }),
+      K('a1', '계정·권한', '‘테스트 기기 원격 대여’ 좌석 회수', 'lead', { lc: 'lt4' }),
+      K('a2', '계정·권한', '우리 팀 저장소·배포 권한 옮기기', 'it'),
+      K('a3', '계정·권한', '팀 공유 폴더·채널 권한 정리', 'lead', { dn: true, at: at(-1) + ' 10:20' }),
+      K('e1', '장비 반납', '테스트 단말 3대 반납 (QA 장비함)', 'self'),
+      K('e2', '장비 반납', '노트북은 그대로 가져가요 — 자산 담당 바꾸기', 'it'),
+      K('f1', '인사·마무리', '인사 발령 확인', 'hr', { dn: true, at: at(-3) + ' 09:10' }),
+      K('f2', '인사·마무리', '작별 인사 보내기', 'lead', { bye: 1 })],
+      h: [{ at: at(-1) + ' 10:20', by: 'me', x: '‘팀 공유 폴더·채널 권한 정리’ 끝' }, { at: at(-3) + ' 09:00', by: 'me', x: `정리 시작 · 팀 이동(제품개발2팀) · 마지막 근무 ${at(10)}` }] },
+    { id: 'ob2', nm: '윤서진 선임', ty: 'quit', last: d(-40), st: 'done', end: at(-39), it: obTpl('quit').map((x, i) => K('q' + i, x[0], x[1], x[2], { dn: true, at: at(-41), bye: x[3] })),
+      h: [{ at: at(-39) + ' 18:00', by: 'me', x: '정리를 마쳤어요' }] }] };
+};
+const obById = id => T17.ob.o.find(x => x.id === id);
+const obIt = (o, iid) => o && o.it.find(x => x.id === iid);
+const obName = o => o.who ? t10Who(o.who) : o.nm;
+const obShort = o => o.who ? P(o.who).n : o.nm.split(' ')[0];
+const obLeft = o => o.it.filter(x => !x.dn);
+const obPct = o => o.it.length ? Math.round((o.it.length - obLeft(o).length) * 100 / o.it.length) : 0;
+const obOpen = () => T17.ob.o.filter(o => o.st !== 'done').sort((a, b) => a.last < b.last ? -1 : 1);
+const obMine = () => obOpen().flatMap(o => o.it.filter(x => x.g === '업무 넘기기' && x.to === 'me' && !x.dn).map(x => ({ o, x })));
+const obCan = (o, x) => o.st !== 'done' && (isLead() || (x.g === '업무 넘기기' && x.to === 'me') || (x.by === 'self' && o.who === 'me'));
+const obDday = o => { const n = dd(o.last); return n > 0 ? `D-${n}` : n === 0 ? '오늘 마지막' : `${-n}일 지남`; };
+function obRow(o) {
+  const L = obLeft(o).length, p = obPct(o);
+  return `<button type="button" class="row t9-row" data-a="go" data-v="offbd:${o.id}"><span class="chav" aria-hidden="true">${ic('obd', 's')}</span><span class="tx"><b>${esc(obName(o))} · ${OBTY[o.ty]}</b><span class="bar t16-bar" aria-hidden="true"><i style="width:${p}%"></i></span><small>${o.ty === 'move' ? `${esc(o.to)}${__jo(o.to, '(으)로')} · ` : ''}마지막 근무 ${mdS(o.last)} · ${o.st === 'done' ? `${esc(o.end || '')} 정리 끝` : `남은 항목 ${L}개`}${o.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta">${o.st === 'done' ? bdg('정리 끝', 'pos') : bdg(obDday(o), dd(o.last) <= 3 ? 'neg' : 'warn')}</span></button>`;
+}
+const obMineRow = ({ o, x }) => `<div class="row t9-row t16-ib"><span class="chav" aria-hidden="true">${ic('obd', 's')}</span><span class="tx"><b>${esc(x.x)}</b><small>${esc(obName(o))}에게서 · 마지막 근무 ${dkDay(o.last)}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm pri" data-a="t17obck" data-v="${o.id}:${x.id}" aria-label="${esc(x.x)} 넘겨받음 확인">받았어요</button><button type="button" class="btn sm" data-a="go" data-v="offbd:${o.id}" aria-label="${esc(obShort(o))} 정리 보기">보기</button></span></span></div>`;
+function vOffb() {
+  const O = obOpen(), D = T17.ob.o.filter(o => o.st === 'done'), M = obMine(), L = O.reduce((s, o) => s + obLeft(o).length, 0);
+  return `<section class="card t9-hd" aria-labelledby="ob-h"><h2 id="ob-h" tabindex="-1">팀원 떠날 때 정리</h2><p class="mut" style="margin:2px 0 0">퇴사하거나 다른 팀으로 옮기는 팀원의 맡은 일을 넘기고, 계정·좌석·장비를 빠짐없이 정리해요. 넘긴 담당은 업무 분장에도 바로 반영돼요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${O.length}</b><small>진행 중 정리</small></div><div><b>${L}</b><small>남은 항목</small></div><div><b>${M.length}</b><small>내가 넘겨받을 일</small></div></div>
+    ${isLead() ? `<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t17obnew">${ic('plus', 's')} 정리 시작</button></div>` : ''}</section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="obl-h">${cardH(`<span id="obl-h" tabindex="-1">진행 중 ${O.length}명</span>`, '', 'h3')}
+    ${O.length ? `<div class="list">${O.map(obRow).join('')}</div>` : empty('obd', '진행 중인 정리가 없어요', isLead() ? '팀원이 떠난다는 소식을 들으면 마지막 근무 2주 전쯤 시작해 두세요.' : '팀장님이 정리를 시작하면 여기에 보여요.', isLead() ? `<button type="button" class="btn" data-a="dlg" data-v="t17obnew">정리 시작</button>` : '')}</section>
+    <section class="card" aria-labelledby="obm-h">${cardH(`<span id="obm-h" tabindex="-1">내가 넘겨받을 일 ${M.length}개</span>`, '', 'h3')}${M.length ? `<div class="list">${M.map(obMineRow).join('')}</div>` : `<p class="mut small" style="margin:0">넘겨받을 일이 없어요. 팀장님이 받을 사람으로 정하면 여기에 와요.</p>`}</section></div>
+  <div><section class="card" aria-labelledby="obt-h"><h3 id="obt-h" class="t9-h3">${ic('clock')}이렇게 챙겨요</h3><ul class="t10-ul small"><li>맡은 업무 영역은 업무 분장에서 자동으로 가져와요.</li><li>쓰던 도구 좌석은 회수하면 팀 도구·라이선스에서 바로 비워져요.</li><li>받을 사람이 ‘받았어요’를 눌러야 넘기기가 끝나요.</li></ul></section>
+    <section class="card" aria-labelledby="obd-h">${cardH(`<span id="obd-h">끝난 정리 ${D.length}명</span>`, '', 'h3')}${D.length ? `<div class="list">${D.map(obRow).join('')}</div>` : `<p class="mut small" style="margin:0">끝난 정리가 없어요.</p>`}</section></div></div>`;
+}
+function obItem(o, x) {
+  const can = obCan(o, x), ho = x.g === '업무 넘기기';
+  const who = ho ? (x.to ? `받을 사람 ${esc(t10Who(x.to))}` : '받을 사람 미정') : `할 사람 ${OBBY[x.by] || ''}`;
+  return `<div class="t17-it"><label class="chk t3-chk"><input type="checkbox" data-a="t17obck" data-v="${o.id}:${x.id}" ${x.dn ? 'checked' : ''} ${can ? '' : 'disabled'}>${esc(x.x)}</label>
+    <span class="t17-im small">${ho && !x.to ? bdg(who, 'warn') : `<span class="mut">${who}</span>`}${x.dn && x.at ? `<span class="mut"> · ${esc(x.at)}</span>` : ''}${x.rrd ? bdg('업무 분장 반영', 'c') : ''}${x.pend ? bdg('보낼 예정', 'warn') : ''}
+    ${ho && isLead() && !x.dn && o.st !== 'done' ? `<button type="button" class="btn sm" data-a="dlg" data-v="t17obto:${o.id}:${x.id}" aria-label="${esc(x.x)} 받을 사람 정하기">${x.to ? '바꾸기' : '정하기'}</button>` : ''}</span></div>`;
+}
+function vOffbd() {
+  const o = obById(S.nav.p);
+  if (!o) return `<div class="card">${empty('obd', '정리를 찾을 수 없어요', '지웠거나 없는 정리예요.', `<button type="button" class="btn" data-a="tab" data-v="offb">팀원 떠날 때 정리로</button>`)}</div>`;
+  const L = obLeft(o), p = obPct(o), bye = o.it.find(x => x.bye);
+  const head = `<section class="card" aria-labelledby="obc-h"><div class="btns" style="margin-bottom:8px">${bdg(OBTY[o.ty], 'c')}${o.st === 'done' ? bdg('정리 끝', 'pos') : bdg(obDday(o), dd(o.last) <= 3 ? 'neg' : 'warn')}${o.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="obc-h" tabindex="-1" class="t2-h">${esc(obName(o))}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>마지막 근무</dt><dd>${dkDay(o.last)}</dd>${o.ty === 'move' ? `<dt>옮길 팀</dt><dd>${esc(o.to)}</dd>` : ''}<dt>진행</dt><dd>${p}% · 남은 항목 ${L.length}개</dd></dl>
+    <span class="bar t16-bar" aria-hidden="true" style="margin-top:10px"><i style="width:${p}%"></i></span>
+    ${o.st !== 'done' && dd(o.last) <= 3 && L.length ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">마지막 근무까지 ${Math.max(0, dd(o.last))}일 남았어요. 남은 ${L.length}개를 서둘러 챙겨 주세요.</p>` : ''}</section>`;
+  const grp = OBG.map(g => { const X = o.it.filter(x => x.g === g); if (!X.length) return '';
+    return `<section class="card" aria-labelledby="obg-${OBG.indexOf(g)}"><h3 id="obg-${OBG.indexOf(g)}" class="t9-h3" tabindex="-1">${esc(g)} <span class="mut small">${X.filter(x => x.dn).length}/${X.length}</span></h3>${S.t17.obg === g ? fmsg('ob') : ''}<div class="t17-its" role="group" aria-label="${esc(g)} 항목">${X.map(x => obItem(o, x)).join('')}</div></section>`; }).join('');
+  let act = '';
+  if (isLead()) act = `<section class="card" aria-labelledby="obe-h"><h3 id="obe-h" class="t9-h3" tabindex="-1">정리 관리</h3>${o.st === 'done' ? `<p class="mut small" style="margin:0 0 8px">${esc(o.end || '')}에 마친 정리예요.</p>` : `<p class="mut small" style="margin:0 0 8px">${L.length ? `남은 항목 ${L.length}개를 모두 끝내면 정리를 마칠 수 있어요.` : '모든 항목을 끝냈어요.'}</p>`}${fmsg('obe')}${t9Off()}
+    <div class="btns">${o.st !== 'done' && bye && !bye.dn ? `<button type="button" class="btn" data-a="t17obbye" data-v="${o.id}">${ic('send', 's')} 작별 인사 보내기</button>` : ''}${o.st === 'done' ? '' : `<button type="button" class="btn ${L.length ? '' : 'pri'}" data-a="t17obend" data-v="${o.id}" ${L.length ? 'aria-disabled="true"' : ''}>정리 마치기</button>`}<button type="button" class="btn dng" data-a="t17obdel" data-v="${o.id}">${ic('trash', 's')} 지우기</button></div></section>`;
+  else act = `<section class="card" aria-labelledby="obe-h"><h3 id="obe-h" class="t9-h3" tabindex="-1">내가 할 일</h3><p class="mut small" style="margin:0">${o.it.some(x => x.to === 'me' && !x.dn) ? '넘겨받을 일을 확인하고 ‘받았어요’에 표시해 주세요. 모르는 건 떠나기 전에 꼭 물어보세요.' : '지금 내가 할 항목은 없어요. 항목은 팀장님이 챙겨요.'}</p>${o.who && o.who !== 'me' && o.st !== 'done' ? `<div class="btns" style="margin-top:8px"><button type="button" class="btn" data-a="dm" data-v="${o.who}">${ic('chat', 's')} ${esc(obShort(o))}에게 묻기</button></div>` : ''}</section>`;
+  const lg = `<section class="card" aria-labelledby="obh-h">${cardH(`<span id="obh-h">기록 ${o.h.length}개</span>`, '', 'h3')}${o.h.length ? t16LogL(o.h) : `<p class="mut small" style="margin:0">아직 기록이 없어요.</p>`}</section>`;
+  return `<div class="twocol"><div>${head}${grp}</div><div>${act}${lg}</div></div>`;
+}
+function obSeat(x, o, on) {   // 좌석 회수 항목 — 체크하면 팀 도구에서 좌석을 비우고, 풀면 되돌려요
+  const t = lcById(x.lc); if (!t || !o.who) return;
+  if (on) { const u = t.u.find(z => z.p === o.who); if (u) { x.rm = u; t.u = t.u.filter(z => z !== u); t17Log(t, `${P(o.who).n} 좌석 회수 · 떠날 때 정리`); } }
+  else if (x.rm && !t.u.some(z => z.p === o.who) && t.u.length < t.seats) { t.u.push(x.rm); delete x.rm; t17Log(t, `${P(o.who).n} 좌석 회수 되돌림`); }
+  t17Save('lc');
+}
+
+/* ---------- 10종17차: 팀 용어집 (팀 약어·내부 말 뜻·예문·물어볼 사람 · 모르는 말 물어보기 → 답하면 용어집에 쌓임) ---------- */
+const GLG = ['개발', '제품', '회사'];
+const glSeed = () => { const at = n => mdS(addD(TODAY, n));
+  const W = (id, t, g, m, ex, own, full, n, a) => ({ id, t, full: full || '', g, m, ex, own, by: own, at: at(a == null ? -60 : a), n: n || 0, h: [] });
+  return { seq: 40, w: [
+    W('gw1', '핫픽스', '개발', '이미 배포한 버전의 급한 오류를 다음 정기 배포를 기다리지 않고 바로 고쳐 내보내는 것.', '결제 오류는 오늘 저녁 핫픽스로 나가요.', 'jh', '', 14),
+    W('gw2', '회귀 테스트', '개발', '고친 곳 때문에 원래 잘 되던 기능이 깨지지 않았는지 다시 확인하는 테스트.', '배포 전날 회귀 테스트를 한 번 더 돌려요.', 'yn', '', 9),
+    W('gw3', '코드 프리즈', '개발', '출시 전 정한 날부터 새 기능 코드는 넣지 않고 오류 수정만 하는 기간.', '3.4는 금요일부터 코드 프리즈예요.', 'yn', '코드 동결', 6),
+    W('gw4', '스테이징', '개발', '실제 서비스와 똑같이 꾸린 시험 서버. 배포 전에 마지막으로 확인하는 곳.', '스테이징에 올렸으니 확인해 주세요.', 'jh', '', 11),
+    W('gw5', '롤백', '개발', '배포한 버전에 문제가 생겨 바로 앞 버전으로 되돌리는 것.', '오류율이 2%를 넘으면 바로 롤백해요.', 'jh', '', 5),
+    W('gw6', 'LGTM', '개발', '코드 리뷰에서 “이대로 합쳐도 좋아요”라는 승인 표시.', '리뷰어 두 명이 LGTM 하면 합쳐요.', 'jh', '좋아 보여요', 8),
+    W('gw7', 'PG', '제품', '카드사와 우리 서비스 사이에서 결제를 대신 처리해 주는 회사.', 'PG 점검 시간에는 결제 버튼을 막아요.', 'jh', '결제 대행사', 7),
+    W('gw8', '백로그', '제품', '아직 일정을 잡지 않은 할 일·요구사항 목록. 스프린트 계획 때 여기서 골라요.', '그 요청은 백로그에 넣어 둘게요.', 'hn', '', 4),
+    W('gw9', '스프린트', '제품', '2주 단위로 끊어 일하는 기간. 첫 월요일에 계획하고 둘째 주 금요일에 회고해요.', '이번 스프린트 목표는 결제 화면 개편이에요.', 'hn', '', 6),
+    W('gw10', 'DAU', '제품', '하루 동안 앱을 한 번이라도 쓴 사람 수. 한 달 기준은 MAU라고 해요.', '이벤트 뒤로 DAU가 12% 늘었어요.', 'hn', '하루 활성 사용자 수', 3, -12),
+    W('gw11', '심사 반려', '제품', '앱 마켓 심사를 통과하지 못해 고쳐서 다시 내야 하는 상태.', '권한 안내 문구 때문에 심사 반려됐어요.', 'hn', '', 2, -20),
+    W('gw12', '전결', '회사', '금액·종류에 따라 팀장 선에서 결재를 끝낼 수 있는 규정. 100만 원 아래 지출은 팀장 전결이에요.', '이 건은 팀장 전결로 처리돼요.', 'me', '', 5),
+    W('gw13', '주간 보고', '회사', '매주 금요일 오후 4시까지 올리는 한 주 업무 정리. 팀장이 모아 월요일에 본부에 올려요.', '주간 보고에 배포 일정을 꼭 적어 주세요.', 'me', '', 3, -90),
+    W('gw14', '토큰 갱신', '개발', '로그인 상태를 지키는 열쇠(토큰)가 끝나기 전에 새 열쇠로 바꿔 받는 것. 실패하면 다시 로그인해야 해요.', '토큰 갱신이 실패해서 앱이 로그아웃됐어요.', 'jh', '', 4, -6)],
+    q: [{ id: 'gq1', t: '카나리 배포', ctx: '배포 채널 대화', by: 'mj', at: at(-1) + ' 16:40', st: 'wait' },
+      { id: 'gq2', t: '토큰 갱신', ctx: '로그인 오류 회의', by: 'mj', at: at(-6) + ' 11:00', st: 'ok', ans: 'jh', w: 'gw14' }] };
+};
+const glNorm = s => String(s || '').replace(/\s/g, '').toLowerCase();
+const glById = id => T17.gl.w.find(x => x.id === id);
+const glFind = t => T17.gl.w.find(w => glNorm(w.t) === glNorm(t));
+const glHit = q => { const s = glNorm(q); if (!s) return []; return T17.gl.w.filter(w => glNorm(w.t + w.full).includes(s)).concat(T17.gl.w.filter(w => !glNorm(w.t + w.full).includes(s) && glNorm(w.m + w.ex).includes(s))); };
+const glWait = () => T17.gl.q.filter(q => q.st === 'wait');
+const glToAns = () => glWait().filter(q => q.by !== 'me');
+const glMineQ = () => T17.gl.q.filter(q => q.by === 'me');
+const glCan = w => isLead() || w.by === 'me';
+const glTop = () => T17.gl.w.slice().sort((a, b) => b.n - a.n || (a.t < b.t ? -1 : 1)).slice(0, 5);
+const glNew = () => T17.gl.w.filter(w => dd(DT0(w.at)) >= -30);
+function DT0(md) { const [m, d] = String(md).split(' ')[0].split('/').map(Number), y = Number(TODAY.slice(0, 4)); let s = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; if (s > TODAY) s = `${y - 1}${s.slice(4)}`; return s; }
+function glRow(w) {
+  return `<button type="button" class="row t9-row" data-a="go" data-v="glossd:${w.id}"><span class="chav" aria-hidden="true">${ic('gls', 's')}</span><span class="tx"><b>${esc(w.t)}${w.full ? ` <span class="mut small">${esc(w.full)}</span>` : ''}</b><small>${esc(w.m)}${w.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta">${bdg(esc(w.g), 'c')}</span></button>`;
+}
+function glRes() {
+  const q = (S.t17.glq || '').trim(), L = glHit(q);
+  if (!q) return `<p class="mut small" style="margin:0">대화나 문서에서 모르는 말을 넣어 보세요. 약어·풀이말·뜻에서 함께 찾아요.</p>`;
+  return L.length ? `<p class="mut small" role="status" style="margin:0 0 6px">‘${esc(q)}’ 찾은 말 ${L.length}개</p><div class="list">${L.map(glRow).join('')}</div>`
+    : `<div role="status"><p class="mut small" style="margin:0 0 8px">‘${esc(q)}’ 뜻이 아직 용어집에 없어요.</p><button type="button" class="btn sm" data-a="dlg" data-v="t17glask">${ic('chat', 's')} 이 말 물어보기</button></div>`;
+}
+function glQRow(q) {
+  const mine = q.by === 'me';
+  return `<div class="row t9-row t16-ib"><span class="chav" aria-hidden="true">${ic('gls', 's')}</span><span class="tx"><b>${esc(q.t)}</b><small>${esc(t10Who(q.by))} · ${esc(q.at)}${q.ctx ? ` · ${esc(q.ctx)}에서 봄` : ''}${q.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta"><span class="btns">${mine ? `<button type="button" class="btn sm gh" data-a="t17glqx" data-v="${q.id}" aria-label="${esc(q.t)} 질문 취소">취소</button>` : `<button type="button" class="btn sm pri" data-a="dlg" data-v="t17glans:${q.id}" aria-label="${esc(q.t)} 뜻 적기">뜻 적기</button>`}</span></span></div>`;
+}
+function vGloss() {
+  const A = T17.gl.w, f = S.t17.glf || '', Wt = glWait(), F = (f === 'new' ? glNew() : f ? A.filter(w => w.g === f) : A).slice().sort((a, b) => a.t.localeCompare(b.t, 'ko'));
+  const fl = f === 'new' ? '최근 30일에 더한 말' : f || '모든 말', Ok = T17.gl.q.filter(q => q.st === 'ok').slice(0, 3);
+  return `<section class="card t9-hd" aria-labelledby="gl-h"><h2 id="gl-h" tabindex="-1">팀 용어집</h2><p class="mut" style="margin:2px 0 0">팀에서 쓰는 약어와 내부 말의 뜻·예문·물어볼 사람을 모아 둬요. 모르는 말은 물어보면 아는 사람이 답하고, 답은 용어집에 쌓여요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${A.length}</b><small>모은 말</small></div><div><b>${Wt.length}</b><small>답 기다리는 질문</small></div><div><b>${glNew().length}</b><small>최근 30일에 더함</small></div></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t17glnew">${ic('plus', 's')} 말 더하기</button><button type="button" class="btn" data-a="dlg" data-v="t17glask">${ic('chat', 's')} 모르는 말 물어보기</button></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="glq-h"><h3 id="glq-h" class="t9-h3" tabindex="-1">${ic('search')}무슨 뜻일까요?</h3><div class="fld" style="margin-bottom:8px"><label for="glq" class="sr">모르는 말 찾기</label><input class="in" id="glq" type="search" placeholder="예: 핫픽스, PG, 전결" value="${esc(S.t17.glq || '')}" data-live="t17glq" autocomplete="off"></div><div id="glres">${glRes()}</div></section>
+    <section class="card" aria-labelledby="gll-h">${cardH(`<span id="gll-h" tabindex="-1">${esc(fl)} ${F.length}개</span>`, f ? `<button type="button" class="btn sm" data-a="t17glf" data-v="">모두 보기</button>` : '', 'h3')}
+    <div class="chips" role="group" aria-label="말 거르기">${[['', '전체'], ...GLG.map(g => [g, g]), ['new', '최근 더함']].map(([k, t]) => `<button type="button" class="chip" data-a="t17glf" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    ${F.length ? `<div class="list">${F.map(glRow).join('')}</div>` : empty('gls', '해당하는 말이 없어요', f === 'new' ? '최근 30일에 더한 말이 없어요.' : '다른 묶음을 골라 보세요.')}</section></div>
+  <div><section class="card" aria-labelledby="glw-h">${cardH(`<span id="glw-h" tabindex="-1">물어본 말 ${Wt.length}개</span>`, '', 'h3')}${Wt.length ? `<div class="list">${Wt.map(glQRow).join('')}</div>` : `<p class="mut small" style="margin:0">답을 기다리는 질문이 없어요.</p>`}
+    ${Ok.length ? `<p class="mut small" style="margin:10px 0 4px">최근 답한 말</p><ul class="t9-log">${Ok.map(q => { const w = glById(q.w) || glFind(q.t); return `<li><b>${esc(q.t)}</b> ${q.ans ? esc(t10Who(q.ans)) + ' 답함' : '답함'}${w ? ` · ${esc(w.m.slice(0, 30))}${w.m.length > 30 ? '…' : ''}` : ''}</li>`; }).join('')}</ul>` : ''}</section>
+    <section class="card" aria-labelledby="glt-h"><h3 id="glt-h" class="t9-h3">${ic('users')}많이 찾은 말</h3><div class="list">${glTop().map(w => `<button type="button" class="row t9-row" data-a="go" data-v="glossd:${w.id}"><span class="tx"><b>${esc(w.t)}</b><small>찾아본 횟수 ${w.n}번 · 물어볼 사람 ${esc(t10Who(w.own))}</small></span></button>`).join('')}</div></section></div></div>`;
+}
+function vGlossd() {
+  const w = glById(S.nav.p);
+  if (!w) return `<div class="card">${empty('gls', '말을 찾을 수 없어요', '지웠거나 없는 말이에요.', `<button type="button" class="btn" data-a="tab" data-v="gloss">팀 용어집으로</button>`)}</div>`;
+  if (S.t17.glv !== w.id) { S.t17.glv = w.id; w.n++; t17Save('gl'); }   // 찾아본 횟수 — 화면을 열 때 한 번
+  const rel = T17.gl.w.filter(x => x.g === w.g && x !== w).slice(0, 3);
+  const head = `<section class="card" aria-labelledby="gld-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(w.g), 'c')}${w.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="gld-h" tabindex="-1" class="t2-h">${esc(w.t)}</h2>${w.full ? `<p class="mut" style="margin:2px 0 0">${esc(w.full)}</p>` : ''}
+    <dl class="kv" style="margin-top:12px"><dt>뜻</dt><dd>${esc(w.m)}</dd><dt>이렇게 써요</dt><dd>${w.ex ? `“${esc(w.ex)}”` : '-'}</dd><dt>물어볼 사람</dt><dd>${esc(t10Who(w.own))}</dd><dt>더한 사람</dt><dd>${esc(t10Who(w.by))} · ${esc(w.at)}</dd><dt>찾아본 횟수</dt><dd>${w.n}번</dd></dl>
+    ${t9Off()}<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="t17glshare" data-v="${w.id}">${ic('send', 's')} 팀 채널에 뜻 보내기</button>${w.own !== 'me' ? `<button type="button" class="btn" data-a="dm" data-v="${w.own}">${ic('chat', 's')} ${esc(P(w.own).n)}에게 묻기</button>` : ''}</div></section>`;
+  const act = `<section class="card" aria-labelledby="glx-h"><h3 id="glx-h" class="t9-h3" tabindex="-1">고치기</h3><p class="mut small" style="margin:0 0 8px">뜻이 바뀌었거나 더 쉬운 설명이 있으면 누구나 고칠 수 있어요. 고친 기록이 남아요.</p>
+    <div class="btns"><button type="button" class="btn" data-a="dlg" data-v="t17gled:${w.id}">${ic('edit', 's')} 뜻 고치기</button>${glCan(w) ? `<button type="button" class="btn dng" data-a="t17gldel" data-v="${w.id}">${ic('trash', 's')} 지우기</button>` : ''}</div></section>`;
+  const rl = rel.length ? `<section class="card" aria-labelledby="glr-h">${cardH(`<span id="glr-h">같은 묶음의 말</span>`, '', 'h3')}<div class="list">${rel.map(glRow).join('')}</div></section>` : '';
+  const lg = `<section class="card" aria-labelledby="glh-h">${cardH(`<span id="glh-h">고친 기록 ${w.h.length}개</span>`, '', 'h3')}${w.h.length ? t16LogL(w.h) : `<p class="mut small" style="margin:0">처음 적은 뒤로 고친 적이 없어요.</p>`}</section>`;
+  return `<div class="twocol"><div>${head}${rl}</div><div>${act}${lg}</div></div>`;
+}
+
+/* ---------- 10종17차: 팀 도구·라이선스 (구독 도구별 좌석·갱신일·월 비용 · 30일 넘게 안 쓴 좌석 회수 · 좌석 요청 → 승인) ---------- */
+const lcSeed = () => { const d = n => addD(TODAY, n), at = n => mdS(d(n));
+  const U = (p, n) => ({ p, last: d(n) });
+  return { seq: 40, t: [
+    { id: 'lt1', n: '디자인 협업 도구', cat: '디자인', seats: 3, per: 18000, rn: d(24), own: 'sy', u: [U('sy', 0), U('hn', -2), U('mj', -41)], h: [{ at: at(-200) + ' 10:00', by: 'me', x: '3좌석으로 시작' }] },
+    { id: 'lt2', n: '코드 저장소 팀 요금제', cat: '개발', seats: 6, per: 5000, rn: d(70), own: 'jh', u: [U('me', -3), U('jh', 0), U('mj', 0), U('yn', -1), U('sy', -60)], h: [{ at: at(-300) + ' 10:00', by: 'me', x: '6좌석으로 시작' }] },
+    { id: 'lt3', n: '오류 모니터링', cat: '개발', seats: 4, per: 32000, rn: d(12), own: 'jh', u: [U('jh', 0), U('mj', -1), U('yn', -5)], h: [{ at: at(-150) + ' 10:00', by: 'me', x: '4좌석으로 시작' }] },
+    { id: 'lt4', n: '테스트 기기 원격 대여', cat: 'QA', seats: 2, per: 45000, rn: d(40), own: 'yn', u: [U('yn', 0), U('jh', -35)], h: [{ at: at(-120) + ' 10:00', by: 'me', x: '2좌석으로 시작' }] },
+    { id: 'lt5', n: '화면 녹화·편집', cat: '기획', seats: 2, per: 9000, rn: d(150), own: 'hn', u: [U('hn', -1), U('sy', -12)], h: [{ at: at(-90) + ' 10:00', by: 'me', x: '2좌석으로 시작' }] }],
+    rq: [{ id: 'lq1', tl: 'lt4', p: 'mj', why: '새 결제 화면을 여러 기기에서 직접 확인하고 싶어요.', st: 'wait', at: at(-1) + ' 15:30' }] };
+};
+const lcById = id => T17.lc.t.find(x => x.id === id);
+const lcFree = t => Math.max(0, t.seats - t.u.length);
+const lcIdle = t => t.u.filter(u => dd(u.last) <= -30);
+const lcCost = t => t.seats * t.per;
+const lcTotal = () => T17.lc.t.reduce((s, t) => s + lcCost(t), 0);
+const lcSoon = t => dd(t.rn) >= 0 && dd(t.rn) <= 30;
+const lcWaste = () => T17.lc.t.reduce((s, t) => s + lcFree(t) + lcIdle(t).length, 0);
+const lcWait = () => T17.lc.rq.filter(r => r.st === 'wait');
+const lcMineQ = () => T17.lc.rq.filter(r => r.p === 'me');
+const lcHas = (t, p) => t.u.some(u => u.p === p);
+const lcUse = u => { const n = -dd(u.last); return n <= 0 ? '오늘 씀' : `${n}일 전 씀`; };
+function lcRow(t) {
+  const f = lcFree(t), I2 = lcIdle(t).length;
+  return `<button type="button" class="row t9-row" data-a="go" data-v="licd:${t.id}"><span class="chav" aria-hidden="true">${ic('lic', 's')}</span><span class="tx"><b>${esc(t.n)}</b><span class="bar t16-bar" aria-hidden="true"><i style="width:${Math.round(t.u.length * 100 / Math.max(1, t.seats))}%"></i></span><small>${esc(t.cat)} · 좌석 ${t.u.length}/${t.seats} · 월 <span class="t12-nw">${won(lcCost(t))}</span> · 갱신 ${mdS(t.rn)}${t.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta t12-meta">${f ? bdg(`빈 좌석 ${f}`, 'c') : ''}${I2 ? bdg(`안 씀 ${I2}`, 'warn') : ''}${lcSoon(t) ? bdg(`갱신 D-${dd(t.rn)}`, 'neg') : ''}${lcHas(t, 'me') ? bdg('내 좌석', 'pos') : ''}</span></button>`;
+}
+function lcRqRow(r) { const t = lcById(r.tl);
+  return `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(t10Who(r.p))} · ${esc(t ? t.n : '지운 도구')}</b><small>${esc(r.at)} · ${esc(r.why)}${t ? ` · 빈 좌석 ${lcFree(t)}` : ''}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm pri" data-a="t17lcok" data-v="${r.id}" aria-label="${esc(P(r.p).n)} 좌석 요청 승인">승인</button><button type="button" class="btn sm" data-a="t17lcno" data-v="${r.id}" aria-label="${esc(P(r.p).n)} 좌석 요청 거절">거절</button></span></span></div>`; }
+const LCST = { wait: '기다리는 중', ok: '승인됨', no: '거절됨' };
+function vLic() {
+  const T = T17.lc.t, Wt = lcWait(), Sn = T.filter(lcSoon), My = lcMineQ(), save = T.reduce((s, t) => s + (lcFree(t) + lcIdle(t).length) * t.per, 0);
+  return `<section class="card t9-hd" aria-labelledby="lc-h"><h2 id="lc-h" tabindex="-1">팀 도구·라이선스</h2><p class="mut" style="margin:2px 0 0">팀이 돈을 내고 쓰는 업무 도구의 좌석·갱신일·월 비용을 한곳에서 봐요. 30일 넘게 안 쓴 좌석은 회수하고, 필요한 사람은 좌석을 요청해요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b class="t12-nw">${won(lcTotal())}</b><small>월 비용</small></div><div><b>${lcWaste()}</b><small>안 쓰는 좌석</small></div><div><b>${Sn.length}</b><small>30일 안 갱신</small></div></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="lcl-h">${cardH(`<span id="lcl-h" tabindex="-1">도구 ${T.length}개</span>`, '', 'h3')}
+    ${T.length ? `<div class="list">${T.map(lcRow).join('')}</div>` : empty('lic', '등록한 도구가 없어요', '팀이 쓰는 유료 도구가 생기면 여기에 보여요.')}</section>
+    ${Sn.length ? `<section class="card" aria-labelledby="lcs-h"><h3 id="lcs-h" class="t9-h3">${ic('clock')}갱신 다가옴</h3><ul class="t10-ul small">${Sn.map(t => `<li>${esc(t.n)} · ${dkDay(t.rn)} 갱신 · 좌석 ${t.seats}개 중 안 쓰는 좌석 ${lcFree(t) + lcIdle(t).length}개</li>`).join('')}</ul>${save ? `<p class="mut small" style="margin:8px 0 0">안 쓰는 좌석을 모두 줄이면 한 달에 <span class="t12-nw">${won(save)}</span>을 아낄 수 있어요.</p>` : ''}</section>` : ''}</div>
+  <div>${isLead() ? `<section class="card" aria-labelledby="lcw-h">${cardH(`<span id="lcw-h" tabindex="-1">좌석 요청 ${Wt.length}건</span>`, '', 'h3')}${fmsg('lcq')}${Wt.length ? `<div class="list">${Wt.map(lcRqRow).join('')}</div>` : `<p class="mut small" style="margin:0">기다리는 좌석 요청이 없어요.</p>`}</section>`
+    : `<section class="card" aria-labelledby="lcw-h">${cardH(`<span id="lcw-h" tabindex="-1">내 좌석 요청 ${My.length}건</span>`, '', 'h3')}${My.length ? `<ul class="t9-log">${My.map(r => { const t = lcById(r.tl); return `<li><b>${esc(r.at)}</b> ${esc(t ? t.n : '지운 도구')} · ${LCST[r.st]}${r.pend ? ' · 보낼 예정' : ''}</li>`; }).join('')}</ul>` : `<p class="mut small" style="margin:0">필요한 도구가 있으면 도구를 열어 좌석을 요청해요.</p>`}</section>`}
+    <section class="card" aria-labelledby="lcm-h"><h3 id="lcm-h" class="t9-h3">${ic('users')}내가 쓰는 도구</h3>${T.filter(t => lcHas(t, 'me')).length ? `<ul class="t10-ul small">${T.filter(t => lcHas(t, 'me')).map(t => `<li>${esc(t.n)} · ${lcUse(t.u.find(u => u.p === 'me'))}</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">배정받은 좌석이 없어요.</p>`}</section></div></div>`;
+}
+function vLicd() {
+  const t = lcById(S.nav.p);
+  if (!t) return `<div class="card">${empty('lic', '도구를 찾을 수 없어요', '지웠거나 없는 도구예요.', `<button type="button" class="btn" data-a="tab" data-v="lic">팀 도구·라이선스로</button>`)}</div>`;
+  const f = lcFree(t), Id = lcIdle(t), mine = lcHas(t, 'me'), w = T17.lc.rq.find(r => r.tl === t.id && r.p === 'me' && r.st === 'wait');
+  const head = `<section class="card" aria-labelledby="lcd-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(t.cat), 'c')}${lcSoon(t) ? bdg(`갱신 D-${dd(t.rn)}`, 'neg') : ''}${t.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="lcd-h" tabindex="-1" class="t2-h">${esc(t.n)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>좌석</dt><dd>${t.u.length}/${t.seats} 사용 · 빈 좌석 ${f}개</dd><dt>월 비용</dt><dd class="t12-nw">${won(lcCost(t))} (좌석당 ${won(t.per)})</dd><dt>다음 갱신</dt><dd>${dkDay(t.rn)}</dd><dt>관리자</dt><dd>${esc(t10Who(t.own))}</dd></dl>
+    <span class="bar t16-bar" aria-hidden="true" style="margin-top:10px"><i style="width:${Math.round(t.u.length * 100 / Math.max(1, t.seats))}%"></i></span>
+    ${Id.length ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">30일 넘게 안 쓴 좌석이 ${Id.length}개 있어요. 회수하면 다른 사람에게 줄 수 있어요.</p>` : ''}</section>`;
+  const us = `<section class="card" aria-labelledby="lcu-h">${cardH(`<span id="lcu-h" tabindex="-1">쓰는 사람 ${t.u.length}명</span>`, isLead() && f ? `<button type="button" class="btn sm" data-a="dlg" data-v="t17lcas:${t.id}">${ic('plus', 's')} 좌석 배정</button>` : '', 'h3')}${fmsg('lcu')}
+    ${t.u.length ? `<div class="list">${t.u.map(u => { const idle = dd(u.last) <= -30; return `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(t10Who(u.p))}</b><small>${lcUse(u)}</small></span><span class="meta t17-um">${idle ? bdg('30일 넘게 안 씀', 'warn') : ''}${isLead() ? `<button type="button" class="btn sm" data-a="t17lcrm" data-v="${t.id}:${u.p}" aria-label="${esc(P(u.p).n)} 좌석 회수">회수</button>` : ''}</span></div>`; }).join('')}</div>` : `<p class="mut small" style="margin:0">아직 배정한 좌석이 없어요.</p>`}</section>`;
+  let act = '';
+  if (isLead()) act = `<section class="card" aria-labelledby="lcx-h"><h3 id="lcx-h" class="t9-h3" tabindex="-1">좌석 관리</h3><p class="mut small" style="margin:0 0 8px">좌석 수를 바꾸면 다음 청구부터 월 비용이 달라져요. 쓰는 사람보다 적게 줄일 수는 없어요.</p>${t9Off()}
+    <div class="btns"><button type="button" class="btn pri" data-a="dlg" data-v="t17lcseat:${t.id}">${ic('edit', 's')} 좌석 수 바꾸기</button></div></section>`;
+  else act = `<section class="card" aria-labelledby="lcx-h"><h3 id="lcx-h" class="t9-h3" tabindex="-1">내 좌석</h3>${mine ? `<p class="small" style="margin:0 0 8px">${bdg('내 좌석', 'pos')} 이 도구를 쓰고 있어요. 더 쓰지 않으면 반납해 팀 비용을 아껴 주세요.</p>${t9Off()}<div class="btns"><button type="button" class="btn" data-a="t17lcret" data-v="${t.id}">좌석 반납</button></div>`
+    : w ? `<p class="small" style="margin:0">${bdg('기다리는 중', 'c')} ${esc(w.at)}에 좌석을 요청했어요${w.pend ? ' · 보낼 예정' : ''}.</p><div class="btns" style="margin-top:8px"><button type="button" class="btn gh" data-a="t17lcqx" data-v="${w.id}">요청 취소</button></div>`
+    : `<p class="mut small" style="margin:0 0 8px">이 도구가 필요하면 까닭을 적어 팀장님께 좌석을 요청해요.${f ? '' : ' 지금은 빈 좌석이 없어 회수나 추가가 필요할 수 있어요.'}</p>${t9Off()}<div class="btns"><button type="button" class="btn pri" data-a="dlg" data-v="t17lcreq:${t.id}">좌석 요청</button></div>`}</section>`;
+  const lg = `<section class="card" aria-labelledby="lch-h">${cardH(`<span id="lch-h">기록 ${t.h.length}개</span>`, '', 'h3')}${t16LogL(t.h)}</section>`;
+  return `<div class="twocol"><div>${head}${us}</div><div>${act}${lg}</div></div>`;
+}
+
+/* ---------- 10종17차: 실시간 데모 · 대기열 · 히어로 · 비서 ---------- */
+RTEV.push(['ob', '떠날 때 정리 진행', 'obd'], ['gl', '용어 질문', 'gls'], ['lc', '좌석 요청', 'lic']);
+const T17RT = {
+  ob: () => {
+    if (isLead()) { const L = obOpen().flatMap(o => o.it.filter(x => !x.dn && (x.by === 'it' || x.by === 'hr' || x.by === 'self')).map(x => ({ o, x })))[0];
+      if (!L) { toast('새 정리 소식이 없어요'); return null; }
+      const { o, x } = L, by = x.by === 'self' ? obShort(o) : OBBY[x.by]; x.dn = true; x.at = t3Now(); t17Log(o, `‘${x.x}’ 끝 · ${by}`, ''); t17Save('ob');
+      return { id: nid('o'), k: 'crew', x: `${by}${__jo(by, '이(가)')} ${obShort(o)} 정리 ‘${x.x}’${__jo(x.x, '을(를)')} 마쳤어요 · 남은 항목 ${obLeft(o).length}개`, t: nowHM(), go: ['offbd', o.id] }; }
+    const L = obOpen().flatMap(o => o.it.filter(x => x.g === '업무 넘기기' && !x.to && !x.dn).map(x => ({ o, x })))[0];
+    if (!L) { toast('새 정리 소식이 없어요'); return null; }
+    L.x.to = 'me'; t17Log(L.o, `‘${L.x.x}’ 받을 사람 ${P('me').n}`, t10Lead()); t17Save('ob');
+    return { id: nid('o'), k: 'crew', x: `${P(t10Lead()).n} 팀장이 ‘${L.x.x}’${__jo(L.x.x, '을(를)')} 넘겨받을 사람으로 나를 정했어요`, t: nowHM(), go: ['offbd', L.o.id] }; },
+  gl: () => {
+    const mq = glWait().find(q => q.by === 'me' && !q.pend);
+    if (!isLead() && mq) { const w = { id: n17('gl', 'gw'), t: mq.t, full: '', g: '개발', m: mq.t === '카나리 배포' ? '새 버전을 일부 사용자에게만 먼저 내보내 문제가 없는지 보고 넓혀 가는 배포 방식.' : `${mq.t}의 뜻을 ${P(t10Lead()).n} 팀장이 적었어요. 자세한 건 물어봐 주세요.`, ex: '', own: t10Lead(), by: t10Lead(), at: mdS(TODAY), n: 0, h: [] };
+      T17.gl.w.push(w); mq.st = 'ok'; mq.ans = t10Lead(); mq.w = w.id; t17Save('gl');
+      return { id: nid('o'), k: 'crew', x: `물어본 말 ‘${mq.t}’에 ${P(t10Lead()).n} 팀장이 답했어요`, t: nowHM(), go: ['glossd', w.id] }; }
+    const C = [['블루그린 배포', '배포 회의'], ['SLA', '고객사 메일'], ['리드 타임', '주간 보고']];
+    const c = C.find(([x]) => !glFind(x) && !T17.gl.q.some(q => glNorm(q.t) === glNorm(x)));
+    if (!c) { toast('새 용어 질문이 없어요'); return null; }
+    const [t, ctx] = c, by = isLead() ? 'mj' : 'hn';
+    T17.gl.q.unshift({ id: n17('gl', 'gq'), t, ctx, by, at: t3Now(), st: 'wait' }); t17Save('gl');
+    return { id: nid('o'), k: 'crew', x: `${P(by).n}${__jo(P(by).n, '이(가)')} ‘${t}’ 뜻을 물어봤어요 · 아는 사람이 답해 주세요`, t: nowHM(), go: ['gloss', null] }; },
+  lc: () => {
+    if (isLead()) { const t = T17.lc.t.find(z => !lcHas(z, 'hn') && !T17.lc.rq.some(r => r.tl === z.id && r.p === 'hn' && r.st === 'wait'));
+      if (!t) { toast('새 좌석 요청이 없어요'); return null; }
+      const r = { id: n17('lc', 'lq'), tl: t.id, p: 'hn', why: '기획 문서에 넣을 화면을 직접 다뤄 보고 싶어요.', st: 'wait', at: t3Now() }; T17.lc.rq.push(r); t17Save('lc');
+      return { id: nid('o'), k: 'crew', x: `${P('hn').n}${__jo(P('hn').n, '이(가)')} ‘${t.n}’ 좌석을 요청했어요`, t: nowHM(), go: ['lic', null] }; }
+    const r = lcWait().find(z => z.p === 'me' && !z.pend); if (!r) { toast('새 좌석 소식이 없어요'); return null; }
+    const t = lcById(r.tl); if (t && lcFree(t)) { r.st = 'ok'; t.u.push({ p: 'me', last: TODAY }); t17Log(t, `${P('me').n} 좌석 배정 · 요청 승인`, t10Lead()); } else r.st = 'no';
+    t17Save('lc');
+    return { id: nid('o'), k: 'crew', x: `${P(t10Lead()).n} 팀장이 ‘${t ? t.n : ''}’ 좌석 요청을 ${r.st === 'ok' ? '승인했어요' : '거절했어요 · 빈 좌석이 없어요'}`, t: nowHM(), go: t ? ['licd', t.id] : ['lic', null] }; }
+};
+function t17Flush(it) {
+  const [a, b] = String(it.ref).split(':');
+  if (it.kind === 't17ob') { const o = obById(a), x = obIt(o, b); if (x) delete x.pend; else if (o) delete o.pend; }
+  else if (it.kind === 't17gl') { const w = glById(a) || T17.gl.q.find(q => q.id === a); if (w) delete w.pend; }
+  else if (it.kind === 't17lc') { const r = T17.lc.rq.find(x => x.id === a) || lcById(a); if (r) delete r.pend; }
+  else return;
+  t17SaveAll();
+}
+function t17Hero() {
+  const L = [];
+  if (isLead()) { const o = obOpen().find(z => dd(z.last) <= 14 && obLeft(z).length); if (o) L.push({ k: 'ob:' + o.id, i: 'obd', tag: '떠날 때 정리', t: `${obShort(o)} 마지막 근무 ${obDday(o)}`, s: `${OBTY[o.ty]} · 남은 항목 ${obLeft(o).length}개${o.it.some(x => x.g === '업무 넘기기' && !x.to) ? ' · 받을 사람 미정 있음' : ''}`, b: '정리 보기', a: 'go', v: 'offbd:' + o.id }); }
+  else { const M = obMine(); if (M.length) L.push({ k: 'ob:mine', i: 'obd', tag: '떠날 때 정리', t: `넘겨받을 일 ${M.length}개`, s: `${obName(M[0].o)} · ${M[0].x.x}`, b: '확인하기', a: 'go', v: 'offb' }); }
+  const Q = glToAns(); if (Q.length) L.push({ k: 'gl:q', i: 'gls', tag: '팀 용어집', t: `모르는 말 질문 ${Q.length}개`, s: Q.slice(0, 3).map(q => `‘${q.t}’`).join(', '), b: '뜻 적기', a: 'go', v: 'gloss' });
+  if (isLead()) { const W = lcWait(), Sn = T17.lc.t.find(t => lcSoon(t) && lcFree(t) + lcIdle(t).length);
+    if (W.length) L.push({ k: 'lc:rq', i: 'lic', tag: '팀 도구', t: `좌석 요청 ${W.length}건`, s: W.map(r => { const t = lcById(r.tl); return `${P(r.p).n} · ${t ? t.n : ''}`; }).join(', '), b: '요청 보기', a: 'go', v: 'lic' });
+    else if (Sn) L.push({ k: 'lc:rn:' + Sn.id, i: 'lic', tag: '팀 도구', t: `${Sn.n} 갱신 D-${dd(Sn.rn)}`, s: `안 쓰는 좌석 ${lcFree(Sn) + lcIdle(Sn).length}개 · 월 ${won(lcCost(Sn))}`, b: '좌석 정리', a: 'go', v: 'licd:' + Sn.id }); }
+  return L;
+}
+AIQ.push('떠나는 팀원 정리 어디까지 됐어?', '핫픽스가 무슨 뜻이야?', '안 쓰는 라이선스 좌석 있어?');
+function t17Ai(s) {
+  if (/오프보딩|퇴사|팀이동|떠나는|떠날때|마지막근무|넘겨받을/.test(s)) { const O = obOpen(), M = obMine();
+    return { x: O.length ? `진행 중 정리 ${O.length}명:\n${O.map(o => `· ${obName(o)} — ${OBTY[o.ty]} · 마지막 근무 ${mdS(o.last)}(${obDday(o)}) · 남은 항목 ${obLeft(o).length}개${o.it.some(x => x.g === '업무 넘기기' && !x.to) ? ' · 받을 사람 미정 있음' : ''}`).join('\n')}${M.length ? `\n내가 넘겨받을 일 ${M.length}개` : ''}` : '진행 중인 정리가 없어요.',
+      go: [['팀원 떠날 때 정리', 'go', 'offb']].concat(O[0] ? [[`${obShort(O[0])} 정리`, 'go', 'offbd:' + O[0].id]] : []) }; }
+  if (/무슨뜻|뜻이뭐|뜻알려|뜻좀|용어집|약어|무슨말/.test(s)) { const H = T17.gl.w.filter(w => s.toLowerCase().includes(glNorm(w.t)) || (w.full && s.includes(glNorm(w.full))));
+    const w = H.sort((a, b) => b.t.length - a.t.length)[0];
+    if (w) return { x: `‘${w.t}’${w.full ? `(${w.full})` : ''} — ${w.m}${w.ex ? `\n예: “${w.ex}”` : ''}\n더 궁금하면 ${P(w.own).n}에게 물어보세요.`, go: [[w.t, 'go', 'glossd:' + w.id], ['팀 용어집', 'go', 'gloss']] };
+    return { x: `용어집에서 찾지 못했어요. 모은 말 ${T17.gl.w.length}개 · 답 기다리는 질문 ${glWait().length}개\n모르는 말은 용어집에서 물어보면 아는 사람이 답해요.`, go: [['팀 용어집', 'go', 'gloss']] }; }
+  if (/라이선스|구독도구|팀도구|도구비용|유료도구/.test(s)) { const T = T17.lc.t, Wst = T.filter(t => lcFree(t) || lcIdle(t).length);
+    return { x: `팀 도구 ${T.length}개 · 월 ${won(lcTotal())} · 안 쓰는 좌석 ${lcWaste()}개${Wst.length ? `:\n${Wst.map(t => `· ${t.n} — 빈 좌석 ${lcFree(t)}${lcIdle(t).length ? ` · 30일 넘게 안 씀 ${lcIdle(t).map(u => P(u.p).n).join(', ')}` : ''}`).join('\n')}` : ''}${isLead() && lcWait().length ? `\n좌석 요청 ${lcWait().length}건` : ''}`,
+      go: [['팀 도구·라이선스', 'go', 'lic']].concat(Wst[0] ? [[Wst[0].n, 'go', 'licd:' + Wst[0].id]] : []) }; }
+  return null;
+}
+
+/* ---------- 10종17차: 화면 · 위젯 · 메뉴 · 최근 사용 ---------- */
+Object.assign(VIEWS, {
+  offb: { t: '떠날 때 정리', root: 'offb', r: vOffb }, offbd: { t: '떠날 때 정리', root: 'offb', r: vOffbd, sub: true },
+  gloss: { t: '팀 용어집', root: 'gloss', r: vGloss }, glossd: { t: '용어', root: 'gloss', r: vGlossd, sub: true },
+  lic: { t: '팀 도구', root: 'lic', r: vLic }, licd: { t: '도구', root: 'lic', r: vLicd, sub: true }
+});
+Object.assign(WIDGETS, { offb: '떠날 때 정리', gloss: '팀 용어집', lic: '팀 도구' });
+MENU[1][1].push(['offb', '떠날 때 정리', 'obd'], ['gloss', '팀 용어집', 'gls']);
+MENU[3][1].push(['lic', '팀 도구·라이선스', 'lic']);
+Object.assign(REC, {
+  offbd: p => { const o = obById(p); return o && ['떠날 때 정리', `${obName(o)} · ${OBTY[o.ty]}`, 'obd']; },
+  glossd: p => { const w = glById(p); return w && ['팀 용어', w.t, 'gls']; },
+  licd: p => { const t = lcById(p); return t && ['팀 도구', t.n, 'lic']; }
+});
+Object.assign(W, {
+  offb: () => { const O = obOpen(), M = obMine();
+    return `${cardH(`<span id="w-offb">떠날 때 정리</span>`, more('offb', '', '떠날 때 정리 열기'))}${M.length ? `<p class="small" style="margin:0 0 6px">${bdg(`넘겨받을 일 ${M.length}개`, 'warn')}</p>` : ''}${O.length ? `<div class="list">${O.slice(0, 2).map(obRow).join('')}</div>` : `<p class="mut small" style="margin:0">진행 중인 정리가 없어요.</p>`}`; },
+  gloss: () => { const Q = glWait().length;
+    return `${cardH(`<span id="w-gloss">팀 용어집</span>`, more('gloss', '', '팀 용어집 열기'))}<div class="now"><div><div class="kpi">${T17.gl.w.length}<small class="t8-u">개</small></div><div class="mut small">모은 말${Q ? ` · 답 기다리는 질문 ${Q}개` : ''}</div></div>
+      <button type="button" class="btn" data-a="go" data-v="gloss">뜻 찾기</button></div>`; },
+  lic: () => { const T = T17.lc.t.filter(t => lcSoon(t) || lcFree(t) || lcIdle(t).length).slice(0, 2);
+    return `${cardH(`<span id="w-lic">팀 도구</span>`, more('lic', '', '팀 도구·라이선스 열기'))}<p class="small" style="margin:0 0 6px">월 <span class="t12-nw">${won(lcTotal())}</span> · 안 쓰는 좌석 ${lcWaste()}개</p>${T.length ? `<div class="list">${T.map(lcRow).join('')}</div>` : ''}`; }
+});
+LIVE.t17glq = t => { S.t17.glq = t.value; const r = $('#glres'); if (r) r.innerHTML = glRes(); };   // 10종17차: 용어 찾기 — 결과만 다시 그려 입력 포커스 유지
+
+/* ---------- 10종17차: 상태 읽기 ---------- */
+const T17DEF = { ob: obSeed, gl: glSeed, lc: lcSeed };
+const T17OK = { ob: o => Array.isArray(o.o), gl: o => Array.isArray(o.w) && Array.isArray(o.q), lc: o => Array.isArray(o.t) && Array.isArray(o.rq) };
+function t17Init(fresh) {
+  Object.keys(T17K0).forEach(k => { T17K[k] = pkey(T17K0[k]); });
+  Object.keys(T17K).forEach(k => { let o = null; if (!fresh) { try { o = JSON.parse(localStorage.getItem(T17K[k]) || 'null'); } catch (e) { o = null; } }
+    T17[k] = o && typeof o === 'object' && T17OK[k](o) ? o : swapIds(T17DEF[k]()); });
+  S.t17 = {};
+  Object.keys(WIDGETS).forEach(k => { if (!S.pf.home.order.includes(k)) S.pf.home.order.push(k); });
+  if (!S.d.t17) { S.d.t17 = 1;   // 저장은 다음 동작 때
+    const N = [], o = obOpen()[0], Q = glToAns().length, W2 = lcWait().length;
+    if (o && isLead()) N.push({ id: 't17o1', k: 'crew', x: `${obShort(o)} ${OBTY[o.ty]} 정리 · 마지막 근무 ${obDday(o)} · 받을 사람을 정하지 않은 일이 있어요`, t: '08:40', go: ['offbd', o.id] });
+    else if (obMine().length) N.push({ id: 't17o1', k: 'crew', x: `넘겨받을 일 ${obMine().length}개가 있어요 · 확인해 주세요`, t: '08:40', go: ['offb', null] });
+    if (Q) N.push({ id: 't17o2', k: 'crew', x: `팀 용어집 · 모르는 말 질문 ${Q}개가 답을 기다려요`, t: '어제', go: ['gloss', null], r: true });
+    if (isLead() && W2) N.push({ id: 't17o3', k: 'crew', x: `팀 도구 · 좌석 요청 ${W2}건이 기다려요`, t: '08:15', go: ['lic', null] });
+    S.d.noti.push(...N); }
+}
+
+/* ---------- 10종17차: 대화상자 ---------- */
+const glForm = (f, w, q) => `<form data-f="${f}"${w || q ? ` data-v="${(w || q).id}"` : ''} novalidate><p class="mut small" style="margin:-4px 0 12px">${w ? '뜻을 더 쉽게 고치거나 예문을 바꿔요. 고친 기록이 남아요.' : '팀에서 자주 쓰는 말을 처음 듣는 사람도 알 수 있게 적어요.'}</p>
+      <div class="grid2"><div class="fld"><label for="gln-t">낱말</label><input class="in" id="gln-t" name="t" maxlength="20" placeholder="예: 핫픽스" value="${esc(fv('t', w ? w.t : (q && q.t) || ''))}" ${ferr('glt')}>${fmsg('glt')}</div>
+      <div class="fld"><label for="gln-f">풀이말 (약어면)</label><input class="in" id="gln-f" name="full" maxlength="24" placeholder="예: 결제 대행사" value="${esc(fv('full', w ? w.full : ''))}"></div></div>
+      <div class="fld"><label for="gln-m">뜻</label><textarea class="in" id="gln-m" name="m" maxlength="140" placeholder="예: 이미 배포한 버전의 급한 오류를 바로 고쳐 내보내는 것" ${ferr('glm')}>${esc(fv('m', w ? w.m : ''))}</textarea>${fmsg('glm')}</div>
+      <div class="fld"><label for="gln-e">이렇게 써요 (예문)</label><input class="in" id="gln-e" name="ex" maxlength="60" placeholder="예: 오늘 저녁 핫픽스로 나가요." value="${esc(fv('ex', w ? w.ex : ''))}"></div>
+      <div class="grid2"><div class="fld"><label for="gln-g">묶음</label><select class="in" id="gln-g" name="g">${GLG.map(g => opt(g, g, fv('g', w ? w.g : GLG[0]))).join('')}</select></div>
+      <div class="fld"><label for="gln-o">물어볼 사람</label><select class="in" id="gln-o" name="own">${TEAM.map(p => opt(p, esc(t10Who(p)), fv('own', w ? w.own : 'me'))).join('')}</select></div></div>${t9Off()}${foot(w ? '고치기' : '더하기')}</form>`;
+Object.assign(DLG, {
+  t17obnew: () => {
+    if (!isLead()) return { t: '떠날 때 정리 시작', b: t17No('시작할 수 없어요', '떠날 때 정리는 팀장님이 시작해요.', 'obd') };
+    const C = TEAM.filter(p => p !== 'me' && !obOpen().some(o => o.who === p)), D = t10Days(20), ty = fv('ty', 'quit');
+    if (!C.length) return { t: '떠날 때 정리 시작', b: t17No('시작할 팀원이 없어요', '모든 팀원이 이미 정리 중이에요.', 'obd') };
+    return { t: '떠날 때 정리 시작', b: `<form data-f="t17obnew" novalidate><p class="mut small" style="margin:-4px 0 12px">맡은 업무 영역은 업무 분장에서, 쓰던 도구 좌석은 팀 도구에서 가져와 체크리스트를 만들어요.</p>
+      <div class="fld"><label for="obn-w">떠나는 팀원</label><select class="in" id="obn-w" name="who">${C.map(p => opt(p, esc(pn(p)), fv('who', C[0]))).join('')}</select></div>
+      <fieldset class="fld" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="font-weight:600;font-size:13.5px;margin-bottom:6px">종류</legend><div class="t5-ops t8-rec">${Object.keys(OBTY).map(k => `<label class="chk t2-rad"><input type="radio" name="ty" value="${k}" ${ty === k ? 'checked' : ''}><span>${OBTY[k]}</span></label>`).join('')}</div></fieldset>
+      <div class="grid2"><div class="fld"><label for="obn-l">마지막 근무일</label><select class="in" id="obn-l" name="last">${D.map(d => opt(d, dkDay(d), fv('last', D[9]))).join('')}</select></div>
+      <div class="fld"><label for="obn-t">옮길 팀 (팀 이동일 때)</label><input class="in" id="obn-t" name="to" maxlength="20" placeholder="예: 제품개발2팀" value="${esc(fv('to', ''))}" ${ferr('obt')}>${fmsg('obt')}</div></div>${t9Off()}${foot('시작하기')}</form>` }; },
+  t17obto: o => { const [oid, iid] = sp(o.a), ob = obById(oid), x = obIt(ob, iid);
+    if (!x || !isLead() || x.dn || x.g !== '업무 넘기기' || ob.st === 'done') return { t: '받을 사람 정하기', b: t17No('정할 수 없어요', '이미 끝났거나 팀장님만 정할 수 있는 항목이에요.', 'obd') };
+    const C = TEAM.filter(p => p !== ob.who), a = x.area && rrById(x.area);
+    return { t: '받을 사람 정하기', b: `<form data-f="t17obto" data-v="${ob.id}:${x.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(obName(ob))} · ${esc(x.x)}</p>
+      <div class="fld"><label for="obt-p">넘겨받을 사람</label><select class="in" id="obt-p" name="to" ${ferr('obr')}>${opt('', '골라 주세요', fv('to', x.to))}${C.map(p => opt(p, esc(t10Who(p)) + (a && a.sub === p ? ' · 지금 부 담당' : ''), fv('to', x.to))).join('')}</select>${fmsg('obr')}</div>
+      ${a ? `<label class="chk t3-chk" style="margin-bottom:12px"><input type="checkbox" name="rr" ${fv('rr', S.dlg && S.dlg.vals ? '' : 'on') ? 'checked' : ''}>업무 분장에도 반영 (‘${esc(a.n)}’ ${x.role === 'main' ? '주' : '부'} 담당 바꾸기)</label>` : ''}${t9Off()}${foot('정하기')}</form>` }; },
+  t17glnew: () => ({ t: '용어집에 말 더하기', b: glForm('t17glnew') }),
+  t17gled: o => { const w = glById(o.a); if (!w) return { t: '뜻 고치기', b: t17No('고칠 수 없어요', '지웠거나 없는 말이에요.', 'gls') }; return { t: '뜻 고치기', b: glForm('t17gled', w) }; },
+  t17glask: () => ({ t: '모르는 말 물어보기', b: `<form data-f="t17glask" novalidate><p class="mut small" style="margin:-4px 0 12px">팀 누구나 볼 수 있게 올라가요. 아는 사람이 뜻을 적으면 용어집에 쌓이고 알려 드려요.</p>
+      <div class="fld"><label for="gla-t">모르는 말</label><input class="in" id="gla-t" name="t" maxlength="20" placeholder="예: 카나리 배포" value="${esc(fv('t', (S.t17.glq || '').trim()))}" ${ferr('gla')}>${fmsg('gla')}</div>
+      <div class="fld"><label for="gla-c">어디서 봤나요 (선택)</label><input class="in" id="gla-c" name="ctx" maxlength="30" placeholder="예: 배포 채널 대화" value="${esc(fv('ctx', ''))}"></div>${t9Off()}${foot('물어보기')}</form>` }),
+  t17glans: o => { const q = T17.gl.q.find(x => x.id === o.a);
+    if (!q || q.st !== 'wait' || q.by === 'me') return { t: '뜻 적기', b: t17No('답할 수 없어요', '이미 답했거나 내가 물어본 말이에요.', 'gls') };
+    return { t: `‘${q.t}’ 뜻 적기`, b: glForm('t17glans', null, q) }; },
+  t17lcreq: o => { const t = lcById(o.a);
+    if (!t || isLead() || lcHas(t, 'me')) return { t: '좌석 요청', b: t17No('요청할 수 없어요', '이미 좌석이 있거나 팀장님은 바로 배정해요.', 'lic') };
+    return { t: '좌석 요청', b: `<form data-f="t17lcreq" data-v="${t.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(t.n)} · 좌석당 월 ${won(t.per)} · 빈 좌석 ${lcFree(t)}개 — 팀장 ${esc(P(t10Lead()).n)}에게 요청해요.</p>
+      <div class="fld"><label for="lcr-x">어디에 쓰나요</label><textarea class="in" id="lcr-x" name="why" maxlength="120" placeholder="예: 새 결제 화면을 여러 기기에서 확인하고 싶어요" ${ferr('lcr')}>${esc(fv('why', ''))}</textarea>${fmsg('lcr')}</div>${t9Off()}${foot('요청 보내기')}</form>` }; },
+  t17lcas: o => { const t = lcById(o.a), C = t ? TEAM.filter(p => !lcHas(t, p)) : [];
+    if (!t || !isLead() || !lcFree(t) || !C.length) return { t: '좌석 배정', b: t17No('배정할 수 없어요', t && !lcFree(t) ? '빈 좌석이 없어요. 좌석 수를 늘리거나 회수해 주세요.' : '배정할 팀원이 없어요.', 'lic') };
+    return { t: '좌석 배정', b: `<form data-f="t17lcas" data-v="${t.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(t.n)} · 빈 좌석 ${lcFree(t)}개</p>
+      <div class="fld"><label for="lca-p">받을 팀원</label><select class="in" id="lca-p" name="p">${C.map(p => opt(p, esc(t10Who(p)), fv('p', C[0]))).join('')}</select></div>${t9Off()}${foot('배정하기')}</form>` }; },
+  t17lcseat: o => { const t = lcById(o.a);
+    if (!t || !isLead()) return { t: '좌석 수 바꾸기', b: t17No('바꿀 수 없어요', '좌석 수는 팀장님이 바꿔요.', 'lic') };
+    const N = []; for (let n = Math.max(1, t.u.length); n <= Math.max(t.seats, t.u.length) + 5; n++) N.push(n);
+    return { t: '좌석 수 바꾸기', b: `<form data-f="t17lcseat" data-v="${t.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(t.n)} · 지금 ${t.seats}좌석 · 쓰는 사람 ${t.u.length}명 · 좌석당 월 ${won(t.per)}</p>
+      <div class="fld"><label for="lcs-n">좌석 수</label><select class="in" id="lcs-n" name="n" ${ferr('lcn')}>${N.map(n => opt(n, `${n}좌석 · 월 ${won(n * t.per)}`, fv('n', t.seats))).join('')}</select>${fmsg('lcn')}</div>
+      <div class="fld"><label for="lcs-x">까닭</label><input class="in" id="lcs-x" name="x" maxlength="40" placeholder="예: 안 쓰는 좌석 정리" value="${esc(fv('x', ''))}" ${ferr('lcx')}>${fmsg('lcx')}</div>${t9Off()}${foot('바꾸기')}</form>` }; }
+});
+
+/* ---------- 10종17차: 동작 ---------- */
+Object.assign(ACT, {
+  t17obck: v => { const [oid, iid] = sp(v), o = obById(oid), x = obIt(o, iid); if (!x || !obCan(o, x)) return;
+    const det = S.nav.v === 'offbd';
+    if (x.g === '업무 넘기기' && !x.to) { S.err = { ob: `‘${x.x}’ — 받을 사람을 먼저 정해 주세요.` }; S.t17.obg = x.g; S.focusNext = det ? `[data-a="t17obck"][data-v="${v}"]` : '#obm-h'; render(); return; }
+    const so = t17Snap('ob'), sl = t17Snap('lc'); x.dn = !x.dn; if (x.dn) x.at = t3Now(); else delete x.at;
+    if (x.lc) obSeat(x, o, x.dn);
+    t17Log(o, `‘${x.x}’ ${x.dn ? (x.g === '업무 넘기기' && !isLead() ? '넘겨받음' : '끝') : '다시 열기'}`); if (t17Q('t17ob', `떠날 때 정리 · ${x.x}`, o.id + ':' + x.id)) x.pend = true; t17Save('ob'); S.err = {}; S.focusNext = det ? `[data-a="t17obck"][data-v="${v}"]` : '#obm-h'; render();
+    toast(`${x.pend ? '보낼 예정 · ' : ''}${x.dn ? (x.lc ? '좌석을 회수했어요' : x.g === '업무 넘기기' && !isLead() ? '넘겨받았어요' : '끝냈어요') : '다시 열었어요'}${x.dn && !obLeft(o).length ? ' · 모든 항목 끝' : ''}`, () => { t17Back('ob', so); t17Back('lc', sl); t10Undo('t17ob', o.id + ':' + x.id); render(); }); },
+  t17obbye: id => { const o = obById(id), x = o && o.it.find(z => z.bye); if (!o || !isLead() || !x || x.dn) return;
+    const msg = `[인사] ${obShort(o)} 님이 ${dkDay(o.last)}까지 우리 팀과 함께해요. ${o.ty === 'move' ? `${o.to}${__jo(o.to, '(으)로')} 옮겨 가도 자주 만나요.` : '새 출발을 응원해요.'} 그동안 정말 고마웠어요!`;
+    confirmDlg('작별 인사를 보낼까요?', `팀 채널에 ‘${esc(obShort(o))}’ 작별 인사를 올려요.`, '보내기', () => {
+      const so = t17Snap('ob'), m = t10Send('c1', msg); x.dn = true; x.at = t3Now(); t17Log(o, '팀 채널에 작별 인사를 보냈어요'); if (m.pend) x.pend = true; t17Save('ob'); S.focusNext = '#obe-h';
+      toast(m.pend ? '보낼 예정 · 다시 연결되면 보낼게요' : '팀 채널에 작별 인사를 보냈어요', () => { t10Unsend('c1', m); t17Back('ob', so); render(); }); }, false); },
+  t17obend: id => { const o = obById(id); if (!o || !isLead() || o.st === 'done') return; const L = obLeft(o);
+    if (L.length) { S.err = { obe: `아직 끝나지 않은 항목이 ${L.length}개 있어요 (${L.slice(0, 2).map(x => x.x).join(', ')}${L.length > 2 ? ' 등' : ''}).` }; S.focusNext = '#obe-h'; render(); return; }
+    confirmDlg('정리를 마칠까요?', `${esc(obName(o))}의 정리를 끝난 정리로 옮겨요. 기록은 남아요.`, '정리 마치기', () => {
+      const so = t17Snap('ob'); o.st = 'done'; o.end = mdS(TODAY); t17Log(o, '정리를 마쳤어요'); t17Save('ob'); S.err = {}; S.focusNext = '#obc-h'; toast('정리를 마쳤어요', () => { t17Back('ob', so); render(); }); }, false); },
+  t17obdel: id => { const o = obById(id); if (!o || !isLead()) return;
+    confirmDlg('정리를 지울까요?', `${esc(obName(o))}의 체크리스트와 기록을 지워요. 이미 바꾼 업무 분장·좌석은 그대로 있어요.`, '지우기', () => {
+      const so = t17Snap('ob'); T17.ob.o = T17.ob.o.filter(x => x !== o); t17Save('ob'); S.nav.hist = []; S.nav.v = 'offb'; S.nav.p = null; S.focusNext = '#ob-h'; toast('정리를 지웠어요', () => { t17Back('ob', so); render(); }); }); },
+  t17glf: v => { S.t17.glf = S.t17.glf === v && v ? '' : (v || ''); S.focusNext = `[data-a="t17glf"][data-v="${v || ''}"]`; render(); },
+  t17glshare: id => { const w = glById(id); if (!w) return; const m = t10Send('c1', `[용어] ${w.t}${w.full ? ` (${w.full})` : ''} — ${w.m}${w.ex ? `\n예: ${w.ex}` : ''}`); S.focusNext = `[data-a="t17glshare"][data-v="${id}"]`; render();
+    toast(m.pend ? '보낼 예정 · 다시 연결되면 보낼게요' : '팀 채널에 뜻을 보냈어요', () => { t10Unsend('c1', m); render(); }); },
+  t17gldel: id => { const w = glById(id); if (!w || !glCan(w)) return;
+    confirmDlg('이 말을 지울까요?', `‘${esc(w.t)}’${__jo(w.t, '과(와)')} 고친 기록을 용어집에서 지워요.`, '지우기', () => {
+      const so = t17Snap('gl'); T17.gl.w = T17.gl.w.filter(x => x !== w); t17Save('gl'); S.nav.hist = []; S.nav.v = 'gloss'; S.nav.p = null; S.focusNext = '#gl-h'; toast('용어집에서 지웠어요', () => { t17Back('gl', so); render(); }); }); },
+  t17glqx: id => { const q = T17.gl.q.find(x => x.id === id); if (!q || q.by !== 'me' || q.st !== 'wait') return;
+    const so = t17Snap('gl'); T17.gl.q = T17.gl.q.filter(x => x !== q); t10Undo('t17gl', q.id); t17Save('gl'); S.focusNext = '#glw-h'; render(); toast('질문을 취소했어요', () => { t17Back('gl', so); render(); }); },
+  t17lcok: id => { const r = T17.lc.rq.find(x => x.id === id), t = r && lcById(r.tl); if (!r || r.st !== 'wait' || !isLead()) return;
+    if (!t) { r.st = 'no'; t17Save('lc'); render(); return; }
+    if (lcHas(t, r.p)) { r.st = 'ok'; t17Save('lc'); S.focusNext = '#lcw-h'; render(); toast('이미 좌석이 있어요 · 요청을 닫았어요'); return; }
+    if (!lcFree(t)) { S.err = { lcq: `‘${t.n}’에 빈 좌석이 없어요. 안 쓰는 좌석을 회수하거나 좌석 수를 늘린 뒤 승인해 주세요.` }; S.focusNext = '#lcw-h'; render(); return; }
+    const so = t17Snap('lc'); r.st = 'ok'; t.u.push({ p: r.p, last: TODAY }); t17Log(t, `${P(r.p).n} 좌석 배정 · 요청 승인`); if (t17Q('t17lc', `좌석 요청 승인 · ${t.n}`, r.id)) r.pend = true; t17Save('lc'); S.err = {}; S.focusNext = '#lcw-h'; render();
+    toast(`${r.pend ? '보낼 예정 · ' : ''}${P(r.p).n}에게 ‘${t.n}’ 좌석을 줬어요`, () => { t17Back('lc', so); t10Undo('t17lc', r.id); render(); }); },
+  t17lcno: id => { const r = T17.lc.rq.find(x => x.id === id); if (!r || r.st !== 'wait' || !isLead()) return;
+    confirmDlg('좌석 요청을 거절할까요?', `${esc(pn(r.p))}에게 거절했다고 알려요.`, '거절하기', () => {
+      const so = t17Snap('lc'); r.st = 'no'; if (t17Q('t17lc', '좌석 요청 거절', r.id)) r.pend = true; t17Save('lc'); S.err = {}; S.focusNext = '#lcw-h'; toast('요청을 거절했어요', () => { t17Back('lc', so); t10Undo('t17lc', r.id); render(); }); }); },
+  t17lcrm: v => { const [tid, p] = sp(v), t = lcById(tid); if (!t || !isLead() || !lcHas(t, p)) return; const u = t.u.find(z => z.p === p);
+    confirmDlg('좌석을 회수할까요?', `${esc(t10Who(p))}의 ‘${esc(t.n)}’ 좌석을 비워요. ${lcUse(u)}.`, '회수하기', () => {
+      const so = t17Snap('lc'); t.u = t.u.filter(z => z !== u); t17Log(t, `${P(p).n} 좌석 회수`); if (t17Q('t17lc', `좌석 회수 · ${t.n}`, t.id)) t.pend = true; t17Save('lc'); S.err = {}; S.focusNext = '#lcu-h';
+      toast(`${t.pend ? '보낼 예정 · ' : ''}좌석을 회수했어요 · 빈 좌석 ${lcFree(t)}개`, () => { t17Back('lc', so); t10Undo('t17lc', t.id); render(); }); }); },
+  t17lcret: id => { const t = lcById(id); if (!t || !lcHas(t, 'me')) return;
+    confirmDlg('좌석을 반납할까요?', `‘${esc(t.n)}’${__jo(t.n, '을(를)')} 더 쓰지 않으면 좌석을 비워 팀 비용을 아껴요. 다시 필요하면 요청하면 돼요.`, '반납하기', () => {
+      const so = t17Snap('lc'); t.u = t.u.filter(z => z.p !== 'me'); t17Log(t, `${P('me').n} 좌석 반납`); if (t17Q('t17lc', `좌석 반납 · ${t.n}`, t.id)) t.pend = true; t17Save('lc'); S.focusNext = '#lcx-h';
+      toast(`${t.pend ? '보낼 예정 · ' : ''}좌석을 반납했어요`, () => { t17Back('lc', so); t10Undo('t17lc', t.id); render(); }); }); },
+  t17lcqx: id => { const r = T17.lc.rq.find(x => x.id === id); if (!r || r.p !== 'me' || r.st !== 'wait') return;
+    const so = t17Snap('lc'); T17.lc.rq = T17.lc.rq.filter(x => x !== r); t10Undo('t17lc', r.id); t17Save('lc'); S.focusNext = '#lcx-h'; render(); toast('요청을 취소했어요', () => { t17Back('lc', so); render(); }); }
+});
+
+/* ---------- 10종17차: 입력 폼 ---------- */
+function glVal(f, self) { const E = f.elements, t = E.t.value.trim(), m = E.m.value.trim(), err = {}, dup = glFind(t);
+  if (t.length < 2) err.glt = '낱말을 2자 이상 적어 주세요.'; else if (dup && dup !== self) err.glt = `‘${dup.t}’${__jo(dup.t, '은(는)')} 이미 용어집에 있어요.`;
+  if (m.length < 8) err.glm = '뜻을 8자 이상 적어 주세요.';
+  return { err, v: { t, full: E.full.value.trim(), m, ex: E.ex.value.trim(), g: E.g.value, own: E.own.value } }; }
+Object.assign(FORM, {
+  t17obnew: f => { if (!isLead()) return; const E = f.elements, who = E.who.value, ck = f.querySelector('[name=ty]:checked'), ty = ck ? ck.value : 'quit', to = E.to.value.trim(), last = E.last.value, err = {};
+    if (!who || who === 'me' || obOpen().some(o => o.who === who)) err.obt = '이미 정리 중인 팀원이에요.';
+    if (ty === 'move' && to.length < 2) err.obt = '옮길 팀 이름을 2자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const so = t17Snap('ob'), o = { id: n17('ob', 'ob'), who, ty, to: ty === 'move' ? to : '', last, st: 'on', it: [], h: [] }; let k = 0; const id = () => 'i' + (++k);
+    T16.rr.a.forEach(a => ['main', 'sub'].forEach(role => { if (a[role] === who) o.it.push({ id: id(), g: '업무 넘기기', x: `‘${a.n}’ ${role === 'main' ? '주' : '부'} 담당 넘기기`, by: 'lead', area: a.id, role, to: role === 'main' && a.sub && a.sub !== who ? a.sub : '', dn: false }); }));
+    const nA = o.it.length;
+    T17.lc.t.forEach(t => { if (lcHas(t, who)) o.it.push({ id: id(), g: '계정·권한', x: `‘${t.n}’ 좌석 회수`, by: 'lead', lc: t.id, dn: false }); });
+    const nL = o.it.length - nA;
+    obTpl(ty).forEach(([g, x, by, bye]) => o.it.push(Object.assign({ id: id(), g, x, by, dn: false }, bye ? { bye: 1 } : {})));
+    t17Log(o, `정리 시작 · ${OBTY[ty]}${ty === 'move' ? `(${to})` : ''} · 마지막 근무 ${mdS(last)}`); T17.ob.o.push(o); if (t17Q('t17ob', `떠날 때 정리 시작 · ${P(who).n}`, o.id)) o.pend = true; t17Save('ob'); t10Close(); go('offbd', o.id);
+    toast(`${o.pend ? '보낼 예정 · ' : ''}업무 영역 ${nA}개·도구 좌석 ${nL}개를 가져왔어요`, () => { t17Back('ob', so); t10Undo('t17ob', o.id); back(); }); },
+  t17obto: f => { const [oid, iid] = sp(f.dataset.v), o = obById(oid), x = obIt(o, iid); if (!x || !isLead() || x.dn) return; const E = f.elements, to = E.to.value, rr = E.rr && E.rr.checked;
+    if (!to || to === o.who) return fail(f, { obr: '넘겨받을 사람을 골라 주세요.' });
+    const so = t17Snap('ob'), sr = t16Snap('rr'); x.to = to; let a = null;
+    if (rr && x.area) { a = rrById(x.area); if (a && a[x.role] === o.who) { a[x.role] = to; if (a.sub === a.main) a.sub = ''; t16Log(a, `${x.role === 'main' ? '주' : '부'} 담당 ${P(o.who).n} → ${P(to).n} · 떠날 때 정리`); t16Save('rr'); x.rrd = true; } else a = null; }
+    t17Log(o, `‘${x.x}’ 받을 사람 ${P(to).n}${a ? ' · 업무 분장 반영' : ''}`); if (t17Q('t17ob', `받을 사람 정함 · ${x.x}`, o.id + ':' + x.id)) x.pend = true; t17Save('ob'); t10Close(); S.focusNext = `[data-a="t17obck"][data-v="${o.id}:${x.id}"]`; render();
+    toast(`${x.pend ? '보낼 예정 · ' : ''}${P(to).n}에게 넘겨요${a ? ' · 업무 분장도 바꿨어요' : ''}`, () => { t17Back('ob', so); t16Back('rr', sr); t10Undo('t17ob', o.id + ':' + x.id); render(); }); },
+  t17glnew: f => { const { err, v } = glVal(f); if (Object.keys(err).length) return fail(f, err);
+    const so = t17Snap('gl'), w = Object.assign({ id: n17('gl', 'gw'), by: 'me', at: mdS(TODAY), n: 0, h: [] }, v); T17.gl.w.push(w); if (t17Q('t17gl', `용어 더하기 · ${w.t}`, w.id)) w.pend = true; t17Save('gl'); t10Close(); go('glossd', w.id);
+    toast(`${w.pend ? '보낼 예정 · ' : ''}‘${w.t}’${__jo(w.t, '을(를)')} 용어집에 더했어요`, () => { t17Back('gl', so); t10Undo('t17gl', w.id); back(); }); },
+  t17gled: f => { const w = glById(f.dataset.v); if (!w) return; const { err, v } = glVal(f, w); if (Object.keys(err).length) return fail(f, err);
+    if (['t', 'full', 'm', 'ex', 'g', 'own'].every(k => w[k] === v[k])) return fail(f, { glm: '바뀐 내용이 없어요.' });
+    const so = t17Snap('gl'); Object.assign(w, v); t17Log(w, '뜻 고침'); if (t17Q('t17gl', `용어 고침 · ${w.t}`, w.id)) w.pend = true; t17Save('gl'); t10Close(); S.focusNext = '#gld-h'; render();
+    toast(`${w.pend ? '보낼 예정 · ' : ''}뜻을 고쳤어요`, () => { t17Back('gl', so); t10Undo('t17gl', w.id); render(); }); },
+  t17glask: f => { const E = f.elements, t = E.t.value.trim(), w = glFind(t);
+    if (t.length < 2) return fail(f, { gla: '모르는 말을 2자 이상 적어 주세요.' });
+    if (w) return fail(f, { gla: `‘${w.t}’${__jo(w.t, '은(는)')} 이미 용어집에 있어요. 찾기에서 확인해 보세요.` });
+    if (glWait().some(q => glNorm(q.t) === glNorm(t))) return fail(f, { gla: '같은 말을 이미 물어봤어요. 답을 기다려 주세요.' });
+    const so = t17Snap('gl'), q = { id: n17('gl', 'gq'), t, ctx: E.ctx.value.trim(), by: 'me', at: t3Now(), st: 'wait' }; T17.gl.q.unshift(q); if (t17Q('t17gl', `용어 질문 · ${t}`, q.id)) q.pend = true; t17Save('gl'); t10Close(); if (S.nav.v !== 'gloss') tab('gloss'); S.focusNext = '#glw-h'; render();
+    toast(`${q.pend ? '보낼 예정 · ' : ''}‘${t}’${__jo(t, '을(를)')} 물어봤어요 · 답이 오면 알려 드려요`, () => { t17Back('gl', so); t10Undo('t17gl', q.id); render(); }); },
+  t17glans: f => { const q = T17.gl.q.find(x => x.id === f.dataset.v); if (!q || q.st !== 'wait') { t10Close(); render(); return; } const { err, v } = glVal(f); if (Object.keys(err).length) return fail(f, err);
+    const so = t17Snap('gl'), w = Object.assign({ id: n17('gl', 'gw'), by: 'me', at: mdS(TODAY), n: 0, h: [] }, v); T17.gl.w.push(w); q.st = 'ok'; q.ans = 'me'; q.w = w.id; t17Log(w, `${P(q.by).n}의 질문에 답함`);
+    if (t17Q('t17gl', `용어 답 · ${w.t}`, w.id)) w.pend = true; t17Save('gl'); t10Close(); S.focusNext = '#glw-h'; render();
+    toast(`${w.pend ? '보낼 예정 · ' : ''}${P(q.by).n}에게 답했어요 · 용어집에 더했어요`, () => { t17Back('gl', so); t10Undo('t17gl', w.id); render(); }); },
+  t17lcreq: f => { const t = lcById(f.dataset.v); if (!t || isLead()) return; const why = f.elements.why.value.trim();
+    if (why.length < 6) return fail(f, { lcr: '어디에 쓰는지 6자 이상 적어 주세요.' });
+    if (T17.lc.rq.some(r => r.tl === t.id && r.p === 'me' && r.st === 'wait')) return fail(f, { lcr: '이 도구에 기다리는 요청이 이미 있어요.' });
+    const so = t17Snap('lc'), r = { id: n17('lc', 'lq'), tl: t.id, p: 'me', why, st: 'wait', at: t3Now() }; T17.lc.rq.push(r); if (t17Q('t17lc', `좌석 요청 · ${t.n}`, r.id)) r.pend = true; t17Save('lc'); t10Close(); S.focusNext = '#lcx-h'; render();
+    toast(`${r.pend ? '보낼 예정 · ' : ''}팀장 ${P(t10Lead()).n}에게 좌석을 요청했어요`, () => { t17Back('lc', so); t10Undo('t17lc', r.id); render(); }); },
+  t17lcas: f => { const t = lcById(f.dataset.v); if (!t || !isLead()) return; const p = f.elements.p.value;
+    if (!lcFree(t) || lcHas(t, p)) return fail(f, { lcn: '배정할 수 없어요.' });
+    const so = t17Snap('lc'); t.u.push({ p, last: TODAY }); T17.lc.rq.forEach(r => { if (r.tl === t.id && r.p === p && r.st === 'wait') r.st = 'ok'; }); t17Log(t, `${P(p).n} 좌석 배정`); if (t17Q('t17lc', `좌석 배정 · ${t.n}`, t.id)) t.pend = true; t17Save('lc'); t10Close(); S.focusNext = '#lcu-h'; render();
+    toast(`${t.pend ? '보낼 예정 · ' : ''}${P(p).n}에게 좌석을 줬어요`, () => { t17Back('lc', so); t10Undo('t17lc', t.id); render(); }); },
+  t17lcseat: f => { const t = lcById(f.dataset.v); if (!t || !isLead()) return; const n = Number(f.elements.n.value), x = f.elements.x.value.trim(), err = {};
+    if (!n || n < t.u.length) err.lcn = `쓰는 사람 ${t.u.length}명보다 적게 줄일 수 없어요.`; else if (n === t.seats) err.lcn = '좌석 수가 그대로예요.';
+    if (x.length < 2) err.lcx = '까닭을 2자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const so = t17Snap('lc'), d = (n - t.seats) * t.per; t17Log(t, `${t.seats}좌석 → ${n}좌석 · ${x}`); t.seats = n; if (t17Q('t17lc', `좌석 수 바꿈 · ${t.n}`, t.id)) t.pend = true; t17Save('lc'); t10Close(); S.focusNext = '#lcd-h'; render();
+    toast(`${t.pend ? '보낼 예정 · ' : ''}${n}좌석으로 바꿨어요 · 월 ${d > 0 ? '+' : '−'}${won(Math.abs(d))}`, () => { t17Back('lc', so); t10Undo('t17lc', t.id); render(); }); }
+});
+
 /* ===== 시작 ===== */
 perApply();   // 10종2차: 고른 사용자의 저장 키·프로필
 load();
@@ -7020,8 +8108,11 @@ t8Init();   // 10종8차: 1:1 면담 · 면접 평가 · 업무 시간 상태 �
 t9Init();   // 10종9차: 배포 관리 · 팀 회고 · 회의·집중 시간 상태 읽기
 t10Init();   // 10종10차: 답장 챙기기 · 손님 방문 · 팀 역량 지도 상태 읽기
 t12Init();   // 10종12차: 법인카드 정리 · 위험 관리 · 정기 업무 상태 읽기
+t16Init();   // 10종16차: 외주 검수 · 업무 분장 · 고객 의견 상태 읽기
+t17Init();   // 10종17차: 떠날 때 정리 · 팀 용어집 · 팀 도구 상태 읽기
 if (T1.rt.q.length) setTimeout(() => rtFlush(), 1500);
 renderDsw();
 S.focusNext = S.onb ? '#onbnext' : null;
 render();
+dzPlace();
 </script>
