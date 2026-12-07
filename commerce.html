@@ -4692,6 +4692,186 @@ details.bill[open] summary { margin-bottom: 8px; }
   [data-concept="scrap"] #dz .dz-btn:focus-visible { outline-color: #F0A285; }
 }
 @media (prefers-reduced-motion: reduce) { [data-concept="scrap"] #app .btn { transform: none !important; } }
+/* 10종18차: 리소그래프 — 새 디자인 컨셉 21번 · 독립출판 진·포스터(두 도 잉크 인쇄) ================= */
+/* 10종18차: 미색 종이(#F4F1EA) + 옅은 파랑 망점, 잉크는 파랑(#0078BF, 글자·선은 진한 남색 #1A2A6C)과 형광 분홍(#FF48B0) 두 도. 카드·히어로·주버튼은 분홍 판이 2~3px 어긋나 찍힌 그림자(흐림 없음), 큰 제목만 1.5px 분홍 어긋남, 장식 도형은 multiply 겹쳐 찍기(분홍+파랑=보라). 다크는 '검은 종이에 형광 잉크' #17161C · 카드 #23222A · 글자 #F4F1EA · 분홍 #FF6FC0 · 파랑 #4FB3FF(screen) */
+:root[data-concept="riso"] {
+  --rs-bg: #F4F1EA; --rs-card: #FAF8F3; --rs-card2: #EFEBE1; --rs-ink: #1A2A6C; --rs-mut: #3D4A7E; /* 10종18차: 종이 위 남색 12:1, 흐린 글자 7.5:1 */
+  --rs-blue: #0078BF; --rs-blue-t: #005A92; --rs-pink: #FF48B0; --rs-on-pink: #141B4D; /* 10종18차: 파랑 선 4.4:1(선 3:1 이상), 파랑 글자는 #005A92(6.6:1), 분홍 위 남색 5.3:1 */
+  --rs-pink-soft: rgba(255,72,176,.2); --rs-blue-soft: rgba(0,120,191,.12); --rs-yel: rgba(255,232,0,.75);
+  --rs-dot: rgba(0,120,191,.11); --rs-dot2: rgba(255,72,176,.28); --rs-line: rgba(0,120,191,.32); --rs-off: 3px; --rs-blend: multiply; --rs-scrim: rgba(26,42,108,.42);
+  --c: var(--rs-blue-t); --cf: var(--rs-blue-t); --on-c: var(--rs-card); --c-soft: var(--rs-blue-soft);
+  --ink: var(--rs-ink); --on-ink: var(--rs-card); --g: rgba(0,120,191,.07); --g2: var(--rs-mut); --ln: var(--rs-line); --line2: var(--rs-blue);
+  --paper: var(--rs-card); --card: var(--rs-card); --bg: var(--rs-bg); --div: var(--rs-line); --fill: rgba(0,120,191,.06);
+  --brf: var(--rs-blue-t); --on-br: var(--rs-card); --br2: #E3DED3;
+  --aq0: #1F4E9C; --aq1: #1B6234; --aq2: #844211; --aq3: #A0204F;
+  --ai-a: #005A92; --ai-b: #C4157A; --ai-bg: var(--rs-card); --aip-r: 4px;
+  --r-sm: 2px; --r-md: 3px; --r-lg: 4px; --r-xl: 4px; --r-2xl: 4px; --r-pill: 999px;
+}
+@media (max-width: 639px) { :root[data-concept="riso"] { --rs-off: 2px; } } /* 10종18차: 390에선 어긋남 2px */
+/* 10종18차: 바탕 — 미색 종이 + 아주 옅은 파랑 망점(4px 간격) */
+[data-concept="riso"], [data-concept="riso"] body { background-color: var(--rs-bg); color: var(--rs-ink); }
+[data-concept="riso"] body { background-image: radial-gradient(var(--rs-dot) .8px, transparent 1.2px); background-size: 4px 4px; }
+/* 10종18차: 포스터 제목 — 본문 글꼴 굵게(800~900) · 좁은 자간, 큰 제목만 분홍 판 1.5px 어긋남 */
+[data-concept="riso"] :is(.sh2, .sec h3, .qah, .pg > h1, .mh .t, .ht, .stt, .obtx h2, .dlg b, .aiph b, .empty b, .done > b, .awt, .cosec h3, .logo .lgw, .sheet b[id], .ctxh b) { font-weight: 800; letter-spacing: -.02em; color: var(--rs-ink); }
+[data-concept="riso"] :is(.ht, .pg > h1, .stt, .obtx h2, .logo .lgw) { font-weight: 900; text-shadow: 1.5px 1.5px 0 var(--rs-pink); }
+@media (max-width: 639px) { [data-concept="riso"] :is(.pg > h1, .stt, .obtx h2) { text-shadow: 1px 1px 0 var(--rs-pink); } }
+[data-concept="riso"] .mh .t .mloc { font-weight: 500; letter-spacing: 0; }
+[data-concept="riso"] .logo { color: var(--rs-ink); }
+[data-concept="riso"] .logo .brmk { color: var(--rs-blue); }
+[data-concept="riso"] :is(.num, .hst b, .bnum) { font-variant-numeric: tabular-nums; }
+[data-concept="riso"] :is(.sec h3, .cosec h3, .qah) { text-decoration: underline; text-decoration-color: var(--rs-pink); text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+/* 10종18차: 머리줄·탭 바 — 종이 띠 + 파랑 1.5px 선 */
+[data-concept="riso"] :is(.dh, .mh) { background: var(--rs-bg); border-bottom: 1.5px solid var(--rs-blue); box-shadow: none; }
+[data-concept="riso"] .cnav { border-top: 1px solid var(--rs-line); }
+[data-concept="riso"] .dsearch { border: 1.5px solid var(--rs-blue); border-radius: 3px; background: var(--rs-card); box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); }
+[data-concept="riso"] .dsearch > button { border-radius: 2px; background: var(--rs-pink); color: var(--rs-on-pink); }
+[data-concept="riso"] #app .dsearch .kbd { border-radius: 2px; background: var(--rs-card2); border: 1px solid var(--rs-blue); color: var(--rs-ink); }
+[data-concept="riso"] .ulinks button { color: var(--rs-ink); }
+[data-concept="riso"] .pnav { border-left: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] .pnav button { border-radius: 2px; }
+[data-concept="riso"] .pnav button svg, [data-concept="riso"] .tb button svg { color: var(--rs-blue); }
+/* 10종18차: 현재 항목 — 글자 뒤 분홍 잉크 띠(형광펜처럼), 아이콘은 파랑 */
+[data-concept="riso"] :is(.pnav button.on, .ulinks button.on, .ci > button.on, .tb button.on .tbl) { color: var(--rs-ink); font-weight: 800; background: linear-gradient(transparent 45%, var(--rs-pink-soft) 45%, var(--rs-pink-soft) 95%, transparent 95%); }
+[data-concept="riso"] .tb button.on .tbl { padding: 0 3px; border-radius: 1px; background: linear-gradient(transparent 40%, rgba(255,72,176,.42) 40%, rgba(255,72,176,.42) 96%, transparent 96%); }
+[data-concept="riso"] .pnav button.on { box-shadow: none; }
+[data-concept="riso"] .allcat { border-right: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] .ci > button { color: var(--rs-ink); }
+[data-concept="riso"] .cnav .hot { align-self: center; height: 32px; padding: 0 14px; border-radius: 3px; background: var(--rs-pink); color: var(--rs-on-pink); border: 0; box-shadow: 2px 2px 0 var(--rs-blue); font-weight: 800; }
+[data-concept="riso"] .mega { background: var(--rs-card); border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); }
+[data-concept="riso"] :is(.mloc, .crumb) { color: var(--rs-mut); }
+[data-concept="riso"] .cback { border-radius: 3px; border: 1.5px solid var(--rs-blue); background: var(--rs-card); }
+[data-concept="riso"] .badge { background: var(--rs-pink); color: var(--rs-on-pink); border: 0; border-radius: 3px; line-height: 18px; }
+[data-concept="riso"] .tb { background: var(--rs-bg); border-top: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] .tb button { color: var(--rs-mut); }
+/* 10종18차: 버튼 — 주버튼은 분홍 잉크 채움 + 남색 글자 + 파랑 어긋남(누르면 0), 보조는 종이 + 파랑 테두리·글자 */
+[data-concept="riso"] .btn { border-radius: 3px; background: var(--rs-pink); color: var(--rs-on-pink); border: 0; box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-blue); font-weight: 800; }
+[data-concept="riso"] .empty .btn { padding-left: 16px; padding-right: 16px; } /* 10종18차: 빈 상태 버튼은 글자 폭 그대로라 어긋남 그림자와 붙어 답답 → 좌우 여백 */
+[data-concept="riso"] .btn.sub { background: var(--rs-card); color: var(--rs-blue-t); border: 1.5px solid var(--rs-blue); box-shadow: none; }
+[data-concept="riso"] .btn:not([disabled]):active { box-shadow: 0 0 0 var(--rs-blue); transform: translate(var(--rs-off), var(--rs-off)); }
+[data-concept="riso"] .btn.sub:not([disabled]):active { transform: none; }
+@media (hover: hover) { [data-concept="riso"] .btn:not([disabled]):hover { filter: saturate(1.15); } [data-concept="riso"] .btn.sub:not([disabled]):hover { filter: none; background: var(--rs-blue-soft); } }
+/* 10종18차: 칩·배지 — 잉크 한 도 옅은 채움 + 진한 글자, 각진 둥근 모서리. 고른 칩은 분홍 채움 */
+[data-concept="riso"] .chip { border: 1.5px solid var(--rs-blue); border-radius: 4px; background: var(--rs-card); color: var(--rs-ink); box-shadow: none; }
+[data-concept="riso"] .chip.on { background: var(--rs-pink); color: var(--rs-on-pink); border-color: var(--rs-pink); font-weight: 800; }
+[data-concept="riso"] .chip .x, [data-concept="riso"] .ctxl .chip svg { color: inherit; }
+[data-concept="riso"] .lnk { color: var(--rs-blue-t); font-weight: 700; text-decoration: underline; text-decoration-color: var(--rs-pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+[data-concept="riso"] .st { border-radius: 3px; background: var(--rs-blue-soft); color: var(--rs-ink); }
+/* 10종18차: 카드·패널 — 종이 + 파랑 1.5px 테두리 + 분홍 어긋남 그림자, 모서리 3px */
+[data-concept="riso"] :is(.cosec, .rvsum, .sum, .mymenu, .olist, .empty:not(.wempty), .stcard, .kpcard, .yrcard, .dcdoc, .plsum) { background-color: var(--rs-card); background-image: none; border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); }
+[data-concept="riso"] .empty:not(.wempty) { box-shadow: none; background-image: radial-gradient(var(--rs-dot2) .9px, transparent 1.3px); background-size: 5px 5px; background-color: var(--rs-card); }
+/* 10종18차: 목록 줄·작은 카드 — 테두리만(그림자 없이) */
+[data-concept="riso"] :is(.boxes div, .ord, .dvcard, .dvadd, .scene, .aqm, .mvdev) { background-color: var(--rs-card); border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: none; }
+[data-concept="riso"] .dvadd { border-style: dashed; }
+[data-concept="riso"] :is(.mymenu button, .setrow, .orow, .nrow, .fitem, .rvrow, .awlist li, .ctrrow, .qtab th, .qtab td) { border-bottom-color: var(--rs-line); }
+[data-concept="riso"] :is(.scene, .mvdev, .aqm, .dvcard).on { background-color: var(--rs-card); box-shadow: inset 0 0 0 2px var(--rs-pink); }
+[data-concept="riso"] .aqmain { border-radius: 3px; }
+[data-concept="riso"] :is(.yrt > div, .yrcb, .kptr, .pvbar, .pvph, .pvslot, .tmck, .pmic, .spth, .pmwarn, .pmfail, .pmok, .ensum > div, .enbar, .eccode, .rctmp, .vrdet, .vrnote, .vrans, .t2sub, .vfres, .stverd, .pzo, .pzi, .rterr, .rtrip, .rtmap, .rtnet, .chb, .chpic, .chpick, .wqk > div, .wqreq, .cld, .rfcode, .rfmsg, .ug119, .qreq, .ptypes .fopt, .pguide, .mgrmsg) { border-radius: 3px; }
+/* 10종18차: 홈 위젯 — 종이 카드 + 어긋남, 편집 중엔 분홍 점선 */
+[data-concept="riso"] .editing .w { outline: 2px dashed var(--rs-pink); outline-offset: 5px; }
+/* 10종18차: 히어로 — 종이 한 장 + 분홍 망점 바탕(오른쪽 아래로 짙어짐) + 겹쳐 찍은 원 두 개(분홍·파랑 multiply) */
+[data-concept="riso"] .chero { background-color: var(--rs-card); background-image: radial-gradient(circle at 100% 100%, var(--rs-dot2) 0 1.2px, transparent 1.6px); background-size: 6px 6px; border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); -webkit-mask: none; }
+[data-concept="riso"] .chero .hmo, [data-concept="riso"] .stcard .stmo { display: none; }
+[data-concept="riso"] .chero::before, [data-concept="riso"] .chero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; mix-blend-mode: var(--rs-blend); }
+[data-concept="riso"] .chero::before { width: 210px; height: 210px; right: -60px; top: -80px; background: rgba(255,72,176,.55); }
+[data-concept="riso"] .chero::after { width: 170px; height: 170px; right: 40px; top: -40px; background: rgba(0,120,191,.42); }
+@media (max-width: 639px) { [data-concept="riso"] .chero::before { width: 130px; height: 130px; right: -50px; top: -60px; } [data-concept="riso"] .chero::after { width: 100px; height: 100px; right: -6px; top: -50px; } }
+[data-concept="riso"] .chero .hcol { position: relative; }
+[data-concept="riso"] .hey { color: var(--rs-blue-t); font-weight: 800; }
+[data-concept="riso"] .ht { line-height: 1.22; }
+@media (min-width: 640px) { [data-concept="riso"] .ht { font-size: 34px; } }
+@media (min-width: 1024px) { [data-concept="riso"] .ht { font-size: 40px; line-height: 1.16; } }
+[data-concept="riso"] .hd { color: var(--rs-mut); }
+[data-concept="riso"] .hst { background: var(--rs-card); border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: none; }
+[data-concept="riso"] .hst b { font-weight: 900; letter-spacing: -.02em; }
+[data-concept="riso"] .hst:hover { background: var(--rs-card2); }
+/* 10종18차: 아이콘 — 파랑 잉크 단색 원, 새 알림은 분홍 */
+[data-concept="riso"] :is(.qi, .tic, .nic) { border-radius: 50%; background: var(--rs-blue-soft); color: var(--rs-blue-t); border: 0; box-shadow: none; }
+[data-concept="riso"] .nrow.new .nic { background: var(--rs-pink-soft); color: var(--rs-ink); }
+[data-concept="riso"] :is(.aiic, .aiorb) { border-radius: 50%; background: var(--rs-pink); color: var(--rs-on-pink); border: 0; box-shadow: 2px 2px 0 var(--rs-blue); }
+[data-concept="riso"] .repsc { border-radius: 50%; box-shadow: none; }
+/* 10종18차: 사진·아바타 — 파랑 단색 톤(듀오톤 느낌) + 파랑 테두리 */
+[data-concept="riso"] .av { border-radius: 50%; background: var(--rs-blue-soft); color: var(--rs-blue-t); border: 1.5px solid var(--rs-blue); box-shadow: none; }
+[data-concept="riso"] .th:not(.sk) { border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: none; filter: grayscale(1) contrast(1.05); }
+[data-concept="riso"] .hil { filter: grayscale(.4); }
+[data-concept="riso"] .qab { border-radius: 3px; }
+[data-concept="riso"] :is(.fopt i, .ck) { border-radius: 2px; }
+[data-concept="riso"] .fopt.radio i { border-radius: 50%; }
+/* 10종18차: 진행 막대·차트 — 단색 잉크(그라데이션 없음), 바탕은 망점 */
+[data-concept="riso"] :is(.trkbar, .fgauge) { height: 8px; background-color: var(--rs-card2); background-image: radial-gradient(var(--rs-dot) .9px, transparent 1.2px); background-size: 3px 3px; border: 1px solid var(--rs-blue); border-radius: 2px; box-shadow: none; }
+[data-concept="riso"] :is(.trkbar i, .fgauge i) { border-radius: 0; background: var(--rs-blue); box-shadow: none; background-image: none; }
+[data-concept="riso"] :is(.trkbar, .fgauge).low i { background: var(--rs-pink); }
+[data-concept="riso"] :is(.stbar i.ok, .obdots i.on) { background: var(--rs-pink); }
+[data-concept="riso"] :is(.hfbar, .psbar, .pzbar) { border-radius: 2px; }
+[data-concept="riso"] :is(.hfbar, .psbar, .pzbar) > i { border-radius: 0; background-image: none; }
+[data-concept="riso"] .cb i { border-radius: 0; background: var(--rs-blue); background-image: none; mix-blend-mode: var(--rs-blend); }
+[data-concept="riso"] .cb.hi i { background: var(--rs-pink); }
+[data-concept="riso"] .seg { border-radius: 3px; background: var(--rs-card2); box-shadow: inset 0 0 0 1px var(--rs-line); }
+[data-concept="riso"] .seg button { border-radius: 2px; color: var(--rs-mut); }
+[data-concept="riso"] .seg button.on { background: var(--rs-card); color: var(--rs-ink); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--rs-blue), 2px 2px 0 var(--rs-pink); }
+/* 10종18차: 입력칸 — 종이 + 파랑 테두리, 포커스는 분홍 2px 링 + 남색 1px 안쪽선 */
+[data-concept="riso"] :is(.inp, .rvta, .msearch, .sform input) { border: 1.5px solid var(--rs-blue); border-radius: 3px; background: var(--rs-card); color: var(--rs-ink); box-shadow: none; }
+[data-concept="riso"] .msearch { color: var(--rs-mut); }
+[data-concept="riso"] :is(.rvstars button.on, .rvs .on) { color: #C4157A; }
+[data-concept="riso"] .tline { border-left: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] .tline li::before { background: var(--rs-pink); border: 1.5px solid var(--rs-blue); }
+/* 10종18차: 시트·대화상자·팔레트 — 종이 한 장 + 파랑 테두리 + 분홍 어긋남 */
+[data-concept="riso"] .scrim { background: var(--rs-scrim); }
+[data-concept="riso"] :is(.sheet, .dlg, .obx, .pal) { background-color: var(--rs-card); background-image: none; border: 1.5px solid var(--rs-blue); border-radius: 4px; box-shadow: 4px 4px 0 var(--rs-pink); }
+[data-concept="riso"] .sheet { border-radius: 4px 4px 0 0; border-bottom: 0; box-shadow: 0 -4px 0 var(--rs-pink); }
+[data-concept="riso"] .grab { background: var(--rs-blue); }
+[data-concept="riso"] #app .dlg.pal { border-radius: 4px; }
+[data-concept="riso"] :is(.palh, .palf) { border-color: var(--rs-line); }
+[data-concept="riso"] #app .pall button { border-radius: 2px; }
+[data-concept="riso"] #app .pall button:is(.on, :hover) { background: var(--rs-pink-soft); box-shadow: inset 3px 0 0 var(--rs-blue); }
+[data-concept="riso"] .obill { background-color: var(--rs-bg); background-image: radial-gradient(var(--rs-dot2) 1px, transparent 1.4px); background-size: 5px 5px; border-bottom: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] :is(.aib, .aiteaser, .aiw) { border: 1.5px solid var(--rs-blue); background: var(--rs-card); border-radius: 3px; box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); }
+[data-concept="riso"] .aim { border: 1.5px solid var(--rs-blue); background: var(--rs-card); border-radius: 3px; box-shadow: none; }
+[data-concept="riso"] :is(.aib svg, .aiib svg, .aimh svg) { color: var(--rs-blue-t); }
+[data-concept="riso"] .aiu { background: var(--rs-pink-soft); color: var(--rs-ink); border: 0; border-radius: 3px; }
+[data-concept="riso"] .aicf { border-radius: 3px; }
+[data-concept="riso"] .toast { background: var(--rs-ink); color: #F4F1EA; border: 0; border-radius: 3px; box-shadow: 3px 3px 0 var(--rs-pink); }
+[data-concept="riso"] .toast .tundo { color: #FF8FCB; }
+[data-concept="riso"] .wctl { border-radius: 3px; background: var(--rs-card); border: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] .qreq { border: 1.5px solid var(--rs-blue); }
+[data-concept="riso"] footer { position: relative; background-color: var(--rs-card2); border-top: 1.5px solid var(--rs-blue); color: var(--rs-mut); }
+[data-concept="riso"] .sk { background: #E3DED3; border-radius: 2px; }
+[data-concept="riso"] #rtb .rtbn { border-radius: 3px; border: 1.5px solid var(--rs-blue); border-left: 6px solid var(--rs-pink); background-color: var(--rs-card); box-shadow: var(--rs-off) var(--rs-off) 0 var(--rs-pink); }
+[data-concept="riso"] .ncn { border-radius: 3px; background: var(--rs-pink); color: var(--rs-on-pink); }
+/* 10종18차: 형광펜 노랑 — 홈 '지금 할 일' 머리 한 곳에만 */
+[data-concept="riso"] .ctxh b { width: fit-content; background: linear-gradient(transparent 55%, var(--rs-yel) 55%, var(--rs-yel) 92%, transparent 92%); }
+/* 10종18차: 디자인 패널 — 종이 + 파랑 테두리 + 분홍 어긋남(전환 버튼은 10앱 통일 #dz#dz 모양 그대로) */
+[data-concept="riso"] #dz .dz-panel { background: #FAF8F3; border: 1.5px solid #0078BF; border-radius: 4px; box-shadow: 4px 4px 0 #FF48B0; }
+[data-concept="riso"] #dz .dz-item { border-radius: 3px; color: #1A2A6C; }
+[data-concept="riso"] #dz .dz-item.on { background: rgba(255,72,176,.16); box-shadow: inset 0 0 0 2px #0078BF; }
+[data-concept="riso"] #dz .dz-item.on :is(.dz-n em, .dz-ck, .dz-d) { color: #1A2A6C; } /* 10종18차: 분홍 칠 위 파랑 글자 4.45 → 남색 */
+[data-concept="riso"] #dz .dz-nb { background: #0078BF; }
+/* 10종18차: 포커스 링 — 분홍 2px 링(붙음) + 바깥 남색 2px 선(분홍만으로는 종이 위 2.9:1이라 남색 선이 12:1로 3:1 보장, 다크는 미색 선) */
+[data-concept="riso"] #app :is(button, input, a, textarea, select, [tabindex]:not([tabindex="-1"]), .chip, .btn, .seg button):focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--rs-pink); }
+[data-concept="riso"] #app .dsearch:has(input:focus-visible) { outline: 2px solid var(--rs-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--rs-pink); }
+[data-concept="riso"] #app :is(.inp, .rvta, .msearch, .sform input):focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--rs-pink), inset 0 0 0 1px var(--rs-ink); }
+[data-concept="riso"] #dz .dz-item:focus-visible { outline: 2px solid #1A2A6C; outline-offset: 2px; box-shadow: 0 0 0 2px #FF48B0; }
+[data-concept="riso"] footer button { min-height: 24px; }
+/* 10종18차: 리소그래프 다크 — 검은 종이(#17161C)에 형광 잉크, 겹쳐 찍기는 screen */
+@media (prefers-color-scheme: dark) {
+  :root[data-concept="riso"], :root[data-concept="riso"]:not([data-theme="light"]) {
+    --rs-bg: #17161C; --rs-card: #23222A; --rs-card2: #2C2B34; --rs-ink: #F4F1EA; --rs-mut: #C9C6D8; /* 10종18차: 카드 위 글자 14:1, 흐린 글자 9.5:1 */
+    --rs-blue: #4FB3FF; --rs-blue-t: #4FB3FF; --rs-pink: #FF6FC0; --rs-on-pink: #17161C; /* 10종18차: 카드 위 파랑 7.6:1 · 분홍 6.3:1, 분홍 위 검정 7:1 */
+    --rs-pink-soft: rgba(255,111,192,.22); --rs-blue-soft: rgba(79,179,255,.16); --rs-yel: rgba(255,232,0,.3);
+    --rs-dot: rgba(79,179,255,.10); --rs-dot2: rgba(255,111,192,.22); --rs-line: rgba(79,179,255,.36); --rs-blend: screen; --rs-scrim: rgba(0,0,0,.62);
+    --on-c: #17161C; --c-soft: rgba(79,179,255,.14); --g: rgba(244,241,234,.07); --fill: rgba(244,241,234,.06); --on-ink: #17161C; --br2: #34333C; --on-br: #17161C;
+    --aq0: #8DB6FF; --aq1: #7FE0A8; --aq2: #FFB27A; --aq3: #FF8FCB;
+    --ai-a: #4FB3FF; --ai-b: #FF6FC0;
+    color-scheme: dark; }
+  [data-concept="riso"] .chero::before { background: rgba(255,111,192,.32); }
+  [data-concept="riso"] .chero::after { background: rgba(79,179,255,.3); }
+  [data-concept="riso"] .toast { background: #F4F1EA; color: #17161C; }
+  [data-concept="riso"] .toast .tundo { color: #A0145F; }
+  [data-concept="riso"] .sk { background: #34333C; }
+  [data-concept="riso"] .th:not(.sk) { filter: grayscale(1) brightness(.85); }
+  [data-concept="riso"] .tb button.on .tbl { background: linear-gradient(transparent 40%, rgba(255,111,192,.36) 40%, rgba(255,111,192,.36) 96%, transparent 96%); }
+  [data-concept="riso"] :is(.rvstars button.on, .rvs .on) { color: #FF6FC0; }
+}
+@media (prefers-reduced-motion: reduce) { [data-concept="riso"] #app .btn { transform: none !important; } }
 /* 20차: 맞춤 설정 질문 · 요약 — 16차 환영 카드(.obx) 틀 위에 보기 카드만 더해요 */
 .pzx { width: min(500px, calc(100vw - 32px)); }
 .pzhd { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 4px; }
@@ -5609,6 +5789,9 @@ details.bill[open] summary { margin-bottom: 8px; }
 .csw[data-p="scrap"] .k { transform: rotate(-3deg); }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종18차: 리소그래프 견본(공용 concept-swatch.html 그대로) */
+.csw[data-p="riso"] { --b: radial-gradient(rgba(0,120,191,.22) .8px, transparent 1.1px) 0 0/4px 4px, #F4F1EA; --c: #F4F1EA; --i: #1A2A6C; --a: #FF48B0; --r: 3px; --bd: 0 0 0 1.5px #0078BF; --sh: 3px 3px 0 #FF48B0; }
+.csw[data-p="riso"] .p { mix-blend-mode: multiply; box-shadow: -2px -1px 0 rgba(0,120,191,.85); }
 /* 10종14차: 견본 자리 — 패널(#dz)·⌘K 목록에서 견본 칸을 고정하고 앱·컨셉 규칙(.pall button > span 등)이 견본을 늘이거나 바꾸지 않게 */
 #dz .dz-item { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 2px 10px; align-items: start; }
 #dz .dz-item > .csw { grid-row: 1 / span 2; grid-column: 1; margin-top: 2px; }
@@ -5775,7 +5958,7 @@ const COACH = [[['.dsearch', '.mh .msrch'], '기기와 메뉴를 바로 찾아�
   [['.pnav', '.tb'], '돌봄 흐름대로 나눈 5개 메뉴', '홈 · 기기(원격 제어) · 케어(필터·방문·진단) · 렌탈(계약·요금) · MY 순서로 모았어요.'],
   [['.hedit'], '홈은 내 마음대로', '홈 편집에서 공기질·필터·방문 위젯의 순서와 크기를 바꾸고, 안 쓰는 위젯은 숨길 수 있어요.'],
   [['.pnav [data-v="care"]', '.tb [data-v="care"]'], '필터 교체와 방문은 케어에서', '필터 수명, 관리사 방문 일정, 셀프 교체 가이드, 고장 자가 진단을 한곳에서 봐요.'],
-  [['#dz .dz-btn'], '디자인 바꿔 보기', '같은 화면을 20가지 디자인 컨셉으로 바로 바꿔 볼 수 있어요. 기본은 리퀴드 글래스예요.' /* 23차: 11 → 15가지 · 10종4차: 15 → 17가지 · 10종7차: 17 → 19가지 · 10종13차: 19 → 20가지 */]];
+  [['#dz .dz-btn'], '디자인 바꿔 보기', '같은 화면을 21가지 디자인 컨셉으로 바로 바꿔 볼 수 있어요. 기본은 리퀴드 글래스예요.' /* 23차: 11 → 15가지 · 10종4차: 15 → 17가지 · 10종7차: 17 → 19가지 · 10종13차: 19 → 20가지 · 10종18차: 20 → 21가지 */]];
 
 /* ---------- 상태 ---------- */
 const s = { tab: 'home', stack: [], q: '', recent: ['공기청정기', '필터', '방문 일정'], room: '', toast: null, dlg: null, sheet: false, loading: false,
@@ -5846,7 +6029,9 @@ const CONCEPTS = [
   ['editorial', '매거진 에디토리얼', '2010 매거진', '잘 만든 잡지 지면처럼: 큰 세리프 제목, 가는 괘선과 굵은 괘선, 넉넉한 여백, 번호 붙은 꼭지, 한 가지 강조색.'],
   ['blueprint', '청사진', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.'],
   /* 10종13차: 새 컨셉 20번 — 스크랩북 */
-  ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.']];
+  ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.'],
+  /* 10종18차: 새 컨셉 21번 — 리소그래프 */
+  ['riso', '리소그래프', '2019 독립출판', '독립출판 진처럼: 종이에 형광 분홍·파랑 잉크 두 도, 살짝 어긋난 겹침, 망점 그림자.']];
 let concept = 'lg';
 /* 10차: 이전 차수에서 저장한 컨셉이 있어도 한 번은 새 기본(lg)으로 보여 주고, 그다음부터는 고른 값을 존중해요 */
 try { if (!localStorage.getItem('design-r10')) { localStorage.setItem('design-concept', 'lg'); localStorage.setItem('design-r10', '1'); }
@@ -6458,7 +6643,7 @@ function palItems(q) {
   q = (q || '').trim(); const L = [];
   MENU().forEach(([g, M]) => M.forEach(x => { if (menuHit(q, x, g)) L.push({ k: g, n: x[0], d: x[1], a: x[2], v: x[3], i: x[2] === 'dev' ? KI[(devBy(x[3]) || {}).k] || 'grid' : 'chev' }); }));
   if (q) {
-    /* 10종14차: 디자인 컨셉 20가지 — 이름·시대 표기·'디자인/컨셉/테마'로 찾고, 고르면 바로 바꿔요 */
+    /* 10종14차: 디자인 컨셉 20가지(10종18차: 21가지) — 이름·시대 표기·'디자인/컨셉/테마'로 찾고, 고르면 바로 바꿔요 */
     CONCEPTS.forEach(([id, n, tag]) => { const h = `디자인 컨셉 테마 ${n} ${tag}`.toLowerCase(); if (q.toLowerCase().split(/\s+/).every(w => h.includes(w))) L.push({ k: '디자인', n: `디자인: ${n}`, d: id === concept ? `사용 중 · ${tag}` : tag, a: 'dzset', v: id, sw: id }); });
     Object.entries(GUIDES).forEach(([id, g]) => { if (g.n.includes(q)) L.push({ k: '셀프 가이드', n: g.n, d: `${g.steps.length}단계 · 약 ${g.min}분`, a: 'guide', v: id, i: 'wrench' }); });
     /* 12차: 입력한 문장을 그대로 AI에게 */

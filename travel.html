@@ -1942,6 +1942,175 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
   [data-concept="scrap"] :is(.chip, .day, .ck, .ibtn, .qgrid button, :is(.tl, .wp-ck) .ckb, .ico, .av) { border-color: rgba(241,231,214,.55); }
   [data-concept="scrap"] :is(.map, .ph, .onb .art) { border-color: #E9DFCC; }
 }
+/* 10종18차: 리소그래프 — 컨셉 21 · 2019 독립출판
+   두 가지 잉크(파랑 #0078BF·남색 #1A2A6C 글자·선 + 형광 분홍 #FF48B0 채움·강조)로 미색 종이(#F4F1EA)에 찍은 진·포스터:
+   옅은 파랑 망점 바탕, 카드·히어로·주버튼에 분홍 판이 2~3px 어긋나 찍힌 그림자(흐림 없음), 큰 제목만 분홍 1.5px 어긋남,
+   히어로 = 분홍 망점 그라데이션 + 분홍·파랑 원 겹쳐 찍기(multiply → 보라), 작은 칸·목록·입력칸은 파랑 테두리만,
+   탭바·사이드 현재 항목은 글자 뒤 분홍 형광 띠, 진행 막대는 단색 잉크, 사진·지도는 파랑 단색 톤(흑백 + multiply).
+   글꼴은 본문 글꼴 그대로(제목·큰 숫자만 굵게 800~900·자간 -0.02em). 다크 = '검은 종이에 형광 잉크'(#17161C·분홍 #FF6FC0·파랑 #4FB3FF, 겹쳐 찍기는 screen) */
+[data-concept="riso"] { --rs-pk: #FF48B0; --rs-bl: #0078BF; --rs-nv: #1A2A6C; --rs-on: #141B4D; --rs-ye: #FFE800; --rs-off: 3px;
+  --rs-dot: rgba(0,120,191,.13); --rs-hdot: rgba(255,72,176,.42); --rs-hl: rgba(255,72,176,.55); --rs-bl-l: #D3E7F4; --rs-pk-l: #FFD9EC; --rs-ye-l: #FFF3A6;
+  --rs-pk-ink: #8C0F4E; --rs-ye-ink: #5A3E00; --rs-blend: multiply;
+  --bg: #F4F1EA; --sf: #FAF8F3; --sf2: #ECE7DC; --ink: #1A2A6C; --mut: #44507E; --ac: #FF48B0; --on-ac: #141B4D; --act: #0A5A94; --ac2: rgba(255,72,176,.16); --ln: rgba(26,42,108,.22);
+  --bc: #0078BF; --bw: 1.5px; --r: 3px; --rs: 2px; --rb: 3px; --sh: var(--rs-off) var(--rs-off) 0 var(--rs-pk);
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "IBM Plex Sans KR", "Malgun Gothic", system-ui, sans-serif; --disp: var(--font); --num: var(--font);
+  --nav: #ECE7DC; --hd: #F4F1EA; --nav-ink: #3A4676; --nav-on: transparent; --nav-on-ink: #141B4D; --pos: #1D6A47; --neg: #B0154F; --warn: #7A4A00; --focus: #1A2A6C; --sc: rgba(26,42,108,.42);
+  --hero: #FAF8F3; --hero-c: #FAF8F3; --on-hero: #1A2A6C; --b1: #FF48B0; --b2: #0078BF; --b3: #1A2A6C; --b4: #FF9BD0; --b5: #7DBDE8; --dur: .18s; --ease: ease-out; }
+[data-concept="riso"] body { background-color: var(--bg); background-image: radial-gradient(var(--rs-dot) .9px, transparent 1.3px); background-size: 4px 4px; }
+/* 카드·패널: 종이 + 파랑 1.5px 테두리 + 분홍 어긋남 그림자(흐림 없음) · 안쪽 작은 카드·시트 안 카드는 테두리만 */
+[data-concept="riso"] :is(.card, .bk, .tcard, .mgrid > *) { background-color: var(--sf); border: 1.5px solid var(--rs-bl); border-radius: var(--r); box-shadow: var(--sh); }
+[data-concept="riso"] :is(.card .card, .card .bk, .md .card, .md .bk, .md .tcard, .card.flat) { box-shadow: none; }
+[data-concept="riso"] :is(.stat3 > div, .weather div, .xfer, .wedit, .st-room > div, .ap-grp, .tl .it, .st-msg, .lu-buy, .sz-big > div, .bn-cell) { background: var(--sf); border: 1px solid var(--ln); border-radius: 2px; box-shadow: none; }
+[data-concept="riso"] .bn-cell.on { background: var(--rs-pk-l); border-color: var(--rs-bl); color: var(--rs-nv); }
+[data-concept="riso"] .bn-cell.on :is(b, .s) { color: var(--rs-nv); }
+[data-concept="riso"] .list > li { border-top-color: var(--ln); }
+/* 제목·큰 숫자: 본문 글꼴 굵게·좁은 자간(포스터), 큰 제목만 분홍 판 어긋남 */
+[data-concept="riso"] :is(.ch h2, .ch h3, h2.t, .md-h h2, .onb h2, .hd h1, .vch .top h2) { font-weight: 800; letter-spacing: -.02em; }
+[data-concept="riso"] :is(.hello, .hero h2, .hero .dd, .big, .onb h2) { font-weight: 900; letter-spacing: -.02em; text-shadow: 1.5px 1.5px 0 var(--rs-pk); }
+[data-concept="riso"] .hello { font-size: 28px; }
+[data-concept="riso"] .sec-t { font: 800 13.5px/1.3 var(--font); color: var(--rs-nv); letter-spacing: .02em; margin-top: 10px; }
+[data-concept="riso"] .sec-t::after { content: ""; display: block; width: 2.2em; height: 3px; margin-top: 3px; background: var(--rs-pk); pointer-events: none; }   /* 10종18차: 소제목 아래 분홍 잉크 짧은 띠(글자 뒤가 아니라 아래) */
+[data-concept="riso"] .hd { background: var(--hd); border-bottom: 1.5px solid var(--rs-bl); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+[data-concept="riso"] .ib { border-radius: 3px; }
+/* 사이드·탭바: 종이, 현재 항목은 글자 뒤 분홍 형광 띠 · 아이콘 파랑 */
+[data-concept="riso"] .sb { background: var(--nav); border-right: 1.5px solid var(--rs-bl); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+[data-concept="riso"] .sb .brand { font-weight: 900; letter-spacing: -.02em; }
+[data-concept="riso"] .sb .brand .lg { border-radius: 3px; box-shadow: 2px 2px 0 var(--rs-pk); }
+[data-concept="riso"] .sb .grp { border-top: 1.5px dotted var(--rs-bl); margin-top: 8px; color: var(--mut); }
+[data-concept="riso"] :is(.trip-sw, .sb .trip-sw) { flex: none; background: var(--sf); border: 1.5px solid var(--rs-bl); border-radius: 3px; box-shadow: none; }
+[data-concept="riso"] .tb { background: var(--nav); border-top: 1.5px solid var(--rs-bl); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+[data-concept="riso"] :is(.tb button, .sb button) { border-radius: 3px; }
+[data-concept="riso"] :is(.tb button, .sb button) .i { color: var(--rs-bl); }
+[data-concept="riso"] :is(.tb button[aria-current="page"], .sb button[aria-current="page"]) { background: transparent; color: var(--nav-on-ink); font-weight: 800;
+  text-decoration: underline var(--rs-hl); text-decoration-thickness: .55em; text-underline-offset: -.3em; text-decoration-skip-ink: none; }
+[data-concept="riso"] :is(.tb button[aria-current="page"], .sb button[aria-current="page"]) .i { color: var(--rs-nv); }
+/* 히어로: 종이 + 분홍 망점 그라데이션(오른쪽으로 짙게) + 분홍·파랑 원 겹쳐 찍기 — 장식은 누를 수 없음·글자 뒤 */
+[data-concept="riso"] .hero { background-color: var(--sf); color: var(--ink); border: 1.5px solid var(--rs-bl); border-radius: var(--r); box-shadow: 4px 4px 0 var(--rs-pk); padding: 22px 20px 20px;
+  background-image: linear-gradient(100deg, var(--sf) 30%, rgba(250,248,243,.55) 62%, rgba(250,248,243,0) 92%), radial-gradient(var(--rs-hdot) 1.4px, transparent 1.7px);
+  background-size: auto, 6px 6px; }
+[data-concept="riso"] .hero .hz { display: none; }
+[data-concept="riso"] .hero > :not(.hz) { position: relative; z-index: 1; }
+[data-concept="riso"] .hero::before, [data-concept="riso"] .hero::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: var(--rs-blend); }
+[data-concept="riso"] .hero::before { width: 150px; height: 150px; right: -46px; top: -58px; background: var(--rs-pk); opacity: .82; }
+[data-concept="riso"] .hero::after { width: 104px; height: 104px; right: 46px; top: -50px; background: var(--rs-bl); opacity: .5; }
+[data-concept="riso"] .hero .k { color: var(--act); opacity: 1; font-weight: 800; }
+[data-concept="riso"] .hero .meta { color: var(--mut); opacity: 1; }
+[data-concept="riso"] .hero :focus-visible { outline-color: var(--focus); }
+/* 버튼: 주버튼 = 분홍 잉크 + 남색 글자 + 파랑 어긋남(누르면 0) · 보조 = 종이 + 파랑 테두리·파랑 글자 */
+[data-concept="riso"] :is(.btn, .hero .btn) { background: var(--ac); color: var(--on-ac); border: 1.5px solid var(--rs-nv); border-radius: var(--rb); box-shadow: 2px 2px 0 var(--rs-bl); font-weight: 800; }
+[data-concept="riso"] .btn:hover { filter: none; background-image: radial-gradient(rgba(20,27,77,.12) 1px, transparent 1.3px); background-size: 4px 4px; }
+[data-concept="riso"] .btn:active:not([disabled]) { box-shadow: none; transform: translate(2px, 2px); }
+[data-concept="riso"] :is(.btn.sec, .hero .btn.sec) { background: var(--sf); color: var(--act); border: 1.5px solid var(--rs-bl); box-shadow: none; }
+[data-concept="riso"] .btn.sec:hover { background: var(--rs-bl-l); }
+[data-concept="riso"] .btn.ghost { background: transparent; border: 0; box-shadow: none; color: var(--act); text-decoration: underline; text-underline-offset: 3px; }
+[data-concept="riso"] .btn.danger { background: var(--neg); color: #FFFFFF; border-color: #5C0A2A; box-shadow: 2px 2px 0 var(--rs-bl); }
+[data-concept="riso"] .btn.sec.cs-al[aria-pressed="true"] { background: var(--ac); color: var(--on-ac); border-color: var(--rs-nv); }
+[data-concept="riso"] .link { text-decoration: underline; text-decoration-color: var(--rs-pk); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* 칩·배지·아이콘: 잉크 한 도 옅게 채움 + 진한 글자, 각진 모서리 */
+[data-concept="riso"] :is(.chip, .day, .ck, .ibtn, .qgrid button, :is(.tl, .wp-ck) .ckb) { background: var(--sf); border: 1.5px solid var(--rs-bl); border-radius: 3px; box-shadow: none; }
+[data-concept="riso"] :is(.chip[aria-pressed="true"], .chip[aria-selected="true"], .day[aria-pressed="true"], :is(.tl, .wp-ck) .ckb[aria-pressed="true"], .ibtn[aria-pressed="true"]) { background: var(--ac); color: var(--on-ac); border-color: var(--rs-nv); }
+[data-concept="riso"] .day[aria-pressed="true"] span { color: var(--on-ac); }
+[data-concept="riso"] .tag { background: var(--rs-bl-l); color: var(--rs-nv); border-radius: 2px; }
+[data-concept="riso"] .tag.warn { background: var(--rs-ye-l); color: var(--rs-ye-ink); }
+[data-concept="riso"] .tag.neg { background: var(--rs-pk-l); color: var(--rs-pk-ink); }
+[data-concept="riso"] .tag.mutd { background: var(--sf2); color: var(--mut); }
+[data-concept="riso"] .dp-hd .tag.warn { background: var(--rs-ye-l); }
+[data-concept="riso"] :is(.ico, .ico[class*="c"]) { border-radius: 3px; background: var(--rs-bl-l); color: var(--rs-nv); }
+[data-concept="riso"] :is(.ico.c2, .ico.c4) { background: var(--rs-pk-l); color: var(--rs-pk-ink); }
+[data-concept="riso"] .av { background: var(--rs-bl); color: #FFFFFF; border: 1.5px solid var(--sf); }
+[data-concept="riso"] :is(.av.a1, .av.a3, .av.a5) { background: var(--rs-pk); color: var(--rs-on); }
+[data-concept="riso"] .al .udot { background: var(--ac); }
+[data-concept="riso"] .ib .dot { background: var(--rs-pk); color: var(--rs-on); }
+/* 진행 막대·차트: 단색 잉크(그라데이션 없음), 바탕은 파랑 망점 */
+[data-concept="riso"] .prog { height: 10px; border-radius: 1px; background: var(--sf2) radial-gradient(rgba(0,120,191,.35) .9px, transparent 1.2px) 0 0 / 4px 4px; }
+[data-concept="riso"] .prog > i { border-radius: 1px; background: var(--ac); }
+[data-concept="riso"] .prog.over > i { background: var(--neg); }
+[data-concept="riso"] .catbar { border-radius: 1px; }
+[data-concept="riso"] .sw { background: #747CA0; border-radius: 3px; }
+[data-concept="riso"] .sw::after { border-radius: 2px; background: #FAF8F3; box-shadow: none; }
+[data-concept="riso"] .sw[aria-checked="true"] { background: var(--ac); }
+[data-concept="riso"] .sw[aria-checked="true"]::after { background: var(--rs-on); }
+[data-concept="riso"] .dots i { border-radius: 1px; } [data-concept="riso"] .dots i.on { background: var(--ac); }
+/* 입력칸: 종이 + 파랑 테두리, 포커스 = 남색 1px 안쪽선 + 분홍 2px 링 */
+[data-concept="riso"] .inp { background: var(--sf); border: 1.5px solid var(--rs-bl); border-radius: 2px; }
+[data-concept="riso"] .inp:focus, [data-concept="riso"] .inp:focus-visible { outline: none; border-color: var(--rs-nv); box-shadow: 0 0 0 1px var(--rs-nv), 0 0 0 3px var(--rs-pk); }
+[data-concept="riso"] .inp[aria-invalid="true"] { border-color: var(--neg); }
+[data-concept="riso"] .kbd { border-radius: 2px; border-color: var(--rs-bl); }
+/* 안쪽 강조: 분홍 판 왼쪽 띠 · 빈 상태 그림은 망점 */
+[data-concept="riso"] .dp-hd { background: var(--sf2); border-radius: 2px; border-left: 4px solid var(--ac); }
+[data-concept="riso"] :is(.dp-hd .k, .nowc .k) { color: var(--act); }
+[data-concept="riso"] .nowc { border-left: 1.5px solid var(--rs-bl); }
+[data-concept="riso"] .di-card { border-radius: 2px; }
+[data-concept="riso"] .rtban { border-radius: 2px; border: 1.5px dashed var(--neg); box-shadow: 2px 2px 0 var(--rs-pk); }
+[data-concept="riso"] .cx-tl li.on { background: var(--rs-pk-l); box-shadow: inset 3px 0 0 var(--rs-nv); }
+[data-concept="riso"] .empty .ico { width: 64px; height: 64px; border-radius: 50%; background: var(--rs-pk-l) radial-gradient(rgba(0,120,191,.45) 1.2px, transparent 1.5px) 0 0 / 5px 5px; color: var(--rs-nv); box-shadow: 3px 2px 0 var(--rs-bl); }
+/* 여행 표지: 잉크 한 도 판(남색·분홍·진파랑) + 분홍 망점 · 바우처 */
+[data-concept="riso"] .tcard .cv { color: #F4F1EA; background: var(--rs-nv); background-image: radial-gradient(rgba(255,72,176,.55) 1.3px, transparent 1.6px); background-size: 6px 6px; border-radius: 0; }
+[data-concept="riso"] .tcard .cv.c1 { background-color: var(--rs-pk); background-image: radial-gradient(rgba(26,42,108,.28) 1.3px, transparent 1.6px); color: var(--rs-on); }
+[data-concept="riso"] .tcard .cv.c2 { background-color: #00578F; }
+[data-concept="riso"] .tcard .cv.c3 { background-color: #2B2A5E; }
+[data-concept="riso"] .tcard .cv b { font-weight: 900; letter-spacing: -.02em; }
+[data-concept="riso"] .tcard .cv .dtag { background: var(--rs-pk); color: var(--rs-on); border-radius: 2px; }
+[data-concept="riso"] .tcard .cv.c1 .dtag { background: var(--rs-nv); color: #F4F1EA; }
+[data-concept="riso"] .vch { border: 1.5px solid var(--rs-bl); border-radius: 3px; box-shadow: var(--sh); }
+[data-concept="riso"] :is(.map, .ph) { border: 1.5px solid var(--rs-bl); border-radius: 2px; box-shadow: none; }
+[data-concept="riso"] .ph { background: #9CCBEA; }
+[data-concept="riso"] .ph svg, [data-concept="riso"] .map svg.bgm { filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+[data-concept="riso"] .map { background: #B9DBF0; }
+/* 시트·⌘K·토스트·AI·온보딩 */
+[data-concept="riso"] .md { background: var(--sf); border: 1.5px solid var(--rs-bl); border-bottom: 0; border-radius: 4px 4px 0 0; box-shadow: 0 -4px 0 var(--rs-pk); }
+[data-concept="riso"] .md.alert { border-bottom: 1.5px solid var(--rs-bl); border-radius: 4px; box-shadow: 4px 4px 0 var(--rs-pk); }
+[data-concept="riso"] .md-h { padding-bottom: 8px; border-bottom: 1.5px dotted var(--rs-bl); }
+[data-concept="riso"] .pal { background: var(--sf); border: 1.5px solid var(--rs-bl); border-radius: 4px; box-shadow: 5px 5px 0 var(--rs-pk); }
+[data-concept="riso"] .pal .pin-in { border-bottom: 1.5px solid var(--rs-bl); }
+[data-concept="riso"] .pal li.o { border-radius: 2px; }
+[data-concept="riso"] .pal li.o[aria-selected="true"] { background: var(--rs-pk-l); color: var(--ink); box-shadow: inset 3px 0 0 var(--rs-pk); }
+[data-concept="riso"] .pal li.o[aria-selected="true"] .s { color: var(--ink); }
+[data-concept="riso"] .toast { background: var(--rs-nv); color: #F4F1EA; border-radius: 3px; box-shadow: 3px 3px 0 var(--rs-pk); }
+[data-concept="riso"] .toast button { background: rgba(244,241,234,.12); color: #FFB3DA; border-radius: 2px; }
+[data-concept="riso"] .aiq { background: var(--rs-pk-l); color: var(--rs-nv); border: 1.5px solid var(--rs-pk); border-radius: 4px 4px 1px 4px; }
+[data-concept="riso"] .aia { background: var(--sf2); border-radius: 4px 4px 4px 1px; }
+[data-concept="riso"] .onb .art { background-color: var(--sf2); color: var(--rs-nv); border: 1.5px solid var(--rs-bl); border-radius: 3px; box-shadow: 3px 3px 0 var(--rs-pk);
+  background-image: radial-gradient(rgba(255,72,176,.45) 1.4px, transparent 1.7px); background-size: 6px 6px; }
+[data-concept="riso"] .bar { border-radius: 2px; }
+@media (max-width: 480px) {
+  [data-concept="riso"] { --rs-off: 2px; }
+  [data-concept="riso"] .hero { box-shadow: 2px 2px 0 var(--rs-pk); }
+  [data-concept="riso"] :is(.hello, .hero h2, .hero .dd, .big, .onb h2) { text-shadow: 1px 1px 0 var(--rs-pk); }
+  [data-concept="riso"] .hello { font-size: 24px; }
+  [data-concept="riso"] .hero::before { width: 112px; height: 112px; right: -40px; top: -48px; }
+  [data-concept="riso"] .hero::after { width: 76px; height: 76px; right: 30px; top: -42px; }
+  [data-concept="riso"] :is(.pal, .md.alert, .toast) { box-shadow: 2px 2px 0 var(--rs-pk); }
+}
+@media (prefers-color-scheme: dark) {
+  [data-concept="riso"] { --rs-pk: #FF6FC0; --rs-bl: #4FB3FF; --rs-nv: #F4F1EA; --rs-on: #17161C;
+    --rs-dot: rgba(79,179,255,.09); --rs-hdot: rgba(255,111,192,.3); --rs-hl: rgba(255,111,192,.42); --rs-bl-l: rgba(79,179,255,.18); --rs-pk-l: rgba(255,111,192,.2); --rs-ye-l: rgba(255,232,0,.16);
+    --rs-pk-ink: #FFC4E3; --rs-ye-ink: #FFE98A; --rs-blend: screen;
+    --bg: #17161C; --sf: #23222A; --sf2: #2E2D37; --ink: #F4F1EA; --mut: #C8C4D4; --ac: #FF6FC0; --on-ac: #17161C; --act: #4FB3FF; --ac2: rgba(255,111,192,.16); --ln: rgba(244,241,234,.18);
+    --bc: #4FB3FF; --nav: #121116; --hd: #17161C; --nav-ink: #CFCADB; --nav-on-ink: #F4F1EA; --pos: #7FD6A0; --neg: #FF8FB8; --warn: #F5C76B; --focus: #8FD0FF; --sc: rgba(0,0,0,.6);
+    --hero: #23222A; --hero-c: #23222A; --on-hero: #F4F1EA; --b1: #FF6FC0; --b2: #4FB3FF; --b3: #F4F1EA; --b4: #FFB3DC; --b5: #9FD5FF; color-scheme: dark; }
+  [data-concept="riso"] .hero { background-image: linear-gradient(100deg, var(--sf) 30%, rgba(35,34,42,.55) 62%, rgba(35,34,42,0) 92%), radial-gradient(var(--rs-hdot) 1.4px, transparent 1.7px); }
+  [data-concept="riso"] .hero::before { opacity: .55; } [data-concept="riso"] .hero::after { opacity: .45; }
+  [data-concept="riso"] .btn.danger { background: #FF8FB8; color: #17161C; border-color: #F4F1EA; }
+  [data-concept="riso"] .btn { border-color: #F4F1EA; }
+  [data-concept="riso"] .btn.sec { border-color: var(--rs-bl); }
+  [data-concept="riso"] .bn-cell.on :is(b, .s) { color: var(--ink); }
+  [data-concept="riso"] .av { background: #1F6FAE; }
+  [data-concept="riso"] .sw { background: #6B6880; }
+  [data-concept="riso"] .sw::after { background: #F4F1EA; }
+  [data-concept="riso"] .prog { background: var(--sf2) radial-gradient(rgba(79,179,255,.35) .9px, transparent 1.2px) 0 0 / 4px 4px; }
+  [data-concept="riso"] .tcard .cv { background-color: #0F2E52; color: #F4F1EA; background-image: radial-gradient(rgba(255,111,192,.4) 1.3px, transparent 1.6px); }
+  [data-concept="riso"] .tcard .cv.c1 { background-color: #FF6FC0; color: #17161C; background-image: radial-gradient(rgba(23,22,28,.22) 1.3px, transparent 1.6px); }
+  [data-concept="riso"] .tcard .cv.c1 .dtag { background: #17161C; color: #F4F1EA; }
+  [data-concept="riso"] .tcard .cv.c2 { background-color: #133B63; } [data-concept="riso"] .tcard .cv.c3 { background-color: #2A2950; }
+  [data-concept="riso"] .ph { background: #2C5A80; } [data-concept="riso"] .map { background: #3E6C8F; }
+  [data-concept="riso"] .ph svg, [data-concept="riso"] .map svg.bgm { filter: grayscale(1) brightness(.75); mix-blend-mode: multiply; }
+  [data-concept="riso"] .toast { background: #F4F1EA; color: #17161C; }
+  [data-concept="riso"] .toast button { background: rgba(23,22,28,.08); color: #A0145C; }
+  [data-concept="riso"] .empty .ico { background: var(--sf2) radial-gradient(rgba(79,179,255,.5) 1.2px, transparent 1.5px) 0 0 / 5px 5px; color: #F4F1EA; }
+  [data-concept="riso"] .onb .art { color: #F4F1EA; background-image: radial-gradient(rgba(255,111,192,.32) 1.4px, transparent 1.7px); }
+  [data-concept="riso"] .cx-tl li.on { box-shadow: inset 3px 0 0 var(--rs-pk); }
+}
 /* 10종12차 마무리: 좁은 폭(390)에서 화면 제목이 말줄임으로 잘리던 것("돌아와서 마무리"·deco "예약 열리는 날"·"운영 시간 점검") → 부제목 없는 제목은 낱말 단위 2줄까지 */
 @media (max-width: 480px) { .hd h1:not(:has(.sub)) { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .hd h1:has(.sub) { font-size: 16px; }   /* 10종12차 마무리: 부제목(여행 이름)이 있는 제목은 2줄 대신 글자를 조금 줄여 한 줄에 */
@@ -1995,6 +2164,9 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 .csw[data-p="scrap"] .k { transform: rotate(-3deg); }
 .csw[data-p="scrap"] .k::before { content: ""; position: absolute; left: 7px; top: -3px; width: 11px; height: 5px; background: rgba(143,193,181,.85); transform: rotate(4deg); }
 .csw[data-p="scrap"] .l1 { box-shadow: 0 1px 0 2px rgba(226,184,75,.45); }
+/* 10종18차: 견본 riso(공용 concept-swatch.html 그대로) */
+.csw[data-p="riso"] { --b: radial-gradient(rgba(0,120,191,.22) .8px, transparent 1.1px) 0 0/4px 4px, #F4F1EA; --c: #F4F1EA; --i: #1A2A6C; --a: #FF48B0; --r: 3px; --bd: 0 0 0 1.5px #0078BF; --sh: 3px 3px 0 #FF48B0; }
+.csw[data-p="riso"] .p { mix-blend-mode: multiply; box-shadow: -2px -1px 0 rgba(0,120,191,.85); }
 .pal li.o .csw { flex: none; } /* 10종14차: ⌘K 디자인 항목 아이콘 자리 */
 /* 10종16차 마무리: 디자인 버튼 포커스 링 10앱 통일 — 흰 링(버튼에 붙음) + 진한 바깥 테두리 두 겹이라 라이트·다크·어떤 컨셉 바탕에서도 3:1 이상 */
 :is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
@@ -2984,7 +3156,7 @@ function palItems(q) {
     D.places.filter(p => p.trip === t.id && m(p.name)).forEach(p => out.push({ g: '장소', t: p.name, s: PC[p.cat][0], ic: 'pin', run: () => { S.plSel = p.id; go('places'); } }));
     D.trips.filter(x => m(x.name + ' ' + x.city)).forEach(x => out.push({ g: '여행', t: x.name, s: range(x), ic: 'globe', run: () => go('trip', x.id) }));
   }
-  /* 10종14차: 디자인 컨셉 20개 — 검색어가 있을 때만(이름·시대·디자인·컨셉·테마), 아이콘 자리에 견본 */
+  /* 10종14차: 디자인 컨셉 21개(10종18차: 20 → 21) — 검색어가 있을 때만(이름·시대·디자인·컨셉·테마), 아이콘 자리에 견본 */
   if (q) CONCEPTS.filter(([id, n, era]) => m(`디자인 컨셉 테마 ${n} ${era} ${id}`)).forEach(([id, n, era]) => out.push({ g: '디자인', t: '디자인: ' + n, s: era + (id === concept ? ' · 사용 중' : ''), cs: id, run: () => { window.setConcept(id); toast(`디자인을 ${n}${__jo(n, '(으)로')} 바꿨어요`); } }));
   return out;
 }
@@ -3080,7 +3252,7 @@ document.addEventListener('keydown', e => {
 });
 mqWide.addEventListener('change', render); mqTab.addEventListener('change', render);
 
-/* ===== 디자인 컨셉 20종 (localStorage 'design-concept' 를 다른 앱과 공유) ===== */   // 10종4차: 15종 → 17종 · 10종7차: 17종 → 19종 · 10종13차: 19종 → 20종
+/* ===== 디자인 컨셉 21종 (localStorage 'design-concept' 를 다른 앱과 공유) ===== */   // 10종4차: 15종 → 17종 · 10종7차: 17종 → 19종 · 10종13차: 19종 → 20종 · 10종18차: 20종 → 21종
 const CONCEPTS = [
   ['lg', '리퀴드 글래스', '10차 기본 · 2025', '콘텐츠는 밝은 불투명 카드, 탭바·상단 바·시트만 떠 있는 유리. 스프링처럼 반응하는 알약 버튼'],
   ['base', '클래식', '9차까지의 기본 디자인', '딥 틸 히어로와 촘촘한 숫자의 차분한 여행 플래너'],
@@ -3104,7 +3276,9 @@ const CONCEPTS = [
   ['editorial', '매거진 에디토리얼', '2010 매거진', '잘 만든 잡지 지면처럼: 큰 세리프 제목, 가는 괘선과 굵은 괘선, 넉넉한 여백, 번호 붙은 꼭지, 한 가지 강조색.'],
   ['blueprint', '청사진 설계도', '1950 청사진', '건축 설계도처럼: 파란 바탕에 흰 선, 모눈 격자, 치수선과 모서리 십자 표시, 고정폭 글꼴 주석.'],
   // 10종13차: 새 컨셉(스크랩북)
-  ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.']];
+  ['scrap', '스크랩북', '2015 다꾸', '손으로 꾸민 다이어리처럼: 종이 카드에 마스킹테이프, 스티커 배지, 형광펜 밑줄, 손글씨 제목.'],
+  // 10종18차: 새 컨셉(리소그래프)
+  ['riso', '리소그래프', '2019 독립출판', '독립출판 진처럼: 종이에 형광 분홍·파랑 잉크 두 도, 살짝 어긋난 겹침, 망점 그림자.']];
 /* 10종14차: 컨셉 견본 HTML — 장식용 그림이라 스크린리더에서 숨김 */
 function cswatch(id) { return '<span class="csw" data-p="' + id + '" aria-hidden="true"><i class="k"></i><i class="l1"></i><i class="l2"></i><i class="p"></i></span>'; }
 let concept = 'lg', dswOpen = false;
