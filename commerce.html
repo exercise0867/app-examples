@@ -5740,6 +5740,57 @@ details.bill[open] summary { margin-bottom: 8px; }
 [data-concept="win98"] #app :is(.t17rs, .t17sg, .t17pt) .seg > button:focus-visible { outline: 2px dotted var(--txt); outline-offset: -5px; }
 [data-concept="skeuo"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #A3301A; }
 @media (prefers-color-scheme: dark) { :root[data-concept="skeuo"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #FF9C86; } :root[data-concept="win98"] :is(.t17rs, .t17sg, .t17pt) .ferr { color: #FF9C9C; } }
+/* ================= 10종19차: 새 기기 받은 날 확인 · 다른 회사에서 갈아타기 · 돌봄 선생님 사용 안내 카드 ================= */
+.t19ub, .t19cg, .t19hp { display: flex; flex-direction: column; gap: 16px; }
+:is(.t19ub, .t19cg, .t19hp) > .aib { align-self: flex-start; }
+:is(.t19ub, .t19cg, .t19hp) .lbl { display: block; margin-top: 4px; }
+:is(.t19ub, .t19cg, .t19hp) :is(.seg, .chips) { margin-top: 4px; }
+:is(.t19ub, .t19cg, .t19hp) .oacts { flex-wrap: wrap; align-items: center; }
+:is(.t19ub, .t19cg, .t19hp) :is(.tmrow > span, .row > span, .mut) { word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+:is(.t19ub, .t19cg, .t19hp) .setrow > span:first-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t19ub, .t19cg, .t19hp) .sec { flex-wrap: wrap; gap: 4px 12px; }
+:is(.t19ub, .t19cg, .t19hp) .sec > :is(h3, b, h4) { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+:is(.t19ub, .t19cg, .t19hp) .sec > h3 { white-space: nowrap; }
+:is(.t19ub, .t19cg, .t19hp) .costack { display: flex; flex-direction: column; gap: 6px; }
+:is(.t19ub, .t19cg, .t19hp) .tmrow .costack { margin-top: 4px; }
+:is(.t19ub, .t19cg, .t19hp) .tmrow .oacts .btn { flex: none; padding-inline: 18px; }
+:is(.t19ub, .t19cg, .t19hp) .seg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(.t19ub, .t19cg, .t19hp) .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.t19ub, .t19cg, .t19hp) .seg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(.t19ub, .t19cg, .t19hp) .seg6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { :is(.t19ub, .t19cg, .t19hp) :is(.seg4, .seg6) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:is(.t19ub, .t19cg, .t19hp) .vrdet { background: transparent; border: 1px solid var(--ln); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--r-sm, 10px); min-width: 0; }
+:is(.t19ub, .t19cg, .t19hp) h4 { margin: 0; font-size: 16px; }
+:is(.t19ub, .t19cg) .rsrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 420px) { .t19cg .rsrow { grid-template-columns: minmax(0, 1fr); } }
+/* 10종19차: 새 기기 확인 — 칸마다 괜찮아요/문제 있어요 */
+.t19ub .ubrow { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--ln); min-width: 0; }
+.t19ub .ubrow > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.t19ub .ubrow > div:first-child > b { word-break: keep-all; }
+.t19ub .ubbad { color: var(--warn-t, var(--txt)); font-weight: 700; }
+@media (min-width: 900px) { .t19ub .ubrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); align-items: center; gap: 4px 16px; } .t19ub .ubrow > .seg { margin-top: 0; } .t19ub .ubrow > .setrow { grid-column: 1 / -1; } } /* 10종19차: 넓은 화면은 칸 이름 왼쪽 · 고르기 오른쪽 */
+/* 10종19차: 갈아타기 — 계산 결과 */
+.t19cg .cgsum .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.t19cg .cgsum .row > .num { white-space: nowrap; flex: none; }
+.t19cg .cgsum .cgtot { border-top: 1px solid var(--ln); padding-top: 6px; margin-top: 2px; font-weight: 800; }
+.t19cg .cgsum .cgtot > .num { font-size: 18px; }
+/* 10종19차: 돌봄 선생님 카드 — 큰 글씨 미리 보기 */
+.t19hp .hpcard { gap: 8px; }
+.t19hp .hpcard > b { font-size: 17px; word-break: keep-all; }
+.t19hp .hpdev { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; border-top: 1px solid var(--ln); }
+.t19hp .hpdev > b { word-break: keep-all; }
+.t19hp .hpdev dl { margin: 0; display: grid; grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr); gap: 2px 10px; font-size: 15px; line-height: 1.5; }
+.t19hp .hpdev dt { font-weight: 700; word-break: keep-all; }
+.t19hp .hpdev dd { margin: 0; word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+.t19hp .hpdev dt.no { color: var(--warn-t, var(--txt)); }
+@media (max-width: 420px) { .t19hp .hpdev dl { grid-template-columns: minmax(0, 1fr); } .t19hp .hpdev dd { margin-bottom: 4px; } }
+/* 10종19차: 컨셉 예외(짧게) */
+[data-concept="win98"] :is(.t19ub, .t19cg, .t19hp) .ferr { color: #800000; }
+[data-concept="win98"] #app :is(.t19ub, .t19cg, .t19hp) .seg > button:focus-visible { outline: 2px dotted var(--txt); outline-offset: -5px; }
+[data-concept="skeuo"] :is(.t19ub, .t19cg, .t19hp) .ferr { color: #A3301A; }
+@media (prefers-color-scheme: dark) { :root[data-concept="skeuo"] :is(.t19ub, .t19cg, .t19hp) .ferr { color: #FF9C86; } :root[data-concept="win98"] :is(.t19ub, .t19cg, .t19hp) .ferr { color: #FF9C9C; } }
+[data-concept="brutal"] :is(.t19ub, .t19cg, .t19hp) .vrdet { border-radius: 0; border: 2px solid var(--bk); }
+[data-concept="riso"] :is(.t19ub, .t19cg, .t19hp) .vrdet { border: 1.5px solid var(--rs-blue); border-radius: 3px; box-shadow: none; }
 /* 10종14차: 컨셉 견본 */
 .csw { --b: #EEF0F6; --c: #FFFFFF; --i: #1B1D24; --a: #4B30C6; --r: 6px; --bd: 0 0 0 1px rgba(0,0,0,.08); --sh: 0 2px 5px rgba(0,0,0,.12);
   position: relative; display: inline-block; flex: none; width: 46px; height: 32px; border-radius: 7px; overflow: hidden; vertical-align: middle;
@@ -6260,7 +6311,8 @@ function vDev() {
       <button class="setrow" data-a="qna"><span><span>제품 묻고 답하기</span><span class="mut">${qaLine()}</span></span>${ic('chev', 16)}</button><!-- 10종10차 -->
       <button class="setrow" data-a="showroom"><span><span>체험 매장 방문 예약</span><span class="mut">${srLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
       <button class="setrow" data-a="cond"><span><span>기기 상태 사진 기록</span><span class="mut">${cdLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
-      <button class="setrow" data-a="restart"><span><span>단수·정전 뒤 다시 켜기</span><span class="mut">${rsLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 --></section></div>`;
+      <button class="setrow" data-a="restart"><span><span>단수·정전 뒤 다시 켜기</span><span class="mut">${rsLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 -->
+      <button class="setrow" data-a="helper"><span><span>돌봄 선생님 사용 안내 카드</span><span class="mut">${hpLine()}</span></span>${ic('chev', 16)}</button><!-- 10종19차 --></section></div>`;
 }
 /* 기기 탭 › 검색: 기기·가이드·메뉴를 함께 찾아요 */
 function vSearch() {
@@ -6393,6 +6445,7 @@ function vCare() {
       <button class="setrow" data-a="precheck"><span><span>방문 전 기기 상태 알리기</span><span class="mut">${pcLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
       <button class="setrow" data-a="absent"><span><span>집에 없을 때 방문 받기</span><span class="mut">${abLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
       <button class="setrow" data-a="sign"><span><span>가끔 생기는 이상 기록</span><span class="mut">${sgLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 -->
+      <button class="setrow" data-a="unbox"><span><span>새 기기 받은 날 확인</span><span class="mut">${ubLine()}</span></span>${ic('chev', 16)}</button><!-- 10종19차 -->
       <button class="setrow" data-a="wq"><span><span>정수기 수질 리포트</span><span class="mut">정수 TDS ${WATER.tout}ppm · 잔류염소 · 무료 수질 검사</span></span>${ic('chev', 16)}</button><!-- 22차 --></section>
     <section class="cosec" aria-label="고장 자가 진단"><div class="sec"><h3>고장 자가 진단</h3></div><div class="mut">증상을 고르면 순서대로 해결 방법을 보여 드려요. 해결되지 않으면 바로 A/S를 접수할 수 있어요.</div>
       <div class="chips">${s.devs.slice(0, 6).map(d => `<button class="chip" data-a="diag" data-v="${d.id}">${ic(KI[d.k], 14, 2)}${d.n}</button>`).join('')}</div><button class="setrow" data-a="urgent"><span><span>물이 새거나 타는 냄새가 나면</span><span class="mut">${ugLine()}</span></span>${ic('chev', 16)}</button><!-- 10종5차 -->
@@ -6481,6 +6534,7 @@ function vRent() {
       <button class="setrow" data-a="tnc"><span><span>약관·요금 변경 안내</span><span class="mut">${tnLine()}</span></span>${ic('chev', 16)}</button><!-- 10종12차 -->
       <button class="setrow" data-a="refurb"><span><span>전시·리퍼 제품 특가</span><span class="mut">${rzLine()}</span></span>${ic('chev', 16)}</button><!-- 10종16차 -->
       <button class="setrow" data-a="parent"><span><span>부모님 댁 함께 챙기기</span><span class="mut">${ptLine()}</span></span>${ic('chev', 16)}</button><!-- 10종17차 -->
+      <button class="setrow" data-a="switch"><span><span>다른 회사에서 갈아타기</span><span class="mut">${cgLine()}</span></span>${ic('chev', 16)}</button><!-- 10종19차 -->
       <button class="setrow" data-a="trial"><span><span>신제품 무료 체험</span><span class="mut">${trLine()}</span></span>${ic('chev', 16)}</button><!-- 10종2차 -->
       <button class="setrow" data-a="expiry"><span><span>렌탈 만기 플래너</span><span class="mut">${exLine()}</span></span>${ic('chev', 16)}</button><!-- 10종3차 -->
       <button class="setrow" data-a="site"><span><span>설치 공간 사전 확인</span><span class="mut">${stLine()}</span></span>${ic('chev', 16)}</button><!-- 10종3차 -->
@@ -6548,8 +6602,8 @@ const vPay = () => `<div class="wrap pg payp"><h1 class="d-only">결제 수단</
   <section class="cosec"><button class="setrow" data-a="paym"><span><span>결제 수단 등록·관리</span><span class="mut">새 카드·계좌 등록 · 지우기 · 청구서 받는 방법</span></span>${ic('chev', 16)}</button></section><!-- 26차 --></div>`;
 /* ---------- MY ---------- */
 function vMy() {
-  const G = [['케어', [[`방문 일정 (${s.visit.d})`, 'visit'], ['방문 관리 평가', 'review'] /* 18차 */, ['케어 이력', 'hist'], ['고장 자가 진단 · A/S', 'diag'], ['필터 정기배송', 'subs'], ['소모품 스토어', 'shop'] /* 26차 */, ['홈케어 서비스', 'hcs'] /* 27차 */, ['필터 수거·재활용', 'eco'] /* 28차 */, ['관리사·방문 선호', 'mgp'] /* 29차 */, ['방문 관리 결과', 'vrep'] /* 10종1차 */, ['A/S 대체 기기', 'loan'] /* 10종2차 */, ['방문자 본인 확인', 'verify'] /* 10종3차 */, ['긴급 출동 A/S', 'urgent'] /* 10종5차 */, ['여분 소모품 보관함', 'spare'] /* 10종6차 */, ['서비스 약속 보상', 'promise'] /* 10종8차 */, ['수리 견적 확인', 'repq'], ['상담 전화 예약', 'callbk'] /* 10종9차 */, ['반복 고장 교환 요청', 'lemon'] /* 10종10차 */, ['방문 전 기기 상태 알리기', 'precheck'] /* 10종12차 */, ['집에 없을 때 방문 받기', 'absent'], ['기기 상태 사진 기록', 'cond'] /* 10종16차 */, ['단수·정전 뒤 다시 켜기', 'restart'], ['가끔 생기는 이상 기록', 'sign'] /* 10종17차 */, ['케어 달력', 'cal'], ['수질 리포트', 'wq'] /* 22차 */]],
-    ['렌탈', [[`렌탈 계약 (${s.ctr.length})`, 'go', 'rent'], ['청구 내역', 'bills'], ['결제 수단 · 결제일', 'pay'], ['위약금 계산기', 'calc'], ['기기 교체·추가 견적', 'quote'] /* 18차 */, ['멤버십 · 포인트', 'mem'], ['친구 추천', 'ref'] /* 22차 */, ['증명서·서류 발급', 'docs'], ['관리 플랜 변경', 'plan'] /* 24차 */, ['쿠폰함', 'coupon'], ['반납·해지 신청', 'term'] /* 25차 */, ['결제 수단 관리', 'paym'], ['명의 변경·계약 승계', 'xfer'] /* 26차 */, ['안심 케어 보장', 'prot'] /* 28차 */, ['케어 선물하기', 'gift'] /* 29차 */, ['납부 유예·분할', 'dfr'] /* 10종1차 */, ['신제품 무료 체험', 'trial'] /* 10종2차 */, ['렌탈 만기 플래너', 'expiry'], ['설치 공간 사전 확인', 'site'] /* 10종3차 */, ['요금 확인 요청', 'billq'] /* 10종5차 */, ['받을 수 있는 할인 찾기', 'perk'] /* 10종6차 */, ['렌탈·구매 비교', 'buyvs'] /* 10종8차 */, ['기기별 결제 나누기', 'paysp'] /* 10종10차 */, ['약관·요금 변경 안내', 'tnc'], ['체험 매장 방문 예약', 'showroom'] /* 10종12차 */, ['전시·리퍼 제품 특가', 'refurb'] /* 10종16차 */, ['부모님 댁 함께 챙기기', 'parent'] /* 10종17차 */]],
+  const G = [['케어', [[`방문 일정 (${s.visit.d})`, 'visit'], ['방문 관리 평가', 'review'] /* 18차 */, ['케어 이력', 'hist'], ['고장 자가 진단 · A/S', 'diag'], ['필터 정기배송', 'subs'], ['소모품 스토어', 'shop'] /* 26차 */, ['홈케어 서비스', 'hcs'] /* 27차 */, ['필터 수거·재활용', 'eco'] /* 28차 */, ['관리사·방문 선호', 'mgp'] /* 29차 */, ['방문 관리 결과', 'vrep'] /* 10종1차 */, ['A/S 대체 기기', 'loan'] /* 10종2차 */, ['방문자 본인 확인', 'verify'] /* 10종3차 */, ['긴급 출동 A/S', 'urgent'] /* 10종5차 */, ['여분 소모품 보관함', 'spare'] /* 10종6차 */, ['서비스 약속 보상', 'promise'] /* 10종8차 */, ['수리 견적 확인', 'repq'], ['상담 전화 예약', 'callbk'] /* 10종9차 */, ['반복 고장 교환 요청', 'lemon'] /* 10종10차 */, ['방문 전 기기 상태 알리기', 'precheck'] /* 10종12차 */, ['집에 없을 때 방문 받기', 'absent'], ['기기 상태 사진 기록', 'cond'] /* 10종16차 */, ['단수·정전 뒤 다시 켜기', 'restart'], ['가끔 생기는 이상 기록', 'sign'] /* 10종17차 */, ['새 기기 받은 날 확인', 'unbox'], ['돌봄 선생님 사용 안내 카드', 'helper'] /* 10종19차 */, ['케어 달력', 'cal'], ['수질 리포트', 'wq'] /* 22차 */]],
+    ['렌탈', [[`렌탈 계약 (${s.ctr.length})`, 'go', 'rent'], ['청구 내역', 'bills'], ['결제 수단 · 결제일', 'pay'], ['위약금 계산기', 'calc'], ['기기 교체·추가 견적', 'quote'] /* 18차 */, ['멤버십 · 포인트', 'mem'], ['친구 추천', 'ref'] /* 22차 */, ['증명서·서류 발급', 'docs'], ['관리 플랜 변경', 'plan'] /* 24차 */, ['쿠폰함', 'coupon'], ['반납·해지 신청', 'term'] /* 25차 */, ['결제 수단 관리', 'paym'], ['명의 변경·계약 승계', 'xfer'] /* 26차 */, ['안심 케어 보장', 'prot'] /* 28차 */, ['케어 선물하기', 'gift'] /* 29차 */, ['납부 유예·분할', 'dfr'] /* 10종1차 */, ['신제품 무료 체험', 'trial'] /* 10종2차 */, ['렌탈 만기 플래너', 'expiry'], ['설치 공간 사전 확인', 'site'] /* 10종3차 */, ['요금 확인 요청', 'billq'] /* 10종5차 */, ['받을 수 있는 할인 찾기', 'perk'] /* 10종6차 */, ['렌탈·구매 비교', 'buyvs'] /* 10종8차 */, ['기기별 결제 나누기', 'paysp'] /* 10종10차 */, ['약관·요금 변경 안내', 'tnc'], ['체험 매장 방문 예약', 'showroom'] /* 10종12차 */, ['전시·리퍼 제품 특가', 'refurb'] /* 10종16차 */, ['부모님 댁 함께 챙기기', 'parent'] /* 10종17차 */, ['다른 회사에서 갈아타기', 'switch'] /* 10종19차 */]],
     ['우리 집', [['가족 구성원 · 권한', 'fam'], ['월간 케어 리포트', 'report'], ['1년 케어 리포트', 'yrep'] /* 24차 */, ['제품 후기', 'prv'] /* 25차 */, ['이사 · 설치 이전', 'move'], ['장기 부재 케어', 'away'] /* 18차 */, ['전기 사용량·절약', 'enrg'], ['소프트웨어 업데이트', 'fw'] /* 27차 */, ['예약 운전', 'sch'] /* 28차 */, ['안전 점검·리콜', 'rcl'] /* 29차 */, ['집 안 위치 변경', 'relo'] /* 10종1차 */, ['꽃가루·황사 케어', 'allergy'] /* 10종5차 */, ['아이 안전 모드', 'kids'] /* 10종6차 */, ['숨은 기능 써 보기', 'hfeat'] /* 10종8차 */, ['집 공사 중 기기 보호', 'reno'] /* 10종9차 */]], /* 16차 */
     ['계정·도움', [['알림', 'noti'], ['고객센터', 'cs'], ['1:1 상담 채팅', 'chat'] /* 22차 */, ['제품 묻고 답하기', 'qna'] /* 10종10차 */, ['개인정보·동의 관리', 'priv'] /* 10종2차 */, ['설정', 'set']]]];
   const mm = `<nav class="mymenu" aria-label="MY 메뉴"><h4>MY 케어온</h4>${G.map(([g, L]) => `<span class="mgh">${g}</span>${L.map(([m, a, v]) => `<button data-a="${a}"${v ? ` data-v="${v}"` : ''}>${m}${ic('chev', 16)}</button>`).join('')}`).join('')}
@@ -6599,6 +6653,7 @@ const MENU = () => [
     ['고장 자가 진단', '증상 → 해결 단계 → A/S', 'diag', '', '고장 진단 에러 안됨 소음 냄새'], ['A/S 접수', `접수 ${s.as.length}건`, 'as', '', 'AS 수리 접수 고장'], ['케어 이력', `${s.clog.length}건`, 'hist', '', '이력 기록 타임라인'], ['필터 정기배송', `진행 중 ${s.subs.filter(x => x.st === 'on').length}개`, 'subs', '', '정기배송 구독 필터 소모품'],
     /* 26차 */ ['소모품 스토어', spOpen().length ? `주문 ${spOpen().length}건 진행 중 · 장바구니 ${spCnt()}개` : `내 기기 맞춤 필터·세척 키트 · 장바구니 ${spCnt()}개`, 'shop', '', '소모품 스토어 쇼핑 구매 주문 장바구니 필터 사기 배송 단품'],
     /* 27차 */ ['홈케어 서비스', hcOpen().length ? `예약 ${hcOpen().length}건 진행 중` : '매트리스 딥클리닝 · 에어컨·세탁기 분해 세척 · 소파 살균', 'hcs', '', '홈케어 청소 세척 딥클리닝 에어컨 세탁기 소파 매트리스 후드 예약 서비스'],
+    /* 10종19차 */ ['새 기기 받은 날 확인', ubLine(), 'unbox', '', '새 기기 새 제품 설치 첫날 받은 날 확인 검수 초기 불량 찍힘 흠집 구성품 빠짐 교환 무상 수리 14일'], ['다른 회사에서 갈아타기', cgLine(), 'switch', '', '갈아타기 다른 회사 타사 렌탈 옮기기 위약금 지원 대신 축하금 철거 설치 같은 날 바꾸기'], ['돌봄 선생님 사용 안내 카드', hpLine(), 'helper', '', '돌봄 선생님 가사 도우미 시터 이모님 어르신 돌봄 사용법 쓰는 법 안내 카드 문자 링크 공유'],
     /* 10종17차 */ ['단수·정전 뒤 다시 켜기', rsLine(), 'restart', '', '단수 정전 물 끊김 전기 끊김 관리사무소 공지 물탱크 청소 첫 물 버리기 녹물 다시 켜기 재가동'], ['가끔 생기는 이상 기록', sgLine(), 'sign', '', '가끔 간헐 이상 소리 냄새 물 샘 누수 오류 표시 녹음 기록 일지 패턴 밤마다'], ['부모님 댁 함께 챙기기', ptLine(), 'parent', '', '부모님 댁 부모님 집 시댁 친정 효도 대신 확인 대신 결제 떨어져 사는 가족 연결'],
     /* 10종16차 */ ['집에 없을 때 방문 받기', abLine(), 'absent', '', '집에 없을 때 부재 중 방문 비대면 맞벌이 출입 번호 도어락 열쇠 경비실 대신 맞이 입실 퇴실 사진'], ['기기 상태 사진 기록', cdLine(), 'cond', '', '상태 기록 사진 흠집 긁힘 외관 겉모습 반납 전 이사 전 파손비 증거 관리사 확인'], ['전시·리퍼 제품 특가', rzLine(), 'refurb', '', '리퍼 전시 제품 전시품 특가 할인 싸게 빌리기 반품 재고 입고 알림 잡아 두기'],
     /* 10종12차 */ ['약관·요금 변경 안내', tnLine(), 'tnc', '', '약관 변경 요금 인상 가격 조정 렌탈료 조정 서비스 개편 바뀌는 내용 동의 이의 제기 위약금 없이 해지'], ['방문 전 기기 상태 알리기', pcLine(), 'precheck', '', '방문 전 미리 알리기 사전 점검 기기 상태 증상 관리사 부품 챙겨 오기 체크'], ['체험 매장 방문 예약', srLine(), 'showroom', '', '체험 매장 쇼룸 체험관 매장 방문 예약 안마의자 매트리스 직접 앉아 누워 보기 상담'],
@@ -6744,7 +6799,7 @@ function paint() {
   if (s.loading) main = vSkel();
   /* 15차: 깊은 화면 = 기기 상세·기기 추가·방문·가이드·진단·A/S·이력·계약·청구·위약금·정기배송·멤버십·결제 + 공통(알림·설정·전체 메뉴·고객센터) */
   else if (t) main = { dev: vDevD, pair: vPair, visit: vVisit, guide: vGuide, diag: vDiag, as: vAs, hist: vHist, ctr: vCtr, bills: vBills, calc: vCalc, subs: vSubs, mem: vMem, pay: vPay,
-    noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone /* 16차 */, quote: vQuote, review: vReview, away: vAway /* 18차 */, ...V22 /* 22차: 상담 채팅·수질·달력·친구 추천 */, ...V24 /* 24차: 1년 리포트·서류·관리 플랜 */, ...V25 /* 25차: 쿠폰함·제품 후기·반납·해지 */, ...V26 /* 26차: 결제 수단 관리·소모품 스토어·명의 변경 */, ...V27 /* 27차: 전기 사용량·소프트웨어 업데이트·홈케어 서비스 */, ...V28, ...VT2 /* 10종2차: 무료 체험·대체 기기·개인정보 동의 */, ...VT3 /* 10종3차: 렌탈 만기·방문자 확인·설치 공간 */, ...VT5 /* 10종5차: 요금 확인·꽃가루 케어·긴급 출동 */, ...VT6 /* 10종6차: 아이 안전·할인 찾기·여분 보관함 */, ...VT8 /* 10종8차: 렌탈·구매 비교·약속 보상·숨은 기능 */, ...VT9 /* 10종9차: 수리 견적·공사 보호·전화 예약 */, ...VT10 /* 10종10차: 반복 고장 교환·묻고 답하기·결제 나누기 */, ...VT12 /* 10종12차: 약관·요금 변경 안내·방문 전 상태·체험 매장 */, ...VT16 /* 10종16차: 집에 없을 때 방문·상태 사진 기록·리퍼 특가 */, ...VT17 /* 10종17차: 단수·정전 뒤 다시 켜기·이상 기록·부모님 댁 */, ...VT1 /* 10종1차: 방문 결과·납부 유예·위치 변경 */, ...V29 /* 29차: 케어 선물하기·관리사·방문 선호·안전 점검 */ /* 28차: 예약 운전·안심 케어 보장·필터 수거 */ }[t.t](t);
+    noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone /* 16차 */, quote: vQuote, review: vReview, away: vAway /* 18차 */, ...V22 /* 22차: 상담 채팅·수질·달력·친구 추천 */, ...V24 /* 24차: 1년 리포트·서류·관리 플랜 */, ...V25 /* 25차: 쿠폰함·제품 후기·반납·해지 */, ...V26 /* 26차: 결제 수단 관리·소모품 스토어·명의 변경 */, ...V27 /* 27차: 전기 사용량·소프트웨어 업데이트·홈케어 서비스 */, ...V28, ...VT2 /* 10종2차: 무료 체험·대체 기기·개인정보 동의 */, ...VT3 /* 10종3차: 렌탈 만기·방문자 확인·설치 공간 */, ...VT5 /* 10종5차: 요금 확인·꽃가루 케어·긴급 출동 */, ...VT6 /* 10종6차: 아이 안전·할인 찾기·여분 보관함 */, ...VT8 /* 10종8차: 렌탈·구매 비교·약속 보상·숨은 기능 */, ...VT9 /* 10종9차: 수리 견적·공사 보호·전화 예약 */, ...VT10 /* 10종10차: 반복 고장 교환·묻고 답하기·결제 나누기 */, ...VT12 /* 10종12차: 약관·요금 변경 안내·방문 전 상태·체험 매장 */, ...VT16 /* 10종16차: 집에 없을 때 방문·상태 사진 기록·리퍼 특가 */, ...VT17 /* 10종17차: 단수·정전 뒤 다시 켜기·이상 기록·부모님 댁 */, ...VT19 /* 10종19차: 새 기기 확인·갈아타기·선생님 안내 카드 */, ...VT1 /* 10종1차: 방문 결과·납부 유예·위치 변경 */, ...V29 /* 29차: 케어 선물하기·관리사·방문 선호·안전 점검 */ /* 28차: 예약 운전·안심 케어 보장·필터 수거 */ }[t.t](t);
   /* 9차 틀: 탭 = 홈·기기·케어·렌탈·MY, 하위 뷰 = 검색(기기) */
   else main = { home: vHome, dev: vDev, search: vSearch, care: vCare, rent: vRent, my: vMy }[s.tab]();
   main = rtNetBar() /* 21차: 오프라인·느림·오류 띠 */ + crumbH() + main;
@@ -6914,7 +6969,7 @@ const ACT = {
   noti: () => push('noti'),
   notiall: () => s.noti.forEach(n => n.rd = true), notidel: v => { const i = +v, n = s.noti[i]; if (!n) return; s.noti.splice(i, 1); /* 13차: 되돌리기 */ aiToast('알림을 지웠어요', () => s.noti.splice(Math.min(i, s.noti.length), 0, n)); },
   notigo: v => { const n = s.noti[+v]; if (!n) return; n.rd = true;
-    if (n.dev && devBy(n.dev)) return ACT.dev(n.dev); if (n.go === 'visit') return ACT.visit(); if (['fam', 'move', 'report', 'quote', 'review', 'away' /* 18차 */, 'chat', 'wq', 'cal', 'ref' /* 22차 */, 'yrep', 'docs', 'plan' /* 24차 */, 'coupon', 'prv', 'term' /* 25차 */, 'paym', 'shop', 'xfer' /* 26차 */, 'enrg', 'fw', 'hcs' /* 27차 */, 'sch', 'prot', 'eco' /* 28차 */, 'gift', 'mgp', 'rcl' /* 29차 */, 'vrep', 'dfr', 'relo' /* 10종1차 */, 'trial', 'loan', 'priv' /* 10종2차 */, 'expiry', 'verify', 'site' /* 10종3차 */, 'billq', 'allergy', 'urgent' /* 10종5차 */, 'kids', 'perk', 'spare' /* 10종6차 */, 'buyvs', 'promise', 'hfeat' /* 10종8차 */, 'repq', 'reno', 'callbk' /* 10종9차 */, 'lemon', 'qna', 'paysp' /* 10종10차 */, 'tnc', 'precheck', 'showroom' /* 10종12차 */, 'absent', 'cond', 'refurb' /* 10종16차 */, 'restart', 'sign', 'parent' /* 10종17차 */].includes(n.go)) return ACT[n.go](); /* 16차 */ if (n.go === 'bills') return ACT.bills(); ACT.go(n.go || 'care'); },
+    if (n.dev && devBy(n.dev)) return ACT.dev(n.dev); if (n.go === 'visit') return ACT.visit(); if (['fam', 'move', 'report', 'quote', 'review', 'away' /* 18차 */, 'chat', 'wq', 'cal', 'ref' /* 22차 */, 'yrep', 'docs', 'plan' /* 24차 */, 'coupon', 'prv', 'term' /* 25차 */, 'paym', 'shop', 'xfer' /* 26차 */, 'enrg', 'fw', 'hcs' /* 27차 */, 'sch', 'prot', 'eco' /* 28차 */, 'gift', 'mgp', 'rcl' /* 29차 */, 'vrep', 'dfr', 'relo' /* 10종1차 */, 'trial', 'loan', 'priv' /* 10종2차 */, 'expiry', 'verify', 'site' /* 10종3차 */, 'billq', 'allergy', 'urgent' /* 10종5차 */, 'kids', 'perk', 'spare' /* 10종6차 */, 'buyvs', 'promise', 'hfeat' /* 10종8차 */, 'repq', 'reno', 'callbk' /* 10종9차 */, 'lemon', 'qna', 'paysp' /* 10종10차 */, 'tnc', 'precheck', 'showroom' /* 10종12차 */, 'absent', 'cond', 'refurb' /* 10종16차 */, 'restart', 'sign', 'parent' /* 10종17차 */, 'unbox', 'switch', 'helper' /* 10종19차 */].includes(n.go)) return ACT[n.go](); /* 16차 */ if (n.go === 'bills') return ACT.bills(); ACT.go(n.go || 'care'); },
   set: () => push('set'), all: () => { if (!topPage() || topPage().t !== 'all') { s.allq = ''; s.stack.push({ t: 'all' }); } }, cs: () => push('cs'),
   faq: v => s.faqOpen = s.faqOpen === +v ? -1 : +v,
   fset: v => { const i = v.indexOf(','), k = v.slice(0, i), x = v.slice(i + 1); s.f[k] = x === '-' ? '' : /^\d+$/.test(x) ? +x : x; delete s.fErr[k]; },
@@ -6934,7 +6989,7 @@ const ACT = {
   hwshow: v => { const st = hwSt(); st.hide = st.hide.filter(x => x !== v); s.hw = st; hwF = [`hw-hd-${v}`]; toast(`${hwName(v)} 위젯을 다시 보여요`); },
   hwreset: () => { s.hw = null; toast(pzAny(pz.a) ? '홈 위젯을 맞춤 추천 구성으로 되돌렸어요' : '홈 위젯을 기본 구성으로 되돌렸어요'); /* 20차 */ },
   resetdemo: () => ask('데모 데이터를 초기화할까요?', '기기 설정·방문 일정·케어 기록·A/S 등 이 브라우저에 저장된 예시 데이터가 처음 상태로 돌아가요. 디자인 컨셉은 그대로예요.', '초기화', () => {
-    try { localStorage.removeItem(SKEY); localStorage.removeItem(PZKEY); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차 */ Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차 */ Object.values(KT1).forEach(k => localStorage.removeItem(k)); /* 10종1차 */ Object.values(KT2).forEach(k => localStorage.removeItem(k)); /* 10종2차 */ Object.values(KT3).forEach(k => localStorage.removeItem(k)); /* 10종3차 */ Object.values(KT5).forEach(k => localStorage.removeItem(k)); /* 10종5차 */ Object.values(KT6).forEach(k => localStorage.removeItem(k)); /* 10종6차 */ Object.values(KT8).forEach(k => localStorage.removeItem(k)); /* 10종8차 */ Object.values(KT9).forEach(k => localStorage.removeItem(k)); /* 10종9차 */ Object.values(KT10).forEach(k => localStorage.removeItem(k)); /* 10종10차 */ Object.values(KT12).forEach(k => localStorage.removeItem(k)); /* 10종12차 */ Object.values(KT16).forEach(k => localStorage.removeItem(k)); /* 10종16차 */ Object.values(KT17).forEach(k => localStorage.removeItem(k)); /* 10종17차 */ } catch (e) {} try { history.replaceState(null, ''); } catch (e) {} location.reload(); })
+    try { localStorage.removeItem(SKEY); localStorage.removeItem(PZKEY); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차 */ Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차 */ Object.values(KT1).forEach(k => localStorage.removeItem(k)); /* 10종1차 */ Object.values(KT2).forEach(k => localStorage.removeItem(k)); /* 10종2차 */ Object.values(KT3).forEach(k => localStorage.removeItem(k)); /* 10종3차 */ Object.values(KT5).forEach(k => localStorage.removeItem(k)); /* 10종5차 */ Object.values(KT6).forEach(k => localStorage.removeItem(k)); /* 10종6차 */ Object.values(KT8).forEach(k => localStorage.removeItem(k)); /* 10종8차 */ Object.values(KT9).forEach(k => localStorage.removeItem(k)); /* 10종9차 */ Object.values(KT10).forEach(k => localStorage.removeItem(k)); /* 10종10차 */ Object.values(KT12).forEach(k => localStorage.removeItem(k)); /* 10종12차 */ Object.values(KT16).forEach(k => localStorage.removeItem(k)); /* 10종16차 */ Object.values(KT17).forEach(k => localStorage.removeItem(k)); /* 10종17차 */ Object.values(KT19).forEach(k => localStorage.removeItem(k)); /* 10종19차 */ } catch (e) {} try { history.replaceState(null, ''); } catch (e) {} location.reload(); })
 };
 /* 15차: 폼 제출 → 동작 (요청사항 · A/S · Wi-Fi 비밀번호 · 기기 이름) */
 const FORMS = { memo: 'memosub', as: 'assub', pair: 'pairnext', pairname: 'pairname' };
@@ -6961,7 +7016,7 @@ const jo = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); 
 /* 15차: 질문 해석 — 낱말 규칙으로 의도(고장 진단 · 공기 · 필터 · 방문 · 요금 · 수면 · 물)를 골라요 */
 function aiParse(q) {
   const t = String(q || ''), has = re => re.test(t);
-  const k = has(/오류/) ? 'fail' : has(/단수|정전|물이? ?(안 ?나와|끊)|전기가? ?(나가|끊)|녹물/) ? 'restart' : has(/(가끔|간헐|때때로|밤마다|가끔씩|어쩌다|이따금).{0,16}(소리|냄새|물이? ?새|오류|이상)|이상 ?(기록|일지)/) ? 'sign' : has(/부모님 ?(댁|집)|(엄마|아빠|시댁|친정|본가).{0,4}(집|정수기|비데|기기|렌탈)|떨어져 ?사(는|시)/) ? 'parent' /* 10종17차 */ : has(/집에 ?없(을|는|어도|으면).{0,12}(방문|관리)|부재 ?중 ?방문|비대면 ?방문|출입 ?번호|도어락|열쇠 ?맡|대신 ?맞이/) ? 'absent' : has(/흠집|긁힘|외관|겉모습|상태 ?(사진|기록)|사진.{0,4}(남겨|기록)|파손비/) ? 'cond' : has(/리퍼|전시 ?(제품|품|상품)|싸게 ?빌리/) ? 'refurb' /* 10종16차 */ : has(/약관|(요금|가격|렌탈료).{0,4}(인상|조정|오른|올라|바뀐|바뀌)|변경 ?안내/) ? 'tnc' : has(/(방문|관리사).{0,8}(전에|오기 ?전).{0,12}(알리|알려|미리)|미리 ?알리|사전 ?(점검|체크)/) ? 'precheck' : has(/매장|쇼룸|체험관|직접 ?(앉아|누워)/) ? 'showroom' /* 10종12차 */ : has(/(같은|자꾸|또|계속|반복).{0,6}(고장|고쳐|수리)|새 ?제품으로 ?(교환|바꿔)/) ? 'lemon' : has(/써 ?본 ?사람|묻고 ?답|제품.{0,6}질문|질문.{0,4}(남기|올리)/) ? 'qna' : has(/(카드|결제).{0,10}(나눠|나누|따로|각각)|(남편|아내|배우자|가족).{0,6}카드/) ? 'paysp' /* 10종10차 */ : has(/수리비|유상|견적.{0,8}(승인|왔|확인|비싸|내야)/) ? 'repq' : has(/공사|인테리어|리모델링|도배|장판/) ? 'reno' : has(/(전화|통화).{0,10}(예약|원하는 ?시간|받을 ?수|받고 ?싶)|콜백|상담.{0,4}예약/) ? 'callbk' /* 10종9차 */ : has(/숨은 ?기능|기능.{0,6}(더 ?있|모르|안 ?써|알려|추천)|잘 ?쓰는 ?법|활용 ?법/) ? 'hfeat' : has(/보상|지각|(관리사|기사|방문|배송|택배|연락).{0,8}(늦|안 ?왔|안 ?와|오지 ?않|없었)/) ? 'promise' : has(/(사는|구매|일시불|사서|살까).{0,10}(렌탈|나아|나을|유리|비교|싸)|렌탈.{0,8}(구매|사는|비교|유리)|사는 ?게 ?나/) ? 'buyvs' /* 10종8차 */ : has(/아이 ?안전|어린이|키즈|아이가 ?(정수기|온수|버튼|만져|만지|눌러|누르)|온수 ?잠금|차일드/) ? 'kids' : has(/할인.{0,6}(더|찾|받을 ?수|신청|자격)|다자녀|복지 ?할인|장애인|국가유공자|수급|차상위|출산|어르신 ?할인|렌탈료.{0,6}(줄이|아끼|낮추)/) ? 'perk' : has(/여분|재고|쌓였|쌓여|보관 ?기한|필터가 ?(너무 ?)?많/) ? 'spare' /* 10종6차 */ : has(/(두 ?번|이중) ?(청구|결제|나갔|나간|빠져|빠졌)|잘못 ?(청구|나갔|나간|결제)|요금 ?(확인 ?요청|이의|정정)|청구.{0,6}(이상|틀|잘못)|요금이 ?(이상|틀|더 ?나)|할인이 ?(빠졌|안 ?됐)/) ? 'billq' : has(/꽃가루|황사|알레르기|알러지|비염|재채기|콧물/) ? 'allergy' : has(/물이 ?(새|샌|넘쳐|흘러)|누수|타는 ?냄새|연기가|불꽃|스파크|차단기|감전|전기가 ?튀|긴급|멈추지 ?않|끼었|끼여/) ? 'urgent' /* 10종5차 */ : has(/만기|약정 ?(끝|만료|다 ?되)|렌탈 ?(끝|끝나)|소유권|인수(하|할|해)?/) ? 'expiry' : has(/사칭|본인 ?확인|진짜 ?(직원|관리사|기사)|(직원|관리사|기사)[가이]? ?진짜|가짜|확인 ?코드|낯선 ?사람|문 ?열(어|기)/) ? 'verify' : has(/들어갈|설치 ?(공간|자리|가능)|치수|공간이 ?(되|있|충분)|자리가 ?(되|있|충분)|크기가 ?맞/) ? 'site' /* 10종3차 */ : has(/무료 ?체험|체험 ?(신청|해 ?볼|하고|가능|할 ?수)|미리 ?써|써 ?보고 ?(싶|정|결정)/) ? 'trial' : has(/대체 ?기기|임시 ?기기|대여|빌려 ?(주|줄|쓸|써)|수리 ?(동안|하는 ?동안|맡긴)|고치는 ?동안/) ? 'loan' : has(/개인 ?정보|마케팅|광고 ?(문자|메일|전화)|수신 ?(동의|거부)|정보 ?제공 ?동의|내 ?정보 ?(열람|내려|다운|받)|동의 ?(철회|관리|거두)/) ? 'priv' /* 10종2차 */ : has(/방문 ?(결과|보고서)|관리 ?결과|결과지|(지난|저번) ?방문.*(뭘|무엇|뭐)|뭘 ?(했|바꿨|교체했)/) ? 'vrep' : has(/유예|분할|나눠 ?(내|낼)|미뤄|미룰|형편|(요금|렌탈료).*(내기|낼 ?수|내기가) ?(어려|힘들|없)|내기 ?어려/) ? 'dfr' : !has(/이사/) && has(/(다른 ?방|옆 ?방|안방|거실|주방|욕실|베란다)(으)?로 ?(옮|이동)|위치 ?(변경|이동|옮|바꾸)|자리 ?(옮|바꾸|이동)|옮길 ?수|옮기고|옮기려/) ? 'relo' /* 10종1차 */ : has(/선물/) ? 'gift' : has(/관리사 ?(를 |을 )?(바꾸|바꿔|변경|교체)|다른 ?관리사|방문 ?선호|편한 ?(요일|시간)/) ? 'mgp' : has(/리콜|안전 ?점검|무상 ?(부품 ?)?(교체|점검)|결함|시리얼/) ? 'rcl' /* 29차 */ : has(/예약 ?운전|운전 ?예약|타이머|(켜짐|꺼짐) ?예약|시에 ?(자동으로 ?)?(켜|꺼)|매일 .*(켜|꺼)|요일마다/) ? 'sch' : has(/보장|보험|파손|깨졌|깨뜨|떨어뜨|물에 ?(젖|빠)|침수|망가뜨|부서졌/) ? 'prot' : has(/재활용|다 ?쓴 ?(필터|소모품)|쓴 ?필터|필터 ?(수거|버리|버려|반납)|친환경|분리 ?배출/) ? 'eco' /* 28차 */ : has(/전기|전력|kWh|에너지/) ? 'enrg' : has(/업데이트|펌웨어|소프트웨어|최신 ?버전/) ? 'fw' : has(/홈케어|딥 ?클리닝|에어컨|소파|세탁기|후드|청소 ?(서비스|예약)|세척 ?(서비스|예약)|분해 ?세척/) ? 'hcs' /* 27차 */ : has(/명의|승계|양도|계약을? ?(넘기|넘겨)/) ? 'xfer' : has(/결제 ?수단|카드 ?(등록|추가|바꾸)|계좌 ?(등록|추가)|청구서|자동 ?이체 ?실패|결제 ?실패/) ? 'paym' : has(/소모품 ?(사|구매|주문|스토어|뭐|살)|스토어|장바구니|주문|사야|살 ?수|구매/) ? 'shop' /* 26차 */ : has(/쿠폰/) ? 'coupon' : has(/반납|중도 ?해지|해지 ?신청|해약 ?신청|수거/) ? 'term' : has(/제품 ?(후기|리뷰)|사용 ?후기|후기 ?(어때|모아|좋)|리뷰/) || (has(/후기/) && has(/정수기|공기청정기|비데|매트리스|안마의자/)) ? 'prv' /* 25차 */ : has(/상담원|1:1|채팅|사람이랑|사람과/) ? 'chat' : has(/수질|TDS|잔류|염소/) ? 'wq' : has(/달력|캘린더|이번 ?(주|달) ?(케어 ?)?일정|일정 ?한눈/) ? 'cal' : has(/친구|추천 ?코드|지인/) ? 'ref' /* 22차 */ : has(/1년|일 ?년|연간|한 ?해|올해 ?(케어|결산)|결산/) ? 'yrep' : has(/증명서|서류|확인서|계약서|연말 ?정산/) ? 'docs' : has(/관리 ?(플랜|방식|주기)|방문 ?주기|셀프 ?관리로|주기 ?바꾸/) ? 'plan' /* 24차 */ : has(/가족|초대|권한/) ? 'fam' : has(/이사|이전 ?설치|주소 ?이전/) ? 'move' : has(/리포트|보고서|한 ?달 ?케어/) ? 'rep' /* 16차 */ : has(/견적|기기 ?바꾸|업그레이드|신제품|새 ?제품|가습기/) ? 'quote' : has(/평가|후기|별점|만족도/) ? 'review' : has(/여행|부재|출장|휴가|집을? ?비/) ? 'away' /* 18차 */ : has(/안 ?나와|고장|안 ?돼|안돼|소음|소리|멈춰|에러|이상해|냄새 ?나/) ? 'diag' : has(/공기|먼지|미세|VOC|환기|탁해|숨/) ? 'air'
+  const k = has(/오류/) ? 'fail' : has(/초기 ?불량|(새로|막|어제|오늘) ?(받은|설치한|들인|온).{0,10}(찍|긁|흠|깨|빠졌|없어|안 ?(돼|켜))|구성품|새 ?기기.{0,6}(확인|흠|찍)/) ? 'unbox' : has(/갈아타|다른 ?(회사|렌탈)|타사/) ? 'switch' : has(/(돌봄|가사|도우미|시터|이모님|선생님).{0,12}(쓰는 ?법|사용|알려|안내|카드)|사용 ?안내 ?카드/) ? 'helper' /* 10종19차 */ : has(/단수|정전|물이? ?(안 ?나와|끊)|전기가? ?(나가|끊)|녹물/) ? 'restart' : has(/(가끔|간헐|때때로|밤마다|가끔씩|어쩌다|이따금).{0,16}(소리|냄새|물이? ?새|오류|이상)|이상 ?(기록|일지)/) ? 'sign' : has(/부모님 ?(댁|집)|(엄마|아빠|시댁|친정|본가).{0,4}(집|정수기|비데|기기|렌탈)|떨어져 ?사(는|시)/) ? 'parent' /* 10종17차 */ : has(/집에 ?없(을|는|어도|으면).{0,12}(방문|관리)|부재 ?중 ?방문|비대면 ?방문|출입 ?번호|도어락|열쇠 ?맡|대신 ?맞이/) ? 'absent' : has(/흠집|긁힘|외관|겉모습|상태 ?(사진|기록)|사진.{0,4}(남겨|기록)|파손비/) ? 'cond' : has(/리퍼|전시 ?(제품|품|상품)|싸게 ?빌리/) ? 'refurb' /* 10종16차 */ : has(/약관|(요금|가격|렌탈료).{0,4}(인상|조정|오른|올라|바뀐|바뀌)|변경 ?안내/) ? 'tnc' : has(/(방문|관리사).{0,8}(전에|오기 ?전).{0,12}(알리|알려|미리)|미리 ?알리|사전 ?(점검|체크)/) ? 'precheck' : has(/매장|쇼룸|체험관|직접 ?(앉아|누워)/) ? 'showroom' /* 10종12차 */ : has(/(같은|자꾸|또|계속|반복).{0,6}(고장|고쳐|수리)|새 ?제품으로 ?(교환|바꿔)/) ? 'lemon' : has(/써 ?본 ?사람|묻고 ?답|제품.{0,6}질문|질문.{0,4}(남기|올리)/) ? 'qna' : has(/(카드|결제).{0,10}(나눠|나누|따로|각각)|(남편|아내|배우자|가족).{0,6}카드/) ? 'paysp' /* 10종10차 */ : has(/수리비|유상|견적.{0,8}(승인|왔|확인|비싸|내야)/) ? 'repq' : has(/공사|인테리어|리모델링|도배|장판/) ? 'reno' : has(/(전화|통화).{0,10}(예약|원하는 ?시간|받을 ?수|받고 ?싶)|콜백|상담.{0,4}예약/) ? 'callbk' /* 10종9차 */ : has(/숨은 ?기능|기능.{0,6}(더 ?있|모르|안 ?써|알려|추천)|잘 ?쓰는 ?법|활용 ?법/) ? 'hfeat' : has(/보상|지각|(관리사|기사|방문|배송|택배|연락).{0,8}(늦|안 ?왔|안 ?와|오지 ?않|없었)/) ? 'promise' : has(/(사는|구매|일시불|사서|살까).{0,10}(렌탈|나아|나을|유리|비교|싸)|렌탈.{0,8}(구매|사는|비교|유리)|사는 ?게 ?나/) ? 'buyvs' /* 10종8차 */ : has(/아이 ?안전|어린이|키즈|아이가 ?(정수기|온수|버튼|만져|만지|눌러|누르)|온수 ?잠금|차일드/) ? 'kids' : has(/할인.{0,6}(더|찾|받을 ?수|신청|자격)|다자녀|복지 ?할인|장애인|국가유공자|수급|차상위|출산|어르신 ?할인|렌탈료.{0,6}(줄이|아끼|낮추)/) ? 'perk' : has(/여분|재고|쌓였|쌓여|보관 ?기한|필터가 ?(너무 ?)?많/) ? 'spare' /* 10종6차 */ : has(/(두 ?번|이중) ?(청구|결제|나갔|나간|빠져|빠졌)|잘못 ?(청구|나갔|나간|결제)|요금 ?(확인 ?요청|이의|정정)|청구.{0,6}(이상|틀|잘못)|요금이 ?(이상|틀|더 ?나)|할인이 ?(빠졌|안 ?됐)/) ? 'billq' : has(/꽃가루|황사|알레르기|알러지|비염|재채기|콧물/) ? 'allergy' : has(/물이 ?(새|샌|넘쳐|흘러)|누수|타는 ?냄새|연기가|불꽃|스파크|차단기|감전|전기가 ?튀|긴급|멈추지 ?않|끼었|끼여/) ? 'urgent' /* 10종5차 */ : has(/만기|약정 ?(끝|만료|다 ?되)|렌탈 ?(끝|끝나)|소유권|인수(하|할|해)?/) ? 'expiry' : has(/사칭|본인 ?확인|진짜 ?(직원|관리사|기사)|(직원|관리사|기사)[가이]? ?진짜|가짜|확인 ?코드|낯선 ?사람|문 ?열(어|기)/) ? 'verify' : has(/들어갈|설치 ?(공간|자리|가능)|치수|공간이 ?(되|있|충분)|자리가 ?(되|있|충분)|크기가 ?맞/) ? 'site' /* 10종3차 */ : has(/무료 ?체험|체험 ?(신청|해 ?볼|하고|가능|할 ?수)|미리 ?써|써 ?보고 ?(싶|정|결정)/) ? 'trial' : has(/대체 ?기기|임시 ?기기|대여|빌려 ?(주|줄|쓸|써)|수리 ?(동안|하는 ?동안|맡긴)|고치는 ?동안/) ? 'loan' : has(/개인 ?정보|마케팅|광고 ?(문자|메일|전화)|수신 ?(동의|거부)|정보 ?제공 ?동의|내 ?정보 ?(열람|내려|다운|받)|동의 ?(철회|관리|거두)/) ? 'priv' /* 10종2차 */ : has(/방문 ?(결과|보고서)|관리 ?결과|결과지|(지난|저번) ?방문.*(뭘|무엇|뭐)|뭘 ?(했|바꿨|교체했)/) ? 'vrep' : has(/유예|분할|나눠 ?(내|낼)|미뤄|미룰|형편|(요금|렌탈료).*(내기|낼 ?수|내기가) ?(어려|힘들|없)|내기 ?어려/) ? 'dfr' : !has(/이사/) && has(/(다른 ?방|옆 ?방|안방|거실|주방|욕실|베란다)(으)?로 ?(옮|이동)|위치 ?(변경|이동|옮|바꾸)|자리 ?(옮|바꾸|이동)|옮길 ?수|옮기고|옮기려/) ? 'relo' /* 10종1차 */ : has(/선물/) ? 'gift' : has(/관리사 ?(를 |을 )?(바꾸|바꿔|변경|교체)|다른 ?관리사|방문 ?선호|편한 ?(요일|시간)/) ? 'mgp' : has(/리콜|안전 ?점검|무상 ?(부품 ?)?(교체|점검)|결함|시리얼/) ? 'rcl' /* 29차 */ : has(/예약 ?운전|운전 ?예약|타이머|(켜짐|꺼짐) ?예약|시에 ?(자동으로 ?)?(켜|꺼)|매일 .*(켜|꺼)|요일마다/) ? 'sch' : has(/보장|보험|파손|깨졌|깨뜨|떨어뜨|물에 ?(젖|빠)|침수|망가뜨|부서졌/) ? 'prot' : has(/재활용|다 ?쓴 ?(필터|소모품)|쓴 ?필터|필터 ?(수거|버리|버려|반납)|친환경|분리 ?배출/) ? 'eco' /* 28차 */ : has(/전기|전력|kWh|에너지/) ? 'enrg' : has(/업데이트|펌웨어|소프트웨어|최신 ?버전/) ? 'fw' : has(/홈케어|딥 ?클리닝|에어컨|소파|세탁기|후드|청소 ?(서비스|예약)|세척 ?(서비스|예약)|분해 ?세척/) ? 'hcs' /* 27차 */ : has(/명의|승계|양도|계약을? ?(넘기|넘겨)/) ? 'xfer' : has(/결제 ?수단|카드 ?(등록|추가|바꾸)|계좌 ?(등록|추가)|청구서|자동 ?이체 ?실패|결제 ?실패/) ? 'paym' : has(/소모품 ?(사|구매|주문|스토어|뭐|살)|스토어|장바구니|주문|사야|살 ?수|구매/) ? 'shop' /* 26차 */ : has(/쿠폰/) ? 'coupon' : has(/반납|중도 ?해지|해지 ?신청|해약 ?신청|수거/) ? 'term' : has(/제품 ?(후기|리뷰)|사용 ?후기|후기 ?(어때|모아|좋)|리뷰/) || (has(/후기/) && has(/정수기|공기청정기|비데|매트리스|안마의자/)) ? 'prv' /* 25차 */ : has(/상담원|1:1|채팅|사람이랑|사람과/) ? 'chat' : has(/수질|TDS|잔류|염소/) ? 'wq' : has(/달력|캘린더|이번 ?(주|달) ?(케어 ?)?일정|일정 ?한눈/) ? 'cal' : has(/친구|추천 ?코드|지인/) ? 'ref' /* 22차 */ : has(/1년|일 ?년|연간|한 ?해|올해 ?(케어|결산)|결산/) ? 'yrep' : has(/증명서|서류|확인서|계약서|연말 ?정산/) ? 'docs' : has(/관리 ?(플랜|방식|주기)|방문 ?주기|셀프 ?관리로|주기 ?바꾸/) ? 'plan' /* 24차 */ : has(/가족|초대|권한/) ? 'fam' : has(/이사|이전 ?설치|주소 ?이전/) ? 'move' : has(/리포트|보고서|한 ?달 ?케어/) ? 'rep' /* 16차 */ : has(/견적|기기 ?바꾸|업그레이드|신제품|새 ?제품|가습기/) ? 'quote' : has(/평가|후기|별점|만족도/) ? 'review' : has(/여행|부재|출장|휴가|집을? ?비/) ? 'away' /* 18차 */ : has(/안 ?나와|고장|안 ?돼|안돼|소음|소리|멈춰|에러|이상해|냄새 ?나/) ? 'diag' : has(/공기|먼지|미세|VOC|환기|탁해|숨/) ? 'air'
     : has(/필터|교체|소모품|바꿔|갈아/) ? 'fil' : has(/방문|관리사|일정|점검|박지은|코디/) ? 'visit' : has(/물 |물을|음수|마셨|TDS|수질/) ? 'water'
     : has(/요금|결제|청구|얼마|렌탈료|위약금|약정|할인/) ? 'bill' : has(/수면|잠|매트리스|잘 ?잤/) ? 'sleep' : has(/물|정수/) ? 'water' : 'help';
   const d = s.devs.find(x => t.includes(x.n) || t.includes(KN[x.k]));
@@ -7030,7 +7085,7 @@ function aiGen(m) {
   if (aiCfg.fail || (o.k === 'fail' && !m.tries)) return null;
   /* 기기 화면의 ✨ 버튼: 그 기기 종류에 맞는 답 */
   if (m.ctx && m.ctx.dev) { const d = devBy(m.ctx.dev); o.dev = d.id; if (o.k === 'help') o.k = { ap: 'air', wp: 'water', mt: 'sleep' }[d.k] || 'fil'; }
-  return ({ air: aiAir, fil: aiFil, visit: aiVisit, bill: aiBill, water: aiWater, sleep: aiSleep, diag: aiDiag, fam: aiFam, rep: aiRep, move: aiMove /* 16차 */, quote: aiQuote, review: aiRev, away: aiAway /* 18차 */, chat: aiChat22, wq: aiWq, cal: aiCal, ref: aiRef /* 22차 */, yrep: aiYr, docs: aiDocs, plan: aiPlan /* 24차 */, coupon: aiCp, prv: aiPv, term: aiTm /* 25차 */, paym: aiPm, shop: aiSp, xfer: aiXf /* 26차 */, enrg: aiEn, fw: aiFw, hcs: aiHc /* 27차 */, sch: aiSc, prot: aiPr, eco: aiEc /* 28차 */, gift: aiGf, mgp: aiMp, rcl: aiRc /* 29차 */, vrep: aiVr, dfr: aiDf, relo: aiRl /* 10종1차 */, trial: aiTr, loan: aiLn, priv: aiPvT2 /* 10종2차 */, expiry: aiEx, verify: aiVf, site: aiSt /* 10종3차 */, billq: aiBq, allergy: aiAl, urgent: aiUg /* 10종5차 */, kids: aiKd, perk: aiPk, spare: aiSr /* 10종6차 */, buyvs: aiBv, promise: aiVw, hfeat: aiHf /* 10종8차 */, repq: aiRq, reno: aiRn, callbk: aiCb /* 10종9차 */, lemon: aiLm, qna: aiQa, paysp: aiPs /* 10종10차 */, tnc: aiTn, precheck: aiPc, showroom: aiShw /* 10종12차 */, absent: aiAb16, cond: aiCd16, refurb: aiRz16 /* 10종16차 */, restart: aiRs17, sign: aiSg17, parent: aiPt17 /* 10종17차 */ }[o.k] || aiHelp)(o, m);
+  return ({ air: aiAir, fil: aiFil, visit: aiVisit, bill: aiBill, water: aiWater, sleep: aiSleep, diag: aiDiag, fam: aiFam, rep: aiRep, move: aiMove /* 16차 */, quote: aiQuote, review: aiRev, away: aiAway /* 18차 */, chat: aiChat22, wq: aiWq, cal: aiCal, ref: aiRef /* 22차 */, yrep: aiYr, docs: aiDocs, plan: aiPlan /* 24차 */, coupon: aiCp, prv: aiPv, term: aiTm /* 25차 */, paym: aiPm, shop: aiSp, xfer: aiXf /* 26차 */, enrg: aiEn, fw: aiFw, hcs: aiHc /* 27차 */, sch: aiSc, prot: aiPr, eco: aiEc /* 28차 */, gift: aiGf, mgp: aiMp, rcl: aiRc /* 29차 */, vrep: aiVr, dfr: aiDf, relo: aiRl /* 10종1차 */, trial: aiTr, loan: aiLn, priv: aiPvT2 /* 10종2차 */, expiry: aiEx, verify: aiVf, site: aiSt /* 10종3차 */, billq: aiBq, allergy: aiAl, urgent: aiUg /* 10종5차 */, kids: aiKd, perk: aiPk, spare: aiSr /* 10종6차 */, buyvs: aiBv, promise: aiVw, hfeat: aiHf /* 10종8차 */, repq: aiRq, reno: aiRn, callbk: aiCb /* 10종9차 */, lemon: aiLm, qna: aiQa, paysp: aiPs /* 10종10차 */, tnc: aiTn, precheck: aiPc, showroom: aiShw /* 10종12차 */, absent: aiAb16, cond: aiCd16, refurb: aiRz16 /* 10종16차 */, restart: aiRs17, sign: aiSg17, parent: aiPt17 /* 10종17차 */, unbox: aiUb19, switch: aiCg19, helper: aiHp19 /* 10종19차 */ }[o.k] || aiHelp)(o, m);
 }
 
 /* ---------- 12차: 대화 · 스트리밍 표시(점 3개 → 글자가 흘러나옴, 중지 가능, 동작 줄이기면 한 번에) ---------- */
@@ -14936,6 +14991,358 @@ Object.assign(ACT, {
 });
 /* 10종17차: 헤드리스 점검용 */
 window.__t17 = { RS, SG, PH, saveT17, KT17, rsAct, rsDevs, rsLeft, sgPat, sgOf, RSS };
+
+/* =====================================================================
+   10종19차: 새 기능 3가지 — ① 새 기기 받은 날 확인(설치 뒤 겉모습·구성품·설치 자리·첫 작동·물 샘·소리 칸마다 괜찮아요/문제 있어요 → 문제 칸 사진 → 14일 안 초기 불량 교환·무상 수리 신청 → 기사 배정)
+   ② 다른 회사에서 갈아타기(지금 쓰는 다른 회사 렌탈의 남은 약정·월 요금·위약금 → 위약금 지원·축하금·첫해 아끼는 돈 계산 → 철거·설치 같은 날 상담 신청 → 일정 확정 → 설치 끝 → 지원금 지급)
+   ③ 돌봄 선생님 사용 안내 카드(아이 돌봄·가사 도우미 선생님께 기기별 쉬운 쓰는 법·하지 말 것 카드 → 기한 있는 링크로 문자 → 열어 봤는지 확인 → 공유 끊기)
+   저장 키 careon-t19-unbox · careon-t19-switch · careon-t19-helper (데모 초기화 때 함께 지워요)
+   ===================================================================== */
+const KT19 = { ub: 'careon-t19-unbox', cg: 'careon-t19-switch', hp: 'careon-t19-helper' }; // 10종19차
+const ldT19 = k => { try { const o = JSON.parse(localStorage.getItem(KT19[k]) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; } }; // 10종19차
+const offT19 = () => RT.net === 'off'; // 10종19차
+const segT19 = (lab, a, cur, L, cls, lid) => seg26(lab, a, cur, L).replace('class="seg"', `class="seg ${cls}"`).replace(`aria-label="${lab}"`, lid ? `aria-labelledby="${lid}"` : `aria-label="${lab}"`); // 10종19차
+const intT19 = v => { const t = String(v == null ? '' : v).replace(/[,\s원]/g, ''); return /^\d{1,8}$/.test(t) ? +t : NaN; }; // 10종19차: 1,000원 같은 입력도 숫자로
+
+/* ---------- 10종19차 ① 새 기기 받은 날 확인 ---------- */
+const UBC = [['look', '겉모습', '긁힘·찍힘·깨진 곳이 없어요'], ['part', '구성품', '리모컨·설명서·호스가 다 있어요'], ['spot', '설치 자리', '흔들리지 않고 벽과 띄워 놓았어요'], ['run', '첫 작동', '전원이 켜지고 기본 기능이 돼요'], ['leak', '물 샘', '연결부와 바닥에 물기가 없어요'], ['noise', '소리·냄새', '이상한 소리나 타는 냄새가 없어요']];
+const UBW = ['wp', 'bd', 'hm']; /* 물을 쓰는 기기만 '물 샘' 칸 */
+const UBK = Object.entries(KN);
+const UBCK = [['swap', '새 제품으로 교환'], ['fix', '무상 수리']];
+const UBTM = [['am', '오전'], ['pm', '오후'], ['eve', '저녁']];
+const UBCLS = { q: '보낼 예정', sent: '접수됐어요', ack: '기사 배정' };
+const UBDAYS = 14, UBMAX = 4;
+const UB0 = () => [{ id: 'ub1', k: 'hm', n: '가습기', m: '모이스트 HM-3', d: '10.26', C: { look: 1, part: 1 }, P: {}, st: 'chk', cl: null, ev: 0 }];
+const ubCs = x => UBC.filter(c => c[0] !== 'leak' || UBW.includes(x.k));
+const UB = (() => { const o = ldT19('ub');
+  const okC = (x, C) => C && typeof C === 'object' && !Array.isArray(C) ? Object.fromEntries(Object.entries(C).filter(([k, v]) => ubCs(x).some(c => c[0] === k) && (v === 1 || v === 2))) : {};
+  const L = o && Array.isArray(o.L) ? o.L.filter(x => x && typeof x.id === 'string' && KN[x.k] && okMD8(x.d) && ['chk', 'ok', 'cl'].includes(x.st)).map(x => {
+    const y = { id: x.id.slice(0, 24), k: x.k, n: KN[x.k], m: str25(x.m, 24) || KN[x.k], d: x.d, st: x.st, ev: x.ev ? 1 : 0 }; y.C = okC(y, x.C);
+    y.P = Object.fromEntries(Object.keys(y.C).filter(k => y.C[k] === 2 && x.P && x.P[k] === 1).map(k => [k, 1]));
+    const c = x.cl; y.cl = c && UBCK.some(k => k[0] === c.k) && UBCLS[c.st] && okMD8(c.at) && UBTM.some(t => t[0] === c.tm) ? { k: c.k, st: c.st, at: c.at, tm: c.tm, memo: str25(c.memo, 120), vd: okMD8(c.vd) ? c.vd : '' } : null;
+    if (y.st === 'cl' && !y.cl) y.st = 'chk'; if (y.st !== 'cl') y.cl = null; return y; }).slice(0, UBMAX) : UB0();
+  return { L, cf: null, ck: 'swap', tm: 'pm', add: false, ak: 'wp', err: {} }; })();
+const ubBy = id => UB.L.find(x => x.id === id);
+const ubBad = x => ubCs(x).filter(c => x.C[c[0]] === 2);
+const ubTodo = x => ubCs(x).filter(c => !x.C[c[0]]);
+const ubLeft = x => UBDAYS + dLeft(x.d);
+const ubCk = k => (UBCK.find(c => c[0] === k) || [0, '교환'])[1];
+const ubTm = k => (UBTM.find(c => c[0] === k) || [0, '오후'])[1];
+const ubLine = () => { const x = UB.L.find(y => y.st !== 'ok') || UB.L[0]; if (!x) return '새 기기 설치한 날 겉모습·구성품·첫 작동 확인 · 14일 안 초기 불량 신청';
+  return x.st === 'cl' ? `${x.n} 초기 불량 · ${UBCLS[x.cl.st]}${x.cl.vd ? ` · ${x.cl.vd} 방문` : ''}` : x.st === 'ok' ? `${x.n} 확인 끝 · 이상 없어요` : `${x.n} ${ubCs(x).length - ubTodo(x).length}/${ubCs(x).length} 확인${ubBad(x).length ? ` · 문제 ${ubBad(x).length}칸` : ''} · ${ubLeft(x) >= 0 ? `${md(x.d, UBDAYS)}까지` : '신청 기간 지남'}`; };
+const ubWidget = () => { const x = UB.L.find(y => y.st !== 'ok'); return `<div class="billw"><span class="mut">새 기기 확인</span><b>${x ? x.st === 'cl' ? `${esc(x.n)} ${UBCLS[x.cl.st]}` : `${esc(x.n)} ${ubCs(x).length - ubTodo(x).length}/${ubCs(x).length}` : UB.L.length ? '모두 확인 끝' : '최근 받은 기기 없음'}</b><span class="mut">${x && x.st === 'chk' ? (ubLeft(x) >= 0 ? `초기 불량 신청 ${md(x.d, UBDAYS)}까지` : '신청 기간이 지났어요') : x && x.cl.vd ? `${x.cl.vd} 기사 방문` : '설치한 날 하나씩 확인해요'}</span></div>`; };
+const ubRow = (x, c) => { const v = x.C[c[0]] || 0, k = `${x.id}:${c[0]}`;
+  return `<div class="ubrow"><div><b>${c[1]}</b><span class="mut">${c[2]}</span></div>
+    <div class="seg seg2" role="radiogroup" aria-label="${esc(x.n)} ${c[1]}"><button type="button" role="radio" aria-checked="${v === 1}" class="${v === 1 ? 'on' : ''}" data-a="ubset" data-v="${k}:1">괜찮아요</button><button type="button" role="radio" aria-checked="${v === 2}" class="${v === 2 ? 'on' : ''}" data-a="ubset" data-v="${k}:2">문제 있어요</button></div>
+    ${v === 2 ? chk26('ubph', !!x.P[c[0]], `${c[1]} 사진 붙이기`, x.P[c[0]] ? '사진 1장을 붙였어요 · 신청할 때 함께 보내요' : '흠이나 물기를 찍어 두면 더 빨리 처리돼요', '', '').replace('data-a="ubph"', `data-a="ubph" data-v="${k}"`) : ''}</div>`; };
+function ubForm(x) { const E = UB.err, bad = ubBad(x), ph = bad.filter(c => x.P[c[0]]).length;
+  return `<form class="costack vrdet" data-form="ub19" aria-labelledby="ubfh" novalidate><h4 id="ubfh" tabindex="-1">${esc(x.n)} 초기 불량 신청</h4>
+    <span class="mut">문제 있는 칸: ${bad.map(c => c[1]).join(' · ')} · 사진 ${ph}장</span>
+    <span class="lbl" id="ubkl">어떻게 해 드릴까요</span>${segT19('어떻게 해 드릴까요', 'ubck', UB.ck, UBCK, 'seg2', 'ubkl')}
+    ${fld('ubmemo', '어떤 문제인지 적어 주세요', 'text', '예: 오른쪽 옆면이 찍혀 있어요', 'maxlength="120"')}${ferr('ubmemo')}
+    <span class="lbl" id="ubtl">연락받을 시간</span>${segT19('연락받을 시간', 'ubtm', UB.tm, UBTM, 'seg3', 'ubtl')}
+    ${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">신청하기</button><button type="button" class="chip" data-a="ubcl" data-v="">닫기</button></div></form>`; }
+function ubCard(x) { const cs = ubCs(x), bad = ubBad(x), todo = ubTodo(x), lf = ubLeft(x), c = x.cl;
+  const head = `<div class="sec"><b>${esc(x.n)}</b><span class="st${x.st === 'ok' || (c && c.st === 'ack') ? ' go' : ''}">${x.st === 'cl' ? UBCLS[c.st] : x.st === 'ok' ? '확인 끝' : `${cs.length - todo.length}/${cs.length} 확인`}</span></div>
+    <span class="mut">${esc(x.m)} · <span class="num">${mdTxt17(x.d)}</span> 설치 · ${x.st === 'chk' ? lf >= 0 ? `초기 불량 신청은 <span class="num">${md(x.d, UBDAYS)}</span>까지(${lf ? `${lf}일 남음` : '오늘까지'})` : '초기 불량 신청 기간(14일)이 지났어요' : x.st === 'ok' ? '모든 칸이 괜찮았어요' : `${c.at} 신청`}</span>`;
+  if (x.st === 'cl') { const i = c.st === 'ack' ? 2 : c.st === 'sent' ? 1 : 0;
+    const T = [['신청', `${ubCk(c.k)} · ${ubTm(c.tm)} 연락`], ['접수', c.st === 'q' ? '연결되면 자동으로 보내요' : '사진과 설명을 확인해요'], ['기사 배정', c.vd ? `${mdTxt17(c.vd)} ${ubTm(c.tm)} 방문 · ${c.k === 'swap' ? '새 제품을 가져가요' : '부품을 챙겨 가요'}` : '방문 날짜를 문자로 알려 드려요']];
+    return `<li class="tmrow" id="ub-${x.id}">${head}<span class="mut">문제: ${bad.map(y => y[1]).join(' · ') || '직접 적은 내용'}${c.memo ? ` · ${esc(c.memo)}` : ''}</span>
+      <ol class="tline mvst">${T.map(([t, d], j) => `<li class="${j <= i ? '' : 'todo'}"><b>${t}${j <= i ? '' : ' <span class="mut">(예정)</span>'}</b><span class="mut">${d}</span></li>`).join('')}</ol>
+      ${c.st !== 'ack' ? `<div class="oacts"><button type="button" class="chip" data-a="ubcut" data-v="${x.id}" aria-label="${esc(x.n)} 초기 불량 신청 취소">신청 취소</button></div>` : ''}</li>`; }
+  if (x.st === 'ok') return `<li class="tmrow" id="ub-${x.id}">${head}<div class="oacts"><button type="button" class="chip" data-a="ubdel" data-v="${x.id}" aria-label="${esc(x.n)} 목록에서 빼기">목록에서 빼기</button></div></li>`;
+  return `<li class="tmrow" id="ub-${x.id}">${head}
+    ${cs.map(y => ubRow(x, y)).join('')}
+    ${bad.length ? `<span class="mut ubbad">문제 ${bad.length}칸 · ${lf >= 0 ? '설치 14일 안이라 교환이나 무상 수리를 신청할 수 있어요' : '신청 기간이 지나 A/S로 접수해 주세요'}</span>` : todo.length ? `<span class="mut">${todo.length}칸 남았어요</span>` : ''}
+    <div class="oacts">${!todo.length && !bad.length ? `<button type="button" class="btn" data-a="ubfin" data-v="${x.id}" aria-label="${esc(x.n)} 다 괜찮아요 · 확인 끝">다 괜찮아요 · 확인 끝</button>` : ''}${bad.length && lf >= 0 && UB.cf !== x.id ? `<button type="button" class="btn" data-a="ubcl" data-v="${x.id}" aria-label="${esc(x.n)} 초기 불량 신청">초기 불량 신청</button>` : ''}${bad.length && lf < 0 ? '<button type="button" class="btn sub" data-a="as">A/S 접수하기</button>' : ''}<button type="button" class="chip" data-a="ubdel" data-v="${x.id}" aria-label="${esc(x.n)} 목록에서 빼기">목록에서 빼기</button></div>
+    ${UB.cf === x.id ? ubForm(x) : ''}</li>`; }
+function ubAddForm() { const E = UB.err;
+  return `<form class="cosec costack" data-form="uba19" aria-labelledby="ubah" novalidate><div class="sec"><h3 id="ubah" tabindex="-1">새로 받은 기기 더하기</h3>${UB.L.length ? '<button type="button" class="chip" data-a="ubadd" data-v="">닫기</button>' : ''}</div>
+    <span class="lbl" id="ubakl">어떤 기기인가요</span>${segT19('어떤 기기인가요', 'ubak', UB.ak, UBK, 'seg6', 'ubakl')}
+    <div class="rsrow">${fld('ubm', '모델 이름 (선택)', 'text', '예: 아쿠아 WP-35', 'maxlength="24"')}<div>${fld('ubd', '설치한 날', 'text', `예: ${TODAY}`, 'maxlength="5" inputmode="numeric"')}${ferr('ubd')}</div></div>
+    ${E.dup ? `<em class="ferr" role="alert">${E.dup}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">목록에 더하기</button><span class="mut">설치한 날부터 14일 안에 확인해 주세요</span></div></form>`; }
+function vUnbox() {
+  return `<div class="wrap pg t19ub"><h1 class="d-only">새 기기 받은 날 확인</h1>${errBan26('신청 내역을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="ubsh"><div class="sec"><h3 id="ubsh" tabindex="-1">최근 받은 기기</h3><span class="mut">${UB.L.length}/${UBMAX}</span></div>
+      <span class="mut">설치 기사가 돌아간 뒤 칸마다 확인해 두세요. 설치한 날부터 14일 안에 문제가 보이면 위약금·비용 없이 새 제품 교환이나 무상 수리를 받을 수 있어요.</span>
+      ${UB.L.length ? `<ul class="rvlist tmlist">${UB.L.map(ubCard).join('')}</ul>` : emptyH('empty', '최근 받은 기기가 없어요', '새 기기를 설치한 날 여기서 겉모습·구성품·첫 작동을 확인해요. 문제가 있으면 14일 안에 교환을 신청할 수 있어요.', '', 1)}
+      ${UB.L.length && UB.L.length < UBMAX && !UB.add ? '<div class="oacts"><button type="button" class="btn sub" data-a="ubadd" data-v="1">새로 받은 기기 더하기</button></div>' : ''}</section>
+    ${!UB.L.length || UB.add ? ubAddForm() : ''}
+    <section class="cosec"><button class="setrow" data-a="pair"><span><span>기기 추가</span><span class="mut">받은 기기를 Wi-Fi에 연결해 앱으로 쓰기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="as"><span><span>A/S 접수</span><span class="mut">14일이 지난 뒤 생긴 고장</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '새로 받은 가습기 옆면이 찍혀 있어', 'AI에게 새 기기 문제 묻기')}</div>`;
+}
+function ubEv() { /* 10종19차 데모 이벤트: 접수된 신청에 기사 배정 / 확인 안 한 기기가 있으면 남은 칸 알림 */
+  let n; const x = UB.L.find(y => y.st === 'cl' && y.cl.st === 'sent');
+  if (x) { x.cl.st = 'ack'; x.cl.vd = md(TODAY, 2); saveT19();
+    n = rtNotify('as', `${x.n} 초기 불량 신청에 기사가 배정됐어요 · ${x.cl.vd} ${ubTm(x.cl.tm)}에 ${x.cl.k === 'swap' ? '새 제품을 가져가요' : '방문해 고쳐요'}`, { go: 'unbox', bt: '새 기기 확인', imp: true }); rtSoft(); return rtNote(n, 'as'); }
+  const y = UB.L.find(z => z.st === 'chk' && !z.ev && ubLeft(z) >= 0);
+  if (y) { y.ev = 1; saveT19(); n = rtNotify('dev', `${y.n} 설치 ${-dLeft(y.d)}일째예요 · 확인 안 한 칸 ${ubTodo(y).length}개 · 초기 불량 신청은 ${md(y.d, UBDAYS)}까지`, { go: 'unbox', bt: '새 기기 확인' }); rtSoft(); return rtNote(n, 'dev'); }
+  return UB.L.length ? '새 기기 확인 새 소식이 없어요' : '최근 받은 기기가 없어요 · 더하면 소식이 와요';
+}
+
+/* ---------- 10종19차 ② 다른 회사에서 갈아타기 ---------- */
+const CGK = [['wp', '정수기', 29900, 50000], ['ap', '공기청정기', 24900, 30000], ['bd', '비데', 19900, 20000], ['mc', '안마의자', 59900, 100000]]; /* [종류, 이름, 우리 월 요금, 갈아타기 축하금] */
+const CGPMAX = 300000, CGMAX = 2;
+const CGST = [['sent', '상담 신청', '상담사가 하루 안에 전화드려요'], ['sch', '일정 확정', '다른 회사 기기 철거와 새 기기 설치를 맞춰요'], ['done', '설치 끝', '위약금 영수증을 사진으로 올려 주세요'], ['paid', '지원금 지급', '첫 달 요금에서 빼거나 계좌로 보내요']];
+const cgK = k => CGK.find(c => c[0] === k) || CGK[0];
+const cgEst = (k, left, fee, pen) => { const c = cgK(k), pe = !(pen > 0), p = pe ? Math.round(fee * left * 0.3 / 100) * 100 : pen, sup = Math.min(p, CGPMAX);
+  return { pen: p, pe, sup, bonus: c[3], nf: c[2], yr: (fee - c[2]) * 12 + sup + c[3] }; };
+const CG = (() => { const o = ldT19('cg') || {};
+  const L = Array.isArray(o.L) ? o.L.filter(x => x && typeof x.id === 'string' && CGK.some(c => c[0] === x.k) && Number.isInteger(x.left) && x.left >= 0 && x.left <= 60 && Number.isInteger(x.fee) && x.fee >= 5000 && x.fee <= 200000 && Number.isInteger(x.pen) && x.pen >= 0 && x.pen <= 3000000 && okMD8(x.d) && okMD8(x.at) && ['q', ...CGST.map(s => s[0])].includes(x.st))
+    .map(x => ({ id: x.id.slice(0, 24), k: x.k, co: str25(x.co, 20), left: x.left, fee: x.fee, pen: x.pen, d: x.d, same: x.same ? 1 : 0, st: x.st, at: x.at, sd: okMD8(x.sd) ? x.sd : '' })).slice(0, 6) : [];
+  return { L, k: 'wp', same: true, r: null, err: {} }; })();
+const cgBy = id => CG.L.find(x => x.id === id);
+const cgAct = () => CG.L.filter(x => x.st !== 'paid');
+const cgLine = () => { const x = cgAct()[0]; return x ? `${cgK(x.k)[1]} 갈아타기 · ${x.st === 'q' ? '보낼 예정' : CGST.find(c => c[0] === x.st)[1]}${x.sd ? ` · ${x.sd} 철거·설치` : ''}` : '다른 회사 렌탈 위약금 지원 · 철거·설치 같은 날 · 첫해 아끼는 돈 계산'; };
+function cgForm() { const E = CG.err, r = CG.r;
+  return `<form class="cosec costack" data-form="cg19" aria-labelledby="cgfh" novalidate><div class="sec"><h3 id="cgfh" tabindex="-1">얼마나 아낄 수 있을까요</h3></div>
+    <span class="lbl" id="cgkl">바꾸려는 기기</span>${segT19('바꾸려는 기기', 'cgk', CG.k, CGK.map(c => [c[0], c[1]]), 'seg4', 'cgkl')}
+    ${fld('cgco', '지금 쓰는 렌탈 회사 (선택)', 'text', '예: 지금 렌탈 회사', 'maxlength="20"')}
+    <div class="rsrow"><div>${fld('cgl', '남은 약정 (개월)', 'text', '예: 18', 'maxlength="2" inputmode="numeric"')}${ferr('cgl')}</div><div>${fld('cgf', '지금 월 요금 (원)', 'text', '예: 34900', 'maxlength="7" inputmode="numeric"')}${ferr('cgf')}</div></div>
+    <div class="rsrow"><div>${fld('cgp', '위약금 (원, 모르면 비워 두기)', 'text', '남은 약정으로 어림해요', 'maxlength="9" inputmode="numeric"')}${ferr('cgp')}</div><div>${fld('cgd', '바꾸고 싶은 날', 'text', `예: ${md(TODAY, 7)}`, 'maxlength="5" inputmode="numeric"')}${ferr('cgd')}</div></div>
+    ${chk26('cgsame', CG.same, '철거와 설치를 같은 날 할게요', '물·공기 없이 지내는 날이 없어요 · 철거한 기기는 다른 회사로 보내 드려요', '', '')}
+    <div class="oacts"><button class="btn${r ? ' sub' : ''}" type="submit">${r ? '다시 계산하기' : '계산해 보기'}</button><span class="mut">위약금 지원은 ${won(CGPMAX)}까지예요</span></div>
+    ${r ? `<div class="vrdet cgsum" id="cgres" tabindex="-1" role="group" aria-label="계산 결과"><b>${cgK(r.k)[1]} 갈아타면 첫해 약 ${won(r.e.yr)} ${r.e.yr >= 0 ? '아껴요' : '더 들어요'}</b>
+      <div class="row"><span class="mut">위약금${r.e.pe ? ' (어림)' : ''}</span><span class="num">${won(r.e.pen)}</span></div>
+      <div class="row"><span class="mut">위약금 지원</span><span class="num">${won(r.e.sup)}</span></div>
+      <div class="row"><span class="mut">갈아타기 축하금</span><span class="num">${won(r.e.bonus)}</span></div>
+      <div class="row"><span class="mut">월 요금 ${won(r.fee)} → ${won(r.e.nf)}</span><span class="num">1년 ${won((r.fee - r.e.nf) * 12)}</span></div>
+      <div class="row cgtot"><span>첫해 합계</span><span class="num">${won(r.e.yr)}</span></div>
+      ${r.e.pen > CGPMAX ? `<span class="mut">위약금이 지원 한도보다 ${won(r.e.pen - CGPMAX)} 많아요 · 남은 약정이 줄어든 뒤 바꾸면 더 아낄 수 있어요</span>` : ''}
+      ${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+      <div class="oacts"><button type="button" class="btn" data-a="cgsub">이 내용으로 상담 신청</button><button type="button" class="chip" data-a="cgclr">지우기</button></div></div>` : ''}</form>`; }
+function cgCard(x) { const c = cgK(x.k), e = cgEst(x.k, x.left, x.fee, x.pen), q = x.st === 'q', i = q ? -1 : CGST.findIndex(s => s[0] === x.st);
+  return `<li class="tmrow" id="cg-${x.id}"><div class="sec"><b>${c[1]} 갈아타기</b><span class="st${x.st === 'paid' ? ' go' : ''}">${q ? '보낼 예정' : CGST[i][1]}</span></div>
+    <span class="mut">${x.co ? `${esc(x.co)} · ` : ''}남은 약정 ${x.left}개월 · 월 ${won(x.fee)} → ${won(e.nf)} · 지원 ${won(e.sup + e.bonus)}</span>
+    <span class="mut">${x.at} 신청 · 바꾸고 싶은 날 <span class="num">${mdTxt17(x.d)}</span>${x.same ? ' · 철거·설치 같은 날' : ''}</span>
+    ${q ? '<span class="mut">연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요</span>' : `<ol class="tline mvst">${CGST.map(([, t, d], j) => `<li class="${j <= i ? '' : 'todo'}"><b>${t}${j <= i ? '' : ' <span class="mut">(예정)</span>'}</b><span class="mut">${j === 1 && x.sd ? `${mdTxt17(x.sd)} 오전 철거 · 오후 설치` : d}</span></li>`).join('')}</ol>`}
+    ${['q', 'sent', 'sch'].includes(x.st) ? `<div class="oacts"><button type="button" class="chip" data-a="cgcut" data-v="${x.id}" aria-label="${c[1]} 갈아타기 신청 취소">신청 취소</button></div>` : ''}</li>`; }
+function vSwitch() {
+  return `<div class="wrap pg t19cg"><h1 class="d-only">다른 회사에서 갈아타기</h1>${errBan26('진행 상황을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="cgsh"><div class="sec"><h3 id="cgsh" tabindex="-1">갈아타기 신청</h3><span class="mut">${CG.L.length}건</span></div>
+      <span class="mut">다른 회사 기기를 쓰고 있어도 바꿀 수 있어요. 남은 약정 위약금을 ${won(CGPMAX)}까지 대신 내 드리고, 철거와 새 기기 설치를 같은 날 맞춰 드려요.</span>
+      ${CG.err.lnet ? `<em class="ferr" role="alert">${CG.err.lnet}</em>` : ''}
+      ${CG.L.length ? `<ul class="rvlist tmlist">${CG.L.map(cgCard).join('')}</ul>` : '<span class="mut">아직 신청한 갈아타기가 없어요. 아래에서 얼마나 아낄 수 있는지 먼저 계산해 보세요.</span>'}</section>
+    ${cgForm()}
+    <section class="cosec"><button class="setrow" data-a="buyvs"><span><span>렌탈·구매 비교</span><span class="mut">사서 쓰는 것과 빌려 쓰는 것 견주기</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="quote"><span><span>기기 교체·추가 견적</span><span class="mut">지금 쓰는 우리 기기 바꾸기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '다른 회사 정수기 쓰는데 갈아타면 위약금은 어떻게 돼?', 'AI에게 갈아타기 묻기')}</div>`;
+}
+function cgEv() { /* 10종19차 데모 이벤트: 상담 신청 → 일정 확정 → 설치 끝 → 지원금 지급 */
+  const x = CG.L.find(y => ['sent', 'sch', 'done'].includes(y.st)); if (!x) return cgAct().length ? '갈아타기 새 소식이 없어요' : '신청한 갈아타기가 없어요 · 신청하면 진행 소식이 와요';
+  const nm = cgK(x.k)[1], e = cgEst(x.k, x.left, x.fee, x.pen); let n;
+  if (x.st === 'sent') { x.st = 'sch'; x.sd = dLeft(x.d) >= 3 ? x.d : md(TODAY, 5); n = rtNotify('care', `${nm} 갈아타기 일정이 정해졌어요 · ${x.sd}(${dow(x.sd)}) 오전 철거, 오후 새 기기 설치`, { go: 'switch', bt: '갈아타기' }); }
+  else if (x.st === 'sch') { x.st = 'done'; clogAdd(null, `${nm} 갈아타기 설치 끝`, '설치 기사'); n = rtNotify('care', `${nm}${__jo(nm, '을(를)')} 새로 설치했어요 · 위약금 영수증을 올리면 지원금을 보내 드려요`, { go: 'switch', bt: '갈아타기' }); }
+  else { x.st = 'paid'; n = rtNotify('bill', `${nm} 갈아타기 지원금 ${won(e.sup + e.bonus)}을 보냈어요`, { go: 'switch', bt: '갈아타기', imp: true }); }
+  saveT19(); rtSoft(); return rtNote(n, x.st === 'paid' ? 'bill' : 'care');
+}
+
+/* ---------- 10종19차 ③ 돌봄 선생님 사용 안내 카드 ---------- */
+const HPR = [['kid', '아이 돌봄'], ['house', '가사 도우미'], ['old', '어르신 돌봄'], ['etc', '다른 분']];
+const HPT = {
+  wp: [['정수·냉수', '컵을 대고 버튼을 누르면 나와요'], ['온수', '잠금 버튼을 3초 누른 뒤 온수를 눌러요 · 아이 손이 닿지 않게 해 주세요'], ['!하지 마세요', '물받이에 물을 버리지 마세요 · 넘치면 행주로 닦아 주세요']],
+  ap: [['켜고 끄기', '위쪽 전원 버튼을 한 번 눌러요 · 평소엔 자동 모드 그대로 두세요'], ['낮잠 시간', '수면 버튼을 누르면 조용해지고 불이 꺼져요'], ['!하지 마세요', '앞판을 열거나 위에 빨래를 널지 마세요']],
+  bd: [['세정', '앉은 뒤 세정 버튼, 끝나면 정지 버튼을 눌러요'], ['아이가 쓸 때', '수압은 1단으로 두세요'], ['!하지 마세요', '노즐을 손으로 당기거나 락스로 닦지 마세요']],
+  mt: [['온열', '리모컨 온열 버튼 · 낮잠엔 1단이면 충분해요'], ['!하지 마세요', '물을 쏟았다면 전원을 끄고 연락 주세요']],
+  mc: [['!쓰지 않기', '아이 혼자 앉지 않게 해 주세요 · 전원은 꺼 두었어요'], ['멈추기', '리모컨 빨간 비상 정지 버튼을 누르면 바로 멈춰요']],
+  hm: [['물 채우기', '물통을 빼서 수돗물만 채워요'], ['!하지 마세요', '향 오일이나 뜨거운 물을 넣지 마세요']] };
+const HPEX = [['7', '7일'], ['30', '30일'], ['0', '기한 없이']];
+const HPST = { draft: '보내기 전', q: '보낼 예정', sent: '보냄', seen: '열어 봄', off: '공유 끊음' };
+const HPMAX = 3;
+const HP0 = () => [{ id: 'hp1', r: 'kid', nm: '돌봄 선생님', D: [3, 1, 4], note: '아이 낮잠 13~15시엔 거실 공기청정기를 수면 모드로 해 주세요', ex: '30', st: 'seen', ph: '010-3456-7788', at: '10.20', exd: '11.19' }];
+const HP = (() => { const o = ldT19('hp');
+  const L = o && Array.isArray(o.L) ? o.L.filter(x => x && typeof x.id === 'string' && HPR.some(r => r[0] === x.r) && Array.isArray(x.D) && HPST[x.st] && HPEX.some(e => e[0] === x.ex)).map(x => ({ id: x.id.slice(0, 24), r: x.r, nm: str25(x.nm, 20) || '선생님', D: [...new Set(x.D.filter(d => Number.isInteger(d) && d > 0 && d < 100))].slice(0, 8), note: str25(x.note, 60), ex: x.ex, st: x.st,
+    ph: typeof x.ph === 'string' && phOk16(x.ph) ? x.ph.slice(0, 13) : '', at: okMD8(x.at) ? x.at : TODAY, exd: okMD8(x.exd) ? x.exd : '' })).filter(x => x.D.length && (x.st === 'draft' || x.ph)).slice(0, HPMAX) : HP0();
+  return { L, add: false, r: 'kid', sel: [], sf: null, ex: '7', open: '', err: {} }; })();
+const hpBy = id => HP.L.find(x => x.id === id);
+const hpR = k => (HPR.find(r => r[0] === k) || [0, '선생님'])[1];
+const hpNm = n => /님$/.test(n) ? n : `${n} 님`; // 10종19차: '선생님 님' 겹침 막기
+const hpDevs = x => x.D.map(devBy).filter(d => d && HPT[d.k]);
+const hpOver = x => ['sent', 'seen'].includes(x.st) && x.exd && dLeft(x.exd) < 0;
+const hpStT = x => hpOver(x) ? '기한 끝남' : HPST[x.st];
+const hpLine = () => { const x = HP.L.find(y => ['sent', 'seen', 'q'].includes(y.st) && !hpOver(y)) || HP.L[0]; return x ? `${x.nm} · ${hpStT(x)}${x.exd && !hpOver(x) && x.st !== 'draft' && x.st !== 'off' ? ` · ${x.exd}까지` : ''} · 기기 ${hpDevs(x).length}대` : '돌봄·가사 선생님께 기기 쓰는 법 카드 보내기'; };
+const hpWidget = () => { const x = HP.L.find(y => ['sent', 'seen', 'q'].includes(y.st) && !hpOver(y)); return `<div class="billw"><span class="mut">선생님 안내 카드</span><b>${x ? `${esc(x.nm)} ${hpStT(x)}` : HP.L.length ? `카드 ${HP.L.length}장` : '만든 카드 없음'}</b><span class="mut">${x ? `${x.exd ? `${x.exd}까지 열 수 있어요` : '기한 없이 열 수 있어요'}` : '기기 쓰는 법을 쉬운 말로 보내요'}</span></div>`; };
+function hpPreview(nm, D, note, lab) {
+  return `<div class="vrdet hpcard" role="group" aria-label="${esc(lab)}"><b>${esc(hpNm(nm))}께 · 우리 집 기기 쓰는 법</b>
+    ${D.length ? D.map(d => `<div class="hpdev"><b>${esc(d.n)} <span class="mut">${esc(d.room)}</span></b><dl>${HPT[d.k].map(([t, v]) => `<dt${t[0] === '!' ? ' class="no"' : ''}>${t.replace(/^!/, '')}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('') : '<span class="mut">기기를 고르면 쓰는 법이 여기에 보여요</span>'}
+    ${note ? `<span class="mut">부탁드려요 · ${esc(note)}</span>` : ''}
+    <span class="mut">급할 땐 ${esc(s.user.n)} 님께 연락해 주세요 · 기기가 이상하면 쓰지 말고 그대로 두셔도 돼요</span></div>`; }
+function hpForm() { const E = HP.err, D = s.devs.filter(d => HPT[d.k]);
+  return `<form class="cosec costack" data-form="hp19" aria-labelledby="hpfh" novalidate><div class="sec"><h3 id="hpfh" tabindex="-1">새 안내 카드 만들기</h3>${HP.L.length ? '<button type="button" class="chip" data-a="hpadd" data-v="">닫기</button>' : ''}</div>
+    <span class="lbl" id="hprl">어떤 분께 드리나요</span>${segT19('어떤 분께 드리나요', 'hpr', HP.r, HPR, 'seg4', 'hprl')}
+    ${fld('hpnm', '부르는 이름', 'text', `예: ${hpR(HP.r)} 선생님`, 'maxlength="20"')}${ferr('hpnm')}
+    <span class="lbl" id="hpdl">알려 드릴 기기</span><div class="costack" role="group" aria-labelledby="hpdl">${D.map(d => chk26('hpdev', HP.sel.includes(d.id), d.n, `${d.room} · ${HPT[d.k].length}가지`, '', '').replace('data-a="hpdev"', `data-a="hpdev" data-v="${d.id}"`)).join('')}</div>
+    ${E.dev ? `<em class="ferr" role="alert" id="e-hpdev">${E.dev}</em>` : ''}
+    ${fld('hpnote', '따로 부탁할 말 (선택)', 'text', '예: 낮잠 시간엔 공기청정기 수면 모드', 'maxlength="60"')}
+    <span class="lbl">미리 보기</span>${hpPreview(String(s.f.hpnm || '').trim() || `${hpR(HP.r)} 선생님`, HP.sel.map(devBy).filter(d => d && HPT[d.k]), String(s.f.hpnote || '').trim(), '만들 카드 미리 보기')}
+    <div class="oacts"><button class="btn" type="submit">카드 만들기</button><span class="mut">보내기 전까지는 나만 볼 수 있어요</span></div></form>`; }
+function hpShare(x) { const E = HP.err;
+  return `<form class="costack vrdet" data-form="hps19" aria-labelledby="hpsh-${x.id}" novalidate><h4 id="hpsh-${x.id}" tabindex="-1">${esc(hpNm(x.nm))}께 보내기</h4>
+    ${fld('hpph', '받는 분 휴대폰', 'tel', '010-0000-0000', 'maxlength="13" inputmode="tel"')}${ferr('hpph')}
+    <span class="lbl" id="hpel">링크를 열 수 있는 기간</span>${segT19('링크를 열 수 있는 기간', 'hpex', HP.ex, HPEX, 'seg3', 'hpel')}
+    ${E.net ? `<em class="ferr" role="alert">${E.net}</em>` : ''}
+    <div class="oacts"><button class="btn" type="submit">문자로 보내기</button><button type="button" class="chip" data-a="hpsf" data-v="">닫기</button></div>
+    <span class="mut">앱이 없어도 링크로 카드만 볼 수 있어요 · 기기 제어나 요금은 보이지 않아요</span></form>`; }
+function hpCard(x) { const D = hpDevs(x), ov = hpOver(x), live = ['sent', 'seen', 'q'].includes(x.st) && !ov;
+  return `<li class="tmrow" id="hp-${x.id}"><div class="sec"><b>${esc(x.nm)}</b><span class="st${x.st === 'seen' && !ov ? ' go' : ''}">${hpStT(x)}</span></div>
+    <span class="mut">${hpR(x.r)} · ${D.map(d => d.n).join('·') || '기기 없음'}</span>
+    ${x.st !== 'draft' ? `<span class="mut">${x.st === 'q' ? '연결이 없어 보내지 못했어요 · 연결되면 자동으로 보내요' : x.st === 'off' ? '링크를 끊어서 더는 열 수 없어요' : ov ? `${x.exd}에 기한이 끝났어요 · 다시 보낼 수 있어요` : `<span class="num">${esc(x.ph)}</span> · ${x.at} 보냄 · ${x.exd ? `${x.exd}까지` : '기한 없이'}${x.st === 'seen' ? ' · 열어 보셨어요' : ''}`}</span>` : ''}
+    <div class="oacts"><button type="button" class="chip" data-a="hpview" data-v="${x.id}" aria-expanded="${HP.open === x.id}" aria-label="${esc(x.nm)} 카드 ${HP.open === x.id ? '접기' : '보기'}">${HP.open === x.id ? '카드 접기' : '카드 보기'}</button>${!live && HP.sf !== x.id ? `<button type="button" class="btn sub" data-a="hpsf" data-v="${x.id}" aria-label="${esc(hpNm(x.nm))}께 ${x.st === 'draft' ? '보내기' : '다시 보내기'}">${x.st === 'draft' ? '보내기' : '다시 보내기'}</button>` : ''}${live ? `<button type="button" class="chip" data-a="hpoff" data-v="${x.id}" aria-label="${esc(x.nm)} 공유 끊기">공유 끊기</button>` : ''}<button type="button" class="chip" data-a="hpdel" data-v="${x.id}" aria-label="${esc(x.nm)} 카드 지우기">지우기</button></div>
+    ${HP.open === x.id ? hpPreview(x.nm, D, x.note, `${x.nm} 카드`) : ''}${HP.sf === x.id ? hpShare(x) : ''}</li>`; }
+function vHelper() {
+  return `<div class="wrap pg t19hp"><h1 class="d-only">돌봄 선생님 사용 안내 카드</h1>${errBan26('열람 소식을 새로 불러오지 못했어요', '마지막으로 받은 내용으로 보여 드려요.')}
+    <section class="cosec" aria-labelledby="hpsh"><div class="sec"><h3 id="hpsh" tabindex="-1">만든 카드</h3><span class="mut">${HP.L.length}/${HPMAX}</span></div>
+      <span class="mut">집에 오시는 아이 돌봄·가사 도우미 선생님께 정수기 온수, 비데, 공기청정기 쓰는 법과 하지 말 것을 쉬운 말로 보내요. 계정을 나눠 주지 않아도 되고, 기간이 지나면 링크가 닫혀요.</span>
+      ${HP.L.length ? `<ul class="rvlist tmlist">${HP.L.map(hpCard).join('')}</ul>` : emptyH('fam', '만든 카드가 없어요', '선생님께 드릴 기기를 고르면 쓰는 법 카드가 만들어져요. 문자 링크로 보내고 언제든 끊을 수 있어요.', '', 1)}
+      ${HP.L.length && HP.L.length < HPMAX && !HP.add ? '<div class="oacts"><button type="button" class="btn sub" data-a="hpadd" data-v="1">새 카드 만들기</button></div>' : ''}</section>
+    ${!HP.L.length || HP.add ? hpForm() : ''}
+    <section class="cosec"><button class="setrow" data-a="kids"><span><span>아이 안전 모드</span><span class="mut">온수·버튼 잠금은 여기서 켜요</span></span>${ic('chev', 16)}</button>
+      <button class="setrow" data-a="fam"><span><span>가족 구성원·권한</span><span class="mut">가족에게 앱 계정 함께 쓰기</span></span>${ic('chev', 16)}</button></section>
+    ${aiBtn('ai', '돌봄 선생님께 정수기 온수 쓰는 법 알려 드리고 싶어', 'AI에게 선생님 안내 카드 묻기')}</div>`;
+}
+function hpEv() { /* 10종19차 데모 이벤트: 보낸 카드를 선생님이 열어 봄 */
+  const x = HP.L.find(y => y.st === 'sent' && !hpOver(y)); if (!x) return HP.L.length ? '안내 카드 새 소식이 없어요' : '보낸 안내 카드가 없어요 · 보내면 열람 소식이 와요';
+  x.st = 'seen'; saveT19(); const n = rtNotify('fam', `${hpNm(x.nm)}이 사용 안내 카드를 열어 봤어요`, { go: 'helper', bt: '안내 카드' }); rtSoft(); return rtNote(n, 'fam');
+}
+
+/* ---------- 10종19차: 저장 ---------- */
+function saveT19() { try {
+  localStorage.setItem(KT19.ub, JSON.stringify({ L: UB.L.map(x => ({ id: x.id, k: x.k, m: x.m, d: x.d, C: x.C, P: x.P, st: x.st, cl: x.cl, ev: x.ev })) }));
+  localStorage.setItem(KT19.cg, JSON.stringify({ L: CG.L }));
+  localStorage.setItem(KT19.hp, JSON.stringify({ L: HP.L })); } catch (e) {} }
+const saveT17b = save; save = function () { saveT17b(); saveT19(); }; // 10종19차: 기존 저장 뒤에 새 기능 키도 함께
+
+/* ---------- 10종19차: AI 답(목업) ---------- */
+function aiUb19() { const x = UB.L.find(y => y.st !== 'ok');
+  return { txt: `설치한 날부터 14일 안에 찍힘·구성품 빠짐·물 샘 같은 문제가 보이면 비용 없이 새 제품 교환이나 무상 수리를 받을 수 있어요. 새 기기 받은 날 확인에서 칸마다 괜찮아요/문제 있어요를 고르고, 문제 칸은 사진을 붙여 신청해 주세요.${x ? ` 지금 ${x.n}${__jo(x.n, '은(는)')} ${x.st === 'cl' ? UBCLS[x.cl.st] : `${ubTodo(x).length}칸 남았고 ${md(x.d, UBDAYS)}까지 신청할 수 있어요`}.` : ''}`,
+    plain: x ? `${x.n} · ${md(x.d, UBDAYS)}까지` : '새 기기 받은 날 확인', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="unbox,">새 기기 받은 날 확인</button></div>', src: [['새 기기 받은 날 확인', 'unbox'], ['A/S 접수', 'as']], act: null }; }
+function aiCg19() { const x = cgAct()[0];
+  return { txt: `다른 회사 렌탈을 쓰고 있어도 갈아탈 수 있어요. 남은 약정 위약금을 ${won(CGPMAX)}까지 대신 내 드리고 축하금도 드려요. 철거와 새 기기 설치는 같은 날 맞출 수 있어요. 다른 회사에서 갈아타기에서 남은 약정과 월 요금을 넣으면 첫해 아끼는 돈을 계산해 드려요.${x ? ` 지금 ${cgK(x.k)[1]} 갈아타기가 진행 중이에요.` : ''}`,
+    plain: x ? `${cgK(x.k)[1]} 갈아타기 진행 중` : '다른 회사에서 갈아타기', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="switch,">다른 회사에서 갈아타기</button></div>', src: [['다른 회사에서 갈아타기', 'switch'], ['렌탈·구매 비교', 'buyvs']], act: null }; }
+function aiHp19() { const x = HP.L.find(y => ['sent', 'seen'].includes(y.st) && !hpOver(y));
+  return { txt: `돌봄 선생님 사용 안내 카드에서 기기를 고르면 정수기 온수 잠금 푸는 법, 비데·공기청정기 쓰는 법과 하지 말 것을 쉬운 말로 묶어 문자 링크로 보낼 수 있어요. 계정을 나눠 주지 않아도 되고 7일·30일 뒤 링크가 닫혀요.${x ? ` ${hpNm(x.nm)} 카드는 ${hpStT(x)} 상태예요.` : ''}`,
+    plain: x ? `${x.nm} · ${hpStT(x)}` : '돌봄 선생님 사용 안내 카드', body: () => '<div class="chips"><button class="chip" data-a="aigo" data-v="helper,">돌봄 선생님 사용 안내 카드</button></div>', src: [['돌봄 선생님 사용 안내 카드', 'helper'], ['아이 안전 모드', 'kids']], act: null }; }
+AISUG.push('새로 받은 가습기 옆면이 찍혀 있어', '다른 회사 정수기 쓰는데 갈아타면 위약금은 어떻게 돼?', '돌봄 선생님께 정수기 온수 쓰는 법 알려 드리고 싶어');
+
+/* ---------- 10종19차: 화면 제목 · 위젯 · 데모 이벤트 · 폼 ---------- */
+Object.assign(PT, { unbox: '새 기기 받은 날 확인', switch: '다른 회사에서 갈아타기', helper: '돌봄 선생님 사용 안내 카드' });
+const VT19 = { unbox: vUnbox, switch: vSwitch, helper: vHelper };
+HW.push(['ubw', '새 기기 확인', 1], ['hpw', '선생님 안내 카드', 1]);
+const wBodyT17 = wBody;
+wBody = function (id, big) { if (id === 'ubw') return ['<button class="lnk" data-a="unbox">확인 ›</button>', ubWidget()]; if (id === 'hpw') return ['<button class="lnk" data-a="helper">보기 ›</button>', hpWidget()]; return wBodyT17(id, big); };
+PZPG.push('unbox', 'switch', 'helper'); Object.assign(PZIC, { unbox: 'box', switch: 'sync', helper: 'doc' });
+RTEV.push(['ubt19', '새 기기 확인 소식'], ['cgt19', '갈아타기 진행'], ['hpt19', '안내 카드 열람']);
+const rtEmitT17 = rtEmit;
+rtEmit = function (k) {
+  if (!['ubt19', 'cgt19', 'hpt19'].includes(k)) return rtEmitT17(k);
+  if (RT.net === 'off') return '오프라인이라 새 소식을 받을 수 없어요 · 연결되면 다시 와요';
+  return k === 'ubt19' ? ubEv() : k === 'cgt19' ? cgEv() : hpEv();
+};
+FORMS.ub19 = 'ubsub'; FORMS.uba19 = 'ubasub'; FORMS.cg19 = 'cgcalc'; FORMS.hp19 = 'hpsub'; FORMS.hps19 = 'hpssub';
+FORMINIT.unbox = () => ({ ubmemo: '', ubm: '', ubd: TODAY });
+FORMINIT.switch = () => ({ cgco: '', cgl: '', cgf: '', cgp: '', cgd: md(TODAY, 7) });
+FORMINIT.helper = () => ({ hpnm: '', hpnote: '', hpph: '' });
+const ubDraft0 = () => { Object.assign(UB, { add: false, ak: 'wp' }); s.f.ubm = ''; s.f.ubd = TODAY; clr26('ubm', 'ubd'); delete UB.err.dup; };
+const hpDraft0 = () => { Object.assign(HP, { add: false, r: 'kid', sel: ['wp', 'ap', 'bd'].map(k => (s.devs.find(d => d.k === k) || {}).id).filter(Boolean) /* 10종19차: 종류마다 하나씩 */ }); s.f.hpnm = ''; s.f.hpnote = ''; clr26('hpnm'); delete HP.err.dev; };
+const qDrop19 = (A, id) => { const had = RT.q.filter(y => A.includes(y.a) && y.v === id); RT.q = RT.q.filter(y => !(A.includes(y.a) && y.v === id)); return had; }; // 10종19차
+
+Object.assign(ACT, {
+  /* ① 새 기기 받은 날 확인 */
+  unbox: () => { UB.err = {}; UB.cf = null; if (!UB.L.length) ubDraft0(); push('unbox'); },
+  ubadd: v => { UB.err = {}; if (v) { if (UB.L.length >= UBMAX) return toast(`기기는 ${UBMAX}대까지 더할 수 있어요`); ubDraft0(); UB.add = true; return foc26('#ubah'); } ubDraft0(); foc26('#ubsh'); },
+  ubak: v => { if (KN[v]) UB.ak = v; delete UB.err.dup; },
+  ubasub: () => { UB.err = {}; clr26('ubd'); const d = String(s.f.ubd || '').trim(), m = String(s.f.ubm || '').trim();
+    if (UB.L.length >= UBMAX) return toast(`기기는 ${UBMAX}대까지 더할 수 있어요`);
+    if (!okMD8(d)) s.fErr.ubd = d ? `${TODAY} 모양으로 적어 주세요` : '설치한 날을 적어 주세요'; else if (dLeft(d) > 0) s.fErr.ubd = '아직 오지 않은 날이에요 · 설치한 뒤 더해 주세요'; else if (dLeft(d) < -30) s.fErr.ubd = '한 달 안에 받은 기기만 더할 수 있어요';
+    if (!s.fErr.ubd && UB.L.some(x => x.k === UB.ak && x.d === d)) UB.err.dup = `${d}에 받은 ${KN[UB.ak]}${__jo(KN[UB.ak], '은(는)')} 이미 목록에 있어요`;
+    if (s.fErr.ubd) return foc26('#f-ubd'); if (UB.err.dup) return foc26('#main [data-form="uba19"] [type="submit"]');
+    const x = { id: id25('ub'), k: UB.ak, n: KN[UB.ak], m: m.slice(0, 24) || KN[UB.ak], d, C: {}, P: {}, st: 'chk', cl: null, ev: 0 };
+    UB.L.unshift(x); ubDraft0(); aiToast(`${x.n}${__jo(x.n, '을(를)')} 더했어요 · ${ubLeft(x) >= 0 ? `${md(d, UBDAYS)}까지 확인해 주세요` : '14일이 지나 A/S로 접수해야 해요'}`, () => { UB.L = UB.L.filter(y => y.id !== x.id); }); foc26(`#ub-${x.id}`); },
+  ubset: v => { const [id, c, val] = String(v).split(':'), x = ubBy(id); if (!x || x.st !== 'chk' || !ubCs(x).some(y => y[0] === c) || !['1', '2'].includes(val)) return;
+    if (x.C[c] === +val) delete x.C[c]; else x.C[c] = +val; if (x.C[c] !== 2) delete x.P[c]; if (UB.cf === x.id && !ubBad(x).length) UB.cf = null;
+    foc26(`#main [data-a="ubset"][data-v="${v}"]`); },
+  ubph: v => { const [id, c] = String(v).split(':'), x = ubBy(id); if (!x || x.st !== 'chk' || x.C[c] !== 2) return; if (x.P[c]) delete x.P[c]; else x.P[c] = 1;
+    say(x.P[c] ? '사진 1장을 붙였어요' : '사진을 뺐어요'); foc26(`#main [data-a="ubph"][data-v="${v}"]`); },
+  ubfin: v => { const x = ubBy(v); if (!x || x.st !== 'chk' || ubTodo(x).length || ubBad(x).length) return; x.st = 'ok'; clogAdd(null, `${x.n} 새 기기 확인 끝 · 이상 없음`, '고객');
+    aiToast(`${x.n} 확인을 마쳤어요 · 케어 이력에 남겼어요`, () => { x.st = 'chk'; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t === `${x.n} 새 기기 확인 끝 · 이상 없음`)); }); foc26(`#ub-${x.id}`); },
+  ubcl: v => { UB.err = {}; clr26('ubmemo'); const prev = UB.cf; if (!v) { UB.cf = null; return prev && foc26(`#main [data-a="ubcl"][data-v="${prev}"]`); }
+    const x = ubBy(v); if (!x || x.st !== 'chk' || !ubBad(x).length) return; if (ubLeft(x) < 0) return toast('14일이 지나 A/S로 접수해 주세요');
+    UB.cf = x.id; UB.ck = 'swap'; UB.tm = 'pm'; s.f.ubmemo = ''; foc26('#ubfh'); },
+  ubck: v => { if (UBCK.some(c => c[0] === v)) UB.ck = v; },
+  ubtm: v => { if (UBTM.some(c => c[0] === v)) UB.tm = v; },
+  ubsub: () => { const x = ubBy(UB.cf); if (!x || x.st !== 'chk' || !ubBad(x).length) return; UB.err = {}; clr26('ubmemo'); const m = String(s.f.ubmemo || '').trim();
+    if (m.length < 5) s.fErr.ubmemo = m ? '다섯 글자 넘게 적어 주세요' : '어떤 문제인지 적어 주세요';
+    if (!s.fErr.ubmemo) netErr2(UB.err, 'net', '신청'); if (s.fErr.ubmemo) return foc26('#f-ubmemo'); if (UB.err.net) return foc26('#main [data-form="ub19"] [type="submit"]');
+    const bad = ubBad(x), ck = UB.ck, tm = UB.tm;
+    ask(`${x.n} 초기 불량을 신청할까요?`, `${ubCk(ck)} · ${bad.map(c => c[1]).join('·')} · ${m} · ${ubTm(tm)}에 연락드려요`, '신청하기', () => {
+      x.cl = { k: ck, st: offT19() ? 'q' : 'sent', at: TODAY, tm, memo: m.slice(0, 120), vd: '' }; x.st = 'cl'; UB.cf = null; s.f.ubmemo = '';
+      if (x.cl.st === 'q') { RT.q.push({ a: 'ubq', v: x.id, l: `${x.n} 초기 불량 신청`, at: rtNow() }); qMsg2(); return foc26(`#ub-${x.id}`); }
+      clogAdd(null, `${x.n} 초기 불량 신청 · ${ubCk(ck)}`, '고객');
+      aiToast(`${x.n} 초기 불량을 신청했어요 · 오늘 안에 연락드려요`, () => { x.st = 'chk'; x.cl = null; s.clog = s.clog.filter(y => !(y.d === TODAY && y.t === `${x.n} 초기 불량 신청 · ${ubCk(ck)}`)); }); foc26(`#ub-${x.id}`); }, '취소'); },
+  ubq: v => { const x = ubBy(v); if (!x || x.st !== 'cl' || x.cl.st !== 'q') return; x.cl.st = 'sent'; clogAdd(null, `${x.n} 초기 불량 신청 · ${ubCk(x.cl.k)}`, '고객'); notiAdd('as', `${x.n} 초기 불량 신청을 보냈어요 · 오늘 안에 연락드려요`, { go: 'unbox' }); },
+  ubcut: v => { const x = ubBy(v); if (!x || x.st !== 'cl' || x.cl.st === 'ack') return;
+    ask('초기 불량 신청을 취소할까요?', `${x.n} · ${ubCk(x.cl.k)} · 14일 안이면 다시 신청할 수 있어요`, '신청 취소', () => { const c = x.cl, had = qDrop19(['ubq'], x.id); x.cl = null; x.st = 'chk';
+      aiToast('신청을 취소했어요', () => { x.cl = c; x.st = 'cl'; RT.q.push(...had); }); foc26(`#ub-${x.id}`); }, '그대로 두기'); },
+  ubdel: v => { const x = ubBy(v); if (!x) return; const i = UB.L.indexOf(x), had = qDrop19(['ubq'], x.id); UB.L.splice(i, 1); if (UB.cf === x.id) UB.cf = null;
+    aiToast(`${x.n}${__jo(x.n, '을(를)')} 목록에서 뺐어요`, () => { UB.L.splice(i, 0, x); RT.q.push(...had); }); foc26('#ubsh'); },
+  /* ② 다른 회사에서 갈아타기 */
+  switch: () => { CG.err = {}; CG.r = null; push('switch'); },
+  cgk: v => { if (CGK.some(c => c[0] === v)) { CG.k = v; if (CG.r) CG.r = null; } },
+  cgsame: () => { CG.same = !CG.same; },
+  cgclr: () => { CG.r = null; CG.err = {}; ['cgco', 'cgl', 'cgf', 'cgp'].forEach(k => { s.f[k] = ''; }); s.f.cgd = md(TODAY, 7); clr26('cgl', 'cgf', 'cgp', 'cgd'); foc26('#cgfh'); },
+  cgcalc: () => { CG.err = {}; CG.r = null; clr26('cgl', 'cgf', 'cgp', 'cgd'); const l = intT19(s.f.cgl), f = intT19(s.f.cgf), pr = String(s.f.cgp || '').trim(), p = pr ? intT19(pr) : 0, d = String(s.f.cgd || '').trim();
+    if (isNaN(l)) s.fErr.cgl = String(s.f.cgl || '').trim() ? '숫자만 적어 주세요' : '남은 약정을 적어 주세요'; else if (l > 60) s.fErr.cgl = '60개월까지 적을 수 있어요';
+    if (isNaN(f)) s.fErr.cgf = String(s.f.cgf || '').trim() ? '숫자만 적어 주세요' : '지금 월 요금을 적어 주세요'; else if (f < 5000 || f > 200000) s.fErr.cgf = '5,000원~200,000원 사이로 적어 주세요';
+    if (isNaN(p)) s.fErr.cgp = '숫자만 적어 주세요'; else if (p > 3000000) s.fErr.cgp = '3,000,000원까지 적을 수 있어요';
+    if (!okMD8(d)) s.fErr.cgd = d ? `${TODAY} 모양으로 적어 주세요` : '바꾸고 싶은 날을 적어 주세요'; else if (dLeft(d) < 3) s.fErr.cgd = '사흘 뒤부터 고를 수 있어요'; else if (dLeft(d) > 60) s.fErr.cgd = '두 달 안으로 골라 주세요';
+    const fc = s.fErr.cgl ? '#f-cgl' : s.fErr.cgf ? '#f-cgf' : s.fErr.cgp ? '#f-cgp' : s.fErr.cgd ? '#f-cgd' : ''; if (fc) return foc26(fc);
+    CG.r = { k: CG.k, co: String(s.f.cgco || '').trim().slice(0, 20), left: l, fee: f, pen: p, d, same: CG.same ? 1 : 0, e: cgEst(CG.k, l, f, p) }; say(`첫해 약 ${won(CG.r.e.yr)} ${CG.r.e.yr >= 0 ? '아껴요' : '더 들어요'}`); foc26('#cgres'); },
+  cgsub: () => { const r = CG.r; if (!r) return; CG.err = {}; if (cgAct().length >= CGMAX) { CG.err.net = `진행 중인 갈아타기는 ${CGMAX}건까지예요`; return foc26('#cgres'); }
+    if (netErr2(CG.err, 'net', '상담 신청')) return foc26('#cgres'); const nm = cgK(r.k)[1];
+    ask(`${nm} 갈아타기 상담을 신청할까요?`, `${r.co ? `${r.co} · ` : ''}남은 약정 ${r.left}개월 · 지원 ${won(r.e.sup + r.e.bonus)} · ${r.d}${r.same ? ' 철거·설치 같은 날' : ''} · 상담사가 하루 안에 전화드려요`, '신청하기', () => {
+      const x = { id: id25('cg'), k: r.k, co: r.co, left: r.left, fee: r.fee, pen: r.e.pe ? 0 : r.pen, d: r.d, same: r.same, st: offT19() ? 'q' : 'sent', at: TODAY, sd: '' };
+      CG.L.unshift(x); if (CG.L.length > 6) CG.L.length = 6; CG.r = null; ['cgco', 'cgl', 'cgf', 'cgp'].forEach(k => { s.f[k] = ''; });
+      if (x.st === 'q') { RT.q.push({ a: 'cgq', v: x.id, l: `${nm} 갈아타기 상담 신청`, at: rtNow() }); qMsg2(); return foc26(`#cg-${x.id}`); }
+      aiToast(`${nm} 갈아타기 상담을 신청했어요 · 하루 안에 전화드려요`, () => { CG.L = CG.L.filter(y => y.id !== x.id); CG.r = r; }); foc26(`#cg-${x.id}`); }, '취소'); },
+  cgq: v => { const x = cgBy(v); if (!x || x.st !== 'q') return; x.st = 'sent'; notiAdd('care', `${cgK(x.k)[1]} 갈아타기 상담을 신청했어요 · 하루 안에 전화드려요`, { go: 'switch' }); },
+  cgcut: v => { const x = cgBy(v); if (!x || !['q', 'sent', 'sch'].includes(x.st)) return; const nm = cgK(x.k)[1];
+    ask(`${nm} 갈아타기를 취소할까요?`, x.st === 'sch' ? `${x.sd} 철거·설치 일정도 함께 취소돼요` : '상담 신청이 취소돼요 · 언제든 다시 신청할 수 있어요', '신청 취소', () => { const i = CG.L.indexOf(x), had = qDrop19(['cgq'], x.id); CG.L.splice(i, 1);
+      aiToast('갈아타기 신청을 취소했어요', () => { CG.L.splice(i, 0, x); RT.q.push(...had); }); foc26('#cgsh'); }, '그대로 두기'); },
+  /* ③ 돌봄 선생님 사용 안내 카드 */
+  helper: () => { HP.err = {}; HP.sf = null; if (!HP.L.length) hpDraft0(); push('helper'); },
+  hpadd: v => { HP.err = {}; if (v) { if (HP.L.length >= HPMAX) return toast(`카드는 ${HPMAX}장까지 만들 수 있어요`); hpDraft0(); HP.add = true; return foc26('#hpfh'); } hpDraft0(); foc26('#hpsh'); },
+  hpr: v => { if (HPR.some(r => r[0] === v)) HP.r = v; },
+  hpdev: v => { const d = devBy(v); if (!d || !HPT[d.k]) return; HP.sel = HP.sel.includes(d.id) ? HP.sel.filter(y => y !== d.id) : [...HP.sel, d.id]; delete HP.err.dev; foc26(`#main [data-a="hpdev"][data-v="${d.id}"]`); },
+  hpsub: () => { HP.err = {}; clr26('hpnm'); const nm = String(s.f.hpnm || '').trim() || `${hpR(HP.r)} 선생님`, note = String(s.f.hpnote || '').trim();
+    if (HP.L.length >= HPMAX) return toast(`카드는 ${HPMAX}장까지 만들 수 있어요`);
+    if (nm.length < 2) s.fErr.hpnm = '두 글자 넘게 적어 주세요'; const D = HP.sel.filter(id => devBy(id)); if (!D.length) HP.err.dev = '알려 드릴 기기를 하나 넘게 골라 주세요';
+    if (s.fErr.hpnm) return foc26('#f-hpnm'); if (HP.err.dev) return foc26('#main [data-a="hpdev"]');
+    const x = { id: id25('hp'), r: HP.r, nm: nm.slice(0, 20), D: D.slice(0, 8), note: note.slice(0, 60), ex: '7', st: 'draft', ph: '', at: TODAY, exd: '' };
+    HP.L.unshift(x); hpDraft0(); HP.open = x.id; aiToast(`${x.nm} 카드를 만들었어요 · 보내기를 눌러 문자로 보내요`, () => { HP.L = HP.L.filter(y => y.id !== x.id); }); foc26(`#hp-${x.id}`); },
+  hpview: v => { const x = hpBy(v); if (!x) return; HP.open = HP.open === x.id ? '' : x.id; foc26(`#main [data-a="hpview"][data-v="${x.id}"]`); },
+  hpsf: v => { HP.err = {}; clr26('hpph'); const prev = HP.sf; if (!v) { HP.sf = null; return prev && foc26(`#hp-${prev}`); } const x = hpBy(v); if (!x) return; HP.sf = x.id; HP.ex = x.ex || '7'; s.f.hpph = x.ph || ''; foc26(`#hpsh-${x.id}`); },
+  hpex: v => { if (HPEX.some(e => e[0] === v)) HP.ex = v; },
+  hpssub: () => { const x = hpBy(HP.sf); if (!x) return; HP.err = {}; clr26('hpph'); const ph = String(s.f.hpph || '').trim();
+    if (!phOk16(ph) || /\*/.test(ph)) s.fErr.hpph = ph ? '010-0000-0000 모양으로 적어 주세요' : '받는 분 휴대폰을 적어 주세요';
+    if (!s.fErr.hpph) netErr2(HP.err, 'net', '카드'); if (s.fErr.hpph) return foc26('#f-hpph'); if (HP.err.net) return foc26('#main [data-form="hps19"] [type="submit"]');
+    const ex = HP.ex, exd = ex === '0' ? '' : md(TODAY, +ex);
+    ask(`${hpNm(x.nm)}께 카드를 보낼까요?`, `${ph} · ${exd ? `${exd}까지 열 수 있어요` : '기한 없이 열 수 있어요'} · 기기 ${hpDevs(x).length}대 쓰는 법`, '보내기', () => { const old = { st: x.st, ph: x.ph, ex: x.ex, exd: x.exd, at: x.at };
+      Object.assign(x, { ph: ph.slice(0, 13), ex, exd, at: TODAY, st: offT19() ? 'q' : 'sent' }); HP.sf = null; s.f.hpph = '';
+      if (x.st === 'q') { RT.q.push({ a: 'hpq', v: x.id, l: `${x.nm} 안내 카드 보내기`, at: rtNow() }); qMsg2(); return foc26(`#hp-${x.id}`); }
+      aiToast(`${hpNm(x.nm)}께 카드를 보냈어요`, () => { Object.assign(x, old); }); foc26(`#hp-${x.id}`); }, '취소'); },
+  hpq: v => { const x = hpBy(v); if (!x || x.st !== 'q') return; x.st = 'sent'; notiAdd('fam', `${hpNm(x.nm)}께 사용 안내 카드를 보냈어요`, { go: 'helper' }); },
+  hpoff: v => { const x = hpBy(v); if (!x || !['sent', 'seen', 'q'].includes(x.st)) return;
+    ask(`${hpNm(x.nm)} 공유를 끊을까요?`, '보낸 링크를 더는 열 수 없어요 · 카드는 남아 있어 다시 보낼 수 있어요', '공유 끊기', () => { const st = x.st, had = qDrop19(['hpq'], x.id); x.st = 'off';
+      aiToast('공유를 끊었어요', () => { x.st = st; RT.q.push(...had); }); foc26(`#hp-${x.id}`); }, '그대로 두기'); },
+  hpdel: v => { const x = hpBy(v); if (!x) return;
+    ask(`${x.nm} 카드를 지울까요?`, ['sent', 'seen'].includes(x.st) && !hpOver(x) ? '보낸 링크도 함께 닫혀요' : '만든 카드가 사라져요', '지우기', () => { const i = HP.L.indexOf(x), had = qDrop19(['hpq'], x.id); HP.L.splice(i, 1); if (HP.sf === x.id) HP.sf = null;
+      aiToast('카드를 지웠어요', () => { HP.L.splice(i, 0, x); RT.q.push(...had); }); foc26('#hpsh'); }, '그대로 두기'); }
+});
+/* 10종19차: 헤드리스 점검용 */
+window.__t19 = { UB, CG, HP, saveT19, KT19, ubBad, ubTodo, ubLeft, cgEst, cgAct, hpOver, hpDevs };
 
 /* 시작: 새로고침이면 history에 남은 화면을 복원, 첫 방문이면 사용 안내 */
 try { const h = history.state; if (h && h.k) { s.tab = h.tab || 'home'; s.stack = sanitize(h.stack); } history.replaceState({ ...histSt(), d: (h && h.d) || 0 }, ''); } catch (e) {}

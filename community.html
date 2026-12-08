@@ -6088,7 +6088,7 @@ function custDetail() {
   return `<div class="back"><button class="ib" data-a="close" aria-label="뒤로">${ic('back')}</button><span class="t">${crumb(esc(u.n) + ' 고객')}</span></div>
     <div class="art"><div class="who"><span class="av" aria-hidden="true">${esc(u.n.slice(1))}</span><span><b style="font-size:14px">${esc(u.tier)} 고객 · ${esc(u.since)}부터</b><span class="meta" style="display:block">${esc(u.ad)}</span></span></div>
     <h2>${esc(u.n)} 고객</h2>${aiCtx('aitip', c, 'AI 대화 팁')}
-    <div class="bigbtns"><button class="go" data-a="call" data-v="${c}">${ic('phone', 16, 2)} 전화 ${esc(u.ph)}</button><button class="tag" data-a="room" data-v="${c}">${ic('chat', 16)} 메시지</button><button class="tag" data-a="voice" data-v="${c}">${ic('mic', 16)} 음성 메모</button><button class="tag" data-a="h22c" data-v="${c}">${ic('hist', 16)} 이력 · 재방문 예측</button><!-- 22차 --><button class="tag" data-a="ld25new" data-v="${c}">${ic('uplus', 16)} 지인 소개 등록</button><!-- 25차 --><button class="tag" data-a="cn26go" data-v="${c}">${ic('note', 16)} 선호 · 주의 메모 ${cnOf(c).length}</button><!-- 26차 -->${cus27(c)}<!-- 27차 -->${cus28(c)}<!-- 28차 -->${cus29(c)}<!-- 29차 -->${cusT1(c)}<!-- 10종1차: 해지 상담 -->${cusT2(c)}<!-- 10종2차: 인수인계 · 소통 도우미 -->${cusT3(c)}<!-- 10종3차: 부재 기록 -->${cusT5(c)}<!-- 10종5차: 기념일 -->${cusT6(c)}<!-- 10종6차: 앞당김 대기 · 살핌 -->${cusT8(c)}<!-- 10종8차: 악천후 안내 · 업무폰 기록 -->${cusT9(c)}<!-- 10종9차: 서류 보완 · 선물 · 사례 -->${cusT10(c)}<!-- 10종10차: 첫 주 케어 · 정정 -->${cusT12(c)}<!-- 10종12차: 약속 · A/S 미리 확인 -->${cusT16(c)}<!-- 10종16차: 연휴 · 품질 점검 · 정보 바뀜 -->${cusT17(c)}<!-- 10종17차: 맞바꾸기 · 칭찬 -->${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 16)} 오늘 ${vtm(tv)} 방문</button>` : ''}</div>
+    <div class="bigbtns"><button class="go" data-a="call" data-v="${c}">${ic('phone', 16, 2)} 전화 ${esc(u.ph)}</button><button class="tag" data-a="room" data-v="${c}">${ic('chat', 16)} 메시지</button><button class="tag" data-a="voice" data-v="${c}">${ic('mic', 16)} 음성 메모</button><button class="tag" data-a="h22c" data-v="${c}">${ic('hist', 16)} 이력 · 재방문 예측</button><!-- 22차 --><button class="tag" data-a="ld25new" data-v="${c}">${ic('uplus', 16)} 지인 소개 등록</button><!-- 25차 --><button class="tag" data-a="cn26go" data-v="${c}">${ic('note', 16)} 선호 · 주의 메모 ${cnOf(c).length}</button><!-- 26차 -->${cus27(c)}<!-- 27차 -->${cus28(c)}<!-- 28차 -->${cus29(c)}<!-- 29차 -->${cusT1(c)}<!-- 10종1차: 해지 상담 -->${cusT2(c)}<!-- 10종2차: 인수인계 · 소통 도우미 -->${cusT3(c)}<!-- 10종3차: 부재 기록 -->${cusT5(c)}<!-- 10종5차: 기념일 -->${cusT6(c)}<!-- 10종6차: 앞당김 대기 · 살핌 -->${cusT8(c)}<!-- 10종8차: 악천후 안내 · 업무폰 기록 -->${cusT9(c)}<!-- 10종9차: 서류 보완 · 선물 · 사례 -->${cusT10(c)}<!-- 10종10차: 첫 주 케어 · 정정 -->${cusT12(c)}<!-- 10종12차: 약속 · A/S 미리 확인 -->${cusT16(c)}<!-- 10종16차: 연휴 · 품질 점검 · 정보 바뀜 -->${cusT17(c)}<!-- 10종17차: 맞바꾸기 · 칭찬 -->${cusT19(c)}<!-- 10종19차: 무상 점검 · 교체 -->${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 16)} 오늘 ${vtm(tv)} 방문</button>` : ''}</div>
     ${u.as ? `<p class="nx-warn" role="note"><b>${ic('wrench', 14)} A/S 대기</b><span>${esc(u.as)}</span></p>` : ''}
     ${u.opp ? `<div class="oppc"><b>${ic('gift', 15)} 상담 기회</b><span>${esc(u.opp)}</span>${S.opp[c] ? `<span class="ver">${esc(S.opp[c])}</span>` : `<div class="bigbtns"><button class="tag" data-a="oppdo" data-v="${c}|상담 예약함">상담 예약</button><button class="tag" data-a="oppdo" data-v="${c}|관심 없음">관심 없음</button></div>`}</div>` : ''}</div>
     <div class="ch">보유 기기 <span class="num">${ds.length}</span>대</div><div class="pad"><div class="rowl">${ds.map(d => `<button class="rowc" data-a="dev" data-v="${d.id}"><span class="sic" aria-hidden="true">${ic(DT[d.k][1], 16)}</span><span style="min-width:0"><b>${DT[d.k][0]} · ${esc(d.rm)}</b><span class="meta" style="display:block">${esc(d.n)}${d.k === 'chair' ? ' · 약정 ' + d.left + '개월 남음' : d.k === 'mat' ? ' · ' + esc(d.due) : ` · 필터 ${d.fl}% · ${esc(d.due)}`}</span></span>${d.w ? '<span class="st s1">경고</span>' : '<span class="ver">정상</span>'}</button>`).join('')}</div></div>
@@ -6157,7 +6157,7 @@ const DUTY = ['근무 중', '이동 중', '휴식', '업무 종료'];
 function meView() {
   return `<div class="me"><span class="ver">${TEAM} · 방문 관리사 6년차</span><h2>${ME}</h2><div class="stats"><span>오늘 완료 <b data-cu="m1">${doneN()}</b></span><span>이번 달 <b data-cu="m2">${perfDone()}</b></span><span>만족도 <b class="num">${PERF.sat}</b></span><button class="lkn" data-a="go" data-v="parts">재고 부족 <b class="num">${lowParts().length}</b></button></div>
     <div class="segw"><span class="meta" id="duty-l">근무 상태</span><span class="seg" role="radiogroup" aria-labelledby="duty-l">${DUTY.map(d => `<button role="radio" aria-checked="${S.duty === d}" class="${S.duty === d ? 'on' : ''}" data-a="dutyset" data-v="${d}">${d}</button>`).join('')}</span></div>
-    <div class="pbtns"><button class="tag" data-a="go" data-v="parts">${ic('box', 15)} 부품 재고</button><button class="tag" data-a="go" data-v="route">${ic('map', 15)} 오늘 경로</button><button class="tag" data-a="go" data-v="leave">${ic('leave', 15)} 휴가 · 근무 신청</button><button class="tag" data-a="go" data-v="safe">${ic('shield', 15)} 안전 신고</button><!-- 25차 --><button class="tag" data-a="go" data-v="talk">${ic('talk', 15)} 응대 문구</button><button class="tag" data-a="go" data-v="goal">${ic('target', 15)} 실적 목표</button><!-- 26차 --><button class="tag" data-a="go" data-v="dues">${ic('coin', 15)} 미납 안내</button><button class="tag" data-a="go" data-v="quote">${ic('calc', 15)} A/S 견적</button><!-- 27차 --><button class="tag" data-a="go" data-v="cfm">${ic('calok', 15)} 방문 확정 연락</button><button class="tag" data-a="go" data-v="voc">${ic('flag', 15)} 불만 처리</button><button class="tag" data-a="go" data-v="ret">${ic('truck', 15)} 회수품 반납</button><!-- 28차 --><button class="tag" data-a="go" data-v="chk">${ic('car', 15)} 출발 전 점검</button><button class="tag" data-a="go" data-v="cyc">${ic('refresh', 15)} 관리 주기 변경</button><button class="tag" data-a="go" data-v="site">${ic('ruler', 15)} 설치 전 실측</button><!-- 29차 --><button class="tag" data-a="go" data-v="keep">${ic('heart', 15)} 해지 상담</button><button class="tag" data-a="go" data-v="away">${ic('moon', 15)} 근무 외 자동 응답</button><button class="tag" data-a="go" data-v="dmg">${ic('crack', 15)} 파손 접수</button><!-- 10종1차 --><button class="tag" data-a="go" data-v="hand">${ic('users', 15)} 담당 고객 인수인계</button><button class="tag" data-a="go" data-v="gift">${ic('gift', 15)} 판촉물 · 사은품</button><button class="tag" data-a="go" data-v="lang">${ic('talk', 15)} 소통 도우미</button><!-- 10종2차 --><button class="tag" data-a="go" data-v="nshow">${ic('door', 15)} 부재 방문 처리</button><button class="tag" data-a="go" data-v="qna">${ic('bulb', 15)} 현장 노하우</button><button class="tag" data-a="go" data-v="ecode">${ic('code', 15)} 오류 코드 찾기</button><!-- 10종3차 --><button class="tag" data-a="go" data-v="greet">${ic('cake', 15)} 기념일 · 안부</button><button class="tag" data-a="go" data-v="rest">${ic('cup', 15)} 휴식 · 몸 상태</button><button class="tag" data-a="go" data-v="coach">${ic('cap', 15)} 신입 동행 코칭</button><!-- 10종5차 --><button class="tag" data-a="go" data-v="slot">${ic('calp', 15)} 빈 시간 채우기</button><button class="tag" data-a="go" data-v="watch">${ic('care', 15)} 고객 살핌</button><button class="tag" data-a="go" data-v="tool">${ic('wrench', 15)} 공용 장비 예약</button><!-- 10종6차 --><button class="tag" data-a="go" data-v="wx">${ic('rain', 15)} 악천후 방문 조정</button><button class="tag" data-a="go" data-v="priv">${ic('shield', 15)} 업무폰 정보 정리</button><button class="tag" data-a="go" data-v="bad">${ic('boxx', 15)} 부품 불량 신고</button><!-- 10종8차 --><button class="tag" data-a="go" data-v="cnt">${ic('calc', 15)} 차량 재고 실사</button><button class="tag" data-a="go" data-v="favor">${ic('gift', 15)} 선물 · 사례 신고</button><button class="tag" data-a="go" data-v="redoc">${ic('doc', 15)} 계약 서류 보완</button><!-- 10종9차 --><button class="tag" data-a="go" data-v="fw">${ic('care', 15)} 첫 주 케어</button><button class="tag" data-a="go" data-v="fixr">${ic('pen', 15)} 방문 결과 정정</button><button class="tag" data-a="go" data-v="brw">${ic('swap', 15)} 부품 빌리고 갚기</button><!-- 10종10차 --><button class="tag" data-a="go" data-v="solo">${ic('shield', 15)} 안전 체크인</button><button class="tag" data-a="go" data-v="prom">${ic('flag', 15)} 고객 약속</button><button class="tag" data-a="go" data-v="prec">${ic('camera', 15)} A/S 미리 확인</button><!-- 10종12차 --><button class="tag" data-a="go" data-v="hol">${ic('calp', 15)} 연휴 방문 정리</button><button class="tag" data-a="go" data-v="qc">${ic('target', 15)} 품질 점검 소명</button><button class="tag" data-a="go" data-v="cinfo">${ic('pen', 15)} 고객 정보 바뀜</button><!-- 10종16차 --><button class="tag" data-a="go" data-v="tax">${ic('receipt', 15)} 소득 · 세금 서류</button><button class="tag" data-a="go" data-v="swap">${ic('swap', 15)} 방문 맞바꾸기</button><button class="tag" data-a="go" data-v="thx">${ic('heart', 15)} 고객 칭찬 모음</button><!-- 10종17차 --><button class="tag" data-a="settings">${ic('gear', 15)} 설정</button><button class="tag" data-a="go" data-v="all">${ic('menu', 15)} 전체 메뉴</button></div></div>
+    <div class="pbtns"><button class="tag" data-a="go" data-v="parts">${ic('box', 15)} 부품 재고</button><button class="tag" data-a="go" data-v="route">${ic('map', 15)} 오늘 경로</button><button class="tag" data-a="go" data-v="leave">${ic('leave', 15)} 휴가 · 근무 신청</button><button class="tag" data-a="go" data-v="safe">${ic('shield', 15)} 안전 신고</button><!-- 25차 --><button class="tag" data-a="go" data-v="talk">${ic('talk', 15)} 응대 문구</button><button class="tag" data-a="go" data-v="goal">${ic('target', 15)} 실적 목표</button><!-- 26차 --><button class="tag" data-a="go" data-v="dues">${ic('coin', 15)} 미납 안내</button><button class="tag" data-a="go" data-v="quote">${ic('calc', 15)} A/S 견적</button><!-- 27차 --><button class="tag" data-a="go" data-v="cfm">${ic('calok', 15)} 방문 확정 연락</button><button class="tag" data-a="go" data-v="voc">${ic('flag', 15)} 불만 처리</button><button class="tag" data-a="go" data-v="ret">${ic('truck', 15)} 회수품 반납</button><!-- 28차 --><button class="tag" data-a="go" data-v="chk">${ic('car', 15)} 출발 전 점검</button><button class="tag" data-a="go" data-v="cyc">${ic('refresh', 15)} 관리 주기 변경</button><button class="tag" data-a="go" data-v="site">${ic('ruler', 15)} 설치 전 실측</button><!-- 29차 --><button class="tag" data-a="go" data-v="keep">${ic('heart', 15)} 해지 상담</button><button class="tag" data-a="go" data-v="away">${ic('moon', 15)} 근무 외 자동 응답</button><button class="tag" data-a="go" data-v="dmg">${ic('crack', 15)} 파손 접수</button><!-- 10종1차 --><button class="tag" data-a="go" data-v="hand">${ic('users', 15)} 담당 고객 인수인계</button><button class="tag" data-a="go" data-v="gift">${ic('gift', 15)} 판촉물 · 사은품</button><button class="tag" data-a="go" data-v="lang">${ic('talk', 15)} 소통 도우미</button><!-- 10종2차 --><button class="tag" data-a="go" data-v="nshow">${ic('door', 15)} 부재 방문 처리</button><button class="tag" data-a="go" data-v="qna">${ic('bulb', 15)} 현장 노하우</button><button class="tag" data-a="go" data-v="ecode">${ic('code', 15)} 오류 코드 찾기</button><!-- 10종3차 --><button class="tag" data-a="go" data-v="greet">${ic('cake', 15)} 기념일 · 안부</button><button class="tag" data-a="go" data-v="rest">${ic('cup', 15)} 휴식 · 몸 상태</button><button class="tag" data-a="go" data-v="coach">${ic('cap', 15)} 신입 동행 코칭</button><!-- 10종5차 --><button class="tag" data-a="go" data-v="slot">${ic('calp', 15)} 빈 시간 채우기</button><button class="tag" data-a="go" data-v="watch">${ic('care', 15)} 고객 살핌</button><button class="tag" data-a="go" data-v="tool">${ic('wrench', 15)} 공용 장비 예약</button><!-- 10종6차 --><button class="tag" data-a="go" data-v="wx">${ic('rain', 15)} 악천후 방문 조정</button><button class="tag" data-a="go" data-v="priv">${ic('shield', 15)} 업무폰 정보 정리</button><button class="tag" data-a="go" data-v="bad">${ic('boxx', 15)} 부품 불량 신고</button><!-- 10종8차 --><button class="tag" data-a="go" data-v="cnt">${ic('calc', 15)} 차량 재고 실사</button><button class="tag" data-a="go" data-v="favor">${ic('gift', 15)} 선물 · 사례 신고</button><button class="tag" data-a="go" data-v="redoc">${ic('doc', 15)} 계약 서류 보완</button><!-- 10종9차 --><button class="tag" data-a="go" data-v="fw">${ic('care', 15)} 첫 주 케어</button><button class="tag" data-a="go" data-v="fixr">${ic('pen', 15)} 방문 결과 정정</button><button class="tag" data-a="go" data-v="brw">${ic('swap', 15)} 부품 빌리고 갚기</button><!-- 10종10차 --><button class="tag" data-a="go" data-v="solo">${ic('shield', 15)} 안전 체크인</button><button class="tag" data-a="go" data-v="prom">${ic('flag', 15)} 고객 약속</button><button class="tag" data-a="go" data-v="prec">${ic('camera', 15)} A/S 미리 확인</button><!-- 10종12차 --><button class="tag" data-a="go" data-v="hol">${ic('calp', 15)} 연휴 방문 정리</button><button class="tag" data-a="go" data-v="qc">${ic('target', 15)} 품질 점검 소명</button><button class="tag" data-a="go" data-v="cinfo">${ic('pen', 15)} 고객 정보 바뀜</button><!-- 10종16차 --><button class="tag" data-a="go" data-v="tax">${ic('receipt', 15)} 소득 · 세금 서류</button><button class="tag" data-a="go" data-v="swap">${ic('swap', 15)} 방문 맞바꾸기</button><button class="tag" data-a="go" data-v="thx">${ic('heart', 15)} 고객 칭찬 모음</button><!-- 10종17차 --><button class="tag" data-a="go" data-v="camp">${ic('mega', 15)} 무상 점검 · 교체</button><button class="tag" data-a="go" data-v="kit">${ic('shirt', 15)} 지급품 신청</button><button class="tag" data-a="go" data-v="spot">${ic('pin', 15)} 동네 쉴 곳</button><!-- 10종19차 --><button class="tag" data-a="settings">${ic('gear', 15)} 설정</button><button class="tag" data-a="go" data-v="all">${ic('menu', 15)} 전체 메뉴</button></div></div>
     <div class="tt" role="tablist" aria-label="MY 보기">${['오늘 방문', '공지 · 교육'].map((t, i) => `<button role="tab" aria-selected="${S.meTab === i}" class="${S.meTab === i ? 'on' : ''}" data-a="metab" data-v="${i}">${t}</button>`).join('')}</div>
     ${S.meTab === 0 ? ORD().map(visitHtml).join('') : `<div class="pad"><button class="lrow cn-lrb" data-a="go" data-v="edu"><span class="sic" aria-hidden="true">${ic('cap', 16)}</span><span class="lrt"><b>교육 · 자격 관리</b><span class="meta">필수 교육 ${eLeft().length}개 남음${cSoon().length ? ` · 만료 예정 자격 ${cSoon().length}개` : ''}</span></span><span class="ver">열기 ›</span></button><!-- 18차 --><div class="mlist">${[['11월 5일 09:00', '월간 실적 회의', '지점 2층 회의실'], ['10월 27일', '에어케어 AP-90 2세대 교육 자료', '필터 구조가 바뀌었어요 · 헤파 필터 코드 AF-90H 그대로'], ['10월 20일', '겨울철 정수기 온수 살균 안내', '온수 사용이 많은 고객께 살균 주기 안내하기']].map(([d, t, x]) => `<div class="lrow"><span class="lrt"><b>${t}</b><span class="meta">${d} · ${x}</span></span></div>`).join('')}</div></div>`}`;
 }
@@ -6254,7 +6254,7 @@ function mainView() {
   if (S.user && CUS[S.user]) return custDetail();
   if (S.dev && DV(S.dev)) return devView();
   if (S.det && V(S.det)) return visitView();
-  return ({ home: homeView, sched: schedView, cust: custView, perf: perfView, me: meView, route: routeView, chat: chatView, alarm: alarmView, parts: partsView, manual: manualView, eod: eodView /* 16차 */, drive: driveView, edu: eduView /* 18차 */, photo: photoView, hist: histView, help: helpView /* 22차 */, plan: planView, pay: payView, cert: certView /* 24차 */, leave: leaveView, safe: safeView, lead: leadView /* 25차 */, cnote: cnoteView, talk: talkView, goal: goalView /* 26차 */, tds: tdsView, dues: duesView, quote: quoteView /* 27차 */, cfm: cfmView, voc: vocView, ret: retView /* 28차 */, chk: chkView, cyc: cycView, site: siteView /* 29차 */, keep: keepView, away: awayView, dmg: dmgView /* 10종1차 */, hand: handView, gift: giftView, lang: langView /* 10종2차 */, nshow: nshowView, qna: qnaView, ecode: ecodeView /* 10종3차 */, greet: greetView, rest: restView, coach: coachView /* 10종5차 */, slot: slotView, watch: watchView, tool: toolView /* 10종6차 */, wx: wxView, priv: privView, bad: badView /* 10종8차 */, cnt: cntView, favor: favorView, redoc: redocView /* 10종9차 */, fw: fwView, fixr: fixrView, brw: brwView /* 10종10차 */, solo: soView, prom: pmView, prec: pcView /* 10종12차 */, hol: hdView, qc: qcView, cinfo: ciView /* 10종16차 */, tax: txView, swap: swView, thx: thView /* 10종17차 */, all: allView }[S.nav] || homeView)();
+  return ({ home: homeView, sched: schedView, cust: custView, perf: perfView, me: meView, route: routeView, chat: chatView, alarm: alarmView, parts: partsView, manual: manualView, eod: eodView /* 16차 */, drive: driveView, edu: eduView /* 18차 */, photo: photoView, hist: histView, help: helpView /* 22차 */, plan: planView, pay: payView, cert: certView /* 24차 */, leave: leaveView, safe: safeView, lead: leadView /* 25차 */, cnote: cnoteView, talk: talkView, goal: goalView /* 26차 */, tds: tdsView, dues: duesView, quote: quoteView /* 27차 */, cfm: cfmView, voc: vocView, ret: retView /* 28차 */, chk: chkView, cyc: cycView, site: siteView /* 29차 */, keep: keepView, away: awayView, dmg: dmgView /* 10종1차 */, hand: handView, gift: giftView, lang: langView /* 10종2차 */, nshow: nshowView, qna: qnaView, ecode: ecodeView /* 10종3차 */, greet: greetView, rest: restView, coach: coachView /* 10종5차 */, slot: slotView, watch: watchView, tool: toolView /* 10종6차 */, wx: wxView, priv: privView, bad: badView /* 10종8차 */, cnt: cntView, favor: favorView, redoc: redocView /* 10종9차 */, fw: fwView, fixr: fixrView, brw: brwView /* 10종10차 */, solo: soView, prom: pmView, prec: pcView /* 10종12차 */, hol: hdView, qc: qcView, cinfo: ciView /* 10종16차 */, tax: txView, swap: swView, thx: thView /* 10종17차 */, camp: cpView, kit: ktView, spot: spView /* 10종19차 */, all: allView }[S.nav] || homeView)();
 }
 const offB = () => S.offline ? `<span class="ver offb" role="status">${ic('cloud', 12, 2)} ${isMob() ? `<span class="vh">오프라인 · 보낼 기록 ${S.queue}건</span>` : `<span class="offt">오프라인 · 보낼 기록 ${S.queue}건</span>`}</span>` : ''; /* 15차: 오프라인 표시(목업) · 21차: 모바일은 아이콘만(제목이 잘리지 않게, 자세한 건 화면 위 연결 상태 띠) · 10종4차 보완: 글자를 .offt로 감싸 태블릿 폭에선 아이콘만 */
 function mobileHeader() {
@@ -13815,6 +13815,336 @@ Object.assign(ACT, {
 { const _goT17 = ACT.go; ACT.go = v => { if (v !== 'tax') { txReset(); S.txf.sel = null; } if (v !== 'swap') { swReset(); S.swf.sel = null; } if (v !== 'thx') { thReset(); S.thf.sel = null; } _goT17(v); }; }
 // 10종17차: 초기화하면 새 기능 저장도 지움
 { const _rsT17 = ACT.reset; ACT.reset = () => { noSave = true; lsD(TXK17); lsD(SWK17); lsD(THK17); _rsT17(); }; }
+
+/* ===================== 10종19차: 새 기능 3개 — ① 무상 점검 · 교체 캠페인(본사 공지 → 내 담당 대상 고객 · 기기 → 고객 안내 문자 → 다음 정기 방문 때 함께 / 따로 방문 잡기 → 결과(처리 완료 · 고객 거절 · 해당 없음) 기록 → 본사 확인 · 키트 재고) ② 지급품 신청(작업복 · 안전화 · 위생 장갑 · 명찰 · 공구 가방 — 올해 남은 수량 · 내 사이즈 → 신청 → 지점 준비 알림 → 받음) ③ 동네 쉴 곳 메모(화장실 · 주차 · 밥 · 충전 장소를 동네별로 남기고 동료와 나눠 보기 · 오늘 방문 동네 먼저)
+   10종19차: 탭 5개 IA는 그대로 — 보조 화면(SUBK) 3개(camp · kit · spot)를 더하고 ⌘K · 위젯 · 고객 카드 · MY 버튼 · 알림 딥링크 · AI로 들어옴. 저장 키는 기능마다 따로(codinote-t19-camp · codinote-t19-kit · codinote-t19-spot) */
+SUBK.push('camp', 'kit', 'spot'); Object.assign(TABN, { camp: '무상 점검 · 교체', kit: '지급품 신청', spot: '동네 쉴 곳' }); // 10종19차
+Object.assign(I, { mega: 'M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12', shirt: 'M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z' }); // 10종19차: 아이콘
+const CPK19 = 'codinote-t19-camp', KTK19 = 'codinote-t19-kit', SPK19 = 'codinote-t19-spot'; // 10종19차: 저장 키
+const n19 = (l, k) => (l.find(x => x[0] === k) || ['', ''])[1];
+
+/* ---------- 10종19차: ① 무상 점검 · 교체 캠페인 ---------- */
+const CP19 = [ // 10종19차: 본사 캠페인(예시) — 대상은 담당 기기 모델로 고름
+  { k: 'v35', t: '아쿠아 WP-35 온수 밸브 무상 교체', m: '아쿠아 WP-35', due: '11월 30일', dl: 31, at: '10월 26일', kit: '온수 밸브 키트', how: '온수 출수 확인 → 밸브 교체(약 15분) → 누수 · 온도 확인', why: '일부 제조 번호에서 온수 밸브가 느슨해져 물이 샐 수 있어요' },
+  { k: 'bd20', t: '클린케어 BD-20 노즐 무상 점검', m: '클린케어 BD-20', due: '12월 15일', dl: 46, at: '10월 28일', kit: '', how: '노즐 출수 · 각도 확인 → 이상하면 노즐 교체(정기 부품)', why: '노즐 각도가 틀어졌다는 문의가 늘어 한 번씩 점검해요' }];
+const CPS19 = [['할 일', ' s1'], ['방문 때 함께', ''], ['따로 방문 잡음', ''], ['처리 완료', ' s2'], ['고객 거절', ''], ['해당 없음', '']];
+const CPNV19 = { c1: '10월 30일(오늘)', c2: '11월 6일(금)', c4: '11월 12일(목)', c6: '11월 3일(화)', c8: '11월 9일(월)', c10: '11월 20일(금)', c11: '11월 4일(수)' }; // 10종19차: 다음 정기 방문(예시)
+const CPW19 = [['w1', '11월 2일(월) 오전'], ['w2', '11월 3일(화) 오후'], ['w3', '11월 5일(목) 오전']];
+const CPR19 = [['done', '처리 완료'], ['no', '고객 거절'], ['na', '해당 없음(이미 바뀐 제조 번호)']];
+const CPN19 = [['busy', '시간이 안 맞음'], ['move', '이사 · 해지 예정'], ['dis', '필요 없다고 함']];
+const CP0 = () => ({ t: [
+  { id: 'p1', cp: 'v35', d: 'd3', c: 'c1', st: 1, how: 'next', msg: true, rep: 0, log: [['10월 27일', '고객 안내 문자 보냄'], ['10월 27일', '다음 정기 방문 때 함께']] },
+  { id: 'p2', cp: 'v35', d: 'd8', c: 'c2', st: 0, msg: false, rep: 0, log: [['10월 26일', '캠페인 대상']] },
+  { id: 'p3', cp: 'v35', d: 'd14', c: 'c6', st: 3, how: 'next', msg: true, rep: 2, log: [['10월 27일', '고객 안내 문자 보냄'], ['10월 28일', '처리 완료 · 본사 보고'], ['10월 29일', '본사 확인']] },
+  { id: 'p4', cp: 'v35', d: 'd16', c: 'c8', st: 4, why: 'move', msg: true, rep: 2, log: [['10월 27일', '고객 안내 문자 보냄'], ['10월 28일', '고객 거절 · 이사 · 해지 예정']] },
+  { id: 'p5', cp: 'v35', d: 'd19', c: 'c11', st: 0, msg: false, rep: 0, log: [['10월 26일', '캠페인 대상']] },
+  { id: 'p6', cp: 'bd20', d: 'd4', c: 'c1', st: 0, msg: false, rep: 0, log: [['10월 28일', '캠페인 대상']] },
+  { id: 'p7', cp: 'bd20', d: 'd11', c: 'c4', st: 2, how: 'own', when: 'w1', msg: true, rep: 0, log: [['10월 29일', '고객 안내 문자 보냄'], ['10월 29일', '따로 방문 잡음 · 11월 2일(월) 오전']] },
+  { id: 'p8', cp: 'bd20', d: 'd18', c: 'c10', st: 0, msg: false, rep: 0, log: [['10월 28일', '캠페인 대상']] }], kit: 2, kq: 0, n: 10 });
+S.cp19 = ld22(CPK19, CP0()); if (!arr28(S.cp19.t)) S.cp19 = CP0();
+S.cp19.t = arr28(S.cp19.t).filter(x => CUS[x.c] && CP19.some(p => p.k === x.cp) && DEVS.some(d => d.id === x.d) && [0, 1, 2, 3, 4, 5].includes(x.st)); S.cp19.t.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (![0, 1, 2].includes(x.rep)) x.rep = 0; if (x.st === 2 && !CPW19.some(w => w[0] === x.when)) x.st = 0; });
+if (typeof S.cp19.kit !== 'number' || S.cp19.kit < 0) S.cp19.kit = 2; if (![0, 1, 2].includes(S.cp19.kq)) S.cp19.kq = 0; if (typeof S.cp19.n !== 'number') S.cp19.n = 10; // 10종19차: 깨진 값 거르기
+S.cpf = { cp: 'v35', f: 'todo', sel: null, how: null, when: null, res: null, why: null, err: '' }; // 10종19차: 고른 캠페인 · 건 · 입력(저장 안 함)
+const cpOf = k => CP19.find(p => p.k === k) || CP19[0];
+const cpT = k => S.cp19.t.filter(x => x.cp === k);
+const cpTodo = k => S.cp19.t.filter(x => x.st <= 2 && (!k || x.cp === k));
+const cpChip = x => CPS19[x.st] || ['', ''];
+const cpDev = x => DEVS.find(d => d.id === x.d) || { n: '', rm: '' };
+const cpOfC = c => S.cp19.t.find(x => x.c === c && x.st <= 2) || null;
+const cpMsgT = x => { const p = cpOf(x.cp), d = cpDev(x); return `${CN(x.c)} 고객님, 관리사 ${ME}입니다. 쓰시는 ${d.n}(${d.rm}) ${p.kit ? '온수 밸브를 본사에서 무상으로 바꿔 드려요' : '노즐을 본사에서 무상으로 점검해 드려요'}. 비용은 없고 15분쯤 걸려요. ${CPNV19[x.c] ? `다음 정기 방문(${CPNV19[x.c]}) 때 함께 해 드릴게요.` : '편하신 날을 알려 주세요.'} ${p.due}까지 진행돼요.`; };
+function cpDet(x) {
+  const F = S.cpf, p = cpOf(x.cp), d = cpDev(x), ch = cpChip(x), open = x.st <= 2;
+  return `<section class="box cn-sec ld25-det" aria-labelledby="cp19-dh"><div class="ph22-hh"><h3 class="sec" id="cp19-dh" tabindex="-1">${esc(CN(x.c))} 고객 · ${esc(d.n)}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>캠페인</dt><dd>${esc(p.t)}</dd><dt>기기 위치</dt><dd>${esc(CUS[x.c].ar)} · ${esc(d.rm)}</dd><dt>다음 정기 방문</dt><dd>${CPNV19[x.c] || '잡힌 방문 없음'}</dd><dt>작업</dt><dd>${esc(p.how)}</dd>${x.st === 2 ? `<dt>따로 방문</dt><dd>${n19(CPW19, x.when)}</dd>` : ''}${x.st === 4 ? `<dt>거절 이유</dt><dd>${n19(CPN19, x.why)}</dd>` : ''}${x.st === 5 && x.sn ? `<dt>제조 번호</dt><dd class="num">…${esc(x.sn)}</dd>` : ''}</dl>
+    ${open ? `${x.msg ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} 고객에게 안내 문자를 보냈어요</b><span class="meta">${x.q ? '연결되면 보내요' : '고객 메시지에 남아 있어요'}</span></div>` : `<div class="cn-vlab">보낼 안내 문자 미리 보기</div><p class="vc28-q">${esc(cpMsgT(x))}</p><button class="tag" data-a="cp19msg" data-v="${x.id}" style="align-self:flex-start">${ic('send', 15)} 안내 문자 보내기</button>`}
+    ${radios28('언제 할까요', 'cp-how', [['next', `다음 정기 방문 때 함께${CPNV19[x.c] ? ` · ${CPNV19[x.c]}` : ''}`], ['own', '따로 방문 잡기']], F.how || x.how || null, 'cp19how')}
+    ${(F.how || x.how) === 'own' ? radios28('따로 방문 날짜', 'cp-when', CPW19, F.when || x.when || null, 'cp19when') : ''}
+    <div class="btns2"><button class="tag" data-a="cp19plan" data-v="${x.id}">${ic('cal', 15)} 일정 저장</button></div>
+    ${radios28('결과 기록', 'cp-res', CPR19, F.res, 'cp19res')}
+    ${F.res === 'no' ? radios28('거절 이유', 'cp-why', CPN19, F.why, 'cp19why') : ''}
+    ${F.res === 'na' ? `<label class="cn-vlab" for="cp19sn">제조 번호 뒤 4자리 (필수)</label><input class="fld" id="cp19sn" inputmode="numeric" maxlength="4" autocomplete="off" data-enter="cp19done" value="${draft('cp19sn')}" placeholder="예) 2417">` : ''}
+    ${F.res === 'done' && p.kit ? `<p class="meta" style="margin:0">${esc(p.kit)} 1개를 써요 · 차에 ${S.cp19.kit}개 남음</p>` : ''}
+    ${err28(F.err)}
+    <div class="btns2"><button class="go" data-a="cp19done" data-v="${x.id}">${ic('check', 15, 2.4)} 결과 기록</button></div>`
+    : `<div class="h22-sent" role="status"><b>${ic(x.st === 3 ? 'check' : 'note', 16, 2.2)} ${x.st === 3 ? '처리를 마쳤어요' : x.st === 4 ? '고객이 원하지 않았어요' : '대상이 아니었어요'}</b><span class="meta">${x.rep === 2 ? '본사에서 확인했어요' : x.q ? '연결되면 본사에 보고해요' : '본사 확인을 기다려요'}</span></div>`}
+    ${logHtml28(x)}<div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button><button class="tag" data-a="cp19sel" data-v="">${ic('back', 15)} 목록으로</button></div></section>`;
+}
+function cpView() {
+  const F = S.cpf, p = cpOf(F.cp), A = cpT(p.k), sel = S.cp19.t.find(x => x.id === F.sel), L = F.f === 'todo' ? A.filter(x => x.st <= 2) : A.filter(x => x.st > 2), dn = A.filter(x => x.st > 2).length;
+  const row = x => { const ch = cpChip(x), d = cpDev(x); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="cp19sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(x.st === 3 ? 'check' : 'mega', 16)}</span><span class="lrt"><b>${esc(CN(x.c))} 고객 · ${esc(CUS[x.c].ar)}</b><span class="meta">${esc(d.n)} · ${esc(d.rm)}${x.st === 2 ? ' · ' + n19(CPW19, x.when) : x.st === 1 && CPNV19[x.c] ? ' · ' + CPNV19[x.c] : ''}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('무상 점검 · 교체') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="cp19-h" tabindex="-1">무상 점검 · 교체 캠페인</h3>${aiCtx('aicp19', '', 'AI 캠페인 정리')}</div>
+  <div class="pad">${tabs2('캠페인 고르기', CP19.map(c => [c.k, c.t]), p.k, 'cp19cp')}
+  <div class="wstat"><span><b class="num">${dn}/${A.length}</b><span class="meta">끝낸 대상</span></span><span><b class="num">D-${p.dl}</b><span class="meta">마감 ${p.due}</span></span>${p.kit ? `<span><b class="num">${S.cp19.kit}개</b><span class="meta">차에 남은 키트</span></span>` : `<span><b class="num">${A.filter(x => x.st <= 2).length}</b><span class="meta">남은 대상</span></span>`}</div>
+  ${MOCK27(`본사 공지 ${p.at} · ${esc(p.why)} · 내 담당 고객 가운데 ${esc(p.m)}${__jo(p.m, '을(를)')} 쓰는 집만 골랐어요`)}
+  ${p.kit ? `<section class="box cn-sec" aria-labelledby="cp-kh"><h3 class="side-h" id="cp-kh">${esc(p.kit)}</h3><p class="meta" style="margin:0">${S.cp19.kq === 1 ? `지점에 3개를 더 요청했어요 · 준비되면 알림이 와요${S.cp19.kq && S.cp19.kqq ? ' · 연결되면 보내요' : ''}` : S.cp19.kit < 2 ? '남은 대상보다 키트가 적어요 · 미리 받아 두세요' : '남은 대상만큼 키트가 있어요'}</p>${S.cp19.kq === 1 ? '' : `<button class="tag" data-a="cp19kit" data-v="" style="align-self:flex-start">${ic('box', 15)} 키트 3개 더 받기</button>`}</section>` : ''}
+  ${tabs2('대상 걸러 보기', [['todo', '할 일'], ['done', '끝남']], F.f, 'cp19fl')}
+  ${sel ? cpDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="cp-lh"><h3 class="side-h" id="cp-lh" tabindex="-1">${F.f === 'todo' ? '할 일' : '끝남'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'todo' ? '남은 대상 고객이 없어요' : '아직 끝낸 대상이 없어요'}</b><span class="meta">${F.f === 'todo' ? '모두 처리했어요 · 끝남에서 기록을 볼 수 있어요' : '결과를 기록하면 여기로 옮겨져요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종19차: ② 지급품 신청 ---------- */
+const KT19 = [ // 10종19차: [키, 이름, 아이콘, 사이즈, 올해 한도, 사이즈 묶음]
+  ['top', '동절기 작업복 상의', 'shirt', ['S', 'M', 'L', 'XL'], 2, 'cloth'], ['pants', '작업복 하의', 'shirt', ['S', 'M', 'L', 'XL'], 2, 'cloth'],
+  ['shoe', '안전화', 'shield', ['230', '235', '240', '245', '250'], 1, 'shoe'], ['glove', '위생 장갑 100매', 'care', null, 12, ''],
+  ['tag', '사원증 · 명찰', 'user', null, 1, ''], ['bag', '공구 가방', 'wrench', null, 1, '']];
+const KTW19 = [['new', '처음 받기'], ['worn', '닳음 · 찢어짐'], ['size', '사이즈가 안 맞음'], ['lost', '잃어버림']];
+const KTP19 = [['br', '지점에서 받기'], ['meet', '월요 조회 때 받기']];
+const KTS19 = [['신청함', ''], ['준비됨', ' s1'], ['받음', ' s2']];
+const KT0 = () => ({ req: [
+  { id: 'k1', it: 'glove', qty: 2, why: 'new', pl: 'br', st: 1, log: [['10월 27일', '신청 · 지점에서 받기'], ['10월 28일', '지점에 준비됨']] },
+  { id: 'k2', it: 'top', sz: 'M', qty: 1, why: 'worn', pl: 'meet', st: 0, log: [['10월 29일', '신청 · 월요 조회 때 받기']] },
+  { id: 'k3', it: 'bag', qty: 1, why: 'new', pl: 'br', st: 2, log: [['3월 4일', '신청'], ['3월 6일', '받음']] }], used: { top: 0, pants: 2, shoe: 0, glove: 7, tag: 0, bag: 1 }, sz: { cloth: 'M', shoe: '240' }, n: 10 });
+S.kt19 = ld22(KTK19, KT0()); if (!arr28(S.kt19.req)) S.kt19 = KT0();
+S.kt19.req = arr28(S.kt19.req).filter(x => KT19.some(k => k[0] === x.it) && [0, 1, 2, 9].includes(x.st)); S.kt19.req.forEach(x => { if (!Array.isArray(x.log)) x.log = []; if (![1, 2].includes(x.qty)) x.qty = 1; });
+if (!S.kt19.used || typeof S.kt19.used !== 'object') S.kt19.used = KT0().used; if (!S.kt19.sz || typeof S.kt19.sz !== 'object') S.kt19.sz = { cloth: null, shoe: null }; if (typeof S.kt19.n !== 'number') S.kt19.n = 10; // 10종19차: 깨진 값 거르기
+S.ktf = { f: 'open', sel: null, nw: false, it: null, sz: null, qty: 1, why: null, pl: 'br', ok: false, cf: false, err: '' }; // 10종19차: 새 신청 입력(저장 안 함)
+const ktI = k => KT19.find(x => x[0] === k) || KT19[0];
+const ktLeft = k => { const i = ktI(k); return Math.max(0, i[4] - (+S.kt19.used[k] || 0) - S.kt19.req.filter(x => x.it === k && (x.st === 0 || x.st === 1)).reduce((s, x) => s + x.qty, 0)); };
+const ktOpen = () => S.kt19.req.filter(x => x.st === 0 || x.st === 1);
+const ktChip = x => x.st === 9 ? ['취소', ''] : KTS19[x.st];
+const ktName = x => `${ktI(x.it)[1]}${x.sz ? ` · ${x.sz}` : ''}${x.qty > 1 ? ` · ${x.qty}개` : ''}`;
+function ktForm() {
+  const F = S.ktf, i = F.it ? ktI(F.it) : null;
+  return `<section class="box cn-sec ld25-det" aria-labelledby="kt19-fh"><div class="ph22-hh"><h3 class="sec" id="kt19-fh" tabindex="-1">지급품 신청</h3></div>
+    ${radios28('무엇이 필요한가요', 'kt-it', KT19.map(k => [k[0], `${k[1]} · 남은 ${ktLeft(k[0])}`]), F.it, 'kt19it')}
+    ${i && i[3] ? radios28(i[5] === 'shoe' ? '발 크기(mm)' : '사이즈', 'kt-sz', i[3].map(s => [s, s]), F.sz, 'kt19sz') : ''}
+    ${i ? radios28('수량', 'kt-qty', [[1, '1개'], [2, '2개']], F.qty, 'kt19qty') : ''}
+    ${radios28('신청 이유', 'kt-why', KTW19, F.why, 'kt19why')}
+    ${F.why === 'lost' ? `<button class="tag${F.ok ? ' on' : ''}" aria-pressed="${F.ok}" data-a="kt19ok" data-v="" style="align-self:flex-start">${ic(F.ok ? 'check' : 'alert', 15)} 다시 받는 비용 5,000원 공제에 동의해요</button>` : F.why === 'size' ? '<p class="meta" style="margin:0">받을 때 안 맞는 것을 돌려주세요</p>' : ''}
+    ${radios28('받는 곳', 'kt-pl', KTP19, F.pl, 'kt19pl')}
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="kt19cxf" data-v="">취소</button><button class="go" data-a="kt19add" data-v="">${ic('send', 15, 2.2)} 신청하기</button></div></section>`;
+}
+function ktDet(x) {
+  const F = S.ktf, ch = ktChip(x);
+  return `<section class="box cn-sec ld25-det" aria-labelledby="kt19-dh"><div class="ph22-hh"><h3 class="sec" id="kt19-dh" tabindex="-1">${esc(ktName(x))}</h3><span class="st${ch[1]}">${ch[0]}</span></div>
+    <dl class="ct24-dl"><dt>신청 이유</dt><dd>${n19(KTW19, x.why)}</dd><dt>받는 곳</dt><dd>${n19(KTP19, x.pl)}</dd>${x.q ? '<dt>신청</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.st === 0 ? `<div class="h22-sent" role="status"><b>${ic('clock', 16)} 지점에서 챙기고 있어요</b><span class="meta">준비되면 알림이 와요${x.q ? ' · 연결되면 보내요' : ''}</span></div>
+    ${F.cf ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span><b>신청을 취소할까요?</b> 남은 수량으로 돌아가요</span></p><div class="btns2"><button class="tag" data-a="kt19cxx" data-v="">아니에요</button><button class="go danger" data-a="kt19cx2" data-v="${x.id}">신청 취소</button></div>` : `<button class="tag" data-a="kt19cx" data-v="${x.id}" style="align-self:flex-start">${ic('x', 15)} 신청 취소</button>`}`
+    : x.st === 1 ? `<div class="h22-sent" role="status"><b>${ic('box', 16)} ${x.pl === 'meet' ? '월요 조회 때 받아 가세요' : '지점 비품실에 준비됐어요'}</b><span class="meta">${x.why === 'size' ? '안 맞는 것을 함께 돌려주세요 · ' : ''}받으면 ‘받았어요’를 눌러 주세요</span></div>
+    <div class="btns2"><button class="go" data-a="kt19got" data-v="${x.id}">${ic('check', 15, 2.4)} 받았어요</button></div>`
+    : x.st === 2 ? `<div class="h22-sent" role="status"><b>${ic('check', 16, 2.4)} 받았어요</b><span class="meta">올해 지급 수량에 넣었어요</span></div>`
+    : `<div class="h22-sent" role="status"><b>${ic('x', 16)} 취소한 신청이에요</b><span class="meta">필요하면 새로 신청해 주세요</span></div>`}
+    ${logHtml28(x)}<button class="tag" data-a="kt19sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function ktView() {
+  const F = S.ktf, A = S.kt19.req, sel = A.find(x => x.id === F.sel), L = F.f === 'open' ? ktOpen() : A.filter(x => x.st === 2 || x.st === 9);
+  const row = x => { const ch = ktChip(x); return `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="kt19sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(ktI(x.it)[2], 16)}</span><span class="lrt"><b>${esc(ktName(x))}</b><span class="meta">${n19(KTW19, x.why)} · ${n19(KTP19, x.pl)}${x.q ? ' · 연결되면 보내요' : ''}</span></span><span class="st${ch[1]}">${ch[0]}</span></button>`; };
+  return subHead('지급품 신청') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="kt19-h" tabindex="-1">지급품 신청</h3>${aiCtx('aikt19', '', 'AI 지급품 도움')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${A.filter(x => x.st === 0).length}</b><span class="meta">챙기는 중</span></span><span><b class="num">${A.filter(x => x.st === 1).length}</b><span class="meta">받으러 가기</span></span><span><b class="num">${ktLeft('glove')}통</b><span class="meta">장갑 남은 수량</span></span></div>
+  ${MOCK27('수량은 예시예요 · 작업복은 해마다 2벌, 안전화는 1켤레까지 지점에서 무료로 받아요 · 동절기 작업복은 11월 13일까지 신청해요')}
+  ${F.nw ? ktForm() : `<button class="go" data-a="kt19new" data-v="" style="align-self:flex-start">${ic('plus', 15, 2.2)} 지급품 신청</button>`}
+  ${tabs2('신청 걸러 보기', [['open', '진행 중'], ['done', '받음 · 취소']], F.f, 'kt19fl')}
+  ${sel ? ktDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="kt-lh"><h3 class="side-h" id="kt-lh" tabindex="-1">${F.f === 'open' ? '진행 중' : '받음 · 취소'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('done')}<b>${F.f === 'open' ? '진행 중인 신청이 없어요' : '받은 지급품이 없어요'}</b><span class="meta">${F.f === 'open' ? '작업복 · 장갑이 필요하면 ‘지급품 신청’을 눌러 주세요' : '받은 지급품이 여기에 남아요'}</span></div>`}</section>
+  <section class="box cn-sec" aria-labelledby="kt-zh"><h3 class="side-h" id="kt-zh">내 사이즈</h3><p class="meta" style="margin:0">신청할 때 미리 골라 둬요</p>
+    ${radios28('작업복', 'kt-zc', ['S', 'M', 'L', 'XL'].map(s => [s, s]), S.kt19.sz.cloth, 'kt19my')}
+    ${radios28('안전화(mm)', 'kt-zs', ['230', '235', '240', '245', '250'].map(s => ['s' + s, s]), S.kt19.sz.shoe ? 's' + S.kt19.sz.shoe : null, 'kt19my')}</section>
+  <section class="box cn-sec" aria-labelledby="kt-uh"><h3 class="side-h" id="kt-uh">올해 남은 수량</h3><div class="mlist">${KT19.map(k => `<div class="lrow"><span class="sic" aria-hidden="true">${ic(k[2], 16)}</span><span class="lrt"><b>${k[1]}</b><span class="meta">한 해 ${k[4]}개까지 · 받은 것 ${+S.kt19.used[k[0]] || 0}개</span></span><span class="st${ktLeft(k[0]) ? '' : ' s1'}">남은 ${ktLeft(k[0])}</span></div>`).join('')}</div></section></div>`;
+}
+
+/* ---------- 10종19차: ③ 동네 쉴 곳 메모 ---------- */
+const SPKD19 = [['wc', '화장실', 'door'], ['park', '주차', 'car'], ['food', '밥 · 쉼', 'cup'], ['chg', '충전 · 와이파이', 'phone']];
+const SPAR19 = () => [...new Set(Object.values(CUS).map(u => u.ar))];
+const spNear = () => [...new Set(ORD().map(v => (CUS[v.c] || {}).ar).filter(Boolean))]; // 10종19차: 오늘 방문 동네
+const SP0 = () => ({ it: [
+  { id: 'q1', k: 'wc', ar: '성산동', n: '성산2동 주민센터 1층 화장실', m: '평일 9~18시 · 깨끗하고 넓어요', by: '정해란', sh: true, g: 4, my: false, rp: false },
+  { id: 'q2', k: 'park', ar: '망원동', n: '망원 공영주차장(시장 뒤편)', m: '10분 무료 · 오후 3시 넘으면 자리가 없어요', by: '', sh: true, g: 2, my: false, rp: false },
+  { id: 'q3', k: 'food', ar: '합정동', n: '합정역 7번 출구 골목 백반집', m: '혼자 먹기 편해요 · 11시 반 전에 가면 바로 앉아요', by: '문가람', sh: true, g: 5, my: true, rp: false },
+  { id: 'q4', k: 'chg', ar: '공덕동', n: '공덕동 구립 도서관 1층', m: '창가에 콘센트 자리 · 무료 와이파이', by: '김도형', sh: true, g: 3, my: false, rp: false },
+  { id: 'q5', k: 'wc', ar: '상암동', n: '상암 공원 관리동 화장실', m: '24시간 · 앞에 5분 정차 가능', by: '', sh: false, g: 0, my: false, rp: false },
+  { id: 'q6', k: 'park', ar: '연남동', n: '연남동 큰길 공영주차장', m: '골목은 단속이 잦아요 · 여기 대고 걸어가요', by: '정해란', sh: true, g: 6, my: false, rp: false }], nw: false, n: 10 });
+const SPNEW19 = { k: 'wc', n: '공덕역 지하 1층 개방 화장실', m: '엘리베이터 옆 · 늘 열려 있어요', by: '김도형' }; // 10종19차: 데모로 동료가 새로 올리는 곳
+S.sp19 = ld22(SPK19, SP0()); if (!arr28(S.sp19.it)) S.sp19 = SP0();
+S.sp19.it = arr28(S.sp19.it).filter(x => SPKD19.some(k => k[0] === x.k) && typeof x.n === 'string' && x.n && typeof x.ar === 'string'); S.sp19.it.forEach(x => { if (typeof x.g !== 'number') x.g = 0; x.my = !!x.my; x.sh = !!x.sh; x.rp = !!x.rp; if (typeof x.m !== 'string') x.m = ''; if (typeof x.by !== 'string') x.by = ''; });
+if (typeof S.sp19.n !== 'number') S.sp19.n = 10; // 10종19차: 깨진 값 거르기
+S.spf = { k: 'all', sc: 'near', sel: null, nw: false, nk: null, ar: null, sh: true, cf: false, err: '' }; // 10종19차: 걸러 보기 · 새 메모 입력(저장 안 함)
+const spMine = x => !x.by;
+const spList = () => { const F = S.spf, nr = spNear(); return S.sp19.it.filter(x => (F.k === 'all' || x.k === F.k) && (F.sc === 'all' || nr.includes(x.ar))).sort((a, b) => b.g - a.g); };
+const spIco = k => n19(SPKD19.map(x => [x[0], x[2]]), k) || 'pin';
+function spForm() {
+  const F = S.spf;
+  return `<section class="box cn-sec ld25-det" aria-labelledby="sp19-fh"><div class="ph22-hh"><h3 class="sec" id="sp19-fh" tabindex="-1">쉴 곳 남기기</h3></div>
+    ${radios28('어떤 곳인가요', 'sp-k', SPKD19.map(k => [k[0], k[1]]), F.nk, 'sp19k')}
+    ${radios28('동네', 'sp-ar', SPAR19().map(a => [a, a]), F.ar, 'sp19ar')}
+    <label class="cn-vlab" for="sp19n">이름 · 위치 (두 글자 이상)</label><input class="fld" id="sp19n" maxlength="30" autocomplete="off" data-enter="sp19add" value="${draft('sp19n')}" placeholder="예) 서교동 주민센터 1층 화장실">
+    <label class="cn-vlab" for="sp19m">메모 (선택)</label><textarea class="fld" id="sp19m" rows="2" maxlength="80" placeholder="예) 평일 9~18시 · 앞에 5분 정차 가능">${draft('sp19m')}</textarea>
+    <button class="tag${F.sh ? ' on' : ''}" aria-pressed="${F.sh}" data-a="sp19shf" data-v="" style="align-self:flex-start">${ic(F.sh ? 'users' : 'lock', 15)} ${F.sh ? '같은 팀 동료와 나눠 보기' : '나만 보기'}</button>
+    ${err28(F.err)}
+    <div class="btns2"><button class="tag" data-a="sp19cxf" data-v="">취소</button><button class="go" data-a="sp19add" data-v="">${ic('check', 15, 2.4)} 남기기</button></div></section>`;
+}
+function spDet(x) {
+  const F = S.spf, mine = spMine(x);
+  return `<section class="box cn-sec ld25-det" aria-labelledby="sp19-dh"><div class="ph22-hh"><h3 class="sec" id="sp19-dh" tabindex="-1">${esc(x.n)}</h3><span class="st">${n19(SPKD19, x.k)}</span></div>
+    <dl class="ct24-dl"><dt>동네</dt><dd>${esc(x.ar)}</dd><dt>남긴 사람</dt><dd>${mine ? `나 · ${x.sh ? '팀과 나눔' : '나만 보기'}` : `${esc(x.by)} 관리사`}</dd><dt>도움 돼요</dt><dd class="num">${x.g}</dd>${x.q ? '<dt>나누기</dt><dd>연결되면 보내요</dd>' : ''}</dl>
+    ${x.m ? `<p class="vc28-q">${esc(x.m)}</p>` : ''}
+    ${x.rp ? `<div class="h22-sent" role="status"><b>${ic('flag', 16)} 정보가 다르다고 알렸어요</b><span class="meta">${esc(x.by)} 관리사가 확인하면 고쳐져요</span></div>` : ''}
+    <div class="btns2">${mine ? `<button class="tag${x.sh ? ' on' : ''}" aria-pressed="${x.sh}" data-a="sp19sh" data-v="${x.id}">${ic(x.sh ? 'users' : 'lock', 15)} ${x.sh ? '팀과 나누는 중' : '팀과 나누기'}</button>` : `<button class="tag${x.my ? ' on' : ''}" aria-pressed="${x.my}" data-a="sp19good" data-v="${x.id}">${ic('thumb', 15)} 도움 돼요</button>${x.rp ? '' : `<button class="tag" data-a="sp19rp" data-v="${x.id}">${ic('flag', 15)} 정보가 달라요</button>`}`}</div>
+    ${mine ? (F.cf ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span><b>이 메모를 지울까요?</b> 팀과 나눴다면 동료 화면에서도 사라져요</span></p><div class="btns2"><button class="tag" data-a="sp19dx" data-v="">아니에요</button><button class="go danger" data-a="sp19del2" data-v="${x.id}">지우기</button></div>` : `<button class="tag" data-a="sp19del" data-v="${x.id}" style="align-self:flex-start">${ic('trash', 15)} 지우기</button>`) : ''}
+    <button class="tag" data-a="sp19sel" data-v="" style="align-self:flex-start">${ic('back', 15)} 목록으로</button></section>`;
+}
+function spView() {
+  const F = S.spf, sel = S.sp19.it.find(x => x.id === F.sel), L = spList(), nr = spNear();
+  const row = x => `<button class="lrow ph22-row${sel && sel.id === x.id ? ' on' : ''}" data-a="sp19sel" data-v="${x.id}" aria-current="${sel && sel.id === x.id ? 'true' : 'false'}"><span class="sic" aria-hidden="true">${ic(spIco(x.k), 16)}</span><span class="lrt"><b>${esc(x.n)}</b><span class="meta">${esc(x.ar)} · ${spMine(x) ? (x.sh ? '내 메모 · 나눔' : '내 메모') : esc(x.by) + ' 관리사'}${x.m ? ' · ' + esc(x.m) : ''}</span></span><span class="st${x.g >= 4 ? ' s2' : ''}">도움 ${x.g}</span></button>`;
+  return subHead('동네 쉴 곳') + `<div class="drop-h" style="padding:14px 20px"><h3 class="sec" id="sp19-h" tabindex="-1">동네 쉴 곳</h3>${aiCtx('aisp19', '', 'AI 쉴 곳 찾기')}</div>
+  <div class="pad"><div class="wstat"><span><b class="num">${S.sp19.it.length}</b><span class="meta">모은 곳</span></span><span><b class="num">${S.sp19.it.filter(x => nr.includes(x.ar)).length}</b><span class="meta">오늘 동네</span></span><span><b class="num">${S.sp19.it.filter(x => spMine(x)).length}</b><span class="meta">내가 남김</span></span></div>
+  ${MOCK27(`장소는 예시예요 · 오늘 방문 동네(${nr.length ? esc(nr.join(' · ')) : '없음'})부터 보여 드려요 · 고객 집 화장실은 쓰지 않는 게 원칙이에요`)}
+  ${F.nw ? spForm() : `<button class="go" data-a="sp19new" data-v="" style="align-self:flex-start">${ic('plus', 15, 2.2)} 쉴 곳 남기기</button>`}
+  ${tabs2('종류 고르기', [['all', '전체'], ...SPKD19.map(k => [k[0], k[1]])], F.k, 'sp19kf')}
+  ${tabs2('동네 범위', [['near', '오늘 방문 동네'], ['all', '모든 동네']], F.sc, 'sp19sc')}
+  ${sel ? spDet(sel) : ''}
+  <section class="box cn-sec" aria-labelledby="sp-lh"><h3 class="side-h" id="sp-lh" tabindex="-1">${F.sc === 'near' ? '오늘 방문 동네' : '모든 동네'} <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(row).join('')}</div>` : `<div class="cn-empty">${illo('empty')}<b>${F.sc === 'near' ? '오늘 동네에 남긴 곳이 없어요' : '이 종류로 남긴 곳이 없어요'}</b><span class="meta">${F.sc === 'near' ? '‘모든 동네’로 넓혀 보거나 새로 남겨 주세요' : '‘쉴 곳 남기기’로 처음 남겨 보세요'}</span></div>`}</section></div>`;
+}
+
+/* ---------- 10종19차: 고객 카드에 넣는 바로가기 ---------- */
+const cusT19 = c => { const x = cpOfC(c); return x ? `<button class="tag" data-a="cp19sel" data-v="${x.id}">${ic('mega', 16)} ${cpOf(x.cp).kit ? '무상 교체' : '무상 점검'} · ${cpChip(x)[0]}</button>` : ''; };
+
+/* ---------- 10종19차: 위젯 · 메뉴 · 팔레트 · AI 연결 ---------- */
+WIDGETS.push(['camp', '무상 점검 · 교체', 'mega', 's'], ['kit', '지급품 신청', 'shirt', 's'], ['spot', '동네 쉴 곳', 'pin', 's']); WID.push('camp', 'kit', 'spot'); // 10종19차: 새 위젯 3개(기존 저장 홈에는 끝에 붙음)
+Object.assign(WBODY, {
+  camp: () => { const t = cpTodo().sort((a, b) => a.st - b.st); return t.length ? t.slice(0, 2).map(x => { const ch = cpChip(x); return wli('cp19sel', x.id, 'mega', `${esc(CN(x.c))} 고객 · ${esc(cpDev(x).n)}`, `${cpOf(x.cp).kit ? '무상 교체' : '무상 점검'} · 마감 ${cpOf(x.cp).due}`, `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty('캠페인 대상을 모두 처리했어요', 'go', 'camp', '캠페인 보기'); },
+  kit: () => { const t = ktOpen().sort((a, b) => b.st - a.st); return (t.length ? t.slice(0, 2).map(x => { const ch = ktChip(x); return wli('kt19sel', x.id, ktI(x.it)[2], esc(ktName(x)), n19(KTP19, x.pl), `<span class="st${ch[1]}">${ch[0]}</span>`); }).join('') : wempty('진행 중인 신청이 없어요', 'kt19new', '', '지급품 신청')); },
+  spot: () => { const nr = spNear(), t = S.sp19.it.filter(x => nr.includes(x.ar)).sort((a, b) => b.g - a.g); return t.length ? t.slice(0, 2).map(x => wli('sp19sel', x.id, spIco(x.k), esc(x.n), `${esc(x.ar)} · ${n19(SPKD19, x.k)}`, `<span class="st">도움 ${x.g}</span>`)).join('') : wempty('오늘 동네에 남긴 곳이 없어요', 'go', 'spot', '쉴 곳 보기'); } });
+Object.assign(WMORE, { camp: ['go', 'camp', '캠페인 전체'], kit: ['go', 'kit', '지급품 전체'], spot: ['go', 'spot', '쉴 곳 전체'] });
+{ const ins = (k, it) => { const i = MENU.findIndex(x => x[1] === k || x[4] === k); MENU.splice(i < 0 ? MENU.length : i + 1, 0, it); }; // 10종19차: 같은 묶음 옆에 넣음
+  ins('bad', ['현장 작업', '무상 점검 · 교체 캠페인', 'mega', 'go', 'camp', '캠페인 · 무상 교체 · 무상 점검 · 리콜 · 본사 공지 · 온수 밸브 · 노즐 점검 · 대상 고객 · 키트']);
+  ins('tool', ['현장 작업', '지급품 신청', 'shirt', 'go', 'kit', '지급품 · 작업복 · 유니폼 · 안전화 · 장갑 · 위생 장갑 · 명찰 · 사원증 · 공구 가방 · 사이즈']);
+  ins('rest', ['현장 작업', '동네 쉴 곳 메모', 'pin', 'go', 'spot', '쉴 곳 · 화장실 · 주차 · 밥집 · 점심 · 충전 · 와이파이 · 쉼터 · 동네 메모 · 동료 공유']); }
+Object.assign(RTQL, { cp19msg: '캠페인 고객 안내', cp19done: '캠페인 결과 보고', cp19kit: '캠페인 키트 요청', kt19add: '지급품 신청', sp19sh: '쉴 곳 나누기' }); // 10종19차: 오프라인 대기열 이름
+Object.assign(AKC, { camp: 'work', kit: 'work', spot: 'work' }); RTEV.camp = ['무상 점검 · 교체 캠페인', 'mega', 'work', '']; RTEV.kit = ['지급품 준비', 'shirt', 'work', '']; RTEV.spot = ['동네 쉴 곳', 'pin', 'work', '']; // 10종19차: 알림 센터 분류 · 데모 이벤트
+function aiCpA(s) { const t = cpTodo();
+  return { text: `${aiPick(['무상 점검 · 교체 캠페인을 정리했어요.', '캠페인 남은 대상이에요.'], s)}\n` + CP19.map(p => `· ${p.t} — ${cpT(p.k).filter(x => x.st > 2).length}/${cpT(p.k).length} 끝남 · 마감 ${p.due}`).join('\n') + '\n' + (t.length ? t.slice(0, 4).map(x => `· ${CN(x.c)} 고객 ${cpDev(x).n} — ${cpChip(x)[0]}`).join('\n') : '· 남은 대상이 없어요.') + `\n· 다음 정기 방문이 마감 전이면 그때 함께 하는 게 가장 편해요.\n· 키트는 차에 ${S.cp19.kit}개 있어요.`,
+    src: [{ t: '무상 점검 · 교체', a: 'go', v: 'camp' }], chips: ['지급품 뭐 남았어?', '오늘 동네 화장실 어디야?'] }; }
+function aiKtA(s) { const t = ktOpen();
+  return { text: `${aiPick(['지급품 신청을 정리했어요.', '올해 지급품 현황이에요.'], s)}\n` + (t.length ? t.map(x => `· ${ktName(x)} — ${ktChip(x)[0]}`).join('\n') : '· 진행 중인 신청이 없어요.') + '\n' + KT19.filter(k => ktLeft(k[0])).map(k => `· ${k[1]} 남은 ${ktLeft(k[0])}개`).slice(0, 4).join('\n') + '\n· 동절기 작업복은 11월 13일까지 신청해요.',
+    src: [{ t: '지급품 신청', a: 'go', v: 'kit' }], chips: ['캠페인 남은 대상 알려 줘', '오늘 동네 화장실 어디야?'] }; }
+function aiSpA(s) { const nr = spNear(), t = S.sp19.it.filter(x => nr.includes(x.ar)).sort((a, b) => b.g - a.g);
+  return { text: `${aiPick(['오늘 방문 동네의 쉴 곳이에요.', '동료들이 남긴 쉴 곳을 골랐어요.'], s)}\n` + (t.length ? t.slice(0, 4).map(x => `· ${n19(SPKD19, x.k)} — ${x.n} (${x.ar}) · 도움 ${x.g}`).join('\n') : '· 오늘 동네에 남긴 곳이 없어요.') + '\n· 좋은 곳을 찾으면 남겨서 팀과 나눠 주세요.',
+    src: [{ t: '동네 쉴 곳', a: 'go', v: 'spot' }], chips: ['캠페인 남은 대상 알려 줘', '지급품 뭐 남았어?'] }; }
+{ const _aiT19 = aiAnswer; aiAnswer = function (m) { const q = m.q || '', s = m.seed || 0;
+    if (!S.aiOff && /캠페인|무상 교체|무상 점검|리콜/.test(q)) return aiCpA(s);
+    if (!S.aiOff && /지급품|작업복|안전화|유니폼|명찰/.test(q)) return aiKtA(s);
+    if (!S.aiOff && /화장실|쉴 곳|쉼터|밥 먹을|충전할 곳/.test(q)) return aiSpA(s);
+    return _aiT19(m); }; }
+
+/* ---------- 10종19차: 알림 — 본사 확인 · 키트 도착 · 지급품 준비 · 동료가 남긴 쉴 곳 · 도움 돼요 ---------- */
+const cpHq19 = id => { const x = id ? S.cp19.t.find(y => y.id === id && y.st > 2 && y.rep === 1 && !y.q) : S.cp19.t.find(y => y.st > 2 && y.rep === 1 && !y.q); /* 10종19차: 되돌린 건에 늦은 응답이 다른 건으로 가지 않게 */ if (!x) return null; x.rep = 2; log28(x, '본사 확인');
+  return refAl5(al24('camp', '캠페인 결과 본사 확인', `${CN(x.c)} 고객 ${cpDev(x).n} · ${cpChip(x)[0]} 보고를 본사에서 확인했어요`), x.id); };
+const cpKit19 = () => { if (S.cp19.kq !== 1 || S.cp19.kqq) return null; S.cp19.kq = 0; S.cp19.kit += 3;
+  return al24('camp', '캠페인 키트 준비', `${cpOf('v35').kit} 3개가 지점에 왔어요 · 내일 아침 차에 실어 두세요`); };
+const cpRem19 = () => { const t = cpTodo(); if (!t.length) return null; const p = cpOf(t[0].cp);
+  return refAl5(al24('camp', '캠페인 마감 안내', `${p.t} · 마감 ${p.due} · 남은 대상 ${cpTodo(p.k).length}명`), t[0].id); };
+const ktRdy19 = id => { const x = id ? S.kt19.req.find(y => y.id === id && y.st === 0 && !y.q) : S.kt19.req.find(y => y.st === 0 && !y.q); if (!x) return null; x.st = 1; log28(x, '지점에 준비됨');
+  return refAl5(al24('kit', '지급품 준비됨', `${ktName(x)} · ${x.pl === 'meet' ? '월요 조회 때 받아 가세요' : '지점 비품실에서 받아 가세요'}`), x.id); };
+const spNew19 = () => { if (S.sp19.nw) return null; const ar = spNear()[0] || '공덕동'; S.sp19.nw = true; const x = Object.assign({ id: 'q' + (++S.sp19.n), ar, sh: true, g: 1, my: false, rp: false }, JSON.parse(JSON.stringify(SPNEW19))); if (ar !== '공덕동') x.n = `${ar} 행정복지센터 1층 화장실`; S.sp19.it.unshift(x);
+  return refAl5(al24('spot', '동료가 쉴 곳을 남겼어요', `${x.by} 관리사 · ${x.ar} · ${x.n}`), x.id); };
+const spGood19 = id => { const x = id ? S.sp19.it.find(y => y.id === id && spMine(y) && y.sh && !y.q) : S.sp19.it.find(y => spMine(y) && y.sh && !y.q); if (!x) return null; x.g += 1;
+  return refAl5(al24('spot', '내 쉴 곳 메모가 도움 됐어요', `${x.n} · 동료가 ‘도움 돼요’를 눌렀어요 (모두 ${x.g})`), x.id); };
+{ const _emT19 = rtEmit; rtEmit = function (type) {
+    if (type === 'camp') return cpHq19() || cpKit19() || cpRem19() || _emT19('team');
+    if (type === 'kit') return ktRdy19() || _emT19('team');
+    if (type === 'spot') return spNew19() || spGood19() || _emT19('team');
+    return _emT19(type); }; }
+
+/* ---------- 10종19차: 저장 — 기능마다 따로(saveState와 같은 때 저장, 초기화 시 함께 지움) ---------- */
+const svT19 = () => { if (noSave) return; lsS(CPK19, JSON.stringify(S.cp19)); lsS(KTK19, JSON.stringify(S.kt19)); lsS(SPK19, JSON.stringify(S.sp19)); };
+{ const _ssT19 = saveState; saveState = function () { _ssT19(); svT19(); }; }
+
+/* ---------- 10종19차: 동작 ---------- */
+const cpReset = () => { Object.assign(S.cpf, { how: null, when: null, res: null, why: null, err: '' }); delete S.drafts.cp19sn; };
+const ktReset = () => Object.assign(S.ktf, { nw: false, it: null, sz: null, qty: 1, why: null, pl: 'br', ok: false, cf: false, err: '' });
+const spReset = () => { Object.assign(S.spf, { nw: false, nk: null, ar: null, sh: true, cf: false, err: '' }); delete S.drafts.sp19n; delete S.drafts.sp19m; };
+Object.assign(ACT, {
+  // 10종19차: ① 무상 점검 · 교체 캠페인
+  cp19cp: v => { if (CP19.some(p => p.k === v)) { S.cpf.cp = v; S.cpf.sel = null; cpReset(); } },
+  cp19fl: v => { if (v === 'todo' || v === 'done') { S.cpf.f = v; S.cpf.sel = null; cpReset(); } },
+  cp19sel: v => { go2('camp'); const x = S.cp19.t.find(y => y.id === v); cpReset(); S.cpf.sel = x ? v : null; if (x) { S.cpf.cp = x.cp; S.cpf.f = x.st <= 2 ? 'todo' : 'done'; } focus22(x ? '#cp19-dh' : '#cp-lh'); },
+  cp19how: v => { if (v === 'next' || v === 'own') { S.cpf.how = v; S.cpf.err = ''; } },
+  cp19when: v => { if (CPW19.some(w => w[0] === v)) { S.cpf.when = v; S.cpf.err = ''; } },
+  cp19res: v => { if (CPR19.some(r => r[0] === v)) { S.cpf.res = v; S.cpf.err = ''; } },
+  cp19why: v => { if (CPN19.some(r => r[0] === v)) { S.cpf.why = v; S.cpf.err = ''; } },
+  cp19msg: v => { const x = S.cp19.t.find(y => y.id === v); if (!x || x.st > 2 || x.msg) return; const pv = JSON.stringify(x), ch = pushMsg(x.c, cpMsgT(x)), m = ch.msgs[ch.msgs.length - 1];
+    x.msg = true; x.q = !!S.offline; offQ(); log28(x, `고객 안내 문자 보냄${S.offline ? ' · 연결되면 보냄' : ''}`); saveState();
+    undoToast(`${CN(x.c)} 고객에게 캠페인 안내를 보냈어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); ch.msgs = ch.msgs.filter(y => y !== m); }); focus22('#cp19-dh'); },
+  cp19plan: v => { const x = S.cp19.t.find(y => y.id === v), F = S.cpf; if (!x || x.st > 2) return; const how = F.how || x.how, when = F.when || x.when;
+    if (!how) return errT9(F, '언제 할지 골라 주세요', '#cp-how'); if (how === 'next' && !CPNV19[x.c]) return errT9(F, '잡힌 정기 방문이 없어요 · 따로 방문을 잡아 주세요', '#cp-how'); if (how === 'own' && !when) return errT9(F, '따로 방문할 날짜를 골라 주세요', '#cp-when');
+    const pv = JSON.stringify(x); x.how = how; x.st = how === 'next' ? 1 : 2; if (how === 'own') x.when = when; else delete x.when; log28(x, how === 'next' ? '다음 정기 방문 때 함께' : `따로 방문 잡음 · ${n19(CPW19, when)}`); cpReset(); saveState();
+    undoToast(how === 'next' ? `다음 정기 방문 때 함께 해요` : `${n19(CPW19, when)}에 따로 방문해요`, () => rest27(x, pv)); focus22('#cp19-dh'); },
+  cp19done: v => { const x = S.cp19.t.find(y => y.id === (v || S.cpf.sel)), F = S.cpf; if (!x || x.st > 2) return; const p = cpOf(x.cp), sn = (S.drafts.cp19sn || '').trim();
+    if (!F.res) return errT9(F, '결과를 골라 주세요', '#cp-res'); if (F.res === 'no' && !F.why) return errT9(F, '거절 이유를 골라 주세요', '#cp-why');
+    if (F.res === 'na' && !/^\d{4}$/.test(sn)) return errT9(F, '제조 번호 뒤 4자리를 숫자로 적어 주세요', '#cp19sn');
+    if (F.res === 'done' && p.kit && S.cp19.kit < 1) return errT9(F, `차에 ${p.kit}${__jo(p.kit, '이(가)')} 없어요 · 키트를 더 받아 주세요`, '#cp-res');
+    const pv = JSON.stringify(x), kit0 = S.cp19.kit, r = F.res; x.st = r === 'done' ? 3 : r === 'no' ? 4 : 5; if (r === 'no') x.why = F.why; if (r === 'na') x.sn = sn; if (r === 'done' && p.kit) S.cp19.kit--;
+    x.rep = 1; x.q = !!S.offline; offQ(); log28(x, `${cpChip(x)[0]}${r === 'no' ? ' · ' + n19(CPN19, F.why) : ''} · 본사 보고${S.offline ? ' · 연결되면 보냄' : ''}`); if (!S.offline) later24(() => cpHq19(x.id), 3500); cpReset(); S.cpf.f = 'done'; saveState();
+    undoToast(`${CN(x.c)} 고객 · ${cpChip(x)[0]}${__jo(cpChip(x)[0], '(으)로')} 기록했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { rest27(x, pv); S.cp19.kit = kit0; S.cpf.f = 'todo'; }); focus22('#cp19-dh'); },
+  cp19kit: () => { if (S.cp19.kq === 1) return; S.cp19.kq = 1; S.cp19.kqq = !!S.offline; offQ(); if (!S.offline) later24(() => cpKit19(), 3500); saveState();
+    undoToast(`키트 3개를 지점에 요청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { S.cp19.kq = 0; S.cp19.kqq = false; }); focus22('#cp-kh'); },
+  aicp19: (v, b) => aiAsk('캠페인 남은 대상 알려 줘', {}, b),
+  // 10종19차: ② 지급품 신청
+  kt19fl: v => { if (v === 'open' || v === 'done') { S.ktf.f = v; S.ktf.sel = null; S.ktf.cf = false; } },
+  kt19sel: v => { go2('kit'); const x = S.kt19.req.find(y => y.id === v); S.ktf.sel = x ? v : null; S.ktf.cf = false; if (x) S.ktf.f = x.st <= 1 ? 'open' : 'done'; focus22(x ? '#kt19-dh' : '#kt-lh'); },
+  kt19new: () => { go2('kit'); ktReset(); S.ktf.nw = true; S.ktf.sel = null; focus22('#kt19-fh'); },
+  kt19cxf: () => { ktReset(); focus22('#kt19-h'); },
+  kt19it: v => { const i = KT19.find(k => k[0] === v); if (!i) return; const F = S.ktf; F.it = v; F.err = ''; F.qty = 1; F.sz = i[3] ? (i[5] === 'shoe' ? S.kt19.sz.shoe : S.kt19.sz.cloth) || null : null; if (F.sz && !i[3].includes(F.sz)) F.sz = null; },
+  kt19sz: v => { const i = S.ktf.it && ktI(S.ktf.it); if (i && i[3] && i[3].includes(v)) { S.ktf.sz = v; S.ktf.err = ''; } },
+  kt19qty: v => { if (v === '1' || v === '2' || v === 1 || v === 2) { S.ktf.qty = +v; S.ktf.err = ''; } },
+  kt19why: v => { if (KTW19.some(w => w[0] === v)) { S.ktf.why = v; S.ktf.ok = false; S.ktf.err = ''; } },
+  kt19ok: () => { S.ktf.ok = !S.ktf.ok; S.ktf.err = ''; },
+  kt19pl: v => { if (KTP19.some(w => w[0] === v)) { S.ktf.pl = v; S.ktf.err = ''; } },
+  kt19add: () => { const F = S.ktf; if (!F.it) return errT9(F, '무엇이 필요한지 골라 주세요', '#kt-it'); const i = ktI(F.it);
+    if (i[3] && !F.sz) return errT9(F, i[5] === 'shoe' ? '발 크기를 골라 주세요' : '사이즈를 골라 주세요', '#kt-sz'); if (!F.why) return errT9(F, '신청 이유를 골라 주세요', '#kt-why');
+    if (F.why === 'lost' && !F.ok) return errT9(F, '다시 받는 비용 안내를 확인해 주세요', '[data-a="kt19ok"]');
+    const left = ktLeft(F.it); if (F.qty > left) return errT9(F, left ? `올해 남은 수량은 ${left}개예요 · 수량을 줄여 주세요` : `올해 받을 수 있는 ${i[1]}${__jo(i[1], '을(를)')} 다 받았어요 · 닳았으면 팀장에게 말해 주세요`, '#kt-qty');
+    const x = { id: 'k' + (++S.kt19.n), it: F.it, qty: F.qty, why: F.why, pl: F.pl, st: 0, q: !!S.offline, log: [] }; if (i[3]) x.sz = F.sz; log28(x, `신청 · ${n19(KTP19, x.pl)}${S.offline ? ' · 연결되면 보냄' : ''}`);
+    S.kt19.req.unshift(x); offQ(); if (!S.offline) later24(() => ktRdy19(x.id), 3500); ktReset(); Object.assign(F, { f: 'open', sel: x.id }); saveState();
+    undoToast(`${ktI(x.it)[1]}${__jo(ktI(x.it)[1], '을(를)')} 신청했어요${S.offline ? ' · 연결되면 보내요' : ''}`, () => { S.kt19.req = S.kt19.req.filter(y => y !== x); if (F.sel === x.id) F.sel = null; }); focus22('#kt19-dh'); },
+  kt19got: v => { const x = S.kt19.req.find(y => y.id === v); if (!x || x.st !== 1) return; const pv = JSON.stringify(x); x.st = 2; S.kt19.used[x.it] = (+S.kt19.used[x.it] || 0) + x.qty; log28(x, '받음'); saveState();
+    undoToast(`${ktI(x.it)[1]} 받았어요`, () => { rest27(x, pv); S.kt19.used[x.it] = Math.max(0, S.kt19.used[x.it] - x.qty); }); focus22('#kt19-dh'); },
+  kt19cx: v => { const x = S.kt19.req.find(y => y.id === v); if (!x || x.st !== 0) return; S.ktf.cf = true; focus22('[data-a="kt19cx2"]'); },
+  kt19cxx: () => { S.ktf.cf = false; focus22('[data-a="kt19cx"]'); },
+  kt19cx2: v => { const x = S.kt19.req.find(y => y.id === v); if (!x || x.st !== 0) return; const pv = JSON.stringify(x); x.st = 9; x.q = false; log28(x, '신청 취소'); S.ktf.cf = false; saveState(); undoToast('지급품 신청을 취소했어요', () => rest27(x, pv)); focus22('#kt19-dh'); },
+  kt19my: v => { if (['S', 'M', 'L', 'XL'].includes(v)) S.kt19.sz.cloth = v; else if (/^s2[345][05]$/.test(v)) S.kt19.sz.shoe = v.slice(1); else return; saveState(); toast('내 사이즈를 저장했어요'); },
+  aikt19: (v, b) => aiAsk('지급품 뭐 남았어?', {}, b),
+  // 10종19차: ③ 동네 쉴 곳
+  sp19kf: v => { if (v === 'all' || SPKD19.some(k => k[0] === v)) { S.spf.k = v; S.spf.sel = null; S.spf.cf = false; } },
+  sp19sc: v => { if (v === 'near' || v === 'all') { S.spf.sc = v; S.spf.sel = null; S.spf.cf = false; } },
+  sp19sel: v => { go2('spot'); const x = S.sp19.it.find(y => y.id === v); S.spf.sel = x ? v : null; S.spf.cf = false; if (x) { if (S.spf.sc === 'near' && !spNear().includes(x.ar)) S.spf.sc = 'all'; if (S.spf.k !== 'all' && S.spf.k !== x.k) S.spf.k = 'all'; } focus22(x ? '#sp19-dh' : '#sp-lh'); },
+  sp19new: () => { go2('spot'); spReset(); S.spf.nw = true; S.spf.sel = null; const nr = spNear(); if (nr.length === 1) S.spf.ar = nr[0]; focus22('#sp19-fh'); },
+  sp19cxf: () => { spReset(); focus22('#sp19-h'); },
+  sp19k: v => { if (SPKD19.some(k => k[0] === v)) { S.spf.nk = v; S.spf.err = ''; } },
+  sp19ar: v => { if (SPAR19().includes(v)) { S.spf.ar = v; S.spf.err = ''; } },
+  sp19shf: () => { S.spf.sh = !S.spf.sh; },
+  sp19add: () => { const F = S.spf, n = (S.drafts.sp19n || '').trim(), m = (S.drafts.sp19m || '').trim(); if (!F.nk) return errT9(F, '어떤 곳인지 골라 주세요', '#sp-k'); if (!F.ar) return errT9(F, '동네를 골라 주세요', '#sp-ar');
+    if (n.length < 2) return errT9(F, '이름이나 위치를 두 글자 이상 적어 주세요', '#sp19n'); if (S.sp19.it.some(x => x.ar === F.ar && x.n.replace(/\s/g, '') === n.replace(/\s/g, ''))) return errT9(F, '같은 동네에 같은 이름으로 이미 남겼어요', '#sp19n');
+    const x = { id: 'q' + (++S.sp19.n), k: F.nk, ar: F.ar, n, m, by: '', sh: F.sh, g: 0, my: false, rp: false, q: F.sh && !!S.offline }; if (x.q) offQ(); S.sp19.it.unshift(x); if (x.sh && !S.offline) later24(() => spGood19(x.id), 4000);
+    spReset(); S.spf.sel = x.id; if (S.spf.sc === 'near' && !spNear().includes(x.ar)) S.spf.sc = 'all'; if (S.spf.k !== 'all' && S.spf.k !== x.k) S.spf.k = 'all'; saveState();
+    undoToast(`‘${n}’${__jo(n, '을(를)')} 남겼어요${x.sh ? (S.offline ? ' · 연결되면 팀과 나눠요' : ' · 팀과 나눴어요') : ''}`, () => { S.sp19.it = S.sp19.it.filter(y => y !== x); if (S.spf.sel === x.id) S.spf.sel = null; }); focus22('#sp19-dh'); },
+  sp19sh: v => { const x = S.sp19.it.find(y => y.id === v); if (!x || !spMine(x)) return; const pv = JSON.stringify(x); x.sh = !x.sh; x.q = x.sh && !!S.offline; if (x.q) offQ(); if (x.sh && !S.offline) later24(() => spGood19(x.id), 4000); saveState();
+    undoToast(x.sh ? `팀과 나눴어요${S.offline ? ' · 연결되면 보내요' : ''}` : '나만 보도록 바꿨어요', () => rest27(x, pv)); focus22('[data-a="sp19sh"]'); },
+  sp19good: v => { const x = S.sp19.it.find(y => y.id === v); if (!x || spMine(x)) return; x.my = !x.my; x.g = Math.max(0, x.g + (x.my ? 1 : -1)); saveState(); toast(x.my ? '‘도움 돼요’를 눌렀어요' : '‘도움 돼요’를 풀었어요'); focus22('[data-a="sp19good"]'); },
+  sp19rp: v => { const x = S.sp19.it.find(y => y.id === v); if (!x || spMine(x) || x.rp) return; x.rp = true; saveState(); undoToast(`${x.by} 관리사에게 정보가 다르다고 알렸어요`, () => { x.rp = false; }); focus22('#sp19-dh'); },
+  sp19del: v => { const x = S.sp19.it.find(y => y.id === v); if (!x || !spMine(x)) return; S.spf.cf = true; focus22('[data-a="sp19del2"]'); },
+  sp19dx: () => { S.spf.cf = false; focus22('[data-a="sp19del"]'); },
+  sp19del2: v => { const i = S.sp19.it.findIndex(y => y.id === v), x = S.sp19.it[i]; if (!x || !spMine(x)) return; S.sp19.it.splice(i, 1); S.spf.sel = null; S.spf.cf = false; saveState();
+    undoToast(`‘${x.n}’ 메모를 지웠어요`, () => { S.sp19.it.splice(i, 0, x); }); focus22('#sp-lh'); },
+  aisp19: (v, b) => aiAsk('오늘 동네 화장실 어디야?', {}, b)
+});
+// 10종19차: 오프라인 중 보낸 것들은 연결되면 실제로 보내고 응답이 옴(21차 rtFlush 뒤)
+{ const _flT19 = rtFlush; rtFlush = function () { const r = _flT19.apply(this, arguments); setTimeout(() => {
+    S.cp19.t.filter(x => x.q).forEach(x => { x.q = false; if (x.rep === 1) later24(() => cpHq19(x.id), 2600); });
+    if (S.cp19.kqq) { S.cp19.kqq = false; if (S.cp19.kq === 1) later24(() => cpKit19(), 2600); }
+    S.kt19.req.filter(x => x.q).forEach(x => { x.q = false; if (x.st === 0) later24(() => ktRdy19(x.id), 2600); });
+    S.sp19.it.filter(x => x.q).forEach(x => { x.q = false; if (x.sh) later24(() => spGood19(x.id), 2600); });
+    saveState(); if (typeof rtSafe !== 'function' || rtSafe()) render(); else RT.dirty = true; }, 1300); return r; }; }
+// 10종19차: 알림 딥링크 — 그 건으로 바로
+{ const _alT19 = ACT.alarm; ACT.alarm = v => { const a = S.alarms[+v]; if (a && (a.k === 'camp' || a.k === 'kit' || a.k === 'spot')) { a.read = true; S.bell = false; ACT.go(a.k);
+      if (a.k === 'camp') ACT.cp19sel(a.ref || '');
+      if (a.k === 'kit') ACT.kt19sel(a.ref || '');
+      if (a.k === 'spot') ACT.sp19sel(a.ref || ''); return; } return _alT19(v); }; }
+// 10종19차: 다른 화면으로 가면 임시 선택 · 입력 오류는 접음(저장된 기록은 그대로)
+{ const _goT19 = ACT.go; ACT.go = v => { if (v !== 'camp') { cpReset(); S.cpf.sel = null; } if (v !== 'kit') { ktReset(); S.ktf.sel = null; } if (v !== 'spot') { spReset(); S.spf.sel = null; } _goT19(v); }; }
+// 10종19차: 초기화하면 새 기능 저장도 지움
+{ const _rsT19 = ACT.reset; ACT.reset = () => { noSave = true; lsD(CPK19); lsD(KTK19); lsD(SPK19); _rsT19(); }; }
 
 loadState(); loadHome(); /* 9차: 홈 위젯 설정 */ if (S.offline) RT.net = 'off'; /* 21차: 저장된 오프라인 상태면 연결 없음으로 시작 */
 if (PER) HOME = pzLayout(PERA); else pzHomeReal(); /* 20차: 데모 페르소나 또는 답에 맞춘 홈(직접 편집한 홈은 그대로) */

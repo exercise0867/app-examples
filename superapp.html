@@ -6131,7 +6131,7 @@ const saveQ = () => { try { localStorage.setItem('allinone-quick', JSON.stringif
 /* 9차: 홈 위젯 — id · 이름 · 기본 크기(s = 1칸, l = 2칸, 데스크톱 3열 격자 기준) · 그리는 함수 */
 const WG = [['aibrief', 'AI 오늘의 브리핑', 'l'] /* 12차 */, ['todo', '오늘 챙길 일', 'l'], ['pts', '포인트·출석', 's'], ['quick', '자주 쓰는 서비스', 'l'], ['taxi', '택시 호출', 's'],
   ['bills', '납부할 공과금', 's'], ['budget', '이번 달 예산', 's'] /* 10차 */, ['parcel', '배송 중 택배', 's'], ['tix', '예매 티켓', 's'], ['perk', '이번 달 혜택', 's'], ['mis', '오늘의 미션', 'l'],
-  ['wallet', '카드 지갑', 's'], ['rsv', '동네 예약', 's'], ['trip', '여행 모드', 's'] /* 16차 */, ['food', '배달 주문', 's'], ['used', '중고거래', 's'], ['tcard', '교통카드', 's'] /* 18차 */, ['usage', '이어서 하기 · 자주 쓴 기능', 'l'], ['fit', '나에게 맞춘 추천', 's'] /* 20차 */, ['live', '실시간 현황', 'l'] /* 21차 */, ['gift', '기프티콘함', 's'], ['park', '주차·주유', 's'], ['med', '복약 알림', 's'], ['ins', '보험 한눈에', 's'] /* 22차 */, ['trn', '대중교통 도착', 's'], ['wtg', '식당 줄서기', 's'], ['ptall', '포인트 모아보기', 's'] /* 24차 */, ['ev', '전기차 충전', 's'], ['doc', '전자 서류', 's'], ['walk', '걷기 챌린지', 's'] /* 25차 */, ['laun', '세탁 예약', 's'], ['chk', '건강검진', 's'], ['crd', '신용 점수', 's'] /* 26차 */, ['mtk', '장보기', 's'], ['rnt', '렌터카', 's'], ['jar', '잔돈 저금통', 's'] /* 27차 */, ['cb', '모임 통장', 's'], ['shp', '택배 보내기', 's'], ['lat', '나중결제', 's'] /* 28차 */, ['env', '경조사 봉투', 's'], ['hmw', '숨은 돈 찾기', 's'], ['kck', '킥보드·자전거', 's'] /* 29차 */, ['lcw', '동네 상품권', 's'], ['wzw', '대형 폐기물', 's'], ['pfw', '과태료 납부', 's'] /* 10종1차: 동네 상품권·대형 폐기물·과태료 위젯 */, ['rlw', '기차·고속버스', 's'], ['lfw', '분실물 찾기', 's'], ['cww', '세차 예약', 's'] /* 10종2차: 기차·고속버스·분실물·세차 위젯 */, ['oww', '해외 송금', 's'], ['vlw', '봉사 활동', 's'], ['hkw', '학원비 결제', 's'] /* 10종3차: 해외 송금·봉사 활동·학원비 위젯 */, ['bdw', '헌혈 예약', 's'], ['lbw', '동네 도서관', 's'], ['mpw', '휴대폰 요금제', 's'] /* 10종5차: 헌혈 예약·동네 도서관·휴대폰 요금제 위젯 */, ['spw', '체육시설 예약', 's'], ['ciw', '자동차 검사', 's'], ['pbw', '보조배터리 대여', 's'] /* 10종6차: 체육시설·자동차 검사·보조배터리 위젯 */, ['cvw', '생활 불편 신고', 's'], ['clw', '청소 도우미', 's'], ['gbw', '동네 공동구매', 's'] /* 10종8차: 생활 불편 신고·청소 도우미·공동구매 위젯 */, ['csw', '동네 문화 강좌', 's'], ['srw', '물품 대여소', 's'], ['cuw', '해외 직구 통관', 's'] /* 10종9차: 문화 강좌·물품 대여소·직구 통관 위젯 */, ['sgw', '분리배출 도우미', 's'], ['ksw', '내 차 팔기', 's'], ['axw', '주소 한 번에 바꾸기', 's'] /* 10종10차: 분리배출·내 차 팔기·주소 변경 위젯 */, ['drw', '대리운전', 's'], ['rpw', '등기·우편 받기', 's'], ['sfw', '안심 귀가', 's'] /* 10종12차: 대리운전·등기·우편·안심 귀가 위젯 */, ['tmw', '비대면 진료', 's'], ['wrw', '산 물건 보증서', 's'], ['kcw', '아이 돌봄', 's'] /* 10종16차: 비대면 진료·보증서·아이 돌봄 위젯 */, ['ntw', '창구 번호표', 's'], ['rfw', '생활용품 정기 배송', 's'], ['vxw', '예방접종', 's'] /* 10종17차: 번호표·정기 배송·예방접종 위젯 */].map(([id, n, z]) => ({ id, n, z }));
+  ['wallet', '카드 지갑', 's'], ['rsv', '동네 예약', 's'], ['trip', '여행 모드', 's'] /* 16차 */, ['food', '배달 주문', 's'], ['used', '중고거래', 's'], ['tcard', '교통카드', 's'] /* 18차 */, ['usage', '이어서 하기 · 자주 쓴 기능', 'l'], ['fit', '나에게 맞춘 추천', 's'] /* 20차 */, ['live', '실시간 현황', 'l'] /* 21차 */, ['gift', '기프티콘함', 's'], ['park', '주차·주유', 's'], ['med', '복약 알림', 's'], ['ins', '보험 한눈에', 's'] /* 22차 */, ['trn', '대중교통 도착', 's'], ['wtg', '식당 줄서기', 's'], ['ptall', '포인트 모아보기', 's'] /* 24차 */, ['ev', '전기차 충전', 's'], ['doc', '전자 서류', 's'], ['walk', '걷기 챌린지', 's'] /* 25차 */, ['laun', '세탁 예약', 's'], ['chk', '건강검진', 's'], ['crd', '신용 점수', 's'] /* 26차 */, ['mtk', '장보기', 's'], ['rnt', '렌터카', 's'], ['jar', '잔돈 저금통', 's'] /* 27차 */, ['cb', '모임 통장', 's'], ['shp', '택배 보내기', 's'], ['lat', '나중결제', 's'] /* 28차 */, ['env', '경조사 봉투', 's'], ['hmw', '숨은 돈 찾기', 's'], ['kck', '킥보드·자전거', 's'] /* 29차 */, ['lcw', '동네 상품권', 's'], ['wzw', '대형 폐기물', 's'], ['pfw', '과태료 납부', 's'] /* 10종1차: 동네 상품권·대형 폐기물·과태료 위젯 */, ['rlw', '기차·고속버스', 's'], ['lfw', '분실물 찾기', 's'], ['cww', '세차 예약', 's'] /* 10종2차: 기차·고속버스·분실물·세차 위젯 */, ['oww', '해외 송금', 's'], ['vlw', '봉사 활동', 's'], ['hkw', '학원비 결제', 's'] /* 10종3차: 해외 송금·봉사 활동·학원비 위젯 */, ['bdw', '헌혈 예약', 's'], ['lbw', '동네 도서관', 's'], ['mpw', '휴대폰 요금제', 's'] /* 10종5차: 헌혈 예약·동네 도서관·휴대폰 요금제 위젯 */, ['spw', '체육시설 예약', 's'], ['ciw', '자동차 검사', 's'], ['pbw', '보조배터리 대여', 's'] /* 10종6차: 체육시설·자동차 검사·보조배터리 위젯 */, ['cvw', '생활 불편 신고', 's'], ['clw', '청소 도우미', 's'], ['gbw', '동네 공동구매', 's'] /* 10종8차: 생활 불편 신고·청소 도우미·공동구매 위젯 */, ['csw', '동네 문화 강좌', 's'], ['srw', '물품 대여소', 's'], ['cuw', '해외 직구 통관', 's'] /* 10종9차: 문화 강좌·물품 대여소·직구 통관 위젯 */, ['sgw', '분리배출 도우미', 's'], ['ksw', '내 차 팔기', 's'], ['axw', '주소 한 번에 바꾸기', 's'] /* 10종10차: 분리배출·내 차 팔기·주소 변경 위젯 */, ['drw', '대리운전', 's'], ['rpw', '등기·우편 받기', 's'], ['sfw', '안심 귀가', 's'] /* 10종12차: 대리운전·등기·우편·안심 귀가 위젯 */, ['tmw', '비대면 진료', 's'], ['wrw', '산 물건 보증서', 's'], ['kcw', '아이 돌봄', 's'] /* 10종16차: 비대면 진료·보증서·아이 돌봄 위젯 */, ['ntw', '창구 번호표', 's'], ['rfw', '생활용품 정기 배송', 's'], ['vxw', '예방접종', 's'] /* 10종17차: 번호표·정기 배송·예방접종 위젯 */, ['fxw', '휴대폰 수리', 's'], ['bxw', '계절 짐 보관', 's'], ['mqw', '이사 견적', 's'] /* 10종19차: 수리·짐 보관·이사 견적 위젯 */].map(([id, n, z]) => ({ id, n, z }));
 /* 16차: 새 기본 배치 — 할 일·돈(넓게) → 새 기능 3개(작게, 한 줄) → 생활·혜택. 크기: s = 1칸 · l = 2칸 (데스크톱 3열 · 태블릿 2열 · 모바일 1열) */
 const WORD16 = ['live' /* 21차: 실시간 현황 */, 'todo', 'budget', 'food', 'used', 'tcard' /* 18차: 새 기능 3개 */, 'rsv', 'wallet', 'trip', 'aibrief', 'bills', 'taxi', 'pts', 'parcel', 'tix', 'quick', 'perk', 'mis'];
 const wgOf = id => WG.find(w => w.id === id);
@@ -7033,7 +7033,7 @@ const ACT = {
     if (!st.mis[2].got) { st.mis[2].ok = true; st.mis[2].d = '친구 가입 완료'; } toast(`${nm} 님이 가입했어요 · 1,000P 적립`); },
   /* 데모 초기화: 저장 데이터를 지우고 새로 불러옴 (디자인 컨셉은 유지) */
   reset: () => ask('데모 데이터를 초기화할까요?', '포인트, 납부·예매·기부 기록, 쿠폰, 알림, 퀵메뉴 순서, 홈 위젯 구성, 기프티콘·주차·복약·보험·교통 즐겨찾기·식당 줄서기·제휴 포인트·세탁·건강검진·신용 점수·장보기·렌터카·잔돈 저금통·모임 통장·보내는 택배·나중결제·경조사 봉투·숨은 돈·킥보드·승차권·분실물·세차·해외 송금·봉사·학원비·헌혈 예약·도서관·요금제·체육시설·자동차 검사·보조배터리 기록이 처음 상태로 돌아가요.' /* 10종6차 */ /* 10종2차 */ /* 10종3차 */ /* 10종5차 */ /* 22차 · 24차 · 26차 · 27차 · 28차 · 29차 */, '초기화', () => {
-    noSave = true; try { localStorage.removeItem(SKEY); localStorage.removeItem('allinone-quick'); localStorage.removeItem('allinone-home'); /* 9차 */ localStorage.removeItem('allinone-use-log'); localStorage.removeItem('allinone-pers'); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차: 기프티콘·주차·복약·보험 기록도 함께 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차: 교통·줄서기·포인트도 함께 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차: 전기차 충전·공공 서류·걷기 챌린지도 함께 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차: 세탁·건강검진·신용 점수도 함께 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차: 장보기·렌터카·잔돈 저금통도 함께 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차: 모임 통장·택배 보내기·나중결제도 함께 */ if (typeof K29 !== 'undefined') Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차: 경조사 봉투·숨은 돈 찾기·킥보드도 함께 */ if (typeof K1T !== 'undefined') Object.values(K1T).forEach(k => localStorage.removeItem(k)); /* 10종1차: 동네 상품권·대형 폐기물·과태료도 함께 */ if (typeof K2T !== 'undefined') Object.values(K2T).forEach(k => localStorage.removeItem(k)); /* 10종2차: 승차권·분실물·세차도 함께 */ if (typeof K3T !== 'undefined') Object.values(K3T).forEach(k => localStorage.removeItem(k)); /* 10종3차: 해외 송금·봉사·학원비도 함께 */ if (typeof K5T !== 'undefined') Object.values(K5T).forEach(k => localStorage.removeItem(k)); /* 10종5차: 헌혈 예약·도서관·요금제도 함께 */ if (typeof K6T !== 'undefined') Object.values(K6T).forEach(k => localStorage.removeItem(k)); /* 10종6차: 체육시설·자동차 검사·보조배터리도 함께 */ if (typeof K8T !== 'undefined') Object.values(K8T).forEach(k => localStorage.removeItem(k)); /* 10종8차: 생활 신고·청소 도우미·공동구매도 함께 */ if (typeof K9T !== 'undefined') Object.values(K9T).forEach(k => localStorage.removeItem(k)); /* 10종9차: 문화 강좌·물품 대여·직구 통관도 함께 */ if (typeof K10T !== 'undefined') Object.values(K10T).forEach(k => localStorage.removeItem(k)); /* 10종10차: 분리배출·내 차 팔기·주소 변경도 함께 */ if (typeof K12T !== 'undefined') Object.values(K12T).forEach(k => localStorage.removeItem(k)); /* 10종12차: 대리운전·등기·우편·안심 귀가도 함께 */ if (typeof K16T !== 'undefined') Object.values(K16T).forEach(k => localStorage.removeItem(k)); /* 10종16차: 비대면 진료·보증서·아이 돌봄도 함께 */ if (typeof K17T !== 'undefined') Object.values(K17T).forEach(k => localStorage.removeItem(k)); /* 10종17차: 번호표·정기 배송·예방접종도 함께 */ } catch (_) {} location.reload(); }),
+    noSave = true; try { localStorage.removeItem(SKEY); localStorage.removeItem('allinone-quick'); localStorage.removeItem('allinone-home'); /* 9차 */ localStorage.removeItem('allinone-use-log'); localStorage.removeItem('allinone-pers'); /* 20차 */ Object.values(K22).forEach(k => localStorage.removeItem(k)); /* 22차: 기프티콘·주차·복약·보험 기록도 함께 */ Object.values(K24).forEach(k => localStorage.removeItem(k)); /* 24차: 교통·줄서기·포인트도 함께 */ Object.values(K25).forEach(k => localStorage.removeItem(k)); /* 25차: 전기차 충전·공공 서류·걷기 챌린지도 함께 */ Object.values(K26).forEach(k => localStorage.removeItem(k)); /* 26차: 세탁·건강검진·신용 점수도 함께 */ Object.values(K27).forEach(k => localStorage.removeItem(k)); /* 27차: 장보기·렌터카·잔돈 저금통도 함께 */ Object.values(K28).forEach(k => localStorage.removeItem(k)); /* 28차: 모임 통장·택배 보내기·나중결제도 함께 */ if (typeof K29 !== 'undefined') Object.values(K29).forEach(k => localStorage.removeItem(k)); /* 29차: 경조사 봉투·숨은 돈 찾기·킥보드도 함께 */ if (typeof K1T !== 'undefined') Object.values(K1T).forEach(k => localStorage.removeItem(k)); /* 10종1차: 동네 상품권·대형 폐기물·과태료도 함께 */ if (typeof K2T !== 'undefined') Object.values(K2T).forEach(k => localStorage.removeItem(k)); /* 10종2차: 승차권·분실물·세차도 함께 */ if (typeof K3T !== 'undefined') Object.values(K3T).forEach(k => localStorage.removeItem(k)); /* 10종3차: 해외 송금·봉사·학원비도 함께 */ if (typeof K5T !== 'undefined') Object.values(K5T).forEach(k => localStorage.removeItem(k)); /* 10종5차: 헌혈 예약·도서관·요금제도 함께 */ if (typeof K6T !== 'undefined') Object.values(K6T).forEach(k => localStorage.removeItem(k)); /* 10종6차: 체육시설·자동차 검사·보조배터리도 함께 */ if (typeof K8T !== 'undefined') Object.values(K8T).forEach(k => localStorage.removeItem(k)); /* 10종8차: 생활 신고·청소 도우미·공동구매도 함께 */ if (typeof K9T !== 'undefined') Object.values(K9T).forEach(k => localStorage.removeItem(k)); /* 10종9차: 문화 강좌·물품 대여·직구 통관도 함께 */ if (typeof K10T !== 'undefined') Object.values(K10T).forEach(k => localStorage.removeItem(k)); /* 10종10차: 분리배출·내 차 팔기·주소 변경도 함께 */ if (typeof K12T !== 'undefined') Object.values(K12T).forEach(k => localStorage.removeItem(k)); /* 10종12차: 대리운전·등기·우편·안심 귀가도 함께 */ if (typeof K16T !== 'undefined') Object.values(K16T).forEach(k => localStorage.removeItem(k)); /* 10종16차: 비대면 진료·보증서·아이 돌봄도 함께 */ if (typeof K17T !== 'undefined') Object.values(K17T).forEach(k => localStorage.removeItem(k)); /* 10종17차: 번호표·정기 배송·예방접종도 함께 */ if (typeof K19T !== 'undefined') Object.values(K19T).forEach(k => localStorage.removeItem(k)); /* 10종19차: 수리·짐 보관·이사 견적도 함께 */ } catch (_) {} location.reload(); }),
   /* ---------- 4차: QR·바코드 결제 ---------- */
   qrgo: () => { Object.assign(st.qr, { no: newNo(), exp: Date.now() + 180000 }); if (st.qr.pt && !st.pts) st.qr.pt = false; st.sheet = 'qr'; st.all = false; st.noti = false; },
   qrm: v => st.qr.m = v,
@@ -7281,6 +7281,9 @@ function aiAnswer(m) {
   if (/번호표|창구|은행 ?(가|줄)|주민센터 ?(가|줄)|줄 ?서기 싫/.test(q)) return aiNt(); // 10종17차: 창구 번호표
   if (/정기 ?배송|생수|화장지|떨어질 ?때마다|구독 ?배송/.test(q)) return aiRf(); // 10종17차: 생활용품 정기 배송
   if (/예방 ?접종|독감 ?주사|백신|대상포진|폐렴구균|파상풍/.test(q)) return aiVx(); // 10종17차: 예방접종
+  if (/액정|휴대폰 ?(수리|고장|깨|떨어뜨)|폰 ?(수리|깨)|배터리 ?(빨리|교체)|침수|수리점/.test(q)) return aiFx19(); // 10종19차: 휴대폰 수리
+  if (/짐 ?보관|둘 ?(데|곳)가? ?없|겨울옷|계절 ?(짐|옷)|창고/.test(q)) return aiBx(); // 10종19차: 계절 짐 보관
+  if (/이사 ?(견적|업체|날|예약)|포장 ?이사|손 ?없는 ?날|사다리차/.test(q)) return aiMq(); // 10종19차: 이사 견적
   if (/문화 ?강좌|주민센터 ?강좌|강좌|수강 ?신청|추첨|대기 ?순번/.test(q)) return aiCs(); // 10종9차: 동네 문화 강좌
   if (/물품 ?대여|대여소|(드릴|텐트|공구|캠핑|카시트|세척기|테이블).*(빌|대여|반납)|빌려 ?쓰/.test(q)) return aiSr(); // 10종9차: 이웃 물품 대여소
   if (/직구|통관|관세|관부가세|합산 ?과세/.test(q)) return aiCu(); // 10종9차: 해외 직구 통관
@@ -16441,5 +16444,416 @@ const aiRf = () => { const L = rfLive().filter(r => r.st !== 'q'), r = rfSoon();
 const aiVx = () => { const D = vxDue(), y = vxAct(), c = VX17C.slice().sort((a, b) => b.has.flu - a.has.flu)[0];
   return { text: `${y ? `예약: ${vxFN(y.who)} ${vxV(y.v).n} · ${md22(y.day)} ${y.t}\n` : ''}${D.length ? `맞을 때가 된 접종: ${D.map(d => `${d.f.n} ${d.v.n}${vxFree(d.f, d.v) ? '(무료)' : ''}`).join(', ')}\n` : ''}• 독감 백신이 가장 많이 남은 곳: ${nm6t(c.n)} ${c.has.flu}개\n• 13세 이하·65세 이상은 독감 무료 대상 (예시)\n• 열이 있는 날은 미루고, 접종 뒤 30분은 병원에서 쉬어요`,
     src: [y ? { t: '접종 예약', a: 'vxgo', v: y.id } : { t: '예방접종', a: 'vxgo', v: null }, { t: '건강검진', a: 'svc', v: 'check' }], chips: ['생수 떨어질 때마다 주문하기 귀찮아'] }; };
+/* ---------- 10종19차: 휴대폰 수리 접수 · 계절 짐 보관 · 이사 견적·예약 (새 타일 3개 · 기존 시트·목록·칩·타임라인·증서 판 재사용, CSS 추가 없음) ---------- */
+// 10종19차: 아이콘 (휴대폰 렌치 · 박스 · 이사 트럭) · 서비스 타일 · 알림 분류(수리·이사=중요, 짐 보관=활동)
+Object.assign(I, { fx19: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2M9 9l2 2 4-4', bx19: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4', mq19: 'M2 6h11v10H2zM13 9h4l3 3v4h-7M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1' });
+SV.push({ id: 'fixph', n: '휴대폰 수리', sec: '생활' }, { id: 'boxst', n: '계절 짐 보관', sec: '생활' }, { id: 'moveq', n: '이사 견적', sec: '생활' });
+Object.assign(SVI, { fixph: 'fx19', boxst: 'bx19', moveq: 'mq19' });
+NGRP.중요.push('휴대폰 수리', '이사 견적'); NGRP.활동.push('짐 보관'); Object.assign(NIC, { '휴대폰 수리': 'fx19', '짐 보관': 'bx19', '이사 견적': 'mq19' });
+// 10종19차: 기능마다 따로 저장 (allinone-t19-repair · t19-storage · t19-move) — 페르소나 데모 중엔 저장 안 함 · 데모 초기화 때 함께 지움
+const K19T = { fx: 'allinone-t19-repair', bx: 'allinone-t19-storage', mq: 'allinone-t19-move' };
+const ld19t = (k, d) => { try { const o = JSON.parse(localStorage.getItem(K19T[k]) || 'null');
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(d).forEach(x => { const v = o[x]; if (v === undefined) return; if (v === null || d[x] === null || (typeof v === typeof d[x] && Array.isArray(v) === Array.isArray(d[x]))) d[x] = v; }); } catch (_) {} return d; };
+const sv19tc = {};
+const sv19t = () => { if (noSave || st.pers) return; Object.keys(K19T).forEach(k => { const s = JSON.stringify(st[k + '19t']); if (sv19tc[k] === s) return; sv19tc[k] = s; lsSet(K19T[k], s); }); };
+{ const r0 = render; render = function () { r0(); sv19t(); }; }
+const err19 = (id, e) => e ? `<p class="fd-err" id="${id}" role="alert">${e}</p>` : '';
+const bad19 = (e, re, id) => e && re.test(e) ? `aria-invalid="true" aria-describedby="${id}"` : '';
+
+/* ---------- 10종19차: 휴대폰 수리 접수 (기기 → 증상 → 매장 방문 / 택배 수리 → 곳·날·시간 → 임대폰·백업 → 접수 → 점검 → 추가 비용 확인 → 수리 → 찾기 → 수리 보증) ---------- */
+// 수리점·값은 모두 예시 — 부품이 없는 곳은 고를 수 없어요 · 점검 뒤 값이 오르면 꼭 다시 물어봐요 · 수리 보증 90일
+const FX19D = [['ph', '휴대폰'], ['tab', '태블릿'], ['ear', '무선 이어폰']];
+const FX19S = [{ x: 'scr', n: '액정이 깨졌어요', p: 189000, h: '하루', dv: ['ph', 'tab'], ex: 0 }, { x: 'bat', n: '배터리가 빨리 닳아요', p: 69000, h: '1시간', dv: ['ph', 'tab', 'ear'], ex: 0 },
+  { x: 'chg', n: '충전이 안 돼요', p: 45000, h: '1시간', dv: ['ph', 'tab', 'ear'], ex: 0 }, { x: 'cam', n: '카메라가 흐려요', p: 98000, h: '하루', dv: ['ph', 'tab'], ex: 42000 },
+  { x: 'wet', n: '물에 빠졌어요', p: 30000, h: '2~3일', dv: ['ph', 'tab', 'ear'], ex: 120000 }];
+const FX19C = [{ x: 'S1', n: '성수 폰수리센터 (예시)', d: '도보 7분 · 19:00까지', no: [], nd: [] }, { x: 'S2', n: '뚝섬 모바일 서비스 (예시)', d: '도보 12분 · 18:00까지', no: ['scr'], nd: [] },
+  { x: 'S3', n: '서울숲 기기 수리 (예시)', d: '버스 10분 · 20:00까지', no: [], nd: ['ear'] }];
+const FX19DY = [[0, '오늘'], [1, '내일'], [2, '모레']];
+const FX19T = ['10:00', '13:00', '16:00', '18:30'];
+st.fx19t = ld19t('fx', { l: [{ id: 'F0', dv: 'ear', sy: 'bat', way: 'shop', sh: 'S1', day: d22(-75), t: '13:00', loan: 0, bk: 1, st: 'done', est: 69000, ex: 0, fee: 69000, ts: d22(-75), wr: d22(15) }] });
+st.s19a = { dv: 'ph', sy: null, way: 'shop', sh: null, day: 1, t: null, loan: 1, bk: 0, err: '', id: null };
+const fxS = x => FX19S.find(s => s.x === x) || FX19S[0];
+const fxC = x => FX19C.find(c => c.x === x) || FX19C[0];
+const fxDN = x => (FX19D.find(d => d[0] === x) || FX19D[0])[1];
+const fxOf = id => st.fx19t.l.find(y => y.id === id);
+const fxAct = () => st.fx19t.l.find(y => /^(q|rsv|chk|quo|fixing|ready)$/.test(y.st));
+const fxCan = (c, sy, dv) => !c.no.includes(sy) && !c.nd.includes(dv);
+const fxStT = y => ({ q: '보낼 예정', rsv: y.way === 'mail' ? '수거 예약' : '방문 예약', chk: '점검 중', quo: '추가 비용 확인', fixing: '수리 중', ready: y.way === 'mail' ? '돌려보내는 중' : '찾아가세요', done: '수리 끝', back: '수리 안 함', cx: '취소함' })[y.st] || '';
+const fxStep = y => ({ q: 0, rsv: 0, chk: 1, quo: 1, fixing: 2, ready: 3, done: 3, back: 3 })[y.st] || 0;
+const fxWhere = y => y.way === 'mail' ? '택배 수리' : esc(nm6t(fxC(y.sh).n));
+const fxRow = y => `<button class="mrow" data-a="fxgo" data-v="${y.id}"><i>${ic('fx19', 18)}</i><span>${fxDN(y.dv)} · ${fxS(y.sy).n}<small>${fxWhere(y)} · ${ymd16(y.day)}${y.way === 'shop' ? ` <span class="num">${y.t}</span>` : ''}</small></span><em class="tag${/^(done|back|cx)$/.test(y.st) ? ' ok' : ''}">${fxStT(y)}</em>${ic('chev', 16)}</button>`;
+const fxWCard = () => { const y = fxAct();
+  return `<div class="blk fx-card"><div class="sh"><b>휴대폰 수리</b><button data-a="fxgo" data-v="${y ? y.id : ''}">${y ? `${fxStT(y)} ›` : '접수 ›'}</button></div>
+  <button class="mrow" data-a="fxgo" data-v="${y ? y.id : ''}"><i>${ic('fx19', 18)}</i><span>${y ? `${fxDN(y.dv)} · ${fxS(y.sy).n}` : '액정·배터리 고장, 맡기기 전에 값부터'}<small>${y ? (y.st === 'quo' ? '추가 비용을 확인해 주세요' : y.st === 'ready' ? (y.way === 'mail' ? '오늘 도착해요' : '수리가 끝났어요') : `${fxWhere(y)} · ${dW28(y.day)}`) : `가까운 수리점 <span class="num">${FX19C.length}</span>곳 · 택배 수리도 돼요`}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종19차: 계절 짐 보관 (박스 크기 → 이름·들어갈 것 → 수거 날 → 수거 → 보관 중(사진) → 찾기 배송 → 받음 · 다시 맡기기 / 수거 전 취소) ---------- */
+// 값은 모두 예시 — 수거는 무료, 찾기 배송은 박스마다 5,000원 · 음식·액체는 맡길 수 없어요 · 한 번에 6박스까지
+const BX19Z = [{ x: 'S', n: '작은 박스', d: '신발·책 · 40×30×30cm', p: 9900 }, { x: 'M', n: '중간 박스', d: '옷 한 계절 · 60×40×40cm', p: 14900 }, { x: 'L', n: '큰 박스', d: '이불·캠핑 장비 · 80×50×50cm', p: 19900 }];
+const BX19I = ['겨울옷', '여름옷', '이불', '캠핑 장비', '책', '신발', '음식·액체'];
+const BX19D = [[1, '내일'], [2, '모레'], [3, '사흘 뒤']];
+const BX19F = 5000;
+st.bx19t = ld19t('bx', { l: [{ id: 'B0', no: 'B-0412', z: 'L', nm: '캠핑 장비', it: ['캠핑 장비'], st: 'in', pd: d22(-40), since: d22(-40), od: 0, pm: 'card', ts: d22(-40) }] });
+st.s19b = { z: 'M', nm: '', it: [], pd: 1, pm: 'card', od: 1, err: '', id: null };
+const bxZ = x => BX19Z.find(z => z.x === x) || BX19Z[1];
+const bxOf = id => st.bx19t.l.find(b => b.id === id);
+const bxLive = () => st.bx19t.l.filter(b => /^(q|pick|in|out)$/.test(b.st));
+const bxIn = () => st.bx19t.l.filter(b => /^(in|out)$/.test(b.st));
+const bxMon = () => bxLive().filter(b => b.st !== 'q').reduce((a, b) => a + bxZ(b.z).p, 0);
+const bxStT = b => ({ q: '보낼 예정', pick: `수거 ${md22(b.pd)}`, in: '보관 중', out: '찾기 배송 중', home: '찾음', cx: '취소함' })[b.st] || '';
+const bxStep = b => ({ q: 0, pick: 0, in: 2, out: 3, home: 3 })[b.st] || 0;
+const bxNo = () => 'B-' + String(Math.floor(1000 + Math.random() * 8999));
+const bxDays = b => Math.max(1, Math.round((d22(0) - (b.since || d22(0))) / 864e5));
+const bxRow = b => `<button class="mrow" data-a="bxgo" data-v="${b.id}"><i>${ic('bx19', 18)}</i><span>${esc(b.nm)} · ${bxZ(b.z).n}<small>${b.no ? `<span class="num">${b.no}</span> · ` : ''}${b.it.join('·')}${b.st === 'in' ? ` · <span class="num">${bxDays(b)}</span>일째` : ''}</small></span><em class="tag${/^(home|cx)$/.test(b.st) ? ' ok' : ''}">${bxStT(b)}</em>${ic('chev', 16)}</button>`;
+const bxWCard = () => { const L = bxLive(), b = L.find(x => /^(pick|out)$/.test(x.st)) || L[0];
+  return `<div class="blk bx-card"><div class="sh"><b>계절 짐 보관</b><button data-a="bxgo" data-v="${b ? b.id : ''}">${L.length ? `${L.length}박스 ›` : '맡기기 ›'}</button></div>
+  <button class="mrow" data-a="bxgo" data-v="${b ? b.id : ''}"><i>${ic('bx19', 18)}</i><span>${b ? `${esc(b.nm)} · ${bxStT(b)}` : '안 쓰는 계절 짐을 박스로 맡겨요'}<small>${L.length ? `한 달 ${wn10(bxMon())} · 보관 중 <span class="num">${bxIn().length}</span>박스` : '집 앞에서 수거 · 필요할 때 박스째 배송'}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종19차: 이사 견적·예약 (날·집 크기·방식·사다리차·새 주소 → 견적 요청 → 업체 3곳 비교 → 계약금 → 이사 전 할 일 → 이사 당일 진행 → 잔금 → 파손 접수) ---------- */
+// 업체·값은 모두 예시 — 손 없는 날은 15% 비싸고 일찍 마감돼요 · 계약금 10% · 이사 사흘 전까지 취소하면 계약금 전액 환불
+const MQ19Z = [['one', '원룸', 1], ['two', '투룸', 1.6], ['three', '쓰리룸 이상', 2.3]];
+const MQ19H = [['full', '포장 이사', '싸고 풀기까지 모두', 1], ['half', '반포장', '큰 짐만 포장 · 정리는 직접', 0.8], ['basic', '일반 이사', '옮기기만', 0.6]];
+const MQ19D = [[14, '2주 뒤', 0], [21, '3주 뒤', 1], [28, '4주 뒤', 0]];
+const MQ19C = [{ x: 'M1', n: '한빛 이사 (예시)', r: 4.8, f: 1.08, ins: '파손 보상 1천만 원', lucky: 0 }, { x: 'M2', n: '바른 이사 (예시)', r: 4.5, f: 1, ins: '파손 보상 5백만 원', lucky: 1 }, { x: 'M3', n: '새집 이사 (예시)', r: 4.1, f: 0.9, ins: '파손 보상 3백만 원', lucky: 1 }];
+const MQ19K = ['관리비·공과금 정산', '인터넷·TV 옮기기 신청', '귀중품·서류 따로 챙기기', '새 집 주소로 바꾸기'];
+const MQ19G = ['짐 싣기', '옮기는 중', '짐 내리기'];
+const MQ19M = [['fur', '가구'], ['app', '가전'], ['dish', '그릇·유리'], ['etc', '그 밖의 물건']];
+st.mq19t = ld19t('mq', { l: [] });
+st.s19c = { dd: 0, z: 'one', h: 'full', lad: 0, to: '', err: '', id: null, dm: null, dt: '', derr: '' };
+const mqOf = id => st.mq19t.l.find(m => m.id === id);
+const mqAct = () => st.mq19t.l.find(m => /^(q|ask|quo|rsv|go|end)$/.test(m.st));
+const mqLucky = m => (MQ19D.find(d => d[0] === m.dd) || [0, '', 0])[2];
+const mqBase = m => Math.round(600000 * (MQ19Z.find(z => z[0] === m.z) || MQ19Z[0])[2] * (MQ19H.find(h => h[0] === m.h) || MQ19H[0])[3] * (mqLucky(m) ? 1.15 : 1) / 10000) * 10000 + (m.lad ? 150000 : 0);
+const mqQ = (m, c) => Math.round(mqBase(m) * c.f / 10000) * 10000;
+const mqCo = x => MQ19C.find(c => c.x === x) || MQ19C[0];
+const mqNa = (m, c) => mqLucky(m) && !c.lucky;
+const mqStT = m => ({ q: '보낼 예정', ask: '견적 받는 중', quo: '견적 3곳 도착', rsv: `D-${Math.max(0, dL5t(m.day))}`, go: MQ19G[m.gs || 0], end: '잔금 결제 전', done: '이사 끝', cx: '취소함' })[m.st] || '';
+const mqStep = m => ({ q: 0, ask: 0, quo: 1, rsv: 2, go: 3, end: 3, done: 3 })[m.st] || 0;
+const mqHN = x => (MQ19H.find(h => h[0] === x) || MQ19H[0])[1];
+const mqZN = x => (MQ19Z.find(z => z[0] === x) || MQ19Z[0])[1];
+const mqRow = m => `<button class="mrow" data-a="mqgo" data-v="${m.id}"><i>${ic('mq19', 18)}</i><span>${mqZN(m.z)} · ${mqHN(m.h)}<small>${dW28(m.day)} · ${esc(m.to)}</small></span><em class="tag${/^(done|cx)$/.test(m.st) ? ' ok' : ''}">${mqStT(m)}</em>${ic('chev', 16)}</button>`;
+const mqWCard = () => { const m = mqAct();
+  return `<div class="blk mq-card"><div class="sh"><b>이사 견적</b><button data-a="mqgo" data-v="${m ? m.id : ''}">${m ? `${mqStT(m)} ›` : '받기 ›'}</button></div>
+  <button class="mrow" data-a="mqgo" data-v="${m ? m.id : ''}"><i>${ic('mq19', 18)}</i><span>${m ? `${dW28(m.day)} 이사 · ${mqZN(m.z)}` : '이사 업체 견적, 전화 돌리지 않고 한 번에'}<small>${m ? (m.st === 'quo' ? '업체를 골라 주세요' : m.st === 'rsv' ? `${esc(nm6t(mqCo(m.pick).n))} · 할 일 <span class="num">${MQ19K.length - m.ck.length}</span>개 남음` : m.st === 'end' ? '잔금을 결제해 주세요' : esc(m.to)) : `업체 <span class="num">${MQ19C.length}</span>곳 견적 비교 · 계약금 10%`}</small></span>${ic('chev', 16)}</button></div>`; };
+
+/* ---------- 10종19차: 시트 ---------- */
+Object.assign(SHT, { fixph: '휴대폰 수리', fxd: '수리 접수', boxst: '계절 짐 보관', bxd: '보관 박스', moveq: '이사 견적', mqd: '내 이사' });
+Object.assign(SHEETS, {
+  /* 수리 1: 진행 중 접수 · 새 접수(기기·증상·방식·곳·날·시간·임대폰·백업) · 지난 수리 */
+  fixph: () => { const s = st.s19a, y = fxAct(), S = s.sy ? fxS(s.sy) : null, past = st.fx19t.l.filter(z => /^(done|back|cx)$/.test(z.st)), SL = FX19S.filter(z => z.dv.includes(s.dv));
+    return `${shHd('휴대폰 수리')}
+      <div class="bhero"><small class="mut">증상을 고르면 값과 걸리는 시간을 먼저 알려 드려요 · 맡기기 전에 비교해요 (예시)</small><b>${y ? `${fxDN(y.dv)} · ${fxStT(y)}` : S ? `${S.n} · ${S.ex && S.x === 'wet' ? `점검 ${wn10(S.p)}부터` : wn10(S.p)}` : '어디가 고장 났나요?'}</b><span class="mut">${y ? `${fxS(y.sy).n} · ${fxWhere(y)}` : S ? `걸리는 시간 ${S.h}${S.ex ? ' · 점검 뒤 값이 바뀔 수 있어요' : ''}` : '기기와 증상을 골라 주세요'}</span></div>
+      ${offBan27('연결이 없어요', '접수는 보낼 예정에 담았다가 연결되면 보내요.')}
+      ${y ? `<div class="sub">진행 중인 수리</div>${fxRow(y)}`
+      : `<div class="sub" id="fxdv-h">기기</div><div class="secs wrap" role="group" aria-labelledby="fxdv-h">${FX19D.map(d => ch2t(s.dv === d[0], 'fxdev', d[0], d[1])).join('')}</div>
+      <div class="sub" id="fxsy-h">증상</div><div role="radiogroup" aria-labelledby="fxsy-h" ${bad19(s.err, /증상/, 'fx-err')}>${SL.map(z => radioRow(s.sy === z.x, 'fxsym', z.x, `<span>${z.n}<small class="mut">${z.x === 'wet' ? `점검 ${wn10(z.p)}부터 · 점검 뒤 견적` : `약 ${wn10(z.p)}`} · ${z.h}</small></span>`)).join('')}</div>
+      <div class="sub" id="fxw-h">맡기는 방법</div><div class="secs wrap" role="group" aria-labelledby="fxw-h">${ch2t(s.way === 'shop', 'fxway', 'shop', '매장 방문')}${ch2t(s.way === 'mail', 'fxway', 'mail', '택배 수리')}</div>
+      ${s.way === 'shop' ? `<div class="sub" id="fxc-h">수리점</div><div role="radiogroup" aria-labelledby="fxc-h" ${bad19(s.err, /수리점|부품|이어폰/, 'fx-err')}>${FX19C.map(c => radioRow(s.sh === c.x, 'fxshop', c.x, `<span>${esc(nm6t(c.n))}<small class="mut">${c.d}${S && c.no.includes(S.x) ? ' · 지금 부품이 없어요' : ''}${c.nd.includes(s.dv) ? ` · ${fxDN(s.dv)} 수리 안 함` : ''}</small></span>`)).join('')}</div>
+      <div class="sub" id="fxdy-h">날</div><div class="secs wrap" role="group" aria-labelledby="fxdy-h">${FX19DY.map(d => ch2t(s.day === d[0], 'fxday', d[0], `${d[1]} <span class="num">${md22(d22(d[0]))}</span>`)).join('')}</div>
+      <div class="sub" id="fxt-h">시간</div><div class="secs wrap" role="group" aria-labelledby="fxt-h" ${bad19(s.err, /시간/, 'fx-err')}>${FX19T.map(t => ch2t(s.t === t, 'fxt', t, `<span class="num">${t}</span>`, `aria-label="${t}"`)).join('')}</div>
+      ${ckBox(!!s.loan, 'fxloan', 1, '<span>임대폰 빌리기<small class="mut">맡기는 동안 연락이 끊기지 않게 · 무료 (예시)</small></span>', `aria-pressed="${!!s.loan}"`)}`
+      : `<dl class="kv"><dt>수거</dt><dd>내일 집 앞 · 왕복 택배비 무료</dd><dt>걸리는 시간</dt><dd>받은 날부터 사흘 안팎</dd></dl>`}
+      ${ckBox(!!s.bk, 'fxbk', 1, '<span>사진·연락처를 백업했어요<small class="mut">수리 중 저장된 내용이 지워질 수 있어요</small></span>', `aria-pressed="${!!s.bk}"`)}
+      ${S ? `<dl class="kv"><dt>예상 값</dt><dd>${wn10(S.p)}${S.ex ? ' · 점검 뒤 바뀔 수 있음' : ''}</dd><dt>결제</dt><dd>수리가 끝난 뒤</dd></dl>` : ''}
+      ${err19('fx-err', s.err)}
+      <button class="btn" data-a="fxreq" style="margin-top:12px">수리 접수</button>`}
+      <div class="sub">지난 수리</div>${past.length ? past.slice(0, 4).map(fxRow).join('') : emptyBox('아직 맡긴 적이 없어요', '수리가 끝나면 보증 기간과 함께 남아요')}
+      ${mrow('svc', 'warranty', 'fx19', '산 물건 보증서', '무상 수리 기간이 남았는지 먼저 보기')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 수리점·값은 예시예요 · 점검 뒤 값이 오르면 꼭 다시 물어봐요 · 수리 보증 90일</p>
+      ${aiCtx('aiask', '휴대폰 액정이 깨졌어', '휴대폰 수리 AI 요약')}`; },
+  /* 수리 2: 보낼 예정 / 예약 / 점검 / 추가 비용 확인 / 수리 중 / 찾기 / 끝(보증) / 수리 안 함 / 취소 */
+  fxd: () => { const s = st.s19a, y = fxOf(s.id) || fxAct();
+    if (!y) return `${shHd('수리 접수', 'fixph')}${emptyArt('done', '고른 수리가 없어요', '고장 난 기기와 증상을 골라 접수해 보세요', 'fxgo', null, '수리 접수하러')}`;
+    const S = fxS(y.sy), C = fxC(y.sh);
+    return `${shHd(`${fxDN(y.dv)} · ${S.n}`, 'fixph')}
+      ${offBan27('연결이 없어 수리 상태가 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${fxWhere(y)} · ${dW28(y.day)}${y.way === 'shop' ? ` <span class="num">${y.t}</span>` : ''}</small><b>${({ q: '접수 보낼 예정', rsv: y.way === 'mail' ? '수거 기사가 들러요' : '방문 예약했어요', chk: '점검하고 있어요', quo: '추가 비용을 확인해 주세요', fixing: '수리하고 있어요', ready: y.way === 'mail' ? '돌려보내고 있어요' : '수리가 끝났어요', done: '수리 끝', back: '수리하지 않고 돌려받아요', cx: '접수를 취소했어요' })[y.st]}</b><span class="mut">${y.fee ? `수리비 ${wn10(y.fee)}` : `예상 ${wn10(y.est)}`}${y.loan ? ' · 임대폰' : ''}</span></div>
+      ${y.st === 'q' ? qb2t('연결되면 수리 접수를 보내요') : ''}
+      ${y.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>접수를 취소했어요</b><small>${y.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '예약한 시간이 풀렸어요'}</small></span></div>` : tl2t(['접수', '점검', '수리', '받기'], fxStep(y), /^(done|back)$/.test(y.st), '수리 단계')}
+      ${y.st === 'rsv' ? `<div class="vl-cert" role="group" aria-label="수리 예약"><small class="mut">${y.way === 'mail' ? '수거 예약 (예시)' : '방문 예약 (예시)'}</small><b>${dW28(y.day)}${y.way === 'shop' ? ` <span class="num">${y.t}</span>` : ''}</b><span>${y.way === 'mail' ? '집 앞에서 기사님께 기기만 건네주세요 · 충전기는 빼고' : `${esc(nm6t(C.n))} · ${C.d}`}</span></div>${y.bk ? '' : `<div class="ud-pay bad" role="status">${ic('warn', 18, 2.2)}<span><b>백업을 아직 안 했어요</b><small>맡기기 전에 사진·연락처를 백업해 두세요</small></span></div>`}` : ''}
+      ${y.st === 'quo' ? `<div class="ud-pay bad" role="alert">${ic('warn', 18, 2.2)}<span><b>점검해 보니 ${wn10(y.ex)} 더 들어요</b><small>${y.sy === 'wet' ? '안쪽 기판이 젖어 부품을 바꿔야 해요' : '렌즈 안쪽 부품까지 바꿔야 해요'} · 동의해야 수리를 시작해요</small></span></div>
+        <dl class="kv"><dt>처음 견적</dt><dd>${wn10(y.est)}</dd><dt>추가</dt><dd>${wn10(y.ex)}</dd><dt>합계</dt><dd><b>${wn10(y.est + y.ex)}</b></dd></dl>
+        <div class="cfb" style="margin-top:12px"><button class="btn" data-a="fxok" data-v="${y.id}">동의하고 수리</button><button class="btn y" data-a="fxno" data-v="${y.id}">수리하지 않기</button></div>` : ''}
+      ${y.st === 'ready' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>${y.way === 'mail' ? '오늘 도착해요' : '찾아가세요'}</b><small>${y.way === 'mail' ? '받은 뒤 잘 되는지 확인해 주세요' : `${esc(nm6t(C.n))} · ${y.loan ? '임대폰을 꼭 돌려주세요' : C.d}`}</small></span></div><button class="btn" data-a="fxget" data-v="${y.id}" style="margin-top:12px">받았어요 · ${wn10(y.fee || y.est)} 결제</button>` : ''}
+      ${y.st === 'done' ? `<div class="vl-cert" role="group" aria-label="수리 보증서"><small class="mut">수리 보증서 (예시)</small><b>${y.wr >= d22(0) ? `<span class="num">${ymd16(y.wr)}</span>까지 보증` : '보증 기간 끝'}</b><span>${fxDN(y.dv)} · ${S.n} · ${wn10(y.fee)} · ${fxWhere(y)}</span></div>` : ''}
+      ${y.st === 'back' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>수리하지 않고 돌려받아요</b><small>점검비 ${wn10(S.x === 'wet' ? S.p : 0)}만 내요 · 기기는 처음 상태 그대로예요</small></span></div>` : ''}
+      ${/^(q|rsv)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="fxcx" data-v="${y.id}">${y.st === 'q' ? '보내지 않기' : '접수 취소'}</button></div>` : ''}
+      ${/^(done|back|cx)$/.test(y.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="fxagain" data-v="${y.id}">같은 증상 다시 접수</button><button class="btn y" data-a="fxgo">휴대폰 수리</button></div>` : ''}`; },
+
+  /* 짐 보관 1: 맡긴 박스 · 한 달 요금 · 새로 맡기기(크기·이름·들어갈 것·수거 날·결제) · 찾은 박스 */
+  boxst: () => { const s = st.s19b, L = bxLive(), old = st.bx19t.l.filter(b => /^(home|cx)$/.test(b.st)), Z = bxZ(s.z);
+    return `${shHd('계절 짐 보관')}
+      <div class="bhero"><small class="mut">안 쓰는 계절 짐을 박스로 맡기고, 필요할 때 박스째 받아요 (예시)</small><b>${L.length ? `맡긴 짐 ${L.length}박스 · 한 달 ${wn10(bxMon())}` : '맡긴 짐이 없어요'}</b><span class="mut">${bxIn().length ? `보관 중 ${bxIn().length}박스 · 사진으로 확인해요` : '집 앞에서 무료로 수거해요'}</span></div>
+      ${offBan27('연결이 없어요', '맡기기는 보낼 예정에 담았다가 연결되면 보내요.')}
+      <div class="sub">맡긴 박스</div>${L.length ? L.map(bxRow).join('') : emptyBox('맡긴 박스가 없어요', '아래에서 박스를 골라 맡겨 보세요')}
+      <div class="sub" id="bxz-h">새로 맡기기 · 박스 크기</div><div role="radiogroup" aria-labelledby="bxz-h">${BX19Z.map(z => radioRow(s.z === z.x, 'bxsz', z.x, `<span>${z.n}<small class="mut">${z.d} · 한 달 ${wn10(z.p)}</small></span>`)).join('')}</div>
+      <div class="ud-f"><label for="bxnm">박스 이름</label><input id="bxnm" data-live="bxnm" maxlength="10" autocomplete="off" placeholder="예: 겨울옷" value="${esc(s.nm)}" ${bad19(s.err, /이름/, 'bx-err')}></div>
+      <div class="sub" id="bxi-h">들어갈 것</div><div class="secs wrap" role="group" aria-labelledby="bxi-h" ${bad19(s.err, /들어갈|음식/, 'bx-err')}>${BX19I.map(i => ch2t(s.it.includes(i), 'bxit', i, i)).join('')}</div>
+      <div class="sub" id="bxd-h">수거 날</div><div class="secs wrap" role="group" aria-labelledby="bxd-h">${BX19D.map(d => ch2t(s.pd === d[0], 'bxday', d[0], `${d[1]} <span class="num">${md22(d22(d[0]))}</span>`)).join('')}</div>
+      <div class="sub" id="bxp-h">결제수단 · 매달 자동 결제</div><div role="radiogroup" aria-labelledby="bxp-h">${PM.map(([id, n, d]) => radioRow(s.pm === id, 'bxpm', id, `<span>${n}<small class="mut">${d}</small></span>`)).join('')}</div>
+      <dl class="kv"><dt>한 달</dt><dd>${wn10(Z.p)}</dd><dt>수거</dt><dd>무료 · ${dW28(d22(s.pd))}</dd><dt>찾을 때</dt><dd>박스마다 ${wn10(BX19F)}</dd></dl>
+      ${err19('bx-err', s.err)}
+      <button class="btn" data-a="bxadd" style="margin-top:12px">맡기기 신청</button>
+      ${old.length ? `<div class="sub">찾은 박스</div>${old.slice(0, 3).map(bxRow).join('')}` : ''}
+      ${mrow('svc', 'waste', 'trash', '대형 폐기물', '다시 안 쓸 물건이면 · 버리기 신고')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 값은 예시예요 · 음식·액체는 맡길 수 없어요 · 한 번에 6박스까지</p>
+      ${aiCtx('aiask', '원룸이라 겨울옷 둘 데가 없어', '짐 보관 AI 요약')}`; },
+  /* 짐 보관 2: 보낼 예정 / 수거 예정(취소) / 보관 중(사진·찾기 배송) / 찾기 배송 중 / 찾음(다시 맡기기) / 취소 */
+  bxd: () => { const s = st.s19b, b = bxOf(s.id);
+    if (!b) return `${shHd('보관 박스', 'boxst')}${emptyArt('done', '고른 박스가 없어요', '맡긴 박스 목록에서 골라 주세요', 'bxgo', null, '계절 짐 보관으로')}`;
+    const Z = bxZ(b.z);
+    return `${shHd(esc(b.nm), 'boxst')}
+      ${offBan27('연결이 없어 박스 상태가 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${Z.n} · 한 달 ${wn10(Z.p)} · ${pmName(b.pm)}</small><b>${b.no ? `<span class="num">${b.no}</span> · ` : ''}${({ q: '맡기기 보낼 예정', pick: `${dW28(b.pd)} 수거`, in: '보관하고 있어요', out: `${dW28(b.od)} 도착`, home: '찾았어요', cx: '맡기기를 취소했어요' })[b.st]}</b><span class="mut">${b.it.join(' · ')}${b.st === 'in' ? ` · ${bxDays(b)}일째` : ''}</span></div>
+      ${b.st === 'q' ? qb2t('연결되면 맡기기 신청을 보내요') : ''}
+      ${b.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>맡기기를 취소했어요</b><small>${b.qx ? '보내기 전에 보낼 예정에서 뺐어요' : '결제되지 않아요'}</small></span></div>` : tl2t(['신청', '수거', '보관', '찾기'], bxStep(b), b.st === 'home', '짐 보관 단계')}
+      ${b.st === 'pick' ? `<div class="vl-cert" role="group" aria-label="수거 안내"><small class="mut">수거 안내 (예시)</small><b>${dW28(b.pd)} · 9시~18시</b><span>박스는 하루 전에 집 앞으로 가져다 드려요 · 담아서 문 앞에 두세요</span></div>` : ''}
+      ${/^(in|out)$/.test(b.st) ? `<div class="vl-cert" role="group" aria-label="보관 사진"><small class="mut">보관 사진 (예시) · ${md22(b.since)} 입고</small><b>${b.it.map(i => `${i} ✓`).join(' · ')}</b><span>온도·습도를 맞춘 창고에 보관해요 · 습도 45%</span></div>` : ''}
+      ${b.st === 'in' ? `<div class="sub" id="bxo-h">찾을 날</div><div class="secs wrap" role="group" aria-labelledby="bxo-h">${BX19D.map(d => ch2t(s.od === d[0], 'bxoday', d[0], `${d[1]} <span class="num">${md22(d22(d[0]))}</span>`)).join('')}</div>
+        <div class="cfb"><button class="btn" data-a="bxout" data-v="${b.id}">찾기 배송 · ${wn10(BX19F)}</button></div>` : ''}
+      ${b.st === 'out' ? `<div class="ud-pay" role="status">${ic('bx19', 18, 2.2)}<span><b>박스를 보내고 있어요</b><small>${dW28(b.od)} 도착 · 받으면 월 요금이 멈춰요</small></span></div>` : ''}
+      <dl class="kv"><dt>박스</dt><dd>${Z.n} · ${Z.d}</dd>${b.since && b.st !== 'cx' && b.st !== 'q' && b.st !== 'pick' ? `<dt>맡긴 날</dt><dd><span class="num">${ymd16(b.since)}</span></dd>` : ''}</dl>
+      ${/^(q|pick)$/.test(b.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="bxcx" data-v="${b.id}">${b.st === 'q' ? '보내지 않기' : '수거 취소'}</button></div>` : ''}
+      ${b.st === 'home' ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="bxre" data-v="${b.id}">다시 맡기기</button><button class="btn y" data-a="bxgo">계절 짐 보관</button></div>` : ''}
+      ${b.st === 'cx' ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="bxgo">계절 짐 보관</button></div>` : ''}`; },
+
+  /* 이사 1: 진행 중 이사 · 견적 요청(날·집 크기·방식·사다리차·새 주소) · 지난 이사 */
+  moveq: () => { const s = st.s19c, m = mqAct(), past = st.mq19t.l.filter(z => /^(done|cx)$/.test(z.st)), pv = { dd: s.dd || 14, z: s.z, h: s.h, lad: s.lad };
+    return `${shHd('이사 견적')}
+      <div class="bhero"><small class="mut">한 번 적으면 이사 업체 3곳이 견적을 보내요 · 비교하고 계약금만 내면 예약 끝 (예시)</small><b>${m ? `${dW28(m.day)} 이사 · ${mqStT(m)}` : s.dd ? `예상 ${wn10(mqBase(pv))} 안팎` : '언제 이사하세요?'}</b><span class="mut">${m ? `${mqZN(m.z)} · ${mqHN(m.h)} · ${esc(m.to)}` : s.dd && mqLucky(pv) ? '손 없는 날은 15% 비싸고 일찍 마감돼요' : '날·집 크기·방식을 고르면 대략 값을 알려 드려요'}</span></div>
+      ${offBan27('연결이 없어요', '견적 요청은 보낼 예정에 담았다가 연결되면 보내요.')}
+      ${m ? `<div class="sub">진행 중인 이사</div>${mqRow(m)}`
+      : `<div class="sub" id="mqd-h">이사 날</div><div class="secs wrap" role="group" aria-labelledby="mqd-h" ${bad19(s.err, /날을/, 'mq-err')}>${MQ19D.map(d => ch2t(s.dd === d[0], 'mqday', d[0], `${d[1]} <span class="num">${md22(d22(d[0]))}</span>${d[2] ? ' · 손 없는 날' : ''}`)).join('')}</div>
+      <div class="sub" id="mqz-h">지금 집 크기</div><div class="secs wrap" role="group" aria-labelledby="mqz-h">${MQ19Z.map(z => ch2t(s.z === z[0], 'mqsz', z[0], z[1])).join('')}</div>
+      <div class="sub" id="mqh-h">이사 방식</div><div role="radiogroup" aria-labelledby="mqh-h">${MQ19H.map(h => radioRow(s.h === h[0], 'mqhow', h[0], `<span>${h[1]}<small class="mut">${h[2]}</small></span>`)).join('')}</div>
+      ${ckBox(!!s.lad, 'mqlad', 1, `<span>새 집에 엘리베이터가 없어요<small class="mut">사다리차 ${wn10(150000)} 더해요</small></span>`, `aria-pressed="${!!s.lad}"`)}
+      <div class="ud-f"><label for="mqto">새 집 동네</label><input id="mqto" data-live="mqto" maxlength="20" autocomplete="off" placeholder="예: 성동구 행당동" value="${esc(s.to)}" ${bad19(s.err, /동네/, 'mq-err')}></div>
+      ${err19('mq-err', s.err)}
+      <button class="btn" data-a="mqreq" style="margin-top:12px">견적 받기 · 무료</button>`}
+      <div class="sub">지난 이사</div>${past.length ? past.slice(0, 3).map(mqRow).join('') : emptyBox('아직 이사 기록이 없어요', '이사가 끝나면 업체·값·파손 접수가 남아요')}
+      ${mrow('svc', 'addr', 'home', '주소 한 번에 바꾸기', '이사 뒤 전입 신고·주소 바꾸기')}
+      <p class="mut tr-note">${ic('clock', 14, 2)} 업체·값은 예시예요 · 계약금 10% · 이사 사흘 전까지 취소하면 계약금 전액 환불</p>
+      ${aiCtx('aiask', '이사 견적 어떻게 받아?', '이사 견적 AI 요약')}`; },
+  /* 이사 2: 보낼 예정 / 견적 받는 중 / 견적 비교 / 예약(할 일·취소) / 이사 중 / 잔금 / 끝(파손 접수) / 취소 */
+  mqd: () => { const s = st.s19c, m = mqOf(s.id) || mqAct();
+    if (!m) return `${shHd('내 이사', 'moveq')}${emptyArt('done', '고른 이사가 없어요', '이사 날과 집 크기를 적어 견적을 받아 보세요', 'mqgo', null, '견적 받으러')}`;
+    const C = m.pick ? mqCo(m.pick) : null, left = dL5t(m.day);
+    return `${shHd(`${md22(m.day)} 이사`, 'moveq')}
+      ${offBan27('연결이 없어 견적·진행이 멈췄어요', '연결되면 다시 보여 드려요.')}
+      <div class="bhero"><small class="mut">${mqZN(m.z)} · ${mqHN(m.h)}${m.lad ? ' · 사다리차' : ''} · ${esc(m.to)}</small><b>${({ q: '견적 요청 보낼 예정', ask: '업체 3곳에 보냈어요', quo: '견적이 도착했어요', rsv: `${C ? esc(nm6t(C.n)) : ''} 예약 · D-${Math.max(0, left)}`, go: `이사 중 · ${MQ19G[m.gs || 0]}`, end: '짐을 다 옮겼어요', done: '이사 끝', cx: '이사를 취소했어요' })[m.st]}</b><span class="mut">${m.amt ? `${wn10(m.amt)} · 계약금 ${wn10(m.dep)}${m.st === 'done' ? ' · 잔금 냄' : ''}` : dW28(m.day)}</span></div>
+      ${m.st === 'q' ? qb2t('연결되면 견적 요청을 보내요') : ''}
+      ${m.st === 'cx' ? `<div class="ud-pay" role="status">${ic('check', 18, 2.2)}<span><b>이사를 취소했어요</b><small>${m.qx ? '보내기 전에 보낼 예정에서 뺐어요' : m.refund ? `계약금 ${wn10(m.dep)}${__jo(won(m.dep), '을(를)')} 돌려드려요` : m.dep ? '사흘 안에 취소해 계약금은 돌려받지 못해요' : '견적 요청을 거뒀어요'}</small></span></div>` : tl2t(['요청', '견적', '예약', '이사'], mqStep(m), m.st === 'done', '이사 단계')}
+      ${m.st === 'ask' ? `<div class="ud-pay" role="status">${ic('clock', 18, 2.2)}<span><b>견적을 기다리고 있어요</b><small>보통 몇 분 안에 와요 · 오면 알려 드려요</small></span></div>` : ''}
+      ${m.st === 'quo' ? `<div class="sub" id="mqc-h">업체 견적 비교</div><div role="radiogroup" aria-labelledby="mqc-h" ${bad19(s.err, /업체|마감/, 'mq-err')}>${MQ19C.map(c => radioRow(s.pk === c.x, 'mqpick', c.x, `<span>${esc(nm6t(c.n))} · ${mqNa(m, c) ? '그날은 마감' : wn10(mqQ(m, c))}<small class="mut">별점 <span class="num">${c.r}</span> · ${c.ins}</small></span>`)).join('')}</div>
+        ${s.pk && !mqNa(m, mqCo(s.pk)) ? `<dl class="kv"><dt>이사 비용</dt><dd>${wn10(mqQ(m, mqCo(s.pk)))}</dd><dt>지금 계약금 10%</dt><dd>${wn10(Math.round(mqQ(m, mqCo(s.pk)) / 10 / 1000) * 1000)}</dd><dt>잔금</dt><dd>이사 끝나고</dd></dl>` : ''}
+        ${err19('mq-err', s.err)}
+        <button class="btn" data-a="mqbook" data-v="${m.id}" style="margin-top:12px">계약금 내고 예약</button>` : ''}
+      ${m.st === 'rsv' ? `<div class="vl-cert" role="group" aria-label="이사 예약"><small class="mut">이사 예약 (예시)</small><b>${dW28(m.day)} · 오전 8시</b><span>${esc(nm6t(C.n))} · ${C.ins} · 전날 팀장님이 전화해요</span></div>
+        <div class="sub" id="mqk-h">이사 전 할 일 <span class="num">${m.ck.length}</span>/<span class="num">${MQ19K.length}</span></div><div role="group" aria-labelledby="mqk-h">${MQ19K.map((k, i) => ckBox(m.ck.includes(i), 'mqck', i, `<span>${k}</span>`, `aria-pressed="${m.ck.includes(i)}"`)).join('')}</div>
+        ${mrow('svc', 'addr', 'home', '주소 한 번에 바꾸기', '이사 날 맞춰 전입 신고·주소 바꾸기')}` : ''}
+      ${m.st === 'go' ? `<div class="ud-pay" role="status">${ic('mq19', 18, 2.2)}<span><b>${MQ19G[m.gs || 0]}</b><small>${['짐을 싸서 차에 싣고 있어요', '새 집으로 가고 있어요', '새 집에 짐을 내려 놓고 있어요'][m.gs || 0]}</small></span></div>` : ''}
+      ${m.st === 'end' ? `<dl class="kv"><dt>이사 비용</dt><dd>${wn10(m.amt)}</dd><dt>낸 계약금</dt><dd>${wn10(m.dep)}</dd><dt>남은 잔금</dt><dd><b>${wn10(m.amt - m.dep)}</b></dd></dl><button class="btn" data-a="mqpay" data-v="${m.id}" style="margin-top:12px">잔금 결제</button>` : ''}
+      ${/^(end|done)$/.test(m.st) ? (m.dmg ? `<div class="ud-pay${m.dmg.st === 'ok' ? '' : ' bad'}" role="status">${ic(m.dmg.st === 'ok' ? 'check' : 'warn', 18, 2.2)}<span><b>파손 접수 · ${(MQ19M.find(x => x[0] === m.dmg.it) || MQ19M[3])[1]}</b><small>${m.dmg.st === 'ok' ? `보상 ${wn10(m.dmg.amt)} 확정 · ${C ? C.ins : ''}` : `${esc(m.dmg.t)} · 업체가 확인하고 있어요`}</small></span></div>`
+        : `<div class="sub" id="mqm-h">깨지거나 긁힌 물건이 있나요?</div><div class="secs wrap" role="group" aria-labelledby="mqm-h" ${bad19(s.derr, /물건/, 'mq-derr')}>${MQ19M.map(x => ch2t(s.dm === x[0], 'mqdm', x[0], x[1])).join('')}</div>
+        <div class="ud-f"><label for="mqdt">어떻게 됐나요?</label><input id="mqdt" data-live="mqdt" maxlength="40" autocomplete="off" placeholder="예: 식탁 다리가 긁혔어요" value="${esc(s.dt)}" ${bad19(s.derr, /어떻게/, 'mq-derr')}></div>
+        ${err19('mq-derr', s.derr)}<div class="cfb"><button class="btn y" data-a="mqdmg" data-v="${m.id}">파손 접수</button></div>`) : ''}
+      ${/^(q|ask|quo|rsv)$/.test(m.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="mqcx" data-v="${m.id}">${m.st === 'q' ? '보내지 않기' : m.st === 'rsv' ? '예약 취소' : '견적 요청 거두기'}</button></div>` : ''}
+      ${/^(done|cx)$/.test(m.st) ? `<div class="cfb" style="margin-top:12px"><button class="btn y" data-a="mqgo">이사 견적</button></div>` : ''}`; }
+});
+Object.assign(WFN, { fxw: fxWCard, bxw: bxWCard, mqw: mqWCard });
+// 10종19차: 입력 칸 (다시 그리지 않고 값·오류만 바꿈 — 입력 중 포커스 유지)
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.live; if (!k || !/^(bxnm|mqto|mqdt)$/.test(k)) return; const v = e.target.value;
+  const clr = id => { const m = $('#' + id); if (m) m.remove(); document.querySelectorAll(`[aria-describedby="${id}"]`).forEach(el => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }); };
+  if (k === 'bxnm') { st.s19b.nm = v.slice(0, 10); if (st.s19b.err && /이름/.test(st.s19b.err)) { st.s19b.err = ''; clr('bx-err'); } }
+  else if (k === 'mqto') { st.s19c.to = v.slice(0, 20); if (st.s19c.err && /동네/.test(st.s19c.err)) { st.s19c.err = ''; clr('mq-err'); } }
+  else { st.s19c.dt = v.slice(0, 40); if (st.s19c.derr && /어떻게/.test(st.s19c.derr)) { st.s19c.derr = ''; clr('mq-derr'); } } });
+
+/* ---------- 10종19차: 동작 ---------- */
+Object.assign(ACT, {
+  fxgo: v => { v = v == null ? '' : String(v);
+    if (fxOf(v)) return openSh('fxd', () => { st.s19a.id = v; });
+    if (v === 'd' && fxAct()) return openSh('fxd', () => { st.s19a.id = fxAct().id; });
+    openSh('fixph', () => { st.s19a.err = ''; }); },
+  fxdev: v => { if (!FX19D.some(d => d[0] === v)) return; const s = st.s19a; s.dv = v; if (s.sy && !fxS(s.sy).dv.includes(v)) s.sy = null; if (v === 'ear') s.loan = 0; s.err = ''; },
+  fxsym: v => { const S = FX19S.find(z => z.x === v); if (!S) return; const s = st.s19a; s.sy = v; s.err = s.sh && !fxCan(fxC(s.sh), v, s.dv) ? '고른 수리점에 지금 부품이 없어요. 다른 수리점을 골라 주세요.' : ''; if (s.err) say(s.err); },
+  fxway: v => { if (!/^(shop|mail)$/.test(v)) return; st.s19a.way = v; st.s19a.err = ''; },
+  fxshop: v => { const c = FX19C.find(z => z.x === v); if (!c) return; const s = st.s19a; s.sh = v;
+    s.err = c.nd.includes(s.dv) ? `이 수리점은 ${fxDN(s.dv)} 수리를 하지 않아요. 다른 수리점을 골라 주세요.` : s.sy && c.no.includes(s.sy) ? '이 수리점에 지금 부품이 없어요. 다른 수리점을 골라 주세요.' : ''; if (s.err) say(s.err); },
+  fxday: v => { const d = +v; if (FX19DY.some(x => x[0] === d)) st.s19a.day = d; },
+  fxt: v => { if (FX19T.includes(v)) { st.s19a.t = v; if (/시간/.test(st.s19a.err)) st.s19a.err = ''; } },
+  fxloan: () => { const s = st.s19a; if (s.dv === 'ear') { toast('이어폰은 임대 기기가 없어요'); return; } s.loan = s.loan ? 0 : 1; },
+  fxbk: () => { st.s19a.bk = st.s19a.bk ? 0 : 1; },
+  fxreq: () => { const s = st.s19a, S = s.sy ? fxS(s.sy) : null, C = s.sh ? fxC(s.sh) : null; let er = '';
+    if (fxAct()) er = '이미 맡긴 수리가 있어요. 끝나거나 취소한 뒤 다시 접수해 주세요.';
+    else if (!S) er = '증상을 골라 주세요.';
+    else if (s.way === 'shop' && !C) er = '수리점을 골라 주세요.';
+    else if (s.way === 'shop' && C.nd.includes(s.dv)) er = `이 수리점은 ${fxDN(s.dv)} 수리를 하지 않아요. 다른 수리점을 골라 주세요.`;
+    else if (s.way === 'shop' && C.no.includes(S.x)) er = '이 수리점에 지금 부품이 없어요. 다른 수리점을 골라 주세요.';
+    else if (s.way === 'shop' && !s.t) er = '방문 시간을 골라 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const day = s.way === 'mail' ? d22(1) : d22(s.day);
+    ask('수리를 접수할까요?', `${fxDN(s.dv)} · ${S.n}<br>${s.way === 'mail' ? '택배 수리 · 내일 집 앞 수거' : `${esc(nm6t(C.n))} · ${dW28(day)} ${s.t}`}<br>예상 ${won(S.p)} · 수리 뒤 결제${s.bk ? '' : '<br>백업을 아직 안 했어요'}`, '접수하기', () => {
+      const y = { id: id5t('F'), dv: s.dv, sy: S.x, way: s.way, sh: s.way === 'shop' ? C.x : '', day, t: s.way === 'shop' ? s.t : '', loan: s.way === 'shop' && s.loan ? 1 : 0, bk: s.bk, st: 'rsv', est: S.p, ex: 0, fee: 0, ts: Date.now(), wr: 0 };
+      st.fx19t.l.unshift(y); st.fx19t.l = st.fx19t.l.slice(0, 20); s.id = y.id; s.sy = null; s.t = null; st.sheet = 'fxd';
+      if (off27()) { y.st = 'q'; q27('fxreq19t', { id: y.id }, `수리 접수 · ${fxDN(y.dv)}`); return; }
+      toast('수리를 접수했어요'); rtNoti('휴대폰 수리', `${fxDN(y.dv)} ${S.n} · ${y.way === 'mail' ? '내일 수거 기사가 들러요' : `${md22(day)} ${y.t} 방문 예약`}`, `do:fxgo:${y.id}`); }, 'fixph'); },
+  fxok: v => { const y = fxOf(v); if (!y || y.st !== 'quo') return;
+    ask('추가 비용에 동의할까요?', `처음 견적 ${won(y.est)} + 추가 ${won(y.ex)}<br>합계 ${won(y.est + y.ex)} · 수리 뒤 결제`, '동의하고 수리', () => { y.fee = y.est + y.ex; y.st = 'fixing'; y.ts = Date.now(); st.s19a.id = y.id; st.sheet = 'fxd'; toast('수리를 시작해요'); }, 'fxd'); },
+  fxno: v => { const y = fxOf(v); if (!y || y.st !== 'quo') return;
+    ask('수리하지 않을까요?', `기기를 처음 상태 그대로 돌려받아요<br>${y.sy === 'wet' ? `점검비 ${won(fxS(y.sy).p)}만 내요` : '점검비는 받지 않아요'}`, '수리하지 않기', () => { y.st = 'back'; y.fee = y.sy === 'wet' ? fxS(y.sy).p : 0; y.ts = Date.now(); st.s19a.id = y.id; st.sheet = 'fxd'; toast('수리하지 않고 돌려받아요'); }, 'fxd'); },
+  fxget: v => { const y = fxOf(v); if (!y || y.st !== 'ready') return; if (!y.fee) y.fee = y.est;
+    ask('수리비를 결제할까요?', `${fxDN(y.dv)} · ${fxS(y.sy).n}<br>${won(y.fee)}${y.loan ? '<br>임대폰도 돌려주세요' : ''}`, '결제하고 받기', () => { y.st = 'done'; y.wr = d22(90); y.ts = Date.now(); st.s19a.id = y.id; st.sheet = 'fxd'; toast(`수리 끝 · ${md22(y.wr)}까지 보증`); }, 'fxd'); },
+  fxcx: v => { const y = fxOf(v); if (!y || !/^(q|rsv)$/.test(y.st)) return; const s0 = y.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '접수를 취소할까요?', `${fxDN(y.dv)} · ${fxS(y.sy).n}<br>${s0 === 'q' ? '아직 보내지 않은 접수예요.' : '예약한 시간이 풀려요.'}`, s0 === 'q' ? '보내지 않기' : '접수 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'fxreq19t' && q.v.id === y.id)); y.qx = true; }
+      y.st = 'cx'; st.s19a.id = y.id; st.sheet = 'fxd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('수리 접수를 취소했어요', () => { if (y.st === 'cx' && !fxAct()) { y.st = s0; y.ts = Date.now(); toast('접수를 되돌렸어요'); } }); }, 'fxd'); },
+  fxagain: v => { const y = fxOf(v); if (!y) return; if (fxAct()) { toast('이미 맡긴 수리가 있어요'); return; } Object.assign(st.s19a, { dv: y.dv, sy: y.sy, way: y.way, sh: y.sh || null, t: null, err: '' }); openSh('fixph'); },
+
+  bxgo: v => { v = v == null ? '' : String(v);
+    if (bxOf(v)) return openSh('bxd', () => { st.s19b.id = v; });
+    openSh('boxst', () => { st.s19b.err = ''; }); },
+  bxsz: v => { if (BX19Z.some(z => z.x === v)) st.s19b.z = v; },
+  bxit: v => { if (!BX19I.includes(v)) return; const s = st.s19b; s.it = s.it.includes(v) ? s.it.filter(x => x !== v) : [...s.it, v];
+    s.err = s.it.includes('음식·액체') ? '음식·액체는 맡길 수 없어요. 빼고 골라 주세요.' : /들어갈|음식/.test(s.err) ? '' : s.err; if (s.err && /음식/.test(s.err)) say(s.err); },
+  bxday: v => { const d = +v; if (BX19D.some(x => x[0] === d)) st.s19b.pd = d; },
+  bxpm: v => { if (PM.some(p => p[0] === v)) st.s19b.pm = v; },
+  bxadd: () => { const s = st.s19b, Z = bxZ(s.z), nm = s.nm.trim(); let er = '';
+    if (!nm) er = '박스 이름을 적어 주세요.';
+    else if (!s.it.length) er = '들어갈 것을 하나 이상 골라 주세요.';
+    else if (s.it.includes('음식·액체')) er = '음식·액체는 맡길 수 없어요. 빼고 골라 주세요.';
+    else if (bxLive().length >= 6) er = '한 번에 6박스까지 맡길 수 있어요. 찾은 뒤 다시 맡겨 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    ask('짐을 맡길까요?', `${esc(nm)} · ${Z.n}<br>${s.it.join(' · ')}<br>${dW28(d22(s.pd))} 수거 · 한 달 ${won(Z.p)}`, '맡기기', () => {
+      const b = { id: id5t('B'), no: '', z: Z.x, nm, it: s.it.slice(), st: 'pick', pd: d22(s.pd), since: 0, od: 0, pm: s.pm, ts: Date.now() };
+      st.bx19t.l.unshift(b); st.bx19t.l = st.bx19t.l.slice(0, 20); s.id = b.id; s.nm = ''; s.it = []; st.sheet = 'bxd';
+      if (off27()) { b.st = 'q'; q27('bxadd19t', { id: b.id }, `짐 보관 · ${nm}`); return; }
+      b.no = bxNo(); toast(`${md22(b.pd)} 수거 예약했어요`); rtNoti('짐 보관', `${nm} 박스 · ${md22(b.pd)} 수거 · 빈 박스는 하루 전에 가져다 드려요`, `do:bxgo:${b.id}`); }, 'boxst'); },
+  bxoday: v => { const d = +v; if (BX19D.some(x => x[0] === d)) st.s19b.od = d; },
+  bxout: v => { const b = bxOf(v); if (!b || b.st !== 'in') return; const od = d22(st.s19b.od);
+    ask('박스를 찾을까요?', `${esc(b.nm)} · ${b.no}<br>${dW28(od)} 도착 · 배송비 ${won(BX19F)}<br>받으면 월 요금이 멈춰요`, '찾기 배송', () => { b.st = 'out'; b.od = od; b.ts = Date.now(); st.s19b.id = b.id; st.sheet = 'bxd';
+      if (off27()) q27('bxout19t', { id: b.id }, `짐 찾기 · ${b.nm}`); else rtNoti('짐 보관', `${b.nm} 박스 찾기 배송 · ${md22(od)} 도착`, `do:bxgo:${b.id}`);
+      undoToast('찾기 배송을 신청했어요', () => { if (b.st === 'out') { b.st = 'in'; b.od = 0; st.rt.q = st.rt.q.filter(q => !(q.a === 'bxout19t' && q.v.id === b.id)); toast('찾기 배송을 되돌렸어요'); } }); }, 'bxd'); },
+  bxcx: v => { const b = bxOf(v); if (!b || !/^(q|pick)$/.test(b.st)) return; const s0 = b.st;
+    ask(s0 === 'q' ? '보내지 않을까요?' : '수거를 취소할까요?', `${esc(b.nm)} · ${bxZ(b.z).n}<br>${s0 === 'q' ? '아직 보내지 않은 신청이에요.' : '결제되지 않아요.'}`, s0 === 'q' ? '보내지 않기' : '수거 취소', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'bxadd19t' && q.v.id === b.id)); b.qx = true; }
+      b.st = 'cx'; st.s19b.id = b.id; st.sheet = 'bxd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast('수거를 취소했어요', () => { if (b.st === 'cx') { b.st = s0; toast('수거를 되돌렸어요'); } }); }, 'bxd'); },
+  bxre: v => { const b = bxOf(v); if (!b || b.st !== 'home') return; if (bxLive().length >= 6) { toast('한 번에 6박스까지 맡길 수 있어요'); return; } Object.assign(st.s19b, { z: b.z, nm: b.nm, it: b.it.slice(), err: '' }); openSh('boxst'); say(`${b.nm} 박스를 다시 채웠어요 · 수거 날을 골라 주세요`); },
+
+  mqgo: v => { v = v == null ? '' : String(v);
+    if (mqOf(v)) return openSh('mqd', () => { st.s19c.id = v; });
+    if (v === 'd' && mqAct()) return openSh('mqd', () => { st.s19c.id = mqAct().id; });
+    openSh('moveq', () => { st.s19c.err = ''; }); },
+  mqday: v => { const d = +v; if (!MQ19D.some(x => x[0] === d)) return; st.s19c.dd = d; if (/날을/.test(st.s19c.err)) st.s19c.err = ''; },
+  mqsz: v => { if (MQ19Z.some(z => z[0] === v)) st.s19c.z = v; },
+  mqhow: v => { if (MQ19H.some(h => h[0] === v)) st.s19c.h = v; },
+  mqlad: () => { st.s19c.lad = st.s19c.lad ? 0 : 1; },
+  mqreq: () => { const s = st.s19c, to = s.to.trim(); let er = '';
+    if (mqAct()) er = '진행 중인 이사가 있어요. 끝나거나 취소한 뒤 다시 받아 주세요.';
+    else if (!s.dd) er = '이사 날을 골라 주세요.';
+    else if (to.length < 2) er = '새 집 동네를 두 글자 이상 적어 주세요.';
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    ask('견적을 받을까요?', `${dW28(d22(s.dd))} · ${mqZN(s.z)} · ${mqHN(s.h)}${s.lad ? ' · 사다리차' : ''}<br>새 집: ${esc(to)}<br>업체 3곳에 보내요 · 전화번호는 가려서 보내요`, '견적 받기', () => {
+      const m = { id: id5t('M'), dd: s.dd, day: d22(s.dd), z: s.z, h: s.h, lad: s.lad, to, st: 'ask', pick: '', amt: 0, dep: 0, ck: [], dmg: null, gs: 0, ts: Date.now() };
+      st.mq19t.l.unshift(m); st.mq19t.l = st.mq19t.l.slice(0, 10); s.id = m.id; s.pk = null; s.to = ''; st.sheet = 'mqd';
+      if (off27()) { m.st = 'q'; q27('mqreq19t', { id: m.id }, `이사 견적 · ${to}`); return; }
+      toast('업체 3곳에 견적을 요청했어요'); rtNoti('이사 견적', `${md22(m.day)} 이사 견적 요청 · 업체 3곳에 보냈어요`, `do:mqgo:${m.id}`); }, 'moveq'); },
+  mqpick: v => { const m = mqOf(st.s19c.id) || mqAct(), c = MQ19C.find(z => z.x === v); if (!m || !c) return; st.s19c.pk = v; st.s19c.err = mqNa(m, c) ? `${nm6t(c.n)}${__jo(nm6t(c.n), '은(는)')} 그날 예약이 다 찼어요. 다른 업체를 골라 주세요.` : ''; if (st.s19c.err) say(st.s19c.err); },
+  mqbook: v => { const m = mqOf(v), s = st.s19c; if (!m || m.st !== 'quo') return; const c = s.pk ? mqCo(s.pk) : null; let er = '';
+    if (!c) er = '업체를 골라 주세요.'; else if (mqNa(m, c)) er = `${nm6t(c.n)}${__jo(nm6t(c.n), '은(는)')} 그날 예약이 다 찼어요. 다른 업체를 골라 주세요.`;
+    if (er) { s.err = er; say(er); return; } s.err = '';
+    const amt = mqQ(m, c), dep = Math.round(amt / 10 / 1000) * 1000;
+    ask('계약금을 내고 예약할까요?', `${esc(nm6t(c.n))} · ${dW28(m.day)}<br>이사 비용 ${won(amt)} · 지금 계약금 ${won(dep)}<br>사흘 전까지 취소하면 전액 환불`, '계약금 결제', () => {
+      m.pick = c.x; m.amt = amt; m.dep = dep; m.st = 'rsv'; m.ts = Date.now(); st.sheet = 'mqd'; toast('이사 예약을 마쳤어요'); rtNoti('이사 견적', `${nm6t(c.n)} ${md22(m.day)} 이사 예약 · 계약금 ${won(dep)}`, `do:mqgo:${m.id}`); }, 'mqd'); },
+  mqck: v => { const m = mqOf(st.s19c.id) || mqAct(), i = +v; if (!m || m.st !== 'rsv' || !(i >= 0)) return; m.ck = m.ck.includes(i) ? m.ck.filter(x => x !== i) : [...m.ck, i]; },
+  mqpay: v => { const m = mqOf(v); if (!m || m.st !== 'end') return;
+    ask('잔금을 결제할까요?', `${esc(nm6t(mqCo(m.pick).n))}<br>잔금 ${won(m.amt - m.dep)}`, '잔금 결제', () => { m.st = 'done'; m.ts = Date.now(); st.sheet = 'mqd'; toast('이사가 끝났어요 · 새 집에서 잘 지내세요'); }, 'mqd'); },
+  mqdm: v => { if (!MQ19M.some(x => x[0] === v)) return; st.s19c.dm = v; if (/물건/.test(st.s19c.derr)) st.s19c.derr = ''; },
+  mqdmg: v => { const m = mqOf(v), s = st.s19c; if (!m || !/^(end|done)$/.test(m.st) || m.dmg) return; const t = s.dt.trim(); let er = '';
+    if (!s.dm) er = '어떤 물건인지 골라 주세요.'; else if (t.length < 4) er = '어떻게 됐는지 네 글자 이상 적어 주세요.';
+    if (er) { s.derr = er; say(er); return; } s.derr = '';
+    m.dmg = { it: s.dm, t, st: 'rcv', amt: 0 }; s.dm = null; s.dt = '';
+    if (off27()) q27('mqdmg19t', { id: m.id }, '이사 파손 접수'); else rtNoti('이사 견적', `파손 접수를 보냈어요 · ${nm6t(mqCo(m.pick).n)}에서 확인해요`, `do:mqgo:${m.id}`);
+    undoToast('파손 접수를 보냈어요', () => { if (m.dmg && m.dmg.st === 'rcv') { m.dmg = null; st.rt.q = st.rt.q.filter(q => !(q.a === 'mqdmg19t' && q.v.id === m.id)); toast('파손 접수를 거뒀어요'); } }); },
+  mqcx: v => { const m = mqOf(v); if (!m || !/^(q|ask|quo|rsv)$/.test(m.st)) return; const s0 = m.st, ok = s0 !== 'rsv' || dL5t(m.day) >= 3;
+    ask(s0 === 'q' ? '보내지 않을까요?' : s0 === 'rsv' ? '이사 예약을 취소할까요?' : '견적 요청을 거둘까요?', `${dW28(m.day)} 이사<br>${s0 === 'rsv' ? (ok ? `계약금 ${won(m.dep)}${__jo(won(m.dep), '을(를)')} 돌려드려요` : '이사 사흘 전이 지나 계약금은 돌려받지 못해요') : '업체에 보낸 요청을 거둬요'}`, s0 === 'q' ? '보내지 않기' : s0 === 'rsv' ? '예약 취소' : '거두기', () => {
+      if (s0 === 'q') { st.rt.q = st.rt.q.filter(q => !(q.a === 'mqreq19t' && q.v.id === m.id)); m.qx = true; }
+      m.st = 'cx'; m.refund = s0 === 'rsv' && ok ? 1 : 0; st.s19c.id = m.id; st.sheet = 'mqd';
+      if (s0 === 'q') { toast('보내지 않았어요'); return; }
+      undoToast(s0 === 'rsv' ? '이사 예약을 취소했어요' : '견적 요청을 거뒀어요', () => { if (m.st === 'cx' && !mqAct()) { m.st = s0; m.refund = 0; toast('되돌렸어요'); } }); }, 'mqd'); }
+});
+// 10종19차: 수리 — 접수 → 점검 → (추가 비용 확인) → 수리 → 찾기 (데모 이벤트와 시간 흐름이 함께 씀)
+function fxNext(y) { const S = fxS(y.sy), n = `${fxDN(y.dv)} ${S.n}`, now = Date.now();
+  if (y.st === 'rsv') { y.st = 'chk'; y.ts = now; rtNoti('휴대폰 수리', `${fxDN(y.dv)}${__jo(fxDN(y.dv), '을(를)')} 받았어요 · 점검을 시작해요`, `do:fxgo:${y.id}`); return true; }
+  if (y.st === 'chk') { y.ts = now; if (S.ex) { y.st = 'quo'; y.ex = S.ex; rtNoti('휴대폰 수리', `점검해 보니 ${won(S.ex)} 더 들어요 · 동의해야 수리를 시작해요`, `do:fxgo:${y.id}`); } else { y.st = 'fixing'; y.fee = y.est; rtNoti('휴대폰 수리', `${n} · 견적대로 수리를 시작해요`, `do:fxgo:${y.id}`); } return true; }
+  if (y.st === 'fixing') { y.st = 'ready'; y.ts = now; rtNoti('휴대폰 수리', y.way === 'mail' ? `${n} 수리 끝 · 오늘 도착해요` : `${n} 수리 끝 · ${nm6t(fxC(y.sh).n)}에서 찾아가세요`, `do:fxgo:${y.id}`); return true; }
+  return false; }
+// 10종19차: 짐 보관 — 수거 → 입고(사진) / 찾기 배송 → 도착
+function bxNext(b) { const now = Date.now();
+  if (b.st === 'pick') { b.st = 'in'; b.since = d22(0); b.ts = now; rtNoti('짐 보관', `${b.nm} 박스 입고 · 보관 사진이 올라왔어요`, `do:bxgo:${b.id}`); return true; }
+  if (b.st === 'out') { b.st = 'home'; b.ts = now; rtNoti('짐 보관', `${b.nm} 박스가 도착했어요 · 월 요금이 멈췄어요`, `do:bxgo:${b.id}`); return true; }
+  return false; }
+// 10종19차: 이사 — 견적 도착 → (예약 뒤) 이사 날 진행 3단계 → 잔금 / 파손 접수 → 보상 확정
+function mqNext(m) { const now = Date.now();
+  if (m.st === 'ask') { m.st = 'quo'; m.ts = now; const lo = MQ19C.filter(c => !mqNa(m, c)).map(c => mqQ(m, c)); rtNoti('이사 견적', `견적 3곳 도착 · 가장 싼 곳 ${won(Math.min(...lo))}`, `do:mqgo:${m.id}`); return true; }
+  if (m.st === 'rsv') { m.st = 'go'; m.gs = 0; m.ts = now; rtNoti('이사 견적', `이사 시작 · ${nm6t(mqCo(m.pick).n)} 팀이 짐을 싣고 있어요`, `do:mqgo:${m.id}`); return true; }
+  if (m.st === 'go') { m.ts = now; if (m.gs < 2) { m.gs += 1; if (m.gs === 2) rtNoti('이사 견적', '새 집에 도착 · 짐을 내리고 있어요', `do:mqgo:${m.id}`); return true; } m.st = 'end'; rtNoti('이사 견적', `짐을 다 옮겼어요 · 잔금 ${won(m.amt - m.dep)}${__jo(won(m.amt - m.dep), '을(를)')} 결제해 주세요`, `do:mqgo:${m.id}`); return true; }
+  if (m.dmg && m.dmg.st === 'rcv') { m.dmg.st = 'ok'; m.dmg.amt = m.dmg.it === 'app' ? 150000 : m.dmg.it === 'fur' ? 80000 : 30000; m.ts = now; rtNoti('이사 견적', `파손 보상 ${won(m.dmg.amt)} 확정 · 사흘 안에 들어와요`, `do:mqgo:${m.id}`); return true; }
+  return false; }
+Object.entries({ fxgo: 'fixph', bxgo: 'boxst', mqgo: 'moveq' }).forEach(([a, id]) => { const f = ACT[a]; ACT[a] = (...x) => { useSv(id); return f(...x); }; });
+// 10종19차: 오프라인 대기열 — 연결되면 보냄 (21차 rtFlush 가 RTQ0[a](v) 로 부름)
+RTQ0.fxreq19t = v => { const y = fxOf(v.id); if (!y || y.st !== 'q') return; y.st = 'rsv'; y.ts = Date.now(); rtNoti('휴대폰 수리', `수리 접수를 보냈어요 · ${fxDN(y.dv)} ${fxS(y.sy).n}`, `do:fxgo:${y.id}`); };
+RTQ0.bxadd19t = v => { const b = bxOf(v.id); if (!b || b.st !== 'q') return; b.st = 'pick'; b.no = bxNo(); b.ts = Date.now(); rtNoti('짐 보관', `맡기기 신청을 보냈어요 · ${b.nm} · ${md22(b.pd)} 수거`, `do:bxgo:${b.id}`); };
+RTQ0.bxout19t = v => { const b = bxOf(v.id); if (!b || b.st !== 'out') return; rtNoti('짐 보관', `${b.nm} 박스 찾기 배송을 보냈어요 · ${md22(b.od)} 도착`, `do:bxgo:${b.id}`); };
+RTQ0.mqreq19t = v => { const m = mqOf(v.id); if (!m || m.st !== 'q') return; m.st = 'ask'; m.ts = Date.now(); rtNoti('이사 견적', `견적 요청을 보냈어요 · ${md22(m.day)} 이사`, `do:mqgo:${m.id}`); };
+RTQ0.mqdmg19t = v => { const m = mqOf(v.id); if (!m || !m.dmg) return; rtNoti('이사 견적', '파손 접수를 보냈어요 · 업체에서 확인해요', `do:mqgo:${m.id}`); };
+// 10종19차: 대기열에서 '취소'한 항목은 보낼 예정 표시도 치움
+rtEvery(() => { const q = st.rt.q, inq = (a, id) => q.some(y => y.a === a && y.v.id === id); let ch = false;
+  st.fx19t.l.forEach(y => { if (y.st === 'q' && !inq('fxreq19t', y.id)) { y.st = 'cx'; y.qx = true; ch = true; } });
+  st.bx19t.l.forEach(b => { if (b.st === 'q' && !inq('bxadd19t', b.id)) { b.st = 'cx'; b.qx = true; ch = true; } });
+  st.mq19t.l.forEach(m => { if (m.st === 'q' && !inq('mqreq19t', m.id)) { m.st = 'cx'; m.qx = true; ch = true; } });
+  if (ch) { sv19t(); rtSoft(); } }, 1000);
+// 10종19차: 실시간 — 수리: 점검·수리 90초마다 다음 단계 / 짐 보관: 수거 날 지나면 입고 · 도착 날 지나면 찾음 / 이사: 견적 20초 뒤 도착 · 파손 보상 확정
+rtEvery(() => { let ch = false; const now = Date.now();
+  const y = fxAct(); if (y && /^(chk|fixing)$/.test(y.st) && now - (y.ts || 0) > 90000) ch = fxNext(y) || ch;
+  st.bx19t.l.forEach(b => { if ((b.st === 'pick' && b.pd < d22(0)) || (b.st === 'out' && b.od < d22(0))) ch = bxNext(b) || ch; });
+  const m = mqAct(); if (m && m.st === 'ask' && now - (m.ts || 0) > 20000) ch = mqNext(m) || ch;
+  st.mq19t.l.forEach(x => { if (x.dmg && x.dmg.st === 'rcv' && now - (x.ts || 0) > 120000) ch = mqNext(x) || ch; });
+  if (ch) { sv19t(); if (/^(fixph|fxd|boxst|bxd|moveq|mqd)$/.test(st.sheet)) rtSoft(); } }, 5000);
+// 10종19차: 실시간 데모 이벤트 3개 (수리 다음 단계 · 짐 수거/도착 · 이사 견적/진행/보상)
+Object.assign(RTEV, { fx19t: ['휴대폰 수리 진행', 'fx19'], bx19t: ['짐 보관 수거·도착', 'bx19'], mq19t: ['이사 견적·진행', 'mq19'] });
+Object.assign(RTES, { fx19t: () => { const y = fxAct(); return !y || y.st === 'q' ? '맡긴 수리가 없어요' : ({ rsv: '점검이 시작돼요', chk: '점검 결과가 와요', quo: '추가 비용 동의를 기다려요', fixing: '수리가 끝나요', ready: '찾아가길 기다려요' })[y.st]; },
+  bx19t: () => { const b = st.bx19t.l.find(x => x.st === 'out') || st.bx19t.l.find(x => x.st === 'pick'); return b ? (b.st === 'pick' ? '박스를 수거해 가요' : '박스가 도착해요') : '수거·배송할 박스가 없어요'; },
+  mq19t: () => { const m = mqAct(); if (m && m.st === 'ask') return '견적이 도착해요'; if (m && /^(rsv|go)$/.test(m.st)) return '이사가 다음 단계로 가요'; return st.mq19t.l.some(x => x.dmg && x.dmg.st === 'rcv') ? '파손 보상이 확정돼요' : '진행할 이사가 없어요'; } });
+{ const e0 = rtEmit; rtEmit = function (t, auto) {
+  if (t === 'fx19t') { const y = fxAct(); if (!y || !/^(rsv|chk|fixing)$/.test(y.st)) { if (!auto) toast(y && y.st === 'quo' ? '추가 비용 동의를 기다려요' : '진행할 수리가 없어요'); return; } fxNext(y); sv19t(); if (/^(fixph|fxd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'bx19t') { const b = st.bx19t.l.find(x => x.st === 'out') || st.bx19t.l.find(x => x.st === 'pick'); if (!b) { if (!auto) toast('수거·배송할 박스가 없어요'); return; } bxNext(b); sv19t(); if (/^(boxst|bxd)$/.test(st.sheet)) rtSoft(); return; }
+  if (t === 'mq19t') { const m = mqAct(), x = m && /^(ask|rsv|go)$/.test(m.st) ? m : st.mq19t.l.find(z => z.dmg && z.dmg.st === 'rcv'); if (!x) { if (!auto) toast('진행할 이사가 없어요'); return; } mqNext(x); sv19t(); if (/^(moveq|mqd)$/.test(st.sheet)) rtSoft(); return; }
+  return e0(t, auto); }; }
+Object.keys(K19T).forEach(k => { if (sv19tc[k] == null && localStorage.getItem(K19T[k]) == null) sv19tc[k] = JSON.stringify(st[k + '19t']); });
+// 10종19차: 기존 화면에서 들어가는 길 — 산 물건 보증서 → 휴대폰 수리 / 대형 폐기물 → 짐 보관 / 주소 바꾸기 → 이사 견적
+{ const f0 = SHEETS.warranty; if (f0) SHEETS.warranty = () => f0() + mrow('fxgo', null, 'fx19', '휴대폰 수리', '보증이 끝났거나 급하면 · 가까운 수리점 견적'); }
+{ const f0 = SHEETS.waste; if (f0) SHEETS.waste = () => f0() + mrow('bxgo', null, 'bx19', '계절 짐 보관', '버리기 아까운 짐은 박스로 맡기기'); }
+{ const f0 = SHEETS.addr; if (f0) SHEETS.addr = () => f0() + mrow('mqgo', null, 'mq19', '이사 견적', '이사 업체 3곳 견적 비교 · 예약'); }
+// 10종19차: 이어서 하기 · 자주 쓴 기능 / 바로가기로 연 것도 '최근 사용한 서비스'에
+Object.assign(USE, { fixph: ['휴대폰 수리', 'fx19', 'fxgo'], boxst: ['계절 짐 보관', 'bx19', 'bxgo'], moveq: ['이사 견적', 'mq19', 'mqgo'] });
+Object.assign(USF, { fixph: 'fixph', fxd: 'fixph', boxst: 'boxst', bxd: 'boxst', moveq: 'moveq', mqd: 'moveq' });
+// 10종19차: 명령 팔레트 · 서비스 탭 '기능 전체'
+FEAT.splice(FEAT.findIndex(f => f.a === 'onb'), 0, ...[['생활·이동', '휴대폰 수리', '휴대폰 수리 액정 배터리 충전 고장 침수 수리점 택배 수리 임대폰 견적', 'fxgo', null, 'fx19'], ['생활·이동', '내 수리 보기 · 휴대폰 수리', '수리 진행 점검 추가 비용 찾기', 'fxgo', 'd', 'fx19'],
+  ['생활·이동', '계절 짐 보관', '짐 보관 박스 겨울옷 이불 캠핑 장비 창고 맡기기 수거 찾기 배송', 'bxgo', null, 'bx19'],
+  ['생활·이동', '이사 견적', '이사 견적 업체 포장 이사 반포장 손 없는 날 사다리차 계약금 파손', 'mqgo', null, 'mq19'], ['생활·이동', '내 이사 보기 · 이사 견적', '이사 예약 잔금 할 일', 'mqgo', 'd', 'mq19']].map(([g, n, k, a, v, i]) => ({ g, n, k, a, v, i })));
+// 10종19차: AI 예시 질문 · 답변
+AI_EX.push('휴대폰 액정이 깨졌어', '원룸이라 겨울옷 둘 데가 없어', '이사 견적 어떻게 받아?');
+const aiFx19 = () => { const y = fxAct(), S = fxS('scr'), c = FX19C.filter(z => !z.no.includes('scr'));
+  return { text: `${y ? `맡긴 수리: ${fxDN(y.dv)} ${fxS(y.sy).n} · ${fxStT(y)}\n` : ''}휴대폰 수리는 증상을 고르면 값부터 알려 드려요 (예시)\n• 액정 약 ${won(S.p)} · 하루 · 부품 있는 곳 ${c.length}곳\n• 맡기는 동안 임대폰 무료 · 택배 수리도 돼요\n• 점검 뒤 값이 오르면 꼭 다시 물어봐요 · 수리 보증 90일\n• 맡기기 전에 사진·연락처 백업`,
+    src: [y ? { t: '내 수리', a: 'fxgo', v: y.id } : { t: '수리 접수', a: 'fxgo', v: null }, { t: '산 물건 보증서', a: 'svc', v: 'warranty' }], chips: ['원룸이라 겨울옷 둘 데가 없어'] }; };
+const aiBx = () => { const L = bxLive();
+  return { text: `${L.length ? `맡긴 짐 ${L.length}박스 · 한 달 ${won(bxMon())}\n` : ''}계절 짐을 박스로 맡기면 집 앞에서 수거해요 (예시)\n• 작은 ${won(BX19Z[0].p)} · 중간 ${won(BX19Z[1].p)} · 큰 ${won(BX19Z[2].p)} (한 달)\n• 수거 무료 · 찾을 땐 박스마다 ${won(BX19F)}\n• 보관 사진으로 들어간 것을 확인해요\n• 음식·액체는 맡길 수 없어요`,
+    src: [L[0] ? { t: `${L[0].nm} 박스`, a: 'bxgo', v: L[0].id } : { t: '짐 맡기기', a: 'bxgo', v: null }, { t: '대형 폐기물', a: 'svc', v: 'waste' }], chips: ['이사 견적 어떻게 받아?'] }; };
+const aiMq = () => { const m = mqAct();
+  return { text: `${m ? `진행 중인 이사: ${md22(m.day)} · ${mqStT(m)}\n` : ''}이사 날·집 크기·방식을 한 번 적으면 업체 3곳이 견적을 보내요 (예시)\n• 원룸 포장 이사 약 ${won(600000)} 안팎\n• 손 없는 날은 15% 비싸고 일찍 마감돼요\n• 계약금 10% · 이사 사흘 전까지 취소하면 전액 환불\n• 이사 뒤 파손은 앱에서 바로 접수`,
+    src: [m ? { t: '내 이사', a: 'mqgo', v: m.id } : { t: '견적 받기', a: 'mqgo', v: null }, { t: '주소 한 번에 바꾸기', a: 'svc', v: 'addr' }], chips: ['휴대폰 액정이 깨졌어'] }; };
 render(); renderDs();
 </script>

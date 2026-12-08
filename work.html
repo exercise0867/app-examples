@@ -2185,6 +2185,20 @@ button.t10-cell:hover { background: var(--sf2); border-color: var(--ln); }
 .t17-it .chk { flex: 1 1 220px; min-width: 0; min-height: 40px; overflow-wrap: anywhere; word-break: keep-all; } .t17-it .chk input { flex: none; }
 .t17-im { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }   /* 10종17차: 390에서 줄바꿈해도 오른쪽 정렬 */
 .t17-um { display: inline-flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }   /* 10종17차: 쓰는 사람 줄 — 배지와 회수 버튼을 한 줄에 */
+/* ===== 10종19차: 아이디어 제안함 · 해외 동료 시차 · 업무 보안 점검 (기존 토큰·부품 재사용, 10종9차 t9-·10종16차 t16-·10종17차 t17- 부품 함께 씀) ===== */
+.t19-tl { position: relative; display: block; height: 10px; margin: 6px 0 4px; border-radius: 5px; background: var(--sf2); overflow: hidden; }   /* 10종19차: 24시간 막대(한국 시각) */
+.t19-tl i { position: absolute; top: 0; bottom: 0; display: block; }
+.t19-tl i.me { box-shadow: inset 0 0 0 2px var(--ink); border-radius: 3px; z-index: 1; }   /* 내 근무 — 테두리만 */
+.t19-tl i.tw { background: var(--c); opacity: .75; }   /* 그쪽 근무 — 채움 */
+.t19-tl b { position: absolute; top: -1px; bottom: -1px; width: 2px; margin-left: -1px; background: var(--ink); z-index: 2; }   /* 지금 */
+.t19-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.t19-k { display: inline-block; width: 14px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.t19-k.me { box-shadow: inset 0 0 0 2px var(--ink); } .t19-k.tw { background: var(--c); opacity: .75; margin-left: 8px; }
+.t19-g { margin: 12px 0 2px; font-size: 13.5px; font-weight: 700; } .t19-g:first-of-type { margin-top: 4px; }   /* 10종19차: 점검 묶음 제목 */
+[data-concept="riso"] .t19-tl, [data-concept="riso"] .t19-k { border-radius: 1px; } [data-concept="riso"] .t19-tl { box-shadow: inset 0 0 0 1px var(--ln); }   /* 10종19차: 리소 — 각진 막대 */
+[data-concept="riso"] .t19-tl i.tw, [data-concept="riso"] .t19-k.tw { background: var(--rs-pk); opacity: .85; }
+[data-concept="pixel"] .t19-tl, [data-concept="pixel"] .t19-tl i, [data-concept="pixel"] .t19-k, [data-concept="brutal"] .t19-tl, [data-concept="win98"] .t19-tl { border-radius: 0; }
+.t19-tzr .meta { flex: 0 0 auto; min-width: 64px; justify-content: flex-end; }   /* 10종19차: 상태 배지 폭을 맞춰 24시간 막대 길이를 줄마다 같게 */
 </style>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2865,6 +2879,7 @@ function kItems() {
     ['법인카드 정리', 'ccard', () => tab('card')], ['카드 정산 올리기', 'ccard', () => tab('card')], ['위험 등록', 'risk', () => openDlg('t12rknew')], ['정기 업무 등록', 'repeat', () => openDlg('t12rnnew')],   // 10종12차
     ['외주 검수', 'vend', () => tab('vendor')], ['외주 계약 등록', 'vend', () => isLead() ? openDlg('t16vdnew') : tab('vendor')], ['담당 찾기 (업무 분장)', 'rnr', () => tab('rnr')], ['고객 의견 묶기', 'voc', () => tab('voc')], ['고객 의견 적기', 'voc', () => openDlg('t16vcadd')],   // 10종16차
     ['떠날 때 정리', 'obd', () => tab('offb')], ['떠날 때 정리 시작', 'obd', () => isLead() ? openDlg('t17obnew') : tab('offb')], ['용어 찾기 (팀 용어집)', 'gls', () => tab('gloss')], ['모르는 말 물어보기', 'gls', () => openDlg('t17glask')], ['팀 도구·라이선스', 'lic', () => tab('lic')],   // 10종17차
+    ['아이디어 제안함', 'idb', () => tab('idea')], ['아이디어 올리기', 'idb', () => openDlg('t19idnew')], ['해외 동료 시차', 'glb', () => tab('tz')], ['그쪽 아침에 보내기 (예약 메시지)', 'glb', () => openDlg('t19tzsend')], ['업무 보안 점검', 'shd', () => tab('sec')], ['보안 사고 신고', 'shd', () => openDlg('t19screp')],   // 10종19차
     ...PERSONAS.filter(x => x[0] !== PER).map(([id, n, r]) => [`${n} ${r}${__jo(r, '(으)로')} 전환 (데모)`, 'users', () => perSwitch(id)])] /* 10종1차 · 10종2차 */
     .forEach(([t, i, run]) => L.push({ g: '기능', t, s: '바로 실행', i, run }));
   // 10종14차: 디자인 — 패널 열기(기능에서 옮김) + 검색어가 있으면 컨셉 21종(10종18차)(이름·시대·디자인/컨셉/테마로 찾기)
@@ -2892,6 +2907,9 @@ function kItems() {
     T17.ob.o.forEach(o => L.push({ g: '떠날 때 정리', t: `${obName(o)} · ${OBTY[o.ty]}`, s: o.st === 'done' ? '정리 끝' : `마지막 근무 ${mdS(o.last)} · 남은 항목 ${obLeft(o).length}개`, k: '퇴사 이동 오프보딩', i: 'obd', run: () => go('offbd', o.id) }));   // 10종17차
     T17.gl.w.forEach(w => L.push({ g: '팀 용어', t: w.t, s: w.m, k: w.full + ' 용어 약어', i: 'gls', run: () => go('glossd', w.id) }));
     T17.lc.t.forEach(t => L.push({ g: '팀 도구', t: t.n, s: `좌석 ${t.u.length}/${t.seats} · 갱신 ${mdS(t.rn)}`, k: t.cat + ' 라이선스 구독', i: 'lic', run: () => go('licd', t.id) }));
+    T19.id.i.forEach(i => L.push({ g: '제안', t: i.ti, s: `${IDST[i.st][0]} · 공감 ${i.up.length}`, k: i.g + ' 아이디어 개선', i: 'idb', run: () => go('idead', i.id) }));   // 10종19차
+    T19.tz.p.forEach(p => L.push({ g: '해외 동료', t: `${p.nm} · ${p.city}`, s: `현지 ${t19HM(tzLoc(p).min)} · ${tzSt(p)[1]}`, k: p.org + ' 시차 현지 시간', i: 'glb', run: () => go('tzd', p.id) }));
+    T19.sc.it.forEach(x => L.push({ g: '보안 점검', t: x.x, s: scDone(x.id) ? '점검 끝' : `${x.g} · 마감 ${mdS(T19.sc.due)}`, k: '보안 점검 ' + x.g, i: 'shd', run: () => go('secd', x.id) }));
     T9.rt.b.forEach(b => L.push({ g: '회고', t: b.ti, s: `${dkDay(b.d)} · ${RPH[b.ph][0]}`, i: 'retro', run: () => go('retrod', b.id) }));
     T8.oo.s.forEach(x => L.push({ g: '1:1', t: `${pn(x.p)} 1:1`, s: `${OOCYC[x.cyc]} · 다음 ${ooWhen(x)}`, i: 'talk2', run: () => go('oned', x.id) }));   // 10종8차
     T8.hr.c.forEach(c => L.push({ g: '지원자', t: `${c.nm} · ${c.pos}`, s: c.res ? HRES[c.res][0] : `${dkDay(c.d)} ${c.t} 면접`, i: 'hire', run: () => go('hired', c.id) }));
@@ -3046,7 +3064,7 @@ const ACT = {
   fdl: id => { const f = S.d.files.find(x => x.id === id); toast(`${f.n} 내려받기를 시작했어요 (목업)`); },
   froom: ch => { S.dlg = null; S.dlgRet = null; goLink('room', ch); },
   doreset: () => { try { Object.keys(localStorage).filter(k => k.indexOf('worktalk-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    S.dlg = null; S.dlgRet = null; PER = 'me'; perApply(); S.d = seed(); S.pf = defPrefs();   /* 10종2차: 초기화하면 팀장으로 */ S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.onb = true; S.onbStep = 0; t1Init(true); t2Init(true); t3Init(true); t5Init(true); t6Init(true); t8Init(true); t9Init(true); t10Init(true); t12Init(true); t16Init(true); t17Init(true); /* 10종17차 · 10종16차 · 10종12차 · */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ render(); toast('앱을 처음 상태로 되돌렸어요'); }
+    S.dlg = null; S.dlgRet = null; PER = 'me'; perApply(); S.d = seed(); S.pf = defPrefs();   /* 10종2차: 초기화하면 팀장으로 */ S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.onb = true; S.onbStep = 0; t1Init(true); t2Init(true); t3Init(true); t5Init(true); t6Init(true); t8Init(true); t9Init(true); t10Init(true); t12Init(true); t16Init(true); t17Init(true); t19Init(true); /* 10종19차 · 10종17차 · 10종16차 · 10종12차 · */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ render(); toast('앱을 처음 상태로 되돌렸어요'); }
 };
 
 /* ===== 입력 폼 제출 (검증 · 오류 표시) ===== */
@@ -3280,6 +3298,7 @@ function rtEvent(k) {
       ln: [{ p: who, role: '기안', st: 'done', t: mdS(TODAY) + ' ' + nowHM() }, { p: 'me', role: '결재', st: 'now' }] });
     n = { id: nid('o'), k: 'appr', x: `${pn(who)}의 지출 결재(${won(amt)})가 들어왔어요`, t: nowHM(), go: ['apprd', id] };
   } else if (k === 'wk' && !isLead()) { n = t2WkRt(); if (!n) return;   // 10종2차
+  } else if (T19RT[k]) { n = T19RT[k](); if (!n) return;   // 10종19차: 제안 · 시차 · 보안
   } else if (T17RT[k]) { n = T17RT[k](); if (!n) return;   // 10종17차: 떠날 때 정리 · 용어 · 도구
   } else if (T16RT[k]) { n = T16RT[k](); if (!n) return;   // 10종16차: 외주 · 분장 · 고객 의견
   } else if (T12RT[k]) { n = T12RT[k](); if (!n) return;   // 10종12차: 카드 · 위험 · 정기 업무
@@ -3349,6 +3368,7 @@ function heroList() {
   L.push(...t6Hero());   // 10종6차: 장애 대응 · 당직 교대 · 자리 체크인 · 자기 평가
   L.push(...t8Hero());   // 10종8차: 오늘 1:1 · 면접 평가 · 시간 기록 승인/반려
   L.push(...t9Hero());   // 10종9차: 배포 승인 · 핫픽스 허락 · 회고 카드 · 회의 상한
+  L.push(...t19Hero());   // 10종19차: 검토할 제안·맡은 개선 · 현지 휴일 · 보안 점검 마감
   L.push(...t17Hero());   // 10종17차: 마지막 근무 임박 · 넘겨받을 일 · 용어 질문 · 좌석 요청/갱신
   L.push(...t16Hero());   // 10종16차: 검수할 산출물 · 계약 끝 임박 · 담당 요청 · 묶지 않은 고객 의견
   L.push(...t12Hero());   // 10종12차: 카드 정리·반려 · 위험 점검 · 내 차례 정기 업무
@@ -3367,6 +3387,7 @@ function heroH() {
 const AIQ = ['오늘 뭐부터 하면 좋을까?', '결재 대기 요약해 줘', '이번 주 팀 부재 알려 줘', '내일 오후 빈 회의실 찾아 줘', '주간 보고 안 낸 사람은?', '열린 액션 아이템 정리해 줘'];
 function aiAnswer(q) {
   const s = q.replace(/\s/g, ''), go = [];
+  { const r19 = t19Ai(s); if (r19) return r19; }   // 10종19차: 제안 · 시차 · 보안
   { const r17 = t17Ai(s); if (r17) return r17; }   // 10종17차: 떠날 때 정리 · 용어 · 도구
   { const r16 = t16Ai(s); if (r16) return r16; }   // 10종16차: 외주 · 분장 · 고객 의견
   { const r12 = t12Ai(s); if (r12) return r12; }   // 10종12차: 법인카드 · 위험 · 정기 업무
@@ -3705,9 +3726,9 @@ function perSwitch(id) {
   if (!PERSONAS.some(x => x[0] === id)) return;
   S.dlg = null; S.dlgRet = null;
   if (id === PER) { S.focusNext = '#ttl'; render(); return; }
-  save(); t1SaveAll(); t2SaveAll(); t3SaveAll(); t5SaveAll(); t6SaveAll(); t8SaveAll(); t9SaveAll(); t10SaveAll(); t12SaveAll(); t16SaveAll(); t17SaveAll();   // 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
+  save(); t1SaveAll(); t2SaveAll(); t3SaveAll(); t5SaveAll(); t6SaveAll(); t8SaveAll(); t9SaveAll(); t10SaveAll(); t12SaveAll(); t16SaveAll(); t17SaveAll(); t19SaveAll();   // 10종19차 · 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
   PER = id; try { localStorage.setItem(PKEY, id); } catch (e) {}
-  perApply(); load(); t1Init(); t2Init(); t3Init(); t5Init(); t6Init(); t8Init(); t9Init(); t10Init(); t12Init(); t16Init(); t17Init();   // 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
+  perApply(); load(); t1Init(); t2Init(); t3Init(); t5Init(); t6Init(); t8Init(); t9Init(); t10Init(); t12Init(); t16Init(); t17Init(); t19Init();   // 10종19차 · 10종17차 · 10종16차 · 10종12차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차
   S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.t1av = null; S.t2kv = null; S.err = {}; S.mpop = false;
   if (T1.rt.q.length) setTimeout(() => rtFlush(), 1500);
   S.focusNext = '#ttl'; S.anim = 'in-tab'; render(); window.scrollTo(0, 0);
@@ -7467,7 +7488,7 @@ function t16Flush(it) {
   if (it.kind === 't16vd') { const c = vdById(a), m = vdMs(c, b); if (m) delete m.pend; else if (c) delete c.pend; }
   else if (it.kind === 't16rr') { const r = T16.rr.rq.find(x => x.id === a) || rrById(a); if (r) delete r.pend; }
   else if (it.kind === 't16vc') { const t = vcById(a) || T16.vc.ib.find(x => x.id === a); if (t) delete t.pend; }
-  else return t17Flush(it);   // 10종17차
+  else { if (t19Flush(it)) return; return t17Flush(it); }   // 10종19차 · 10종17차
   t16SaveAll();
 }
 function t16Hero() {
@@ -8224,6 +8245,496 @@ Object.assign(FORM, {
     toast(`${t.pend ? '보낼 예정 · ' : ''}${n}좌석으로 바꿨어요 · 월 ${d > 0 ? '+' : '−'}${won(Math.abs(d))}`, () => { t17Back('lc', so); t10Undo('t17lc', t.id); render(); }); }
 });
 
+/* ===== 10종19차: 아이디어 제안함 · 해외 동료 시차 · 업무 보안 점검 ===== */
+Object.assign(I, { // 10종19차: 전구 · 지구 · 방패 아이콘
+  idb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z',
+  glb: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9',
+  shd: 'M12 3l8 3v6c0 4.6-3.4 8.2-8 9-4.6-.8-8-4.4-8-9V6zM8.5 12l2.5 2.5 4.5-5'
+});
+NK.xtra = '제안·시차·보안'; NKI.xtra = 'idb';   // 10종19차: 알림 센터 분류 — 새 제안·검토 결과·예약 메시지 보냄·현지 휴일·보안 점검·신고 답
+const T19K0 = { id: 'worktalk-t19-idea', tz: 'worktalk-t19-timezone', sc: 'worktalk-t19-security' };   // 10종19차: 기능마다 저장 키 따로
+const T19K = Object.assign({}, T19K0), T19 = {};
+let T19CLK = null;   // 10종19차: 시차 계산 기준 시각(분) — 테스트·데모에서만 고정, 평소엔 실제 시계
+const t19Save = k => { try { localStorage.setItem(T19K[k], JSON.stringify(T19[k])); } catch (e) {} };
+const t19SaveAll = () => Object.keys(T19K).forEach(t19Save);
+const t19Snap = k => JSON.stringify(T19[k]);
+const t19Back = (k, o) => { T19[k] = JSON.parse(o); t19Save(k); };
+const t19Q = (kind, label, ref) => { if (!T1.rt.off) return false; rtQueue(kind, label, ref); return true; };
+const n19 = (k, p) => p + (++T19[k].seq);
+const t19Log = (o, x, by) => o.h.unshift({ at: t3Now(), by: by == null ? 'me' : by, x });
+const t19No = (t, x, ic2) => `${empty(ic2, t, x)}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>`;
+const t19Rad = (name, M, cur) => `<div class="t5-ops t8-rec">${Object.keys(M).map(k => `<label class="chk t2-rad"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}><span>${Array.isArray(M[k]) ? M[k][0] : M[k]}</span></label>`).join('')}</div>`;
+const t19Leg = t => `<legend class="lb" style="font-weight:600;font-size:13.5px;margin-bottom:6px">${t}</legend>`;
+
+/* ---------- 10종19차: 아이디어 제안함 (불편한 점 + 바꿀 방법 올리기 → 공감·댓글 → 팀장 검토(채택·보류·반려 + 까닭) → 실행 담당·기한 → 실행 끝) ---------- */
+const IDG = ['업무 방식', '도구', '사무 환경', '고객'];
+const IDST = { new: ['검토 기다림', 'warn'], ok: ['채택 · 실행 중', 'c'], done: ['실행 끝', 'pos'], hold: ['보류', ''], no: ['반려', 'neg'] };
+const IDDEC = { ok: '채택', hold: '보류', no: '반려' };
+const idSeed = () => { const at = n => mdS(addD(TODAY, n)), d = n => addD(TODAY, n);
+  const X = (id, ti, g, by, a, why, how, up, st, ex) => Object.assign({ id, ti, g, by, at: at(a), why, how, up, st, c: [], h: [{ at: at(a) + ' 10:00', by, x: '제안을 올렸어요' }] }, ex || {});
+  return { seq: 40, i: [
+    X('id1', '배포 전날 체크리스트를 봇이 자동으로 올려 주기', '도구', 'jh', -3, '배포 전날마다 누가 체크리스트를 올릴지 몰라 빠뜨린 적이 두 번 있었어요.', '배포 일정이 잡히면 전날 오후 3시에 팀 채널로 체크리스트를 자동으로 보내요.', ['mj', 'yn', 'hn'], 'new',
+      { c: [{ by: 'yn', at: at(-2) + ' 11:20', x: 'QA 항목도 같이 넣어 주시면 좋겠어요.' }, { by: 'mj', at: at(-2) + ' 14:05', x: '좋아요! 저도 매번 찾느라 헷갈렸어요.' }] }),
+    X('id2', '금요일 오후는 회의 없는 시간으로', '업무 방식', 'mj', -5, '금요일 오후에 회의가 몰려 주간 보고와 마무리 작업을 밤에 해요.', '금요일 13시 이후에는 정기 회의를 잡지 않고, 급한 건만 메신저로 이야기해요.', ['sy', 'jh', 'hn', 'yn'], 'new'),
+    X('id3', '팀 공용 테스트 단말 대여 장부', '사무 환경', 'yn', -20, '테스트 단말을 누가 가져갔는지 몰라 찾는 데 시간이 걸려요.', 'QA 장비함 옆에 대여 장부를 두고, 빌릴 때 이름과 반납 날을 적어요.', ['jh', 'mj'], 'ok',
+      { own: 'yn', due: d(8), rs: '좋아요. 장비함 옆에 두고 한 달 써 본 뒤 다시 이야기해요.', dec: at(-15) }),
+    X('id4', '고객 문의 상위 5개를 매주 공유', '고객', 'hn', -40, '고객이 무엇을 불편해하는지 개발자가 늦게 알아요.', '매주 월요일 고객센터 문의 상위 5개를 팀 채널에 올려요.', ['me', 'sy', 'jh'], 'done',
+      { own: 'hn', due: d(-20), rs: '바로 해 봐요.', dec: at(-35), end: at(-21) }),
+    X('id5', '점심 뒤 15분 서서 하는 짧은 회의', '업무 방식', 'sy', -30, '아침 회의 때 재택 인원이 자주 빠져요.', '아침 대신 점심 뒤 13시 15분에 15분만 서서 해요.', ['hn'], 'hold', { rs: '연말 배포가 끝난 뒤 1월에 다시 보기로 해요.', dec: at(-25) }),
+    X('id6', '메신저 알림음을 팀 모두 같게', '도구', 'mj', -45, '알림음이 제각각이라 회의 중에 시끄러워요.', '팀 공통 알림음을 정해 모두 같은 소리로 맞춰요.', [], 'no', { rs: '알림음은 각자 설정에 맡기고, 회의 중엔 방해 금지를 켜기로 해요.', dec: at(-40) })] };
+};
+const idById = id => T19.id.i.find(x => x.id === id);
+const idWait = () => T19.id.i.filter(i => i.st === 'new').sort((a, b) => b.up.length - a.up.length);
+const idRun = () => T19.id.i.filter(i => i.st === 'ok');
+const idMine = () => T19.id.i.filter(i => i.by === 'me');
+const idMyRun = () => idRun().filter(i => i.own === 'me');
+const idCanDone = i => i.st === 'ok' && (isLead() || i.own === 'me');
+function idRow(i) {
+  return `<button type="button" class="row t9-row" data-a="go" data-v="idead:${i.id}"><span class="chav" aria-hidden="true">${ic('idb', 's')}</span><span class="tx"><b>${esc(i.ti)}</b><small>${esc(i.g)} · ${esc(t10Who(i.by))} · 공감 ${i.up.length} · 댓글 ${i.c.length}${i.st === 'ok' && i.own ? ` · 실행 ${esc(P(i.own).n)} ${mdS(i.due)}까지` : ''}${i.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta">${bdg(IDST[i.st][0], IDST[i.st][1])}</span></button>`;
+}
+function vIdea() {
+  const A = T19.id.i, f = S.t19.idf || '', Wt = idWait(), R = idRun(), Dn = A.filter(i => i.st === 'done');
+  const F = (f === 'hold' ? A.filter(i => i.st === 'hold' || i.st === 'no') : f ? A.filter(i => i.st === f) : A).slice().sort((a, b) => (a.st === 'new' ? 0 : 1) - (b.st === 'new' ? 0 : 1) || b.up.length - a.up.length);
+  const FL = [['', '전체'], ['new', '검토 기다림'], ['ok', '실행 중'], ['done', '실행 끝'], ['hold', '보류·반려']];
+  return `<section class="card t9-hd" aria-labelledby="id-h"><h2 id="id-h" tabindex="-1">아이디어 제안함</h2><p class="mut" style="margin:2px 0 0">일하며 느낀 불편한 점과 바꿀 방법을 올려요. 팀원은 공감과 댓글로 힘을 보태고, 팀장님은 검토해 채택하면 실행 담당과 기한을 정해요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${Wt.length}</b><small>검토 기다림</small></div><div><b>${R.length}</b><small>실행 중</small></div><div><b>${Dn.length}</b><small>실행 끝</small></div></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t19idnew">${ic('plus', 's')} 아이디어 올리기</button></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="idl-h">${cardH(`<span id="idl-h" tabindex="-1">${esc((FL.find(x => x[0] === f) || FL[0])[1])} ${F.length}개</span>`, f ? `<button type="button" class="btn sm" data-a="t19idf" data-v="">모두 보기</button>` : '', 'h3')}
+    <div class="chips" role="group" aria-label="제안 거르기">${FL.map(([k, t]) => `<button type="button" class="chip" data-a="t19idf" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    ${F.length ? `<div class="list">${F.map(idRow).join('')}</div>` : A.length ? empty('idb', '해당하는 제안이 없어요', '다른 상태를 골라 보세요.') : empty('idb', '아직 올라온 제안이 없어요', '작은 불편도 괜찮아요. 첫 아이디어를 올려 보세요.', `<button type="button" class="btn" data-a="dlg" data-v="t19idnew">아이디어 올리기</button>`)}</section></div>
+  <div>${isLead() ? `<section class="card" aria-labelledby="idw-h">${cardH(`<span id="idw-h" tabindex="-1">검토할 제안 ${Wt.length}개</span>`, '', 'h3')}${Wt.length ? `<div class="list">${Wt.map(i => `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(i.ti)}</b><small>${esc(t10Who(i.by))} · 공감 ${i.up.length} · ${esc(i.at)}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm pri" data-a="dlg" data-v="t19iddec:${i.id}" aria-label="${esc(i.ti)} 검토하기">검토</button></span></span></div>`).join('')}</div>` : `<p class="mut small" style="margin:0">검토할 제안이 없어요.</p>`}</section>`
+    : `<section class="card" aria-labelledby="idw-h">${cardH(`<span id="idw-h" tabindex="-1">내 제안 ${idMine().length}개</span>`, '', 'h3')}${idMine().length ? `<ul class="t9-log">${idMine().map(i => `<li><b>${esc(i.at)}</b> ${esc(i.ti)} · ${IDST[i.st][0]}${i.pend ? ' · 보낼 예정' : ''}</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">올린 제안이 없어요. 불편한 점이 있으면 올려 보세요.</p>`}</section>`}
+    <section class="card" aria-labelledby="idr-h"><h3 id="idr-h" class="t9-h3">${ic('clock')}실행 중 ${R.length}개</h3>${R.length ? `<ul class="t10-ul small">${R.map(i => `<li>${esc(i.ti)} · ${esc(t10Who(i.own))} · ${dkDay(i.due)}까지${dd(i.due) < 0 ? ' · 기한 지남' : ''}</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">실행 중인 제안이 없어요.</p>`}</section></div></div>`;
+}
+function vIdead() {
+  const i = idById(S.nav.p);
+  if (!i) return `<div class="card">${empty('idb', '제안을 찾을 수 없어요', '지웠거나 없는 제안이에요.', `<button type="button" class="btn" data-a="tab" data-v="idea">아이디어 제안함으로</button>`)}</div>`;
+  const mine = i.by === 'me', on = i.up.includes('me');
+  const head = `<section class="card" aria-labelledby="idd-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(i.g), 'c')}${bdg(IDST[i.st][0], IDST[i.st][1])}${i.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="idd-h" tabindex="-1" class="t2-h">${esc(i.ti)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>제안한 사람</dt><dd>${esc(t10Who(i.by))} · ${esc(i.at)}</dd><dt>지금 불편한 점</dt><dd>${esc(i.why)}</dd><dt>이렇게 바꿔요</dt><dd>${esc(i.how)}</dd><dt>공감</dt><dd>${i.up.length ? `${i.up.length}명 · ${i.up.map(p => esc(P(p).n)).join(', ')}` : '아직 없어요'}</dd>
+    ${i.rs ? `<dt>검토 의견</dt><dd>${esc(i.rs)}${i.dec ? ` <span class="mut small">· ${esc(i.dec)}</span>` : ''}</dd>` : ''}${i.own && (i.st === 'ok' || i.st === 'done') ? `<dt>실행 담당</dt><dd>${esc(t10Who(i.own))} · ${dkDay(i.due)}까지${i.end ? ` · ${esc(i.end)} 끝` : ''}</dd>` : ''}</dl>
+    ${t9Off()}${fmsg('idu')}<div class="btns" style="margin-top:12px"><button type="button" class="btn ${on ? 'pri' : ''}" data-a="t19idup" data-v="${i.id}" aria-pressed="${on}" ${mine ? 'aria-disabled="true"' : ''}>${ic('heart', 's')} 공감 ${i.up.length}</button><button type="button" class="btn" data-a="dlg" data-v="t19idcm:${i.id}">${ic('chat', 's')} 댓글 쓰기</button></div></section>`;
+  let act = '';
+  if (isLead()) act = `<section class="card" aria-labelledby="idx-h"><h3 id="idx-h" class="t9-h3" tabindex="-1">검토</h3>${fmsg('idx')}<p class="mut small" style="margin:0 0 8px">${i.st === 'new' ? '채택하면 실행 담당과 기한을 정해요. 보류·반려는 까닭을 꼭 남겨 주세요.' : i.st === 'ok' ? '실행이 끝나면 ‘실행 끝’으로 바꿔 주세요.' : i.st === 'done' ? '실행까지 끝난 제안이에요.' : '다시 검토하면 ‘검토 기다림’으로 돌아가요.'}</p>
+    <div class="btns">${i.st === 'new' ? `<button type="button" class="btn pri" data-a="dlg" data-v="t19iddec:${i.id}">검토하기</button>` : ''}${i.st === 'ok' ? `<button type="button" class="btn pri" data-a="t19iddone" data-v="${i.id}">실행 끝</button>` : ''}${i.st === 'hold' || i.st === 'no' ? `<button type="button" class="btn" data-a="t19idre" data-v="${i.id}">다시 검토</button>` : ''}${mine && i.st === 'new' ? `<button type="button" class="btn dng" data-a="t19iddel" data-v="${i.id}">${ic('trash', 's')} 지우기</button>` : ''}</div></section>`;
+  else act = `<section class="card" aria-labelledby="idx-h"><h3 id="idx-h" class="t9-h3" tabindex="-1">${mine ? '내 제안' : '함께하기'}</h3><p class="mut small" style="margin:0 0 8px">${mine ? (i.st === 'new' ? '팀장님이 검토하면 알려 드려요. 검토 전에는 지울 수 있어요.' : `검토 결과: ${IDST[i.st][0]}`) : '좋은 생각이면 공감을, 더할 생각이 있으면 댓글을 남겨요.'}</p>
+    <div class="btns">${idCanDone(i) ? `<button type="button" class="btn pri" data-a="t19iddone" data-v="${i.id}">실행 끝</button>` : ''}${mine && i.st === 'new' ? `<button type="button" class="btn dng" data-a="t19iddel" data-v="${i.id}">${ic('trash', 's')} 지우기</button>` : ''}</div></section>`;
+  const cm = `<section class="card" aria-labelledby="idc-h">${cardH(`<span id="idc-h" tabindex="-1">댓글 ${i.c.length}개</span>`, '', 'h3')}${i.c.length ? `<ul class="t9-log">${i.c.map(c => `<li><b>${esc(c.at)}</b> ${esc(t10Who(c.by))} · ${esc(c.x)}${c.pend ? ' · 보낼 예정' : ''}</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">아직 댓글이 없어요.</p>`}</section>`;
+  const lg = `<section class="card" aria-labelledby="idh-h">${cardH(`<span id="idh-h">기록 ${i.h.length}개</span>`, '', 'h3')}${t16LogL(i.h)}</section>`;
+  return `<div class="twocol"><div>${head}${cm}</div><div>${act}${lg}</div></div>`;
+}
+
+/* ---------- 10종19차: 해외 동료 시차 (현지 시각·근무 상태·그 나라 휴일 · 내 근무와 겹치는 시간 · 여러 명 공통 시간 · 그쪽 근무 시작에 맞춘 예약 메시지) ---------- */
+const TZOFF = [-10, -8, -7, -6, -5, -4, -3, 0, 1, 2, 3, 4, 5.5, 7, 8, 9, 10, 11, 12];
+const tzSeed = () => { const d = n => addD(TODAY, n);
+  const Q = (id, nm, org, city, off, ws, we, hol, note) => ({ id, nm, org, city, off, ws, we, hol, note, h: [] });
+  return { seq: 40, me: { ws: 9, we: 18 }, p: [
+    Q('tp1', '엠마 윌슨', '결제 협력사 · 제품 담당', '샌프란시스코', -8, 9, 18, [{ d: d(3), n: '추수감사절' }, { d: d(4), n: '추수감사절 연휴' }, { d: d(32), n: '크리스마스' }], '서머타임이 끝나 한국과 17시간 차이예요.'),
+    Q('tp2', '루카스 바우어', '유럽 지사 · 서버 운영', '베를린', 1, 9, 17, [{ d: d(32), n: '크리스마스' }, { d: d(33), n: '크리스마스 이튿날' }], '금요일은 15시에 일찍 끝나는 때가 많아요.'),
+    Q('tp3', '응우옌 민', '개발 협력사 · 앱 개발', '하노이', 7, 8, 17, [{ d: d(39), n: '새해 첫날' }], ''),
+    Q('tp4', '프리야 샤르마', 'QA 외주 · 테스트 리드', '벵갈루루', 5.5, 10, 19, [{ d: d(1), n: '지역 공휴일' }], '30분 단위 시차예요.')],
+    s: [{ id: 'tm1', to: 'tp2', x: '결제 서버 점검 시간 확정되면 알려 주세요.', d: TODAY, t: '17:00', st: 'wait', at: mdS(TODAY) + ' 09:10' },
+      { id: 'tm2', to: 'tp1', x: '지난주 요청한 결제 화면 문구 검토 고마워요.', d: d(-3), t: '02:00', st: 'sent', at: mdS(d(-4)) + ' 18:20' }] };
+};
+const tzById = id => T19.tz.p.find(x => x.id === id);
+const tzNow = () => { if (T19CLK != null) return T19CLK; const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const tzDiff = p => Math.round((Number(p.off) - 9) * 60);   // 한국보다 몇 분 빠른지(늦으면 음수)
+const t19HM = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const tzDur = m => m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`;
+const tzLoc = p => { const m = tzNow() + tzDiff(p), day = Math.floor(m / 1440); return { day, min: m - day * 1440, date: addD(TODAY, day) }; };
+const tzHol = (p, d) => p.hol.find(h => h.d === d);
+const tzWk = d => { const w = DT(d).getDay(); return w > 0 && w < 6; };
+const tzGap = p => { const g = tzDiff(p); if (!g) return '한국과 같은 시간'; const a = Math.abs(g); return `한국보다 ${tzDur(a)} ${g < 0 ? '늦음' : '빠름'}`; };
+const tzOffL = o => `UTC${o >= 0 ? '+' : '−'}${String(Math.abs(o)).replace('.5', ':30')}`;
+function tzSt(p) {
+  const L = tzLoc(p), h = tzHol(p, L.date);
+  if (h) return ['hol', `휴일 · ${h.n}`, 'warn'];
+  if (!tzWk(L.date)) return ['wk', '주말', ''];
+  if (L.min >= p.ws * 60 && L.min < p.we * 60) return ['on', '근무 중', 'pos'];
+  if (L.min < p.ws * 60) return ['pre', `근무 전 · ${tzDur(p.ws * 60 - L.min)} 뒤 시작`, 'c'];
+  return ['off', '퇴근', ''];
+}
+const tzDayL = L => `${L.day === 0 ? '오늘' : L.day < 0 ? '어제' : '내일'} ${dkDay(L.date)}`;
+const tzWin = p => [p.ws * 60 - tzDiff(p), p.we * 60 - tzDiff(p)];   // 그쪽 근무 시간을 한국 시각(분)으로
+function tzCut(A, a, b) { const R = []; A.forEach(([s, e]) => [-1440, 0, 1440].forEach(k => { const x = Math.max(s, a + k), y = Math.min(e, b + k); if (y > x) R.push([x, y]); })); return R.sort((u, v) => u[0] - v[0]); }
+const tzOver = P2 => P2.reduce((A, p) => { const [a, b] = tzWin(p); return tzCut(A, a, b); }, [[T19.tz.me.ws * 60, T19.tz.me.we * 60]]);
+const tzSum = R => R.reduce((s, [a, b]) => s + b - a, 0);
+const tzRange = R => R.length ? R.map(([a, b]) => `${t19HM(a)}–${b === 1440 ? '24:00' : t19HM(b)}`).join(', ') : '';
+function tzNext(p) {   // 그쪽 다음 근무 시작(주말·휴일 건너뜀)을 한국 날짜·시각으로
+  const g = tzDiff(p), now = tzNow() + g, d0 = Math.floor(now / 1440);
+  for (let ld = d0; ld < d0 + 15; ld++) { const date = addD(TODAY, ld); if (!tzWk(date) || tzHol(p, date)) continue; const st = ld * 1440 + p.ws * 60; if (st <= now) continue;
+    const k = st - g, kd = Math.floor(k / 1440); return { d: addD(TODAY, kd), t: t19HM(k - kd * 1440), ld: date }; }
+  return null;
+}
+const tzWait = () => T19.tz.s.filter(m => m.st === 'wait').sort((a, b) => (a.d + a.t) < (b.d + b.t) ? -1 : 1);
+const tzOn = () => T19.tz.p.filter(p => tzSt(p)[0] === 'on');
+const tzHolSoon = () => T19.tz.p.flatMap(p => p.hol.filter(h => dd(h.d) >= 0 && dd(h.d) <= 7).map(h => ({ p, h }))).sort((a, b) => a.h.d < b.h.d ? -1 : 1);
+const tzPct = m => (((m % 1440) + 1440) % 1440) * 100 / 1440;
+function tzBar(p) {   // 24시간 막대 — 한국 시각 기준: 내 근무(테두리) · 그쪽 근무(채움) · 지금(세로선)
+  const seg = (a, b, c) => { const R = []; let s = ((a % 1440) + 1440) % 1440, e = s + (b - a); if (e > 1440) { R.push([s, 1440]); R.push([0, e - 1440]); } else R.push([s, e]); return R.map(([x, y]) => `<i class="${c}" style="left:${(x * 100 / 1440).toFixed(2)}%;width:${((y - x) * 100 / 1440).toFixed(2)}%"></i>`).join(''); };
+  const [a, b] = tzWin(p), M = T19.tz.me;
+  return `<span class="t19-tl" aria-hidden="true">${seg(M.ws * 60, M.we * 60, 'me')}${seg(a, b, 'tw')}<b style="left:${tzPct(tzNow()).toFixed(2)}%"></b></span>`;
+}
+function tzRow(p) {
+  const L = tzLoc(p), st = tzSt(p), O = tzOver([p]);
+  return `<button type="button" class="row t9-row t19-tzr" data-a="go" data-v="tzd:${p.id}"><span class="chav" aria-hidden="true">${ic('glb', 's')}</span><span class="tx"><b>${esc(p.nm)} <span class="mut small">${esc(p.city)}</span></b>${tzBar(p)}<small>현지 ${t19HM(L.min)} · ${tzDayL(L)} · ${O.length ? `겹침 ${tzRange(O)}` : '겹치는 시간 없음'}</small></span><span class="meta">${bdg(st[1].split(' · ')[0], st[2])}</span></button>`;
+}
+function tzOvRes() {
+  const sel = (S.t19.tzs || []).map(tzById).filter(Boolean);
+  if (!sel.length) return `<p class="mut small" style="margin:0">함께 회의할 동료를 고르면 내 근무 시간(${T19.tz.me.ws}시–${T19.tz.me.we}시)과 모두 겹치는 시간을 한국 시각으로 찾아요.</p>`;
+  const R = tzOver(sel), n = tzSum(R);
+  return R.length ? `<p class="small" role="status" style="margin:0">${bdg(`${tzDur(n)}`, 'pos')} 한국 시각 <b class="t12-nw">${tzRange(R)}</b>에 ${sel.map(p => esc(p.nm.split(' ')[0])).join(', ')}${sel.length > 1 ? ' 모두' : ''} 근무 중이에요.</p>`
+    : `<p class="small t10-warn" role="status" style="margin:0">고른 ${sel.length}명과 모두 겹치는 근무 시간이 없어요. 한 명씩 나눠 잡거나 녹화·문서로 나눠 보세요.</p>`;
+}
+function vTz() {
+  const A = T19.tz.p, On = tzOn(), Wt = tzWait(), Hs = tzHolSoon(), sel = S.t19.tzs || [];
+  return `<section class="card t9-hd" aria-labelledby="tz-h"><h2 id="tz-h" tabindex="-1">해외 동료 시차</h2><p class="mut" style="margin:2px 0 0">함께 일하는 해외 지사·협력사 동료의 지금 현지 시각과 근무 상태, 그 나라 휴일을 한눈에 봐요. 메시지는 그쪽 근무가 시작될 때 도착하도록 예약해요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${On.length}</b><small>지금 근무 중</small></div><div><b>${Wt.length}</b><small>예약한 메시지</small></div><div><b>${Hs.length}</b><small>7일 안 현지 휴일</small></div></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t19tzsend">${ic('send', 's')} 그쪽 아침에 보내기</button><button type="button" class="btn" data-a="dlg" data-v="t19tznew">${ic('plus', 's')} 동료 더하기</button></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="tzl-h">${cardH(`<span id="tzl-h" tabindex="-1">해외 동료 ${A.length}명</span>`, `<span class="mut small">지금 한국 ${t19HM(tzNow())}</span>`, 'h3')}
+    ${A.length ? `<p class="mut small t19-lg" style="margin:0 0 6px"><span class="t19-k me" aria-hidden="true"></span>내 근무 <span class="t19-k tw" aria-hidden="true"></span>그쪽 근무 (한국 시각 0–24시)</p><div class="list">${A.map(tzRow).join('')}</div>` : empty('glb', '등록한 해외 동료가 없어요', '자주 연락하는 해외 동료를 더하면 현지 시각과 겹치는 시간을 알려 드려요.', `<button type="button" class="btn" data-a="dlg" data-v="t19tznew">동료 더하기</button>`)}</section></div>
+  <div><section class="card" aria-labelledby="tzo-h"><h3 id="tzo-h" class="t9-h3" tabindex="-1">${ic('users')}모두 겹치는 시간 찾기</h3>${A.length ? `<div class="chips" role="group" aria-label="회의할 동료 고르기">${A.map(p => `<button type="button" class="chip" data-a="t19tzpick" data-v="${p.id}" aria-pressed="${sel.includes(p.id)}">${esc(p.nm.split(' ')[0])} · ${esc(p.city)}</button>`).join('')}</div>` : ''}<div id="tzres" style="margin-top:8px">${tzOvRes()}</div></section>
+    <section class="card" aria-labelledby="tzm-h">${cardH(`<span id="tzm-h" tabindex="-1">예약한 메시지 ${Wt.length}개</span>`, '', 'h3')}${Wt.length ? `<div class="list">${Wt.map(tzMsgRow).join('')}</div>` : `<p class="mut small" style="margin:0">예약한 메시지가 없어요. 밤중에 보내지 말고 그쪽 아침에 도착하게 예약해 보세요.</p>`}</section>
+    <section class="card" aria-labelledby="tzh-h"><h3 id="tzh-h" class="t9-h3">${ic('cal')}다가오는 현지 휴일</h3>${Hs.length ? `<ul class="t10-ul small">${Hs.map(({ p, h }) => `<li>${dkDay(h.d)} · ${esc(p.city)} ${esc(h.n)} — ${esc(p.nm.split(' ')[0])} 쉬어요</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">7일 안에 현지 휴일이 없어요.</p>`}</section></div></div>`;
+}
+const tzMsgRow = m => { const p = tzById(m.to);
+  return `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(p ? p.nm : '지운 동료')} · 한국 ${dkDay(m.d)} ${m.t}</b><small>${esc(m.x)}${m.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm gh" data-a="t19tzsx" data-v="${m.id}" aria-label="${esc(p ? p.nm : '')}에게 예약한 메시지 취소">예약 취소</button></span></span></div>`; };
+function vTzd() {
+  const p = tzById(S.nav.p);
+  if (!p) return `<div class="card">${empty('glb', '동료를 찾을 수 없어요', '지웠거나 없는 동료예요.', `<button type="button" class="btn" data-a="tab" data-v="tz">해외 동료 시차로</button>`)}</div>`;
+  const L = tzLoc(p), st = tzSt(p), O = tzOver([p]), nx = tzNext(p), M = T19.tz.s.filter(m => m.to === p.id), H = p.hol.slice().sort((a, b) => a.d < b.d ? -1 : 1).filter(h => dd(h.d) >= -1);
+  const head = `<section class="card" aria-labelledby="tzd-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(p.city), 'c')}${bdg(st[1], st[2])}</div><h2 id="tzd-h" tabindex="-1" class="t2-h">${esc(p.nm)}</h2><p class="mut" style="margin:2px 0 0">${esc(p.org)}</p>
+    <div class="now" style="margin-top:12px"><div><div class="kpi">${t19HM(L.min)}</div><div class="mut small">현지 ${tzDayL(L)} · ${tzOffL(p.off)} · ${tzGap(p)}</div></div></div>
+    <dl class="kv" style="margin-top:12px"><dt>현지 근무</dt><dd>${p.ws}시–${p.we}시 (한국 ${t19HM(tzWin(p)[0])}–${t19HM(tzWin(p)[1])})</dd><dt>겹치는 시간</dt><dd>${O.length ? `한국 <span class="t12-nw">${tzRange(O)}</span> · ${tzDur(tzSum(O))}` : '내 근무와 겹치지 않아요'}</dd><dt>다음 근무 시작</dt><dd>${nx ? `현지 ${dkDay(nx.ld)} ${p.ws}시 = 한국 ${dkDay(nx.d)} ${nx.t}` : '-'}</dd>${p.note ? `<dt>메모</dt><dd>${esc(p.note)}</dd>` : ''}</dl>
+    <p class="mut small t19-lg" style="margin:10px 0 0"><span class="t19-k me" aria-hidden="true"></span>내 근무 <span class="t19-k tw" aria-hidden="true"></span>그쪽 근무 (한국 시각 0–24시)</p>${tzBar(p)}${!O.length ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">내 근무와 겹치는 시간이 없어요. 급한 일은 예약 메시지로 남기고, 회의는 한쪽이 일찍·늦게 맞춰야 해요.</p>` : ''}
+    ${t9Off()}<div class="btns" style="margin-top:12px"><button type="button" class="btn pri" data-a="dlg" data-v="t19tzsend:${p.id}">${ic('send', 's')} ${st[0] === 'on' ? '메시지 보내기' : '그쪽 아침에 보내기'}</button><button type="button" class="btn" data-a="dlg" data-v="t19tzed:${p.id}">${ic('edit', 's')} 고치기</button></div></section>`;
+  const hol = `<section class="card" aria-labelledby="tzy-h">${cardH(`<span id="tzy-h" tabindex="-1">현지 휴일 ${H.length}개</span>`, `<button type="button" class="btn sm" data-a="dlg" data-v="t19tzhol:${p.id}">${ic('plus', 's')} 휴일 더하기</button>`, 'h3')}
+    ${H.length ? `<div class="list">${H.map(h => `<div class="row t9-row t16-ib"><span class="tx"><b>${dkDay(h.d)} · ${esc(h.n)}</b><small>${dd(h.d) === 0 ? '오늘' : dd(h.d) > 0 ? `${dd(h.d)}일 뒤` : '어제'}</small></span><span class="meta"><span class="btns"><button type="button" class="btn sm gh" data-a="t19tzhx" data-v="${p.id}:${h.d}" aria-label="${esc(h.n)} 휴일 지우기">지우기</button></span></span></div>`).join('')}</div>` : `<p class="mut small" style="margin:0">등록한 현지 휴일이 없어요. 그 나라 공휴일을 더해 두면 그날은 예약을 건너뛰어요.</p>`}</section>`;
+  const msg = `<section class="card" aria-labelledby="tzs-h">${cardH(`<span id="tzs-h" tabindex="-1">보낸·예약한 메시지 ${M.length}개</span>`, '', 'h3')}${M.length ? `<ul class="t9-log">${M.map(m => `<li><b>${dkDay(m.d)} ${m.t}</b> ${m.st === 'sent' ? '보냄' : '예약'} · ${esc(m.x)}${m.pend ? ' · 보낼 예정' : ''}</li>`).join('')}</ul>` : `<p class="mut small" style="margin:0">아직 주고받은 메시지가 없어요.</p>`}</section>`;
+  const dl = `<section class="card" aria-labelledby="tzx-h"><h3 id="tzx-h" class="t9-h3" tabindex="-1">관리</h3><p class="mut small" style="margin:0 0 8px">더 연락하지 않는 동료는 지워요. 예약한 메시지도 함께 지워져요.</p><div class="btns"><button type="button" class="btn dng" data-a="t19tzdel" data-v="${p.id}">${ic('trash', 's')} 지우기</button></div></section>`;
+  return `<div class="twocol"><div>${head}${hol}</div><div>${msg}${dl}</div></div>`;
+}
+
+/* ---------- 10종19차: 업무 보안 점검 (이달 점검 항목 체크 · 방법 안내 · 팀 이행(팀장) · 남은 사람 알림 · 보안 사고·의심 메일 신고 → 보안팀 답) ---------- */
+const SCG = ['기기', '계정', '자료', '자리'];
+const SCTY = { mail: '의심 메일·문자', lost: '기기·출입증 분실', leak: '자료 잘못 보냄', etc: '기타' };
+const SCRS = { wait: ['접수 기다림', 'warn'], ack: ['보안팀 확인 중', 'c'], done: ['처리 끝', 'pos'] };
+const SCWHEN = ['방금', '오늘 오전', '어제', '그 전'];
+const scSeed = () => { const at = n => mdS(addD(TODAY, n));
+  const C = (id, g, x, why, how, go2) => Object.assign({ id, g, x, why, how }, go2 ? { go: go2 } : {});
+  return { seq: 40, mon: '11월', due: addD(TODAY, 4), it: [
+    C('s1', '기기', '화면 잠금 5분 이하로 맞추기', '자리를 비운 사이 누가 화면을 보거나 내 이름으로 메일을 보내는 일을 막아요.', ['컴퓨터 설정의 화면·잠금에서 ‘5분 뒤 잠금’을 골라요.', '자리를 뜰 때는 잠금 단축키로 바로 잠가요.']),
+    C('s2', '계정', '사내 계정 2단계 인증 켜기', '비밀번호가 새어 나가도 내 휴대폰 확인 없이는 로그인할 수 없어요.', ['사내 계정 설정 → 보안 → 2단계 인증을 켜요.', '인증 앱이나 문자 중 하나를 골라 확인해요.'], 'settings'),
+    C('s3', '기기', '운영체제·보안 업데이트 하기', '알려진 허점을 막는 가장 쉬운 방법이에요. 미루면 공격 대상이 돼요.', ['설정의 업데이트에서 기다리는 업데이트를 모두 설치해요.', '다시 시작이 필요하면 점심시간에 해요.']),
+    C('s4', '기기', '백신 프로그램 최신으로', '새로 나온 악성 프로그램을 알아보려면 백신이 최신이어야 해요.', ['작업 표시줄의 보안 프로그램을 열어 ‘지금 업데이트’를 눌러요.', '전체 검사를 한 번 돌려요.']),
+    C('s5', '계정', '비밀번호 90일 안에 바꾸기', '오래 쓴 비밀번호는 다른 곳에서 새어 나갔을 수 있어요.', ['사내 계정 설정에서 비밀번호를 바꿔요.', '다른 사이트에서 쓰는 비밀번호와 다르게 정해요.']),
+    C('s6', '자료', '개인 USB·외장 디스크의 업무 파일 지우기', '잃어버리기 쉬운 저장 장치에 고객 정보가 남으면 큰 사고가 돼요.', ['개인 저장 장치에 남은 업무 파일을 팀 파일함으로 옮겨요.', '옮긴 뒤 저장 장치에서는 지워요.']),
+    C('s7', '자료', '외부 공유 링크 정리하기', '끝난 일의 공유 링크가 열려 있으면 누구나 파일을 볼 수 있어요.', ['파일함에서 ‘링크로 공유한 파일’을 확인해요.', '더 필요 없는 링크는 공유를 꺼요.'], 'files'),
+    C('s8', '자리', '책상 위 출력물·메모 치우기', '퇴근 뒤 책상에 남은 출력물과 비밀번호 메모는 누구나 볼 수 있어요.', ['고객 정보가 있는 출력물은 파쇄함에 넣어요.', '모니터에 붙인 메모를 떼요.'])],
+    dn: { s1: at(-3) + ' 10:12', s3: at(-2) + ' 12:40', s5: at(-1) + ' 09:30' },
+    tm: { sy: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'], jh: ['s1', 's2', 's3', 's4', 's5'], hn: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'], mj: ['s1', 's2'], yn: [] },
+    nag: '', rp: [
+      { id: 'sr1', ty: 'mail', x: '택배 주소를 확인하라며 링크를 누르게 하는 메일이 왔어요. 보낸 주소가 이상해요.', when: '그 전', at: at(-6) + ' 15:20', by: 'me', st: 'done', ans: '피싱 메일이 맞아요. 전사에서 차단했어요. 알려 주셔서 고마워요.', h: [{ at: at(-5) + ' 10:00', by: '', x: '보안팀 · 처리 끝' }, { at: at(-6) + ' 15:20', by: 'me', x: '신고를 올렸어요' }] },
+      { id: 'sr2', ty: 'mail', x: '대표 이름으로 상품권을 사 달라는 문자가 왔어요.', when: '어제', at: at(-1) + ' 18:05', by: 'mj', st: 'wait', h: [{ at: at(-1) + ' 18:05', by: 'mj', x: '신고를 올렸어요' }] }] };
+};
+const scIt = id => T19.sc.it.find(x => x.id === id);
+const scDone = id => !!T19.sc.dn[id];
+const scLeft = () => T19.sc.it.filter(x => !scDone(x.id));
+const scPct = () => Math.round((T19.sc.it.length - scLeft().length) * 100 / Math.max(1, T19.sc.it.length));
+const scTeam = () => Object.keys(T19.sc.tm).filter(p => p !== 'me' && P(p).n !== '알 수 없음');
+const scTn = p => (T19.sc.tm[p] || []).filter(id => scIt(id)).length;
+const scLate = () => scTeam().filter(p => scTn(p) < T19.sc.it.length);
+const scTeamPct = () => { const T = scTeam(), all = T.length * T19.sc.it.length + T19.sc.it.length; return all ? Math.round((T.reduce((s, p) => s + scTn(p), 0) + (T19.sc.it.length - scLeft().length)) * 100 / all) : 0; };
+const scDday = () => { const n = dd(T19.sc.due); return n > 0 ? `D-${n}` : n === 0 ? '오늘 마감' : `${-n}일 지남`; };
+const scMineR = () => T19.sc.rp.filter(r => r.by === 'me');
+const scById = id => T19.sc.rp.find(x => x.id === id);
+function scItem(x) {
+  const d = scDone(x.id);
+  return `<div class="t17-it"><label class="chk t3-chk"><input type="checkbox" data-a="t19scck" data-v="${x.id}" ${d ? 'checked' : ''}>${esc(x.x)}</label><span class="t17-im small">${d ? `<span class="mut">${esc(T19.sc.dn[x.id])}</span>` : ''}${x.pend ? bdg('보낼 예정', 'warn') : ''}<button type="button" class="btn sm gh" data-a="go" data-v="secd:${x.id}" aria-label="${esc(x.x)} 방법 보기">방법</button></span></div>`;
+}
+const scRpRow = r => `<button type="button" class="row t9-row" data-a="go" data-v="secr:${r.id}"><span class="chav" aria-hidden="true">${ic('shd', 's')}</span><span class="tx"><b>${SCTY[r.ty]}</b><small>${esc(r.at)} · ${esc(r.x.slice(0, 28))}${r.x.length > 28 ? '…' : ''}${r.pend ? ' · 보낼 예정' : ''}</small></span><span class="meta">${bdg(SCRS[r.st][0], SCRS[r.st][1])}</span></button>`;
+function vSec() {
+  const L = scLeft(), p = scPct(), My = scMineR();
+  return `<section class="card t9-hd" aria-labelledby="sc-h"><h2 id="sc-h" tabindex="-1">업무 보안 점검</h2><p class="mut" style="margin:2px 0 0">매달 한 번 내 컴퓨터·계정·자료·자리를 스스로 점검해요. 항목마다 방법이 있어 5분이면 끝나요. 의심 메일이나 분실은 바로 보안팀에 신고해요.</p>
+    <div class="lvnum" style="margin:12px 0 0"><div><b>${T19.sc.it.length - L.length}/${T19.sc.it.length}</b><small>${esc(T19.sc.mon)} 내 점검</small></div><div><b>${scDday()}</b><small>마감 ${mdS(T19.sc.due)}</small></div><div><b>${scTeamPct()}%</b><small>팀 이행률</small></div></div>
+    <span class="bar t16-bar" aria-hidden="true" style="margin-top:10px"><i style="width:${p}%"></i></span>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn" data-a="dlg" data-v="t19screp">${ic('shd', 's')} 보안 사고 신고</button></div></section>
+  <div class="twocol" style="margin-top:14px"><div><section class="card" aria-labelledby="scl-h">${cardH(`<span id="scl-h" tabindex="-1">${esc(T19.sc.mon)} 점검 항목 ${T19.sc.it.length}개</span>`, '', 'h3')}${fmsg('scc')}
+    ${L.length ? '' : `<p class="small" role="status" style="margin:0 0 8px">${bdg('이달 점검 끝', 'pos')} 모든 항목을 마쳤어요. 고마워요!</p>`}
+    ${SCG.map(g => { const X = T19.sc.it.filter(x => x.g === g); return X.length ? `<h4 class="t19-g">${esc(g)} <span class="mut small">${X.filter(x => scDone(x.id)).length}/${X.length}</span></h4><div class="t17-its" role="group" aria-label="${esc(g)} 점검">${X.map(scItem).join('')}</div>` : ''; }).join('')}</section></div>
+  <div>${isLead() ? `<section class="card" aria-labelledby="sct-h">${cardH(`<span id="sct-h" tabindex="-1">팀 이행 · 남은 사람 ${scLate().length}명</span>`, '', 'h3')}${fmsg('scn')}
+    <div class="list">${scTeam().map(q => { const n = scTn(q), all = T19.sc.it.length; return `<div class="row t9-row t16-ib"><span class="tx"><b>${esc(t10Who(q))}</b><span class="bar t16-bar" aria-hidden="true"><i style="width:${Math.round(n * 100 / all)}%"></i></span><small>${n}/${all} 끝</small></span><span class="meta">${n >= all ? bdg('끝', 'pos') : bdg(`남은 ${all - n}개`, 'warn')}</span></div>`; }).join('')}</div>
+    ${t9Off()}<div class="btns" style="margin-top:10px"><button type="button" class="btn" data-a="t19scnag">${ic('send', 's')} 남은 사람에게 알리기</button></div>${T19.sc.nag ? `<p class="mut small" style="margin:6px 0 0">${esc(T19.sc.nag)}에 팀 채널로 알렸어요.</p>` : ''}</section>` : ''}
+    <section class="card" aria-labelledby="scr-h">${cardH(`<span id="scr-h" tabindex="-1">내 신고 ${My.length}건</span>`, `<button type="button" class="btn sm" data-a="dlg" data-v="t19screp">${ic('plus', 's')} 신고</button>`, 'h3')}${My.length ? `<div class="list">${My.map(scRpRow).join('')}</div>` : `<p class="mut small" style="margin:0">올린 신고가 없어요. 이상한 메일은 링크를 누르지 말고 신고만 해 주세요.</p>`}</section>
+    <section class="card" aria-labelledby="sci-h"><h3 id="sci-h" class="t9-h3">${ic('clock')}의심 메일 알아보기</h3><ul class="t10-ul small"><li>급하다며 링크·첨부를 열게 하거나 상품권·송금을 부탁해요.</li><li>보낸 주소가 회사 주소와 한두 글자 달라요.</li><li>로그인 화면처럼 보이는 곳에 비밀번호를 넣게 해요.</li></ul></section></div></div>`;
+}
+function vSecd() {
+  const x = scIt(S.nav.p);
+  if (!x) return `<div class="card">${empty('shd', '점검 항목을 찾을 수 없어요', '없는 항목이에요.', `<button type="button" class="btn" data-a="tab" data-v="sec">업무 보안 점검으로</button>`)}</div>`;
+  const d = scDone(x.id), T = isLead() ? scTeam() : [];
+  const head = `<section class="card" aria-labelledby="scd-h"><div class="btns" style="margin-bottom:8px">${bdg(esc(x.g), 'c')}${d ? bdg('끝', 'pos') : bdg(scDday(), dd(T19.sc.due) <= 1 ? 'neg' : 'warn')}${x.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="scd-h" tabindex="-1" class="t2-h">${esc(x.x)}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>왜 필요해요</dt><dd>${esc(x.why)}</dd>${d ? `<dt>끝낸 때</dt><dd>${esc(T19.sc.dn[x.id])}</dd>` : ''}</dl>
+    <h3 class="t9-h3" style="margin-top:12px">이렇게 해요</h3><ol class="t10-ul small">${x.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    ${t9Off()}<div class="btns" style="margin-top:12px"><button type="button" class="btn ${d ? '' : 'pri'}" data-a="t19scck" data-v="${x.id}">${d ? '다시 열기' : '다 했어요'}</button>${x.go ? `<button type="button" class="btn" data-a="go" data-v="${x.go}">${x.go === 'files' ? '파일함 열기' : '설정 열기'}</button>` : ''}</div></section>`;
+  const tm = isLead() ? `<section class="card" aria-labelledby="scm-h">${cardH(`<span id="scm-h">팀원 이행</span>`, '', 'h3')}<ul class="t10-ul small">${T.map(p => `<li>${esc(t10Who(p))} · ${(T19.sc.tm[p] || []).includes(x.id) ? '끝' : '아직'}</li>`).join('')}</ul></section>` : '';
+  const nx = scLeft().filter(y => y !== x)[0];
+  const nxt = `<section class="card" aria-labelledby="scn-h"><h3 id="scn-h" class="t9-h3">${ic('shd')}남은 항목 ${scLeft().length}개</h3>${nx ? `<div class="list">${[nx].map(y => `<button type="button" class="row t9-row" data-a="go" data-v="secd:${y.id}"><span class="tx"><b>${esc(y.x)}</b><small>${esc(y.g)}</small></span></button>`).join('')}</div>` : `<p class="mut small" style="margin:0">${d ? '이달 점검을 모두 마쳤어요.' : '이 항목만 남았어요.'}</p>`}</section>`;
+  return `<div class="twocol"><div>${head}</div><div>${nxt}${tm}</div></div>`;
+}
+function vSecr() {
+  const r = scById(S.nav.p);
+  if (!r || (r.by !== 'me' && !isLead())) return `<div class="card">${empty('shd', '신고를 찾을 수 없어요', '취소했거나 없는 신고예요.', `<button type="button" class="btn" data-a="tab" data-v="sec">업무 보안 점검으로</button>`)}</div>`;
+  const head = `<section class="card" aria-labelledby="srd-h"><div class="btns" style="margin-bottom:8px">${bdg(SCRS[r.st][0], SCRS[r.st][1])}${r.pend ? bdg('보낼 예정', 'warn') : ''}</div><h2 id="srd-h" tabindex="-1" class="t2-h">${SCTY[r.ty]}</h2>
+    <dl class="kv" style="margin-top:12px"><dt>올린 때</dt><dd>${esc(r.at)} · ${esc(t10Who(r.by))}</dd><dt>일어난 때</dt><dd>${esc(r.when)}</dd><dt>내용</dt><dd>${esc(r.x)}</dd><dt>보안팀 답</dt><dd>${r.ans ? esc(r.ans) : '아직 답이 없어요. 보통 2시간 안에 확인해요.'}</dd></dl>
+    ${r.ty === 'mail' && r.st !== 'done' ? `<p class="small t10-warn" role="note" style="margin:10px 0 0">답이 올 때까지 그 메일의 링크·첨부는 열지 말고 지우지도 말아 주세요.</p>` : ''}
+    ${r.st === 'wait' && r.by === 'me' ? `<div class="btns" style="margin-top:12px"><button type="button" class="btn gh" data-a="t19scrx" data-v="${r.id}">신고 취소</button></div>` : ''}</section>`;
+  const lg = `<section class="card" aria-labelledby="srh-h">${cardH(`<span id="srh-h">기록 ${r.h.length}개</span>`, '', 'h3')}${t16LogL(r.h)}</section>`;
+  return `<div class="twocol"><div>${head}</div><div>${lg}</div></div>`;
+}
+
+/* ---------- 10종19차: 실시간 데모 · 대기열 · 히어로 · 비서 ---------- */
+RTEV.push(['id', '아이디어 제안 소식', 'idb'], ['tz', '해외 동료 메시지', 'glb'], ['sc', '보안 점검 소식', 'shd']);
+const T19RT = {
+  id: () => {
+    if (isLead()) { const C = [['출근 전 서버 비용 알림 받기', '도구', '밤새 테스트 서버가 켜져 있어 비용이 새요.', '매일 오전 8시에 켜져 있는 테스트 서버 목록과 비용을 알려 줘요.'], ['회의록 담당 돌아가며 맡기', '업무 방식', '회의록을 늘 같은 사람이 써요.', '정기 회의 회의록 담당을 매주 돌아가며 정해요.']];
+      const c = C.find(([t]) => !T19.id.i.some(i => i.ti === t)); if (!c) { toast('새 제안이 없어요'); return null; }
+      const by = 'hn', i = { id: n19('id', 'id'), ti: c[0], g: c[1], by, at: mdS(TODAY), why: c[2], how: c[3], up: [], st: 'new', c: [], h: [{ at: t3Now(), by, x: '제안을 올렸어요' }] }; T19.id.i.push(i); t19Save('id');
+      return { id: nid('o'), k: 'xtra', x: `${P(by).n}${__jo(P(by).n, '이(가)')} 새 아이디어 ‘${i.ti}’${__jo(i.ti, '을(를)')} 올렸어요`, t: nowHM(), go: ['idead', i.id] }; }
+    const i = idWait().find(z => z.by === 'me' && !z.pend);
+    if (!i) { const o = T19.id.i.find(z => z.st === 'new' && z.by !== 'me' && !z.up.includes('sy')); if (!o) { toast('새 제안 소식이 없어요'); return null; }
+      o.up.push('sy'); t19Save('id'); return { id: nid('o'), k: 'xtra', x: `${P('sy').n}${__jo(P('sy').n, '이(가)')} ‘${o.ti}’에 공감했어요 · 공감 ${o.up.length}`, t: nowHM(), go: ['idead', o.id] }; }
+    i.st = 'ok'; i.own = 'me'; i.due = addD(TODAY, 14); i.rs = '좋은 생각이에요. 직접 맡아서 2주 안에 해 봐요.'; i.dec = mdS(TODAY); t19Log(i, '채택 · 실행 담당 ' + P('me').n, t10Lead()); t19Save('id');
+    return { id: nid('o'), k: 'xtra', x: `${P(t10Lead()).n} 팀장이 내 제안 ‘${i.ti}’${__jo(i.ti, '을(를)')} 채택했어요 · 실행 담당은 나`, t: nowHM(), go: ['idead', i.id] }; },
+  tz: () => {
+    const m = tzWait().find(z => !z.pend);
+    if (m) { const p = tzById(m.to); m.st = 'sent'; m.sent = t3Now(); t19Save('tz');
+      return { id: nid('o'), k: 'xtra', x: `예약한 메시지를 ${p ? p.nm : ''}에게 보냈어요 · 현지 ${p ? p.ws : 9}시 근무 시작`, t: nowHM(), go: p ? ['tzd', p.id] : ['tz', null] }; }
+    const H = tzHolSoon()[0]; if (!H) { toast('새 해외 동료 소식이 없어요'); return null; }
+    return { id: nid('o'), k: 'xtra', x: `${H.p.city} ${H.h.n} · ${dkDay(H.h.d)} ${H.p.nm.split(' ')[0]} 쉬어요 · 급한 일은 미리 보내 두세요`, t: nowHM(), go: ['tzd', H.p.id] }; },
+  sc: () => {
+    const r = scMineR().find(z => z.st !== 'done' && !z.pend);
+    if (r) { const st = r.st === 'wait' ? 'ack' : 'done'; r.st = st; if (st === 'ack') r.ans = r.ty === 'mail' ? '받았어요. 보낸 주소를 막고 같은 메일을 받은 사람이 있는지 보고 있어요.' : r.ty === 'lost' ? '받았어요. 기기 원격 잠금을 걸었어요. 찾으면 바로 알려 주세요.' : '받았어요. 받은 사람에게 지워 달라고 요청하고 있어요.'; else r.ans = (r.ans ? r.ans + ' ' : '') + '처리를 마쳤어요. 알려 주셔서 고마워요.';
+      t19Log(r, `보안팀 · ${SCRS[st][0]}`, ''); t19Save('sc');
+      return { id: nid('o'), k: 'xtra', x: `보안팀이 내 신고(${SCTY[r.ty]})${st === 'ack' ? '를 확인하고 있어요' : ' 처리를 마쳤어요'}`, t: nowHM(), go: ['secr', r.id] }; }
+    const q = scLate()[0]; if (!q) { toast('새 보안 점검 소식이 없어요'); return null; }
+    const nx = T19.sc.it.find(x => !(T19.sc.tm[q] || []).includes(x.id)); (T19.sc.tm[q] = T19.sc.tm[q] || []).push(nx.id); t19Save('sc');
+    return { id: nid('o'), k: 'xtra', x: `${P(q).n}${__jo(P(q).n, '이(가)')} 보안 점검 ‘${nx.x}’${__jo(nx.x, '을(를)')} 마쳤어요 · ${scTn(q)}/${T19.sc.it.length}`, t: nowHM(), go: ['sec', null] }; }
+};
+function t19Flush(it) {
+  const a = String(it.ref).split(':')[0];
+  if (it.kind === 't19id') { const i = idById(a); if (i) { delete i.pend; i.c.forEach(c => delete c.pend); } }
+  else if (it.kind === 't19tz') { const m = T19.tz.s.find(x => x.id === a); if (m) delete m.pend; }
+  else if (it.kind === 't19sc') { const r = scById(a) || scIt(a); if (r) delete r.pend; }
+  else return false;
+  t19SaveAll(); return true;
+}
+function t19Hero() {
+  const L = [];
+  if (isLead()) { const W2 = idWait(); if (W2.length) L.push({ k: 'id:w', i: 'idb', tag: '아이디어 제안함', t: `검토할 제안 ${W2.length}개`, s: `공감 많은 제안 · ${W2[0].ti} (공감 ${W2[0].up.length})`, b: '검토하기', a: 'go', v: 'idead:' + W2[0].id }); }
+  else { const R = idMyRun()[0]; if (R) L.push({ k: 'id:run', i: 'idb', tag: '아이디어 제안함', t: `맡은 개선 · ${R.ti}`, s: `${dkDay(R.due)}까지 · 실행이 끝나면 표시해 주세요`, b: '제안 보기', a: 'go', v: 'idead:' + R.id }); }
+  const H = tzHolSoon().find(x => dd(x.h.d) <= 1); if (H) L.push({ k: 'tz:hol:' + H.p.id, i: 'glb', tag: '해외 동료', t: `${H.p.city} ${dd(H.h.d) === 0 ? '오늘' : '내일'} 휴일 · ${H.h.n}`, s: `${H.p.nm} 쉬어요 · 급한 일은 오늘 보내 두세요`, b: '동료 보기', a: 'go', v: 'tzd:' + H.p.id });
+  if (scLeft().length && dd(T19.sc.due) <= 5) L.push({ k: 'sc:due', i: 'shd', tag: '보안 점검', t: `${T19.sc.mon} 보안 점검 ${scDday()} · 남은 항목 ${scLeft().length}개`, s: isLead() ? `팀 이행률 ${scTeamPct()}% · 남은 사람 ${scLate().length}명` : scLeft().slice(0, 2).map(x => x.x).join(', '), b: '점검하기', a: 'go', v: 'sec' });
+  return L;
+}
+AIQ.push('검토할 아이디어 제안 있어?', '해외 동료들 지금 현지 시간 알려 줘', '이번 달 보안 점검 얼마나 했어?');
+function t19Ai(s) {
+  if (/아이디어|제안함|개선제안|제안검토|검토할제안/.test(s)) { const W2 = idWait(), R = idRun();
+    return { x: `검토 기다리는 제안 ${W2.length}개${W2.length ? `:\n${W2.map(i => `· ${i.ti} — ${P(i.by).n} · 공감 ${i.up.length}`).join('\n')}` : ''}\n실행 중 ${R.length}개${R.length ? ` (${R.map(i => `${i.ti} · ${P(i.own).n} ${mdS(i.due)}까지`).join(', ')})` : ''}`,
+      go: [['아이디어 제안함', 'go', 'idea']].concat(W2[0] ? [[W2[0].ti.slice(0, 14), 'go', 'idead:' + W2[0].id]] : []) }; }
+  if (/시차|현지시간|현지시각|해외동료|해외지사|그쪽시간/.test(s)) { const A = T19.tz.p;
+    return { x: A.length ? `지금 한국 ${t19HM(tzNow())} 기준:\n${A.map(p => { const L = tzLoc(p), O = tzOver([p]); return `· ${p.nm}(${p.city}) — 현지 ${t19HM(L.min)} · ${tzSt(p)[1]} · ${O.length ? `겹치는 시간 ${tzRange(O)}` : '겹치는 시간 없음'}`; }).join('\n')}${tzHolSoon().length ? `\n7일 안 현지 휴일: ${tzHolSoon().map(x => `${x.p.city} ${mdS(x.h.d)} ${x.h.n}`).join(', ')}` : ''}` : '등록한 해외 동료가 없어요.',
+      go: [['해외 동료 시차', 'go', 'tz']] }; }
+  if (/보안점검|보안사고|보안신고|피싱|의심메일|2단계인증/.test(s)) { const L = scLeft();
+    return { x: `${T19.sc.mon} 보안 점검 ${T19.sc.it.length - L.length}/${T19.sc.it.length} · 마감 ${mdS(T19.sc.due)}(${scDday()})${L.length ? `\n남은 항목: ${L.map(x => x.x).join(', ')}` : '\n모두 마쳤어요.'}${isLead() ? `\n팀 이행률 ${scTeamPct()}%${scLate().length ? ` · 남은 사람 ${scLate().map(p => P(p).n).join(', ')}` : ''}` : ''}\n의심 메일은 링크를 누르지 말고 보안 사고 신고로 알려 주세요.`,
+      go: [['업무 보안 점검', 'go', 'sec']].concat(L[0] ? [[L[0].x.slice(0, 14), 'go', 'secd:' + L[0].id]] : []) }; }
+  return null;
+}
+
+/* ---------- 10종19차: 화면 · 위젯 · 메뉴 · 최근 사용 ---------- */
+Object.assign(VIEWS, {
+  idea: { t: '아이디어 제안함', root: 'idea', r: vIdea }, idead: { t: '제안', root: 'idea', r: vIdead, sub: true },
+  tz: { t: '해외 동료 시차', root: 'tz', r: vTz }, tzd: { t: '해외 동료', root: 'tz', r: vTzd, sub: true },
+  sec: { t: '보안 점검', root: 'sec', r: vSec }, secd: { t: '점검 항목', root: 'sec', r: vSecd, sub: true }, secr: { t: '보안 신고', root: 'sec', r: vSecr, sub: true }
+});
+Object.assign(WIDGETS, { idea: '아이디어 제안함', tz: '해외 동료 시차', sec: '보안 점검' });
+MENU[0][1].push(['tz', '해외 동료 시차', 'glb']);
+MENU[1][1].push(['sec', '업무 보안 점검', 'shd']);
+MENU[3][1].push(['idea', '아이디어 제안함', 'idb']);
+Object.assign(REC, {
+  idead: p => { const i = idById(p); return i && ['제안', i.ti, 'idb']; },
+  tzd: p => { const q = tzById(p); return q && ['해외 동료', `${q.nm} · ${q.city}`, 'glb']; },
+  secd: p => { const x = scIt(p); return x && ['보안 점검', x.x, 'shd']; },
+  secr: p => { const r = scById(p); return r && ['보안 신고', SCTY[r.ty], 'shd']; }
+});
+Object.assign(W, {
+  idea: () => { const W2 = idWait();
+    return `${cardH(`<span id="w-idea">아이디어 제안함</span>`, more('idea', '', '아이디어 제안함 열기'))}<p class="small" style="margin:0 0 6px">검토 기다림 ${W2.length}개 · 실행 중 ${idRun().length}개</p>${W2.length ? `<div class="list">${W2.slice(0, 2).map(idRow).join('')}</div>` : `<button type="button" class="btn" data-a="dlg" data-v="t19idnew">아이디어 올리기</button>`}`; },
+  tz: () => { const A = T19.tz.p.slice(0, 3);
+    return `${cardH(`<span id="w-tz">해외 동료 시차</span>`, more('tz', '', '해외 동료 시차 열기'))}${A.length ? `<div class="list">${A.map(p => { const st = tzSt(p); return `<button type="button" class="row t9-row" data-a="go" data-v="tzd:${p.id}"><span class="tx"><b>${esc(p.city)} <span class="t12-nw">${t19HM(tzLoc(p).min)}</span></b><small>${esc(p.nm)}</small></span><span class="meta">${bdg(st[1].split(' · ')[0], st[2])}</span></button>`; }).join('')}</div>` : `<p class="mut small" style="margin:0">등록한 해외 동료가 없어요.</p>`}`; },
+  sec: () => { const L = scLeft();
+    return `${cardH(`<span id="w-sec">보안 점검</span>`, more('sec', '', '업무 보안 점검 열기'))}<div class="now"><div><div class="kpi">${T19.sc.it.length - L.length}<small class="t8-u">/${T19.sc.it.length}</small></div><div class="mut small">${esc(T19.sc.mon)} 점검 · 마감 ${mdS(T19.sc.due)} ${scDday()}</div></div>
+      <button type="button" class="btn" data-a="go" data-v="sec">${L.length ? '점검하기' : '결과 보기'}</button></div>`; }
+});
+
+/* ---------- 10종19차: 상태 읽기 ---------- */
+const T19DEF = { id: idSeed, tz: tzSeed, sc: scSeed };
+const T19OK = { id: o => Array.isArray(o.i), tz: o => Array.isArray(o.p) && Array.isArray(o.s) && o.me, sc: o => Array.isArray(o.it) && Array.isArray(o.rp) && o.dn && o.tm };
+function t19Init(fresh) {
+  Object.keys(T19K0).forEach(k => { T19K[k] = pkey(T19K0[k]); });
+  Object.keys(T19K).forEach(k => { let o = null; if (!fresh) { try { o = JSON.parse(localStorage.getItem(T19K[k]) || 'null'); } catch (e) { o = null; } }
+    T19[k] = o && typeof o === 'object' && T19OK[k](o) ? o : swapIds(T19DEF[k]()); });
+  S.t19 = {};
+  Object.keys(WIDGETS).forEach(k => { if (!S.pf.home.order.includes(k)) S.pf.home.order.push(k); });
+  if (!S.d.t19) { S.d.t19 = 1;   // 저장은 다음 동작 때
+    const N = [], W2 = idWait().length, H = tzHolSoon()[0], L = scLeft().length;
+    if (isLead() && W2) N.push({ id: 't19o1', k: 'xtra', x: `아이디어 제안함 · 검토할 제안 ${W2}개가 기다려요`, t: '08:50', go: ['idea', null] });
+    else if (idMine().length) N.push({ id: 't19o1', k: 'xtra', x: `내 제안 ${idMine().length}개 · 검토 결과를 확인해 보세요`, t: '08:50', go: ['idea', null] });
+    if (H) N.push({ id: 't19o2', k: 'xtra', x: `${H.p.city} ${dkDay(H.h.d)} ${H.h.n} · ${H.p.nm.split(' ')[0]} 쉬어요`, t: '어제', go: ['tzd', H.p.id], r: true });
+    if (L) N.push({ id: 't19o3', k: 'xtra', x: `${T19.sc.mon} 보안 점검 · 마감 ${mdS(T19.sc.due)} · 남은 항목 ${L}개`, t: '08:30', go: ['sec', null] });
+    S.d.noti.push(...N); }
+}
+
+/* ---------- 10종19차: 대화상자 ---------- */
+const tzAmL = nx => `그쪽 다음 근무 시작 · 한국 ${nx ? `${mdS(nx.d)} ${nx.t}` : '-'}`;
+const tzNowL = on => on ? '지금 보내기 · 근무 중' : '지금 보내기 · 근무 시간 아님';
+LIVE.t19tzto = t => { const p = tzById(t.value); if (!p) return; const a = $('#tzs-am'), b = $('#tzs-now'); if (a) a.textContent = tzAmL(tzNext(p)); if (b) b.textContent = tzNowL(tzSt(p)[0] === 'on'); };   // 10종19차: 받는 동료를 바꾸면 보낼 시각 안내만 다시 써요
+const tzForm = (f, p) => `<form data-f="${f}"${p ? ` data-v="${p.id}"` : ''} novalidate><p class="mut small" style="margin:-4px 0 12px">${p ? '서머타임이 바뀌면 시간대를 고쳐 주세요.' : '자주 연락하는 해외 동료의 도시와 현지 근무 시간을 적어요.'}</p>
+      <div class="grid2"><div class="fld"><label for="tzn-n">이름</label><input class="in" id="tzn-n" name="nm" maxlength="20" placeholder="예: 엠마 윌슨" value="${esc(fv('nm', p ? p.nm : ''))}" ${ferr('tzn')}>${fmsg('tzn')}</div>
+      <div class="fld"><label for="tzn-c">도시</label><input class="in" id="tzn-c" name="city" maxlength="16" placeholder="예: 샌프란시스코" value="${esc(fv('city', p ? p.city : ''))}" ${ferr('tzc')}>${fmsg('tzc')}</div></div>
+      <div class="fld"><label for="tzn-o">소속·하는 일 (선택)</label><input class="in" id="tzn-o" name="org" maxlength="30" placeholder="예: 결제 협력사 · 제품 담당" value="${esc(fv('org', p ? p.org : ''))}"></div>
+      <div class="fld"><label for="tzn-z">시간대</label><select class="in" id="tzn-z" name="off">${TZOFF.map(o => opt(o, `${tzOffL(o)} · ${tzGap({ off: o })}`, fv('off', p ? p.off : 1))).join('')}</select></div>
+      <div class="grid2"><div class="fld"><label for="tzn-s">현지 근무 시작</label><select class="in" id="tzn-s" name="ws" ${ferr('tzw')}>${[6, 7, 8, 9, 10, 11, 12].map(h => opt(h, `${h}시`, fv('ws', p ? p.ws : 9))).join('')}</select>${fmsg('tzw')}</div>
+      <div class="fld"><label for="tzn-e">현지 근무 끝</label><select class="in" id="tzn-e" name="we">${[14, 15, 16, 17, 18, 19, 20, 21, 22].map(h => opt(h, `${h}시`, fv('we', p ? p.we : 18))).join('')}</select></div></div>
+      <div class="fld"><label for="tzn-m">메모 (선택)</label><input class="in" id="tzn-m" name="note" maxlength="40" placeholder="예: 금요일은 일찍 끝나요" value="${esc(fv('note', p ? p.note : ''))}"></div>${foot(p ? '고치기' : '더하기')}</form>`;
+Object.assign(DLG, {
+  t19idnew: () => ({ t: '아이디어 올리기', b: `<form data-f="t19idnew" novalidate><p class="mut small" style="margin:-4px 0 12px">팀 모두가 볼 수 있게 올라가요. 무엇이 불편한지와 어떻게 바꾸면 좋을지 함께 적어 주세요.</p>
+      <div class="fld"><label for="idn-t">제목</label><input class="in" id="idn-t" name="ti" maxlength="40" placeholder="예: 금요일 오후는 회의 없는 시간으로" value="${esc(fv('ti', ''))}" ${ferr('idt')}>${fmsg('idt')}</div>
+      <div class="fld"><label for="idn-g">묶음</label><select class="in" id="idn-g" name="g">${IDG.map(g => opt(g, g, fv('g', IDG[0]))).join('')}</select></div>
+      <div class="fld"><label for="idn-w">지금 불편한 점</label><textarea class="in" id="idn-w" name="why" maxlength="120" placeholder="예: 금요일 오후에 회의가 몰려 마무리 작업을 밤에 해요" ${ferr('idw')}>${esc(fv('why', ''))}</textarea>${fmsg('idw')}</div>
+      <div class="fld"><label for="idn-h">이렇게 바꿔요</label><textarea class="in" id="idn-h" name="how" maxlength="160" placeholder="예: 금요일 13시 이후에는 정기 회의를 잡지 않아요" ${ferr('idh')}>${esc(fv('how', ''))}</textarea>${fmsg('idh')}</div>${t9Off()}${foot('올리기')}</form>` }),
+  t19idcm: o => { const i = idById(o.a); if (!i) return { t: '댓글 쓰기', b: t19No('댓글을 쓸 수 없어요', '지웠거나 없는 제안이에요.', 'idb') };
+    return { t: '댓글 쓰기', b: `<form data-f="t19idcm" data-v="${i.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(i.ti)}</p>
+      <div class="fld"><label for="idc-x">댓글</label><textarea class="in" id="idc-x" name="x" maxlength="120" placeholder="예: QA 항목도 같이 넣어 주시면 좋겠어요" ${ferr('idc')}>${esc(fv('x', ''))}</textarea>${fmsg('idc')}</div>${t9Off()}${foot('남기기')}</form>` }; },
+  t19iddec: o => { const i = idById(o.a);
+    if (!i || !isLead() || i.st !== 'new') return { t: '제안 검토', b: t19No('검토할 수 없어요', '이미 검토했거나 팀장님만 검토할 수 있어요.', 'idb') };
+    const st = fv('st', 'ok'), D = t10Days(20);
+    return { t: '제안 검토', b: `<form data-f="t19iddec" data-v="${i.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(i.ti)} · ${esc(t10Who(i.by))} · 공감 ${i.up.length}</p>
+      <fieldset class="fld" style="border:0;padding:0;margin:0 0 12px">${t19Leg('결정')}${t19Rad('st', IDDEC, st)}</fieldset>
+      <div class="fld"><label for="idd-r">검토 의견 (보류·반려면 꼭)</label><textarea class="in" id="idd-r" name="rs" maxlength="120" placeholder="예: 좋아요. 한 달 써 본 뒤 다시 이야기해요" ${ferr('idr')}>${esc(fv('rs', ''))}</textarea>${fmsg('idr')}</div>
+      <div class="grid2"><div class="fld"><label for="idd-o">실행 담당 (채택일 때)</label><select class="in" id="idd-o" name="own">${TEAM.map(p => opt(p, esc(t10Who(p)), fv('own', i.by))).join('')}</select></div>
+      <div class="fld"><label for="idd-d">기한 (채택일 때)</label><select class="in" id="idd-d" name="due">${D.map(d => opt(d, dkDay(d), fv('due', D[9]))).join('')}</select></div></div>${t9Off()}${foot('결정하기')}</form>` }; },
+  t19tznew: () => ({ t: '해외 동료 더하기', b: tzForm('t19tznew') }),
+  t19tzed: o => { const p = tzById(o.a); if (!p) return { t: '동료 고치기', b: t19No('고칠 수 없어요', '지웠거나 없는 동료예요.', 'glb') }; return { t: '동료 고치기', b: tzForm('t19tzed', p) }; },
+  t19tzsend: o => { const A = T19.tz.p; if (!A.length) return { t: '그쪽 아침에 보내기', b: t19No('보낼 동료가 없어요', '해외 동료를 먼저 더해 주세요.', 'glb') };
+    const to = fv('to', o.a && tzById(o.a) ? o.a : A[0].id), p = tzById(to) || A[0], nx = tzNext(p), on = tzSt(p)[0] === 'on', wh = fv('wh', on ? 'now' : 'am');
+    return { t: '그쪽 아침에 보내기', b: `<form data-f="t19tzsend" novalidate><p class="mut small" style="margin:-4px 0 12px">상대가 밤이나 휴일이면 그쪽 다음 근무가 시작될 때 도착하게 예약해요.</p>
+      <div class="fld"><label for="tzs-p">받는 동료</label><select class="in" id="tzs-p" name="to" data-live="t19tzto">${A.map(q => opt(q.id, `${esc(q.nm)} · ${esc(q.city)} 현지 ${t19HM(tzLoc(q).min)}`, to)).join('')}</select></div>
+      <fieldset class="fld" style="border:0;padding:0;margin:0 0 12px">${t19Leg('언제 보낼까요')}<div class="t5-ops t8-rec"><label class="chk t2-rad"><input type="radio" name="wh" value="am" ${wh === 'am' ? 'checked' : ''}><span id="tzs-am">${tzAmL(nx)}</span></label><label class="chk t2-rad"><input type="radio" name="wh" value="now" ${wh === 'now' ? 'checked' : ''}><span id="tzs-now">${tzNowL(on)}</span></label></div></fieldset>${fmsg('tzt')}
+      <div class="fld"><label for="tzs-x">메시지</label><textarea class="in" id="tzs-x" name="x" maxlength="200" placeholder="예: 결제 서버 점검 시간 확정되면 알려 주세요" ${ferr('tzx')}>${esc(fv('x', ''))}</textarea>${fmsg('tzx')}</div>${t9Off()}${foot('보내기')}</form>` }; },
+  t19tzhol: o => { const p = tzById(o.a); if (!p) return { t: '현지 휴일 더하기', b: t19No('더할 수 없어요', '지웠거나 없는 동료예요.', 'glb') };
+    const D = []; for (let n = 0; n < 60; n++) D.push(addD(TODAY, n));
+    return { t: '현지 휴일 더하기', b: `<form data-f="t19tzhol" data-v="${p.id}" novalidate><p class="mut small" style="margin:-4px 0 12px">${esc(p.nm)} · ${esc(p.city)} — 이날은 예약 메시지가 다음 근무일로 넘어가요.</p>
+      <div class="grid2"><div class="fld"><label for="tzh-d">날짜</label><select class="in" id="tzh-d" name="d" ${ferr('tzd')}>${D.map(d => opt(d, dkDay(d), fv('d', D[7]))).join('')}</select>${fmsg('tzd')}</div>
+      <div class="fld"><label for="tzh-n">휴일 이름</label><input class="in" id="tzh-n" name="n" maxlength="20" placeholder="예: 독립기념일" value="${esc(fv('n', ''))}" ${ferr('tzhn')}>${fmsg('tzhn')}</div></div>${foot('더하기')}</form>` }; },
+  t19screp: () => { const ty = fv('ty', 'mail');
+    return { t: '보안 사고 신고', b: `<form data-f="t19screp" novalidate><p class="mut small" style="margin:-4px 0 12px">보안팀(정보 보안 담당)에게 바로 가요. 의심 메일은 링크·첨부를 열지 말고 내용만 적어 주세요.</p>
+      <fieldset class="fld" style="border:0;padding:0;margin:0 0 12px">${t19Leg('무슨 일인가요')}${t19Rad('ty', SCTY, ty)}</fieldset>
+      <div class="fld"><label for="scr-x">내용</label><textarea class="in" id="scr-x" name="x" maxlength="200" placeholder="예: 택배 주소를 확인하라는 메일이 왔는데 보낸 주소가 이상해요" ${ferr('scx')}>${esc(fv('x', ''))}</textarea>${fmsg('scx')}</div>
+      <div class="fld"><label for="scr-w">언제 일어났나요</label><select class="in" id="scr-w" name="when">${SCWHEN.map(w => opt(w, w, fv('when', SCWHEN[0]))).join('')}</select></div>${t9Off()}${foot('신고하기')}</form>` }; }
+});
+
+/* ---------- 10종19차: 동작 ---------- */
+Object.assign(ACT, {
+  t19idf: v => { S.t19.idf = S.t19.idf === v && v ? '' : (v || ''); S.focusNext = `[data-a="t19idf"][data-v="${v || ''}"]`; render(); },
+  t19idup: id => { const i = idById(id); if (!i) return; S.focusNext = `[data-a="t19idup"][data-v="${id}"]`;
+    if (i.by === 'me') { S.err = { idu: '내가 올린 제안에는 공감할 수 없어요.' }; render(); return; }
+    const so = t19Snap('id'), on = i.up.includes('me'); i.up = on ? i.up.filter(p => p !== 'me') : i.up.concat('me'); if (t19Q('t19id', `공감 · ${i.ti}`, i.id)) i.pend = true; t19Save('id'); S.err = {}; render();
+    toast(`${i.pend ? '보낼 예정 · ' : ''}${on ? '공감을 거뒀어요' : '공감했어요'} · 공감 ${i.up.length}`, () => { t19Back('id', so); t10Undo('t19id', i.id); render(); }); },
+  t19iddone: id => { const i = idById(id); if (!i || !idCanDone(i)) return;
+    confirmDlg('실행 끝으로 바꿀까요?', `‘${esc(i.ti)}’ 실행을 마쳤다고 표시하고 제안한 ${esc(P(i.by).n)}에게 알려요.`, '실행 끝', () => {
+      const so = t19Snap('id'); i.st = 'done'; i.end = mdS(TODAY); t19Log(i, '실행 끝'); if (t19Q('t19id', `실행 끝 · ${i.ti}`, i.id)) i.pend = true; t19Save('id'); S.focusNext = '#idd-h';
+      toast(`${i.pend ? '보낼 예정 · ' : ''}실행 끝으로 바꿨어요`, () => { t19Back('id', so); t10Undo('t19id', i.id); render(); }); }, false); },
+  t19idre: id => { const i = idById(id); if (!i || !isLead() || (i.st !== 'hold' && i.st !== 'no')) return;
+    const so = t19Snap('id'); i.st = 'new'; t19Log(i, '다시 검토'); t19Save('id'); S.focusNext = '#idx-h'; render(); toast('검토 기다림으로 돌렸어요', () => { t19Back('id', so); render(); }); },
+  t19iddel: id => { const i = idById(id); if (!i || i.by !== 'me' || i.st !== 'new') return;
+    confirmDlg('제안을 지울까요?', `‘${esc(i.ti)}’${__jo(i.ti, '과(와)')} 공감·댓글을 지워요.`, '지우기', () => {
+      const so = t19Snap('id'); T19.id.i = T19.id.i.filter(x => x !== i); t10Undo('t19id', i.id); t19Save('id'); S.nav.hist = []; S.nav.v = 'idea'; S.nav.p = null; S.focusNext = '#id-h'; toast('제안을 지웠어요', () => { t19Back('id', so); render(); }); }); },
+  t19tzpick: id => { const s = S.t19.tzs = S.t19.tzs || [], k = s.indexOf(id); if (k >= 0) s.splice(k, 1); else s.push(id); S.focusNext = `[data-a="t19tzpick"][data-v="${id}"]`; render(); },
+  t19tzsx: id => { const m = T19.tz.s.find(x => x.id === id); if (!m || m.st !== 'wait') return;
+    const so = t19Snap('tz'); T19.tz.s = T19.tz.s.filter(x => x !== m); t10Undo('t19tz', m.id); t19Save('tz'); S.focusNext = S.nav.v === 'tz' ? '#tzm-h' : '#tzs-h'; render(); toast('예약을 취소했어요', () => { t19Back('tz', so); render(); }); },
+  t19tzhx: v => { const [pid, d] = sp(v), p = tzById(pid), h = p && tzHol(p, d); if (!h) return;
+    const so = t19Snap('tz'); p.hol = p.hol.filter(x => x !== h); t19Log(p, `휴일 지움 · ${mdS(d)} ${h.n}`); t19Save('tz'); S.focusNext = '#tzy-h'; render(); toast(`‘${h.n}’ 휴일을 지웠어요`, () => { t19Back('tz', so); render(); }); },
+  t19tzdel: id => { const p = tzById(id); if (!p) return;
+    confirmDlg('동료를 지울까요?', `${esc(p.nm)}(${esc(p.city)})${__jo(p.city, '과(와)')} 예약한 메시지를 지워요.`, '지우기', () => {
+      const so = t19Snap('tz'); T19.tz.p = T19.tz.p.filter(x => x !== p); T19.tz.s = T19.tz.s.filter(m => m.to !== p.id); S.t19.tzs = (S.t19.tzs || []).filter(x => x !== p.id); t19Save('tz'); S.nav.hist = []; S.nav.v = 'tz'; S.nav.p = null; S.focusNext = '#tz-h'; toast('동료를 지웠어요', () => { t19Back('tz', so); render(); }); }); },
+  t19scck: id => { const x = scIt(id); if (!x) return;
+    const so = t19Snap('sc'), was = scDone(id); if (was) delete T19.sc.dn[id]; else T19.sc.dn[id] = t3Now(); if (t19Q('t19sc', `보안 점검 · ${x.x}`, x.id)) x.pend = true; t19Save('sc'); S.focusNext = `[data-a="t19scck"][data-v="${id}"]`; render();
+    toast(`${x.pend ? '보낼 예정 · ' : ''}${was ? '다시 열었어요' : '점검했어요'}${!was && !scLeft().length ? ' · 이달 점검 끝' : ''}`, () => { t19Back('sc', so); t10Undo('t19sc', x.id); render(); }); },
+  t19scnag: () => { if (!isLead()) return; const L = scLate();
+    if (!L.length) { S.err = { scn: '팀원 모두 이달 점검을 마쳤어요.' }; S.focusNext = '#sct-h'; render(); return; }
+    if (T19.sc.nag && T19.sc.nag.indexOf(mdS(TODAY) + ' ') === 0) { S.err = { scn: '오늘은 이미 알렸어요. 내일 다시 알릴 수 있어요.' }; S.focusNext = '#sct-h'; render(); return; }
+    const msg = `[보안 점검] ${T19.sc.mon} 업무 보안 점검 마감이 ${dkDay(T19.sc.due)}이에요. ${L.map(p => P(p).n).join(', ')} 님, 남은 항목을 확인해 주세요. 앱 메뉴 → 업무 보안 점검`;
+    confirmDlg('남은 사람에게 알릴까요?', `팀 채널에 ${L.length}명을 불러 마감을 알려요.`, '알리기', () => {
+      const so = t19Snap('sc'), m = t10Send('c1', msg); T19.sc.nag = t3Now(); t19Save('sc'); S.err = {}; S.focusNext = '#sct-h';
+      toast(m.pend ? '보낼 예정 · 다시 연결되면 보낼게요' : `팀 채널에 ${L.length}명을 불렀어요`, () => { t10Unsend('c1', m); t19Back('sc', so); render(); }); }, false); },
+  t19scrx: id => { const r = scById(id); if (!r || r.by !== 'me' || r.st !== 'wait') return;
+    confirmDlg('신고를 취소할까요?', '보안팀에 보낸 신고를 거둬요. 잘못 올렸을 때만 취소해 주세요.', '취소하기', () => {
+      const so = t19Snap('sc'); T19.sc.rp = T19.sc.rp.filter(x => x !== r); t10Undo('t19sc', r.id); t19Save('sc'); S.nav.hist = []; S.nav.v = 'sec'; S.nav.p = null; S.focusNext = '#scr-h'; toast('신고를 취소했어요', () => { t19Back('sc', so); render(); }); }); }
+});
+
+/* ---------- 10종19차: 입력 폼 ---------- */
+function tzVal(f, self) { const E = f.elements, nm = E.nm.value.trim(), city = E.city.value.trim(), ws = Number(E.ws.value), we = Number(E.we.value), err = {};
+  if (nm.length < 2) err.tzn = '이름을 2자 이상 적어 주세요.'; else if (T19.tz.p.some(p => p !== self && p.nm.replace(/\s/g, '') === nm.replace(/\s/g, ''))) err.tzn = '같은 이름의 동료가 이미 있어요.';
+  if (city.length < 2) err.tzc = '도시를 2자 이상 적어 주세요.';
+  if (we - ws < 4) err.tzw = '근무 시간은 4시간 이상이어야 해요.';
+  return { err, v: { nm, city, org: E.org.value.trim(), off: Number(E.off.value), ws, we, note: E.note.value.trim() } }; }
+Object.assign(FORM, {
+  t19idnew: f => { const E = f.elements, ti = E.ti.value.trim(), why = E.why.value.trim(), how = E.how.value.trim(), err = {};
+    if (ti.length < 4) err.idt = '제목을 4자 이상 적어 주세요.'; else if (T19.id.i.some(i => i.ti.replace(/\s/g, '') === ti.replace(/\s/g, ''))) err.idt = '같은 제목의 제안이 이미 있어요. 그 제안에 공감해 주세요.';
+    if (why.length < 6) err.idw = '불편한 점을 6자 이상 적어 주세요.';
+    if (how.length < 10) err.idh = '바꿀 방법을 10자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const so = t19Snap('id'), i = { id: n19('id', 'id'), ti, g: E.g.value, by: 'me', at: mdS(TODAY), why, how, up: [], st: 'new', c: [], h: [] }; t19Log(i, '제안을 올렸어요'); T19.id.i.push(i); if (t19Q('t19id', `제안 · ${ti}`, i.id)) i.pend = true; t19Save('id'); t10Close(); go('idead', i.id);
+    toast(`${i.pend ? '보낼 예정 · ' : ''}아이디어를 올렸어요 · 팀장님이 검토하면 알려 드려요`, () => { t19Back('id', so); t10Undo('t19id', i.id); back(); }); },
+  t19idcm: f => { const i = idById(f.dataset.v); if (!i) { t10Close(); render(); return; } const x = f.elements.x.value.trim();
+    if (x.length < 2) return fail(f, { idc: '댓글을 2자 이상 적어 주세요.' });
+    const so = t19Snap('id'), c = { by: 'me', at: t3Now(), x }; i.c.push(c); if (t19Q('t19id', `댓글 · ${i.ti}`, i.id)) c.pend = true; t19Save('id'); t10Close(); S.focusNext = '#idc-h'; render();
+    toast(`${c.pend ? '보낼 예정 · ' : ''}댓글을 남겼어요`, () => { t19Back('id', so); t10Undo('t19id', i.id); render(); }); },
+  t19iddec: f => { const i = idById(f.dataset.v); if (!i || !isLead() || i.st !== 'new') { t10Close(); render(); return; }
+    const E = f.elements, ck = f.querySelector('[name=st]:checked'), st = ck ? ck.value : '', rs = E.rs.value.trim();
+    if (!st) return fail(f, { idr: '결정을 골라 주세요.' });
+    if (st !== 'ok' && rs.length < 6) return fail(f, { idr: `${IDDEC[st]}할 때는 까닭을 6자 이상 적어 주세요.` });
+    const so = t19Snap('id'); i.st = st; i.rs = rs; i.dec = mdS(TODAY); if (st === 'ok') { i.own = E.own.value; i.due = E.due.value; }
+    t19Log(i, `${IDDEC[st]}${st === 'ok' ? ` · 실행 담당 ${P(i.own).n} · ${mdS(i.due)}까지` : ''}`); if (t19Q('t19id', `제안 ${IDDEC[st]} · ${i.ti}`, i.id)) i.pend = true; t19Save('id'); t10Close(); S.focusNext = '#idd-h'; render();
+    toast(`${i.pend ? '보낼 예정 · ' : ''}${IDDEC[st]}했어요 · ${P(i.by).n}에게 알려요`, () => { t19Back('id', so); t10Undo('t19id', i.id); render(); }); },
+  t19tznew: f => { const { err, v } = tzVal(f); if (Object.keys(err).length) return fail(f, err);
+    const so = t19Snap('tz'), p = Object.assign({ id: n19('tz', 'tp'), hol: [], h: [] }, v); t19Log(p, '동료를 더했어요'); T19.tz.p.push(p); t19Save('tz'); t10Close(); go('tzd', p.id);
+    toast(`${p.nm} · ${p.city}${__jo(p.city, '을(를)')} 더했어요`, () => { t19Back('tz', so); back(); }); },
+  t19tzed: f => { const p = tzById(f.dataset.v); if (!p) return; const { err, v } = tzVal(f, p); if (Object.keys(err).length) return fail(f, err);
+    if (['nm', 'city', 'org', 'off', 'ws', 'we', 'note'].every(k => p[k] === v[k])) return fail(f, { tzn: '바뀐 내용이 없어요.' });
+    const so = t19Snap('tz'); Object.assign(p, v); t19Log(p, '정보 고침'); t19Save('tz'); t10Close(); S.focusNext = '#tzd-h'; render();
+    toast('동료 정보를 고쳤어요', () => { t19Back('tz', so); render(); }); },
+  t19tzsend: f => { const E = f.elements, p = tzById(E.to.value), ck = f.querySelector('[name=wh]:checked'), wh = ck ? ck.value : 'am', x = E.x.value.trim(), err = {};
+    if (!p) return fail(f, { tzx: '받는 동료를 골라 주세요.' });
+    if (x.length < 4) err.tzx = '메시지를 4자 이상 적어 주세요.';
+    const nx = tzNext(p); if (wh === 'am' && !nx) err.tzt = '2주 안에 그쪽 근무일이 없어요. 휴일을 확인해 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const so = t19Snap('tz'), now = wh === 'now', m = { id: n19('tz', 'tm'), to: p.id, x, d: now ? TODAY : nx.d, t: now ? nowHM() : nx.t, st: now ? 'sent' : 'wait', at: t3Now() };
+    T19.tz.s.push(m); if (t19Q('t19tz', `${now ? '해외 메시지' : '예약 메시지'} · ${p.nm}`, m.id)) m.pend = true; t19Save('tz'); t10Close(); S.focusNext = S.nav.v === 'tzd' ? '#tzs-h' : '#tzm-h'; render();
+    toast(`${m.pend ? '보낼 예정 · ' : ''}${now ? `${p.nm}에게 보냈어요${tzSt(p)[0] === 'on' ? '' : ' · 지금은 근무 시간이 아니에요'}` : `한국 ${mdS(m.d)} ${m.t}(현지 ${p.ws}시)에 보내도록 예약했어요`}`, () => { t19Back('tz', so); t10Undo('t19tz', m.id); render(); }); },
+  t19tzhol: f => { const p = tzById(f.dataset.v); if (!p) return; const d = f.elements.d.value, n = f.elements.n.value.trim(), err = {};
+    if (tzHol(p, d)) err.tzd = '이날은 이미 휴일로 적혀 있어요.';
+    if (n.length < 2) err.tzhn = '휴일 이름을 2자 이상 적어 주세요.';
+    if (Object.keys(err).length) return fail(f, err);
+    const so = t19Snap('tz'); p.hol.push({ d, n }); t19Log(p, `휴일 더함 · ${mdS(d)} ${n}`);
+    const mv = T19.tz.s.filter(m => m.to === p.id && m.st === 'wait').length; t19Save('tz'); t10Close(); S.focusNext = '#tzy-h'; render();
+    toast(`${dkDay(d)} ${n}${__jo(n, '을(를)')} 더했어요${mv ? ' · 예약한 메시지 시간은 그대로예요' : ''}`, () => { t19Back('tz', so); render(); }); },
+  t19screp: f => { const E = f.elements, ck = f.querySelector('[name=ty]:checked'), ty = ck ? ck.value : 'mail', x = E.x.value.trim();
+    if (x.length < 10) return fail(f, { scx: '무슨 일인지 10자 이상 적어 주세요.' });
+    const so = t19Snap('sc'), r = { id: n19('sc', 'sr'), ty, x, when: E.when.value, at: t3Now(), by: 'me', st: 'wait', h: [] }; t19Log(r, '신고를 올렸어요'); T19.sc.rp.unshift(r); if (t19Q('t19sc', `보안 신고 · ${SCTY[ty]}`, r.id)) r.pend = true; t19Save('sc'); t10Close(); go('secr', r.id);
+    toast(`${r.pend ? '보낼 예정 · ' : ''}보안팀에 신고했어요 · 확인하면 알려 드려요`, () => { t19Back('sc', so); t10Undo('t19sc', r.id); back(); }); }
+});
+
 /* ===== 시작 ===== */
 perApply();   // 10종2차: 고른 사용자의 저장 키·프로필
 load();
@@ -8238,6 +8749,7 @@ t10Init();   // 10종10차: 답장 챙기기 · 손님 방문 · 팀 역량 지�
 t12Init();   // 10종12차: 법인카드 정리 · 위험 관리 · 정기 업무 상태 읽기
 t16Init();   // 10종16차: 외주 검수 · 업무 분장 · 고객 의견 상태 읽기
 t17Init();   // 10종17차: 떠날 때 정리 · 팀 용어집 · 팀 도구 상태 읽기
+t19Init();   // 10종19차: 아이디어 제안함 · 해외 동료 시차 · 업무 보안 점검 상태 읽기
 if (T1.rt.q.length) setTimeout(() => rtFlush(), 1500);
 renderDsw();
 S.focusNext = S.onb ? '#onbnext' : null;

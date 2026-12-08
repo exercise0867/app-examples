@@ -1925,8 +1925,11 @@ function defaults() {
       { id: 'n31', cat: 'stay', title: '보리 어제 알림장이 왔어요', body: '멍멍 유치원 · 다 먹었어요 · 낮잠이 짧았대요', when: '어제 19:30', go: ['stayd', { id: 'syn4' }], r: false }, // 10종17차: 맡긴 곳 알림장 딥링크
       { id: 'n32', cat: 'care', title: '급수기 필터 갈 날이 4일 지났어요', body: '30일마다 갈아요 · 청소·세척 주기에서 했어요를 눌러요', when: '오늘 07:30', go: ['washd', { id: 'ws2' }], r: false }, // 10종17차: 청소·세척 주기 딥링크
       { id: 'n33', cat: 'care', title: '보리 장난감 묶음을 바꿀 때예요', body: 'A 묶음을 꺼내 둔 지 8일 · 삑삑이 공이 망가졌어요', when: '오늘 08:20', go: ['toy', { pet: 'bori' }], r: false }, // 10종17차: 장난감 돌려 주기 딥링크
+      { id: 'n34', cat: 'evac', title: '대피 가방 약 기한이 5일 지났어요', body: '먹는 약 1주일치 · 새것으로 바꾸고 기한을 고쳐요', when: '오늘 09:00', go: ['evacd', { id: 'ev3' }], r: false }, // 10종19차: 재난 대비 딥링크
+      { id: 'n35', cat: 'pals', title: '오늘 19:30 라떼와 산책 약속이 있어요', body: '아파트 산책로 · 초코 보호자는 아직 답이 없어요', when: '오늘 08:40', go: ['pals', {}], r: false }, // 10종19차: 산책 친구 딥링크
+      { id: 'n36', cat: 'care', title: '보리 청소기 소리 연습, 오늘 한 번 더 해 볼까요', body: '지난번엔 조심스러워했어요 · 2단계 가까이 다가가기', when: '오늘 08:10', go: ['expod', { id: 'ex1' }], r: false }, // 10종19차: 새 경험 익히기 딥링크
       { id: 'n8', cat: 'family', title: '보리 맡기기 안내서를 보내 주세요', body: '12일 뒤 한지우 님께 맡겨요 · 급여·약·병원 정보가 자동으로 들어가요.', when: '어제 21:00', go: ['sitter', { pet: 'bori' }], r: true }],
-    home: { order: ['todo', 'walk', 'feed', 'med', 'weight', 'sched', 'family', 'health', 'ask', 'potty', 'wx', 'groom', 'senior', 'anni', 'aid', 'dental', 'outing', 'alone', 'fswitch', 'bodyc', 'rrate', 'hsafe', 'papers', 'recov', 'trim', 'behav', 'vprep', 'labs', 'claim', 'diet', 'allergy', 'intro', 'stock', 'pain', 'duty', 'stay', 'toy', 'wash'], hid: [] }, /* 10종12차: 감량·알레르기 시험·새 식구 위젯 */ /* 10종9차: 회복·손질·행동 위젯 */ /* 10종10차: 진료 준비·검사 수치·보험 청구 위젯 */ /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크 */ // 10종5차: 응급 처치·치아 관리·동반 외출 위젯 · 10종3차: 미용·노령 케어·기념일 위젯 · 10종1차: 오늘 투약·펫 도우미 위젯 추가 · 10종2차: 배변·음수·산책 날씨 위젯
+    home: { order: ['todo', 'walk', 'feed', 'med', 'weight', 'sched', 'family', 'health', 'ask', 'potty', 'wx', 'groom', 'senior', 'anni', 'aid', 'dental', 'outing', 'alone', 'fswitch', 'bodyc', 'rrate', 'hsafe', 'papers', 'recov', 'trim', 'behav', 'vprep', 'labs', 'claim', 'diet', 'allergy', 'intro', 'stock', 'pain', 'duty', 'stay', 'toy', 'wash', 'evac', 'pals', 'expo'], hid: [] /* 10종19차: 새 위젯 3개 */ }, /* 10종12차: 감량·알레르기 시험·새 식구 위젯 */ /* 10종9차: 회복·손질·행동 위젯 */ /* 10종10차: 진료 준비·검사 수치·보험 청구 위젯 */ /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크 */ // 10종5차: 응급 처치·치아 관리·동반 외출 위젯 · 10종3차: 미용·노령 케어·기념일 위젯 · 10종1차: 오늘 투약·펫 도우미 위젯 추가 · 10종2차: 배변·음수·산책 날씨 위젯
     prefs: { sched: true, feed: true, health: true, family: true, goal: 30 }
   };
 }
@@ -1970,7 +1973,7 @@ const TABS = [['home', () => '홈', 'home'], ['health', () => '건강', 'heart']
 const TABIDS = TABS.map(t => t[0]);
 const MORE = [['visits', '진료 기록', 'doc'], ['book', '병원 예약', 'hosp'], ['family', '돌봄 공유', 'users'], ['pets', '반려동물', 'paw'], ['settings', '설정', 'gear']];
 const TITLE = { home: '홈', health: '건강 기록', hadd: '건강 기록 추가', walk: '산책', walkd: '산책 상세', feed: '급여', sched: '일정', book: '병원 예약', visits: '진료 기록', visitd: '진료 상세', pets: '반려동물', petedit: '프로필', family: '돌봄 공유', noti: '알림', settings: '설정' };
-const tabOf = scr => ({ hadd: 'health', walkd: 'walk', visitd: 'visits', petedit: 'pets', book: 'book', traind: 'train' /* 10종2차 */, aloned: 'alone', lump: 'bodyc', aidd: 'aid', placed: 'outing', albumd: 'album' /* 10종6차: 상세 화면도 사이드 메뉴 묶음이 열리게 */, rrated: 'rrate', hroom: 'hsafe', paper: 'papers' /* 10종8차 */, recovd: 'recov', trimd: 'trim', behavd: 'behav' /* 10종9차 */, claimd: 'claim', vprepd: 'vprep', labd: 'labs' /* 10종10차 */, dietd: 'diet', allergyd: 'allergy', introd: 'intro' /* 10종12차 */, stockd: 'stock', paind: 'pain', dutyd: 'duty' /* 10종16차 */, stayd: 'stay', toyd: 'toy', washd: 'wash' /* 10종17차 */ }[scr] || scr);
+const tabOf = scr => ({ hadd: 'health', walkd: 'walk', visitd: 'visits', petedit: 'pets', book: 'book', traind: 'train' /* 10종2차 */, aloned: 'alone', lump: 'bodyc', aidd: 'aid', placed: 'outing', albumd: 'album' /* 10종6차: 상세 화면도 사이드 메뉴 묶음이 열리게 */, rrated: 'rrate', hroom: 'hsafe', paper: 'papers' /* 10종8차 */, recovd: 'recov', trimd: 'trim', behavd: 'behav' /* 10종9차 */, claimd: 'claim', vprepd: 'vprep', labd: 'labs' /* 10종10차 */, dietd: 'diet', allergyd: 'allergy', introd: 'intro' /* 10종12차 */, stockd: 'stock', paind: 'pain', dutyd: 'duty' /* 10종16차 */, stayd: 'stay', toyd: 'toy', washd: 'wash' /* 10종17차 */, evacd: 'evac', palsd: 'pals', expod: 'expo' /* 10종19차 */ }[scr] || scr);
 
 /* ===== 공통 조각 ===== */
 const whd = (id, icon, t, more) => `<div class="whd"><h2 id="${id}">${ic(icon, 's')}${t}</h2>${more || ''}</div>`;
@@ -2542,7 +2545,7 @@ const A = {
   goal: v => { D.prefs.goal = +v; save(); render(); toast(`하루 목표를 ${v}분으로 바꿨어요`); },
   reset: () => confirmDlg({ title: '앱을 초기화할까요?', body: '펫케어에 저장된 모든 기록이 지워지고 되돌릴 수 없어요.', ok: '모두 지우기', danger: true, run: () => {
     Object.keys(localStorage).filter(k => k.startsWith('petcare-')).forEach(k => localStorage.removeItem(k));
-    PER = 'me'; perKeys(); /* 10종3차: 초기화하면 오세린 가구로 */ D = defaults(); t1Reset(); /* 10종1차: 새 기능 데이터도 처음 상태로 */ t2Reset(); /* 10종2차: 배변·훈련·날씨도 */ t3Reset(); /* 10종3차: 미용·노령 케어·앨범도 */ t5Reset(); /* 10종5차: 응급·치아·외출도 */ t6Reset(); /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크도 */ t8Reset(); /* 10종8차: 호흡수·안전한 집·서류 지갑도 */ t9Reset(); /* 10종9차: 회복 돌봄·손질·행동 일지도 */ t10Reset(); /* 10종10차: 보험 청구·진료 준비·검사 수치도 */ t12Reset(); /* 10종12차: 감량·알레르기 시험·새 식구 적응도 */ t16Reset(); /* 10종16차: 재고·통증 점검·당번표도 */ t17Reset(); /* 10종17차: 알림장·장난감·청소 주기도 */ Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, fresh: true, ov: { k: 'onb', i: 0 } }); render(); toast('앱을 초기화했어요'); } }),
+    PER = 'me'; perKeys(); /* 10종3차: 초기화하면 오세린 가구로 */ D = defaults(); t1Reset(); /* 10종1차: 새 기능 데이터도 처음 상태로 */ t2Reset(); /* 10종2차: 배변·훈련·날씨도 */ t3Reset(); /* 10종3차: 미용·노령 케어·앨범도 */ t5Reset(); /* 10종5차: 응급·치아·외출도 */ t6Reset(); /* 10종6차: 혼자 있는 시간·사료 바꾸기·바디 체크도 */ t8Reset(); /* 10종8차: 호흡수·안전한 집·서류 지갑도 */ t9Reset(); /* 10종9차: 회복 돌봄·손질·행동 일지도 */ t10Reset(); /* 10종10차: 보험 청구·진료 준비·검사 수치도 */ t12Reset(); /* 10종12차: 감량·알레르기 시험·새 식구 적응도 */ t16Reset(); /* 10종16차: 재고·통증 점검·당번표도 */ t17Reset(); /* 10종17차: 알림장·장난감·청소 주기도 */ t19Reset(); /* 10종19차: 재난 대비·산책 친구·새 경험도 */ Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, fresh: true, ov: { k: 'onb', i: 0 } }); render(); toast('앱을 초기화했어요'); } }),
   undo: () => { const f = undoFn; undoFn = null; S.toast = null; clearTimeout(toastT); renderToast(); if (f) f(); },
   onbnext: () => { if (S.ov.i < 2) { S.ov.i++; render(); focusSel('#ov .btn.pri'); } else A.onbskip(); },
   onbskip: () => { try { localStorage.setItem(ONBK, '1'); } catch (e) {} S.ov = null; render(); focusH1(); }
@@ -2657,7 +2660,7 @@ function rtPanel() {
   const r = T1.rt, on = r.net !== 'off';
   return `<section class="card" aria-labelledby="st-rt">${whd('st-rt', 'wifi', '실시간 연결 (데모)')}
     <div class="row"><span class="bd" id="rt-sw"><b>온라인 연결</b><small>끄면 오프라인처럼 동작해요 · 보내는 기록은 대기열에 모아요</small></span><button class="sw" role="switch" aria-labelledby="rt-sw" aria-checked="${on}" data-a="rtnet" data-v="tog"></button></div>
-    <p class="menu-h" style="margin-top:12px">데모 이벤트</p><div class="btns" style="margin-top:0"><button class="btn sm" data-a="rtemit" data-v="walk">${ic('walk', 's')}가족 산책 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="med">${ic('pill', 's')}투약 시간 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="potty">${ic('drop', 's')}가족 배변 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="wx">${ic('sun', 's')}미세먼지 알림 받기</button>${'' /* 10종2차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="groom">${ic('scissors', 's')}미용 완료 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="album">${ic('image', 's')}가족 사진 받기</button>${'' /* 10종3차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dental">${ic('tooth', 's')}가족 양치 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="outing">${ic('flag', 's')}장소 추천 받기</button>${'' /* 10종5차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="alone6">${ic('door', 's')}가족 귀가 소식 받기</button><button class="btn sm" data-a="rtemit" data-v="fsw6">${ic('mix', 's')}가족 사료 체크 받기</button>${'' /* 10종6차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rr8">${ic('lung', 's')}가족 호흡수 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="hs8">${ic('shield', 's')}가족 고칠 일 마침 받기</button>${'' /* 10종8차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rc9">${ic('band', 's')}가족 상처 체크 받기</button><button class="btn sm" data-a="rtemit" data-v="tr9">${ic('comb', 's')}가족 손질 기록 받기</button>${'' /* 10종9차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="cl10">${ic('shield', 's')}보험 심사 결과 받기</button><button class="btn sm" data-a="rtemit" data-v="vp10">${ic('clip', 's')}가족 질문 받기</button>${'' /* 10종10차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dt12">${ic('scale', 's')}가족 감량 체중 받기</button><button class="btn sm" data-a="rtemit" data-v="it12">${ic('users', 's')}가족 합사 기록 받기</button>${'' /* 10종12차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="pn16">${ic('face', 's')}가족 통증 점검 받기</button><button class="btn sm" data-a="rtemit" data-v="dy16">${ic('rota', 's')}가족 당번 소식 받기</button>${'' /* 10종16차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="sy17">${ic('sch', 's')}맡긴 곳 알림장 받기</button><button class="btn sm" data-a="rtemit" data-v="ws17">${ic('wash', 's')}가족 청소 소식 받기</button>${'' /* 10종17차: 데모 이벤트 2개 */}</div>
+    <p class="menu-h" style="margin-top:12px">데모 이벤트</p><div class="btns" style="margin-top:0"><button class="btn sm" data-a="rtemit" data-v="walk">${ic('walk', 's')}가족 산책 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="med">${ic('pill', 's')}투약 시간 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="potty">${ic('drop', 's')}가족 배변 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="wx">${ic('sun', 's')}미세먼지 알림 받기</button>${'' /* 10종2차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="groom">${ic('scissors', 's')}미용 완료 알림 받기</button><button class="btn sm" data-a="rtemit" data-v="album">${ic('image', 's')}가족 사진 받기</button>${'' /* 10종3차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dental">${ic('tooth', 's')}가족 양치 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="outing">${ic('flag', 's')}장소 추천 받기</button>${'' /* 10종5차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="alone6">${ic('door', 's')}가족 귀가 소식 받기</button><button class="btn sm" data-a="rtemit" data-v="fsw6">${ic('mix', 's')}가족 사료 체크 받기</button>${'' /* 10종6차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rr8">${ic('lung', 's')}가족 호흡수 기록 받기</button><button class="btn sm" data-a="rtemit" data-v="hs8">${ic('shield', 's')}가족 고칠 일 마침 받기</button>${'' /* 10종8차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="rc9">${ic('band', 's')}가족 상처 체크 받기</button><button class="btn sm" data-a="rtemit" data-v="tr9">${ic('comb', 's')}가족 손질 기록 받기</button>${'' /* 10종9차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="cl10">${ic('shield', 's')}보험 심사 결과 받기</button><button class="btn sm" data-a="rtemit" data-v="vp10">${ic('clip', 's')}가족 질문 받기</button>${'' /* 10종10차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="dt12">${ic('scale', 's')}가족 감량 체중 받기</button><button class="btn sm" data-a="rtemit" data-v="it12">${ic('users', 's')}가족 합사 기록 받기</button>${'' /* 10종12차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="pn16">${ic('face', 's')}가족 통증 점검 받기</button><button class="btn sm" data-a="rtemit" data-v="dy16">${ic('rota', 's')}가족 당번 소식 받기</button>${'' /* 10종16차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="sy17">${ic('sch', 's')}맡긴 곳 알림장 받기</button><button class="btn sm" data-a="rtemit" data-v="ws17">${ic('wash', 's')}가족 청소 소식 받기</button>${'' /* 10종17차: 데모 이벤트 2개 */}<button class="btn sm" data-a="rtemit" data-v="pa19">${ic('pals', 's')}산책 친구 답 받기</button><button class="btn sm" data-a="rtemit" data-v="ev19">${ic('siren', 's')}가족 대피 가방 소식 받기</button>${'' /* 10종19차: 데모 이벤트 2개 */}</div>
     ${r.q.length ? `<p class="menu-h" style="margin-top:14px">보낼 예정 ${r.q.length}건</p><ul class="list">${r.q.map(x => `<li class="row"><span class="ib warn">${ic('clock', 's')}</span><span class="bd"><b>${esc(x.label)}</b><small>${x.t} · 연결되면 보내요</small></span></li>`).join('')}</ul>` : `<p class="mut" style="margin-top:12px">보낼 예정인 기록이 없어요.</p>`}</section>`;
 }
 window.__rt = { net: on => rtNet(!!on), emit: k => rtEmit(k), flush: () => rtFlush(), state: () => JSON.parse(JSON.stringify(T1.rt)) };
@@ -3318,7 +3321,8 @@ function perSeed(id) {
         { id: 'jn8', cat: 'health', title: '콩이 크레아티닌이 3번 연속 올랐어요', body: '1.4 → 1.7 → 1.9 · 병원 기준보다 높아요 · 정기 검진 때 물어보세요', when: '오늘 06:50', go: ['labd', { pet: 'kong', item: 'crea' }], r: false } /* 10종10차 */,
         { id: 'jn9', cat: 'sched', title: '콩이 정기 검진 D-12 · 금식 준비를 넣어 뒀어요', body: '물어볼 것 2개 · 증상 경과 2개 · 검사 8시간 전부터 굶겨요', when: '어제 20:00', go: ['vprepd', { pet: 'kong', id: 'jvp1' }], r: true } /* 10종10차 */,
         { id: 'jn10', cat: 'health', title: '어제 아침 콩이 통증 점수가 5점이었어요', body: '계단을 못 올라갔어요 · 진통제 뒤 2점으로 내려갔어요', when: '어제 11:30', go: ['paind', { pet: 'kong', id: 'jp3' }], r: false } /* 10종16차 */,
-        { id: 'jn11', cat: 'stay', title: '데이케어 선생님이 질문에 답했어요', body: '콩이 묽은 변은 처음이었대요 · 알림장을 확인해요', when: '어제 17:20', go: ['stayd', { id: 'jsn2' }], r: false } /* 10종17차 */],
+        { id: 'jn11', cat: 'stay', title: '데이케어 선생님이 질문에 답했어요', body: '콩이 묽은 변은 처음이었대요 · 알림장을 확인해요', when: '어제 17:20', go: ['stayd', { id: 'jsn2' }], r: false } /* 10종17차 */,
+        { id: 'jn12', cat: 'evac', title: '대피 가방 심장약 기한이 10일 남았어요', body: '콩이 심장약 2주치 · 평소 약으로 먼저 쓰고 새것을 넣어요', when: '오늘 09:10', go: ['evacd', { id: 'jev1' }], r: false } /* 10종19차 */],
       home, prefs };
   }
   const cs = annY(5, 9);
@@ -3351,7 +3355,8 @@ function perSeed(id) {
       { id: 'sn8', cat: 'health', title: '치즈 감량 31일째 · 시작보다 0.1kg 늘었어요', body: '하루 사료 양과 간식을 다시 확인해요 · 이번 주 체중도 재 주세요', when: '오늘 08:40', go: ['dietd', { pet: 'cheese', id: 'sdt1' }], r: false } /* 10종12차 */,
       { id: 'sn9', cat: 'family', title: '라떼 합사 2단계 · 두 번 연속 편안했어요', body: '박준혁 님 기록 포함 · 한 번 더 편안하면 문 너머 보기로 가요', when: '어제 22:10', go: ['introd', { id: 'sit1' }], r: false } /* 10종12차 */,
       { id: 'sn10', cat: 'feed', title: '고양이 모래가 닷새분 남았어요', body: '새 봉이 없어요 · 장보기 목록에 넣어 가족과 나눠요', when: '오늘 08:10', go: ['stockd', { id: 'sst1' }], r: false } /* 10종16차 */,
-      { id: 'sn11', cat: 'care', title: '화장실 모래 전체 갈이가 하루 지났어요', body: '14일마다 갈아요 · 마지막은 박준혁 님', when: '오늘 08:30', go: ['washd', { id: 'sws1' }], r: false } /* 10종17차 */],
+      { id: 'sn11', cat: 'care', title: '화장실 모래 전체 갈이가 하루 지났어요', body: '14일마다 갈아요 · 마지막은 박준혁 님', when: '오늘 08:30', go: ['washd', { id: 'sws1' }], r: false } /* 10종17차 */,
+      { id: 'sn12', cat: 'care', title: '모카 발톱 깎기를 무서워했어요', body: '한 단계 쉽게 · 발을 한 번 만지고 간식부터', when: '어제 21:00', go: ['expod', { id: 'sex3' }], r: false } /* 10종19차 */],
     home, prefs };
 }
 // 10종3차: 1·2차 기능(투약·맡기기·실종·배변·훈련)의 가구별 샘플 — undefined면 원래 기본값(연결 상태·대화·최근 사용·날씨)
@@ -3586,7 +3591,7 @@ function perSwitch(id) {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} D = d && d.v === 1 ? d : perDefaults();
   D.home.order.push(...W_DEF.map(w => w[0]).filter(x => !D.home.order.includes(x)));
   const ld = (K, T, DEF) => Object.keys(K).forEach(k => { if (k === 'rt') return; let v = null; try { v = JSON.parse(localStorage.getItem(K[k])); } catch (e) {} T[k] = v && typeof v === 'object' ? v : DEF[k](); });
-  ld(T1K, T1, T1DEF); ld(T2K, T2, T2DEF); ld(T3K, T3, T3DEF); ld(T5K, T5, T5DEF); ld(T6K, T6, T6DEF); S.o6ret = null; S.fday = null; /* 10종6차 */ ld(T8K, T8, T8DEF); S.rr8 = null; S.rr8res = null; S.rr8err = null; S.rr8last = null; S.pflt = 'all'; S.pbig = false; /* 10종8차: 호흡수·안전한 집·서류도 가구별 */ ld(T9K, T9, T9DEF); S.rc9last = null; S.tr9last = null; S.bh9last = null; S.bhflt = 'all'; /* 10종9차: 회복 돌봄·손질·행동 일지도 가구별 */ ld(T10K, T10, T10DEF); S.cl10edit = false; S.lb10last = null; ld(T12K, T12, T12DEF); S.dt12new = false; ld(T16K, T16, T16DEF); /* 10종16차: 재고·통증·당번도 가구별 */ ld(T17K, T17, T17DEF); /* 10종17차: 알림장·장난감·청소 주기도 가구별 */ /* 10종12차: 감량·알레르기·합사도 가구별 */ /* 10종10차: 보험 청구·진료 준비·검사 수치도 가구별 */ S.toxR = null; S.szT = null; S.aidSt = null; S.ocat = 'all'; S.oOk = true; /* 10종5차: 응급·치아·외출도 가구별 */
+  ld(T1K, T1, T1DEF); ld(T2K, T2, T2DEF); ld(T3K, T3, T3DEF); ld(T5K, T5, T5DEF); ld(T6K, T6, T6DEF); S.o6ret = null; S.fday = null; /* 10종6차 */ ld(T8K, T8, T8DEF); S.rr8 = null; S.rr8res = null; S.rr8err = null; S.rr8last = null; S.pflt = 'all'; S.pbig = false; /* 10종8차: 호흡수·안전한 집·서류도 가구별 */ ld(T9K, T9, T9DEF); S.rc9last = null; S.tr9last = null; S.bh9last = null; S.bhflt = 'all'; /* 10종9차: 회복 돌봄·손질·행동 일지도 가구별 */ ld(T10K, T10, T10DEF); S.cl10edit = false; S.lb10last = null; ld(T12K, T12, T12DEF); S.dt12new = false; ld(T16K, T16, T16DEF); /* 10종16차: 재고·통증·당번도 가구별 */ ld(T17K, T17, T17DEF); /* 10종17차: 알림장·장난감·청소 주기도 가구별 */ ld(T19K, T19, T19DEF); /* 10종19차: 재난 대비·산책 친구·새 경험도 가구별 */ /* 10종12차: 감량·알레르기·합사도 가구별 */ /* 10종10차: 보험 청구·진료 준비·검사 수치도 가구별 */ S.toxR = null; S.szT = null; S.aidSt = null; S.ocat = 'all'; S.oOk = true; /* 10종5차: 응급·치아·외출도 가구별 */
   Object.assign(S, { scr: 'home', prm: {}, stack: [], f: {}, err: {}, hf: 'all', sf: 'up', nf: 'all', invite: null, dir: 'fwd', gAfter: null, sqOpen: false, wxErr: false, sedit: false });
   initForm(); window.scrollTo(0, 0); render(); focusH1();
   toast(`${PERSONAS.find(x => x[0] === id)[1]} 님 가구로 바꿨어요 · 기록은 가구마다 따로 저장돼요`);
@@ -7077,6 +7082,425 @@ Object.assign(SUBMIT, {
     t17undo('고친 내용을 저장했어요', 'ws', () => { j.name = nm; j.cyc = cy; }); render(); focusH1(); }
 });
 window.__t17 = { state: () => JSON.parse(JSON.stringify(T17)), keys: () => ({ ...T17K }), reset: () => { t17Reset(); render(); } };
+
+/* ===== 10종19차: 새 기능 3개 — 재난 대비(대피 가방·대피 계획) · 산책 친구·놀이 약속 · 새 경험 익히기(사회화) ===== */
+// 10종19차: 아이콘 추가
+Object.assign(ICON, {
+  siren: '<path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v3H4z"/><path d="M12 2v2"/><path d="m4.2 5.2 1.4 1.4"/><path d="m19.8 5.2-1.4 1.4"/><path d="M10 12a2 2 0 0 1 2-2"/>',
+  pals: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M13 16.2a4.5 4.5 0 0 1 8.5 2.3"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/>'
+});
+
+/* ---------- 10종19차: 저장 — 기능마다 키 따로(petcare-t19-*, 가구별 pkeys), 앱 초기화(petcare- 접두어 전부 삭제) 때 함께 지워짐 ---------- */
+const T19K = pkeys({ ev: 'petcare-t19-evac', pa: 'petcare-t19-pals', ex: 'petcare-t19-expo' });
+const T19DEF = { ev: () => evDef(), pa: () => paDef(), ex: () => exDef() };
+const T19 = {};
+function t19Reset() { Object.keys(T19K).forEach(k => { T19[k] = T19DEF[k](); }); }
+function t19save(k) { try { localStorage.setItem(T19K[k], JSON.stringify(T19[k])); } catch (e) {} }
+function t19undo(msg, k, fn) { const snap = JSON.stringify(T19[k]); fn(); t19save(k); toast(msg, () => { T19[k] = JSON.parse(snap); t19save(k); render(); toast('되돌렸어요'); }); }
+const t19pet = id => D.pets.find(y => y.id === id) || null;
+const t19petN = id => (t19pet(id) || { name: '반려동물' }).name;
+const t19int = v => { const s = String(v == null ? '' : v).trim(); return /^\d+$/.test(s) ? +s : NaN; };
+const t19focus = sel => { const el = [...document.querySelectorAll(sel)].find(vis); if (el) el.focus(); else focusH1(); };
+const t19mem = () => D.family.filter(m => !m.pending);
+const t19q = lbl => T1.rt.q.some(x => x.label === lbl);
+
+/* ---------- 10종19차: 새 기능 1 · 재난 대비 (대피 가방 물품·유통기한 · 6개월마다 점검 · 누가 누구를 데리고 · 모일 곳 · 이동장 넣기 연습) ---------- */
+const EVCYC = 180;
+function evDef() {
+  const I = (id, name, qty, exp, ok) => ({ id, name, qty, exp: exp == null ? null : ds(exp), ok });
+  const P = (id, name, memo, petok) => ({ id, name, memo, petok });
+  const R = (id, pet, o, sec) => ({ id, pet, date: ds(o), sec });
+  if (PER === 'jh') return { items: [I('jev1', '콩이 심장약 2주치', '1통', 10, true), I('jev2', '노견 사료 3일치', '1봉', 70, true), I('jev3', '물 2리터', '1병', 300, true), I('jev4', '배변 패드', '10장', null, true), I('jev5', '접이식 유모차', '1대', null, false), I('jev6', '진료 기록 사본', '1부', null, true)],
+    chk: ds(-120), chkBy: 'me', carry: { kong: 'me' }, spots: [P('jsp1', '아파트 정문 앞', '가족이 처음 모이는 곳', true), P('jsp2', '딸 집(옆 동네)', '대피소에 못 들어가면 콩이와 함께 가요', true)], drills: [R('jdr1', 'kong', -40, 35), R('jdr2', 'kong', -10, 28)] };
+  if (PER === 'sa') return { items: [I('sev1', '고양이 사료 3일치', '2봉', 25, true), I('sev2', '물 2리터', '1병', 200, true), I('sev3', '휴대용 모래·작은 화장실', '1개', null, true), I('sev4', '빨래망(잡을 때)', '2개', null, true), I('sev5', '먹는 약', '1통', -3, true), I('sev6', '사진·연락처 카드', '2장', null, false)],
+    chk: null, chkBy: null, carry: { cheese: 'me' }, spots: [P('ssp1', '1층 경비실 앞', '처음 모이는 곳', true)], drills: [R('sdr1', 'cheese', -20, 70), R('sdr2', 'mocha', -20, 240)] };
+  return { items: [I('ev1', '사료 3일치', '2봉', 40, true), I('ev2', '물 2리터', '2병', 200, true), I('ev3', '먹는 약 1주일치', '1통', -5, true), I('ev4', '여분 리드줄·목줄', '1개', null, true), I('ev5', '배변 봉투', '20장', null, true), I('ev6', '두부 휴대용 모래', '1봉', null, false), I('ev7', '사진·연락처 카드', '2장', null, true)],
+    chk: ds(-200), chkBy: 'mom', carry: { bori: 'me', dubu: 'bro' }, spots: [P('sp1', '아파트 놀이터 앞', '가족이 처음 모이는 곳', true), P('sp2', '동네 초등학교 대피소', '반려동물과 함께 들어갈 수 있는지 아직 몰라요', false), P('sp3', '오세준 집(옆 동네)', '대피소가 안 되면 보리·두부를 맡겨요', true)],
+    drills: [R('dr1', 'dubu', -60, 95), R('dr2', 'dubu', -30, 60), R('dr3', 'bori', -30, 20)] };
+}
+const evItem = id => T19.ev.items.find(x => x.id === id);
+const evLv = it => { if (!it.ok) return ['warn', '아직 없어요']; if (!it.exp) return ['ok', '챙겨 뒀어요']; const n = dd(it.exp); return n < 0 ? ['bad', `기한 ${-n}일 지났어요`] : n <= 30 ? ['warn', `기한 ${n}일 남았어요`] : ['ok', '챙겨 뒀어요']; };
+const evChkAge = () => T19.ev.chk ? -dd(T19.ev.chk) : null;
+const evChkDue = () => { const a = evChkAge(); return a == null || a >= EVCYC; };
+const evNoCarry = () => D.pets.filter(p => !t19mem().some(m => m.id === T19.ev.carry[p.id]));
+const evIssues = () => { const L = T19.ev.items.filter(it => evLv(it)[0] !== 'ok').map(it => `${it.name} ${evLv(it)[1]}`);
+  if (evChkDue()) L.push(evChkAge() == null ? '가방을 아직 점검한 적 없어요' : `마지막 점검 ${evChkAge()}일 전`);
+  evNoCarry().forEach(p => L.push(`${p.name} 데리고 갈 사람 없음`)); return L; };
+const evBest = pid => { const L = T19.ev.drills.filter(d => d.pet === pid); return L.length ? Math.min(...L.map(d => d.sec)) : null; };
+const evLast = pid => { const L = T19.ev.drills.filter(d => d.pet === pid).sort((a, b) => a.date.localeCompare(b.date)); return L.length ? L[L.length - 1] : null; };
+const evSec = s => s >= 60 ? `${Math.floor(s / 60)}분${s % 60 ? ` ${s % 60}초` : ''}` : `${s}초`;
+const EVPLAN = '대피 계획 가족에게 보내기';
+function scrEvac() {
+  const f = S.f, iss = evIssues(), L = T19.ev.items, mem = t19mem(), bad = iss.length, a = evChkAge();
+  const row = it => { const lv = evLv(it); return `<li><button class="row btnrow" data-a="go" data-v="evacd" data-p='${esc(JSON.stringify({ id: it.id }))}'><span class="ib ${lv[0] === 'ok' ? '' : lv[0]}">${ic('bag', 's')}</span><span class="bd"><b>${esc(it.name)}</b><small>${esc(it.qty || '')}${it.exp ? ` · 기한 ${fds(it.exp)}` : ''}</small></span><span class="badge ${lv[0]}">${lv[1]}</span></button></li>`; };
+  return `<h1 class="ttl" tabindex="-1">재난 대비<small>불이 나거나 큰비·지진으로 집을 나서야 할 때 반려동물과 함께 나갈 수 있게 미리 챙겨요</small></h1>
+  <div class="t5res ${bad ? (L.some(it => evLv(it)[0] === 'bad') ? 'bad' : 'warn') : 'ok'} t8alert" role="status" style="margin:0 0 16px"><p><b>${bad ? `살펴볼 것 ${bad}개` : '대피 준비가 잘 되어 있어요'}</b></p><p class="mut">${bad ? iss.slice(0, 4).map(esc).join(' · ') + (bad > 4 ? ` 외 ${bad - 4}개` : '') : `마지막 점검 ${a}일 전 · ${EVCYC}일마다 다시 점검해요`}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="ev-b">${whd('ev-b', 'bag', '대피 가방', `<span class="badge n">${L.length}개</span>`)}
+      ${L.length ? `<ul class="list">${L.map(row).join('')}</ul>` : empty('bag', '가방에 넣은 물품이 없어요', '사료·물·약·리드줄부터 더해요.', `<button class="btn pri" data-a="evfocus">${ic('plus', 's')}물품 더하기</button>`)}
+      <p class="mut" style="margin-top:10px">${a == null ? '아직 점검한 적 없어요' : `마지막 점검 ${fd(T19.ev.chk)}${T19.ev.chkBy ? ` · ${esc(who(T19.ev.chkBy))}` : ''}`}</p>
+      <div class="btns"><button class="btn pri" data-a="evcheck">${ic('check', 's')}가방 점검 다 했어요</button></div></section>
+    <section class="card" aria-labelledby="ev-n">${whd('ev-n', 'plus', '물품 더하기')}
+      <form data-form="evnew" novalidate>
+        <div class="t6two"><div class="fld"><label for="f-evname">물품</label><input id="f-evname" data-f="evname" maxlength="20" value="${esc(f.evname || '')}" placeholder="예: 사료 3일치"${inv('evname')}>${fieldErr('evname')}</div>
+        <div class="fld"><label for="f-evqty">개수</label><input id="f-evqty" data-f="evqty" maxlength="10" value="${esc(f.evqty || '')}" placeholder="예: 2봉"></div></div>
+        <div class="fld"><label for="f-evexp">유통기한 (없으면 비워 둬요)</label><input id="f-evexp" type="date" data-f="evexp" value="${esc(f.evexp || '')}"${inv('evexp')}>${fieldErr('evexp')}</div>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}가방에 넣기</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="ev-c">${whd('ev-c', 'users', '누가 누구를 데리고 나가요')}
+      ${D.pets.map(p => `<div class="fld"><span class="lb" id="l-evc-${p.id}">${esc(p.name)}</span><div class="chips" role="group" aria-labelledby="l-evc-${p.id}">${mem.map(m => `<button type="button" class="chip" data-a="evcarry" data-v="${p.id}|${m.id}" aria-pressed="${T19.ev.carry[p.id] === m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('')}
+      <p class="wd-hint">한 사람이 한 아이씩 맡으면 허둥대지 않아요</p>
+      <div class="btns"><button class="btn" data-a="evsend">${ic('share', 's')}가족에게 계획 보내기</button>${t19q(EVPLAN) ? '<span class="badge warn">연결되면 보내요</span>' : ''}</div></section>
+    <section class="card" aria-labelledby="ev-s">${whd('ev-s', 'pin', '모일 곳·맡길 곳', `<span class="badge n">${T19.ev.spots.length}곳</span>`)}
+      ${T19.ev.spots.length ? `<ul class="list">${T19.ev.spots.map((s, i) => `<li class="row"><span class="ib ${s.petok ? '' : 'warn'}">${ic('pin', 's')}</span><span class="bd"><b>${i + 1}. ${esc(s.name)}</b><small>${esc(s.memo || '')}</small></span><span class="badge ${s.petok ? 'ok' : 'warn'}">${s.petok ? '함께 가능' : '확인 필요'}</span><button class="icbtn" data-a="evspotdel" data-v="${s.id}" aria-label="${esc(s.name)} 삭제">${ic('trash', 's')}</button></li>`).join('')}</ul>` : empty('pin', '적어 둔 곳이 없어요', '가족이 처음 모일 곳부터 적어요.')}
+      <form data-form="evspot" novalidate style="margin-top:12px">
+        <div class="t6two"><div class="fld"><label for="f-evsname">곳 이름</label><input id="f-evsname" data-f="evsname" maxlength="24" value="${esc(f.evsname || '')}" placeholder="예: 아파트 놀이터 앞"${inv('evsname')}>${fieldErr('evsname')}</div>
+        <div class="fld"><label for="f-evsmemo">메모</label><input id="f-evsmemo" data-f="evsmemo" maxlength="40" value="${esc(f.evsmemo || '')}" placeholder="예: 처음 모이는 곳"></div></div>
+        <div class="fld"><span class="lb" id="l-evsok">반려동물과 함께</span><div class="seg" role="group" aria-labelledby="l-evsok">${[['1', '함께 갈 수 있어요'], ['0', '아직 몰라요']].map(([v, t]) => `<button type="button" data-a="evsok" data-v="${v}" aria-pressed="${String(f.evsok || '1') === v}">${t}</button>`).join('')}</div></div>
+        <button class="btn wide" type="submit">${ic('plus', 's')}곳 더하기</button></form></section>
+    <section class="card" aria-labelledby="ev-d">${whd('ev-d', 'clock', '이동장 넣기 연습')}
+      <ul class="list">${D.pets.map(p => { const b = evBest(p.id), l = evLast(p.id); return `<li class="row"><span class="ib">${ic('paw', 's')}</span><span class="bd"><b>${esc(p.name)}</b><small>${l ? `최근 ${evSec(l.sec)} · ${fds(l.date)}` : '아직 연습 기록이 없어요'}</small></span>${b != null ? `<span class="badge ${b <= 60 ? 'ok' : 'warn'}">가장 빠름 ${evSec(b)}</span>` : ''}</li>`; }).join('')}</ul>
+      <form data-form="evdrill" novalidate style="margin-top:12px"><div class="t6two">
+        <div class="fld"><label for="f-evdpet">누구</label><select id="f-evdpet" data-f="evdpet">${D.pets.map(p => `<option value="${p.id}"${f.evdpet === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="f-evdsec">걸린 시간(초)</label><input id="f-evdsec" inputmode="numeric" data-f="evdsec" value="${esc(f.evdsec || '')}" placeholder="예: 45"${inv('evdsec')}>${fieldErr('evdsec')}</div></div>
+        <button class="btn wide" type="submit">${ic('check', 's')}연습 남기기</button></form>
+      <p class="wd-hint" style="margin-top:10px">1분 안에 들어가면 급할 때도 함께 나갈 수 있어요</p></section>
+  </div></div>`;
+}
+function scrEvacd() {
+  const it = evItem(S.prm.id), f = S.f;
+  if (!it) return `<h1 class="ttl" tabindex="-1">대피 가방 물품</h1><section class="card">${empty('search', '이 물품을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="evac">재난 대비로</button>`)}</section>`;
+  const lv = evLv(it);
+  return `<h1 class="ttl" tabindex="-1">${esc(it.name)}<small>대피 가방 · ${esc(it.qty || '개수 없음')}${it.exp ? ` · 기한 ${fd(it.exp)}` : ''}</small></h1>
+  <div class="t5res ${lv[0]} t8alert" role="status" style="margin:0 0 16px"><p><b>${lv[1]}</b></p><p class="mut">${lv[0] === 'bad' ? '새것으로 바꾸고 아래에서 유통기한을 고쳐요' : lv[0] === 'warn' ? (it.ok ? '기한이 가까워요 · 평소에 먼저 쓰고 새것을 넣어 둬요' : '구해서 가방에 넣으면 챙겨 뒀어요를 눌러요') : '가방에 잘 들어 있어요'}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="evd-o">${whd('evd-o', 'bag', '가방에 있나요')}
+      <div class="seg" role="group" aria-labelledby="evd-o">${[['1', '챙겨 뒀어요'], ['0', '아직 없어요']].map(([v, t]) => `<button type="button" data-a="evok" data-v="${v}" aria-pressed="${it.ok === (v === '1')}">${t}</button>`).join('')}</div></section>
+    <section class="card" aria-labelledby="evd-e">${whd('evd-e', 'edit', '물품 고치기')}
+      <form data-form="evedit" novalidate><div class="t6two">
+        <div class="fld"><label for="f-evename">물품</label><input id="f-evename" data-f="evename" maxlength="20" value="${esc(f.evename != null ? f.evename : '')}"${inv('evename')}>${fieldErr('evename')}</div>
+        <div class="fld"><label for="f-eveqty">개수</label><input id="f-eveqty" data-f="eveqty" maxlength="10" value="${esc(f.eveqty != null ? f.eveqty : '')}"></div></div>
+        <div class="fld"><label for="f-eveexp">유통기한 (없으면 비워 둬요)</label><input id="f-eveexp" type="date" data-f="eveexp" value="${esc(f.eveexp || '')}"${inv('eveexp')}>${fieldErr('eveexp')}</div>
+        <button class="btn pri wide" type="submit">${ic('check', 's')}고친 내용 저장</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="evd-t">${whd('evd-t', 'note', '챙길 때 팁')}
+      <p>${/약/.test(it.name) ? '약은 이름·먹는 양을 적은 쪽지와 함께 넣어요. 기한이 가까우면 평소 약으로 먼저 쓰고 새로 받은 약을 넣어요.' : /사료|간식|물/.test(it.name) ? '평소 먹던 것으로 3일치를 넣어요. 바뀐 사료는 탈이 날 수 있어요.' : /카드|사진/.test(it.name) ? '아이 사진·이름·보호자 연락처·동물 등록 번호를 적어 두면 헤어졌을 때 찾기 쉬워요.' : '가방은 현관 가까이 두고 가족 모두 위치를 알아 둬요.'}</p>
+      <div class="btns"><button class="btn" data-a="evdel" data-v="${it.id}">${ic('trash', 's')}물품 삭제</button><button class="btn" data-a="go" data-v="evac">${ic('back', 's')}재난 대비로</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종19차: 새 기능 2 · 산책 친구·놀이 약속 (친구 강아지 목록·예방접종 확인 · 약속 잡기→초대 보내기 · 다녀와서 잘 맞았는지) ---------- */
+const PASZ = { s: '작은 편', m: '중간', l: '큰 편' };
+const PARE = [['안 맞았어요', 'bad'], ['그럭저럭', 'n'], ['잘 놀았어요', 'ok']];
+function paDef() {
+  const F = (id, name, breed, size, owner, vax, note) => ({ id, name, breed, size, owner, vax, note });
+  const M = (id, fr, pet, o, time, place, st, rate = null, memo = '') => ({ id, fr, pet, date: ds(o), time, place, st, rate, memo });
+  if (PER === 'jh') return { friends: [F('jpf1', '순심이', '말티즈', 's', '아랫집 할머니', true, '둘 다 천천히 걸어서 잘 맞아요')],
+    meets: [M('jpm1', 'jpf1', 'kong', -7, '16:00', '아파트 뒤 산책로', 'done', 2, '그늘에서 오래 쉬었어요'), M('jpm2', 'jpf1', 'kong', 2, '16:00', '아파트 뒤 산책로', 'ok')] };
+  if (PER === 'sa') return { friends: [], meets: [] };
+  return { friends: [F('pf1', '라떼', '푸들', 's', '같은 동 이웃', true, '터그 놀이를 좋아해요'), F('pf2', '콩떡', '시바', 'm', '산책 모임 회원', true, '간식 욕심이 있어 간식은 따로 줘요'), F('pf3', '초코', '리트리버', 'l', '공원에서 만난 이웃', false, '크고 힘이 세서 처음엔 리드줄을 짧게')],
+    meets: [M('pm1', 'pf1', 'bori', -10, '19:30', '아파트 산책로', 'done', 2, '처음부터 잘 놀았어요'), M('pm2', 'pf2', 'bori', -4, '10:00', '근린공원', 'done', 1, '간식 다툼이 조금 있었어요'), M('pm3', 'pf2', 'bori', -1, '18:00', '근린공원', 'ok'), M('pm4', 'pf1', 'bori', 0, '19:30', '아파트 산책로', 'ok'), M('pm5', 'pf3', 'bori', 3, '10:00', '근린공원 잔디밭', 'ask')] };
+}
+const paDogs = () => D.pets.filter(p => !isCat(p));
+const paFr = id => T19.pa.friends.find(x => x.id === id);
+const paFrN = id => (paFr(id) || { name: '친구' }).name;
+const paMeet = id => T19.pa.meets.find(x => x.id === id);
+const paLbl = m => `산책 약속 초대: ${paFrN(m.fr)} ${m.date}`;
+const paUp = () => T19.pa.meets.filter(m => m.date >= TODAY && (m.st === 'ok' || m.st === 'ask')).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+const paToRate = () => T19.pa.meets.filter(m => m.date < TODAY && m.st === 'ok').sort((a, b) => b.date.localeCompare(a.date));
+const paScore = fid => { const L = T19.pa.meets.filter(m => m.fr === fid && m.st === 'done' && m.rate != null); return L.length ? L.reduce((a, b) => a + b.rate, 0) / L.length : null; };
+const paStB = m => m.st === 'ask' ? (t19q(paLbl(m)) ? ['warn', '연결되면 보내요'] : ['warn', '답을 기다려요']) : ['ok', '약속됐어요'];
+const paWhen = m => `${m.date === TODAY ? '오늘' : fds(m.date)} ${m.time}`;
+function scrPals() {
+  const f = S.f, dogs = paDogs(), FR = T19.pa.friends;
+  if (!dogs.length) return `<h1 class="ttl" tabindex="-1">산책 친구<small>친구 강아지와 만날 약속을 잡고 잘 맞았는지 남겨요</small></h1>
+  <section class="card">${empty('pals', '강아지가 없는 집이에요', '고양이는 낯선 고양이를 만나는 것보다 집에서 함께 노는 게 더 편해요. 장난감 돌려 주기로 놀이를 챙겨 보세요.', `<button class="btn pri" data-a="go" data-v="toy">${ic('ball', 's')}장난감 돌려 주기</button>`)}</section>`;
+  const up = paUp(), tr = paToRate(), td = up.filter(m => m.date === TODAY), fr = paFr(f.pafr);
+  const upRow = m => { const b = paStB(m); return `<li class="row"><span class="ib ${m.st === 'ask' ? 'warn' : ''}">${ic('pals', 's')}</span><span class="bd"><b>${esc(paFrN(m.fr))} · ${paWhen(m)}</b><small>${esc(t19petN(m.pet))} · ${esc(m.place)}</small></span><span class="badge ${b[0]}">${b[1]}</span><button class="icbtn" data-a="pacancel" data-v="${m.id}" aria-label="${esc(paFrN(m.fr))} ${fds(m.date)} 약속 취소">${ic('x', 's')}</button></li>`; };
+  return `<h1 class="ttl" tabindex="-1">산책 친구<small>친구 강아지와 만날 약속을 잡고, 다녀와서 잘 맞았는지 남겨 다음 약속에 참고해요</small></h1>
+  ${td.length ? `<div class="t5res ok t8alert" role="status" style="margin:0 0 16px"><p><b>오늘 약속 ${td.length}개</b></p><p class="mut">${td.map(m => `${esc(paFrN(m.fr))} ${m.time} · ${esc(m.place)}`).join(', ')} · 물·배변 봉투를 챙겨요</p></div>` : ''}
+  ${tr.length ? `<div class="t5res warn t8alert" role="status" style="margin:0 0 16px"><p><b>다녀와서 남길 약속 ${tr.length}개</b></p><p class="mut">어땠는지 남기면 잘 맞는 친구를 알 수 있어요</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="pa-u">${whd('pa-u', 'cal', '다가오는 약속', `<span class="badge n">${up.length}개</span>`)}
+      ${up.length ? `<ul class="list">${up.map(upRow).join('')}</ul>` : empty('cal', '잡아 둔 약속이 없어요', '오른쪽에서 친구를 골라 약속을 잡아요.', `<button class="btn pri" data-a="pafocus">${ic('plus', 's')}약속 잡기</button>`)}</section>
+    ${tr.length ? `<section class="card" aria-labelledby="pa-r">${whd('pa-r', 'star', '다녀와서 남기기')}
+      ${tr.map(m => `<div class="fld"><span class="lb" id="l-par-${m.id}">${esc(paFrN(m.fr))} · ${fds(m.date)} ${m.time}</span><div class="seg" role="group" aria-labelledby="l-par-${m.id}">${PARE.map(([t], i) => `<button type="button" data-a="parate" data-v="${m.id}|${i}" aria-pressed="false">${t}</button>`).join('')}</div></div>`).join('')}</section>` : ''}
+    <section class="card" aria-labelledby="pa-f">${whd('pa-f', 'pals', '친구', `<span class="badge n">${FR.length}마리</span>`)}
+      ${FR.length ? `<ul class="list">${FR.map(x => { const sc = paScore(x.id); return `<li><button class="row btnrow" data-a="go" data-v="palsd" data-p='${esc(JSON.stringify({ id: x.id }))}'><span class="ib ${x.vax ? '' : 'warn'}">${ic('paw', 's')}</span><span class="bd"><b>${esc(x.name)}</b><small>${esc(x.breed)} · ${PASZ[x.size]}${sc != null ? ` · ${PARE[Math.round(sc)][0]}` : ''}</small></span>${x.vax ? '' : '<span class="badge warn">접종 확인 필요</span>'}</button></li>`; }).join('')}</ul>` : empty('pals', '적어 둔 친구가 없어요', '산책길에 자주 만나는 친구부터 더해요.')}
+      <form data-form="pafrnew" novalidate style="margin-top:12px">
+        <div class="t6two"><div class="fld"><label for="f-pafname">이름</label><input id="f-pafname" data-f="pafname" maxlength="12" value="${esc(f.pafname || '')}" placeholder="예: 라떼"${inv('pafname')}>${fieldErr('pafname')}</div>
+        <div class="fld"><label for="f-pafbreed">견종</label><input id="f-pafbreed" data-f="pafbreed" maxlength="12" value="${esc(f.pafbreed || '')}" placeholder="예: 푸들"></div></div>
+        <div class="fld"><span class="lb" id="l-pafsz">몸집</span><div class="seg" role="group" aria-labelledby="l-pafsz">${Object.entries(PASZ).map(([k, v]) => `<button type="button" data-a="pafsz" data-v="${k}" aria-pressed="${(f.pafsz || 's') === k}">${v}</button>`).join('')}</div></div>
+        <button class="btn wide" type="submit">${ic('plus', 's')}친구 더하기</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="pa-n">${whd('pa-n', 'plus', '약속 잡기')}
+      ${FR.length ? `<form data-form="panew" novalidate>
+        <div class="t6two"><div class="fld"><label for="f-pafr">친구</label><select id="f-pafr" data-f="pafr"${inv('pafr')}>${FR.map(x => `<option value="${x.id}"${f.pafr === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>${fieldErr('pafr')}</div>
+        <div class="fld"><label for="f-papet">우리 아이</label><select id="f-papet" data-f="papet">${dogs.map(p => `<option value="${p.id}"${f.papet === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div></div>
+        ${fr && !fr.vax ? `<p class="wd-hint" role="note">${esc(fr.name)} 예방접종을 아직 확인하지 못했어요 · 만나기 전에 물어봐요</p>` : ''}
+        <div class="t6two"><div class="fld"><label for="f-padate">날짜</label><input id="f-padate" type="date" data-f="padate" value="${esc(f.padate || '')}" min="${TODAY}"${inv('padate')}>${fieldErr('padate')}</div>
+        <div class="fld"><label for="f-patime">시간</label><input id="f-patime" type="time" data-f="patime" value="${esc(f.patime || '')}"${inv('patime')}>${fieldErr('patime')}</div></div>
+        <div class="fld"><label for="f-paplace">만날 곳</label><input id="f-paplace" data-f="paplace" maxlength="24" value="${esc(f.paplace || '')}" placeholder="예: 근린공원 잔디밭"${inv('paplace')}>${fieldErr('paplace')}</div>
+        <button class="btn pri wide" type="submit">${ic('share', 's')}초대 보내기</button></form>` : `<p class="mut">친구를 먼저 더하면 약속을 잡을 수 있어요.</p>`}</section>
+    <section class="card" aria-labelledby="pa-t">${whd('pa-t', 'note', '처음 만날 때')}
+      <ul class="list">${[['shield', '예방접종·구충을 서로 확인해요'], ['walk', '나란히 걷다가 천천히 인사시켜요'], ['clock', '처음엔 15분쯤 짧게 만나요'], ['alert', '꼬리를 말거나 몸이 굳으면 거리를 둬요']].map(([i, t]) => `<li class="row"><span class="ib">${ic(i, 's')}</span><span class="bd"><b>${t}</b></span></li>`).join('')}</ul></section>
+  </div></div>`;
+}
+function scrPalsd() {
+  const x = paFr(S.prm.id), f = S.f;
+  if (!x) return `<h1 class="ttl" tabindex="-1">산책 친구</h1><section class="card">${empty('search', '이 친구를 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="pals">산책 친구로</button>`)}</section>`;
+  const L = T19.pa.meets.filter(m => m.fr === x.id).sort((a, b) => b.date.localeCompare(a.date)), sc = paScore(x.id), nx = paUp().find(m => m.fr === x.id);
+  return `<h1 class="ttl" tabindex="-1">${esc(x.name)}<small>${esc(x.breed || '견종 모름')} · ${PASZ[x.size]} · ${esc(x.owner || '보호자')}</small></h1>
+  <div class="t5res ${x.vax ? (sc != null && sc < 1 ? 'warn' : 'ok') : 'warn'} t8alert" role="status" style="margin:0 0 16px"><p><b>${x.vax ? (sc != null ? `함께 논 평균 · ${PARE[Math.round(sc)][0]}` : '아직 함께 논 기록이 없어요') : '예방접종을 아직 확인하지 못했어요'}</b></p><p class="mut">${nx ? `다음 약속 ${paWhen(nx)} · ${esc(nx.place)}` : '잡아 둔 약속이 없어요'}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="pad-v">${whd('pad-v', 'shield', '예방접종 확인')}
+      <div class="seg" role="group" aria-labelledby="pad-v">${[['1', '확인했어요'], ['0', '아직 몰라요']].map(([v, t]) => `<button type="button" data-a="pavax" data-v="${v}" aria-pressed="${x.vax === (v === '1')}">${t}</button>`).join('')}</div>
+      <p class="mut" style="margin-top:10px">보호자에게 종합 백신·광견병 접종 날짜를 물어봐요</p></section>
+    <section class="card" aria-labelledby="pad-m">${whd('pad-m', 'edit', '메모')}
+      <form data-form="panote" novalidate><div class="fld"><label for="f-panote">성격·주의할 점</label><textarea id="f-panote" data-f="panote" maxlength="80">${esc(f.panote != null ? f.panote : '')}</textarea></div>
+      <button class="btn wide" type="submit">${ic('check', 's')}메모 저장</button></form></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="pad-h">${whd('pad-h', 'note', '함께한 기록', `<span class="badge n">${L.length}번</span>`)}
+      ${L.length ? `<ul class="list">${L.map(m => { const b = m.st === 'done' && m.rate != null ? [PARE[m.rate][1], PARE[m.rate][0]] : m.st === 'cancel' ? ['n', '취소했어요'] : m.date < TODAY ? ['warn', '남기기 전'] : paStB(m); return `<li class="row"><span class="ib ${b[0] === 'n' ? '' : b[0]}">${ic('walk', 's')}</span><span class="bd"><b>${fd(m.date)} ${m.time}</b><small>${esc(t19petN(m.pet))} · ${esc(m.place)}${m.memo ? ` · ${esc(m.memo)}` : ''}</small></span><span class="badge ${b[0]}">${b[1]}</span></li>`; }).join('')}</ul>` : empty('note', '아직 함께한 기록이 없어요', '산책 친구 화면에서 약속을 잡아요.')}
+      <div class="btns"><button class="btn pri" data-a="paask" data-v="${x.id}">${ic('cal', 's')}이 친구와 약속 잡기</button><button class="btn" data-a="pafrdel" data-v="${x.id}">${ic('trash', 's')}친구 삭제</button></div></section>
+  </div></div>`;
+}
+
+/* ---------- 10종19차: 새 기능 3 · 새 경험 익히기 (사람·소리·손길·장소·물건을 4단계로 천천히 — 반응 기록 · 다음 단계 제안) ---------- */
+const EXCAT = { people: ['사람', 'users'], sound: ['소리', 'bell'], touch: ['손길', 'paw'], place: ['장소', 'pin'], thing: ['물건', 'box'] };
+const EXSTEP = ['멀리서 보기·듣기', '가까이 다가가기', '짧게 해 보기', '익숙해요'];
+const EXRE = [['무서워해요', 'bad'], ['조심스러워요', 'warn'], ['편안해요', 'ok']];
+const EXTIP = { people: '낯선 사람이 다가가지 말고, 아이가 먼저 다가오면 간식을 건네게 해요', sound: '아주 작은 소리부터 틀고 간식과 함께, 점점 크게 해요', touch: '한 번 만지고 간식, 다시 만지고 간식 — 1~2초부터 늘려요', place: '들어가자마자 간식을 주고, 무서워하면 바로 나와요', thing: '바닥에 두고 스스로 냄새 맡게 한 뒤 움직이는 건 나중에 해요' };
+function exDef() {
+  const X = (id, pet, cat, name, step, logs) => ({ id, pet, cat, name, step, log: logs.map(([o, re, st, by], i) => ({ id: id + 'l' + i, date: ds(o), re, step: st == null ? step : st, by: by || 'me' })) });
+  if (PER === 'jh') return { items: [X('jex1', 'kong', 'place', '동물병원 대기실', 1, [[-8, 0, 1], [-1, 1]]), X('jex2', 'kong', 'touch', '귀 약 넣기', 1, [[-3, 1]]), X('jex3', 'kong', 'thing', '미끄럼 방지 매트', 3, [[-30, 2]])] };
+  if (PER === 'sa') return { items: [X('sex1', 'cheese', 'place', '차 타기', 0, [[-9, 0]]), X('sex2', 'cheese', 'sound', '드라이어 소리', 1, [[-4, 1]]), X('sex3', 'mocha', 'touch', '발톱 깎기', 0, [[-2, 0]]), X('sex4', 'mocha', 'people', '집에 온 손님', 1, [[-6, 1]])] };
+  return { items: [X('ex1', 'bori', 'sound', '청소기 소리', 1, [[-6, 0, 0], [-3, 1]]), X('ex2', 'bori', 'touch', '발톱 깎기', 2, [[-5, 1], [-2, 2]]), X('ex3', 'bori', 'place', '엘리베이터', 3, [[-20, 2]]), X('ex4', 'bori', 'people', '모자 쓴 사람', 1, [[-4, 1, 1, 'mom']]), X('ex5', 'bori', 'thing', '우산 펴기', 0, []),
+    X('ex6', 'dubu', 'sound', '초인종 소리', 0, [[-2, 0]]), X('ex7', 'dubu', 'touch', '빗질', 2, [[-3, 2]]), X('ex8', 'dubu', 'people', '집에 온 손님', 1, [[-10, 1]])] };
+}
+const exOf = p => T19.ex.items.filter(x => x.pet === p.id);
+const exItem = id => T19.ex.items.find(x => x.id === id);
+const exLast = x => x.log.length ? x.log.reduce((a, b) => (a.date >= b.date ? a : b)) : null;
+const exScared = p => exOf(p).filter(x => { const l = exLast(x); return l && l.re === 0 && x.step < 3; });
+const exTodo = p => exOf(p).filter(x => x.step < 3).sort((a, b) => ((exLast(a) || { date: '0' }).date).localeCompare((exLast(b) || { date: '0' }).date)).slice(0, 3);
+const exNext = x => { const l = exLast(x); if (!l) return '첫 단계부터 아주 짧게 시작해요';
+  if (x.step >= 3 && l.re === 2) return '가끔 다시 해 주면 익숙한 게 이어져요';
+  if (l.re === 0) return x.step > 0 ? '한 단계 쉽게 내려서 더 멀리서, 더 짧게 해요' : '더 멀리서, 더 짧게 — 간식을 더 좋은 것으로 바꿔요';
+  if (l.re === 1) return '같은 단계를 두세 번 더 해 보고 편안해지면 올려요';
+  return x.step < 3 ? `편안해했어요 · ${EXSTEP[x.step + 1]} 단계로 올려도 돼요` : '잘하고 있어요'; };
+const exRow = x => { const l = exLast(x), r = l ? EXRE[l.re] : null; return `<li><button class="row btnrow" data-a="go" data-v="expod" data-p='${esc(JSON.stringify({ id: x.id }))}'><span class="ib ${r && r[1] !== 'ok' ? r[1] : ''}">${ic(EXCAT[x.cat][1], 's')}</span><span class="bd"><b>${esc(x.name)}</b><small>${x.step + 1}단계 ${EXSTEP[x.step]}${l ? ` · ${fds(l.date)} ${r[0]}` : ' · 아직 안 해 봤어요'}</small></span>${x.step >= 3 ? '<span class="badge ok">익숙해요</span>' : r ? `<span class="badge ${r[1]}">${r[0]}</span>` : ''}</button></li>`; };
+function scrExpo() {
+  const p = pet(), f = S.f, L = exOf(p), sc = exScared(p), todo = exTodo(p), done = L.filter(x => x.step >= 3).length;
+  return `<h1 class="ttl" tabindex="-1">새 경험 익히기<small>${esc(p.name)}${__jo(p.name, '이(가)')} 낯선 사람·소리·손길·장소·물건에 천천히 익숙해지게 4단계로 연습해요</small></h1>
+  ${sc.length ? `<div class="t5res bad t8alert" role="status" style="margin:0 0 16px"><p><b>무서워하는 것 ${sc.length}개</b></p><p class="mut">${sc.map(x => esc(x.name)).join(', ')} · 억지로 하지 말고 한 단계 쉽게 해요</p></div>` : ''}
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="ex-w">${whd('ex-w', 'sprout', '이번 주 해 볼 것', `<span class="badge n">${todo.length}개</span>`)}
+      ${todo.length ? `<ul class="list">${todo.map(exRow).join('')}</ul><p class="wd-hint" style="margin-top:10px">하루 한두 가지를 5분 안으로 짧게 해요</p>` : empty('sprout', L.length ? '모두 익숙해졌어요' : `${esc(p.name)} 연습 목록이 비었어요`, L.length ? '가끔 다시 해 주면 이어져요. 새 경험을 더해도 좋아요.' : '오른쪽에서 익숙해지면 좋을 것을 더해요.', `<button class="btn pri" data-a="exfocus">${ic('plus', 's')}새 경험 더하기</button>`)}</section>
+    <section class="card" aria-labelledby="ex-a">${whd('ex-a', 'grid', '종류별로 보기', `<span class="badge n">${done}/${L.length} 익숙해요</span>`)}
+      ${L.length ? Object.entries(EXCAT).filter(([k]) => L.some(x => x.cat === k)).map(([k, v]) => { const G = L.filter(x => x.cat === k), pct = Math.round(G.reduce((a, b) => a + b.step, 0) / (G.length * 3) * 100); return `<h3 class="t17sub">${v[0]} <span class="badge n">${G.length}개</span><span class="sp"></span><span class="mut num">${pct}%</span></h3><div class="bar" style="margin:0 0 8px" role="img" aria-label="${v[0]} 진행 ${pct}%"><i style="width:${Math.max(4, pct)}%"></i></div><ul class="list">${G.map(exRow).join('')}</ul>`; }).join('') : `<p class="mut">아직 적어 둔 경험이 없어요.</p>`}</section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="ex-n">${whd('ex-n', 'plus', '새 경험 더하기')}
+      <form data-form="exnew" novalidate>
+        <div class="fld"><label for="f-exname">무엇에 익숙해질까요</label><input id="f-exname" data-f="exname" maxlength="20" value="${esc(f.exname || '')}" placeholder="${isCat(p) ? '예: 청소기 소리' : '예: 오토바이 소리'}"${inv('exname')}>${fieldErr('exname')}</div>
+        <div class="fld"><span class="lb" id="l-excat">종류</span><div class="chips" role="group" aria-labelledby="l-excat">${Object.entries(EXCAT).map(([k, v]) => `<button type="button" class="chip" data-a="excat" data-v="${k}" aria-pressed="${(f.excat || 'sound') === k}">${v[0]}</button>`).join('')}</div></div>
+        <button class="btn pri wide" type="submit">${ic('plus', 's')}${esc(p.name)} 연습에 넣기</button></form></section>
+    <section class="card" aria-labelledby="ex-s">${whd('ex-s', 'note', '4단계로 천천히')}
+      <ol class="list">${EXSTEP.map((t, i) => `<li class="row"><span class="ib">${ic(i === 3 ? 'check' : 'sprout', 's')}</span><span class="bd"><b>${i + 1}단계 · ${t}</b></span></li>`).join('')}</ol>
+      <p class="wd-hint" style="margin-top:10px">${isCat(p) ? '고양이는 숨을 곳이 있어야 편해요 · 언제든 피할 수 있게 해 줘요' : '어릴수록 빨리 익숙해지지만 나이 든 아이도 천천히 하면 돼요'}</p></section>
+  </div></div>`;
+}
+function scrExpod() {
+  const x = exItem(S.prm.id);
+  if (!x) return `<h1 class="ttl" tabindex="-1">새 경험</h1><section class="card">${empty('search', '이 연습을 찾을 수 없어요', '삭제되었거나 다른 가구의 기록이에요.', `<button class="btn pri" data-a="go" data-v="expo">새 경험 익히기로</button>`)}</section>`;
+  const p = t19pet(x.pet) || pet(), l = exLast(x), td = x.log.find(y => y.date === TODAY), logs = [...x.log].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8), lv = l ? EXRE[l.re][1] : 'n';
+  return `<h1 class="ttl" tabindex="-1">${esc(x.name)}<small>${EXCAT[x.cat][0]} · ${esc(p.name)} · ${x.step + 1}단계 ${EXSTEP[x.step]}</small></h1>
+  <div class="t5res ${x.step >= 3 ? 'ok' : lv === 'n' ? 'ok' : lv} t8alert" role="status" style="margin:0 0 16px"><p><b>${l ? `최근 ${fds(l.date)} · ${EXRE[l.re][0]}` : '아직 해 보지 않았어요'}</b></p><p class="mut">${exNext(x)}</p></div>
+  <div class="cols"><div class="stack">
+    <section class="card" aria-labelledby="exd-r">${whd('exd-r', 'sprout', `오늘 해 본 반응 · ${x.step + 1}단계`, td ? '<span class="badge ok">남겼어요</span>' : '')}
+      <div class="seg" role="group" aria-labelledby="exd-r">${EXRE.map(([t], i) => `<button type="button" data-a="exre" data-v="${i}" aria-pressed="${!!td && td.re === i}">${t}</button>`).join('')}</div>
+      <p class="mut" style="margin-top:10px">${td ? `오늘 ${EXRE[td.re][0]}로 남겼어요 · 다시 누르면 바뀌어요` : '연습하고 나서 하나를 눌러요'}</p>
+      <p class="wd-hint">${EXTIP[x.cat]}</p></section>
+    <section class="card" aria-labelledby="exd-s">${whd('exd-s', 'up', '단계')}
+      <ol class="list">${EXSTEP.map((t, i) => `<li class="row"${i === x.step ? ' aria-current="step"' : ''}><span class="ib ${i < x.step ? 'ok' : i === x.step ? 'warn' : ''}">${ic(i < x.step ? 'check' : 'sprout', 's')}</span><span class="bd"><b>${i + 1}단계 · ${t}</b></span>${i === x.step ? '<span class="badge warn">지금</span>' : i < x.step ? '<span class="badge ok">지났어요</span>' : ''}</li>`).join('')}</ol>
+      <div class="btns"><button class="btn" data-a="exstep" data-v="-1"${x.step <= 0 ? ' disabled' : ''}>${ic('down', 's')}한 단계 쉽게</button><button class="btn pri" data-a="exstep" data-v="1"${x.step >= 3 ? ' disabled' : ''}>${ic('up', 's')}다음 단계로</button></div></section>
+  </div><div class="stack">
+    <section class="card" aria-labelledby="exd-h">${whd('exd-h', 'note', '반응 기록', `<span class="badge n">${x.log.length}번</span>`)}
+      ${logs.length ? `<ul class="list">${logs.map(y => `<li class="row"><span class="ib ${EXRE[y.re][1] === 'ok' ? '' : EXRE[y.re][1]}">${ic(EXCAT[x.cat][1], 's')}</span><span class="bd"><b>${fd(y.date)}</b><small>${y.step + 1}단계 · ${EXRE[y.re][0]} · ${esc(who(y.by))}</small></span><button class="icbtn" data-a="exlogdel" data-v="${y.id}" aria-label="${fds(y.date)} 기록 삭제">${ic('trash', 's')}</button></li>`).join('')}</ul>` : empty('note', '아직 기록이 없어요', '연습하고 나서 왼쪽에서 반응을 남겨요.')}
+      <div class="btns"><button class="btn" data-a="exdel" data-v="${x.id}">${ic('trash', 's')}연습 삭제</button></div></section>
+  </div></div>`;
+}
+
+// 10종19차: 저장 불러오기(상수 정의 뒤에)
+Object.keys(T19K).forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(T19K[k])); } catch (e) {} T19[k] = v && typeof v === 'object' ? v : T19DEF[k](); });
+
+/* ---------- 10종19차: 홈 위젯 3개 · 화면 · 메뉴 묶음 · 이어서 하기 · 알림 분류 ---------- */
+NCAT.evac = ['재난 대비', 'siren']; NCAT.pals = ['산책 친구', 'pals'];
+W_DEF.push(['evac', '재난 대비', 'siren'], ['pals', '산책 친구', 'pals'], ['expo', '새 경험 익히기', 'sprout']);
+W.evac = () => { const iss = evIssues();
+  return `<section class="card" aria-labelledby="w-ev">${whd('w-ev', 'siren', '재난 대비', moreBtn('evac', '열기'))}
+    ${iss.length ? `<p><b>살펴볼 것 ${iss.length}개</b> <span class="mut">· ${esc(iss[0])}${iss.length > 1 ? ` 외 ${iss.length - 1}개` : ''}</span></p>` : '<p><b>대피 준비가 잘 되어 있어요</b></p>'}
+    <p class="mut">대피 가방 ${T19.ev.items.filter(it => it.ok).length}/${T19.ev.items.length}개 챙김 · 모일 곳 ${T19.ev.spots.length}곳</p></section>`; };
+W.pals = () => { const dogs = paDogs(), up = paUp()[0], tr = paToRate();
+  return `<section class="card" aria-labelledby="w-pa">${whd('w-pa', 'pals', '산책 친구', moreBtn('pals', '열기'))}
+    ${!dogs.length ? '<p class="mut">강아지가 없는 집이에요</p><p class="mut">고양이 놀이는 장난감 돌려 주기에서 챙겨요</p>' : `${up ? `<p><b>${up.date === TODAY ? '오늘' : fds(up.date)} ${up.time} ${esc(paFrN(up.fr))}</b> <span class="mut">· ${esc(up.place)}${up.st === 'ask' ? ' · 답을 기다려요' : ''}</span></p>` : '<p class="mut">잡아 둔 약속이 없어요</p>'}<p class="mut">${tr.length ? `다녀와서 남길 약속 ${tr.length}개` : `친구 ${T19.pa.friends.length}마리`}</p>`}</section>`; };
+W.expo = p => { const L = exOf(p), sc = exScared(p), td = exTodo(p)[0];
+  return `<section class="card" aria-labelledby="w-ex">${whd('w-ex', 'sprout', '새 경험 익히기', moreBtn(td ? 'expod' : 'expo', '열기', td ? { id: td.id } : undefined))}
+    ${L.length ? `<p><b>${td ? `오늘은 ${esc(td.name)}` : '모두 익숙해졌어요'}</b>${td ? ` <span class="mut">· ${td.step + 1}단계</span>` : ''}</p><p class="mut">${sc.length ? `무서워하는 것 ${sc.length}개` : `익숙해요 ${L.filter(x => x.step >= 3).length}/${L.length}`}</p>` : `<p class="mut">${esc(p.name)} 연습 목록이 비었어요</p><p class="mut">낯선 소리·손길에 천천히 익숙해지게 해요</p>`}</section>`; };
+Object.assign(SCR, { evac: scrEvac, evacd: scrEvacd, pals: scrPals, palsd: scrPalsd, expo: scrExpo, expod: scrExpod });
+Object.assign(TITLE, { evac: '재난 대비', evacd: '대피 가방 물품', pals: '산책 친구', palsd: '산책 친구', expo: '새 경험 익히기', expod: '새 경험' });
+MORE.splice(MORE.length - 1, 0, ['evac', '재난 대비', 'siren'], ['pals', '산책 친구', 'pals'], ['expo', '새 경험 익히기', 'sprout']);
+NAVG[1][3].push('pals', 'expo'); NAVG[2][3].push('evac');
+D.home.order.push(...W_DEF.map(w => w[0]).filter(id => !D.home.order.includes(id)));
+REC_ON.push('evac', 'evacd', 'pals', 'palsd', 'expo', 'expod');
+Object.assign(SICON, { evac: 'siren', evacd: 'siren', pals: 'pals', palsd: 'pals', expo: 'sprout', expod: 'sprout' });
+const recLabelT17 = recLabel;
+recLabel = function (r) {
+  if (r.scr === 'evacd') { const x = evItem(r.prm.id); return x ? `대피 가방 ${x.name}` : null; }
+  if (r.scr === 'palsd') { const x = paFr(r.prm.id); return x ? `산책 친구 ${x.name}` : null; }
+  if (r.scr === 'expod') { const x = exItem(r.prm.id); return x ? `${t19petN(x.pet)} ${x.name} 연습` : null; }
+  return recLabelT17(r);
+};
+Object.assign(T1INIT, {
+  evac: () => ({ evname: '', evqty: '', evexp: '', evsname: '', evsmemo: '', evsok: '1', evdpet: pet().id, evdsec: '' }),
+  evacd: () => { const it = evItem(S.prm.id); return { evename: it ? it.name : '', eveqty: it ? it.qty : '', eveexp: it && it.exp ? it.exp : '' }; },
+  pals: () => { const d = paDogs(); return { pafr: (T19.pa.friends[0] || {}).id || '', papet: (d.find(p => p.id === D.cur) || d[0] || {}).id || '', padate: ds(1), patime: '19:00', paplace: '', pafname: '', pafbreed: '', pafsz: 's' }; },
+  palsd: () => { const x = paFr(S.prm.id); return { panote: x ? x.note : '' }; },
+  expo: () => ({ exname: '', excat: 'sound' }),
+  expod: () => ({})
+});
+// 10종19차: ⌘K 항목 추가
+const cmdItemsT17 = cmdItems;
+cmdItems = function () {
+  const q = S.q.replace(/\s/g, '').toLowerCase();
+  const mine = [
+    { t: '재난 대비', k: '재난 대피 비상 가방 지진 화재 태풍 홍수 대피소 모일 곳 이동장 연습 유통기한', i: 'siren', g: '화면', run: () => go('evac') },
+    { t: '산책 친구', k: '산책 친구 놀이 약속 친구 강아지 만남 초대 예방접종 플레이데이트', i: 'pals', g: '화면', run: () => go('pals') },
+    { t: '새 경험 익히기', k: '사회화 새 경험 익숙 낯선 소리 청소기 손길 발톱 겁 둔감 연습 단계', i: 'sprout', g: '화면', run: () => go('expo') },
+    { t: '대피 가방 점검하기', k: '대피 가방 점검 비상 유통기한', i: 'bag', g: '바로 실행', run: () => { go('evac'); focusSel('[data-a="evcheck"]'); } },
+    { t: '산책 약속 잡기', k: '산책 약속 잡기 초대 친구', i: 'cal', g: '바로 실행', run: () => { go('pals'); focusSel(paDogs().length && T19.pa.friends.length ? '#f-pafr' : '#scr .ttl'); } },
+    { t: '오늘 새 경험 연습하기', k: '새 경험 연습 오늘 사회화 반응', i: 'sprout', g: '바로 실행', run: () => { const x = exTodo(pet())[0]; if (x) go('expod', { id: x.id }); else { go('expo'); toast('지금 연습할 것이 없어요'); } } }];
+  return [...cmdItemsT17(), ...mine.filter(x => !q || (x.t + x.k).replace(/\s/g, '').toLowerCase().includes(q))];
+};
+// 10종19차: 펫 도우미 — 재난 대비·산책 친구·새 경험 질문에 답하기
+const aiAnswerT17 = aiAnswer;
+aiAnswer = function (q0) {
+  const q = q0.replace(/\s/g, ''), p = pet(), has = re => re.test(q);
+  const R = (a, acts = []) => ({ a: a + (T1.rt.net === 'off' ? ' (오프라인이라 이 기기에 저장된 기록으로 답했어요)' : ''), acts });
+  if (has(/재난|대피|지진|화재|불나|태풍|홍수|비상가방/)) { const iss = evIssues();
+    return R(`${iss.length ? `대피 준비에서 살펴볼 것이 ${iss.length}개예요: ${iss.slice(0, 3).join(', ')}.` : '대피 준비가 잘 되어 있어요.'} ${D.pets.map(x => `${x.name}${__jo(x.name, '은(는)')} ${T19.ev.carry[x.id] ? `${who(T19.ev.carry[x.id])} 님이` : '아직 맡은 사람 없이'}`).join(', ')} 데리고 나가요.`, [['재난 대비', 'evac']]); }
+  if (has(/산책친구|친구강아지|놀이약속|산책약속|강아지친구/)) { const up = paUp()[0], tr = paToRate();
+    if (!paDogs().length) return R('강아지가 없는 집이라 산책 친구 대신 집에서 함께 노는 시간을 챙겨 보세요.', [['장난감 돌려 주기', 'toy']]);
+    return R(`${up ? `다음 약속은 ${paWhen(up)} ${paFrN(up.fr)}${__jo(paFrN(up.fr), '와(과)')} ${up.place}에서예요${up.st === 'ask' ? '(답을 기다려요)' : ''}.` : '잡아 둔 약속이 없어요.'}${tr.length ? ` 다녀와서 남길 약속이 ${tr.length}개 있어요.` : ''}`, [['산책 친구', 'pals']]); }
+  if (has(/사회화|새경험|익숙해지|둔감|겁이많|청소기소리|낯가림/)) { const sc = exScared(p), td = exTodo(p)[0];
+    return R(`${sc.length ? `${p.name}${__jo(p.name, '은(는)')} ${sc.map(x => x.name).join(', ')}${__jo(sc[sc.length - 1].name, '을(를)')} 아직 무서워해요. 억지로 하지 말고 한 단계 쉽게 해요.` : `${p.name}${__jo(p.name, '이(가)')} 무서워하는 연습은 없어요.`}${td ? ` 오늘은 ${td.name}${__jo(td.name, '을(를)')} ${td.step + 1}단계로 5분만 해 보세요.` : ''}`, [['새 경험 익히기', td ? 'expod' : 'expo', td ? { id: td.id } : undefined]]); }
+  return aiAnswerT17(q0);
+};
+// 10종19차: 실시간 데모 이벤트 2개(친구 보호자가 약속을 받음 · 가족이 대피 가방을 챙김) — 오프라인이면 받을 소식으로 대기
+const rtApplyT17 = rtApply, rtEmitT17 = rtEmit;
+rtApply = function (k) {
+  const t = nowHM();
+  if (k === 'pa19') { const m = T19.pa.meets.filter(y => y.st === 'ask' && y.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (m) { m.st = 'ok'; t19save('pa'); D.noti.unshift({ id: uid(), cat: 'pals', title: `${paFrN(m.fr)} 보호자가 약속을 받았어요`, body: `${paWhen(m)} · ${m.place} · 실시간으로 받은 답`, when: `오늘 ${t}`, go: ['palsd', { id: m.fr }], r: false }); }
+    else D.noti.unshift({ id: uid(), cat: 'pals', title: '산책 친구 소식', body: T19.pa.friends.length ? '답을 기다리는 약속이 없어요' : '적어 둔 친구가 없어요', when: `오늘 ${t}`, go: ['pals', {}], r: false });
+    save(); return; }
+  if (k === 'ev19') { const by = t19mem().find(m => m.id !== 'me') || { id: 'me' }, it = T19.ev.items.find(y => !y.ok);
+    if (it) { it.ok = true; t19save('ev'); D.noti.unshift({ id: uid(), cat: 'evac', title: `${who(by.id)} 님이 ${it.name}${__jo(it.name, '을(를)')} 가방에 넣었어요`, body: '대피 가방 · 실시간으로 받은 기록', when: `오늘 ${t}`, go: ['evacd', { id: it.id }], r: false }); }
+    else { T19.ev.chk = TODAY; T19.ev.chkBy = by.id; t19save('ev'); D.noti.unshift({ id: uid(), cat: 'evac', title: `${who(by.id)} 님이 대피 가방을 점검했어요`, body: `다음 점검 ${fds(addD(TODAY, EVCYC))} · 실시간으로 받은 기록`, when: `오늘 ${t}`, go: ['evac', {}], r: false }); }
+    save(); return; }
+  return rtApplyT17(k);
+};
+rtEmit = function (k) {
+  if (k !== 'pa19' && k !== 'ev19') return rtEmitT17(k);
+  if (T1.rt.net === 'off') { T1.rt.pend.push(k); t1save('rt'); render(); toast('오프라인이라 연결되면 받을게요'); return; }
+  rtApply(k); render(); toast(k === 'pa19' ? '산책 친구 소식이 왔어요' : '가족이 대피 가방을 챙겼어요');
+};
+
+/* ---------- 10종19차: 동작 · 입력 검증 ---------- */
+const t19date = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+Object.assign(A, {
+  /* 재난 대비 */
+  evfocus: () => focusSel('#f-evname'),
+  evcheck: () => { const sent = rtSend('대피 가방 점검 가족에게 알림'), miss = T19.ev.items.filter(it => evLv(it)[0] !== 'ok').length;
+    t19undo(`대피 가방을 점검했어요 · 다음 점검 ${fds(addD(TODAY, EVCYC))}${miss ? ` · 살펴볼 물품 ${miss}개` : ''}${sent ? '' : ' · 연결되면 가족에게 알릴게요'}`, 'ev', () => { T19.ev.chk = TODAY; T19.ev.chkBy = 'me'; }); render(); focusKey('evcheck|'); },
+  evcarry: v => { const [pid, mid] = String(v).split('|'); if (!t19pet(pid) || !t19mem().some(m => m.id === mid)) return;
+    t19undo(`${t19petN(pid)}${__jo(t19petN(pid), '은(는)')} ${who(mid)} 님이 데리고 나가요`, 'ev', () => { T19.ev.carry[pid] = mid; }); render(); focusKey(`evcarry|${v}`); },
+  evsend: () => { const miss = evNoCarry(); if (miss.length) { toast(`${miss.map(p => p.name).join(', ')} 데리고 갈 사람을 먼저 골라 주세요`); return; }
+    if (t19q(EVPLAN)) { toast('이미 보낼 차례를 기다리고 있어요'); return; }
+    const sent = rtSend(EVPLAN); toast(sent ? '가족에게 대피 계획을 보냈어요' : '오프라인이라 연결되면 보낼게요'); render(); focusKey('evsend|'); },
+  evsok: v => { if (!['0', '1'].includes(v)) return; S.f.evsok = v; render(); focusKey(`evsok|${v}`); },
+  evspotdel: v => { const s = T19.ev.spots.find(y => y.id === v); if (!s) return; t19undo(`${s.name}${__jo(s.name, '을(를)')} 지웠어요`, 'ev', () => { T19.ev.spots = T19.ev.spots.filter(y => y.id !== v); }); render(); focusH1(); },
+  evok: v => { const it = evItem(S.prm.id); if (!it || !['0', '1'].includes(v) || it.ok === (v === '1')) return;
+    t19undo(v === '1' ? `${it.name}${__jo(it.name, '을(를)')} 챙겨 뒀어요` : '아직 없음으로 바꿨어요', 'ev', () => { it.ok = v === '1'; }); render(); focusKey(`evok|${v}`); },
+  evdel: v => { const it = evItem(v); if (!it) return; confirmDlg({ title: '물품을 삭제할까요?', body: `대피 가방에서 ${it.name}${__jo(it.name, '이(가)')} 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t19undo('물품을 삭제했어요', 'ev', () => { T19.ev.items = T19.ev.items.filter(y => y.id !== v); }); go('evac', {}, { replace: true }); } }); },
+  /* 산책 친구 */
+  pafocus: () => focusSel('#f-pafr, #f-pafname'),
+  pafsz: v => { if (!PASZ[v]) return; S.f.pafsz = v; render(); focusKey(`pafsz|${v}`); },
+  pacancel: v => { const m = paMeet(v); if (!m || (m.st !== 'ok' && m.st !== 'ask')) return; const sent = rtSend(`산책 약속 취소: ${paFrN(m.fr)} ${m.date}`);
+    t19undo(`${fds(m.date)} ${paFrN(m.fr)}${__jo(paFrN(m.fr), '와(과)')}의 약속을 취소했어요${sent ? ' · 보호자에게 알렸어요' : ' · 연결되면 보호자에게 알릴게요'}`, 'pa', () => { m.st = 'cancel'; }); render(); t19focus('[data-a="pacancel"]'); },
+  parate: v => { const [id, n0] = String(v).split('|'), m = paMeet(id), n = +n0; if (!m || ![0, 1, 2].includes(n)) return;
+    t19undo(`${paFrN(m.fr)}${__jo(paFrN(m.fr), '와(과)')} 만난 날을 남겼어요 · ${PARE[n][0]}`, 'pa', () => { m.st = 'done'; m.rate = n; }); render(); t19focus('[data-a="parate"]'); },
+  pavax: v => { const x = paFr(S.prm.id); if (!x || !['0', '1'].includes(v) || x.vax === (v === '1')) return;
+    t19undo(v === '1' ? '예방접종을 확인했어요' : '확인 전으로 바꿨어요', 'pa', () => { x.vax = v === '1'; }); render(); focusKey(`pavax|${v}`); },
+  paask: v => { if (!paFr(v)) return; go('pals'); S.f.pafr = v; render(); focusSel('#f-padate'); },
+  pafrdel: v => { const x = paFr(v); if (!x) return; const fut = paUp().filter(m => m.fr === v).length;
+    confirmDlg({ title: '친구를 삭제할까요?', body: `${x.name}${__jo(x.name, '와(과)')} 함께한 기록${fut ? `, 잡아 둔 약속 ${fut}개` : ''}${__jo(fut ? '개' : '기록', '이(가)')} 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+      t19undo('친구를 삭제했어요', 'pa', () => { T19.pa.friends = T19.pa.friends.filter(y => y.id !== v); T19.pa.meets = T19.pa.meets.filter(m => m.fr !== v); }); go('pals', {}, { replace: true }); } }); },
+  /* 새 경험 익히기 */
+  exfocus: () => focusSel('#f-exname'),
+  excat: v => { if (!EXCAT[v]) return; S.f.excat = v; render(); focusKey(`excat|${v}`); },
+  exre: v => { const x = exItem(S.prm.id), n = +v; if (!x || ![0, 1, 2].includes(n)) return;
+    t19undo(`반응을 남겼어요 · ${EXRE[n][0]}`, 'ex', () => { const td = x.log.find(l => l.date === TODAY); if (td) { td.re = n; td.step = x.step; td.by = 'me'; } else x.log.push({ id: 'xl' + uid(), date: TODAY, re: n, step: x.step, by: 'me' }); }); render(); focusKey(`exre|${v}`); },
+  exstep: v => { const x = exItem(S.prm.id), d = +v; if (!x || ![-1, 1].includes(d)) return; const to = x.step + d; if (to < 0 || to > 3) return;
+    t19undo(to >= 3 ? `${x.name}에 익숙해졌어요` : `${to + 1}단계 · ${EXSTEP[to]}로 바꿨어요`, 'ex', () => { x.step = to; }); render(); t19focus(`[data-a="exstep"][data-v="${d}"]:not([disabled]), [data-a="exstep"]:not([disabled])`); },
+  exlogdel: v => { const x = exItem(S.prm.id); if (!x || !x.log.some(l => l.id === v)) return; t19undo('기록을 지웠어요', 'ex', () => { x.log = x.log.filter(l => l.id !== v); }); render(); focusH1(); },
+  exdel: v => { const x = exItem(v); if (!x) return; confirmDlg({ title: '연습을 삭제할까요?', body: `${x.name}${__jo(x.name, '와(과)')} 반응 기록 ${x.log.length}개가 사라져요. 바로 아래 알림에서 되돌릴 수 있어요.`, ok: '삭제', danger: true, run: () => {
+    t19undo('연습을 삭제했어요', 'ex', () => { T19.ex.items = T19.ex.items.filter(y => y.id !== v); }); go('expo', {}, { replace: true }); } }); }
+});
+Object.assign(SUBMIT, {
+  evnew: () => { const f = S.f, e = {}, nm = String(f.evname || '').trim(), ex = String(f.evexp || '').trim();
+    if (!nm) e.evname = '물품 이름을 적어 주세요.'; else if (T19.ev.items.some(it => it.name === nm)) e.evname = '같은 물품이 이미 있어요.'; else if (T19.ev.items.length >= 30) e.evname = '물품은 30개까지 적을 수 있어요.';
+    if (ex && !t19date(ex)) e.evexp = '날짜를 골라 주세요.'; else if (ex && ex < TODAY) e.evexp = '이미 지난 날짜예요. 새것의 기한을 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const it = { id: 'ev' + uid(), name: nm, qty: String(f.evqty || '').trim(), exp: ex || null, ok: true };
+    t19undo(`${nm}${__jo(nm, '을(를)')} 대피 가방에 넣었어요`, 'ev', () => { T19.ev.items.push(it); }); Object.assign(S.f, { evname: '', evqty: '', evexp: '' }); render(); focusH1(); },
+  evspot: () => { const f = S.f, e = {}, nm = String(f.evsname || '').trim();
+    if (!nm) e.evsname = '곳 이름을 적어 주세요.'; else if (T19.ev.spots.some(s => s.name === nm)) e.evsname = '같은 곳이 이미 있어요.'; else if (T19.ev.spots.length >= 6) e.evsname = '모일 곳은 6곳까지 적을 수 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const s = { id: 'sp' + uid(), name: nm, memo: String(f.evsmemo || '').trim(), petok: f.evsok !== '0' };
+    t19undo(`${nm}${__jo(nm, '을(를)')} 모일 곳에 더했어요`, 'ev', () => { T19.ev.spots.push(s); }); Object.assign(S.f, { evsname: '', evsmemo: '' }); render(); focusH1(); },
+  evdrill: () => { const f = S.f, e = {}, pid = t19pet(f.evdpet) ? f.evdpet : pet().id, sec = t19int(f.evdsec);
+    if (!Number.isFinite(sec) || sec < 1 || sec > 900) e.evdsec = '1에서 900 사이 초로 적어 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const best = evBest(pid), d = { id: 'dr' + uid(), pet: pid, date: TODAY, sec };
+    t19undo(`${t19petN(pid)} 이동장 넣기 ${evSec(sec)}${best != null && sec < best ? ' · 가장 빨랐어요' : ''}`, 'ev', () => { T19.ev.drills.push(d); }); S.f.evdsec = ''; render(); focusH1(); },
+  evedit: () => { const f = S.f, e = {}, it = evItem(S.prm.id); if (!it) return; const nm = String(f.evename || '').trim(), ex = String(f.eveexp || '').trim();
+    if (!nm) e.evename = '물품 이름을 적어 주세요.'; else if (T19.ev.items.some(y => y.id !== it.id && y.name === nm)) e.evename = '같은 물품이 이미 있어요.';
+    if (ex && !t19date(ex)) e.eveexp = '날짜를 골라 주세요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    t19undo('고친 내용을 저장했어요', 'ev', () => { it.name = nm; it.qty = String(f.eveqty || '').trim(); it.exp = ex || null; }); render(); focusH1(); },
+  pafrnew: () => { const f = S.f, e = {}, nm = String(f.pafname || '').trim();
+    if (!nm) e.pafname = '친구 이름을 적어 주세요.'; else if (T19.pa.friends.some(x => x.name === nm)) e.pafname = '같은 이름의 친구가 이미 있어요.'; else if (T19.pa.friends.length >= 20) e.pafname = '친구는 20마리까지 적을 수 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const x = { id: 'pf' + uid(), name: nm, breed: String(f.pafbreed || '').trim(), size: PASZ[f.pafsz] ? f.pafsz : 's', owner: '', vax: false, note: '' };
+    t19undo(`${nm}${__jo(nm, '을(를)')} 친구에 더했어요 · 예방접종을 확인해 주세요`, 'pa', () => { T19.pa.friends.push(x); }); Object.assign(S.f, { pafname: '', pafbreed: '', pafr: S.f.pafr || x.id }); render(); focusH1(); },
+  panew: () => { const f = S.f, e = {}, x = paFr(f.pafr), dogs = paDogs(), pid = dogs.some(p => p.id === f.papet) ? f.papet : (dogs[0] || {}).id, pl = String(f.paplace || '').trim();
+    if (!x) e.pafr = '친구를 골라 주세요.';
+    if (!t19date(f.padate)) e.padate = '날짜를 골라 주세요.'; else if (f.padate < TODAY) e.padate = '오늘이나 그 뒤로 골라 주세요.'; else if (x && T19.pa.meets.some(m => m.fr === x.id && m.date === f.padate && (m.st === 'ok' || m.st === 'ask'))) e.padate = `그날은 이미 ${x.name}${__jo(x.name, '와(과)')} 약속이 있어요.`;
+    if (!/^\d{2}:\d{2}$/.test(f.patime || '')) e.patime = '시간을 골라 주세요.';
+    if (!pl) e.paplace = '만날 곳을 적어 주세요.';
+    S.err = e; if (Object.keys(e).length || !pid) { render(); focusInvalid(); return; }
+    const m = { id: 'pm' + uid(), fr: x.id, pet: pid, date: f.padate, time: f.patime, place: pl, st: 'ask', rate: null, memo: '' }, sent = rtSend(paLbl(m));
+    t19undo(`${x.name} 보호자에게 ${fds(m.date)} ${m.time} 초대를 ${sent ? '보냈어요' : '연결되면 보낼게요'}${x.vax ? '' : ' · 예방접종을 먼저 물어봐요'}`, 'pa', () => { T19.pa.meets.push(m); }); S.f.paplace = ''; render(); focusH1(); },
+  panote: () => { const x = paFr(S.prm.id); if (!x) return; const nt = String(S.f.panote || '').trim(); t19undo('메모를 저장했어요', 'pa', () => { x.note = nt; }); render(); focusH1(); },
+  exnew: () => { const f = S.f, e = {}, p = pet(), nm = String(f.exname || '').trim();
+    if (!nm) e.exname = '익숙해질 것을 적어 주세요.'; else if (exOf(p).some(x => x.name === nm)) e.exname = '같은 연습이 이미 있어요.'; else if (exOf(p).length >= 20) e.exname = '연습은 20개까지 적을 수 있어요.';
+    S.err = e; if (Object.keys(e).length) { render(); focusInvalid(); return; }
+    const x = { id: 'ex' + uid(), pet: p.id, cat: EXCAT[f.excat] ? f.excat : 'sound', name: nm, step: 0, log: [] };
+    t19undo(`${nm}${__jo(nm, '을(를)')} ${p.name} 연습에 넣었어요 · 1단계부터 시작해요`, 'ex', () => { T19.ex.items.push(x); }); go('expod', { id: x.id }); }
+});
+window.__t19 = { state: () => JSON.parse(JSON.stringify(T19)), keys: () => ({ ...T19K }), reset: () => { t19Reset(); render(); } };
 
 /* ===== 렌더 · 포커스 관리 ===== */
 let lastScr = '';

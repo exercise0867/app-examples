@@ -2119,6 +2119,12 @@ body:has(#app .layer) #dsw:not(.open) { visibility: hidden; }
 .t17-big { margin: 10px 0 6px; font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; }
 .t17-now .t17-big { font-size: 22px; }
 @media (max-width: 767px) { .t17-big, .t17-now .t17-big { font-size: 18px; } }
+/* ===== 10종19차: 새 화면 — 즉답 말하기·글자와 소리·말 잇는 표현 (기존 토큰·.card·.opt·.rlist·.chip·.field·.t16-*·.t17-big 재사용) ===== */
+.scr-resp fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0; }
+.scr-resp fieldset.field legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+.scr-resp #q9r-left { font-size: 34px; margin: 2px 0 0; }
+.scr-char .t17-big[lang="ja"] { font-size: 44px; line-height: 1.2; }
+@media (max-width: 767px) { .scr-resp #q9r-left { font-size: 30px; } .scr-char .t17-big[lang="ja"] { font-size: 38px; } }
 </style>
 <div id="app"></div>
 <div id="dsw"></div>
@@ -2295,7 +2301,7 @@ const NOTI0 = [
 const NCAT = { learn: '학습', review: '복습', news: '소식' };
 
 /* ===== 홈 위젯 ===== */
-const WIDGETS = [['today', '오늘의 목표'], ['continue', '이어서 학습'], ['recent', '최근 사용'] /* 10종1차: 최근 사용 */, ['review', '오늘 복습'], ['week', '이번 주 학습'], ['exam', '시험 D-day'] /* 10종1차: 시험 플래너 */, ['tutor', 'AI 튜터'] /* 10종1차: AI 튜터 */, ['focus', '집중 타이머'], ['role', '오늘의 회화'] /* 10종2차: 집중 타이머·상황 회화 */, ['plan', '오늘 계획'], ['duel', '단어 대결'] /* 10종3차: 주간 계획·단어 대결 */, ['class', '다음 수업'], ['listen', '이어 듣기'], ['shadow', '오늘의 섀도잉'] /* 10종5차: 수업 예약·재생목록·섀도잉 */, ['speech', '발표 리허설'], ['pair', '헷갈리는 소리'], ['real', '이번 주 실전'] /* 10종6차: 발표 리허설·소리 구별·실전 써 보기 */, ['tone', '말투 연습'], ['ask', '질문 노트'], ['nums', '숫자 듣기'] /* 10종8차: 말투 바꾸기·질문 노트·숫자 듣기 */, ['conj', '동사 활용'], ['cult', '문화 노트'], ['rest', '쉬어 가기'] /* 10종9차: 동사 활용·문화 노트·쉬어 가기 */, ['slip', '틀리기 쉬운 말'], ['coll', '어울리는 말'], ['circ', '돌려 말하기'] /* 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */, ['chunk', '끊어 읽기'], ['idiom', '관용 표현'], ['lect', '강의 듣고 메모'] /* 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 */, ['fast', '빠른 말 듣기'], ['rlog', '다독 기록'], ['intro', '자기소개'] /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기 */, ['xchg', '언어 교환'], ['fam', '단어 가족'], ['self', '혼잣말 연습'] /* 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 */, ['speak', '오늘의 문장'], ['wrong', '오답 노트'], ['word', '오늘의 단어']];
+const WIDGETS = [['today', '오늘의 목표'], ['continue', '이어서 학습'], ['recent', '최근 사용'] /* 10종1차: 최근 사용 */, ['review', '오늘 복습'], ['week', '이번 주 학습'], ['exam', '시험 D-day'] /* 10종1차: 시험 플래너 */, ['tutor', 'AI 튜터'] /* 10종1차: AI 튜터 */, ['focus', '집중 타이머'], ['role', '오늘의 회화'] /* 10종2차: 집중 타이머·상황 회화 */, ['plan', '오늘 계획'], ['duel', '단어 대결'] /* 10종3차: 주간 계획·단어 대결 */, ['class', '다음 수업'], ['listen', '이어 듣기'], ['shadow', '오늘의 섀도잉'] /* 10종5차: 수업 예약·재생목록·섀도잉 */, ['speech', '발표 리허설'], ['pair', '헷갈리는 소리'], ['real', '이번 주 실전'] /* 10종6차: 발표 리허설·소리 구별·실전 써 보기 */, ['tone', '말투 연습'], ['ask', '질문 노트'], ['nums', '숫자 듣기'] /* 10종8차: 말투 바꾸기·질문 노트·숫자 듣기 */, ['conj', '동사 활용'], ['cult', '문화 노트'], ['rest', '쉬어 가기'] /* 10종9차: 동사 활용·문화 노트·쉬어 가기 */, ['slip', '틀리기 쉬운 말'], ['coll', '어울리는 말'], ['circ', '돌려 말하기'] /* 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */, ['chunk', '끊어 읽기'], ['idiom', '관용 표현'], ['lect', '강의 듣고 메모'] /* 10종12차: 끊어 읽기·관용 표현·강의 듣고 메모하기 */, ['fast', '빠른 말 듣기'], ['rlog', '다독 기록'], ['intro', '자기소개'] /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 만들기 */, ['xchg', '언어 교환'], ['fam', '단어 가족'], ['self', '혼잣말 연습'] /* 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 */, ['resp', '즉답 말하기'], ['char', '글자와 소리'], ['conn', '말 잇는 표현'] /* 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현 */, ['speak', '오늘의 문장'], ['wrong', '오답 노트'], ['word', '오늘의 단어']];
 
 /* ===== 상태 · 저장 (키 접두어 study-) ===== */
 const KEY = 'study-state', ONBKEY = 'study-onb', PFX = 'study-';
@@ -2395,7 +2401,7 @@ function go(s, p = {}) {
   else U.stack.push({ s, ...p });
   U.anim = meta.sub || meta.full ? 'push' : 'tab'; U.focus = 'h1';
   U.ov = null; U.dlg = null;
-  enter(s, p); t1Recent(s); t1Enter(s); t2Enter(s); t3Enter(s); t5Enter(s); t6Enter(s); t8Enter(s); t9Enter(s); t10Enter(s); t12Enter(s); t16Enter(s); /* 10종16차 */ t17Enter(s); /* 10종17차 */ // 10종1차: 최근 사용 기록 · 10종2차·10종3차·10종5차·10종6차·10종8차·10종9차·10종10차·10종12차: 새 화면 시작 상태
+  enter(s, p); t1Recent(s); t1Enter(s); t2Enter(s); t3Enter(s); t5Enter(s); t6Enter(s); t8Enter(s); t9Enter(s); t10Enter(s); t12Enter(s); t16Enter(s); /* 10종16차 */ t17Enter(s); /* 10종17차 */ t19Enter(s); /* 10종19차 */ // 10종1차: 최근 사용 기록 · 10종2차·10종3차·10종5차·10종6차·10종8차·10종9차·10종10차·10종12차: 새 화면 시작 상태
   render(); window.scrollTo(0, 0);
 }
 function back() {
@@ -2660,6 +2666,9 @@ function scrLearn() {
     <section class="card" aria-labelledby="ls-xc"><h2 class="h2" id="ls-xc">언어 교환 기록</h2><p class="mut small">${(() => { const p = xcNext(); return p ? `다음 약속 · ${esc(p.n)} ${xcDay(p.next.day)} ${p.next.hm}` : `서로의 말을 가르쳐 주는 친구와 만난 기록과 배운 표현을 모아요. 오늘의 주제 · ${esc(xcTopic().t)}`; })()}</p>${B('go', 'xchg', `${ic('xchg')}<span>교환 기록</span>`, 'g')}</section>
     <section class="card" aria-labelledby="ls-fm"><h2 class="h2" id="ls-fm">단어 가족</h2><p class="mut small">${S.lang === 'ja' ? '会·電처럼 한자 한 글자로' : 'un-, -tion처럼 앞뒤에 붙는 조각으로'} 낱말을 묶어 함께 외워요. 오늘의 묶음 · ${esc(fmPick().a)}</p>${B('go', 'fam', `${ic('fam')}<span>묶음 보기</span>`, 'g')}</section>
     <section class="card" aria-labelledby="ls-sf"><h2 class="h2" id="ls-sf">혼잣말 연습</h2><p class="mut small">지금 하는 일을 ${S.lang === 'ja' ? '일본어' : '영어'}로 중얼거려요. 지금 이 시간 · ${esc(sfNow().t)} · 오늘 ${sfToday()}문장</p>${B('go', 'self', `${ic('self')}<span>말해 보기</span>`, 'g')}</section><!-- 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 진입 -->
+    <section class="card" aria-labelledby="ls-q9"><h2 class="h2" id="ls-q9">즉답 말하기</h2><p class="mut small">말하기 시험처럼 질문을 보고 준비 ${rqTm()[0]}초, 말하기 ${rqTm()[1]}초 안에 바로 답해요. 오늘의 질문 · ${rqPick().k}</p>${B('go', 'resp', `${ic('resp')}<span>바로 답하기</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-g9"><h2 class="h2" id="ls-g9">글자와 소리</h2><p class="mut small">${S.lang === 'ja' ? '히라가나·가타카나를 행별로 소리와 함께 익혀요.' : '묵음·ph처럼 소리와 다르게 쓰는 철자 규칙을 익혀요.'} 오늘의 묶음 · ${esc(glPick().t)}</p>${B('go', 'char', `${ic('char')}<span>묶음 보기</span>`, 'g')}</section>
+    <section class="card" aria-labelledby="ls-k9"><h2 class="h2" id="ls-k9">말 잇는 표현</h2><p class="mut small">${S.lang === 'ja' ? 'でも·だから·例えば' : 'however·so·for example'}처럼 문장을 잇는 말로 답을 길고 논리적으로 만들어요. 오늘의 묶음 · ${lkPick().t}</p>${B('go', 'conn', `${ic('conn')}<span>묶음 보기</span>`, 'g')}</section><!-- 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현 진입 -->
     <section class="card" aria-labelledby="ls-lv"><h2 class="h2" id="ls-lv">레벨 테스트</h2><p class="mut small">8문제로 지금 실력을 확인하고 알맞은 유닛을 추천받아요.</p>${B('go', 'level', '테스트 보기', 'g')}</section>
     <section class="card" aria-labelledby="ls-wq"><h2 class="h2" id="ls-wq">오답 다시 풀기</h2><!-- 10종5차: 작문 카드와 겹친 id(ls-wr) 고침 --><p class="mut small">${L().wrong.length ? `틀린 문제 ${L().wrong.length}개가 기다리고 있어요.` : '모아 둔 오답이 없어요.'}</p>${L().wrong.length ? B('wrongquiz', null, '다시 풀기', 'g') : ''}</section>
   </aside></div>`;
@@ -2858,7 +2867,7 @@ function scrSettings() {
     <section class="card" aria-labelledby="se-d"><h2 class="h2" id="se-d">화면과 소리</h2>${sw('pref-sound', '효과음', S.prefs.sound, '정답·오답 소리')}${sw('pref-rm', '동작 줄이기', S.prefs.rm, '화면 전환·애니메이션을 끕니다')}
       <button type="button" class="linkrow" data-a="ov" data-v="edit">${ic('grid')}<span>홈 편집</span></button><button type="button" class="linkrow" data-a="onbagain">${ic('spark')}<span>시작 안내 다시 보기</span></button></section>
     ${personaPanel()}${rtPanel() /* 10종1차: 사용자 전환 · 실시간 데모 제어판 */}
-    <section class="card danger-zone" aria-labelledby="se-r"><h2 class="h2" id="se-r">앱 초기화</h2><p class="mut small">이 앱에 저장된 진도·단어장·오답 노트·시험 일정·AI 대화·회화 기록·문법 메모·집중 기록·작문·대결 기록·주간 계획·수업 예약·섀도잉 기록·재생목록·발표 원고·소리 구별 기록·실전 기록·말투 연습·질문 노트·숫자 듣기·동사 활용·문화 노트·쉬는 날 기록·틀리기 쉬운 말·어울리는 말·돌려 말하기 기록·끊어 읽기·관용 표현·강의 메모 기록·빠른 말 듣기·다독 기록·자기소개·언어 교환·단어 가족·혼잣말·설정(모든 사용자)을 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.</p>${B('reset', null, `${ic('trash')}<span>앱 초기화</span>`, 'd')}</section>
+    <section class="card danger-zone" aria-labelledby="se-r"><h2 class="h2" id="se-r">앱 초기화</h2><p class="mut small">이 앱에 저장된 진도·단어장·오답 노트·시험 일정·AI 대화·회화 기록·문법 메모·집중 기록·작문·대결 기록·주간 계획·수업 예약·섀도잉 기록·재생목록·발표 원고·소리 구별 기록·실전 기록·말투 연습·질문 노트·숫자 듣기·동사 활용·문화 노트·쉬는 날 기록·틀리기 쉬운 말·어울리는 말·돌려 말하기 기록·끊어 읽기·관용 표현·강의 메모 기록·빠른 말 듣기·다독 기록·자기소개·언어 교환·단어 가족·혼잣말·즉답 말하기·글자와 소리·말 잇는 표현·설정(모든 사용자)을 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.</p>${B('reset', null, `${ic('trash')}<span>앱 초기화</span>`, 'd')}</section>
     <p class="mut small center">스터디 · 프로토타입 1차 · 가상 데이터</p></div>`;
 }
 const SCREEN_FN = { home: scrHome, learn: scrLearn, lesson: scrLesson, result: scrResult, words: scrWords, wordform: scrWordform, review: scrReview, speak: scrSpeak, stats: scrStats, wrong: scrWrong, level: scrLevel, settings: scrSettings };
@@ -2892,6 +2901,8 @@ function cmds() {
     ['빠른 말 듣기', '화면', 'go:fast', 'fast'], [`빠른 말 듣기 · 오늘의 규칙 ${fPick().t}`, '기능', 'n16frule:' + fPick().id, 'fast'], ['빠른 말 듣고 고르기 연습', '기능', 'n16fquiz', 'fast'], ['다독 기록', '화면', 'go:rlog', 'rlog'], ['읽을거리 더하기', '기능', 'n16radd', 'plus'], ...(rCur() ? [[`이어서 읽기 기록 · ${rCur().t}`, '기능', 'n16ropen:' + rCur().id, 'rlog']] : []), ['자기소개 만들기', '화면', 'go:intro', 'intro'], [`자기소개 · ${inPick().t}`, '기능', (inRec(inPick().id) ? 'n16ipr:' : 'n16iedit:') + inPick().id, 'intro'],
     // 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습
     ['언어 교환 기록', '화면', 'go:xchg', 'xchg'], ['교환 파트너 더하기', '기능', 'n17xadd', 'plus'], ...(xcNext() ? [[`다음 교환 약속 · ${xcNext().n}`, '기능', 'n17xopen:' + xcNext().id, 'xchg']] : []), ['단어 가족', '화면', 'go:fam', 'fam'], [`단어 가족 · 오늘의 묶음 ${fmPick().a}`, '기능', 'n17fopen:' + fmPick().id, 'fam'], ['단어 가족 맞히기', '기능', 'n17fquiz', 'fam'], ['혼잣말 연습', '화면', 'go:self', 'self'], [`혼잣말 가리고 말하기 · ${sfNow().t}`, '기능', 'n17srun:' + sfNow().id, 'self'],
+    // 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현
+    ['즉답 말하기', '화면', 'go:resp', 'resp'], [`즉답 말하기 · 오늘의 질문 ${rqPick().k}`, '기능', 'n19rrun:' + rqPick().id, 'resp'], ['글자와 소리', '화면', 'go:char', 'char'], [`글자와 소리 · 오늘의 묶음 ${glPick().t}`, '기능', 'n19copen:' + glPick().id, 'char'], ['글자 맞히기', '기능', 'n19cquiz', 'char'], ['말 잇는 표현', '화면', 'go:conn', 'conn'], [`말 잇는 표현 · ${lkPick().t}`, '기능', 'n19nopen:' + lkPick().id, 'conn'], ['말 잇는 표현 빈칸 채우기', '기능', 'n19nquiz', 'conn'],
     [RT.off ? '네트워크 다시 연결 (데모)' : '네트워크 연결 끊기 (데모)', '기능', 't1net', 'wifi'], ['실시간 데모 이벤트 보내기', '기능', 't1ev', 'bell'],
     ...Object.entries(PERSONAS).filter(([id]) => id !== PID).map(([id, p]) => [`사용자 전환 · ${p.name} (${p.role})`, '기능', 'persona:' + id, 'user'])];
 }
@@ -2960,7 +2971,7 @@ function ovMenu() {
   const g = [['학습', [['learn', '학습 코스', 'book'], ['lesson', '이어서 학습', 'play'], ['level', '레벨 테스트', 'target'], ['wrong', '오답 노트', 'note']]],
     ['단어', [['words', '단어장', 'cards'], ['wordform', '단어 추가', 'plus'], ['review', '카드 복습', 'flip']]],
     ['말하기·기록', [['speak', '듣기·말하기', 'mic'], ['stats', '학습 기록', 'chart']]],
-    ['더 공부하기', [['read', '읽기 지문', 'read'], ['dict', '받아쓰기', 'ear'], ['exam', '시험 플래너', 'cal'], ['tutor', 'AI 튜터', 'spark'], ['role', '상황 회화', 'chat'], ['gram', '문법 노트', 'gram'], ['focus', '집중 타이머', 'timer'], ['write', '작문 첨삭', 'pen'], ['duel', '단어 퀴즈 대결', 'bolt'], ['plan', '주간 학습 계획', 'week'], ['class', '1:1 수업 예약', 'video'], ['shadow', '섀도잉', 'wave'], ['listen', '듣기 재생목록', 'head'], ['speech', '발표 리허설', 'podium'], ['pair', '헷갈리는 소리 구별', 'pairs'], ['real', '실전 써 보기', 'walk'], ['tone', '말투 바꾸기', 'tone'], ['ask', '질문 노트', 'ask'], ['nums', '숫자 듣기', 'nums'], ['conj', '동사 활용', 'conj'], ['cult', '문화 노트', 'cult'], ['rest', '쉬어 가기', 'rest'], ['slip', '틀리기 쉬운 말', 'slip'], ['coll', '어울리는 말', 'coll'], ['circ', '돌려 말하기', 'circ'], ['chunk', '끊어 읽기', 'chunk'], ['idiom', '관용 표현', 'idiom'], ['lect', '강의 듣고 메모하기', 'lect'], ['fast', '빠른 말 듣기', 'fast'], ['rlog', '다독 기록', 'rlog'], ['intro', '자기소개 만들기', 'intro'], ['xchg', '언어 교환 기록', 'xchg'], ['fam', '단어 가족', 'fam'], ['self', '혼잣말 연습', 'self']]] /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */,
+    ['더 공부하기', [['read', '읽기 지문', 'read'], ['dict', '받아쓰기', 'ear'], ['exam', '시험 플래너', 'cal'], ['tutor', 'AI 튜터', 'spark'], ['role', '상황 회화', 'chat'], ['gram', '문법 노트', 'gram'], ['focus', '집중 타이머', 'timer'], ['write', '작문 첨삭', 'pen'], ['duel', '단어 퀴즈 대결', 'bolt'], ['plan', '주간 학습 계획', 'week'], ['class', '1:1 수업 예약', 'video'], ['shadow', '섀도잉', 'wave'], ['listen', '듣기 재생목록', 'head'], ['speech', '발표 리허설', 'podium'], ['pair', '헷갈리는 소리 구별', 'pairs'], ['real', '실전 써 보기', 'walk'], ['tone', '말투 바꾸기', 'tone'], ['ask', '질문 노트', 'ask'], ['nums', '숫자 듣기', 'nums'], ['conj', '동사 활용', 'conj'], ['cult', '문화 노트', 'cult'], ['rest', '쉬어 가기', 'rest'], ['slip', '틀리기 쉬운 말', 'slip'], ['coll', '어울리는 말', 'coll'], ['circ', '돌려 말하기', 'circ'], ['chunk', '끊어 읽기', 'chunk'], ['idiom', '관용 표현', 'idiom'], ['lect', '강의 듣고 메모하기', 'lect'], ['fast', '빠른 말 듣기', 'fast'], ['rlog', '다독 기록', 'rlog'], ['intro', '자기소개 만들기', 'intro'], ['xchg', '언어 교환 기록', 'xchg'], ['fam', '단어 가족', 'fam'], ['self', '혼잣말 연습', 'self'], ['resp', '즉답 말하기', 'resp'], ['char', '글자와 소리', 'char'], ['conn', '말 잇는 표현', 'conn']]] /* 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현 */ /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종1차 · 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */,
     ['앱', [['home', '홈', 'home'], ['settings', '설정', 'gear'], ['pal', '검색 (⌘K)', 'search'], ['noti', '알림 센터', 'bell']]]];
   return `<div class="layer" data-ov="menu"><div class="scrim" data-a="closeov"></div><div class="sheet side-sheet${U.ovAnim ? ' pop' : ''}" role="dialog" aria-modal="true" aria-labelledby="menu-h">
     <div class="sh-hd"><h2 class="h2" id="menu-h">전체 메뉴</h2>${IB('closeov', null, 'close', '전체 메뉴 닫기', 'soft')}</div>
@@ -3001,7 +3012,7 @@ function ovOnb() {
 
 /* ===== 렌더 (상태 → 화면 전체) ===== */
 const app = document.getElementById('app');
-function title() { const c = cur(); const t1 = t1Title(c) || t2Title(c) || t3Title(c) || t5Title(c) || t6Title(c) || t8Title(c) || t9Title(c) || t10Title(c) || t12Title(c) || t16Title(c) || t17Title(c); /* 10종17차 */ /* 10종16차 */ /* 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */ if (t1) return t1; /* 10종1차 · 10종2차 */ return c.s === 'wordform' && U.wform && U.wform.id ? '단어 수정' : SCR[c.s].t; }
+function title() { const c = cur(); const t1 = t1Title(c) || t2Title(c) || t3Title(c) || t5Title(c) || t6Title(c) || t8Title(c) || t9Title(c) || t10Title(c) || t12Title(c) || t16Title(c) || t17Title(c) || t19Title(c); /* 10종17차 */ /* 10종19차 */ /* 10종16차 */ /* 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차 */ if (t1) return t1; /* 10종1차 · 10종2차 */ return c.s === 'wordform' && U.wform && U.wform.id ? '단어 수정' : SCR[c.s].t; }
 function render() {
   const before = selOf(document.activeElement), c = cur(), meta = SCR[c.s], un = S.noti.filter(n => !n.r && (n.cat !== 'news' || S.prefs.news)).length;
   document.documentElement.classList.toggle('rm', !!S.prefs.rm);
@@ -3107,6 +3118,7 @@ function setLang(l, quiet) {
   t12Lang(); // 10종12차
   t16Lang(); // 10종16차
   t17Lang(); // 10종17차
+  t19Lang(); // 10종19차
   enter(cur().s, {}); render();
   if (!quiet) toast(`학습 언어를 ${COURSE[l].name}${__jo(COURSE[l].name, '(으)로')} 바꿨어요`);
 }
@@ -3115,7 +3127,7 @@ function pref(k) { S.prefs[k] = !S.prefs[k]; save(); render(); }
 function finishOnb() { try { localStorage.setItem(ONBKEY, '1'); } catch (e) {} U.onb = null; render(); restore(); toast(`${P().nick}님, ${C().name} 학습을 시작해요. 하루 ${S.goal}분 목표!`); }
 function resetApp() {
   try { Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  PID = 'mina'; T1.clear(); RT = rtLoad(); clearInterval(rtTimer); U.ai = null; U.dc = null; U.ex = null; U.exf = null; U.rd = null; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ /* 10종2차: 새 기능 저장(study-t2-*)도 함께 */ // 10종1차: 사람·실시간·새 기능 저장도 함께 초기화(키는 위에서 study- 접두어로 모두 지움)
+  PID = 'mina'; T1.clear(); RT = rtLoad(); clearInterval(rtTimer); U.ai = null; U.dc = null; U.ex = null; U.exf = null; U.rd = null; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ t19Reset(); /* 10종19차: study-t19-* 캐시·즉답 타이머도 */ /* 10종2차: 새 기능 저장(study-t2-*)도 함께 */ // 10종1차: 사람·실시간·새 기능 저장도 함께 초기화(키는 위에서 study- 접두어로 모두 지움)
   S = fresh(); U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.onb = { step: 0 }; U.ret = [];
   U.focus = null; render();
 }
@@ -3333,7 +3345,7 @@ function switchPersona(pid) {
   if (pid === PID) { t1Toast(`이미 ${P().name}님으로 보고 있어요`); return; }
   save(); PID = pid; try { localStorage.setItem(PKEY, pid); } catch (e) {}
   T1.clear(); S = load(); save();
-  U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.ls = null; U.rv = null; U.lv = null; U.ai = null; U.dc = null; U.ex = null; U.rd = null; U.ov = null; U.ret = []; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ /* 10종2차 */
+  U.stack = [{ s: 'home' }]; U.wq = ''; U.wf = 'all'; U.sp = { id: null, st: 'idle', sc: null }; U.ls = null; U.rv = null; U.lv = null; U.ai = null; U.dc = null; U.ex = null; U.rd = null; U.ov = null; U.ret = []; T2.clear(); U.rl = null; U.gm = null; U.gf = 'all'; U.fcf = null; t3Reset(); /* 10종3차: study-t3-* 캐시도 */ t5Reset(); /* 10종5차: study-t5-* 캐시·재생 타이머도 */ t6Reset(); /* 10종6차: study-t6-* 캐시·리허설 시계도 */ t8Reset(); /* 10종8차: study-t8-* 캐시도 */ t9Reset(); /* 10종9차: study-t9-* 캐시도 */ t10Reset(); /* 10종10차: study-t10-* 캐시도 */ t12Reset(); /* 10종12차: study-t12-* 캐시·재생 타이머도 */ t16Reset(); /* 10종16차: study-t16-* 캐시도 */ t17Reset(); /* 10종17차: study-t17-* 캐시도 */ t19Reset(); /* 10종19차: study-t19-* 캐시·즉답 타이머도 */ /* 10종2차 */
   clearInterval(recT); U.anim = 'tab'; U.focus = 'h1'; render(); window.scrollTo(0, 0);
   t1Toast(`${P().name}님으로 바꿨어요 · ${C().name} 학습 중`);
 }
@@ -3343,12 +3355,16 @@ function personaPanel() {
 
 /* ===== 10종1차: ④ AI 튜터 목업 (study-t1-ai, 사람별 대화) — 질문 → 목업 답변 + 화면 이동 버튼, 오프라인이면 대기열 ===== */
 const aiData = (pid = PID) => T1.get('ai', () => ({ msgs: [{ id: 'm0', who: 'ai', t: `${PERSONAS[pid].nick}님, 무엇이든 물어보세요. 단어 뜻·문법·오늘 공부할 거리까지 답해 드려요.`, act: [] }] }), pid);
-const AISUG = ['오늘 뭐 공부하면 좋을까?', '복습할 단어 알려 줘', 'since와 for 차이가 뭐야?', '발음 연습은 어떻게 해?', '시험까지 계획 짜 줘', '회화 연습하고 싶어', '집중이 안 돼', '작문 첨삭 받고 싶어', '이번 주 계획 세워 줘', '원어민 수업 예약하고 싶어', '섀도잉은 어떻게 해?', '발표 연습하고 싶어', 'r이랑 l이 헷갈려', '정중하게 말하는 법 알려 줘', '숫자가 잘 안 들려', '불규칙 동사가 헷갈려', '다음 주 시험이라 쉬어야 해', '콩글리시 고치고 싶어', '어울리는 동사가 헷갈려', '단어가 생각 안 나면 어떻게 해?', '긴 문장이 해석이 안 돼', '관용 표현이 헷갈려', '강의 들으면서 메모를 못 하겠어', '원어민 말이 너무 빨라', '원서 읽은 걸 기록하고 싶어', '자기소개 준비하고 싶어', '언어 교환 때 뭘 얘기하지?', '단어를 묶어서 외우고 싶어', '혼잣말로 연습하고 싶어'] /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종12차: 끊어 읽기·관용 표현·강의 메모 */ /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종9차: 동사 활용·쉬어 가기 · 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */ /* 10종2차: 회화·집중 질문 · 10종3차: 작문·주간 계획 · 10종5차: 수업·섀도잉 · 10종6차: 발표·소리 구별 · 10종8차: 말투·숫자 듣기 */;
+const AISUG = ['오늘 뭐 공부하면 좋을까?', '복습할 단어 알려 줘', 'since와 for 차이가 뭐야?', '발음 연습은 어떻게 해?', '시험까지 계획 짜 줘', '회화 연습하고 싶어', '집중이 안 돼', '작문 첨삭 받고 싶어', '이번 주 계획 세워 줘', '원어민 수업 예약하고 싶어', '섀도잉은 어떻게 해?', '발표 연습하고 싶어', 'r이랑 l이 헷갈려', '정중하게 말하는 법 알려 줘', '숫자가 잘 안 들려', '불규칙 동사가 헷갈려', '다음 주 시험이라 쉬어야 해', '콩글리시 고치고 싶어', '어울리는 동사가 헷갈려', '단어가 생각 안 나면 어떻게 해?', '긴 문장이 해석이 안 돼', '관용 표현이 헷갈려', '강의 들으면서 메모를 못 하겠어', '원어민 말이 너무 빨라', '원서 읽은 걸 기록하고 싶어', '자기소개 준비하고 싶어', '언어 교환 때 뭘 얘기하지?', '단어를 묶어서 외우고 싶어', '혼잣말로 연습하고 싶어', '말하기 시험 즉답 연습하고 싶어', '철자가 자꾸 틀려', '연결어를 잘 쓰고 싶어'] /* 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현 */ /* 10종17차: 언어 교환·단어 가족·혼잣말 */ /* 10종12차: 끊어 읽기·관용 표현·강의 메모 */ /* 10종16차: 빠른 말 듣기·다독 기록·자기소개 */ /* 10종9차: 동사 활용·쉬어 가기 · 10종10차: 틀리기 쉬운 말·어울리는 말·돌려 말하기 */ /* 10종2차: 회화·집중 질문 · 10종3차: 작문·주간 계획 · 10종5차: 수업·섀도잉 · 10종6차: 발표·소리 구별 · 10종8차: 말투·숫자 듣기 */;
 function aiAnswer(q, pid = PID) {
   const st = pid === PID ? S : (() => { try { return JSON.parse(localStorage.getItem(pid === 'mina' ? KEY : 'study-t1-pstate-' + pid)) || S; } catch (e) { return S; } })();
   const Ls = st.L[st.lang], nq = String(q).toLowerCase();
   const vocab = Ls.words.find(w => w.w.length > 1 && nq.includes(w.w.toLowerCase()));
   if (vocab) return { t: `‘${vocab.w}’${__jo(vocab.w, '은(는)')} ‘${vocab.m}’${__jo(vocab.m, '이(가)') === '이' ? '이라는' : '라는'} 뜻이에요.${vocab.ex ? ` 예문: ${vocab.ex}` : ''} 단어장에 있으니 카드 복습 때 다시 나와요.`, act: [['단어장에서 보기', 'word:' + vocab.w]] };
+  // 10종19차: 즉답 말하기·글자와 소리·말 잇는 표현 답변
+  if (/즉답|말하기 시험|스피킹 시험|바로 답하|즉석/.test(nq)) { const d = rqData(pid), qs = RQ[st.lang], q = qs.find(z => !d.recs.some(r => r.lang === st.lang && r.q === z.id)) || qs[0]; return { t: `말하기 시험은 원고 없이 바로 답하는 연습이 가장 효과가 커요. ‘바로 답하기 → 이유 → 예시 → 마무리’ 네 덩어리만 기억하세요. 오늘은 ${q.k} 질문으로 준비 15초, 말하기 45초부터 해 볼까요?`, act: [['즉답 말하기', 'go:resp'], [q.k + ' 바로 답하기', 'n19rrun:' + q.id]] }; }
+  if (/히라가나|가타카나|가나 (표|외우|익히)|오십음|50음|철자|스펠링|묵음/.test(nq)) { const d = glData(pid), gs = CHR[st.lang], g = gs.find(z => z.its.some(x => d.miss[st.lang + ':' + x[0]] && !d.got[st.lang + ':' + x[0]])) || gs.find(z => z.its.some(x => !d.got[st.lang + ':' + x[0]])) || gs[0]; return { t: st.lang === 'ja' ? `가나는 한 행(5글자)씩 소리와 함께 익히면 빨라요. シ·ツ, ソ·ン처럼 헷갈리는 짝은 획 방향으로 구별해요. 오늘은 ‘${g.t}’부터 볼까요?` : `영어 철자는 소리와 다르게 가는 규칙 몇 개만 알아도 실수가 크게 줄어요. 끝의 e, ph, 묵음 k·w처럼요. 오늘은 ‘${g.t}’ 묶음부터 볼까요?`, act: [['글자와 소리', 'go:char'], [g.t, 'n19copen:' + g.id]] }; }
+  if (/연결어|접속사|이어 주는 말|잇는 말|말 잇|논리적으로 말/.test(nq)) { const gs = CN[st.lang], g = gs.find(z => z.ws.some(x => !lkData(pid).got[st.lang + ':' + x[0]])) || gs[0]; return { t: `문장 사이를 잇는 말은 하는 일(덧붙이기·반대·이유·결과·예시·순서)로 묶어 외우면 쉬워요. ${st.lang === 'ja' ? 'でも·だから는 말할 때, しかし·そのため는 글에서 많이 써요.' : 'so·like는 말할 때, therefore·moreover는 글에서 많이 써요.'} 오늘은 ‘${g.t}’ 묶음부터 볼까요?`, act: [['말 잇는 표현', 'go:conn'], [g.t + ' 묶음', 'n19nopen:' + g.id]] }; }
   // 10종17차: 언어 교환 기록·단어 가족·혼잣말 연습 답변
   if (/언어 교환|교환 파트너|랭귀지 익스체인지|language exchange|외국인 친구/.test(nq)) { const p = xcData(pid).ps.find(z => z.lang === st.lang), tp = XTOPIC[st.lang][today() % XTOPIC[st.lang].length]; return { t: `언어 교환은 시간을 반씩 나눠 한 언어만 쓰는 게 요령이에요. 오늘은 ‘${tp.t}’ 주제로 ‘${tp.q[0][0]}’부터 물어보세요. 끝나면 배운 표현을 바로 적어 두면 단어장으로 옮길 수 있어요.`, act: p ? [['언어 교환 기록', 'go:xchg'], [`${p.n} 만남 기록`, 'n17xopen:' + p.id]] : [['언어 교환 기록', 'go:xchg'], ['파트너 더하기', 'n17xadd']] }; }
   if (/단어 가족|묶어서 외|접두사|접미사|어근|파생|한자 한 글자/.test(nq)) { const d = fmData(pid), gs = FAM[st.lang], g = gs.find(z => z.ws.some(x => d.miss[st.lang + ':' + x.w] && !d.got[st.lang + ':' + x.w])) || gs.find(z => z.ws.some(x => !d.got[st.lang + ':' + x.w])) || gs[0]; return { t: `낱말을 하나씩 외우기보다 같은 조각을 가진 낱말끼리 묶으면 오래 남아요. ${st.lang === 'ja' ? '会를 알면 会社·会議·会話의 뜻이 함께 보여요.' : 'un-을 알면 unhappy·unfair·unusual의 뜻이 함께 보여요.'} 오늘은 ‘${g.a}’ 묶음부터 볼까요?`, act: [['단어 가족', 'go:fam'], [g.a + ' 묶음', 'n17fopen:' + g.id]] }; }
@@ -3949,7 +3965,7 @@ function t2Enter(s) { if (s === 'role') U.rl = null; if (s === 'gram') U.gm = nu
 function t2Input(k, v, el) { // 10종2차: 새 입력칸
   if (k === 'gmemo' && U.gm) { U.gm.memo = v; const h = $('#gm-mhint .num'); if (h) h.textContent = v.length; if (U.gm.merr && v.trim().length <= 200) { U.gm.merr = ''; const er = $('#gm-merr'); if (er) er.remove(); el.removeAttribute('aria-invalid'); el.setAttribute('aria-describedby', 'gm-mhint'); } }
   else if (k === 'fcmin' && U.fcf) { U.fcf.custom = v; if (U.fcf.err) { U.fcf.err = ''; const er = $('#fc-err'); if (er) er.remove(); el.removeAttribute('aria-invalid'); } const s = $('#fc-start span'); if (s) s.textContent = `${v.trim() ? v.trim() : focusData().pref.min}분 집중 시작`; }
-  else { t3Input(k, v, el); t5Input(k, v, el); t6Input(k, v, el); t8Input(k, v, el); t9Input(k, v, el); t10Input(k, v, el); t12Input(k, v, el); t16Input(k, v, el); /* 10종16차 */ t17Input(k, v, el); /* 10종17차 */ } // 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차
+  else { t3Input(k, v, el); t5Input(k, v, el); t6Input(k, v, el); t8Input(k, v, el); t9Input(k, v, el); t10Input(k, v, el); t12Input(k, v, el); t16Input(k, v, el); /* 10종16차 */ t17Input(k, v, el); /* 10종17차 */ t19Input(k, v, el); /* 10종19차 */ } // 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 · 10종12차
 }
 function t2Submit(f) { if (f === 'gmemo') gramMemoSave(); else if (f === 'focus') focusStart(); else t3Submit(f); /* 10종3차 */ }
 window.__t2 = { role: () => U.rl, focus: () => focusData(), fcEnd: s => { const r = focusData().run; if (r && !r.paused) { r.end = Date.now() + s * 1000; T2.save('focus'); } }, tick: fcTick }; // 10종2차: 테스트·데모용
@@ -5024,7 +5040,7 @@ function t6Input(k, v, el) { // 10종6차: 새 입력칸
   else if (f && k === 't6sq') f.qs = v;
   else if (k === 't6rm' && U.t6f) { U.t6f.memo = v; const n = $('#rf-n'); if (n) n.textContent = v.length; if (U.t6f.err && /메모/.test(U.t6f.err)) { U.t6f.err = ''; const er = $('#rf-err'); if (er) er.remove(); } }
 }
-function t6Submit(f) { if (f === 't6speech') spSave(); else if (f === 't6real') reSave(); else { t8Submit(f); t9Submit(f); t10Submit(f); t12Submit(f); t16Submit(f); /* 10종16차 */ t17Submit(f); /* 10종17차 */ } /* 10종8차 · 10종9차 · 10종10차 · 10종12차 */ }
+function t6Submit(f) { if (f === 't6speech') spSave(); else if (f === 't6real') reSave(); else { t8Submit(f); t9Submit(f); t10Submit(f); t12Submit(f); t16Submit(f); /* 10종16차 */ t17Submit(f); /* 10종17차 */ t19Submit(f); /* 10종19차 */ } /* 10종8차 · 10종9차 · 10종10차 · 10종12차 */ }
 window.__t6 = { speech: () => speechData(), r: () => U.t6r, pair: () => pairData(), q: () => U.t6q, real: () => realData(), fin: secs => { const u = U.t6r, x = u && spTalk(u.id); if (x) spFinish(x, secs); } }; // 10종6차: 테스트·데모용
 
 /* ===== 10종8차: 공통 — 아이콘 더하기 · 기능별 저장 도우미 (키 study-t8-<기능>, 사람별로 나눠 저장) ===== */
@@ -7519,6 +7535,402 @@ function t17Input(k, v, el) { // 10종17차: 새 입력칸
 }
 function t17Submit(f) { if (f === 't17xadd') xcAddSave(); else if (f === 't17xmeet') xcMeetSave(); else if (f === 't17fmine') fmMineSave(); else if (f === 't17smine') sfMineSave(); }
 window.__t17 = { xchg: () => xcData(), fam: () => fmData(), fq: () => U.t17fq, self: () => sfData(), sr: () => U.t17sr, FAM, SELF, XTOPIC }; // 10종17차: 테스트·데모용
+
+/* ===== 10종19차: 공통 — 아이콘 더하기 · 기능별 저장 도우미 (키 study-t19-<기능>, 사람별로 나눠 저장) ===== */
+Object.assign(I, { // 10종19차: 새 아이콘
+  resp: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M18.5 3.5l2 -1.5M19.5 7h2.5',
+  char: 'M4 19 9 5l5 14M6 14h6M15 9h5v10h-5zM15 14h5',
+  conn: 'M9 7H6a5 5 0 0 0 0 10h3M15 7h3a5 5 0 0 1 0 10h-3M8 12h8'
+});
+const T19 = { // 10종19차: { [사람 id]: 데이터 } 모양으로 키 하나에 저장
+  c: {},
+  get(k, def, pid = PID) { const ck = k + ':' + pid; if (this.c[ck]) return this.c[ck]; let v; try { v = (JSON.parse(localStorage.getItem('study-t19-' + k) || '{}') || {})[pid]; } catch (e) {} return this.c[ck] = v == null ? def() : v; },
+  save(k, pid = PID) { try { const o = JSON.parse(localStorage.getItem('study-t19-' + k) || '{}') || {}; o[pid] = this.c[k + ':' + pid]; localStorage.setItem('study-t19-' + k, JSON.stringify(o)); } catch (e) {} },
+  clear() { this.c = {}; }
+};
+Object.assign(SCR, { // 10종19차: 새 화면 (탭 5개 IA 유지 — 모두 학습 탭 하위 화면)
+  resp: { t: '즉답 말하기', tab: 'learn', sub: 1 }, char: { t: '글자와 소리', tab: 'learn', sub: 1 }, conn: { t: '말 잇는 표현', tab: 'learn', sub: 1 }
+});
+Object.assign(SICON, { resp: 'resp', char: 'char', conn: 'conn' });
+function t19Title(c) { // 10종19차: 하위 보기 제목
+  if (c.s === 'resp' && c.v === 'run') return rqQ(c.id) ? '바로 답하기' : null;
+  if (c.s === 'resp' && c.id) return rqQ(c.id) ? '질문 카드' : null;
+  if (c.s === 'char' && c.v === 'quiz') return '글자 맞히기';
+  if (c.s === 'char' && c.id) return glG(c.id) ? '글자 묶음' : null;
+  if (c.s === 'conn' && c.v === 'quiz') return '빈칸 채우기';
+  if (c.s === 'conn' && c.id) return lkG(c.id) ? '표현 묶음' : null;
+  return null;
+}
+const t19wait = m => m.sync === 'wait' ? '<span class="badge">연결 대기</span>' : m.fb ? '<span class="badge ok">선생님 확인</span>' : '<span class="badge">확인 기다림</span>';
+const t19reg = r => `<span class="badge">${r === '말' ? '말할 때' : r === '글' ? '글에서' : '말·글 모두'}</span>`;
+
+/* ===== 10종19차: ① 즉답 말하기 (study-t19-resp, 사람별 시간 설정·답한 기록·선생님 피드백) — 말하기 시험 질문 카드 → 준비 시간·말하기 시간 타이머 → 답의 틀 자가 점검(느낌 필수 오류) → 점수·놓친 틀 다시 보기 → 선생님께 들려주기(오프라인이면 대기) · 기록 지우기 되돌리기 ===== */
+const RQ = {
+  en: [
+    { id: 'intro', k: '자기소개', q: 'Tell me a little about yourself.', ko: '자기소개를 해 주세요.', fr: [['바로 답하기', "I'm a university student, and I love meeting new people."], ['자세히', 'In my free time, I usually ...'], ['예시', 'For example, last weekend I ...'], ['마무리', "So that's a little bit about me."]], model: "I'm a university student majoring in business. In my free time, I usually go hiking with friends. For example, last weekend we climbed a mountain near the city. So that's a little bit about me." },
+    { id: 'place', k: '묘사', q: 'Describe a place you often visit.', ko: '자주 가는 장소를 묘사해 주세요.', fr: [['바로 답하기', 'A place I often visit is ...'], ['자세히', "It's a small place with ..."], ['예시', 'For instance, when I feel stressed, I ...'], ['마무리', "That's why it's my favorite place."]], model: "A place I often visit is a small café near my school. It's quiet and has big windows. For instance, when I feel stressed, I read there for an hour. That's why it's my favorite place." },
+    { id: 'exp', k: '경험', q: 'Tell me about a time you learned something new.', ko: '새로운 것을 배웠던 경험을 말해 주세요.', fr: [['바로 답하기', 'One time I learned ... was last year.'], ['자세히', 'At first, it was difficult because ...'], ['예시', 'After a few weeks, I could ...'], ['마무리', 'It taught me that ...']], model: 'One time I learned to swim was last summer. At first, it was difficult because I was afraid of water. After a few weeks, I could swim across the pool. It taught me that practice really works.' },
+    { id: 'opin', k: '의견', q: 'Do you think students should have part-time jobs? Why?', ko: '학생이 아르바이트를 하는 것에 대해 어떻게 생각하나요?', fr: [['바로 답하기', 'I think students should ..., because ...'], ['이유', 'The main reason is that ...'], ['예시', 'For example, my friend ...'], ['마무리', 'So overall, I believe ...']], model: 'I think students should have part-time jobs, but only a few hours a week. The main reason is that they learn how to manage money. For example, my friend saved enough for a trip by working at a bookstore. So overall, I believe it is a good experience.' },
+    { id: 'cmp', k: '비교', q: 'Compare studying alone and studying with friends.', ko: '혼자 공부하기와 친구와 공부하기를 비교해 주세요.', fr: [['바로 답하기', 'Both have good points, but I prefer ...'], ['비교', 'Studying alone is ..., while studying with friends is ...'], ['예시', 'For example, before exams, I ...'], ['마무리', "That's why I usually ..."]], model: "Both have good points, but I prefer studying alone. Studying alone is quiet, while studying with friends is more fun. For example, before exams, I study alone and then ask friends questions. That's why I usually mix the two." },
+    { id: 'role', k: '역할극', q: 'Call a hotel and ask to change your reservation date.', ko: '호텔에 전화해 예약 날짜를 바꿔 달라고 해 보세요.', fr: [['인사·목적', "Hi, I'm calling to change my reservation."], ['정보', 'My name is ..., and I booked a room for ...'], ['요청', 'Would it be possible to change it to ...?'], ['마무리', 'Thank you. Could you send me a confirmation?']], model: "Hi, I'm calling to change my reservation. My name is Mina Jung, and I booked a room for May 3rd. Would it be possible to change it to May 10th? Thank you. Could you send me a confirmation email?" }],
+  ja: [
+    { id: 'intro', k: '자기소개', q: '自己紹介をしてください。', ko: '자기소개를 해 주세요.', fr: [['바로 답하기', '韓国から来たパクです。'], ['자세히', '会社で営業の仕事をしています。'], ['예시', '週末はよく〜をします。'], ['마무리', 'どうぞよろしくお願いします。']], model: '韓国から来たパクです。ソウルの会社で営業の仕事をしています。週末はよく家族と公園を散歩します。どうぞよろしくお願いします。' },
+    { id: 'place', k: '묘사', q: 'よく行く場所について話してください。', ko: '자주 가는 장소에 대해 말해 주세요.', fr: [['바로 답하기', 'よく行く場所は〜です。'], ['자세히', 'そこは静かで、〜があります。'], ['예시', '例えば、疲れた時に〜。'], ['마무리', 'だから、大好きな場所です。']], model: 'よく行く場所は会社の近くのカフェです。そこは静かで、大きい窓があります。例えば、疲れた時にコーヒーを飲みに行きます。だから、大好きな場所です。' },
+    { id: 'exp', k: '경험', q: '最近楽しかったことを話してください。', ko: '최근에 즐거웠던 일을 말해 주세요.', fr: [['바로 답하기', '最近楽しかったのは〜です。'], ['자세히', '〜と一緒に〜へ行きました。'], ['예시', '特に〜がよかったです。'], ['마무리', 'また行きたいです。']], model: '最近楽しかったのは家族旅行です。妻と子どもと一緒に海へ行きました。特に夜の花火がよかったです。また行きたいです。' },
+    { id: 'opin', k: '의견', q: '毎日運動したほうがいいと思いますか。どうしてですか。', ko: '매일 운동하는 게 좋다고 생각하나요? 왜 그런가요?', fr: [['바로 답하기', 'はい、〜ほうがいいと思います。'], ['이유', 'なぜなら、〜からです。'], ['예시', '例えば、私は〜。'], ['마무리', 'だから、〜と思います。']], model: 'はい、毎日少しでも運動したほうがいいと思います。なぜなら、体も気分も元気になるからです。例えば、私は朝十分歩いています。だから、続けることが大切だと思います。' },
+    { id: 'role', k: '역할극', q: 'ホテルに電話して、予約の日にちを変えてください。', ko: '호텔에 전화해 예약 날짜를 바꿔 달라고 해 보세요.', fr: [['인사·목적', 'もしもし、予約の変更をお願いしたいんですが。'], ['정보', 'パクと申します。〜日に予約しています。'], ['요청', '〜日に変えていただけますか。'], ['마무리', 'ありがとうございます。よろしくお願いします。']], model: 'もしもし、予約の変更をお願いしたいんですが。パクと申します。五月三日に予約しています。十日に変えていただけますか。ありがとうございます。よろしくお願いします。' }]
+};
+const RTIME = { exam: [15, 45, '시험처럼'], easy: [30, 60, '여유 있게'], short: [10, 30, '짧게'] };
+const RCHK = [['ans', '첫 문장으로 바로 답했어요', { en: '첫 문장에서 질문의 말을 되받아 바로 답해요. 예: I think …', ja: '첫 문장에서 질문의 말을 되받아 바로 답해요. 예: はい、〜と思います。' }, '바로 답하기'], ['why', '이유나 자세한 내용을 말했어요', { en: '‘The main reason is …’처럼 이유 한 문장을 꼭 넣어요.', ja: '‘なぜなら、〜からです’처럼 이유 한 문장을 꼭 넣어요.' }, '이유 말하기'], ['ex', '예시나 경험을 들었어요', { en: '‘For example …’으로 내 경험 하나를 붙이면 답이 길어져요.', ja: '‘例えば、〜’로 내 경험 하나를 붙이면 답이 길어져요.' }, '예시 들기'], ['flow', '3초 넘게 멈추지 않았어요', { en: '막히면 ‘Let me think …’처럼 시간을 버는 말을 써요.', ja: '막히면 ‘そうですね…’처럼 시간을 버는 말을 써요.' }, '멈추지 않기']];
+const RFEEL = { good: '잘 말했어요', soso: '보통이에요', hard: '많이 막혔어요' };
+const rqData = (pid = PID) => T19.get('resp', () => { const t = today();
+  if (pid === 'mina') return { time: 'exam', recs: [{ id: 'rr1', lang: 'en', q: 'intro', day: t - 2, hm: '21:10', sec: 41, chk: ['ans', 'why', 'flow'], feel: 'good', memo: '', sync: 'ok', fb: '첫 문장이 또렷해요. 예시 한 문장만 더하면 시험 시간을 꽉 채울 수 있어요.' }, { id: 'rr2', lang: 'en', q: 'opin', day: t - 1, hm: '22:05', sec: 28, chk: ['ans'], feel: 'hard', memo: '이유가 바로 안 떠올랐다', sync: '', fb: '' }] };
+  if (pid === 'jun') return { time: 'easy', recs: [{ id: 'rj1', lang: 'ja', q: 'intro', day: t - 3, hm: '7:40', sec: 35, chk: ['ans', 'why'], feel: 'soso', memo: '', sync: '', fb: '' }] };
+  return { time: 'exam', recs: [] }; }, pid);
+const rqQs = () => RQ[S.lang];
+const rqQ = id => rqQs().find(q => q.id === id);
+const rqRecs = qid => rqData().recs.filter(r => r.lang === S.lang && (!qid || r.q === qid));
+const rqScore = r => r.chk.length + (r.full ? 1 : 0);
+const rqBest = qid => { const l = rqRecs(qid); return l.length ? Math.max(...l.map(rqScore)) : null; };
+const rqWeek = () => rqRecs().filter(r => r.day > today() - 7).length;
+const rqAvg = () => { const l = rqRecs().slice(0, 5); return l.length ? (l.reduce((a, r) => a + rqScore(r), 0) / l.length).toFixed(1) : '–'; };
+const rqPick = () => rqQs().find(q => !rqRecs(q.id).length) || rqQs().slice().sort((a, b) => rqBest(a.id) - rqBest(b.id))[0];
+const rqTm = () => RTIME[rqData().time] || RTIME.exam;
+const rqMS = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const rqWhen = r => `${r.day === today() ? '오늘' : r.day === today() - 1 ? '어제' : `${today() - r.day}일 전`} ${r.hm}`;
+function scrResp() {
+  const c = cur();
+  if (c.id) { const q = rqQ(c.id); return !q ? t16nf('resp', '질문을 찾을 수 없어요', 'n19rlist', '즉답 말하기') : c.v === 'run' ? rqRun(q) : rqDetail(q); }
+  const d = rqData(), pk = rqPick(), tm = rqTm(), recs = rqRecs().slice(0, 4), fbn = rqRecs().filter(r => r.fb).length;
+  return `<div class="tiles"><div class="tile"><span class="mut small">이번 주 답한 질문</span><b><span class="num">${rqWeek()}</span><span class="t16-u">개</span></b></div><div class="tile"><span class="mut small">최근 평균</span><b><span class="num">${rqAvg()}</span><span class="t16-u">/5</span></b></div><div class="tile"><span class="mut small">선생님 피드백</span><b><span class="num">${fbn}</span><span class="t16-u">개</span></b></div></div>
+  <div class="cols"><div class="col-main"><section class="card t17-now" aria-labelledby="q9-nh"><p class="eyebrow">오늘의 질문 · ${pk.k}</p><h2 class="h2" id="q9-nh">준비 <span class="num">${tm[0]}</span>초, 말하기 <span class="num">${tm[1]}</span>초</h2><p class="t17-big" lang="${S.lang}">${esc(pk.q)}</p><p class="mut small">${esc(pk.ko)}</p>
+      <div class="row-btns">${B('n19rrun', pk.id, `${ic('resp')}<span>바로 답하기</span>`, 'p', `aria-label="${esc(pk.k)} 질문 바로 답하기"`)}${B('n19ropen', pk.id, '답의 틀 보기', 'g', `aria-label="${esc(pk.k)} 질문 답의 틀 보기"`)}</div></section>
+    <section class="card" aria-labelledby="q9-lh"><h2 class="h2" id="q9-lh">질문 유형</h2><p class="mut small">시험에 자주 나오는 유형이에요. 원고 없이 바로 답하는 연습이라 발표 리허설과 달라요.</p><ul class="rlist">${rqQs().map(q => { const b = rqBest(q.id), n = rqRecs(q.id).length; return `<li><span class="badge${b != null && b >= 4 ? ' ok' : ''}">${b == null ? '새 질문' : `최고 ${b}/5`}</span><div class="t2-grow"><p><b>${q.k}</b>${q.id === pk.id ? ' <span class="badge">오늘</span>' : ''}</p><p class="mut small" lang="${S.lang}">${esc(q.q)}</p>${n ? `<p class="mut small">${n}번 답함</p>` : ''}</div>${B('n19ropen', q.id, '보기', 'g sm', `aria-label="${esc(q.k)} 질문 보기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="시간 설정과 최근 기록"><section class="card" aria-labelledby="q9-th"><h2 class="h2" id="q9-th">시간 설정</h2><p class="mut small">준비 ${tm[0]}초 · 말하기 ${tm[1]}초</p><div class="chips t1-mt" role="group" aria-label="준비·말하기 시간">${Object.entries(RTIME).map(([k, v]) => chip('n19rtime', k, v[2], d.time === k)).join('')}</div></section>
+      <section class="card" aria-labelledby="q9-rh"><h2 class="h2" id="q9-rh">최근 기록</h2>${recs.length ? `<ul class="rlist">${recs.map(r => { const q = rqQ(r.q); return `<li><span class="badge${rqScore(r) >= 4 ? ' ok' : ''}">${rqScore(r)}/5</span><div class="t2-grow"><p><b>${q ? q.k : '질문'}</b> ${t19wait(r)}</p><p class="mut small">${rqWhen(r)} · ${r.sec}초 말함</p></div>${q ? B('n19ropen', q.id, '보기', 'g sm', `aria-label="${esc(q.k)} 기록 보기"`) : ''}</li>`; }).join('')}</ul>` : empty('resp', '아직 답한 기록이 없어요', '오늘의 질문으로 첫 답을 해 보세요.')}</section>
+      <section class="card" aria-labelledby="q9-gh"><h2 class="h2" id="q9-gh">답의 틀</h2><ul class="t12-scr"><li>바로 답하기 → 이유 → 예시 → 마무리 네 덩어리로 말해요.</li><li>완벽한 문장보다 멈추지 않는 게 점수에 더 좋아요.</li><li>시간을 다 채우면 1점을 더 받아요.</li></ul></section></aside></div>`;
+}
+function rqDetail(q) {
+  const qs = rqQs(), i = qs.indexOf(q), recs = rqRecs(q.id), open = U.t19rm === q.id;
+  return `<div class="narrow"><section class="card" aria-labelledby="q9d-t"><p class="eyebrow">${q.k} · ${i + 1}/${qs.length}</p><h2 class="h2" id="q9d-t" tabindex="-1"><span lang="${S.lang}">${esc(q.q)}</span></h2><p class="mut small">${esc(q.ko)}</p>
+    <div class="row-btns">${B('n19rsay', q.id, `${ic('play')}<span>질문 듣기</span>`, 'g sm')}</div></section>
+    <section class="card" aria-labelledby="q9d-fh"><h2 class="h2" id="q9d-fh">답의 틀 · 시작 표현</h2><ol class="rlist t16-fl">${q.fr.map((f, k) => `<li><span class="badge">${k + 1}</span><div class="t2-grow"><p><b>${f[0]}</b></p><p class="mut small" lang="${S.lang}">${esc(f[1])}</p></div>${IB('n19rfsay', q.id + ':' + k, 'play', `${f[0]} 시작 표현 듣기`, 'soft')}</li>`).join('')}</ol>
+      <button type="button" class="btn g sm t1-mt" data-a="n19rmodel" data-v="${q.id}" aria-expanded="${open}" aria-controls="q9d-model">${ic('eye')}<span>${open ? '모범 답안 접기' : '모범 답안 보기'}</span></button>
+      ${open ? `<div class="t16-pv" id="q9d-model"><p class="mut small">모범 답안</p><p lang="${S.lang}">${esc(q.model)}</p>${B('n19rmsay', q.id, `${ic('play')}<span>듣기</span>`, 'g sm', 'aria-label="모범 답안 듣기"')}</div>` : ''}</section>
+    <section class="card" aria-labelledby="q9d-rh"><h2 class="h2" id="q9d-rh" tabindex="-1">내 기록</h2>${recs.length ? `<ul class="rlist">${recs.map(r => `<li><span class="badge${rqScore(r) >= 4 ? ' ok' : ''}">${rqScore(r)}/5</span><div class="t2-grow"><p><b>${rqWhen(r)}</b> ${r.sync ? t19wait(r) : ''}</p><p class="mut small">${r.sec}초 · ${RFEEL[r.feel] || ''}${r.memo ? ' · ' + esc(r.memo) : ''}</p>${r.fb ? `<p class="small">${esc(r.fb)}</p>` : ''}</div>${r.sync ? '' : B('n19rask', r.id, `${ic('send')}<span>선생님께 들려주기</span>`, 'g sm', `aria-label="${rqWhen(r)} 기록 선생님께 들려주기"`)}${IB('n19rdel', r.id, 'trash', `${rqWhen(r)} 기록 지우기`, 'soft')}</li>`).join('')}</ul>` : `<p class="mut small">아직 이 질문에 답한 기록이 없어요.</p>`}</section>
+    <div class="row-btns">${i > 0 ? B('n19ropen', qs[i - 1].id, `${ic('back')}<span>이전 질문</span>`, 'g', `aria-label="이전 질문 · ${qs[i - 1].k}"`) : ''}${i < qs.length - 1 ? B('n19ropen', qs[i + 1].id, `<span>다음 질문</span>${ic('arrow')}`, 'g', `aria-label="다음 질문 · ${qs[i + 1].k}"`) : ''}${B('n19rrun', q.id, `${ic('resp')}<span>바로 답하기</span>`, 'p')}${B('n19rlist', null, '목록', 'g')}</div></div>`;
+}
+let t19T = null;
+function rqNew(q) { const tm = rqTm(); return { q: q.id, lang: S.lang, ph: 'prep', left: tm[0], talk: tm[1], sec: 0, chk: [], feel: '', memo: '', err: {}, res: null }; }
+function rqRun(q) {
+  const u = U.t19rr && U.t19rr.q === q.id && U.t19rr.lang === S.lang ? U.t19rr : (U.t19rr = rqNew(q));
+  if (u.ph === 'prep' || u.ph === 'talk') rqTick0();
+  if (u.ph === 'res') { const r = rqData().recs.find(x => x.id === u.res), miss = RCHK.filter(k => !r || !r.chk.includes(k[0])), nx = rqQs()[(rqQs().indexOf(q) + 1) % rqQs().length];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="q9r-rt"><p class="eyebrow">${q.k} · 바로 답하기</p><h2 class="h2" id="q9r-rt" tabindex="-1">${r ? rqScore(r) : 0}/5점이에요</h2><p class="mut small">${r ? `${r.sec}초 말했어요${r.full ? ' · 시간을 채워 1점 더' : ` · ${u.talk}초 중 ${Math.round(u.talk * .7)}초를 넘기면 1점 더`}` : ''}</p>
+      ${miss.length ? `<p class="mut small t1-mt">다음엔 이것만 더해 보세요</p><ul class="rlist">${miss.map(k => `<li><div class="t2-grow"><p><b>${k[3]}</b></p><p class="mut small">${k[2][S.lang]}</p></div></li>`).join('')}</ul>` : `<p class="ok-t">${ic('check')}<span>네 덩어리를 모두 말했어요</span></p>`}
+      ${r && r.sync === 'wait' ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 연결되면 선생님께 보내요.</span></p>` : ''}
+      <div class="row-btns">${r && !r.sync ? B('n19rask', r.id, `${ic('send')}<span>선생님께 들려주기</span>`, 'p') : r ? `<span class="badge ok">${ic('check')}선생님께 보냄</span>` : ''}${B('n19ragain', null, `${ic('undo')}<span>다시 답하기</span>`, 'g')}${B('n19rrun', nx.id, `<span>다음 질문 · ${nx.k}</span>`, 'g')}${B('n19rlist', null, '목록으로', 'g')}</div></section></div>`; }
+  if (u.ph === 'chk') { const e = u.err;
+    return `<div class="narrow"><form class="card form" data-form="t19rchk" novalidate aria-labelledby="q9c-t"><p class="eyebrow">${q.k} · ${u.sec}초 말함</p><h2 class="h2" id="q9c-t" tabindex="-1">방금 답을 돌아봐요</h2><p class="mut small">해낸 것을 눌러 표시해요. 표시한 수에 시간을 채웠는지를 더해 5점 만점으로 매겨요.</p>
+      ${t16errsum('q9c-errsum', e)}<div class="chips t1-mt" role="group" aria-label="해낸 것">${RCHK.map(k => chip('n19rchk', k[0], k[1], u.chk.includes(k[0]))).join('')}</div>
+      <fieldset class="field${e.feel ? ' invalid' : ''} t1-mt" id="q9c-feel"><legend>말해 본 느낌 <span class="req">필수</span></legend><div class="chips" role="group" aria-label="말해 본 느낌"${e.feel ? ' aria-describedby="q9c-feel-e"' : ''}>${Object.entries(RFEEL).map(([k, v]) => chip('n19rfeel', k, v, u.feel === k)).join('')}</div>${e.feel ? `<p class="err" id="q9c-feel-e">${ic('x')}${e.feel}</p>` : ''}</fieldset>
+      ${t16fld('q9c-memo', 'n19rmemo', '기억할 점', u.memo, e.memo, { max: 60, ph: '예: 이유가 바로 안 떠올랐다' })}
+      <div class="row-btns end">${B('n19rquit', null, '저장하지 않기', 'g')}<button type="submit" class="btn p" data-a="n19rsave">${ic('check')}<span>기록 저장</span></button></div></form></div>`; }
+  const prep = u.ph === 'prep';
+  return `<div class="narrow"><section class="card" aria-labelledby="q9r-t"><p class="eyebrow">${q.k} · ${prep ? '준비 시간' : '말하는 중'}</p><h2 class="h2" id="q9r-t" tabindex="-1">${prep ? '생각을 정리하세요' : '지금 소리 내어 답하세요'}</h2>
+    <p class="t17-big" lang="${S.lang}">${esc(q.q)}</p><p class="mut small">${esc(q.ko)}</p>
+    <div class="t16-pv" role="timer" aria-label="${prep ? '준비' : '말하기'} 남은 시간"><p class="mut small">${prep ? '준비' : '말하기'} 남은 시간</p><p class="t17-big num" id="q9r-left">${rqMS(u.left)}</p></div>
+    ${prep ? '' : `<ul class="t12-scr t1-mt" aria-label="시작 표현">${q.fr.map(f => `<li>${f[0]} · <span lang="${S.lang}">${esc(f[1])}</span></li>`).join('')}</ul>`}
+    <div class="row-btns">${prep ? B('n19rgo', null, `${ic('resp')}<span>바로 말하기</span>`, 'p', 'id="q9r-go"') : B('n19rend', null, `${ic('check')}<span>다 말했어요</span>`, 'p', 'id="q9r-end"')}${B('n19rquit', null, '그만하기', 'g')}</div></section></div>`;
+}
+function rqTick0() { if (!t19T) t19T = setInterval(rqTick, 1000); }
+function rqTick() {
+  const u = U.t19rr, c = cur(); if (!u || c.s !== 'resp' || c.v !== 'run' || (u.ph !== 'prep' && u.ph !== 'talk')) { clearInterval(t19T); t19T = null; return; }
+  if (U.dlg || U.ov || document.hidden) return; u.left--; if (u.ph === 'talk') u.sec++;
+  if (u.left <= 0) { if (u.ph === 'prep') return rqTalk(); return rqChk(); }
+  const el = $('#q9r-left'); if (el) el.textContent = rqMS(u.left); if (u.left === 10) announce('10초 남았어요');
+}
+function rqTalk() { const u = U.t19rr; if (!u || u.ph !== 'prep') return; u.ph = 'talk'; u.left = u.talk; u.sec = 0; U.focus = '#q9r-end'; render(); announce(`말하기 ${u.talk}초 시작`); }
+function rqChk() { const u = U.t19rr; if (!u || u.ph !== 'talk') return; clearInterval(t19T); t19T = null; u.ph = 'chk'; U.focus = '#q9c-t'; render(); window.scrollTo(0, 0); announce('말하기를 마쳤어요. 방금 답을 돌아봐요'); }
+function rqSave() {
+  const u = U.t19rr, q = u && rqQ(u.q); if (!q || u.ph !== 'chk') return; const e = {}, memo = u.memo.trim();
+  if (!u.feel) e.feel = '말해 본 느낌을 골라 주세요';
+  if (memo.length > 60) e.memo = `60자 이내로 적어 주세요 (지금 ${memo.length}자)`;
+  u.err = e; if (Object.keys(e).length) { U.focus = '#q9c-errsum'; render(); return; }
+  const r = { id: uid(), lang: S.lang, q: q.id, day: today(), hm: nowHM(), sec: u.sec, full: u.sec >= Math.round(u.talk * .7) ? 1 : 0, chk: RCHK.map(k => k[0]).filter(k => u.chk.includes(k)), feel: u.feel, memo, sync: '', fb: '' };
+  rqData().recs.unshift(r); rqData().recs.length = Math.min(rqData().recs.length, 60); T19.save('resp'); const goal = addMin(1); save();
+  u.ph = 'res'; u.res = r.id; U.focus = '#q9r-rt'; render(); window.scrollTo(0, 0); if (goal) t1Toast('오늘 학습 목표를 채웠어요');
+}
+
+/* ===== 10종19차: ② 글자와 소리 (study-t19-char, 사람별 익힌 글자·헷갈린 글자·맞히기 기록) — 일본어 가나 50음 행별·가타카나·헷갈리는 짝 / 영어 철자-소리 규칙 묶음 → 듣기·익혔어요 → 글자 맞히기 6문제(고르기·직접 쓰기, 빈칸·한글 오류) → 헷갈린 글자 다시 보기 ===== */
+const CHR = {
+  ja: [
+    { id: 'a', k: '히라가나', t: 'あ행 · 모음', tip: '모든 소리의 바탕이 되는 다섯 모음이에요. 우리말 아·이·우·에·오와 거의 같아요.', its: [['あ', 'a', 'あさ · 아침'], ['い', 'i', 'いぬ · 개'], ['う', 'u', 'うみ · 바다'], ['え', 'e', 'えき · 역'], ['お', 'o', 'おちゃ · 차']] },
+    { id: 'ka', k: '히라가나', t: 'か행 · k 소리', tip: 'か행에 점 두 개(゛)를 찍으면 が행(g 소리)이 돼요.', its: [['か', 'ka', 'かさ · 우산'], ['き', 'ki', 'きっぷ · 표'], ['く', 'ku', 'くすり · 약'], ['け', 'ke', 'けさ · 오늘 아침'], ['こ', 'ko', 'ここ · 여기']] },
+    { id: 'sa', k: '히라가나', t: 'さ행 · s 소리', tip: 'し만 [시]가 아니라 [shi]에 가까워요. 혀를 조금 뒤로 당겨요.', its: [['さ', 'sa', 'さかな · 생선'], ['し', 'shi', 'しお · 소금'], ['す', 'su', 'すし · 초밥'], ['せ', 'se', 'せき · 자리'], ['そ', 'so', 'そら · 하늘']] },
+    { id: 'ta', k: '히라가나', t: 'た행 · t 소리', tip: 'ち는 [chi], つ는 [tsu]로 소리가 달라요. つ는 [츠]와 [쯔] 사이예요.', its: [['た', 'ta', 'たまご · 달걀'], ['ち', 'chi', 'ちず · 지도'], ['つ', 'tsu', 'つくえ · 책상'], ['て', 'te', 'てがみ · 편지'], ['と', 'to', 'とけい · 시계']] },
+    { id: 'kata', k: '가타카나', t: '가타카나 · 외래어', tip: '외래어는 가타카나로 써요. 긴 소리는 ー로 늘려 읽어요.', its: [['コーヒー', 'kohi', '커피'], ['ホテル', 'hoteru', '호텔'], ['タクシー', 'takushi', '택시'], ['メニュー', 'menyu', '메뉴'], ['レシート', 'reshito', '영수증']] },
+    { id: 'mix', k: '헷갈리는 짝', t: '헷갈리는 짝 · シツソン', tip: 'シ·ン은 마지막 획을 아래에서 위로, ツ·ソ는 위에서 아래로 그어요. ぬ와 め는 끝의 고리로 구별해요.', its: [['シ', 'shi', 'シャツ · 셔츠'], ['ツ', 'tsu', 'ツアー · 투어'], ['ソ', 'so', 'ソース · 소스'], ['ン', 'n', 'パン · 빵'], ['ぬ', 'nu', 'いぬ · 개'], ['め', 'me', 'あめ · 비']] }],
+  en: [
+    { id: 'e', k: '철자 규칙', t: '끝의 e · 앞 모음을 길게', tip: '자음 뒤 끝에 붙은 e는 소리 나지 않고 앞 모음을 알파벳 이름 소리로 길게 읽게 해요.', its: [['make', '메이크 · a를 [에이]로', '만들다', ['mak', 'meik']], ['time', '타임 · i를 [아이]로', '시간', ['tim', 'taim']], ['note', '노트 · o를 [오우]로', '메모', ['not', 'noat']], ['cute', '큐트 · u를 [유]로', '귀여운', ['cut', 'kyute']]] },
+    { id: 'ph', k: '철자 규칙', t: 'ph · [f] 소리', tip: 'ph는 [f]로 소리 나요. 사진·전화처럼 그리스어에서 온 낱말에 많아요.', its: [['phone', '폰 · ph=[f]', '전화', ['fone', 'phon']], ['photo', '포토 · ph=[f]', '사진', ['foto', 'fhoto']], ['graph', '그래프 · ph=[f]', '그래프', ['graf', 'graff']], ['alphabet', '앨퍼벳 · ph=[f]', '알파벳', ['alfabet', 'alphabat']]] },
+    { id: 'silent', k: '소리 없는 글자', t: '묵음 k·w·b', tip: 'kn-의 k, wr-의 w, -mb의 b는 소리 내지 않아요. 쓸 때만 넣어요.', its: [['knife', '나이프 · k 묵음', '칼', ['nife', 'knif']], ['know', '노우 · k 묵음', '알다', ['now', 'kno']], ['write', '라이트 · w 묵음', '쓰다', ['rite', 'wrigt']], ['climb', '클라임 · b 묵음', '오르다', ['clime', 'clim']]] },
+    { id: 'tion', k: '끝소리', t: '-tion·-sion · [션]', tip: '-tion은 [션], -sion은 [션]이나 [젼]으로 읽어요. 바로 앞 음절에 힘을 줘요.', its: [['station', '스테이션', '역', ['stasion', 'stashun']], ['vacation', '베이케이션', '휴가', ['vacasion', 'vakation']], ['decision', '디시젼', '결정', ['decition', 'desizion']], ['television', '텔레비젼', '텔레비전', ['televition', 'telivision']]] },
+    { id: 'ee', k: '같은 소리 다른 철자', t: 'ee·ea·ie · [이-]', tip: 'ee·ea·ie는 대개 긴 [이-] 소리예요. c 바로 뒤에서는 ei로 써요(receive).', its: [['meet', '미트 · ee', '만나다', ['meat', 'mit']], ['meat', '미트 · ea', '고기', ['meet', 'mete']], ['field', '필드 · ie', '들판', ['feild', 'feeld']], ['receive', '리시브 · c 뒤 ei', '받다', ['recieve', 'riceive']]] },
+    { id: 'igh', k: '소리 없는 글자', t: 'igh · [아이]', tip: 'igh의 gh는 소리 나지 않고 i를 [아이]로 읽어요.', its: [['night', '나이트', '밤', ['nite', 'nigt']], ['light', '라이트', '빛', ['lite', 'ligth']], ['right', '라이트', '오른쪽', ['rite', 'rihgt']], ['high', '하이', '높은', ['hi', 'hihg']]] }]
+};
+const CHQN = 6;
+const glData = (pid = PID) => T19.get('char', () => pid === 'mina' ? { got: { 'en:make': 1, 'en:time': 1, 'en:phone': 1 }, miss: { 'en:knife': 1, 'en:receive': 2 }, best: { en: 67 }, hist: [{ id: 'ch1', lang: 'en', ok: 4, n: 6, at: '그저께' }] }
+  : pid === 'jun' ? { got: { 'ja:あ': 1, 'ja:い': 1, 'ja:う': 1, 'ja:え': 1, 'ja:お': 1, 'ja:か': 1 }, miss: { 'ja:シ': 2, 'ja:ツ': 1 }, best: { ja: 50 }, hist: [{ id: 'cj1', lang: 'ja', ok: 3, n: 6, at: '어제' }] }
+  : { got: {}, miss: {}, best: {}, hist: [] }, pid);
+const glGs = () => CHR[S.lang];
+const glG = id => glGs().find(g => g.id === id);
+const glAll = () => glGs().flatMap(g => g.its.map(x => ({ c: x[0], r: x[1], m: x[2], x: x[3], g: g.id })));
+const glI = c => glAll().find(x => x.c === c);
+const glGot = c => !!glData().got[S.lang + ':' + c];
+const glMiss = c => glData().miss[S.lang + ':' + c] || 0;
+const glWeak = () => glAll().filter(x => glMiss(x.c) && !glGot(x.c));
+const glPick = () => { const w = glWeak()[0]; if (w) return glG(w.g); const gs = glGs(); return gs.find(g => g.its.some(x => !glGot(x[0]))) || gs[today() % gs.length]; };
+const glNorm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '').replace(/([aiueo])\1+/g, '$1').replace(/tsu/g, 'tu').replace(/shi/g, 'si').replace(/chi/g, 'ti');
+const glHead = () => S.lang === 'ja' ? '가나 50음 익히기' : '철자와 소리 규칙';
+function scrChar() {
+  const c = cur();
+  if (c.v === 'quiz') return glQuiz();
+  if (c.id) { const g = glG(c.id); return g ? glDetail(g) : t16nf('char', '묶음을 찾을 수 없어요', 'n19clist', '글자와 소리'); }
+  const d = glData(), all = glAll(), got = all.filter(x => glGot(x.c)).length, weak = glWeak(), best = d.best[S.lang], hist = d.hist.filter(h => h.lang === S.lang).slice(0, 4);
+  return `<div class="tiles"><div class="tile"><span class="mut small">${S.lang === 'ja' ? '익힌 글자' : '익힌 낱말'}</span><b class="num">${got}/${all.length}</b></div><div class="tile"><span class="mut small">헷갈린 것</span><b><span class="num">${weak.length}</span><span class="t16-u">개</span></b></div><div class="tile"><span class="mut small">맞히기 최고</span><b class="num">${best != null ? best + '%' : '–'}</b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="g9-lh"><h2 class="h2" id="g9-lh">${glHead()}</h2><p class="mut small">${S.lang === 'ja' ? '한 행씩 소리와 함께 익혀요. 히라가나를 익힌 뒤 외래어를 쓰는 가타카나로 넘어가요.' : '소리와 철자가 다르게 가는 규칙을 묶음으로 익혀요. 받아쓰기에서 자주 틀리는 철자가 줄어요.'}</p>
+    <ul class="rlist">${glGs().map(g => { const n = g.its.filter(x => glGot(x[0])).length, w = g.its.filter(x => glMiss(x[0]) && !glGot(x[0])).length; return `<li><span class="badge${n === g.its.length ? ' ok' : ''}">${n}/${g.its.length}</span><div class="t2-grow"><p><b>${esc(g.t)}</b> <span class="mut small">${g.k}</span></p><p class="mut small" lang="${S.lang}">${g.its.slice(0, 5).map(x => esc(x[0])).join(' ')}</p>${w ? `<p class="mut small">헷갈린 것 ${w}개</p>` : ''}</div>${B('n19copen', g.id, '보기', 'g sm', `aria-label="${esc(g.t)} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="맞히기와 헷갈린 것"><section class="card" aria-labelledby="g9-qh"><h2 class="h2" id="g9-qh">글자 맞히기</h2><p class="mut small">${CHQN}문제 · ${S.lang === 'ja' ? '글자를 보고 읽는 법을 고르거나 직접 써요.' : '소리를 듣고 철자를 고르거나 직접 써요.'}${weak.length ? ` 헷갈린 것 ${weak.length}개부터 나와요.` : ''}</p>${B('n19cquiz', null, `${ic('char')}<span>맞히기 시작</span>`, 'p')}
+      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      <section class="card" aria-labelledby="g9-wh"><h2 class="h2" id="g9-wh" tabindex="-1">헷갈린 것</h2>${weak.length ? `<ul class="rlist">${weak.slice(0, 6).map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.c)}</b> <span class="mut small">${esc(x.r)}</span></p><p class="mut small">${esc(x.m)} · <span class="num">${glMiss(x.c)}</span>번 틀림</p></div>${IB('n19csay', x.c, 'play', `${x.c} 듣기`, 'soft')}${B('n19copen', x.g, '묶음', 'g sm', `aria-label="${esc(x.c)} 묶음 보기"`)}</li>`).join('')}</ul>` : `<p class="mut small">헷갈린 글자가 없어요. 맞히기에서 틀린 것이 여기에 모여요.</p>`}</section></aside></div>`;
+}
+function glDetail(g) {
+  const gs = glGs(), i = gs.indexOf(g);
+  return `<div class="narrow"><section class="card" aria-labelledby="g9d-t"><p class="eyebrow">${g.k} · ${i + 1}/${gs.length}</p><h2 class="h2" id="g9d-t" tabindex="-1">${esc(g.t)}</h2><p class="t9-memo">${esc(g.tip)}</p>
+    <ul class="rlist t16-fl">${g.its.map(x => { const gt = glGot(x[0]), ms = glMiss(x[0]), c = esc(x[0]); return `<li><div class="t2-grow"><p class="t6-ph" lang="${S.lang}">${c} <span class="mut small">${esc(x[1])}</span></p><p class="mut small">${esc(x[2])}${ms && !gt ? ' · 헷갈린 것' : ''}</p>
+      <div class="row-btns">${B('n19csay', x[0], `${ic('play')}<span>듣기</span>`, 'g sm', `aria-label="${c} 듣기"`)}<button type="button" class="btn g sm" data-a="n19cgot" data-v="${c}" aria-pressed="${gt}" aria-label="${c} 익혔어요">${ic(gt ? 'check' : 'plus')}<span>익혔어요</span></button></div></div></li>`; }).join('')}</ul></section>
+    <div class="row-btns">${i > 0 ? B('n19copen', gs[i - 1].id, `${ic('back')}<span>이전 묶음</span>`, 'g', `aria-label="이전 묶음 · ${esc(gs[i - 1].t)}"`) : ''}${i < gs.length - 1 ? B('n19copen', gs[i + 1].id, `<span>다음 묶음</span>${ic('arrow')}`, 'g', `aria-label="다음 묶음 · ${esc(gs[i + 1].t)}"`) : ''}${B('n19cquiz', null, `${ic('char')}<span>맞히기</span>`, 'p')}${B('n19clist', null, '목록', 'g')}</div></div>`;
+}
+function glMake() {
+  const all = glAll(), weak = cjShuf(glWeak()), rest = cjShuf(all.filter(x => !weak.includes(x)));
+  U.t19cq = { lang: S.lang, qs: weak.concat(rest).slice(0, CHQN).map((x, k) => { const ty = k % 3 === 2 ? 'type' : 'pick';
+    const o = ty === 'type' ? [] : S.lang === 'ja' ? cjShuf([x.r, ...cjShuf([...new Set(all.filter(z => glNorm(z.r) !== glNorm(x.r)).map(z => z.r))]).slice(0, 3)]) : cjShuf([x.c, ...x.x]);
+    return { c: x.c, ty, o, an: null, inp: '', err: '' }; }), i: 0, res: null };
+}
+function glQuiz() {
+  const u = U.t19cq && U.t19cq.lang === S.lang ? U.t19cq : (glMake(), U.t19cq);
+  if (u.res) { const r = u.res, miss = u.qs.filter(q => !q.ok), best = glData().best[S.lang];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="g9r-t"><p class="eyebrow">글자 맞히기${best != null ? ` · 최고 ${best}%` : ''}</p><h2 class="h2" id="g9r-t" tabindex="-1">${r.ok}/${r.n} 맞혔어요</h2>
+      <p class="mut small">${miss.length ? '틀린 것은 ‘헷갈린 것’에 넣었어요. 묶음에서 소리와 함께 다시 보세요.' : '모두 맞혔어요. 다음 묶음으로 넘어가도 좋아요.'}</p>
+      ${miss.length ? `<ul class="rlist">${miss.map(q => { const x = glI(q.c), g = glG(x.g); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.c)}</b> <span class="mut small">${esc(x.r)}</span></p><p class="mut small">${esc(x.m)} · 내 답 <span lang="${S.lang}">${esc(q.an || '')}</span></p></div>${B('n19copen', g.id, '묶음 보기', 'g sm', `aria-label="${esc(g.t)} 묶음 보기"`)}</li>`; }).join('')}</ul>` : `<p class="ok-t">${ic('check')}<span>틀린 문제가 없어요</span></p>`}
+      ${r.sent === false ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 기록은 연결되면 올려요.</span></p>` : ''}
+      <div class="row-btns">${B('n19cagain', null, `${ic('undo')}<span>다시 풀기</span>`, 'p')}${B('n19clist', null, '목록으로', 'g')}</div></section></div>`; }
+  const q = u.qs[u.i], x = glI(q.c), done = q.an != null, ja = S.lang === 'ja', typ = q.ty === 'type';
+  const ask = ja ? (typ ? '이 글자를 로마자로 써 보세요' : '이 글자는 어떻게 읽을까요?') : (typ ? '듣고 철자를 써 보세요' : '듣고 맞는 철자를 고르세요');
+  const shown = ja ? `<p class="t17-big" lang="ja">${esc(x.c)}</p>` : `<p class="t6-ph">${esc(x.m)} <span class="mut small">· ${esc(x.r.split(' · ')[0])}</span></p>${IB('n19csay', x.c, 'play', '낱말 듣기', 'soft')}`;
+  const fb = done ? `<div class="t6-fb" role="status"><p class="${q.ok ? 'ok-t' : 'bad-t'}">${ic(q.ok ? 'check' : 'x')}<span>${q.ok ? '맞았어요' : '아쉬워요 · 헷갈린 것에 넣었어요'}</span></p><p class="small"><span lang="${S.lang}">${esc(x.c)}</span> · ${esc(x.r)} · ${esc(x.m)}</p></div>
+      <div class="row-btns"><button type="button" class="btn p" data-a="n19cnext" id="g9q-next">${ic('arrow')}<span>${u.i < u.qs.length - 1 ? '다음 문제' : '결과 보기'}</span></button>${B('n19cquit', null, '그만하기', 'g')}</div>` : '';
+  const body = typ ? `<form class="form t1-mt" data-form="t19ctype" novalidate aria-label="직접 쓰기"><div class="field${q.err ? ' invalid' : ''}"><label for="g9q-in">${ja ? '로마자' : '철자'} <span class="req">필수</span></label><input id="g9q-in" data-in="n19cinp" value="${esc(done ? q.an : q.inp)}" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" placeholder="${ja ? '예: ka' : '예: phone'}"${done ? ' readonly' : ''}${q.err ? ' aria-invalid="true" aria-describedby="g9q-in-e"' : ''}>${q.err ? `<p class="err" id="g9q-in-e">${ic('x')}${q.err}</p>` : ''}</div>${done ? '' : `<div class="row-btns"><button type="submit" class="btn p" data-a="n19ccheck">${ic('check')}<span>확인</span></button>${B('n19cquit', null, '그만하기', 'g')}</div>`}</form>`
+    : `<div class="opts t8-opts t1-mt" role="group" aria-label="보기 ${q.o.length}개">${q.o.map((o, k) => `<button type="button" class="opt${q.an === o ? ' on' : ''}${done && (ja ? o === x.r : o === x.c) ? ' right' : ''}${done && q.an === o && !q.ok ? ' wrong' : ''}" data-a="n19cans" data-v="${k}" aria-pressed="${q.an === o}"${done ? ' aria-disabled="true"' : ''}><span class="opt-k" aria-hidden="true">${k + 1}</span><span lang="en">${esc(o)}</span></button>`).join('')}</div>${done ? '' : `<div class="row-btns">${B('n19cquit', null, '그만하기', 'g')}</div>`}`;
+  return `<div class="narrow"><section class="card" aria-labelledby="g9q-t"><p class="eyebrow">${typ ? '직접 쓰기' : '고르기'} · ${u.i + 1}/${u.qs.length}</p><h2 class="h2" id="g9q-t" tabindex="-1">${ask}</h2>
+    ${prog(u.i + (done ? 1 : 0), u.qs.length, `${u.qs.length}문제 중 ${u.i + (done ? 1 : 0)}문제 풂`)}
+    <div class="t9-ph t1-mt">${shown}</div>${body}${fb}</section></div>`;
+}
+function glJudge(q, an) { const x = glI(q.c), ok = S.lang === 'ja' ? glNorm(an) === glNorm(x.r) : String(an).trim().toLowerCase() === x.c; q.an = an; q.ok = ok; const d = glData(), k = S.lang + ':' + q.c;
+  if (!ok) { d.miss[k] = (d.miss[k] || 0) + 1; delete d.got[k]; } else if (d.miss[k]) { d.miss[k]--; if (!d.miss[k]) delete d.miss[k]; } T19.save('char'); U.focus = '#g9q-next'; render(); announce(ok ? '맞았어요' : `틀렸어요. 정답은 ${S.lang === 'ja' ? x.r : x.c}`); }
+function glType() {
+  const u = U.t19cq; if (!u || u.res) return; const q = u.qs[u.i]; if (q.ty !== 'type' || q.an != null) return; const v = q.inp.trim();
+  q.err = !v ? '답을 적어 주세요' : /[가-힣ぁ-んァ-ン一-龯]/.test(v) ? '알파벳으로 적어 주세요' : v.length > 20 ? '20자 이내로 적어 주세요' : '';
+  if (q.err) { U.focus = '#g9q-in'; render(); return; } glJudge(q, v);
+}
+
+/* ===== 10종19차: ③ 말 잇는 표현 (study-t19-conn, 사람별 익힌 표현·틀린 표현·빈칸 기록·내가 이은 문장) — 덧붙이기·반대·이유·결과·예시·순서 묶음(말/글 구분) → 듣기·익혔어요 → 빈칸 채우기 6문제 → 두 문장 잇기(묶음 표현 필수 오류)·선생님 확인(오프라인이면 대기) ===== */
+const CN = {
+  en: [
+    { id: 'add', t: '덧붙이기', d: '앞말에 비슷한 내용을 더할 때', ws: [['also', '또한', '둘'], ['besides', '게다가', '말'], ['moreover', '더욱이', '글'], ['in addition', '그 밖에도', '글']], ex: ['The room was clean. Also, the staff were kind.', '방이 깨끗했어요. 또 직원도 친절했어요.'], pr: ['This café is quiet.', 'The coffee is cheap.', '이 카페는 조용해요. / 커피도 싸요.'], bl: [['The hotel is near the station. ___, it has free breakfast.', 'Besides'], ['She speaks English. She ___ speaks French.', 'also']] },
+    { id: 'con', t: '반대·대조', d: '앞말과 반대되거나 다른 내용을 말할 때', ws: [['however', '하지만', '둘'], ['on the other hand', '반면에', '둘'], ['although', '~이긴 하지만', '둘'], ['even so', '그렇긴 해도', '말']], ex: ['I was tired. However, I finished my homework.', '피곤했어요. 하지만 숙제를 끝냈어요.'], pr: ['The phone is expensive.', 'The camera is great.', '그 휴대폰은 비싸요. / 카메라는 훌륭해요.'], bl: [['I studied hard. ___, I failed the test.', 'However'], ['___ it was cold, we went swimming.', 'Although']] },
+    { id: 'why', t: '이유', d: '왜 그런지 까닭을 댈 때', ws: [['because', '~때문에', '둘'], ['since', '~이니까', '둘'], ["that's why", '그래서 ~한 거예요', '말'], ['due to', '~로 인해', '글']], ex: ['I stayed home because I had a cold.', '감기에 걸려서 집에 있었어요.'], pr: ['I took a taxi.', 'I was late for class.', '택시를 탔어요. / 수업에 늦었거든요.'], bl: [['I stayed home ___ I had a cold.', 'because'], ['The game was canceled ___ the rain.', 'due to']] },
+    { id: 'res', t: '결과', d: '그래서 어떻게 됐는지 말할 때', ws: [['so', '그래서', '말'], ['therefore', '그러므로', '글'], ['as a result', '그 결과', '글'], ['that means', '그 말은', '말']], ex: ['I missed the bus, so I was late.', '버스를 놓쳐서 늦었어요.'], pr: ['It rained all day.', 'We stayed inside.', '하루 종일 비가 왔어요. / 우리는 안에 있었어요.'], bl: [['I missed the bus, ___ I was late.', 'so'], ['He practiced every day. ___, he won the contest.', 'As a result']] },
+    { id: 'eg', t: '예시', d: '예를 들어 설명할 때', ws: [['for example', '예를 들어', '둘'], ['such as', '~같은', '둘'], ['like', '~처럼', '말'], ['for instance', '예컨대', '글']], ex: ['I like sweet fruit, such as mangoes.', '망고 같은 달콤한 과일을 좋아해요.'], pr: ['Some words are hard to spell.', '"Receive" is one of them.', '어떤 낱말은 철자가 어려워요. / receive가 그래요.'], bl: [['I like sweet fruit, ___ mangoes and peaches.', 'such as'], ['Some words are tricky. ___, "knife" has a silent k.', 'For instance']] },
+    { id: 'seq', t: '순서', d: '차례대로 말할 때', ws: [['first of all', '우선', '둘'], ['then', '그다음에', '둘'], ['after that', '그 후에', '둘'], ['finally', '마지막으로', '둘']], ex: ['First of all, wash your hands. Then, cut the onions.', '우선 손을 씻어요. 그다음에 양파를 썰어요.'], pr: ['We had lunch.', 'We went to the museum.', '점심을 먹었어요. / 박물관에 갔어요.'], bl: [['___, wash your hands. Then, cut the onions.', 'First of all'], ['We had lunch. ___, we went to the museum.', 'After that']] }],
+  ja: [
+    { id: 'add', t: '덧붙이기', d: '앞말에 비슷한 내용을 더할 때', ws: [['それに', '게다가', '말'], ['また', '또한', '글'], ['さらに', '더욱이', '둘'], ['しかも', '게다가(뜻밖에)', '말']], ex: ['この店は安い。それに、おいしい。', '이 가게는 싸요. 게다가 맛있어요.'], pr: ['この部屋は広い。', '駅に近い。', '이 방은 넓어요. / 역에서 가까워요.'], bl: [['この店は安い。___、おいしい。', 'それに'], ['駅に近い。___、朝ごはんも無料だ。', 'さらに']] },
+    { id: 'con', t: '반대·대조', d: '앞말과 반대되거나 다른 내용을 말할 때', ws: [['でも', '하지만', '말'], ['しかし', '그러나', '글'], ['けど', '~지만', '말'], ['一方', '한편', '글']], ex: ['雨が降った。でも、試合はあった。', '비가 왔어요. 하지만 경기는 열렸어요.'], pr: ['この服は高い。', 'とても暖かい。', '이 옷은 비싸요. / 아주 따뜻해요.'], bl: [['雨が降った。___、試合はあった。', 'でも'], ['兄は背が高い。___、弟は低い。', '一方']] },
+    { id: 'why', t: '이유', d: '왜 그런지 까닭을 댈 때', ws: [['から', '~니까', '말'], ['ので', '~라서', '둘'], ['なぜなら', '왜냐하면', '글'], ['ために', '~때문에', '글']], ex: ['頭が痛いので、今日は休みます。', '머리가 아파서 오늘은 쉴게요.'], pr: ['タクシーに乗った。', '時間がなかった。', '택시를 탔어요. / 시간이 없었어요.'], bl: [['頭が痛い___、今日は休みます。', 'ので'], ['今日は早く帰ります。___、明日の朝が早いからです。', 'なぜなら']] },
+    { id: 'res', t: '결과', d: '그래서 어떻게 됐는지 말할 때', ws: [['だから', '그래서', '말'], ['それで', '그래서(그 뒤)', '둘'], ['そのため', '그 때문에', '글'], ['つまり', '즉', '둘']], ex: ['電車が遅れた。だから、会議に遅刻した。', '전철이 늦었어요. 그래서 회의에 늦었어요.'], pr: ['一日中雨だった。', '家にいた。', '하루 종일 비였어요. / 집에 있었어요.'], bl: [['電車が遅れた。___、会議に遅刻した。', 'だから'], ['道が混んでいた。___、約束に遅れました。', 'それで']] },
+    { id: 'eg', t: '예시', d: '예를 들어 설명할 때', ws: [['例えば', '예를 들어', '둘'], ['など', '~등', '둘'], ['みたいな', '~같은', '말'], ['特に', '특히', '둘']], ex: ['果物、例えばりんごが好きです。', '과일, 예를 들어 사과를 좋아해요.'], pr: ['日本料理が好きです。', 'すしをよく食べます。', '일본 요리를 좋아해요. / 초밥을 자주 먹어요.'], bl: [['果物が好きです。___、りんごやみかんです。', '例えば'], ['日本料理が好きです。___すしが好きです。', '特に']] },
+    { id: 'seq', t: '순서', d: '차례대로 말할 때', ws: [['まず', '먼저', '둘'], ['それから', '그러고 나서', '둘'], ['次に', '다음으로', '둘'], ['最後に', '마지막으로', '둘']], ex: ['まず、手を洗います。それから、野菜を切ります。', '먼저 손을 씻어요. 그러고 나서 채소를 썰어요.'], pr: ['昼ごはんを食べた。', '美術館へ行った。', '점심을 먹었어요. / 미술관에 갔어요.'], bl: [['___、手を洗います。それから、野菜を切ります。', 'まず'], ['発表の___、まとめを話します。', '最後に']] }]
+};
+const CNQN = 6;
+const lkData = (pid = PID) => T19.get('conn', () => pid === 'mina' ? { got: { 'en:also': 1, 'en:however': 1, 'en:because': 1, 'en:so': 1 }, miss: { 'en:As a result': 1 }, best: { en: 83 }, hist: [{ id: 'cn1', lang: 'en', ok: 5, n: 6, at: '어제' }], mine: [{ id: 'cm1', lang: 'en', g: 'con', t: 'The phone is expensive. However, the camera is great.', sync: 'ok', fb: '잘 이었어요! 말할 때는 but으로 한 문장에 이어도 자연스러워요.' }] }
+  : pid === 'jun' ? { got: { 'ja:でも': 1, 'ja:だから': 1 }, miss: {}, best: {}, hist: [], mine: [] }
+  : { got: {}, miss: {}, best: {}, hist: [], mine: [] }, pid);
+const lkGs = () => CN[S.lang];
+const lkG = id => lkGs().find(g => g.id === id);
+const lkAllW = () => lkGs().flatMap(g => g.ws.map(w => ({ w: w[0], m: w[1], r: w[2], g: g.id })));
+const lkBl = () => lkGs().flatMap(g => g.bl.map((b, k) => ({ id: g.id + k, s: b[0], a: b[1], g: g.id })));
+const lkGot = w => !!lkData().got[S.lang + ':' + w];
+const lkMine = gid => lkData().mine.filter(x => x.lang === S.lang && (!gid || x.g === gid));
+const lkWeakBl = () => lkBl().filter(b => lkData().miss[S.lang + ':' + b.a]);
+const lkPick = () => { const w = lkWeakBl()[0]; if (w) return lkG(w.g); const gs = lkGs(); return gs.find(g => g.ws.some(x => !lkGot(x[0]))) || gs[today() % gs.length]; };
+const lkHas = (g, t) => { const s = S.lang === 'ja' ? t : ' ' + t.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ') + ' '; return g.ws.some(w => S.lang === 'ja' ? s.includes(w[0]) : s.includes(' ' + w[0].toLowerCase() + ' ')); };
+function scrConn() {
+  const c = cur();
+  if (c.v === 'quiz') return lkQuiz();
+  if (c.id) { const g = lkG(c.id); return g ? lkDetail(g) : t16nf('conn', '묶음을 찾을 수 없어요', 'n19nlist', '말 잇는 표현'); }
+  const d = lkData(), all = lkAllW(), got = all.filter(x => lkGot(x.w)).length, mine = lkMine(), best = d.best[S.lang], hist = d.hist.filter(h => h.lang === S.lang).slice(0, 4), pk = lkPick();
+  return `<div class="tiles"><div class="tile"><span class="mut small">익힌 표현</span><b class="num">${got}/${all.length}</b></div><div class="tile"><span class="mut small">내가 이은 문장</span><b><span class="num">${mine.length}</span><span class="t16-u">개</span></b></div><div class="tile"><span class="mut small">빈칸 최고</span><b class="num">${best != null ? best + '%' : '–'}</b></div></div>
+  <div class="cols"><div class="col-main"><section class="card" aria-labelledby="k9-lh"><h2 class="h2" id="k9-lh">하는 일로 묶은 표현</h2><p class="mut small">${S.lang === 'ja' ? 'でも·だから처럼' : 'however·so처럼'} 문장과 문장을 잇는 말을 알면 말이 길고 논리적으로 들려요. 오늘의 묶음 · ${pk.t}</p>
+    <ul class="rlist">${lkGs().map(g => { const n = g.ws.filter(x => lkGot(x[0])).length, mn = lkMine(g.id).length; return `<li><span class="badge${n === g.ws.length ? ' ok' : ''}">${n}/${g.ws.length}</span><div class="t2-grow"><p><b>${g.t}</b>${g.id === pk.id ? ' <span class="badge">오늘</span>' : ''}</p><p class="mut small"><span lang="${S.lang}">${g.ws.map(x => esc(x[0])).join(' · ')}</span></p><p class="mut small">${g.d}${mn ? ` · 이은 문장 ${mn}개` : ''}</p></div>${B('n19nopen', g.id, '보기', 'g sm', `aria-label="${g.t} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
+    <aside class="col-side" aria-label="빈칸 채우기와 요령"><section class="card" aria-labelledby="k9-qh"><h2 class="h2" id="k9-qh">빈칸 채우기</h2><p class="mut small">${CNQN}문제 · 문장 사이 빈칸에 알맞은 표현을 골라요.${lkWeakBl().length ? ` 틀렸던 문장 ${lkWeakBl().length}개부터 나와요.` : ''}</p>${B('n19nquiz', null, `${ic('conn')}<span>빈칸 채우기</span>`, 'p')}
+      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      <section class="card" aria-labelledby="k9-th"><h2 class="h2" id="k9-th">말과 글은 달라요</h2><ul class="t12-scr"><li>${S.lang === 'ja' ? 'でも·だから·けど는 말할 때, しかし·そのため는 글에서 많이 써요.' : 'so·like는 말할 때, therefore·moreover는 글이나 시험 에세이에서 많이 써요.'}</li><li>말하기 시험에서는 한 답에 두세 개만 써도 충분해요.</li></ul></section></aside></div>`;
+}
+function lkDetail(g) {
+  const gs = lkGs(), i = gs.indexOf(g), f = U.t19na && U.t19na.g === g.id ? U.t19na : (U.t19na = { g: g.id, t: '', err: {} }), e = f.err, mine = lkMine(g.id);
+  return `<div class="narrow"><section class="card" aria-labelledby="k9d-t"><p class="eyebrow">표현 묶음 · ${i + 1}/${gs.length}</p><h2 class="h2" id="k9d-t" tabindex="-1">${g.t}</h2><p class="t9-memo">${g.d}</p>
+    <ul class="rlist t16-fl">${g.ws.map(x => { const gt = lkGot(x[0]), w = esc(x[0]); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${w}</b> ${t19reg(x[2])}</p><p class="mut small">${x[1]}</p>
+      <div class="row-btns">${B('n19nsay', x[0], `${ic('play')}<span>듣기</span>`, 'g sm', `aria-label="${w} 듣기"`)}<button type="button" class="btn g sm" data-a="n19ngot" data-v="${w}" aria-pressed="${gt}" aria-label="${w} 익혔어요">${ic(gt ? 'check' : 'plus')}<span>익혔어요</span></button></div></div></li>`; }).join('')}</ul>
+    <p class="mut small t1-mt">예문</p><div class="t9-ph"><p class="t6-ph" lang="${S.lang}">${esc(g.ex[0])}</p><p class="mut small">${g.ex[1]}</p>${IB('n19nexsay', g.id, 'play', '예문 듣기', 'soft')}</div></section>
+    <form class="card form" data-form="t19nmine" novalidate aria-labelledby="k9a-h"><h2 class="h2" id="k9a-h" tabindex="-1">두 문장 잇기</h2><p class="mut small">아래 두 문장을 ‘${g.t}’ 표현 하나로 이어 써요. 맞게 썼는지 선생님께 물어볼 수 있어요.</p>
+      <div class="t16-pv"><p lang="${S.lang}">${esc(g.pr[0])} / ${esc(g.pr[1])}</p><p class="mut small">${g.pr[2]}</p></div>
+      ${t16errsum('k9a-errsum', e)}${t16fld('k9a-t', 'n19nat', '이은 문장', f.t, e.t, { req: 1, max: 160, lang: 1, ph: S.lang === 'ja' ? `例: ${g.pr[0]}${g.ws[0][0]}、${g.pr[1]}` : `Ex: ${g.pr[0]} ${g.ws[0][0][0].toUpperCase() + g.ws[0][0].slice(1)}, ...` })}
+      <div class="row-btns end"><button type="submit" class="btn g" data-a="n19nasave">${ic('plus')}<span>적어 두기</span></button></div>
+      ${mine.length ? `<ul class="rlist">${mine.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.t)}</b> ${x.sync ? t19wait(x) : ''}</p>${x.fb ? `<p class="small">${esc(x.fb)}</p>` : ''}</div>${x.sync ? '' : B('n19nask', x.id, `${ic('send')}<span>선생님께 확인</span>`, 'g sm', `aria-label="${esc(x.t)} 선생님께 확인"`)}${IB('n19nadel', x.id, 'trash', `${x.t} 지우기`, 'soft')}</li>`).join('')}</ul>` : `<p class="mut small">아직 이은 문장이 없어요.</p>`}</form>
+    <div class="row-btns">${i > 0 ? B('n19nopen', gs[i - 1].id, `${ic('back')}<span>이전 묶음</span>`, 'g', `aria-label="이전 묶음 · ${gs[i - 1].t}"`) : ''}${i < gs.length - 1 ? B('n19nopen', gs[i + 1].id, `<span>다음 묶음</span>${ic('arrow')}`, 'g', `aria-label="다음 묶음 · ${gs[i + 1].t}"`) : ''}${B('n19nquiz', null, `${ic('conn')}<span>빈칸 채우기</span>`, 'p')}${B('n19nlist', null, '목록', 'g')}</div></div>`;
+}
+function lkMake() {
+  const bl = lkBl(), weak = cjShuf(lkWeakBl()), rest = cjShuf(bl.filter(b => !weak.includes(b))), all = lkAllW();
+  U.t19nq = { lang: S.lang, qs: weak.concat(rest).slice(0, CNQN).map(b => ({ id: b.id, o: cjShuf([b.a, ...cjShuf(lkGs().filter(g => g.id !== b.g)).slice(0, 3).map(g => { const w = cjShuf(g.ws)[0][0]; return S.lang === 'en' && b.a[0] !== b.a[0].toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w; })]), an: null })), i: 0, res: null };
+}
+const lkB = id => lkBl().find(b => b.id === id);
+function lkQuiz() {
+  const u = U.t19nq && U.t19nq.lang === S.lang ? U.t19nq : (lkMake(), U.t19nq);
+  if (u.res) { const r = u.res, miss = u.qs.filter(q => q.an !== lkB(q.id).a), best = lkData().best[S.lang];
+    return `<div class="narrow"><section class="card t5-done" aria-labelledby="k9r-t"><p class="eyebrow">빈칸 채우기${best != null ? ` · 최고 ${best}%` : ''}</p><h2 class="h2" id="k9r-t" tabindex="-1">${r.ok}/${r.n} 맞혔어요</h2>
+      <p class="mut small">${miss.length ? '틀린 문장은 다음 빈칸 채우기에서 먼저 나와요.' : '모두 맞혔어요. 이제 두 문장 잇기로 직접 써 보세요.'}</p>
+      ${miss.length ? `<ul class="rlist">${miss.map(q => { const b = lkB(q.id), g = lkG(b.g); return `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(b.s.replace('___', b.a))}</b></p><p class="mut small">${g.t} · 정답 <span lang="${S.lang}">${esc(b.a)}</span></p></div>${B('n19nopen', g.id, '묶음 보기', 'g sm', `aria-label="${g.t} 묶음 보기"`)}</li>`; }).join('')}</ul>` : `<p class="ok-t">${ic('check')}<span>틀린 문제가 없어요</span></p>`}
+      ${r.sent === false ? `<p class="note">${ic('wifi')}<span>연결이 끊겨 있어요. 기록은 연결되면 올려요.</span></p>` : ''}
+      <div class="row-btns">${B('n19nagain', null, `${ic('undo')}<span>다시 풀기</span>`, 'p')}${B('n19nlist', null, '목록으로', 'g')}</div></section></div>`; }
+  const q = u.qs[u.i], b = lkB(q.id), g = lkG(b.g), done = q.an != null, ok = q.an === b.a;
+  return `<div class="narrow"><section class="card" aria-labelledby="k9q-t"><p class="eyebrow">빈칸 채우기 · ${u.i + 1}/${u.qs.length}</p><h2 class="h2" id="k9q-t" tabindex="-1">빈칸에 알맞은 표현은?</h2>
+    ${prog(u.i + (done ? 1 : 0), u.qs.length, `${u.qs.length}문제 중 ${u.i + (done ? 1 : 0)}문제 풂`)}
+    <div class="t9-ph t1-mt"><p class="t6-ph" lang="${S.lang}">${esc(done ? b.s.replace('___', b.a) : b.s.replace('___', '＿＿'))}</p></div>
+    <div class="opts t8-opts t1-mt" role="group" aria-label="보기 네 개">${q.o.map((o, k) => `<button type="button" class="opt${q.an === o ? ' on' : ''}${done && o === b.a ? ' right' : ''}${done && q.an === o && o !== b.a ? ' wrong' : ''}" data-a="n19nans" data-v="${k}" aria-pressed="${q.an === o}"${done ? ' aria-disabled="true"' : ''}><span class="opt-k" aria-hidden="true">${k + 1}</span><span lang="${S.lang}">${esc(o)}</span></button>`).join('')}</div>
+    ${done ? `<div class="t6-fb" role="status"><p class="${ok ? 'ok-t' : 'bad-t'}">${ic(ok ? 'check' : 'x')}<span>${ok ? '맞았어요' : '아쉬워요'}</span></p><p class="small">${g.t} · ${g.d}</p></div>
+      <div class="row-btns"><button type="button" class="btn p" data-a="n19nnext" id="k9q-next">${ic('arrow')}<span>${u.i < u.qs.length - 1 ? '다음 문제' : '결과 보기'}</span></button>${B('n19nquit', null, '그만하기', 'g')}</div>` : `<div class="row-btns">${B('n19nquit', null, '그만하기', 'g')}</div>`}</section></div>`;
+}
+function lkMineSave() {
+  const g = lkG(cur().id), f = U.t19na; if (!g || !f) return; const e = {}, t = f.t.trim();
+  if (!t) e.t = '이은 문장을 적어 주세요'; else if (/[가-힣]/.test(t)) e.t = S.lang === 'ja' ? '일본어로 적어 주세요' : '영어로 적어 주세요'; else if (t.length > 160) e.t = `160자 이내로 적어 주세요 (지금 ${t.length}자)`;
+  else if (!lkHas(g, t)) e.t = `‘${g.t}’ 표현(${g.ws.slice(0, 2).map(w => w[0]).join('·')} 등) 하나를 넣어 주세요`; else if (lkMine(g.id).some(x => x.t === t)) e.t = '이미 적어 둔 문장이에요';
+  f.err = e; if (Object.keys(e).length) { U.focus = '#k9a-errsum'; render(); return; }
+  lkData().mine.unshift({ id: uid(), lang: S.lang, g: g.id, t, sync: '', fb: '' }); T19.save('conn'); f.t = ''; U.focus = '#k9a-t'; render(); announce('이은 문장을 적어 뒀어요');
+}
+
+/* ===== 10종19차: 홈 위젯 ===== */
+W.resp = () => { // 10종19차: 홈 위젯 · 즉답 말하기
+  const q = rqPick();
+  return `<section class="card w-resp" aria-labelledby="wq9-h"><h2 id="wq9-h" class="h2">즉답 말하기</h2><p class="w-num"><b class="num">${rqWeek()}</b><span>이번 주 답한 질문</span></p>
+    <p class="mut small">오늘의 질문 · ${q.k}</p>${B('n19rrun', q.id, `${ic('resp')}<span>바로 답하기</span>`, 'g', `aria-label="${q.k} 질문 바로 답하기"`)}</section>`;
+};
+W.char = () => { // 10종19차: 홈 위젯 · 글자와 소리
+  const g = glPick(), all = glAll(), got = all.filter(x => glGot(x.c)).length;
+  return `<section class="card w-char" aria-labelledby="wg9-h"><h2 id="wg9-h" class="h2">글자와 소리</h2><p class="w-num"><b class="num">${got}/${all.length}</b><span>${S.lang === 'ja' ? '익힌 글자' : '익힌 낱말'}</span></p>
+    <p class="mut small">오늘의 묶음 · ${esc(g.t)}</p>${B('n19copen', g.id, `${ic('char')}<span>묶음 보기</span>`, 'g', `aria-label="${esc(g.t)} 묶음 보기"`)}</section>`;
+};
+W.conn = () => { // 10종19차: 홈 위젯 · 말 잇는 표현
+  const g = lkPick(), all = lkAllW(), got = all.filter(x => lkGot(x.w)).length;
+  return `<section class="card w-conn" aria-labelledby="wk9-h"><h2 id="wk9-h" class="h2">말 잇는 표현</h2><p class="w-num"><b class="num">${got}/${all.length}</b><span>익힌 표현</span></p>
+    <p class="mut small">오늘의 묶음 · ${g.t} · <span lang="${S.lang}">${esc(g.ws[0][0])}</span></p>${B('n19nopen', g.id, `${ic('conn')}<span>묶음 보기</span>`, 'g', `aria-label="${g.t} 묶음 보기"`)}</section>`;
+};
+
+/* ===== 10종19차: 실시간 데모 이벤트 · 알림 · 오프라인 대기열 ===== */
+Object.assign(RTEV, {
+  resp: () => { const r = rqData().recs.find(z => z.sync === 'ok' && !z.fb); if (r) { r.fb = r.chk.includes('ex') ? '예시가 구체적이라 좋아요. 마무리 문장을 조금 더 또렷하게 말해 보세요.' : '첫 문장은 좋아요. ‘For example …’로 경험 하나를 붙이면 점수가 올라가요.'; T19.save('resp'); const q = rqQ(r.q); return { cat: 'learn', t: '즉답 기록에 선생님 피드백이 왔어요', b: `${q ? q.k : '질문'} 답에 대한 메모가 도착했어요.`, to: 'resp' }; } const q = rqPick(); return { cat: 'news', t: `오늘의 즉답 질문 · ${q.k}`, b: '준비 15초, 말하기 45초. 원고 없이 바로 답해 보세요.', to: 'resp' }; },
+  char: () => { const w = glWeak()[0]; return w ? { cat: 'learn', t: `헷갈린 글자 다시 보기 · ${w.c}`, b: `${w.r} · ${w.m}. 한 번 더 듣고 맞혀 보세요.`, to: 'char' } : { cat: 'news', t: `오늘의 글자 묶음 · ${glPick().t}`, b: '소리를 듣고 따라 읽어 보세요.', to: 'char' }; },
+  conn: () => { const x = lkData().mine.find(z => z.sync === 'ok' && !z.fb); if (x) { x.fb = '자연스럽게 이었어요! 쉼표 위치도 맞아요.'; T19.save('conn'); return { cat: 'learn', t: '이은 문장을 선생님이 확인했어요', b: `‘${x.t}’ 확인이 왔어요.`, to: 'conn' }; } const g = lkPick(); return { cat: 'news', t: `오늘의 말 잇는 표현 · ${g.t}`, b: `${g.ws[0][0]} 하나만 오늘 말에 넣어 보세요.`, to: 'conn' }; }
+});
+RTEVN.push(['resp', '즉답 선생님 피드백'], ['char', '헷갈린 글자 알림'], ['conn', '이은 문장 확인']);
+const _t19flush = rtFlush;
+rtFlush = function () { // 10종19차: 연결되면 대기 중인 즉답 기록·이은 문장 확인 요청 보내기
+  let n = 0;
+  RT.q.forEach(x => { const id = (x.data || {}).id;
+    if (x.kind === 't19resp') { const r = rqData(x.pid).recs.find(y => y.id === id); if (r && r.sync === 'wait') { r.sync = 'ok'; T19.save('resp', x.pid); n++; } }
+    if (x.kind === 't19conn') { const r = lkData(x.pid).mine.find(y => y.id === id); if (r && r.sync === 'wait') { r.sync = 'ok'; T19.save('conn', x.pid); n++; } } });
+  const c = _t19flush();
+  if (n) rtNoti({ cat: 'learn', t: `기다리던 ${n}개를 선생님께 보냈어요`, b: '연결이 끊겼을 때 저장한 즉답 기록·이은 문장 확인 요청이 전해졌어요.', to: 'home' }, true);
+  return c;
+};
+
+/* ===== 10종19차: 동작 더하기 ===== */
+Object.assign(act, {
+  n19ropen: v => { if (!rqQ(v)) return; const c = cur(); if (c.s === 'resp' && c.id && !c.v) return t16swap('resp', { id: v }); t9push('resp', { id: v }); },
+  n19rlist: () => { U.t19rr = null; U.t19rm = null; t9pop('resp', x => x.id || x.v); },
+  n19rtime: v => { if (!RTIME[v]) return; rqData().time = v; T19.save('resp'); U.focus = `[data-a="n19rtime"][data-v="${v}"]`; render(); announce(`준비 ${RTIME[v][0]}초, 말하기 ${RTIME[v][1]}초로 정했어요`); },
+  n19rsay: v => { const q = rqQ(v); if (q) t16say(q.q, .9); },
+  n19rfsay: v => { const [id, k] = String(v).split(':'), q = rqQ(id), f = q && q.fr[+k]; if (f) t16say(f[1].replace(/\.\.\.|〜/g, ''), .9); },
+  n19rmsay: v => { const q = rqQ(v); if (q) t16say(q.model, .9); },
+  n19rmodel: v => { if (!rqQ(v)) return; U.t19rm = U.t19rm === v ? null : v; U.focus = `[data-a="n19rmodel"][data-v="${v}"]`; render(); },
+  n19rrun: v => { if (!rqQ(v)) return; U.t19rr = null; const c = cur(); if (c.s === 'resp' && c.v === 'run') return t16swap('resp', { id: v, v: 'run' }); t9push('resp', { id: v, v: 'run' }); },
+  n19rgo: () => rqTalk(),
+  n19rend: () => rqChk(),
+  n19rchk: v => { const u = U.t19rr; if (!u || u.ph !== 'chk' || !RCHK.some(k => k[0] === v)) return; const i = u.chk.indexOf(v); if (i >= 0) u.chk.splice(i, 1); else u.chk.push(v); U.focus = `[data-a="n19rchk"][data-v="${v}"]`; render(); },
+  n19rfeel: v => { const u = U.t19rr; if (!u || u.ph !== 'chk' || !RFEEL[v]) return; u.feel = v; if (u.err.feel) delete u.err.feel; U.focus = `[data-a="n19rfeel"][data-v="${v}"]`; render(); },
+  n19rsave: () => rqSave(),
+  n19ragain: () => { const u = U.t19rr, q = u && rqQ(u.q); if (!q) return; U.t19rr = rqNew(q); U.focus = '#q9r-go'; render(); window.scrollTo(0, 0); },
+  n19rquit: () => { const u = U.t19rr; if (!u || u.ph === 'res') return act.n19rlist(); clearInterval(t19T); t19T = null; confirmDlg({ title: '그만할까요?', body: '이번 답은 기록에 남지 않아요.', ok: '그만하기', danger: true, run: () => { U.ret = []; act.n19rlist(); } }); },
+  n19rask: v => { const r = rqData().recs.find(z => z.id === v && z.lang === S.lang); if (!r || r.sync) return; const q = rqQ(r.q), sent = rtSend('t19resp', `즉답 기록 · ${q ? q.k : ''}`, { id: r.id }); r.sync = sent ? 'ok' : 'wait'; T19.save('resp'); U.focus = cur().v === 'run' ? '#q9r-rt' : '#q9d-rh'; render(); t1Toast(sent ? '선생님께 들려드렸어요. 피드백이 오면 알려 드려요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n19rdel: v => { const d = rqData(), i = d.recs.findIndex(z => z.id === v); if (i < 0) return; const r = d.recs.splice(i, 1)[0]; T19.save('resp'); U.focus = '#q9d-rh'; render(); t1Toast('기록을 지웠어요', () => { const y = rqData(); if (!y.recs.some(z => z.id === r.id)) { y.recs.splice(Math.min(i, y.recs.length), 0, r); T19.save('resp'); } }); },
+  n19copen: v => { if (!glG(v)) return; const c = cur(); if (c.s === 'char' && c.id && !c.v) return t16swap('char', { id: v }); t9push('char', { id: v }); },
+  n19clist: () => { U.t19cq = null; t9pop('char', x => x.id || x.v); },
+  n19csay: v => { if (glI(v)) t16say(v, .8); },
+  n19cgot: v => { if (!glI(v)) return; const d = glData(), k = S.lang + ':' + v; if (d.got[k]) delete d.got[k]; else d.got[k] = 1; T19.save('char'); U.focus = `[data-a="n19cgot"][data-v="${v}"]`; render(); announce(d.got[k] ? '익힌 것으로 표시했어요' : '표시를 뺐어요'); },
+  n19cquiz: () => { glMake(); const c = cur(); if (c.s === 'char' && c.v === 'quiz') { U.focus = 'h1'; render(); return; } t9push('char', { v: 'quiz' }); },
+  n19cans: v => { const u = U.t19cq; if (!u || u.res) return; const q = u.qs[u.i]; if (q.ty !== 'pick' || q.an != null || q.o[+v] == null) return; glJudge(q, q.o[+v]); },
+  n19ccheck: () => glType(),
+  n19cnext: () => { const u = U.t19cq; if (!u || u.res || u.qs[u.i].an == null) return; if (u.i < u.qs.length - 1) { u.i++; U.focus = u.qs[u.i].ty === 'type' ? '#g9q-in' : '#g9q-t'; render(); return; }
+    const ok = u.qs.filter(q => q.ok).length, n = u.qs.length, d = glData(); d.hist.unshift({ id: uid(), lang: S.lang, ok, n, at: `오늘 ${nowHM()}` }); d.hist.length = Math.min(d.hist.length, 30); d.best[S.lang] = Math.max(d.best[S.lang] || 0, Math.round(ok / n * 100)); T19.save('char'); addMin(1); save();
+    u.res = { ok, n, sent: rtSend('sync', `글자 맞히기 · ${ok}/${n}`) }; U.focus = '#g9r-t'; render(); window.scrollTo(0, 0); },
+  n19cagain: () => { glMake(); U.focus = 'h1'; render(); window.scrollTo(0, 0); },
+  n19cquit: () => { const u = U.t19cq; if (!u || u.res || (u.i === 0 && u.qs[0].an == null)) return act.n19clist(); confirmDlg({ title: '그만할까요?', body: '지금까지 푼 문제는 점수에 넣지 않아요. 틀린 것은 ‘헷갈린 것’에 남아요.', ok: '그만하기', danger: true, run: () => { U.ret = []; act.n19clist(); } }); },
+  n19nopen: v => { if (!lkG(v)) return; U.t19na = null; const c = cur(); if (c.s === 'conn' && c.id && !c.v) return t16swap('conn', { id: v }); t9push('conn', { id: v }); },
+  n19nlist: () => { U.t19nq = null; U.t19na = null; t9pop('conn', x => x.id || x.v); },
+  n19nsay: v => { if (lkAllW().some(x => x.w === v)) t16say(v, .9); },
+  n19nexsay: v => { const g = lkG(v); if (g) t16say(g.ex[0], .9); },
+  n19ngot: v => { if (!lkAllW().some(x => x.w === v)) return; const d = lkData(), k = S.lang + ':' + v; if (d.got[k]) delete d.got[k]; else d.got[k] = 1; T19.save('conn'); U.focus = `[data-a="n19ngot"][data-v="${v}"]`; render(); announce(d.got[k] ? '익힌 표현으로 표시했어요' : '표시를 뺐어요'); },
+  n19nquiz: () => { lkMake(); const c = cur(); if (c.s === 'conn' && c.v === 'quiz') { U.focus = 'h1'; render(); return; } t9push('conn', { v: 'quiz' }); },
+  n19nans: v => { const u = U.t19nq; if (!u || u.res) return; const q = u.qs[u.i]; if (q.an != null || q.o[+v] == null) return; q.an = q.o[+v]; const b = lkB(q.id), ok = q.an === b.a, d = lkData(), k = S.lang + ':' + b.a;
+    if (!ok) d.miss[k] = (d.miss[k] || 0) + 1; else if (d.miss[k]) { d.miss[k]--; if (!d.miss[k]) delete d.miss[k]; } T19.save('conn'); U.focus = '#k9q-next'; render(); announce(ok ? '맞았어요' : `틀렸어요. 정답은 ${b.a}`); },
+  n19nnext: () => { const u = U.t19nq; if (!u || u.res || u.qs[u.i].an == null) return; if (u.i < u.qs.length - 1) { u.i++; U.focus = '#k9q-t'; render(); return; }
+    const ok = u.qs.filter(q => q.an === lkB(q.id).a).length, n = u.qs.length, d = lkData(); d.hist.unshift({ id: uid(), lang: S.lang, ok, n, at: `오늘 ${nowHM()}` }); d.hist.length = Math.min(d.hist.length, 30); d.best[S.lang] = Math.max(d.best[S.lang] || 0, Math.round(ok / n * 100)); T19.save('conn'); addMin(1); save();
+    u.res = { ok, n, sent: rtSend('sync', `빈칸 채우기 · ${ok}/${n}`) }; U.focus = '#k9r-t'; render(); window.scrollTo(0, 0); },
+  n19nagain: () => { lkMake(); U.focus = 'h1'; render(); window.scrollTo(0, 0); },
+  n19nquit: () => { const u = U.t19nq; if (!u || u.res || (u.i === 0 && u.qs[0].an == null)) return act.n19nlist(); confirmDlg({ title: '그만할까요?', body: '지금까지 푼 문제는 점수에 넣지 않아요.', ok: '그만하기', danger: true, run: () => { U.ret = []; act.n19nlist(); } }); },
+  n19nasave: () => lkMineSave(),
+  n19nask: v => { const x = lkData().mine.find(z => z.id === v && z.lang === S.lang); if (!x || x.sync) return; const sent = rtSend('t19conn', `이은 문장 확인 · ${x.t}`, { id: x.id }); x.sync = sent ? 'ok' : 'wait'; T19.save('conn'); U.focus = '#k9a-h'; render(); t1Toast(sent ? '선생님께 확인을 부탁했어요' : '연결이 끊겨 있어요. 연결되면 선생님께 보내요'); },
+  n19nadel: v => { const d = lkData(), i = d.mine.findIndex(z => z.id === v); if (i < 0) return; const x = d.mine.splice(i, 1)[0]; T19.save('conn'); U.focus = '#k9a-h'; render(); t1Toast('이은 문장을 지웠어요', () => { const y = lkData(); if (!y.mine.some(z => z.id === x.id)) { y.mine.splice(Math.min(i, y.mine.length), 0, x); T19.save('conn'); } }); }
+});
+const _t19back = act.back;
+act.back = () => { const c = cur(); // 10종19차: 답하는 중·맞히기·빈칸 중간, 쓰던 문장을 두고 나가면 확인
+  if (c.s === 'resp' && c.v === 'run' && U.t19rr && U.t19rr.ph !== 'res') return act.n19rquit();
+  if (c.s === 'char' && c.v === 'quiz' && U.t19cq && !U.t19cq.res && (U.t19cq.i > 0 || U.t19cq.qs[0].an != null)) return act.n19cquit();
+  if (c.s === 'conn' && c.v === 'quiz' && U.t19nq && !U.t19nq.res && (U.t19nq.i > 0 || U.t19nq.qs[0].an != null)) return act.n19nquit();
+  if (c.s === 'conn' && c.id && !c.v && U.t19na && U.t19na.t.trim()) return confirmDlg({ title: '쓰던 문장을 두고 나갈까요?', body: '적어 두지 않은 문장은 저장되지 않아요.', ok: '나가기', danger: true, run: () => { U.ret = []; U.t19na = null; _t19back(); } });
+  _t19back(); };
+Object.assign(SCREEN_FN, { resp: scrResp, char: scrChar, conn: scrConn });
+function t19Enter(s) { if (s === 'resp') { U.t19rr = null; U.t19rm = null; } if (s === 'char') U.t19cq = null; if (s === 'conn') { U.t19nq = null; U.t19na = null; } } // 10종19차: 다시 들어오면 새로 시작
+function t19Reset() { T19.clear(); clearInterval(t19T); t19T = null; U.t19rr = null; U.t19rm = null; U.t19cq = null; U.t19nq = null; U.t19na = null; } // 10종19차: 초기화·사람 바꾸기(타이머도)
+function t19Lang() { const c = cur(); if (['resp', 'char', 'conn'].includes(c.s) && (c.id || c.v)) { U.stack[U.stack.length - 1] = { s: c.s }; } clearInterval(t19T); t19T = null; U.t19rr = null; U.t19rm = null; U.t19cq = null; U.t19nq = null; U.t19na = null; } // 10종19차: 언어별 항목이라 목록으로
+function t19Input(k, v, el) { // 10종19차: 새 입력칸
+  const clr = (o, f, id) => { if (o.err && o.err[f]) { delete o.err[f]; t9clrErr(el, id + '-e', ''); } };
+  if (k === 'n19rmemo' && U.t19rr) { U.t19rr.memo = v; clr(U.t19rr, 'memo', 'q9c-memo'); }
+  else if (k === 'n19cinp' && U.t19cq) { const q = U.t19cq.qs[U.t19cq.i]; if (q) { q.inp = v; if (q.err) { q.err = ''; t9clrErr(el, 'g9q-in-e', ''); } } }
+  else if (k === 'n19nat' && U.t19na) { U.t19na.t = v; clr(U.t19na, 't', 'k9a-t'); }
+}
+function t19Submit(f) { if (f === 't19rchk') rqSave(); else if (f === 't19ctype') glType(); else if (f === 't19nmine') lkMineSave(); }
+window.__t19 = { resp: () => rqData(), rr: () => U.t19rr, char: () => glData(), cq: () => U.t19cq, conn: () => lkData(), nq: () => U.t19nq, RQ, CHR, CN }; // 10종19차: 테스트·데모용
 
 /* ===== 시작 ===== */
 if (U.onb) U.ovAnim = true;

@@ -5212,6 +5212,15 @@ html.dz-hide #dzw .dz-float { visibility: hidden; }
 :is(#dz .dz-btn, #dsw .dsw-btn, #ds .ds-btn, #dzw .dzbtn, .dzbtn.dz-float):focus-visible { outline: 2px solid #15171C !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #FFFFFF, 0 8px 22px -8px rgba(0,0,0,.55) !important; }
 /* 10종17차: 집 안 방송 자주 쓰는 말 — 좁은 화면에서 글자가 쪼개지지 않게 여러 줄로 */
 @media (max-width: 600px) { .seg.bc17ps { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); border-radius: 16px; } .seg.bc17ps button { word-break: keep-all; padding-left: 6px; padding-right: 6px; } }
+/* 10종19차: 소리 대신 빛 — 색 견본 점 · 시험 깜빡임(동작 줄이기면 멈춘 불빛) */
+.sg19dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; box-shadow: 0 0 0 1.5px rgba(127, 127, 127, .55); flex: none; }
+.seg .sg19dot { margin-right: 4px; }
+.sg19fl { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+.sg19fl .mut { min-width: 0; }
+.sg19lamp { width: 26px; height: 26px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(127, 127, 127, .45), 0 0 14px 2px currentColor; animation: sg19b .45s ease-in-out 0s 6 alternate both; }
+.sg19l-one { animation-iteration-count: 2; } .sg19l-long { animation-duration: 1.1s; animation-iteration-count: 4; } .sg19l-loop { animation-iteration-count: infinite; }
+@keyframes sg19b { from { opacity: .3; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sg19lamp { animation: none !important; opacity: 1; } }
 </style>
 
 <div id="root"></div>
@@ -5332,7 +5341,8 @@ const PAGES = [['dash', '홈', 'home'], ['space', '공간', 'grid'], ['auto', '�
   /* 10종10차: 신규 2단계 화면 — 자동화 › 장마 · 태풍 대비 · 홈 › 김치냉장고 · 김장 · 공간 › 집 안 음악 */ ['storm', '장마 · 태풍 대비', 'stT10', 'auto'], ['kimchi', '김치냉장고 · 김장', 'kcT10', 'dash'], ['music', '집 안 음악', 'muT10', 'space'],
   /* 10종12차: 신규 2단계 화면 — 자동화 › 아픈 날 돌봄 · 에너지 › 외풍 · 단열 점검 · 홈 › 우리 집 1년 돌아보기 */ ['sick', '아픈 날 돌봄', 'skT12', 'auto'], ['draft', '외풍 · 단열 점검', 'drT12', 'energy'], ['year', '우리 집 1년 돌아보기', 'yrT12', 'dash'],
   /* 10종16차: 신규 2단계 화면 — 자동화 › 재택근무 · 회의 중 · 공간 › 모기 · 해충 대비 · 홈 › 가족 쪽지 */ ['wfh', '재택근무 · 회의 중', 'wfT16', 'auto'], ['bug', '모기 · 해충 대비', 'bgT16', 'space'], ['note', '가족 쪽지', 'nnT16', 'dash'],
-  /* 10종17차: 신규 2단계 화면 — 홈 › 집 안 방송 · 자동화 › 생일 · 기념일 준비 · 공간 › 덥다 춥다 · 온도 맞추기 */ ['call', '집 안 방송', 'bcT17', 'dash'], ['party', '생일 · 기념일 준비', 'ptT17', 'auto'], ['temp', '덥다 춥다 · 온도 맞추기', 'tpT17', 'space']];
+  /* 10종17차: 신규 2단계 화면 — 홈 › 집 안 방송 · 자동화 › 생일 · 기념일 준비 · 공간 › 덥다 춥다 · 온도 맞추기 */ ['call', '집 안 방송', 'bcT17', 'dash'], ['party', '생일 · 기념일 준비', 'ptT17', 'auto'], ['temp', '덥다 춥다 · 온도 맞추기', 'tpT17', 'space'],
+  /* 10종19차: 신규 2단계 화면 — 홈 › 나가기 전 현관 체크 · 자동화 › 쉬는 날 달력 · 설정 › 소리 대신 빛 · 진동 알림 */ ['out', '나가기 전 현관 체크', 'otT19', 'dash'], ['hday', '쉬는 날 달력', 'hdT19', 'auto'], ['sign', '소리 대신 빛 · 진동 알림', 'sgT19', 'more']];
 const PG = Object.fromEntries(PAGES.map(p => [p[0], p]));
 const TABS = PAGES.slice(0, 5), SEC = ['noti', 'plan', 'door', 'safe', 'members', 'support']; /* 9차: 사이드바 아래쪽 바로가기 · 16차: 평면도 · 안전 센서 */
 const tabOf = p => (PG[p] && PG[p][3]) || p;
@@ -5361,7 +5371,8 @@ const WG = [['plan', '평면도', 'plan', 2] /* 16차 */, ['state', '집 상태'
   /* 10종10차 */ ['storm', '장마 · 태풍', 'stT10', 1], ['kimchi', '김치냉장고', 'kcT10', 1], ['music', '집 안 음악', 'muT10', 1],
   /* 10종12차 */ ['sick', '아픈 날 돌봄', 'skT12', 1], ['draft', '외풍 · 단열', 'drT12', 1], ['year', '1년 돌아보기', 'yrT12', 1],
   /* 10종16차 */ ['wfh', '재택근무', 'wfT16', 1], ['bug', '모기 · 해충', 'bgT16', 1], ['note', '가족 쪽지', 'nnT16', 1],
-  /* 10종17차 */ ['call', '집 안 방송', 'bcT17', 1], ['party', '기념일 준비', 'ptT17', 1], ['temp', '온도 맞추기', 'tpT17', 1]];
+  /* 10종17차 */ ['call', '집 안 방송', 'bcT17', 1], ['party', '기념일 준비', 'ptT17', 1], ['temp', '온도 맞추기', 'tpT17', 1],
+  /* 10종19차 */ ['out', '현관 체크', 'otT19', 1], ['hday', '쉬는 날', 'hdT19', 1], ['sign', '빛 알림', 'sgT19', 1]];
 const WGM = Object.fromEntries(WG.map(w => [w[0], w]));
 /* 9차: 저장된 위젯 구성 검사 — 모르는 id는 버리고, 새로 생긴 위젯은 뒤에 붙여요 */
 function hwFix(a) {
@@ -5407,7 +5418,10 @@ const HUB = [
     ['가족 쪽지', '냉장고 · 현관에 쪽지 붙이기 · 집에 오면 알리기', 'nnT16', 'go10', 'note', '쪽지 메모 포스트잇 메시지 남기기 가족 냉장고 현관 집에 오면 부탁 할 일 읽음'],
     /* 10종17차 */ ['집 안 방송', '‘밥 먹자’ 한 번에 여러 방으로 · 가족 답 받기', 'bcT17', 'go10', 'call', '방송 집 안 방송 부르기 가족 부르기 밥 먹자 인터컴 스피커 알리기 나갈 시간 곧 갈게요 안내 방송'],
     ['생일 · 기념일 준비', '가족 기념일 D-day · 준비 체크 · 집에 오면 깜짝 장면', 'ptT17', 'go10', 'party', '생일 기념일 결혼기념일 파티 깜짝 서프라이즈 케이크 축하 선물 디데이 D-day 장식 풍선'],
-    ['덥다 춥다 · 온도 맞추기', '가족마다 더워요 · 추워요 → 모두에게 맞는 온도', 'tpT17', 'go10', 'temp', '덥다 춥다 더워 추워 더워요 추워요 온도 맞추기 에어컨 온도 난방 온도 온도 다툼 체감 선풍기 담요']]],
+    ['덥다 춥다 · 온도 맞추기', '가족마다 더워요 · 추워요 → 모두에게 맞는 온도', 'tpT17', 'go10', 'temp', '덥다 춥다 더워 추워 더워요 추워요 온도 맞추기 에어컨 온도 난방 온도 온도 다툼 체감 선풍기 담요'],
+    /* 10종19차 */ ['나가기 전 현관 체크', '오늘 날씨 · 가족마다 챙길 것 · 켜진 기기 끄고 잠그기', 'otT19', 'go10', 'out', '나가기 전 현관 체크 외출 준비 챙길 것 준비물 우산 마스크 체육복 사원증 날씨 비 미세먼지 등교 출근 깜빡 잊은 것 문단속'],
+    ['쉬는 날 달력', '공휴일 · 휴가 · 재택 날엔 아침 일정 쉬기 · 늦게', 'hdT19', 'go10', 'hday', '쉬는 날 달력 공휴일 휴일 빨간 날 연차 휴가 재택 방학 재량 휴업 늦잠 알람 끄기 기상 늦게 아침 일정 예외 한글날 성탄절'],
+    ['소리 대신 빛 · 진동 알림', '초인종 · 세탁 끝 · 아기 울음을 조명 색 · 깜빡임 · 진동으로', 'sgT19', 'go10', 'sign', '소리 대신 빛 진동 알림 깜빡 깜빡임 조명 신호 초인종 세탁 끝 아기 울음 이어폰 청각 잘 안 들려 보청기 시계 진동 접근성 화재 경보']]],
   ['기기', [['기기 관리', '모든 기기 · 순서 편집 · 펌웨어', 'bulb', 'page', 'devices', '기기 목록 순서 펌웨어 업데이트'], /* 16차 */ ['가전 문서함', '보증 기간 · 설명서 · 영수증', 'doc', 'go10', 'docs', '보증 설명서 영수증 매뉴얼 구입일 문서 AS'], ['기기 추가', '주변 기기 찾아 연결', 'search', 'addev', '', '새 기기 연결 페어링'], /* 18차 */ ['청소 플랜', '로봇청소기 방 · 순서 · 예약', 'robot', 'go10', 'clean', '로봇청소기 청소 예약 물걸레 방 순서 기록'], /* 26차 */ ['가전 수명 · 점검', '사용 연차 · 정기 점검 예약 · 교체 계획', 'tool26', 'go10', 'life', '가전 수명 점검 정기 예약 분해 세척 오래된 교체 연차 몇 년 고장 예방 실외기'], /* 27차 */ ['세탁 · 건조', '세탁기 · 건조기 코스 · 남은 시간 · 꺼내기 알림', 'wash27', 'go10', 'laundry', '세탁 세탁기 건조기 빨래 코스 남은 시간 이불 세제 섬유유연제 먼지 필터 꺼내기'], /* 28차 */ ['커튼 · 블라인드', '열림 정도 · 해 뜰 때 열기 · 해 질 때 닫기', 'bl28', 'go10', 'blind', '커튼 블라인드 전동 햇빛 창문 가리기 해 뜰 때 해 질 때 일출 일몰 사생활 단열 열기 닫기'], ['소모품 관리', '필터 수명 · 구매 · 교체', 'drop', 'cons', '0', '필터 소모품 교체'], ['고장 진단 · AS 접수', '자가 진단 · 방문 일정', 'warn', 'as', '0', '고장 수리 방문 AS'],
     /* 29차 */ ['홈 네트워크 · Wi-Fi', '인터넷 속도 · 연결된 기기 · 모르는 기기 차단 · 비밀번호', 'net29', 'go10', 'net', '와이파이 wifi 인터넷 속도 공유기 라우터 네트워크 연결 기기 차단 비밀번호 느려 끊김 신호'],
     /* 10종5차 */ ['사생활 보호', '녹화 보관 · 가리기 구역 · 음성 기록 · 로그인 기록', 'pvT5', 'go10', 'privacy', '사생활 개인정보 프라이버시 녹화 보관 영상 카메라 가리기 마스킹 음성 기록 목소리 지우기 로그인 기기 접속 처음 보는 게스트 권한 데이터 내려받기']]],
@@ -6213,6 +6227,9 @@ function wgBody(id, big, desk) {
     case 'call': return callWg(); /* 10종17차 */
     case 'party': return partyWg(); /* 10종17차 */
     case 'temp': return tempWg(); /* 10종17차 */
+    case 'out': return outWg(); /* 10종19차 */
+    case 'hday': return hdayWg(); /* 10종19차 */
+    case 'sign': return signWg(); /* 10종19차 */
     case 'ai': return aiWg(big); /* 12차 */
     case 'next': {
       const on = S.autos.map((a, i) => [a, i]).filter(([a]) => a.on), tm = on.filter(([a]) => a.e && a.e.trig === 'time'), dly = m => (m - NOW + 1440) % 1440;
@@ -6281,7 +6298,7 @@ function autoHtml() {
   if (S.at === 'rule') return `${seg}<div class="mut">조건이 맞으면 자동으로 실행돼요. 눌러서 편집할 수 있어요. ${S.autos.filter(a => a.on).length}개 켜짐</div>
       ${S.autos.length ? `<div class="rules">${S.autos.map((a, i) => `<div class="rule ${a.on ? '' : 'off'} ${S.flow && S.flow.t === 'auto' && S.ed.idx === i ? 'sel' : ''}"><button class="ift" data-a="aedit" data-v="${i}" aria-label="자동화 편집"><span><i>IF</i>${a.i}</span>${a.c ? `<span><i>AND</i>${a.c}</span>` : ''}<span><i class="th">THEN</i>${a.t}</span></button>${sw(a.on, 'auto', i, '자동화 켜기/끄기')}</div>`).join('')}</div>`
         : `<div class="crd empty">${ic('flow', 28)}<b>자동화가 없어요</b><span class="mut">시간·미세먼지·습도·외출 같은 조건으로 기기를 자동 실행해 보세요.</span></div>`}
-      <button class="add" data-a="addauto">+ 자동화 추가</button>${sleepEntry() /* 18차 */}${arriveEntry() /* 24차 */}${guestEntry() /* 25차 */}${kidEntry() /* 27차 */}${voiceEntry() /* 10종2차 */}${vacayEntry() /* 10종3차 */}${autochkEntry() /* 10종5차 */}${niteEntry() /* 10종8차 */}${afterEntry() /* 10종9차 */}${stormEntry() /* 10종10차 */}${sickEntry() /* 10종12차 */}${wfhEntry() /* 10종16차 */}${partyEntry() /* 10종17차 */}${aiCtx('airt', null, '말로 루틴 만들기') /* 12차 */}`;
+      <button class="add" data-a="addauto">+ 자동화 추가</button>${sleepEntry() /* 18차 */}${arriveEntry() /* 24차 */}${guestEntry() /* 25차 */}${kidEntry() /* 27차 */}${voiceEntry() /* 10종2차 */}${vacayEntry() /* 10종3차 */}${autochkEntry() /* 10종5차 */}${niteEntry() /* 10종8차 */}${afterEntry() /* 10종9차 */}${stormEntry() /* 10종10차 */}${sickEntry() /* 10종12차 */}${wfhEntry() /* 10종16차 */}${partyEntry() /* 10종17차 */}${hdayEntry() /* 10종19차 */}${aiCtx('airt', null, '말로 루틴 만들기') /* 12차 */}`;
   if (S.at === 'away') { const a = S.away, L = S.dev.filter(d => d.on && !d.lost && !['lock', 'water'].includes(d.k));
     return `${seg}<div class="crd warnbox info"><div class="row"><b>${ic('plane', 16)} 외출·휴가 모드</b>${a ? `<button class="pw sm" data-a="unaway">해제</button>` : `<button class="pw sm on" data-a="away">설정</button>`}</div>
         <div class="mut">${a ? `켜져 있어요 · ${a.per} · ${a.at}부터 · 기기 ${a.prev.length}대 꺼짐${a.lock ? ' · 도어락 잠김' : ''}${a.sim ? ' · 저녁 방범 조명' : ''}` : '여러 기기를 한 번에 끄고 도어락을 잠가요. 해제하면 원래 상태로 돌아와요.'}</div></div>
@@ -6319,7 +6336,7 @@ function pageHtml(desk) {
     case 'more': return hubHtml();
     case 'devices': return devicesHtml(desk);
     /* 10차 */
-    case 'door': return doorHtml() + privacyEntry(); /* 10종5차: 현관 카메라 아래 녹화 보관 · 사생활 */
+    case 'door': return doorHtml() + privacyEntry() + outEntry() + signEntry(); /* 10종19차: 현관 카메라 → 현관 체크 · 빛 알림 */ /* 10종5차: 현관 카메라 아래 녹화 보관 · 사생활 */
     case 'eplan': return eplanHtml() + peakEntry(); /* 10종9차: 절약 예약 → 전기 아끼기 도전 */
     case 'pet': return petHtml();
     /* 16차 */
@@ -6327,7 +6344,7 @@ function pageHtml(desk) {
     case 'safe': return safeHtml() + fireEntry(); /* 10종8차: 안전 센서 아래 화재 대비 */
     case 'docs': return docsHtml();
     /* 18차 */
-    case 'sleep': return sleepHtml() + niteEntry(); /* 10종8차: 수면 루틴 → 밤길 조명 */
+    case 'sleep': return sleepHtml() + niteEntry() + hdayEntry(); /* 10종19차: 수면 · 기상 루틴 → 쉬는 날 달력 */ /* 10종8차: 수면 루틴 → 밤길 조명 */
     case 'clean': return cleanHtml();
     case 'comfort': return comfortHtml() + airrepEntry() + moldEntry() + radonEntry() + sickEntry() + tempEntry(); /* 10종17차: 쾌적 코치 → 온도 맞추기 */ /* 10종12차: 쾌적 코치 → 아픈 날 돌봄 */ /* 10종3차: 쾌적 코치 아래 월간 리포트 */ /* 10종5차: 결로 · 곰팡이도 */ /* 10종6차: 라돈도 */
     case 'pz': return pzHtml(); /* 20차 */
@@ -6344,7 +6361,7 @@ function pageHtml(desk) {
     case 'water': return waterHtml() + bathEntry(); /* 10종9차: 물 사용 → 목욕 · 온수 준비 */
     case 'sleeprep': return sleeprepHtml();
     /* 26차 */
-    case 'secure': return secureHtml();
+    case 'secure': return secureHtml() + outEntry(); /* 10종19차: 방범 모드 → 나가기 전 현관 체크 */
     case 'life': return lifeHtml() + repairEntry(); /* 10종3차: 가전 점검 아래 집 수리 기록 */
     case 'outage': return outageHtml() + fireEntry() + stormEntry(); /* 10종8차: 비상 대응 → 화재 대비 */ /* 10종10차: → 장마 · 태풍 대비 */
     /* 27차 */
@@ -6364,7 +6381,7 @@ function pageHtml(desk) {
     case 'season': return seasonHtml() + stashEntry() + bugEntry(); /* 10종16차: 계절 가전 → 모기 · 해충 */ /* 10종6차: 계절 물건 꺼내기 → 물건 보관 지도 */
     case 'move': return moveHtml();
     /* 10종2차 */
-    case 'baby': return babyHtml();
+    case 'baby': return babyHtml() + signEntry(); /* 10종19차: 아기방 → 울음을 빛으로 */
     case 'kitchen': return kitchenHtml() + kimchiEntry(); /* 10종10차: 주방 → 김치냉장고 */
     case 'voice': return voiceHtml() + easyEntry() + musicEntry(); /* 10종8차: 음성 명령 → 쉬운 리모컨 */ /* 10종10차: → 집 안 음악 */
     /* 10종3차 */
@@ -6372,7 +6389,7 @@ function pageHtml(desk) {
     case 'airrep': return airrepHtml() + radonEntry() + yearEntry(); /* 10종12차: 공기질 월간 → 1년 돌아보기 */ /* 10종6차: 공기질 리포트 아래 라돈 */
     case 'repair': return repairHtml();
     /* 10종5차 */
-    case 'autochk': return autochkHtml();
+    case 'autochk': return autochkHtml() + hdayEntry(); /* 10종19차: 자동화 점검 → 쉬는 날 달력 */
     case 'privacy': return privacyHtml();
     case 'mold': return moldHtml() + stormEntry() + draftEntry(); /* 10종12차: 결로 → 외풍 · 단열 점검 */ /* 10종10차: 결로 · 곰팡이 → 장마 · 태풍 대비 */
     /* 10종6차 */
@@ -6382,7 +6399,7 @@ function pageHtml(desk) {
     /* 10종8차 */
     case 'fire': return fireHtml();
     case 'nite': return niteHtml();
-    case 'easy': return easyHtml();
+    case 'easy': return easyHtml() + signEntry(); /* 10종19차: 쉬운 리모컨 → 빛 알림 */
     /* 10종9차 */
     case 'bath': return bathHtml();
     case 'after': return afterHtml();
@@ -6396,13 +6413,17 @@ function pageHtml(desk) {
     case 'draft': return draftHtml();
     case 'year': return yearHtml() + partyEntry(); /* 10종17차: 1년 돌아보기 → 생일 · 기념일 준비 */
     /* 10종16차 */
-    case 'wfh': return wfhHtml();
+    case 'wfh': return wfhHtml() + hdayEntry(); /* 10종19차: 재택근무 → 쉬는 날 달력(재택 날) */
     case 'bug': return bugHtml();
     case 'note': return noteHtml() + callEntry(); /* 10종17차: 가족 쪽지 → 집 안 방송 */
     /* 10종17차 */
-    case 'call': return callHtml();
+    case 'call': return callHtml() + outEntry() + signEntry(); /* 10종19차: 집 안 방송 → 현관 체크 · 빛 알림 */
     case 'party': return partyHtml();
     case 'temp': return tempHtml();
+    /* 10종19차 */
+    case 'out': return outHtml();
+    case 'hday': return hdayHtml();
+    case 'sign': return signHtml();
     case 'energy': {
       if (S.load === 'energy') return `<div class="seg ep">${['일', '주', '월'].map(k => `<button class="${S.ep === k ? 'on' : ''}" data-a="ep" data-v="${k}">${k}</button>`).join('')}</div><div class="egrid"><div class="crd">${skel(4)}</div><div class="crd">${skel(5)}</div></div>`;
       const E = EP[S.ep], mx = Math.max(...E.bars.map(b => b[1])), g = S.goal, over = g && EMON > g;
@@ -6693,7 +6714,7 @@ function cmdItems(q) {
   const t = String(q || '').trim().toLowerCase();
   /* 12차: AI에게 묻기 — 빈 검색이면 맨 위 'AI 홈 비서 열기', 입력이 있으면 맨 아래에 입력한 문장 그대로 (결과가 없으면 Enter로 바로 AI에게) */
   const qq = String(q || '').trim(), AIr = S.aiOn ? [qq ? { g: 'AI', l: `AI에게 묻기: “${qq}”`, d: '입력한 문장을 그대로 AI 홈 비서에게 보내요', i: 'spark', a: 'aiask', v: qq } : { g: 'AI', l: 'AI 홈 비서 열기', d: '말로 루틴 만들기 · 절약 제안 · 고장 진단', i: 'spark', a: 'aiopen', v: '' }] : [];
-  if (!t) return AIr.concat(L.filter(x => x.g === '화면' && !x.l.includes('›') || ['기기 추가', '외출 모드', '새 장면 만들기', '홈 편집', '현관 카메라', '절약 예약', '평면도', '안전 센서', '가전 문서함' /* 16차 */, '수면·기상 루틴', '청소 플랜', '쾌적 코치' /* 18차 */, '맞춤 설정', '페르소나 전환' /* 20차 */, '알림 센터', '실시간 시뮬레이션', '네트워크 상태' /* 21차 */, '요금 예측', '냉장고 · 장보기', '식물 관리' /* 22차 */, '가족 귀가', '난방 시간표', '집안일 달력' /* 24차 */, '손님 모드', '물 사용 · 누수', '수면 리포트' /* 25차 */, '방범 모드', '가전 수명 · 점검', '정전 · 비상 대응' /* 26차 */, '세탁 · 건조', '방문 차량 · 주차', '아이 기기 시간' /* 27차 */, '관리비 · 단지 소식', '전기차 충전', '커튼 · 블라인드' /* 28차 */, '부모님 댁 안부', '베란다 태양광', '홈 네트워크 · Wi-Fi' /* 29차 */, '콘센트 · 전열기 안전', '계절 가전 준비', '이사 · 집 옮기기' /* 10종1차 */, '아기방 모니터', '주방 조리 가전', '음성 명령' /* 10종2차 */, '집 비움 점검', '공기질 월간 리포트', '집 수리 기록' /* 10종3차 */, '자동화 점검', '사생활 보호', '결로 · 곰팡이 예방' /* 10종5차 */, '조용한 시간 · 이웃 배려', '물건 보관 지도', '라돈 측정 · 환기' /* 10종6차 */, '화재 대비 · 대피', '밤길 조명', '쉬운 리모컨' /* 10종8차 */, '목욕 · 온수 준비', '방과 후 집 지킴', '전기 아끼기 도전' /* 10종9차 */, '장마 · 태풍 대비', '김치냉장고 · 김장', '집 안 음악' /* 10종10차 */, '아픈 날 돌봄', '외풍 · 단열 점검', '우리 집 1년 돌아보기' /* 10종12차 */, '재택근무 · 회의 중', '모기 · 해충 대비', '가족 쪽지' /* 10종16차 */, '집 안 방송', '생일 · 기념일 준비', '덥다 춥다 · 온도 맞추기' /* 10종17차 */].includes(x.l) || x.g === '기기').slice(0, 79)); /* 10종16차: 3개 더 · 10종17차: 3개 더 */ /* 10종12차: 3개 더 */ /* 10종10차: 3개 더 */ /* 10종9차: 3개 더 */ /* 10종8차: 3개 더 */ /* 10종6차: 3개 더 */ /* 10종5차: 3개 더 */ /* 10종3차: 3개 더 */ /* 10종1차: 3개 더 */ /* 10종2차: 3개 더 */ /* 29차: 3개 더 */ /* 28차: 3개 더 */ /* 27차: 3개 더 */ /* 26차: 3개 더 */ /* 25차: 3개 더 */ /* 22차: 3개 더 */ /* 24차: 3개 더 */ /* 16차: 신규 화면 3개만큼 늘림 · 18차: 3개 더 */
+  if (!t) return AIr.concat(L.filter(x => x.g === '화면' && !x.l.includes('›') || ['기기 추가', '외출 모드', '새 장면 만들기', '홈 편집', '현관 카메라', '절약 예약', '평면도', '안전 센서', '가전 문서함' /* 16차 */, '수면·기상 루틴', '청소 플랜', '쾌적 코치' /* 18차 */, '맞춤 설정', '페르소나 전환' /* 20차 */, '알림 센터', '실시간 시뮬레이션', '네트워크 상태' /* 21차 */, '요금 예측', '냉장고 · 장보기', '식물 관리' /* 22차 */, '가족 귀가', '난방 시간표', '집안일 달력' /* 24차 */, '손님 모드', '물 사용 · 누수', '수면 리포트' /* 25차 */, '방범 모드', '가전 수명 · 점검', '정전 · 비상 대응' /* 26차 */, '세탁 · 건조', '방문 차량 · 주차', '아이 기기 시간' /* 27차 */, '관리비 · 단지 소식', '전기차 충전', '커튼 · 블라인드' /* 28차 */, '부모님 댁 안부', '베란다 태양광', '홈 네트워크 · Wi-Fi' /* 29차 */, '콘센트 · 전열기 안전', '계절 가전 준비', '이사 · 집 옮기기' /* 10종1차 */, '아기방 모니터', '주방 조리 가전', '음성 명령' /* 10종2차 */, '집 비움 점검', '공기질 월간 리포트', '집 수리 기록' /* 10종3차 */, '자동화 점검', '사생활 보호', '결로 · 곰팡이 예방' /* 10종5차 */, '조용한 시간 · 이웃 배려', '물건 보관 지도', '라돈 측정 · 환기' /* 10종6차 */, '화재 대비 · 대피', '밤길 조명', '쉬운 리모컨' /* 10종8차 */, '목욕 · 온수 준비', '방과 후 집 지킴', '전기 아끼기 도전' /* 10종9차 */, '장마 · 태풍 대비', '김치냉장고 · 김장', '집 안 음악' /* 10종10차 */, '아픈 날 돌봄', '외풍 · 단열 점검', '우리 집 1년 돌아보기' /* 10종12차 */, '재택근무 · 회의 중', '모기 · 해충 대비', '가족 쪽지' /* 10종16차 */, '집 안 방송', '생일 · 기념일 준비', '덥다 춥다 · 온도 맞추기' /* 10종17차 */, '나가기 전 현관 체크', '쉬는 날 달력', '소리 대신 빛 · 진동 알림' /* 10종19차 */].includes(x.l) || x.g === '기기').slice(0, 82)); /* 10종16차: 3개 더 · 10종17차: 3개 더 · 10종19차: 3개 더 */ /* 10종12차: 3개 더 */ /* 10종10차: 3개 더 */ /* 10종9차: 3개 더 */ /* 10종8차: 3개 더 */ /* 10종6차: 3개 더 */ /* 10종5차: 3개 더 */ /* 10종3차: 3개 더 */ /* 10종1차: 3개 더 */ /* 10종2차: 3개 더 */ /* 29차: 3개 더 */ /* 28차: 3개 더 */ /* 27차: 3개 더 */ /* 26차: 3개 더 */ /* 25차: 3개 더 */ /* 22차: 3개 더 */ /* 24차: 3개 더 */ /* 16차: 신규 화면 3개만큼 늘림 · 18차: 3개 더 */
   /* 10종15차: 검색어가 있으면 묶음(화면 · 기능 · 기기 · 방 · 장면 · 자동화 · 구성원 · 디자인)별로 처음 5개 + "더 보기 (+N)" 줄 — 전체 상한 없음, 순서는 기존 그대로 · AI 줄은 묶음 밖 맨 아래 */
   const M = L.filter(x => (x.l + ' ' + x.d + ' ' + (x.k || '') + ' ' + x.g).toLowerCase().includes(t)), G = [], ex = (S.cmd && S.cmd.ex) || {};
   M.forEach(x => { let g = G.find(y => y[0] === x.g); if (!g) G.push(g = [x.g, []]); g[1].push(x); });
@@ -7004,7 +7025,7 @@ const ACT = {
   /* ---- 라운드 2 ---- */
   /* 데모 초기화 */
   reset: () => confirmBox('데모를 처음 상태로 되돌릴까요?', '이 브라우저에 저장된 기기·자동화·장면·구성원·방·집 목록 변경이 모두 지워져요. 디자인 컨셉 선택은 그대로예요.', '초기화', 'xreset'),
-  xreset: () => { noSave = true; try { localStorage.removeItem(SKEY); [PZK, USEK, PERK].forEach(k => localStorage.removeItem(k)); /* 20차 */ localStorage.removeItem('house-f22'); /* 22차: 요금 예측 · 냉장고 · 식물도 함께 지움 */ ['house-f24-arrive', 'house-f24-heat', 'house-f24-chore'].forEach(k => localStorage.removeItem(k)); /* 24차: 귀가 · 난방 · 집안일도 */ ['house-f25-guest', 'house-f25-water', 'house-f25-sleeprep'].forEach(k => localStorage.removeItem(k)); /* 25차: 손님 · 물 · 수면 리포트도 */ ['house-f26-secure', 'house-f26-life', 'house-f26-outage'].forEach(k => localStorage.removeItem(k)); /* 26차: 방범 · 가전 점검 · 정전도 */ ['house-f27-laundry', 'house-f27-car', 'house-f27-kid'].forEach(k => localStorage.removeItem(k)); /* 27차: 세탁 · 방문 차량 · 아이 기기 시간도 */ ['house-f28-mgmt', 'house-f28-ev', 'house-f28-blind'].forEach(k => localStorage.removeItem(k)); /* 28차: 관리비 · 전기차 충전 · 커튼도 */ ['house-f29-care', 'house-f29-solar', 'house-f29-net'].forEach(k => localStorage.removeItem(k)); /* 29차: 안부 · 태양광 · 네트워크도 */ ['house-t1-plug', 'house-t1-season', 'house-t1-move'].forEach(k => localStorage.removeItem(k)); /* 10종1차: 전열기 · 계절 준비 · 이사도 */ ['house-t2-baby', 'house-t2-kitchen', 'house-t2-voice'].forEach(k => localStorage.removeItem(k)); /* 10종2차: 아기방 · 주방 · 음성 명령도 */ ['house-t3-away', 'house-t3-airrep', 'house-t3-repair'].forEach(k => localStorage.removeItem(k)); /* 10종3차: 집 비움 · 공기질 리포트 · 집 수리도 */ ['house-t5-autochk', 'house-t5-privacy', 'house-t5-mold'].forEach(k => localStorage.removeItem(k)); /* 10종5차: 자동화 점검 · 사생활 보호 · 결로도 */ ['house-t6-quiet', 'house-t6-stash', 'house-t6-radon'].forEach(k => localStorage.removeItem(k)); /* 10종6차: 조용한 시간 · 물건 보관 · 라돈도 */ ['house-t8-fire', 'house-t8-nite', 'house-t8-easy'].forEach(k => localStorage.removeItem(k)); /* 10종8차: 화재 대비 · 밤길 조명 · 쉬운 리모컨도 */ ['house-t9-bath', 'house-t9-after', 'house-t9-peak'].forEach(k => localStorage.removeItem(k)); /* 10종9차: 목욕 · 방과 후 · 전기 아끼기도 */ ['house-t10-storm', 'house-t10-kimchi', 'house-t10-music'].forEach(k => localStorage.removeItem(k)); /* 10종10차: 장마 · 태풍 · 김치냉장고 · 집 안 음악도 */ ['house-t12-sick', 'house-t12-draft', 'house-t12-year'].forEach(k => localStorage.removeItem(k)); /* 10종12차: 아픈 날 돌봄 · 외풍 · 1년 돌아보기도 */ ['house-t16-wfh', 'house-t16-bug', 'house-t16-note'].forEach(k => localStorage.removeItem(k)); /* 10종16차: 재택근무 · 모기 · 해충 · 가족 쪽지도 */ ['house-t17-call', 'house-t17-party', 'house-t17-temp'].forEach(k => localStorage.removeItem(k)); /* 10종17차: 집 안 방송 · 기념일 준비 · 온도 맞추기도 */ } catch (e) {} location.reload(); },
+  xreset: () => { noSave = true; try { localStorage.removeItem(SKEY); [PZK, USEK, PERK].forEach(k => localStorage.removeItem(k)); /* 20차 */ localStorage.removeItem('house-f22'); /* 22차: 요금 예측 · 냉장고 · 식물도 함께 지움 */ ['house-f24-arrive', 'house-f24-heat', 'house-f24-chore'].forEach(k => localStorage.removeItem(k)); /* 24차: 귀가 · 난방 · 집안일도 */ ['house-f25-guest', 'house-f25-water', 'house-f25-sleeprep'].forEach(k => localStorage.removeItem(k)); /* 25차: 손님 · 물 · 수면 리포트도 */ ['house-f26-secure', 'house-f26-life', 'house-f26-outage'].forEach(k => localStorage.removeItem(k)); /* 26차: 방범 · 가전 점검 · 정전도 */ ['house-f27-laundry', 'house-f27-car', 'house-f27-kid'].forEach(k => localStorage.removeItem(k)); /* 27차: 세탁 · 방문 차량 · 아이 기기 시간도 */ ['house-f28-mgmt', 'house-f28-ev', 'house-f28-blind'].forEach(k => localStorage.removeItem(k)); /* 28차: 관리비 · 전기차 충전 · 커튼도 */ ['house-f29-care', 'house-f29-solar', 'house-f29-net'].forEach(k => localStorage.removeItem(k)); /* 29차: 안부 · 태양광 · 네트워크도 */ ['house-t1-plug', 'house-t1-season', 'house-t1-move'].forEach(k => localStorage.removeItem(k)); /* 10종1차: 전열기 · 계절 준비 · 이사도 */ ['house-t2-baby', 'house-t2-kitchen', 'house-t2-voice'].forEach(k => localStorage.removeItem(k)); /* 10종2차: 아기방 · 주방 · 음성 명령도 */ ['house-t3-away', 'house-t3-airrep', 'house-t3-repair'].forEach(k => localStorage.removeItem(k)); /* 10종3차: 집 비움 · 공기질 리포트 · 집 수리도 */ ['house-t5-autochk', 'house-t5-privacy', 'house-t5-mold'].forEach(k => localStorage.removeItem(k)); /* 10종5차: 자동화 점검 · 사생활 보호 · 결로도 */ ['house-t6-quiet', 'house-t6-stash', 'house-t6-radon'].forEach(k => localStorage.removeItem(k)); /* 10종6차: 조용한 시간 · 물건 보관 · 라돈도 */ ['house-t8-fire', 'house-t8-nite', 'house-t8-easy'].forEach(k => localStorage.removeItem(k)); /* 10종8차: 화재 대비 · 밤길 조명 · 쉬운 리모컨도 */ ['house-t9-bath', 'house-t9-after', 'house-t9-peak'].forEach(k => localStorage.removeItem(k)); /* 10종9차: 목욕 · 방과 후 · 전기 아끼기도 */ ['house-t10-storm', 'house-t10-kimchi', 'house-t10-music'].forEach(k => localStorage.removeItem(k)); /* 10종10차: 장마 · 태풍 · 김치냉장고 · 집 안 음악도 */ ['house-t12-sick', 'house-t12-draft', 'house-t12-year'].forEach(k => localStorage.removeItem(k)); /* 10종12차: 아픈 날 돌봄 · 외풍 · 1년 돌아보기도 */ ['house-t16-wfh', 'house-t16-bug', 'house-t16-note'].forEach(k => localStorage.removeItem(k)); /* 10종16차: 재택근무 · 모기 · 해충 · 가족 쪽지도 */ ['house-t17-call', 'house-t17-party', 'house-t17-temp'].forEach(k => localStorage.removeItem(k)); /* 10종17차: 집 안 방송 · 기념일 준비 · 온도 맞추기도 */ ['house-t19-out', 'house-t19-hday', 'house-t19-sign'].forEach(k => localStorage.removeItem(k)); /* 10종19차: 현관 체크 · 쉬는 날 · 빛 알림도 */ } catch (e) {} location.reload(); },
   /* 집 전환 */
   hm: () => { S.hm = !S.hm; S.drawer = false; S.hnew = ''; },
   hsw: v => { S.hm = false; if (v === S.home) return; switchHome(v); S.page = 'dash'; S.det = null; toast(`‘${curHome().n}’${__jo(curHome().n, '(으)로')} 전환했어요`); },
@@ -14226,6 +14247,374 @@ Object.assign(USEF, { call: ['집 안 방송', 'bcT17', 'go10', 'call'], party: 
 Object.assign(QAS.conv, { call: 2 }); Object.assign(QAS.sleep, { temp: 2 });
 // 10종17차: 헤드리스 점검용 훅
 window.__ft17 = { FT17, UT17, key: FT17K, bc: () => bc17H(), pt: () => pt17H(), tp: () => tp17H() };
+/* ===================== 10종19차: 신규 기능 3종 — 나가기 전 현관 체크(홈) · 쉬는 날 달력(자동화) · 소리 대신 빛 · 진동 알림(설정) ===================== */
+// 10종19차: 아이콘 추가 — 문과 화살표(현관 체크) · 별 달력(쉬는 날) · 빛 나는 전구(빛 신호)
+Object.assign(I, { otT19: 'M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M3 21h14M12 12h.01M17 12h5M19.5 9.5 22 12l-2.5 2.5', hdT19: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 12.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z', sgT19: 'M9 18h6M10 21h4M12 14a5 5 0 1 0-3-1v2h6v-2M12 2V1M4.2 5.2l-.7-.7M19.8 5.2l.7-.7M2 12H1M23 12h-1' });
+// 10종19차: 저장 키는 기능마다 따로 — house-t19-out · house-t19-hday · house-t19-sign (입력 중인 글자 · 고른 항목은 저장하지 않아요)
+const FT19K = { ot: 'house-t19-out', hd: 'house-t19-hday', sg: 'house-t19-sign' };
+const ft19Load = k => { try { const o = JSON.parse(localStorage.getItem(FT19K[k]) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } };
+const ft19Ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+const ft19Dt = ymd => { const [y, m, d] = String(ymd).split('-').map(Number); return new Date(y, m - 1, d); };
+const FT19WD = ['일', '월', '화', '수', '목', '금', '토'];
+const ft19Md = ymd => { const t = ft19Dt(ymd); return `${t.getMonth() + 1}월 ${t.getDate()}일 (${FT19WD[t.getDay()]})`; };
+const ft19Dd = ymd => Math.round((ft19Dt(ymd) - TODAY16) / 864e5);
+const ft19Fam = () => ft17Fam();
+
+/* ---------- 10종19차: 나가기 전 현관 체크 — 오늘 날씨(비 · 미세먼지 · 추위 → 챙길 것) · 가족마다 요일별 챙길 것(누구 · 요일 · 글자 검사 · 중복 · 12개까지) · 빼기(확인 · 되돌리기) · 챙김 체크 · 켜진 기기 · 도어락 · 다 챙기고 나가기(덜 챙김 확인 → 대기열 → 끄기 · 잠금 · 되돌리기) · 현관 화면에 띄우기(대기열) · 현관 화면 응답 없음 오류 · 챙길 것 없음 빈 상태 · 쉬는 날(19차 달력)이면 알림 쉼 ---------- */
+const OT19D = ['매일', '평일', '주말', '월', '화', '수', '목', '금'];
+const OT19WX = { h1: { rain: 70, dust: '나쁨', lo: 4, hi: 13 }, h2: { rain: 10, dust: '좋음', lo: -1, hi: 9 } };
+const OTH0 = () => ({ ok: true, show: true, off: true, I: [], chk: {}, last: null });
+const OTT190 = () => ({ nid: 100, tr: 0,
+  H: { h1: Object.assign(OTH0(), { I: [{ id: 'o1', who: '엄마', t: '사원증', d: '평일' }, { id: 'o2', who: '하윤', t: '체육복', d: '수' }, { id: 'o3', who: '하윤', t: '도서관 책', d: '금' }, { id: 'o4', who: '아빠', t: '운동 가방', d: '월' }],
+      chk: { o1: true }, last: { at: '어제 08:12', off: 3, miss: [], lock: true } }), h2: OTH0() },
+  log: [['어제 08:12', '다 챙기고 나갔어요', '켜진 기기 3개 끄기 · 도어락 잠금', 'u']] });
+const ot19H = () => { const o = FT19.ot; if (!o.H[S.home]) o.H[S.home] = OTH0(); return o.H[S.home]; };
+const ot19Wx = () => OT19WX[S.home] || { rain: 0, dust: '보통', lo: 12, hi: 20 };
+const ot19Day = (d, wd) => d === '매일' || (d === '평일' && wd >= 1 && wd <= 5) || (d === '주말' && (wd === 0 || wd === 6)) || d === FT19WD[wd];
+const ot19Tips = () => { const w = ot19Wx(), L = []; if (w.rain >= 50) L.push({ id: 'w-rain', who: '모두', t: '우산', why: `비 올 확률 ${w.rain}%` }); if (w.dust === '나쁨') L.push({ id: 'w-dust', who: '모두', t: '마스크', why: '미세먼지 나쁨' }); if (w.lo <= 5) L.push({ id: 'w-cold', who: '모두', t: '두꺼운 겉옷', why: `아침 ${w.lo}°C` }); return L; };
+const ot19Today = h => ot19Tips().concat((h.I || []).filter(x => ot19Day(x.d, TODAY16.getDay())));
+const ot19Miss = h => ot19Today(h).filter(x => !(h.chk || {})[x.id]);
+const ot19On = () => S.dev.filter(d => d.on && !d.lost && !['lock', 'water', 'robot'].includes(d.k));
+const ot19Lock = () => S.dev.find(d => d.k === 'lock' && !d.lost) || null;
+const ot19Rest = () => hd19Is(TODAY16) && hd19Mode(hd19H(), 'out') === 'skip'; // 10종19차: 오늘이 쉬는 날이고 달력에서 ‘현관 체크 쉬기’면 알림을 쉬어요
+const ot19St = () => { const h = ot19H(), T = ot19Today(h), m = ot19Miss(h).length; if (!h.ok) return ['현관 화면 응답 없음', 'warnc'];
+  if (ot19Rest()) return ['오늘은 쉬는 날', ''];
+  if (!T.length) return ['오늘 챙길 것 없음', '']; return m ? [`챙길 것 ${T.length - m}/${T.length}`, 'warnc'] : ['다 챙겼어요', 'okc']; };
+function outHtml() {
+  const o = FT19.ot, u = UT19.ot, h = ot19H(), [stT, stC] = ot19St(), w = ot19Wx(), T = ot19Today(h), M = ot19Miss(h), ON = ot19On(), lk = ot19Lock(), F = ft19Fam();
+  if (!F.includes(u.who)) u.who = F[0];
+  const err = !h.ok ? f28Err(['현관 화면이 응답하지 않아요', o.tr ? '아직 응답이 없어요. 현관 화면(월패드) 전원을 확인한 뒤 다시 연결해 주세요.' : '나갈 때 현관 화면에 챙길 것이 뜨지 않아요. 휴대폰으로는 계속 볼 수 있어요.', 'ot19fix', '', '다시 연결']) : '';
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="나가기 전 요약"><div class="docn ${w.rain >= 50 ? 'warnc-t' : ''}"><b class="hnum num">${w.rain}<small>%</small></b><span>비 올 확률</span></div>
+    <div class="docn"><b class="hnum num">${T.length - M.length}<small>/${T.length}</small></b><span>오늘 챙길 것</span></div>
+    <div class="docn"><b class="hnum num">${ON.length}<small>개</small></b><span>켜진 기기</span></div></section>`;
+  const wx = `<section class="crd fl" aria-label="오늘 날씨"><div class="row"><b style="font-size:14px">${ic('drop', 16, 2)} 오늘 날씨</b><span class="mut num">${w.lo}° / ${w.hi}°</span></div>
+      <div class="mut">비 올 확률 ${w.rain}% · 미세먼지 ${esc(w.dust)} · 아침 ${w.lo}°C</div>
+      ${ot19Tips().length ? `<div class="mut">그래서 ${esc(ot19Tips().map(x => x.t).join(' · '))}${__jo(ot19Tips()[ot19Tips().length - 1].t, '을(를)')} 챙길 것에 넣었어요</div>` : '<div class="mut">날씨 때문에 따로 챙길 건 없어요</div>'}</section>`;
+  const add = `<section class="crd fl" aria-label="챙길 것 더하기"><div class="row"><b style="font-size:14px">${ic('plus', 16, 2)} 챙길 것 더하기</b><span class="mut">${(h.I || []).length}/12</span></div>
+      <div class="mut">누가</div>${radios('챙길 사람', 'ot19who', F, u.who)}
+      <div class="mut">언제</div>${radios('챙길 요일', 'ot19d', OT19D, u.d).replace('class="seg"', 'class="seg bc17ps"')}
+      <label class="mut" for="ot19t" style="margin-top:6px">무엇을 (2~20글자)</label><input id="ot19t" class="inp" data-in="ot19t" data-enter="ot19add" value="${esc(u.t)}" maxlength="20" placeholder="예: 체육복" autocomplete="off"${u.err ? ' aria-invalid="true" aria-describedby="ot19e"' : ''}>
+      ${u.err ? `<div class="mut bad-t" id="ot19e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="pw sm" data-a="ot19add">${ic('plus', 14, 2)} 챙길 것 더하기</button></div></section>`;
+  const rec = `${ft9Rec(o.log, '나가기 전 현관 체크')}${aiCtx('aiT19ot', null, 'AI로 오늘 챙길 것 묻기')}`;
+  const st = `<section class="crd fl" aria-label="집 상태"><div class="row"><b style="font-size:14px">${ic('home', 16, 2)} 나가기 전 집 상태</b><span class="hchip ${ON.length || (lk && !lk.on) ? 'warnc' : 'okc'}">${ON.length ? `켜진 기기 ${ON.length}개` : '모두 꺼짐'}</span></div>
+      ${ON.length ? `<ul class="fr22l" aria-label="켜진 기기 목록">${ON.slice(0, 6).map(d => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(d.n)}</b> <span class="mut">${esc(d.room)} · ${esc(String(dStat(d)))}</span></span></div></li>`).join('')}</ul>` : '<div class="mut" style="margin-top:6px">켜진 기기가 없어요.</div>'}
+      <div class="mut" style="margin-top:6px">${lk ? `${esc(lk.n)} ${lk.on ? '잠김' : '열림'}` : '도어락이 연결되어 있지 않아요'}</div>
+      ${qt6Sw(h.off, 'ot19off', '', '나갈 때 켜진 기기 끄기', h.off ? '‘나가기’를 누르면 켜진 기기를 끄고 도어락을 잠가요' : '기기는 그대로 두고 도어락만 잠가요')}
+      ${qt6Sw(h.show, 'ot19show', '', '현관 화면에 띄우기', h.show ? '현관에 가까이 가면 챙길 것이 화면에 떠요' : '휴대폰에서만 봐요')}</section>`;
+  const go = `<section class="crd fl" aria-label="나가기"><div class="ln27h"><b>${ic('otT19', 16, 2)} 다 챙겼으면 나가요</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      ${ot19Rest() ? '<div class="mut">오늘은 쉬는 날이라 아침 알림을 쉬어요. 나갈 일이 있으면 그대로 써도 돼요.</div>' : ''}
+      ${h.last ? `<div class="mut ok-t" role="status">최근 ${esc(h.last.at)} 출발 · ${h.last.off ? `켜진 기기 ${h.last.off}개 끔` : '끈 기기 없음'}${h.last.lock ? ' · 도어락 잠금' : ''}${(h.last.miss || []).length ? ` · 덜 챙김 ${esc(h.last.miss.join(' · '))}` : ''}</div>` : ''}
+      <div class="fr22b"><button class="cta" data-a="ot19go">${ic('otT19', 16, 2)} 나가기</button><button class="pw sm" data-a="ot19send">${ic('bell', 14, 2)} 현관 화면에 지금 띄우기</button></div></section>`;
+  if (!(h.I || []).length) return `${err}${head}${emptyBox('empty', '가족마다 챙길 것이 아직 없어요', '요일마다 챙길 것(체육복 · 사원증 · 운동 가방)을 적어 두면 나가기 전에 현관에서 한 번 더 알려 드려요.', 'ot19seed', '', '자주 챙기는 것 넣기')}<div class="egrid"><div class="col">${go}${wx}${add}</div><div class="col">${st}${rec}</div></div>`;
+  const row = x => { const on = !!(h.chk || {})[x.id], tip = !!x.why;
+    return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.t)}</b> <span class="mut">${esc(x.who)} · ${esc(tip ? x.why : x.d)}</span></span>${sw(on, 'ot19chk', x.id, `${x.who} ${x.t} 챙김`)}</div></li>`; };
+  const list = `<section class="crd fl" aria-label="오늘 챙길 것"><div class="row"><b style="font-size:14px">${ic('check', 16, 2)} 오늘 챙길 것 · ${FT19WD[TODAY16.getDay()]}요일</b><span class="mut">${T.length - M.length}/${T.length}</span></div>
+      ${T.length ? `<ul class="fr22l" aria-label="오늘 챙길 것 목록">${T.map(row).join('')}</ul>` : '<div class="mut" style="margin-top:8px">오늘은 챙길 것이 없어요.</div>'}</section>`;
+  const all = `<section class="crd fl" aria-label="요일별 챙길 것"><div class="row"><b style="font-size:14px">${ic('users', 16, 2)} 요일별 챙길 것</b><span class="mut">${(h.I || []).length}개</span></div>
+      <ul class="fr22l" aria-label="요일별 챙길 것 목록">${(h.I || []).map(x => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.t)}</b> <span class="mut">${esc(x.who)} · ${esc(x.d)}</span></span><button class="pw sm" data-a="ot19del" data-v="${x.id}" aria-label="${esc(x.who)} ${esc(x.t)} 빼기">${ic('trash', 14, 2)} 빼기</button></div></li>`).join('')}</ul></section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${list}${go}${all}</div><div class="col">${wx}${st}${add}${rec}</div></div>`;
+}
+const outEntry = () => { const [t] = ot19St();
+  return `<button class="crd entry" data-a="go10" data-v="out"><span class="av hub-av">${ic('otT19', 18)}</span><span style="min-width:0;flex:1"><b>나가기 전 현관 체크 · ${esc(t)}</b><span class="mut">오늘 날씨 · 가족마다 챙길 것 · 켜진 기기 끄고 잠그기</span></span>${ic('back', 16, 2)}</button>`; };
+function outWg() {
+  const [t, c] = ot19St(), h = ot19H(), M = ot19Miss(h);
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('otT19', 16, 2)} ${esc(t)}</div><div class="mut">${M.length ? `아직 ${esc(M.slice(0, 3).map(x => x.t).join(' · '))}` : `비 ${ot19Wx().rain}% · 켜진 기기 ${ot19On().length}개`}</div><div class="row"><button class="pw sm" data-a="go10" data-v="out">자세히</button></div>`;
+}
+
+/* ---------- 10종19차: 쉬는 날 달력 — 다가오는 쉬는 날(D-day · 종류) · 더하기(날짜 검사 · 종류 · 이름 · 중복 · 30개까지) · 빼기(확인 · 되돌리기) · 오늘 쉬기(대기열 · 되돌리기) · 공휴일 불러오기(대기열 · 실패 오류 · 다시 시도) · 쉬는 날 바꿀 아침 일정(쉬기 · 늦게 · 그대로) · 늦출 시간 · 내일 미리 보기 · 달력 없음 빈 상태 ---------- */
+const HD19K = ['공휴일', '휴가', '재택', '방학'];
+const HD19P = [['2026-10-09', '한글날'], ['2026-12-25', '성탄절'], ['2027-01-01', '새해 첫날'], ['2027-03-01', '삼일절']];
+const HD19M = { skip: '쉬기', late: '늦게', keep: '그대로' };
+const HDH0 = () => ({ ok: true, D: [], M: {}, late: 60 });
+const HDT190 = () => ({ nid: 100, tr: 0,
+  H: { h1: Object.assign(HDH0(), { D: [{ id: 'd1', ymd: '2026-10-09', k: '공휴일', n: '한글날' }, { id: 'd2', ymd: '2026-10-23', k: '방학', n: '하윤 재량 휴업일' }], M: { wake: 'late', call: 'skip', out: 'skip' } }), h2: HDH0() },
+  log: [['어제 20:10', '쉬는 날 더함 · 하윤 재량 휴업일', '10월 23일 (금)', 'u']] });
+const hd19H = () => { const o = FT19.hd; if (!o.H[S.home]) o.H[S.home] = HDH0(); return o.H[S.home]; };
+const hd19Up = h => (h.D || []).filter(x => ft19Dd(x.ymd) >= 0).sort((a, b) => a.ymd < b.ymd ? -1 : 1);
+const hd19Of = dt => (hd19H().D || []).find(x => x.ymd === ft19Ymd(dt)) || null;
+const hd19Is = dt => !!hd19Of(dt);
+const hd19Rules = () => { const R = S.autos.filter(a => a.e && a.e.trig === 'time' && a.e.days !== '주말' && (a.e.tm == null || a.e.tm < 720)).map(a => ['a:' + a.i, `${a.i} · ${a.t}`, a.on]);
+  R.unshift(['wake', '기상 루틴 · 조명 · 음악', true]);
+  if (bc17Spk(bc17H()).length) R.push(['call', '아침 방송 “나갈 시간이야”', true]);
+  R.push(['out', '나가기 전 현관 체크 알림', true]); return R; };
+const hd19Mode = (h, k) => (h.M || {})[k] || (k === 'wake' ? 'late' : 'skip');
+const hd19LateT = m => m >= 60 ? `${m / 60}시간` : `${m}분`;
+const hd19Res = (h, k) => { const m = hd19Mode(h, k); return m === 'skip' ? '쉬어요' : m === 'late' ? `${hd19LateT(h.late)} 늦게` : '그대로'; };
+const hd19St = () => { const h = hd19H(), U = hd19Up(h); if (!h.ok) return ['달력을 불러오지 못함', 'warnc'];
+  const t = hd19Of(TODAY16); if (t) return [`오늘은 ${t.n || t.k}`, 'okc'];
+  return U.length ? [`${U[0].n || U[0].k} D-${ft19Dd(U[0].ymd)}`, ft19Dd(U[0].ymd) <= 1 ? 'warnc' : ''] : ['다가오는 쉬는 날 없음', '']; };
+function hdayHtml() {
+  const o = FT19.hd, u = UT19.hd, h = hd19H(), [stT, stC] = hd19St(), U = hd19Up(h), R = hd19Rules();
+  const tm = new Date(TODAY16.getTime() + 864e5), tx = hd19Of(tm), nm = new Date(TODAY16.getFullYear(), TODAY16.getMonth() + 1, 1);
+  const err = !h.ok ? f28Err(['공휴일 달력을 불러오지 못했어요', o.tr ? '아직 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.' : '적어 둔 쉬는 날은 그대로 지켜요. 공휴일만 다시 불러와 주세요.', 'hd19fix', '', '다시 시도']) : '';
+  const add = `<section class="crd fl" aria-label="쉬는 날 더하기"><div class="row"><b style="font-size:14px">${ic('plus', 16, 2)} 쉬는 날 더하기</b><span class="mut">${(h.D || []).length}/30</span></div>
+      <label class="mut" for="hd19d">날짜 (월-일, 예: 10-14)</label><input id="hd19d" class="inp num" inputmode="numeric" data-in="hd19d" data-enter="hd19add" value="${esc(u.d)}" maxlength="5" placeholder="10-14" autocomplete="off"${u.err && u.ef === 'd' ? ' aria-invalid="true" aria-describedby="hd19e"' : ''}>
+      <div class="mut" style="margin-top:6px">어떤 날</div>${radios('쉬는 날 종류', 'hd19k', HD19K, u.k)}
+      <label class="mut" for="hd19n" style="margin-top:6px">이름 (12글자까지, 비워 둬도 돼요)</label><input id="hd19n" class="inp" data-in="hd19n" data-enter="hd19add" value="${esc(u.n)}" maxlength="12" placeholder="예: 연차" autocomplete="off"${u.err && u.ef === 'n' ? ' aria-invalid="true" aria-describedby="hd19e"' : ''}>
+      ${u.err ? `<div class="mut bad-t" id="hd19e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="pw sm" data-a="hd19add">${ic('plus', 14, 2)} 쉬는 날 더하기</button><button class="pw sm" data-a="hd19load">${ic('hdT19', 14, 2)} 공휴일 불러오기</button></div></section>`;
+  const seg = (k, n) => `<div class="seg" role="radiogroup" aria-label="${esc(n)} · 쉬는 날에는">${Object.keys(HD19M).map(m => `<button class="${hd19Mode(h, k) === m ? 'on' : ''}" data-a="hd19m" data-v="${esc(k)}|${m}" role="radio" aria-checked="${hd19Mode(h, k) === m}">${HD19M[m]}</button>`).join('')}</div>`;
+  const rules = `<section class="crd fl" aria-label="쉬는 날 바꿀 아침 일정"><div class="row"><b style="font-size:14px">${ic('clock', 16, 2)} 쉬는 날에는 아침 일정을</b><span class="mut">${R.length}개</span></div>
+      <div class="mut">평일 아침에 도는 일정이에요. 쉬는 날엔 쉬거나 늦게 돌게 바꿔요.</div>
+      <ul class="fr22l" aria-label="아침 일정 목록">${R.map(([k, n, on]) => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(n)}</b>${on ? '' : ' <span class="mut">· 꺼 둔 자동화</span>'}</span></div>${seg(k, n)}</li>`).join('')}</ul>
+      <div class="mut" style="margin-top:6px">‘늦게’는 얼마나</div>${radios('늦출 시간', 'hd19late', ['30분', '1시간', '2시간'], hd19LateT(h.late))}</section>`;
+  const prev = `<section class="crd fl" aria-label="내일 미리 보기"><div class="ln27h"><b>${ic('hdT19', 16, 2)} 내일 ${esc(ft19Md(ft19Ymd(tm)))}</b><span class="hchip ${tx ? 'okc' : ''}">${tx ? esc(tx.n || tx.k) : (tm.getDay() === 0 || tm.getDay() === 6 ? '주말' : '평일')}</span></div>
+      <ul class="fr22l" aria-label="내일 아침 일정">${R.map(([k, n]) => `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(n)}</b></span><span class="hchip ${tx && hd19Mode(h, k) !== 'keep' ? 'warnc' : ''}">${tx ? hd19Res(h, k) : '평소대로'}</span></div></li>`).join('')}</ul>
+      <div class="fr22b">${hd19Is(TODAY16) ? '<span class="mut ok-t">오늘은 쉬는 날로 적혀 있어요</span>' : `<button class="pw sm" data-a="hd19today">${ic('moon', 14, 2)} 오늘 갑자기 쉬어요</button>`}</div></section>`;
+  const rec = `${ft9Rec(o.log, '쉬는 날 달력')}${aiCtx('aiT19hd', null, 'AI로 쉬는 날 묻기')}`;
+  if (!U.length) return `${err}${emptyBox('empty', '다가오는 쉬는 날이 없어요', '공휴일 · 휴가 · 재택 · 방학 날을 적어 두면 그날 아침 알람 · 조명 · 외출 알림을 쉬거나 늦게 돌려요.', 'hd19load', '', '공휴일 불러오기')}<div class="egrid"><div class="col">${add}${prev}</div><div class="col">${rules}${rec}</div></div>`;
+  const nx = U[0], nd = ft19Dd(nx.ymd), mon = U.filter(x => ft19Dt(x.ymd) < nm).length;
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="쉬는 날 요약"><div class="docn"><b class="hnum">${esc(nx.n || nx.k)}</b><span>다음 쉬는 날</span></div>
+    <div class="docn ${nd <= 1 ? 'warnc-t' : ''}"><b class="hnum num">${nd === 0 ? '오늘' : `D-${nd}`}</b><span>${esc(ft19Md(nx.ymd))}</span></div>
+    <div class="docn"><b class="hnum num">${mon}<small>일</small></b><span>이번 달 남은 쉬는 날</span></div></section>`;
+  const list = `<section class="crd fl" aria-label="다가오는 쉬는 날"><div class="ln27h"><b>${ic('hdT19', 16, 2)} 다가오는 쉬는 날</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <ul class="fr22l" aria-label="다가오는 쉬는 날 목록">${U.slice(0, 12).map(x => { const n = ft19Dd(x.ymd);
+        return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(x.n || x.k)}</b> <span class="mut">${esc(ft19Md(x.ymd))} · ${esc(x.k)}</span></span><span class="hchip ${n <= 1 ? 'warnc' : ''}">${n === 0 ? '오늘' : `D-${n}`}</span></div>
+        <div class="fr22b"><button class="pw sm" data-a="hd19del" data-v="${x.id}" aria-label="${esc(x.n || x.k)} ${esc(ft19Md(x.ymd))} 빼기">${ic('trash', 14, 2)} 빼기</button></div></li>`; }).join('')}</ul></section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${list}${prev}${add}</div><div class="col">${rules}${rec}</div></div>`;
+}
+const hdayEntry = () => { const [t] = hd19St();
+  return `<button class="crd entry" data-a="go10" data-v="hday"><span class="av hub-av">${ic('hdT19', 18)}</span><span style="min-width:0;flex:1"><b>쉬는 날 달력 · ${esc(t)}</b><span class="mut">공휴일 · 휴가 · 재택 날엔 아침 알람 · 외출 알림 쉬기</span></span>${ic('back', 16, 2)}</button>`; };
+function hdayWg() {
+  const [t, c] = hd19St(), h = hd19H(), tm = hd19Of(new Date(TODAY16.getTime() + 864e5));
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('hdT19', 16, 2)} ${esc(t)}</div><div class="mut">${tm ? `내일은 ${esc(tm.n || tm.k)} · 기상 ${esc(hd19Res(h, 'wake'))}` : `내일은 평일 · 쉬는 날 ${hd19Up(h).length}개 적힘`}</div><div class="row"><button class="pw sm" data-a="go10" data-v="hday">자세히</button></div>`;
+}
+
+/* ---------- 10종19차: 소리 대신 빛 · 진동 알림 — 켜기 · 알림마다(초인종 · 세탁 끝 · 아기 울음 · 가족 방송 · 화재 경보) 켜고 끄기 · 색 · 깜빡임 바꾸기(같은 신호 겹침 · 빨강은 경보만 검사 → 되돌리기) · 시험해 보기(깜빡임 · 동작 줄이기) · 빛 받을 방 · 진동 받을 가족 · 이어폰 끼면 자동 · 밤에는 빛만 · 받은 신호(확인 → 대기열 → 가족에게 · 지우기 확인 · 되돌리기) · 조명 응답 없음 오류 · 조명 없는 집 빈 상태 ---------- */
+const SG19E = [['bell', '초인종 · 현관 방문', '파랑', 'three'], ['wash', '세탁 · 건조 끝', '초록', 'one'], ['baby', '아기 울음', '주황', 'long'], ['call', '가족 방송', '보라', 'three'], ['fire', '화재 · 가스 경보', '빨강', 'loop']];
+const SG19C = { 파랑: '#2F6FE0', 초록: '#1E9E5A', 주황: '#E07A1F', 보라: '#8A4FD8', 빨강: '#D93636' };
+const SG19P = { one: '한 번 짧게', three: '세 번 깜빡', long: '천천히 두 번', loop: '끌 때까지 깜빡' };
+const SGH0 = () => ({ ok: true, on: false, E: {}, R: {}, V: {}, ear: true, night: true, L: [] });
+const SGT190 = () => ({ nid: 100, tr: 0,
+  H: { h1: Object.assign(SGH0(), { on: true, R: { 거실: true, 침실: true }, V: { 아빠: true }, E: { baby: { on: false } },
+      L: [{ id: 's2', e: 'wash', at: '오늘 10:40', rooms: ['거실'], ack: '' }, { id: 's1', e: 'bell', at: '오늘 09:15', rooms: ['거실', '침실'], ack: '아빠' }] }), h2: SGH0() },
+  log: [['오늘 10:40', '세탁 · 건조 끝 → 거실 초록 한 번 짧게', '아빠 시계 진동', 'a']] });
+const sg19H = () => { const o = FT19.sg; if (!o.H[S.home]) o.H[S.home] = SGH0(); return o.H[S.home]; };
+const sg19E = (h, k) => { const b = SG19E.find(x => x[0] === k), e = (h.E || {})[k] || {}; return { k, n: b[1], c: e.c || b[2], p: e.p || b[3], on: k === 'fire' ? true : e.on !== false }; };
+const sg19Rooms = () => S.rooms.filter(r => S.dev.some(d => d.k === 'light' && d.room === r));
+const sg19R = h => sg19Rooms().filter(r => (h.R || {})[r]);
+const sg19V = h => ft19Fam().filter(n => (h.V || {})[n]);
+const sg19Sig = e => `${e.c} · ${SG19P[e.p]}`;
+const sg19St = () => { const h = sg19H(); if (!sg19Rooms().length) return ['색 조명 없음', '']; if (!h.ok) return ['빛 신호 조명 응답 없음', 'warnc']; if (!h.on) return ['꺼짐', ''];
+  const n = (h.L || []).filter(x => !x.ack).length; if (n) return [`확인 안 한 신호 ${n}개`, 'warnc']; return [`알림 ${SG19E.filter(([k]) => sg19E(h, k).on).length}개 켜짐`, 'okc']; };
+const sg19Push = (h, k, at) => { const x = { id: 's' + (++FT19.sg.nid), e: k, at: at || f25Now(), rooms: sg19R(h), ack: '' }; h.L = h.L || []; h.L.unshift(x); h.L.splice(20); return x; };
+function signHtml() {
+  const o = FT19.sg, u = UT19.sg, h = sg19H(), [stT, stC] = sg19St(), RM = sg19Rooms(), F = ft19Fam(), L = h.L || [];
+  const err = RM.length && !h.ok ? f28Err(['빛 신호 조명이 응답하지 않아요', o.tr ? '아직 응답이 없어요. 거실 조명 전원과 허브 연결을 확인한 뒤 다시 연결해 주세요.' : '지금은 초인종이 울려도 조명이 깜빡이지 않아요. 휴대폰 진동은 그대로 와요.', 'sg19fix', '', '다시 연결']) : '';
+  const rec = `${ft9Rec(o.log, '소리 대신 빛 · 진동 알림')}${aiCtx('aiT19sg', null, 'AI로 빛 알림 묻기')}`;
+  if (!RM.length) return `${emptyBox('empty', '색이 바뀌는 조명이 없어요', '방에 스마트 조명을 연결하면 초인종 · 세탁 끝 · 아기 울음을 소리 대신 빛 색과 깜빡임으로 알려 드려요. 휴대폰 · 시계 진동도 함께 와요.', 'go10', 'devices', '기기 관리로 가기')}<div class="egrid"><div class="col">${rec}</div></div>`;
+  const onN = SG19E.filter(([k]) => sg19E(h, k).on).length;
+  const head = `<section class="crd docsum f27s ft12sum" aria-label="빛 신호 요약"><div class="docn"><b class="hnum num">${h.on ? onN : 0}<small>/${SG19E.length}</small></b><span>켠 알림</span></div>
+    <div class="docn"><b class="hnum num">${sg19R(h).length}<small>곳</small></b><span>빛 받는 방</span></div>
+    <div class="docn"><b class="hnum num">${L.length}<small>번</small></b><span>오늘 받은 신호</span></div></section>`;
+  const main = `<section class="crd fl" aria-label="소리 대신 빛 켜기"><div class="ln27h"><b>${ic('sgT19', 16, 2)} 소리 대신 빛 · 진동</b><span class="hchip ${stC}">${esc(stT)}</span></div>
+      <div class="mut">이어폰을 꼈거나 잘 안 들릴 때 알림을 조명 색 · 깜빡임과 휴대폰 · 시계 진동으로 알려요.</div>
+      ${qt6Sw(h.on, 'sg19on', '', '소리 대신 빛 · 진동 쓰기', h.on ? '아래 알림이 오면 조명이 깜빡여요' : '꺼 두었어요 · 소리로만 알려요')}
+      ${qt6Sw(h.ear, 'sg19ear', '', '이어폰 끼면 진동 더 세게', h.ear ? '휴대폰에 이어폰이 연결되면 진동을 두 번 보내요' : '진동은 늘 한 번이에요')}
+      ${qt6Sw(h.night, 'sg19night', '', '밤에는 빛만 (밤 10시~아침 7시)', h.night ? '자는 가족을 깨우지 않게 소리는 끄고 빛 · 진동만' : '밤에도 소리를 함께 내요')}</section>`;
+  const ed = u.ed ? sg19E(h, u.ed) : null;
+  const edit = ed ? `<section class="crd fl" aria-label="${esc(ed.n)} 신호 바꾸기"><div class="row"><b style="font-size:14px">${ic('pen', 16, 2)} ${esc(ed.n)} 신호 바꾸기</b><button class="pw sm" data-a="sg19edx">닫기</button></div>
+      <div class="mut">색</div>${radios(`${ed.n} 색`, 'sg19c', Object.keys(SG19C), u.c, c => `<span class="sg19dot" style="background:${SG19C[c]}" aria-hidden="true"></span>${c}`)}
+      <div class="mut" style="margin-top:6px">깜빡임</div>${radios(`${ed.n} 깜빡임`, 'sg19p', Object.keys(SG19P), u.p, p => SG19P[p]).replace('class="seg"', 'class="seg bc17ps"')}
+      ${u.err ? `<div class="mut bad-t" id="sg19e" role="alert">${esc(u.err)}</div>` : ''}
+      <div class="fr22b"><button class="cta" data-a="sg19save"${u.err ? ' aria-describedby="sg19e"' : ''}>${ic('check', 16, 2)} 이렇게 바꾸기</button></div></section>` : '';
+  const evr = ([k]) => { const e = sg19E(h, k), fl = u.fl === k;
+    return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(e.n)}</b> <span class="mut"><span class="sg19dot" style="background:${SG19C[e.c]}" aria-hidden="true"></span>${esc(sg19Sig(e))}</span></span>${k === 'fire' ? '<span class="hchip okc">늘 켜짐</span>' : sw(e.on && h.on, 'sg19ev', k, `${e.n} 빛 알림`)}</div>
+      ${fl ? `<div class="sg19fl" role="status"><span class="sg19lamp sg19l-${e.p}" style="background:${SG19C[e.c]}" aria-hidden="true"></span><span class="mut">${esc(sg19R(h).join(' · ') || '고른 방 없음')} 조명이 ${esc(sg19Sig(e))}해요</span></div>` : ''}
+      <div class="fr22b"><button class="pw sm" data-a="sg19test" data-v="${k}" aria-label="${esc(e.n)} 신호 시험해 보기">${ic('sgT19', 14, 2)} 시험해 보기</button>${k === 'fire' ? '' : `<button class="pw sm" data-a="sg19ed" data-v="${k}" aria-label="${esc(e.n)} 신호 바꾸기">${ic('pen', 14, 2)} 바꾸기</button>`}</div></li>`; };
+  const evs = `<section class="crd fl" aria-label="알림마다 빛 신호"><div class="row"><b style="font-size:14px">${ic('bell', 16, 2)} 알림마다 빛 신호</b><span class="mut">${onN}/${SG19E.length}</span></div>
+      <ul class="fr22l" aria-label="빛 신호 목록">${SG19E.map(evr).join('')}</ul>
+      <div class="fr22b"><button class="pw sm" data-a="sg19def">${ic('back', 14, 2)} 기본 신호로 되돌리기</button></div></section>`;
+  const rooms = `<section class="crd fl" aria-label="빛 받을 방"><div class="row"><b style="font-size:14px">${ic('bulb', 16, 2)} 빛 받을 방</b><span class="mut">${sg19R(h).length}/${RM.length}</span></div>
+      ${RM.map(r => qt6Sw(!!(h.R || {})[r], 'sg19room', r, `${r} 조명`, (h.R || {})[r] ? '신호가 오면 깜빡여요' : '깜빡이지 않아요')).join('')}</section>`;
+  const vib = `<section class="crd fl" aria-label="진동 받을 가족"><div class="row"><b style="font-size:14px">${ic('users', 16, 2)} 진동 받을 가족</b><span class="mut">${sg19V(h).length}명</span></div>
+      ${F.map(n => qt6Sw(!!(h.V || {})[n], 'sg19v', n, `${n} 휴대폰 · 시계`, (h.V || {})[n] ? '알림마다 진동이 와요' : '진동을 보내지 않아요')).join('')}</section>`;
+  const got = `<section class="crd fl" aria-label="받은 신호"><div class="row"><b style="font-size:14px">${ic('clock', 16, 2)} 오늘 받은 신호</b><span class="mut">${L.length}번</span></div>
+      ${L.length ? `<ul class="fr22l" aria-label="받은 신호 목록">${L.slice(0, 8).map(x => { const e = sg19E(h, x.e);
+        return `<li class="fr22it"><div class="row"><span class="fr22n"><b>${esc(e.n)}</b> <span class="mut">${esc(x.at)} · ${esc((x.rooms || []).join(' · ') || '진동만')}</span></span><span class="hchip ${x.ack ? 'okc' : 'warnc'}">${x.ack ? `${esc(x.ack)} 확인` : '확인 전'}</span></div>
+        <div class="fr22b">${x.ack ? '' : `<button class="pw sm" data-a="sg19ack" data-v="${x.id}" aria-label="${esc(e.n)} ${esc(x.at)} 확인했어요">${ic('check', 14, 2)} 확인했어요</button>`}<button class="pw sm" data-a="sg19del" data-v="${x.id}" aria-label="${esc(e.n)} ${esc(x.at)} 기록 지우기">${ic('trash', 14, 2)} 지우기</button></div></li>`; }).join('')}</ul>` : '<div class="mut" style="margin-top:8px">오늘 받은 신호가 없어요.</div>'}</section>`;
+  return `${err}${head}<div class="egrid"><div class="col">${main}${edit}${evs}${got}</div><div class="col">${rooms}${vib}${rec}</div></div>`;
+}
+const signEntry = () => { const [t] = sg19St();
+  return `<button class="crd entry" data-a="go10" data-v="sign"><span class="av hub-av">${ic('sgT19', 18)}</span><span style="min-width:0;flex:1"><b>소리 대신 빛 · 진동 알림 · ${esc(t)}</b><span class="mut">초인종 · 세탁 끝 · 아기 울음을 조명 색과 진동으로</span></span>${ic('back', 16, 2)}</button>`; };
+function signWg() {
+  const [t, c] = sg19St(), h = sg19H(), x = (h.L || [])[0];
+  return `<div class="wline ${c === 'warnc' ? 'warn-t' : ''}">${ic('sgT19', 16, 2)} ${esc(t)}</div><div class="mut">${x ? `최근 ${esc(sg19E(h, x.e).n)} · ${esc(x.at)}` : '초인종 · 세탁 끝을 빛으로 알려요'}</div><div class="row"><button class="pw sm" data-a="go10" data-v="sign">자세히</button></div>`;
+}
+
+/* ---------- 10종19차: 상태 · 저장 · 불러오기 ---------- */
+const FT19 = { ot: OTT190(), hd: HDT190(), sg: SGT190() };
+const UT19 = { ot: { who: '', d: '매일', t: '', err: '' }, hd: { d: '', k: '휴가', n: '', err: '', ef: '' }, sg: { ed: '', c: '', p: '', err: '', fl: '' } }; // 화면 상태(저장 안 함)
+const ft19New = {};
+{ const a = ft19Load('ot'), b = ft19Load('hd'), c = ft19Load('sg');
+  ft19New.ot = !a; ft19New.hd = !b; ft19New.sg = !c;
+  if (a && a.H && typeof a.H === 'object' && Array.isArray(a.log)) FT19.ot = Object.assign(OTT190(), a);
+  if (b && b.H && typeof b.H === 'object' && Array.isArray(b.log)) FT19.hd = Object.assign(HDT190(), b);
+  if (c && c.H && typeof c.H === 'object' && Array.isArray(c.log)) FT19.sg = Object.assign(SGT190(), c); }
+const ft19Save = () => { try { localStorage.setItem(FT19K.ot, JSON.stringify(FT19.ot)); localStorage.setItem(FT19K.hd, JSON.stringify(FT19.hd)); localStorage.setItem(FT19K.sg, JSON.stringify(FT19.sg)); } catch (e) {} };
+{ const s0 = save; save = function () { s0(); if (!noSave) ft19Save(); }; } // 10종19차: 앱 저장과 같은 때에 따로 저장
+/* 10종19차: 처음 열면 오늘 챙길 것 · 모레 한글날 · 확인 안 한 세탁 신호를 알림 센터에 (딥링크) */
+if (S.home === 'h1' && ft19New.ot) S.noti.unshift({ id: ++nid, k: '가족', t: '비 올 확률 70% · 우산 챙기세요', d: '오늘 챙길 것 1/5 · 하윤 체육복 · 마스크 · 눌러서 보기', w: '오늘 07:30', go: ['page', 'out'], r: false });
+if (S.home === 'h1' && ft19New.hd) S.noti.unshift({ id: ++nid, k: '자동화', t: '모레(금)는 한글날 · 아침 일정을 바꿔요', d: '기상 루틴 1시간 늦게 · 아침 방송 · 현관 체크 쉬어요 · 눌러서 보기', w: '오늘 08:00', go: ['page', 'hday'], r: false });
+if (S.home === 'h1' && ft19New.sg) S.noti.unshift({ id: ++nid, k: '기기', t: '세탁 끝 · 거실 조명이 초록으로 깜빡였어요', d: '아직 아무도 확인하지 않았어요 · 눌러서 보기', w: '오늘 10:40', go: ['page', 'sign'], r: false });
+Object.assign(sub22, { out: () => ot19St()[0], hday: () => hd19St()[0], sign: () => sg19St()[0] });
+Object.assign(WGO, { out: ['go10', 'out', '자세히'], hday: ['go10', 'hday', '자세히'], sign: ['go10', 'sign', '자세히'] });
+
+/* ---------- 10종19차: AI 홈 비서 — 현관 체크 · 쉬는 날 · 빛 알림 목업 답변 ---------- */
+{ const a0 = ai22; ai22 = function (q) {
+  if (/챙길|챙겨|우산|나가기 전|나갈 때 뭐|현관 체크/.test(q)) {
+    const h = ot19H(), T = ot19Today(h), M = ot19Miss(h), w = ot19Wx();
+    return { text: `${ot19St()[0]}.\n• 오늘 날씨: 비 ${w.rain}% · 미세먼지 ${w.dust} · 아침 ${w.lo}°C\n• ${T.length ? `아직 안 챙긴 것: ${M.length ? M.map(x => `${x.who === '모두' ? '' : x.who + ' '}${x.t}`).join(', ') : '없어요'}` : '오늘 챙길 것이 없어요'}\n• 켜진 기기 ${ot19On().length}개${h.ok ? '' : '\n• 현관 화면이 응답하지 않아요'}`,
+      src: [{ t: '홈 › 나가기 전 현관 체크', a: 'go10', v: 'out' }], chips: ['다음 쉬는 날 언제야?', '초인종 빛으로 알려 줘'] };
+  }
+  if (/쉬는 날|공휴일|휴일|연차|휴가 날|빨간 날/.test(q)) {
+    const h = hd19H(), U = hd19Up(h);
+    return { text: !U.length ? '다가오는 쉬는 날이 없어요. 쉬는 날 달력에서 공휴일을 불러오거나 휴가 날을 적어 두세요.' : `${hd19St()[0]}.\n• ${U.slice(0, 3).map(x => `${x.n || x.k} ${ft19Md(x.ymd)}`).join('\n• ')}\n• 쉬는 날엔 ${hd19Rules().map(([k, n]) => `${n.split(' · ')[0]} ${hd19Res(h, k)}`).join(', ')}`,
+      src: [{ t: '자동화 › 쉬는 날 달력', a: 'go10', v: 'hday' }], chips: ['오늘 뭐 챙겨?', '초인종 빛으로 알려 줘'] };
+  }
+  if (/빛으로|빛 알림|진동 알림|소리 대신|안 들려|못 들어|이어폰|깜빡여/.test(q)) {
+    const h = sg19H(), RM = sg19Rooms();
+    return { text: !RM.length ? '색이 바뀌는 조명이 없어요. 스마트 조명을 연결하면 초인종 · 세탁 끝을 빛으로 알려 드려요.' : `${sg19St()[0]}.\n• ${SG19E.map(([k]) => sg19E(h, k)).filter(e => e.on).map(e => `${e.n}: ${sg19Sig(e)}`).join('\n• ')}\n• 빛 받는 방: ${sg19R(h).join(', ') || '없음'} · 진동: ${sg19V(h).join(', ') || '없음'}`,
+      src: [{ t: '설정 › 소리 대신 빛 · 진동 알림', a: 'go10', v: 'sign' }], chips: ['오늘 뭐 챙겨?', '다음 쉬는 날 언제야?'] };
+  }
+  return a0(q); }; }
+
+/* ---------- 10종19차: 실시간 이벤트 — 현관문 열림(덜 챙김) · 현관 화면 응답 없음 · 내일 쉬는 날 · 달력 불러오기 실패 · 초인종 빛 신호 · 조명 응답 없음 (데모 제어판 버튼과 __rt.emit) ---------- */
+Object.assign(RTEV, { ot19: ['현관문 열림 · 덜 챙김', 'otT19'], ot19x: ['현관 화면 응답 없음', 'otT19'], hd19: ['내일 쉬는 날', 'hdT19'], hd19x: ['달력 불러오기 실패', 'hdT19'], sg19: ['초인종 빛 신호', 'sgT19'], sg19x: ['빛 신호 조명 응답 없음', 'sgT19'] });
+{ const m0 = rtMake; rtMake = function (type) {
+    const hm = hm24(simMin()), N = (k, t, d, go, imp) => ({ id: ++nid, k, t, d, w: `오늘 ${hm}`, go, r: false, src: 'rt', g: type, imp: !!imp });
+    if (type === 'ot19') { const h = ot19H(), M = ot19Miss(h); if (!M.length) return m0('door');
+      const x = M.find(y => y.who !== '모두') || M[0]; f27Log(FT19.ot.log, '현관문 열림 · 덜 챙김', `${x.who === '모두' ? '' : x.who + ' '}${x.t}`, 'a');
+      return N('가족', `${x.who === '모두' ? '' : x.who + ' '}${x.t}${__jo(x.t, '을(를)')} 안 챙겼어요`, `현관문이 열렸어요 · 아직 ${M.length}개 · 눌러서 보기`, ['page', 'out']); }
+    if (type === 'ot19x') { const h = ot19H(); h.ok = false; FT19.ot.tr = 0; f27Log(FT19.ot.log, '현관 화면이 응답하지 않아요', '챙길 것이 뜨지 않음', 'e');
+      return N('기기', '현관 화면이 응답하지 않아요', '나갈 때 챙길 것이 뜨지 않아요 · 눌러서 다시 연결', ['page', 'out'], true); }
+    if (type === 'hd19') { const h = hd19H(), tm = new Date(TODAY16.getTime() + 864e5); let x = hd19Of(tm);
+      if (!x) { x = { id: 'd' + (++FT19.hd.nid), ymd: ft19Ymd(tm), k: '재택', n: '재택근무' }; h.D = h.D || []; h.D.push(x); }
+      f27Log(FT19.hd.log, `내일은 ${x.n || x.k}`, `기상 ${hd19Res(h, 'wake')}`, 'a');
+      return N('자동화', `내일은 ${x.n || x.k} · 아침 일정을 바꿔요`, `기상 루틴 ${hd19Res(h, 'wake')} · 현관 체크 ${hd19Res(h, 'out')} · 눌러서 보기`, ['page', 'hday']); }
+    if (type === 'hd19x') { const h = hd19H(); h.ok = false; FT19.hd.tr = 0; f27Log(FT19.hd.log, '공휴일 달력을 불러오지 못했어요', '적어 둔 쉬는 날은 그대로', 'e');
+      return N('자동화', '공휴일 달력을 불러오지 못했어요', '적어 둔 쉬는 날은 그대로예요 · 눌러서 다시 시도', ['page', 'hday'], true); }
+    if (type === 'sg19') { const h = sg19H(); if (!sg19Rooms().length || !h.on) return m0('door'); const x = sg19Push(h, 'bell', `오늘 ${hm}`), e = sg19E(h, 'bell');
+      f27Log(FT19.sg.log, `초인종 → ${sg19Sig(e)}`, (x.rooms || []).join(' · ') || '진동만', 'a');
+      return N('기기', `초인종 · ${(x.rooms || [])[0] || '휴대폰'} ${e.c} 신호`, `${sg19Sig(e)} · ${sg19V(h).length ? `${sg19V(h).join(' · ')} 진동` : '진동 받을 가족 없음'} · 눌러서 확인`, ['page', 'sign']); }
+    if (type === 'sg19x') { const h = sg19H(); if (!sg19Rooms().length) return m0('dev'); h.ok = false; FT19.sg.tr = 0; f27Log(FT19.sg.log, '빛 신호 조명이 응답하지 않아요', '진동만 와요', 'e');
+      return N('기기', '빛 신호 조명이 응답하지 않아요', '초인종이 울려도 조명이 깜빡이지 않아요 · 눌러서 다시 연결', ['page', 'sign'], true); }
+    const r = m0(type);
+    // 10종19차: 현관 방문(초인종) 이벤트가 오면 빛 신호 기록에도 남겨요
+    if (type === 'door' && r && /초인종/.test(r.t + ' ' + (r.d || ''))) { const h = sg19H(); if (h.on && h.ok && sg19Rooms().length) { sg19Push(h, 'bell', `오늘 ${hm}`); f27Log(FT19.sg.log, `초인종 → ${sg19Sig(sg19E(h, 'bell'))}`, sg19R(h).join(' · ') || '진동만', 'a'); } }
+    return r; }; }
+
+/* ---------- 10종19차: 동작 ---------- */
+const ot19I = v => (ot19H().I || []).find(x => x.id === v);
+const hd19D = v => (hd19H().D || []).find(x => x.id === v);
+const sg19X = v => (sg19H().L || []).find(x => x.id === v);
+let sg19T = 0;
+Object.assign(ACT, {
+  /* 나가기 전 현관 체크 */
+  ot19who: v => { if (ft19Fam().includes(v)) { UT19.ot.who = v; UT19.ot.err = ''; } },
+  ot19d: v => { if (OT19D.includes(v)) { UT19.ot.d = v; UT19.ot.err = ''; } },
+  ot19add: () => { const h = ot19H(), u = UT19.ot, t = String(u.t || '').trim().replace(/\s+/g, ' ');
+    const bad = e => { u.err = e; setTimeout(() => { const x = document.getElementById('ot19t'); if (x) x.focus(); }, 60); };
+    h.I = h.I || []; if (!t) return bad('챙길 것을 적어 주세요'); if (t.length < 2) return bad('두 글자 이상 적어 주세요'); if (t.length > 20) return bad('20글자 안으로 적어 주세요');
+    if (!ft19Fam().includes(u.who)) return bad('누가 챙길지 골라 주세요'); if (!OT19D.includes(u.d)) return bad('언제 챙길지 골라 주세요');
+    if (h.I.some(x => x.who === u.who && x.t === t && x.d === u.d)) return bad(`${u.who} ${t}${__jo(t, '은(는)')} 이미 적혀 있어요`);
+    if (h.I.length >= 12) return bad('챙길 것은 12개까지예요. 하나를 빼고 더해 주세요');
+    const x = { id: 'o' + (++FT19.ot.nid), who: u.who, t, d: u.d }; h.I.push(x); u.t = ''; u.err = '';
+    f27Log(FT19.ot.log, `챙길 것 더함 · ${x.who} ${x.t}`, x.d, 'u'); undoToast(`챙길 것 더함 · ${x.who} ${x.t}`, () => { h.I = h.I.filter(y => y !== x); FT19.ot.log.shift(); }); },
+  ot19del: v => { const x = ot19I(v); if (x) confirmBox(`${x.who} ‘${x.t}’${__jo(x.t, '을(를)')} 뺄까요?`, `${x.d} 챙길 것에서 빠지고 현관에서도 알려 주지 않아요.`, '빼기', 'ot19delx', v); },
+  ot19delx: v => { const h = ot19H(), i = (h.I || []).findIndex(x => x.id === v), x = h.I[i]; if (!x) return; h.I.splice(i, 1); const c = (h.chk || {})[v]; if (h.chk) delete h.chk[v];
+    undoToast(`‘${x.t}’${__jo(x.t, '을(를)')} 뺐어요`, () => { h.I.splice(i, 0, x); if (c) (h.chk = h.chk || {})[v] = true; }); },
+  ot19chk: v => { const h = ot19H(), x = ot19Today(h).find(y => y.id === v); if (!x) return; h.chk = h.chk || {}; if (h.chk[v]) delete h.chk[v]; else h.chk[v] = true; say(`${x.t} ${h.chk[v] ? '챙겼어요' : '아직이에요'}`); },
+  ot19off: () => { const h = ot19H(); h.off = !h.off; say(`나갈 때 켜진 기기 끄기 ${h.off ? '켬' : '끔'}`); },
+  ot19show: () => { const h = ot19H(); h.show = !h.show; say(`현관 화면에 띄우기 ${h.show ? '켬' : '끔'}`); },
+  ot19go: () => { const h = ot19H(), M = ot19Miss(h);
+    if (M.length) { confirmBox(`아직 안 챙긴 게 ${M.length}개 있어요`, `${M.map(x => `${x.who === '모두' ? '' : x.who + ' '}${x.t}`).join(' · ')} · 그래도 나갈까요?`, '그래도 나가기', 'ot19gox'); return; } ACT.ot19gox(); },
+  ot19gox: () => { const h = ot19H(), hm = S.home, M = ot19Miss(h).map(x => x.t);
+    q24('ot19go', '나가기 · 켜진 기기 끄고 잠그기', () => { if (S.home !== hm) return; const ON = h.off ? ot19On() : [], lk = ot19Lock(), prev = ON.map(d => [d, d.on]), lk0 = lk ? lk.on : null, last0 = h.last, chk0 = Object.assign({}, h.chk || {});
+      ON.forEach(d => { d.on = false; }); if (lk) lk.on = true; h.last = { at: f25Now(), off: ON.length, miss: M, lock: !!lk }; h.chk = {};
+      f27Log(FT19.ot.log, M.length ? `나갔어요 · 덜 챙김 ${M.length}개` : '다 챙기고 나갔어요', `${ON.length ? `켜진 기기 ${ON.length}개 끄기` : '끈 기기 없음'}${lk ? ' · 도어락 잠금' : ''}`, 'u');
+      undoToast(`잘 다녀오세요 · ${ON.length ? `기기 ${ON.length}개 끔` : '끈 기기 없음'}${lk ? ' · 잠금' : ''}`, () => { prev.forEach(([d, on]) => { d.on = on; }); if (lk) lk.on = lk0; h.last = last0; h.chk = chk0; FT19.ot.log.shift(); }); render(); }); },
+  ot19send: () => { const h = ot19H(); if (!h.ok) { toast('현관 화면이 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; } const n = ot19Miss(h).length;
+    q24('ot19send', '현관 화면에 챙길 것 띄우기', () => { if (!h.ok) return; f27Log(FT19.ot.log, '현관 화면에 띄웠어요', n ? `안 챙긴 것 ${n}개` : '다 챙김', 'u'); toast(n ? `현관 화면에 안 챙긴 것 ${n}개를 띄웠어요` : '현관 화면에 ‘다 챙겼어요’를 띄웠어요'); render(); }); },
+  ot19seed: () => { const h = ot19H(), F = ft19Fam(); if ((h.I || []).length) return; const me = F[0];
+    h.I = [{ id: 'o' + (++FT19.ot.nid), who: me, t: '지갑 · 열쇠', d: '매일' }, { id: 'o' + (++FT19.ot.nid), who: me, t: '휴대폰 충전기', d: '평일' }];
+    f27Log(FT19.ot.log, '자주 챙기는 것을 넣었어요', '지갑 · 열쇠 · 휴대폰 충전기', 'u'); undoToast('자주 챙기는 것을 넣었어요', () => { h.I = []; FT19.ot.log.shift(); }); },
+  ot19fix: () => { const o = FT19.ot, h = ot19H(); if (h.ok) return; q24('ot19fix', '현관 화면 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 현관 화면이 응답하지 않아요 · 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '현관 화면을 다시 연결했어요', '챙길 것이 다시 떠요', 'u'); toast('현관 화면을 다시 연결했어요'); render(); }); },
+  aiT19ot: () => aiAsk('오늘 뭐 챙겨?'),
+  /* 쉬는 날 달력 */
+  hd19k: v => { if (HD19K.includes(v)) { UT19.hd.k = v; UT19.hd.err = ''; } },
+  hd19add: () => { const h = hd19H(), u = UT19.hd, m = /^(\d{1,2})[-./](\d{1,2})$/.exec(String(u.d || '').trim()), n = String(u.n || '').trim().replace(/\s+/g, ' ');
+    const bad = (e, f) => { u.err = e; u.ef = f; setTimeout(() => { const x = document.getElementById(f === 'n' ? 'hd19n' : 'hd19d'); if (x) x.focus(); }, 60); };
+    h.D = h.D || []; if (!m) return bad('날짜를 10-14처럼 월-일로 적어 주세요', 'd');
+    const mo = +m[1], da = +m[2], t0 = new Date(2028, mo - 1, da); if (mo < 1 || mo > 12 || t0.getMonth() !== mo - 1 || t0.getDate() !== da) return bad('없는 날짜예요. 다시 확인해 주세요', 'd');
+    let y = TODAY16.getFullYear(), dt = new Date(y, mo - 1, da); if (dt < TODAY16) dt = new Date(++y, mo - 1, da); // 10종19차: 지난 날짜면 내년으로
+    if (dt.getMonth() !== mo - 1) return bad(`${y}년에는 없는 날짜예요`, 'd');
+    if (n.length > 12) return bad('이름은 12글자까지예요', 'n');
+    const ymd = ft19Ymd(dt), dup = h.D.find(x => x.ymd === ymd); if (dup) return bad(`${ft19Md(ymd)}에는 이미 ‘${dup.n || dup.k}’${__jo(dup.n || dup.k, '이(가)')} 있어요`, 'd');
+    if (h.D.length >= 30) return bad('쉬는 날은 30개까지 적을 수 있어요. 하나를 빼고 더해 주세요', 'd');
+    const x = { id: 'd' + (++FT19.hd.nid), ymd, k: u.k, n }; h.D.push(x); u.d = ''; u.n = ''; u.err = ''; u.ef = '';
+    f27Log(FT19.hd.log, `쉬는 날 더함 · ${n || u.k}`, ft19Md(ymd), 'u'); undoToast(`쉬는 날 더함 · ${ft19Md(ymd)}`, () => { h.D = h.D.filter(z => z !== x); FT19.hd.log.shift(); }); },
+  hd19del: v => { const x = hd19D(v); if (x) confirmBox(`${ft19Md(x.ymd)} ‘${x.n || x.k}’${__jo(x.n || x.k, '을(를)')} 뺄까요?`, '그날 아침 일정이 평일처럼 돌아요.', '빼기', 'hd19delx', v); },
+  hd19delx: v => { const h = hd19H(), i = (h.D || []).findIndex(x => x.id === v), x = h.D[i]; if (!x) return; h.D.splice(i, 1); undoToast(`‘${x.n || x.k}’${__jo(x.n || x.k, '을(를)')} 뺐어요`, () => { h.D.splice(i, 0, x); }); },
+  hd19m: v => { const h = hd19H(), [k, m] = String(v).split('|'); if (!HD19M[m] || !hd19Rules().some(r => r[0] === k)) return; h.M = h.M || {}; h.M[k] = m; const r = hd19Rules().find(z => z[0] === k);
+    say(`쉬는 날 ${r[1].split(' · ')[0]} ${HD19M[m]}`); },
+  hd19late: v => { const h = hd19H(), m = { '30분': 30, '1시간': 60, '2시간': 120 }[v]; if (m) { h.late = m; say(`늦게 · ${v}`); } },
+  hd19today: () => { const h = hd19H(), hm = S.home; if (hd19Is(TODAY16)) return;
+    q24('hd19today', '오늘 쉬는 날로 바꾸기', () => { if (S.home !== hm || hd19Is(TODAY16)) return; const x = { id: 'd' + (++FT19.hd.nid), ymd: ft19Ymd(TODAY16), k: '휴가', n: '오늘 쉼' }; h.D = h.D || []; h.D.push(x);
+      f27Log(FT19.hd.log, '오늘 쉬는 날로 바꿨어요', `현관 체크 ${hd19Res(h, 'out')}`, 'u'); undoToast('오늘은 쉬는 날 · 남은 아침 일정을 쉬어요', () => { h.D = h.D.filter(z => z !== x); FT19.hd.log.shift(); }); render(); }); },
+  hd19load: () => { const o = FT19.hd, h = hd19H(), hm = S.home;
+    q24('hd19load', '공휴일 불러오기', () => { if (S.home !== hm) return; if (!h.ok) { toast('공휴일 달력을 불러오지 못했어요 · 다시 시도해 주세요'); render(); return; }
+      const A = HD19P.filter(([y]) => ft19Dd(y) >= 0 && !(h.D || []).some(x => x.ymd === y)).map(([ymd, n]) => ({ id: 'd' + (++o.nid), ymd, k: '공휴일', n }));
+      if (!A.length) { toast('새로 불러올 공휴일이 없어요 · 이미 다 적혀 있어요'); render(); return; }
+      h.D = (h.D || []).concat(A); f27Log(o.log, `공휴일 ${A.length}개를 불러왔어요`, A.map(x => x.n).join(' · '), 'u'); undoToast(`공휴일 ${A.length}개를 불러왔어요`, () => { h.D = h.D.filter(x => !A.includes(x)); o.log.shift(); }); render(); }); },
+  hd19fix: () => { const o = FT19.hd, h = hd19H(); if (h.ok) return; q24('hd19fix', '공휴일 달력 다시 불러오기', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 불러오지 못했어요 · 연결을 확인하고 다시 시도해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '공휴일 달력을 다시 불러왔어요', '달력 맞춤', 'u'); toast('공휴일 달력을 다시 불러왔어요'); render(); }); },
+  aiT19hd: () => aiAsk('다음 쉬는 날 언제야?'),
+  /* 소리 대신 빛 · 진동 알림 */
+  sg19on: () => { const h = sg19H(); h.on = !h.on; f27Log(FT19.sg.log, `소리 대신 빛 · 진동 ${h.on ? '켬' : '끔'}`, sg19R(h).join(' · ') || '방 없음', 'u'); undoToast(`소리 대신 빛 · 진동을 ${h.on ? '켰어요' : '껐어요'}`, () => { h.on = !h.on; FT19.sg.log.shift(); }); },
+  sg19ear: () => { const h = sg19H(); h.ear = !h.ear; say(`이어폰 끼면 진동 더 세게 ${h.ear ? '켬' : '끔'}`); },
+  sg19night: () => { const h = sg19H(); h.night = !h.night; say(`밤에는 빛만 ${h.night ? '켬' : '끔'}`); },
+  sg19ev: v => { const h = sg19H(); if (v === 'fire' || !SG19E.some(x => x[0] === v)) return; if (!h.on) { toast('먼저 ‘소리 대신 빛 · 진동 쓰기’를 켜 주세요'); return; } h.E = h.E || {}; const e = h.E[v] = h.E[v] || {}, was = e.on !== false; e.on = !was;
+    undoToast(`${sg19E(h, v).n} 빛 알림 ${e.on ? '켬' : '끔'}`, () => { e.on = was; }); },
+  sg19ed: v => { const h = sg19H(), u = UT19.sg; if (v === 'fire' || !SG19E.some(x => x[0] === v)) return; if (u.ed === v) { u.ed = ''; return; } const e = sg19E(h, v); u.ed = v; u.c = e.c; u.p = e.p; u.err = '';
+    setTimeout(() => { const b = document.querySelector('[data-a="sg19c"].on'); if (b) b.focus(); }, 60); },
+  sg19edx: () => { UT19.sg.ed = ''; UT19.sg.err = ''; },
+  sg19c: v => { if (SG19C[v]) { UT19.sg.c = v; UT19.sg.err = ''; } },
+  sg19p: v => { if (SG19P[v]) { UT19.sg.p = v; UT19.sg.err = ''; } },
+  sg19save: () => { const h = sg19H(), u = UT19.sg, k = u.ed; if (!k) return; const e0 = sg19E(h, k);
+    if (u.c === '빨강') { u.err = '빨강은 화재 · 가스 경보에만 써요. 다른 색을 골라 주세요'; return; }
+    const same = SG19E.map(([x]) => sg19E(h, x)).find(e => e.k !== k && e.on && e.c === u.c && e.p === u.p); if (same) { u.err = `${same.n}${__jo(same.n, '과(와)')} 같은 신호예요. 색이나 깜빡임을 다르게 골라 주세요`; return; }
+    if (e0.c === u.c && e0.p === u.p) { u.ed = ''; u.err = ''; return; }
+    h.E = h.E || {}; const prev = Object.assign({}, h.E[k] || {}); h.E[k] = Object.assign({}, h.E[k] || {}, { c: u.c, p: u.p }); u.ed = ''; u.err = '';
+    f27Log(FT19.sg.log, `${e0.n} 신호 바꿈`, `${sg19Sig(e0)} → ${u.c} · ${SG19P[u.p]}`, 'u'); undoToast(`${e0.n} · ${u.c} ${SG19P[u.p]}로 바꿨어요`, () => { h.E[k] = prev; FT19.sg.log.shift(); }); },
+  sg19def: () => { const h = sg19H(); if (!Object.keys(h.E || {}).length) { toast('이미 기본 신호예요'); return; } confirmBox('기본 신호로 되돌릴까요?', '알림마다 바꾼 색 · 깜빡임과 끈 알림이 처음처럼 돌아가요.', '되돌리기', 'sg19defx'); },
+  sg19defx: () => { const h = sg19H(), E0 = h.E; h.E = {}; UT19.sg.ed = ''; undoToast('기본 신호로 되돌렸어요', () => { h.E = E0; }); },
+  sg19test: v => { const h = sg19H(), u = UT19.sg; if (!SG19E.some(x => x[0] === v)) return; if (!h.ok) { toast('빛 신호 조명이 응답하지 않아요 · 먼저 다시 연결해 주세요'); return; }
+    if (!h.on) { toast('먼저 ‘소리 대신 빛 · 진동 쓰기’를 켜 주세요'); return; } if (!sg19R(h).length) { toast('빛 받을 방을 하나 이상 골라 주세요'); return; }
+    const e = sg19E(h, v); u.fl = v; f27Log(FT19.sg.log, `시험 · ${e.n}`, `${sg19R(h).join(' · ')} ${sg19Sig(e)}`, 'u'); say(`${e.n} 시험 · ${sg19Sig(e)}`);
+    clearTimeout(sg19T); sg19T = setTimeout(() => { if (u.fl === v) { u.fl = ''; render(); } }, 2600); },
+  sg19room: v => { const h = sg19H(); if (!sg19Rooms().includes(v)) return; h.R = h.R || {}; if (h.R[v]) delete h.R[v]; else h.R[v] = true; say(`${v} 조명 빛 신호 ${h.R[v] ? '받기' : '안 받기'}`); },
+  sg19v: v => { const h = sg19H(); if (!ft19Fam().includes(v)) return; h.V = h.V || {}; if (h.V[v]) delete h.V[v]; else h.V[v] = true; say(`${v} 진동 ${h.V[v] ? '받기' : '안 받기'}`); },
+  sg19ack: v => { const x = sg19X(v), me = ft16Me(), hm = S.home; if (!x || x.ack) return; const e = sg19E(sg19H(), x.e);
+    q24('sg19ack', `${e.n} 확인했어요`, () => { if (x.ack) return; x.ack = me; f27Log(FT19.sg.log, `${me}: ${e.n} 확인`, x.at, 'u'); undoToast(`${e.n} 확인 · 가족에게 ‘봤어요’를 보냈어요`, () => { x.ack = ''; FT19.sg.log.shift(); }); if (S.home === hm) render(); }); },
+  sg19del: v => { const x = sg19X(v); if (x) confirmBox(`${sg19E(sg19H(), x.e).n} 신호 기록을 지울까요?`, `${x.at}에 받은 신호 기록이 지워져요.`, '지우기', 'sg19delx', v); },
+  sg19delx: v => { const h = sg19H(), i = (h.L || []).findIndex(x => x.id === v), x = h.L[i]; if (!x) return; h.L.splice(i, 1); undoToast('신호 기록을 지웠어요', () => { h.L.splice(i, 0, x); }); },
+  sg19fix: () => { const o = FT19.sg, h = sg19H(); if (h.ok) return; q24('sg19fix', '빛 신호 조명 다시 연결', () => { if (h.ok) return; o.tr = (o.tr || 0) + 1;
+      if (o.tr < 2) { toast('아직 조명이 응답하지 않아요 · 전원을 확인하고 다시 연결해 주세요'); render(); return; }
+      h.ok = true; o.tr = 0; f27Log(o.log, '빛 신호 조명을 다시 연결했어요', '깜빡임 다시 됨', 'u'); toast('빛 신호 조명을 다시 연결했어요'); render(); }); },
+  aiT19sg: () => aiAsk('초인종 빛으로 알려 줘')
+});
+/* 10종19차: 화면 안 입력칸 → 화면 상태 */
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (k === 'ot19t') UT19.ot.t = e.target.value; else if (k === 'hd19d') UT19.hd.d = e.target.value; else if (k === 'hd19n') UT19.hd.n = e.target.value; });
+/* 10종19차: 사용 패턴 · 맞춤 바로가기에 새 화면 */
+Object.assign(USEF, { out: ['나가기 전 현관 체크', 'otT19', 'go10', 'out'], hday: ['쉬는 날 달력', 'hdT19', 'go10', 'hday'], sign: ['소리 대신 빛 · 진동 알림', 'sgT19', 'go10', 'sign'] });
+Object.assign(QAS.sec, { out: 2 }); Object.assign(QAS.save, { hday: 2 });
+// 10종19차: 헤드리스 점검용 훅
+window.__ft19 = { FT19, UT19, key: FT19K, ot: () => ot19H(), hd: () => hd19H(), sg: () => sg19H() };
 try { if (!localStorage.getItem(ONBK)) { S.onb = 0; S.pzd = { ans: pzFix({}), re: false, from: 0 }; } } catch (e) {} /* 16차: 첫 실행이면 시작 안내 (저장 공간을 못 쓰면 띄우지 않아요) · 20차: 질문 초안 */
 render();
 </script>

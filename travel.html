@@ -590,6 +590,16 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 .sz-big > div { padding: 12px 14px; border: 1px solid var(--ln); border-radius: var(--rb); background: var(--sf); }   /* 10종17차: 경고 꼬리표 대비 4.5:1 위해 카드 바탕(sf) */
 .sz-big b { display: block; font-size: 15px; }
 .sz-big .ps-big { margin-top: 4px; line-height: 1.35; word-break: keep-all; }
+/* ===== 10종19차: 학교 체험학습 · 지연·결항 대처 · 집에 알리기 (기존 .card·.li·.ps-li·.dp-hd·.stat3·.ckb·.tag·.ckrow·.chips 재사용 — 컨셉 모양은 기존 묶음을 그대로 받음) ===== */
+.sc-list .grow, .dl-list .grow, .kn-list .grow { min-width: 0; flex-basis: 170px; word-break: keep-all; }
+.sc-list .li, .dl-list .li, .kn-list .li { flex-wrap: wrap; }
+.sc-list .acts, .dl-list .acts, .kn-list .acts { margin-left: auto; flex-wrap: wrap; }
+.sc-list .tag, .dl-list .tag, .kn-list .tag { margin-top: 4px; margin-right: 4px; white-space: normal; text-align: left; }   /* 10종19차: 긴 꼬리표는 390에서 줄바꿈 */
+.sc-list .num, .dl-list .num, .kn-list .num, .kn-msg .num { white-space: nowrap; }   /* 10종19차: 시각·번호가 줄 중간에서 끊기지 않게 */
+.dl-list .dl-pv { flex-basis: 100%; color: var(--mut); word-break: keep-all; }   /* 10종19차: 미리 보기에서 걸리는 예약 줄 */
+.dl-ins { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--ln); }   /* 10종19차: 보험 보상 서류 묶음 구분 */
+.stat3 b .t19w { font-family: var(--font) !important; letter-spacing: 0; text-transform: none; }   /* 10종19차: 숫자 없는 상태 낱말(아직·보냄·없음)은 고정폭·픽셀 글꼴 대신 본문 글꼴 */
+.kn-msg { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--ln); border-radius: var(--rs); background: var(--sf); word-break: keep-all; }   /* 10종19차: 보낼 여행 정보 미리 보기(카드 바탕 sf로 대비 유지) */
 [data-concept="blueprint"] .md.alert > h2 { font-family: var(--font) !important; letter-spacing: 0; }   /* 10종17차: 지울까요? 같은 확인 창 제목(한글 문장)은 blueprint에서도 본문 글꼴 */
 
 /* ===== 모션: 화면 전환 · 접근성(움직임 줄이기) ===== */
@@ -1969,6 +1979,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
 [data-concept="riso"] :is(.hello, .hero h2, .hero .dd, .big, .onb h2) { font-weight: 900; letter-spacing: -.02em; text-shadow: 1.5px 1.5px 0 var(--rs-pk); }
 [data-concept="riso"] .hello { font-size: 28px; }
 [data-concept="riso"] .sec-t { font: 800 13.5px/1.3 var(--font); color: var(--rs-nv); letter-spacing: .02em; margin-top: 10px; }
+[data-concept="riso"] .kn-msg { border-radius: 2px; border-color: var(--ln); box-shadow: none; }   /* 10종19차: 시트·카드 안 상자는 테두리만 */
 [data-concept="riso"] .sec-t::after { content: ""; display: block; width: 2.2em; height: 3px; margin-top: 3px; background: var(--rs-pk); pointer-events: none; }   /* 10종18차: 소제목 아래 분홍 잉크 짧은 띠(글자 뒤가 아니라 아래) */
 [data-concept="riso"] .hd { background: var(--hd); border-bottom: 1.5px solid var(--rs-bl); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 [data-concept="riso"] .ib { border-radius: 3px; }
@@ -2335,6 +2346,10 @@ function seed() {
       { id: 'a24', cat: 'book', title: '한이준님이 어른 옆자리가 아니에요', body: '하늘항공 HN712 · 32E · 온라인 체크인에서 자리를 바꿔 보세요', r: 'ckin', t: '10분 전', read: false },
       { id: 'a25', cat: 'book', title: '마지막 날 10:00~11:50 짐 둘 곳을 안 정했어요', body: '호텔 유키노하나 체크아웃 뒤 · 짐 맡기기에서 정하세요', r: 'bag', t: '2시간 전', read: false },
       { id: 'a26', cat: 'plan', title: '내년 5월, 연차 2일로 5일 쉬어요', body: '어린이날 연휴 · 다음 여행 찾기에서 가고 싶은 곳과 맞춰 보세요', r: 'hol', t: '어제', read: true },
+      /* 10종19차: 새 기능 알림 */
+      { id: 'a46', cat: 'plan', title: '소이 체험학습 신청서 마감이 12월 13일이에요', body: '해솔초등학교 3학년 2반 · 학교 빠지는 날 4일 · 학교 체험학습에서 신청서를 보내세요', r: 'school', t: '1시간 전', read: false },
+      { id: 'a47', cat: 'mate', title: '외할머니께 여행 정보를 아직 안 보냈어요', body: '항공편·숙소 주소·비상 연락 · 집에 알리기에서 한 번에 보내요', r: 'kin', t: '5시간 전', read: false },
+      { id: 'a48', cat: 'book', title: '눈 오는 날은 항공편이 늦어질 수 있어요', body: '신치토세 출발 · 지연·결항 대처에서 늦어지면 걸리는 예약을 미리 봐요 (모의)', r: 'delay', t: '어제', read: true },
       /* 10종17차: 새 기능 알림 */
       { id: 'a43', cat: 'plan', title: '이준이는 회전 썰매 키 기준보다 4cm 작아요', body: '실내 놀이터 · 키 120cm 이상 · 가족 치수 카드에서 다른 체험을 찾아보세요', r: 'size', t: '30분 전', read: false },
       { id: 'a44', cat: 'plan', title: '3일차 밤 빨래 당번은 윤서하님이에요', body: '숙소 코인 세탁실 · 2통 · 빨래 계획에서 시작을 누르면 끝나는 시각을 알려 드려요', r: 'wash', t: '3시간 전', read: false },
@@ -2375,7 +2390,7 @@ function seed() {
 /* ===== 저장 · 불러오기 (localStorage 키는 모두 trip- 로 시작) ===== */
 let D, H, S;
 const WIDGETS = [['hero', '다가오는 여행'], ['today', '첫날 일정'], ['prep', '출발 전 준비'], ['next', '다음 예약'], ['budget', '경비 요약'], ['fx', '환율 계산기'], ['weather', '현지 날씨'], ['mates', '함께 가는 사람'], ['memo', '지난 여행 기록'], ['recent', '이어서 하기'], ['vote', '가족 투표']];   /* 10종1차: 이어서 하기 · 가족 투표 위젯 */
-const homeDefault = () => ({ order: WIDGETS.map(w => w[0]), off: ['memo', 'net', 'arrive', 'diet', 'apart', 'pace', 'wrap', 'bag', 'hol', 'addr', 'bingo', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree'] });   /* 10종17차: 빨래·치수·면세 위젯도 기본 꺼 둠 */   /* 10종16차: 준비 나누기·현금 지갑·사진 위젯도 기본 꺼 둠 */   /* 10종12차: 렌터카·막차·퇴실 위젯도 기본 꺼 둠 */   /* 10종10차: 주소 카드·빙고 위젯도 기본 꺼 둠 */   /* 10종9차: 짐 맡기기·다음 여행 위젯도 기본 꺼 둠 */   /* 10종8차: 하루 강도·마무리 위젯도 기본 꺼 둠 */   /* 10종6차: 식사 카드·따로 다니기 위젯도 기본 꺼 둠 */   /* 10종5차: 숙소 도착 위젯도 기본 꺼 둠 */   /* 10종3차: 데이터·로밍 위젯은 기본 꺼 둠 */
+const homeDefault = () => ({ order: WIDGETS.map(w => w[0]), off: ['memo', 'net', 'arrive', 'diet', 'apart', 'pace', 'wrap', 'bag', 'hol', 'addr', 'bingo', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree', 'school', 'delay', 'kin'] });   /* 10종19차: 체험학습·지연·집에 알리기 위젯도 기본 꺼 둠 */   /* 10종17차: 빨래·치수·면세 위젯도 기본 꺼 둠 */   /* 10종16차: 준비 나누기·현금 지갑·사진 위젯도 기본 꺼 둠 */   /* 10종12차: 렌터카·막차·퇴실 위젯도 기본 꺼 둠 */   /* 10종10차: 주소 카드·빙고 위젯도 기본 꺼 둠 */   /* 10종9차: 짐 맡기기·다음 여행 위젯도 기본 꺼 둠 */   /* 10종8차: 하루 강도·마무리 위젯도 기본 꺼 둠 */   /* 10종6차: 식사 카드·따로 다니기 위젯도 기본 꺼 둠 */   /* 10종5차: 숙소 도착 위젯도 기본 꺼 둠 */   /* 10종3차: 데이터·로밍 위젯은 기본 꺼 둠 */
 function load() {
   // 10종1차: 페르소나별 데이터 키 (p1 = 기존 'trip-data', p2 = 'trip-t1-pdata-p2')
   try { P = localStorage.getItem('trip-t1-persona') === 'p2' ? 'p2' : 'p1'; } catch (e) { P = 'p1'; }
@@ -2400,6 +2415,7 @@ function load() {
   t12Load();   // 10종12차: 렌터카·막차·퇴실 점검 저장소
   t16Load();   // 10종16차: 준비 나누기·현금 지갑·꼭 남길 사진 저장소
   t17Load();   // 10종17차: 빨래 계획·가족 치수 카드·면세 쇼핑 저장소
+  t19Load();   // 10종19차: 학교 체험학습·지연·결항 대처·집에 알리기 저장소
 }
 function save() { try { localStorage.setItem(KEYS.data, JSON.stringify(D)); localStorage.setItem(KEYS.home, JSON.stringify(H)); } catch (e) {} }
 function saveUi() { try { localStorage.setItem(KEYS.ui, JSON.stringify({ r: S.r, p: S.p, day: S.day })); } catch (e) {} }
@@ -2452,7 +2468,10 @@ const SCR = {
   shot: { t: '꼭 남길 사진', tab: 'plan', ic: 'camera', d: '찍을 장면·좋은 시간·찍을 사람' },
   /* 10종17차: 새 화면 */
   wash: { t: '빨래 계획', tab: 'plan', ic: 'wash', d: '옷 며칠 치·빨래하는 밤·담당' }, size: { t: '가족 치수 카드', tab: 'book', ic: 'ruler', d: '키·신발·옷 치수와 대여·키 제한' },
-  tfree: { t: '면세 쇼핑', tab: 'money', ic: 'tag', d: '가게별 면세 합계·여권·뜯지 말 봉투' }
+  tfree: { t: '면세 쇼핑', tab: 'money', ic: 'tag', d: '가게별 면세 합계·여권·뜯지 말 봉투' },
+  /* 10종19차: 새 화면 */
+  school: { t: '학교 체험학습', tab: 'menu', ic: 'school', d: '아이 신청서·담임 승인·결과 보고서' }, delay: { t: '지연·결항 대처', tab: 'book', ic: 'pdelay', d: '늦어지면 걸리는 예약·가족 알림·보험 서류' },
+  kin: { t: '집에 알리기', tab: 'menu', ic: 'kin', d: '집에 남은 가족에게 여행 정보·날마다 안부' }
 };
 const ROOT = { home: 1, plan: 1, book: 1, money: 1, menu: 1 };
 const mqWide = matchMedia('(min-width: 1024px)'), mqTab = matchMedia('(min-width: 768px)');
@@ -2480,7 +2499,7 @@ function shell() {
   const sc = SCR[S.r], tab = sc.tab, t = T(), n = unread();
   const navBtn = (r, label, icn, cls) => `<button type="button" class="${cls || ''}" data-a="go" data-v="${r}"${(ROOT[r] ? tab === r : S.r === r) ? ' aria-current="page"' : ''}>${ic(icn)}<span>${label}</span></button>`;
   const title = S.r === 'home' ? '트립' : S.r === 'trip' ? esc((D.trips.find(x => x.id === S.p) || t || {}).name || '여행') : sc.t;
-  const sub = S.r === 'home' ? '' : (['plan', 'places', 'book', 'money', 'settle', 'pack', 'journal', 'mates', 'docs', 'vote', 'sos', 'dep', 'gift', 'duty', 'pass', 'ins', 'net', 'cxl', 'arrive', 'wxalt', 'lug', 'diet', 'apart', 'hours', 'pace', 'ckin', 'bag', 'bingo', 'addr', 'ropen', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree'].includes(S.r)   /* 10종17차 */   /* 10종16차 */   /* 10종12차 */   /* 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ && t ? esc(t.name) : '');
+  const sub = S.r === 'home' ? '' : (['plan', 'places', 'book', 'money', 'settle', 'pack', 'journal', 'mates', 'docs', 'vote', 'sos', 'dep', 'gift', 'duty', 'pass', 'ins', 'net', 'cxl', 'arrive', 'wxalt', 'lug', 'diet', 'apart', 'hours', 'pace', 'ckin', 'bag', 'bingo', 'addr', 'ropen', 'rcar', 'last', 'leave', 'todo', 'cash', 'shot', 'wash', 'size', 'tfree', 'school', 'delay', 'kin'].includes(S.r)   /* 10종19차 */   /* 10종17차 */   /* 10종16차 */   /* 10종12차 */   /* 10종2차 · 10종3차 · 10종5차 · 10종6차 · 10종8차 · 10종9차 · 10종10차 */ && t ? esc(t.name) : '');
   return `<a class="skip" href="#main" data-a="skip">본문 바로가기</a>
   <div class="shell">
     <nav class="sb" aria-label="주 메뉴">
@@ -2500,6 +2519,7 @@ function shell() {
       <div class="grp" aria-hidden="true">렌터카·막차·퇴실</div>${[['rcar', '렌터카', 'car'], ['last', '막차·귀갓길', 'moon'], ['leave', '퇴실 점검', 'door']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종12차 */}
       <div class="grp" aria-hidden="true">준비·현금·사진</div>${[['todo', '준비 나누기', 'task'], ['cash', '현금 지갑', 'bill'], ['shot', '꼭 남길 사진', 'camera']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종16차 */}
       <div class="grp" aria-hidden="true">빨래·치수·면세</div>${[['wash', '빨래 계획', 'wash'], ['size', '가족 치수 카드', 'ruler'], ['tfree', '면세 쇼핑', 'tag']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종17차 */}
+      <div class="grp" aria-hidden="true">학교·지연·집 연락</div>${[['school', '학교 체험학습', 'school'], ['delay', '지연·결항 대처', 'pdelay'], ['kin', '집에 알리기', 'kin']].map(x => navBtn(x[0], x[1], x[2], 'more')).join('') /* 10종19차 */}
       <div class="sp"></div>
       ${navBtn('settings', '설정', 'gear', 'more')}
     </nav>
@@ -2718,6 +2738,7 @@ SCREENS.book = () => {
       <section class="card"><div class="ch"><h2>예약·길 찾기 준비</h2></div><p class="sm mut" style="margin-bottom:10px">인기 식당·체험이 예약을 여는 시각과, 택시에서 보여 줄 현지어 주소를 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="ropen">${ic('ropen', 'sm')}예약 열리는 날</button><button type="button" class="btn sm sec" data-a="go" data-v="addr">${ic('pin', 'sm')}주소 카드</button></div></section>${'' /* 10종10차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>차 빌리기·숙소 나서기</h2></div><p class="sm mut" style="margin-bottom:10px">렌터카 서류·차 상태·반납 시각과, 체크아웃 전에 방에 두고 가는 물건이 없는지 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="rcar">${ic('car', 'sm')}렌터카</button><button type="button" class="btn sm sec" data-a="go" data-v="leave">${ic('door', 'sm')}퇴실 점검</button></div></section>${'' /* 10종12차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>대여·키 제한</h2></div><p class="sm mut" style="margin-bottom:10px">스키·방한복 대여와 놀이기구 키 제한을 가족 치수와 맞춰 봐요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="size">${ic('ruler', 'sm')}가족 치수 카드</button></div></section>${'' /* 10종17차: 예약 화면 진입 */}
+      <section class="card"><div class="ch"><h2>지연·결항</h2></div><p class="sm mut" style="margin-bottom:10px">비행기가 늦어지면 걸리는 예약·일정을 찾아 연락하고 가족에게 알려요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="delay">${ic('pdelay', 'sm')}지연·결항 대처</button></div></section>${'' /* 10종19차: 예약 화면 진입 */}
       <section class="card"><div class="ch"><h2>도움말</h2></div><p class="sm mut">바우처 화면은 인터넷이 없어도 열려요. 공항·호텔에서 화면을 그대로 보여 주세요.</p></section></div></div>`;
 };
 function barcode(code) { let h = ''; for (let i = 0; i < 46; i++) { const c = code.charCodeAt(i % code.length) + i * 7; h += `<i style="width:${(c % 3) + 1}px;margin-right:${((c >> 2) % 3) + 1}px"></i>`; } return h; }
@@ -2797,7 +2818,8 @@ SCREENS.journal = () => {
     <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="editJn" data-v="${j.id}">${ic('pen', 'sm')}고치기</button><button type="button" class="btn sm sec" data-a="delJn" data-v="${j.id}">${ic('trash', 'sm')}삭제</button></div></article>`;
   return `<div class="row sp" style="margin-bottom:10px"><p class="sm mut">사진과 한 줄 메모로 여행을 남겨요.</p><button type="button" class="btn" data-a="addJn">${ic('plus')}기록 쓰기</button></div>
     <h2 class="sec-t">${esc(t.name)}</h2><div class="tgrid" style="margin-bottom:16px">${mine.length ? mine.map(card).join('') : `<section class="card">${empty('camera', '이 여행 기록이 아직 없어요', '여행 중 하루 한 줄이면 충분해요', `<button type="button" class="btn" data-a="addJn">${ic('plus')}첫 기록 쓰기</button>`)}</section>`}</div>
-    ${others.length ? `<h2 class="sec-t">다른 여행</h2><div class="tgrid">${others.map(card).join('')}</div>` : ''}`;
+    ${others.length ? `<h2 class="sec-t">다른 여행</h2><div class="tgrid">${others.map(card).join('')}</div>` : ''}
+    <section class="card" style="margin-top:16px"><div class="ch"><h2>체험학습 보고서</h2></div><p class="sm mut" style="margin-bottom:10px">아이가 학교를 빠지고 가면 날마다 배운 점을 적어 보고서로 내요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="school">${ic('school', 'sm')}학교 체험학습</button></div></section>${'' /* 10종19차 */}`;
 };
 
 /* ===== 동행자 초대 ===== */
@@ -2841,7 +2863,7 @@ SCREENS.settings = () => {
 
 /* ===== 전체 메뉴 ===== */
 SCREENS.menu = () => {
-  const grp = [['여행', ['trips', 'plan', 'places', 'book']], ['돈', ['money', 'settle']], ['준비·기록', ['pack', 'journal', 'mates']], ['안전·도움', ['vote', 'docs', 'sos', 'ai']], ['출발·귀국', ['dep', 'gift', 'duty']], ['현지·안심', ['pass', 'ins', 'net']], ['변경·대비', ['cxl', 'arrive', 'wxalt']], ['짐·식사·동선', ['lug', 'diet', 'apart']], ['점검·마무리', ['hours', 'pace', 'wrap']], ['체크인·짐·다음 여행', ['ckin', 'bag', 'hol']], ['빙고·주소·예약 열림', ['bingo', 'addr', 'ropen']] /* 10종10차 */, ['렌터카·막차·퇴실', ['rcar', 'last', 'leave']] /* 10종12차 */, ['준비·현금·사진', ['todo', 'cash', 'shot']] /* 10종16차 */, ['빨래·치수·면세', ['wash', 'size', 'tfree']] /* 10종17차 */, ['앱', ['alerts', 'settings']]];   /* 10종1차 · 10종2차: 출발·귀국 */
+  const grp = [['여행', ['trips', 'plan', 'places', 'book']], ['돈', ['money', 'settle']], ['준비·기록', ['pack', 'journal', 'mates']], ['안전·도움', ['vote', 'docs', 'sos', 'ai']], ['출발·귀국', ['dep', 'gift', 'duty']], ['현지·안심', ['pass', 'ins', 'net']], ['변경·대비', ['cxl', 'arrive', 'wxalt']], ['짐·식사·동선', ['lug', 'diet', 'apart']], ['점검·마무리', ['hours', 'pace', 'wrap']], ['체크인·짐·다음 여행', ['ckin', 'bag', 'hol']], ['빙고·주소·예약 열림', ['bingo', 'addr', 'ropen']] /* 10종10차 */, ['렌터카·막차·퇴실', ['rcar', 'last', 'leave']] /* 10종12차 */, ['준비·현금·사진', ['todo', 'cash', 'shot']] /* 10종16차 */, ['빨래·치수·면세', ['wash', 'size', 'tfree']] /* 10종17차 */, ['학교·지연·집 연락', ['school', 'delay', 'kin']] /* 10종19차 */, ['앱', ['alerts', 'settings']]];   /* 10종1차 · 10종2차: 출발·귀국 */
   return `<button type="button" class="btn sec full" style="justify-content:flex-start;margin-bottom:14px" data-a="pal">${ic('search')}화면·기능 검색<span class="grow"></span><span class="kbd">Ctrl K</span></button>
     ${grp.map(g => `<h2 class="sec-t" style="margin:14px 2px 8px">${g[0]}</h2><div class="mgrid">${g[1].map(r => `<button type="button" data-a="go" data-v="${r}"><span class="ico">${ic(SCR[r].ic)}</span><span class="grow">${SCR[r].t}<small>${SCR[r].d || ''}</small></span></button>`).join('')}</div>`).join('')}`;
 };
@@ -3146,6 +3168,7 @@ function palItems(q) {
     /* 10종12차 */ ['렌터카 인수·반납', 'car', () => go('rcar')], ['렌터카 적기', 'car', () => A.rcNew()], ['운전자 넣기', 'car', () => A.rcDrvAdd()], ['막차·귀갓길', 'moon', () => go('last')], ['막차 시각 적기', 'moon', () => A.lsEd()], ['퇴실 점검', 'door', () => go('leave')], ['두고 온 물건 문의', 'door', () => A.lvLostNew()],
     /* 10종16차 */ ['준비 나누기', 'task', () => go('todo')], ['할 일 맡기기', 'task', () => A.tdNew()], ['현금 지갑', 'bill', () => go('cash')], ['환전 적기', 'bill', () => A.csExNew()], ['꼭 남길 사진', 'camera', () => go('shot')], ['찍을 장면 적기', 'camera', () => A.shNew()],
     /* 10종17차 */ ['빨래 계획', 'wash', () => go('wash')], ['빨래 넣기', 'wash', () => A.waNew()], ['가족 치수 카드', 'ruler', () => go('size')], ['대여·체험 적기', 'ruler', () => A.szANew()], ['면세 쇼핑', 'tag', () => go('tfree')], ['면세 살 것 적기', 'tag', () => A.tfNew()],
+    /* 10종19차 */ ['학교 체험학습', 'school', () => go('school')], ['체험학습 아이 더하기', 'school', () => A.scNew()], ['지연·결항 대처', 'pdelay', () => go('delay')], ['지연·결항 적기', 'pdelay', () => A.dlNew()], ['집에 알리기', 'kin', () => go('kin')], ['안부 보내기', 'kin', () => A.knSend()],
     /* 10종9차 */ ['온라인 체크인', 'seat', () => go('ckin')], ['가족 자리 확인', 'seat', () => go('ckin')], ['짐 맡기기', 'locker', () => go('bag')], ['짐 비는 시간 추가', 'locker', () => A.bgNew()], ['다음 여행 찾기', 'cald', () => go('hol')], ['연휴 찾기', 'cald', () => go('hol')], ['가고 싶은 곳 추가', 'star', () => A.hlWish()], ['찜한 연휴 보내기', 'share', () => A.hlShare()],
     /* 10종8차 */ ['운영 시간 점검', 'store', () => go('hours')], ['운영 시간 적기', 'store', () => A.hrNew()], ['운영 시간 물어보기', 'store', () => A.hrAsk()], ['하루 강도 보기', 'gauge', () => go('pace')], ['하루 강도 알리기', 'gauge', () => A.pcShare()], ['돌아와서 마무리', 'inbox', () => go('wrap')], ['돌려받을 돈 적기', 'coin', () => A.wpMoney()], ['마무리 할 일 추가', 'inbox', () => A.wpTask()],
     /* 10종6차 */ ['수하물 무게 재기', 'scale', () => go('lug')], ['가방 무게 추가', 'scale', () => A.luNew()], ['식사 카드 보기', 'food', () => go('diet')], ['식사 카드 크게 보여 주기', 'food', () => A.diShow()], ['알레르기·못 먹는 음식 적기', 'food', () => A.diEdit()], ['따로 다니기', 'split', () => go('apart')], ['따로 다니기 계획 만들기', 'split', () => A.apNew()], ['와이파이 정보 보내기', 'wifi', () => A.netWf()],
@@ -3354,6 +3377,7 @@ function seed2() {
     { id: 'a26', cat: 'plan', title: '3일차 밤 막차를 놓칠 수 있어요', body: '나카자키초역 막차 23:58 · 끝 23:50 · 막차·귀갓길에서 확인하세요', r: 'last', t: '20분 전', read: false },   /* 10종12차 */
     { id: 'a40', cat: 'mate', title: '강다은님이 맛집 목록 정리를 맡았어요', body: '1월 1일까지 · 준비 나누기에서 확인하세요', r: 'todo', t: '1시간 전', read: false },   /* 10종16차 */
     { id: 'a43', cat: 'money', title: '드러그스토어 합계가 4,600엔이에요', body: '1일차 난바 · 400엔만 더 사면 면세 · 면세 쇼핑에서 확인하세요', r: 'tfree', t: '2시간 전', read: false },   /* 10종17차 */
+    { id: 'a46', cat: 'mate', title: '엄마에게 오사카 여행 정보를 보내 두세요', body: '항공편·숙소 주소·비상 연락 · 집에 알리기에서 확인하세요', r: 'kin', t: '3시간 전', read: false },   /* 10종19차 */
     { id: 'a3', cat: 'safe', title: '강다은님 여권 남은 기간이 짧아요', body: '2027년 5월 만료 · 귀국 후 6개월이 안 남아요', r: 'docs', t: '2일 전', read: true }];
   return d;
 }
@@ -3550,7 +3574,8 @@ SCREENS.sos = () => {
       <div class="chips" role="group" aria-label="상황">${SOSG.map(x => `<button type="button" class="chip" data-a="set" data-k="sosG" data-v="${x[0]}" aria-pressed="${S.sosG === x[0]}">${x[1]}<span class="n">${(st[x[0]] || []).length}/${x[2].length}</span></button>`).join('')}</div>
       ${g ? `<ol class="list">${g[2].map((s, i) => `<li><label class="li" style="cursor:pointer"><input type="checkbox" class="chk-in" id="sos-${g[0]}-${i}" data-in="sosSt" data-v="${g[0]}" data-p="${i}" ${gs.includes(i) ? 'checked' : ''}><span class="grow"><b>${i + 1}. ${s}</b></span></label></li>`).join('')}</ol>
         <div class="row sp" style="margin-top:8px"><span class="sm mut">${gs.length === g[2].length ? '모든 단계를 마쳤어요' : `${g[2].length - gs.length}단계 남았어요`}</span><button type="button" class="btn sm sec" data-a="sosReset" data-v="${g[0]}" ${gs.length ? '' : 'disabled'}>${ic('reset', 'sm')}체크 해제</button></div>` : empty('info', '상황을 골라 주세요', '단계별로 체크하며 따라가요', '')}</section>
-    <section class="card"><div class="ch"><h2>함께 보기</h2></div><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="docs">${ic('passport', 'sm')}여권·입국 서류</button><button type="button" class="btn sm sec" data-a="aiAsk" data-v="여권을 잃어버리면?">${ic('search', 'sm')}AI에게 묻기</button></div></section></div></div>`;
+    <section class="card"><div class="ch"><h2>함께 보기</h2></div><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="docs">${ic('passport', 'sm')}여권·입국 서류</button><button type="button" class="btn sm sec" data-a="aiAsk" data-v="여권을 잃어버리면?">${ic('search', 'sm')}AI에게 묻기</button></div></section>
+    <section class="card"><div class="ch"><h2>집에 남은 가족</h2></div><p class="sm mut" style="margin-bottom:10px">한국에 있는 가족에게 여행 정보와 날마다 안부를 보내 두면 급할 때 바로 찾아요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="kin">${ic('kin', 'sm')}집에 알리기</button></div></section>${'' /* 10종19차 */}</div></div>`;
 };
 function meetForm() {
   const t = T(), pls = of('places', t);
@@ -4094,7 +4119,8 @@ SCREENS.ins = () => {
           <button type="button" class="ibtn" data-a="insCDel" data-v="${c.id}" aria-label="${k[0]} 청구 삭제">${ic('trash', 'sm')}</button></span></div>
           ${open ? `<div class="ins-docs" id="ic-${c.id}"><ul class="list">${k[2].map((d, i) => `<li><label class="li" style="cursor:pointer"><input type="checkbox" class="chk-in" id="icd-${c.id}-${i}" data-in="insDoc" data-v="${c.id}" data-k="${i}" ${c.docs.includes(i) ? 'checked' : ''} ${c.st === 'draft' ? '' : 'disabled'}><span class="grow"><b>${d}</b></span></label></li>`).join('')}</ul>
             ${c.st === 'draft' ? `<button type="button" class="btn full" style="margin-top:8px" data-a="insSend" data-v="${c.id}" ${need ? 'disabled' : ''} aria-describedby="ics-${c.id}">${ic('share', 'sm')}청구 보내기</button><p class="xs mut" id="ics-${c.id}" style="margin-top:4px">${need ? `서류 ${need}개를 더 챙기면 보낼 수 있어요` : '서류를 모두 챙겼어요'}</p>` : `<p class="sm" style="margin-top:6px">${c.st === 'paid' ? `${won(c.amt)} 지급을 마쳤어요 (모의)` : '보험사가 서류를 확인하고 있어요 (모의)'}</p>`}</div>` : ''}</li>`; }).join('')}</ul>`
-        : empty('umb', '청구한 사고가 없어요', '여행 중 다치거나 물건을 잃어버리면 여기서 청구 서류를 챙기세요', `<button type="button" class="btn" data-a="insNew">${ic('plus')}청구 시작</button>`)}</section></div></div>`;
+        : empty('umb', '청구한 사고가 없어요', '여행 중 다치거나 물건을 잃어버리면 여기서 청구 서류를 챙기세요', `<button type="button" class="btn" data-a="insNew">${ic('plus')}청구 시작</button>`)}</section>
+    <section class="card"><div class="ch"><h2>비행기 지연·결항</h2></div><p class="sm mut" style="margin-bottom:10px">4시간 넘게 늦거나 결항이면 지연 보상 서류를 챙겨요.</p><div class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="delay">${ic('pdelay', 'sm')}지연·결항 대처</button></div></section>${'' /* 10종19차 */}</div></div>`;
 };
 W.ins = t => {
   if (!t) return '';
@@ -7237,6 +7263,393 @@ Object.assign(SUBMIT, {
     const y = Object.assign({ id: 'tf' + Date.now(), bought: '', tf: '', open: false }, o); c.list.push(y); closeMd(); tfSv(); $('#pgT').focus();
     const g = tfGroups(t, c).find(z => z.key === y.day + '|' + y.shop), r = TF_RULE[t.cur];
     toast(g && g.ok ? `${shop} 합계 ${money(g.sum, t.cur)} · 면세 돼요` : `${shop} 합계 ${money(g ? g.sum : +a, t.cur)} · ${money(r.min - (g ? g.sum : +a), t.cur)} 더 사면 면세`, () => { c.list = c.list.filter(z => z.id !== y.id); tfSv(); }); return true;
+  }
+});
+
+/* ===== 10종19차: 새 기능 3개 — ① 학교 체험학습(아이별 신청서·담임 승인·다녀와서 결과 보고서, 유치원 결석 알림, 올해 남는 날) ② 지연·결항 대처(항공편 지연·결항 → 같은 날 뒤 예약·일정 연락, 가족 알리기, 4시간 넘으면 보험 서류) ③ 집에 알리기(한국에 남은 가족에게 여행 정보·날마다 안부, 연락 순서) ===== */
+// 10종19차: 저장 키 trip-t19-{school,delay,kin} (서지우는 -p2). 앱 초기화의 'trip-' 지우기에 함께 지워짐
+Object.assign(I, { school: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6', pdelay: 'M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3l5 5M21 3l-5 5', kin: 'M3 11 12 4l9 7v9H3zM12 17.5l-2.6-2.5a1.6 1.6 0 0 1 2.6-2 1.6 1.6 0 0 1 2.6 2z' });
+const tk19 = n => 'trip-t19-' + n + (P === 'p1' ? '' : '-' + P);
+const T19K = ['school', 'delay', 'kin'];
+function t19Seed(k) {
+  const p2 = P === 'p2';
+  if (k === 'school') return { d: p2 ? { t1: { kids: [] } } : { t1: { kids: [
+    { id: 'sc1', who: 'm4', kind: 'elem', org: '해솔초등학교 3학년 2반', purpose: '', guard: 'm1', used: 2, lim: 20, sent: '', ok: '', notes: {}, repSent: '' },
+    { id: 'sc2', who: 'm5', kind: 'kinder', org: '꿈나무 유치원 햇살반', purpose: '가족 여행', guard: 'm2', used: 0, lim: 0, sent: '11월 20일', ok: '', notes: {}, repSent: '' }] } } };
+  if (k === 'delay') return { d: {} };
+  return p2 ? { to: [{ id: 'kn1', n: '엄마', rel: '지우 어머니', ph: '010-5821-0937', sh: ['fl', 'stay', 'sos'] }], d: { t1: { time: '22:00', log: {}, info: '' } } }
+    : { to: [{ id: 'kn1', n: '외할머니', rel: '서하 어머니', ph: '010-2480-1357', sh: ['fl', 'stay', 'plan', 'sos'] }, { id: 'kn2', n: '할아버지', rel: '도윤 아버지', ph: '010-3691-2580', sh: ['fl', 'sos'] }], d: { t1: { time: '21:00', log: {}, info: '' } } };
+}
+function t19Load() {
+  T19K.forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(tk19(k))); } catch (e) {} F[k] = v && typeof v === 'object' ? v : t19Seed(k); });
+  if (!F.school.d || typeof F.school.d !== 'object') F.school.d = {};
+  if (!F.delay.d || typeof F.delay.d !== 'object') F.delay.d = {};
+  if (!Array.isArray(F.kin.to)) F.kin.to = [];
+  if (!F.kin.d || typeof F.kin.d !== 'object') F.kin.d = {};
+}
+function t19Save(k) { try { localStorage.setItem(tk19(k), JSON.stringify(F[k])); } catch (e) {} }
+const t19Dt = d => `${d.getMonth() + 1}월 ${d.getDate()}일`;
+const t19Dd = n => n > 0 ? `D-${n}` : n === 0 ? '오늘' : `${-n}일 지남`;
+
+/* ---------- 10종19차: ① 학교 체험학습 — 여행 중 평일(학교 빠지는 날), 아이별 신청서(학교·목적·보호자·올해 쓴 날), 신청 마감(출발 7일 전), 보내기(오프라인 대기열)·담임 승인, 다녀와서 날마다 배운 점(일정에서 채우기)·보고서 내기, 유치원은 결석 알림만 ---------- */
+const SC_KIND = { elem: ['초등학교 체험학습', 'c1', 7, 7], mid: ['중·고등학교 체험학습', 'c3', 7, 7], kinder: ['유치원 결석 알림', 'c4', 1, 0] };   // [이름, 색, 신청 마감(출발 며칠 전), 보고서 마감(돌아와서 며칠 안, 0 = 없음)]
+const scGet = t => { if (!F.school.d[t.id] || typeof F.school.d[t.id] !== 'object') F.school.d[t.id] = { kids: [] }; const s = F.school.d[t.id]; if (!Array.isArray(s.kids)) s.kids = []; return s; };
+const scDays = t => tripDays(t).map((s, i) => ({ i, s, wd: pd(s).getDay() })).filter(x => x.wd > 0 && x.wd < 6);
+const scDue = (t, k) => { const x = pd(t.start); x.setDate(x.getDate() - SC_KIND[k.kind][2]); return x; };
+const scRepDue = (t, k) => { const x = pd(t.end); x.setDate(x.getDate() + SC_KIND[k.kind][3]); return x; };
+const scHasRep = k => SC_KIND[k.kind][3] > 0;
+const scLeft = (t, k) => k.lim ? k.lim - (k.used || 0) - scDays(t).length : null;
+const scFill = k => Object.values(k.notes || {}).filter(v => v && String(v).trim()).length;
+function scSt(k) {
+  if (k.kind === 'kinder') return k.sent ? [k.pend ? '보낼 예정' : '알림 보냄', k.pend ? 'warn' : ''] : ['알림 전', 'neg'];
+  if (k.repSent) return [k.repPend ? '보고서 보낼 예정' : '보고서 냄', k.repPend ? 'warn' : ''];
+  if (k.ok) return ['승인 받음', ''];
+  return k.sent ? [k.pend ? '보낼 예정' : '승인 기다림', 'warn'] : ['신청 전', 'neg'];
+}
+const scDayTxt = (t, i) => D.items.filter(x => x.trip === t.id && x.day === i && ['sight', 'shop', 'food'].includes(x.type)).map(x => x.title).slice(0, 2).join(' · ');
+function scNext(t, s) {   // 10종19차: 가장 먼저 할 일
+  for (const k of s.kids) { const nm = first(mate(k.who).name);
+    if (!k.sent) { const n = dDiff(TODAY, scDue(t, k)); return { big: n < 0 ? `${nm} ${SC_KIND[k.kind][0]} 마감이 지났어요` : `${nm} ${k.kind === 'kinder' ? '결석 알림' : '신청서'} 마감 ${t19Dt(scDue(t, k))}`, sub: n < 0 ? '학교·유치원에 바로 연락해 주세요' : `${t19Dd(n)} · ${k.org}`, neg: n < 0 }; }
+  }
+  const w = s.kids.find(k => k.kind !== 'kinder' && k.sent && !k.ok); if (w) return { big: `${first(mate(w.who).name)} 담임 선생님 승인을 기다려요`, sub: `${w.sent} 보냄 · 승인 문자가 오면 표시해 주세요` };
+  const r = s.kids.find(k => scHasRep(k) && k.ok && !k.repSent); if (r) return { big: `다녀와서 ${first(mate(r.who).name)} 결과 보고서를 내요`, sub: `${t19Dt(scRepDue(t, r))}까지 · 날마다 배운 점 ${scFill(r)}/${tripDays(t).length}일` };
+  return { big: '학교에 낼 것을 모두 냈어요', sub: '즐거운 여행 되세요' };
+}
+SCREENS.school = () => {
+  const t = T(); if (!t) return noTrip();
+  const s = scGet(t), days = scDays(t), n = tripDays(t).length, nx = scNext(t, s);
+  const sent = s.kids.filter(k => k.sent).length, reps = s.kids.filter(scHasRep), repd = reps.filter(k => k.repSent).length;
+  const hd = `<section class="card"><div class="ch"><h2>학교 체험학습</h2><button type="button" class="btn sm" data-a="scNew">${ic('plus', 'sm')}아이 더하기</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${t19Dt(pd(t.start))}~${t19Dt(pd(t.end))}</span><b class="ps-big">${s.kids.length ? nx.big : '학교 빠지는 아이가 없어요'}</b><span class="sm">${s.kids.length ? esc(nx.sub) : '아이와 함께 가면 체험학습 신청서와 보고서를 챙겨 드려요'}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>학교 빠지는 날</span><b>${days.length}일</b></div><div><span>신청·알림</span><b>${sent}/${s.kids.length}</b></div><div><span>결과 보고서</span><b>${reps.length ? `${repd}/${reps.length}` : '<span class="t19w">없음</span>'}</b></div></div></section>`;
+  const row = k => { const m = mate(k.who), st = scSt(k), kd = SC_KIND[k.kind], left = scLeft(t, k), due = dDiff(TODAY, scDue(t, k)), nm = esc(first(m.name));
+    return `<li><div class="li ps-li">${k.kind !== 'kinder' && k.sent ? `<button type="button" class="ckb" data-a="scOk" data-v="${k.id}" aria-pressed="${!!k.ok}" aria-label="${nm} 담임 승인 받음">${ic('check', 'sm')}</button>` : `<span class="ico ${kd[1]}">${ic('school')}</span>`}<span class="grow"><b>${esc(m.name)} · ${esc(k.org)}</b><span class="s">${kd[0]} · 보호자 ${esc(first(mate(k.guard).name))} · 빠지는 날 ${days.length}일${left != null ? ` · 올해 남는 날 ${left}일` : ''}</span>${k.purpose ? `<span class="s">목적 · ${esc(k.purpose)}</span>` : ''}
+      <span class="tag ${st[1]}">${st[0]}</span>${!k.sent ? `<span class="tag ${due < 0 ? 'neg' : due <= 7 ? 'warn' : 'mutd'}">마감 ${t19Dt(scDue(t, k))} · ${t19Dd(due)}</span>` : `<span class="tag mutd">${esc(k.sent)} 보냄</span>`}${left != null && left < 0 ? '<span class="tag neg">허용 일수 넘음</span>' : ''}${k.ok ? `<span class="tag mutd">${esc(k.ok)} 승인</span>` : ''}</span>
+      <span class="acts">${!k.sent ? `<button type="button" class="btn sm" data-a="scSend" data-v="${k.id}" aria-label="${nm} ${k.kind === 'kinder' ? '결석 알림' : '신청서'} 보내기">${k.kind === 'kinder' ? '알림 보내기' : '신청서 보내기'}</button>` : ''}<button type="button" class="btn sm sec" data-a="scEd" data-v="${k.id}" aria-label="${nm} 신청 내용 고치기">고치기</button><button type="button" class="ibtn" data-a="scDel" data-v="${k.id}" aria-label="${nm} 체험학습 지우기">${ic('trash', 'sm')}</button></span></div></li>`; };
+  const kids = `<section class="card"><div class="ch"><h2>아이별 신청</h2></div>${s.kids.length ? `<ul class="list wp-ck sc-list">${s.kids.map(row).join('')}</ul>`
+      : empty('school', '적어 둔 아이가 없어요', '학교·유치원에 다니는 동행자를 더하면 마감과 보고서를 챙겨 드려요', `<button type="button" class="btn sm" data-a="scNew">${ic('plus', 'sm')}아이 더하기</button>`)}
+      <p class="xs mut" style="margin-top:8px">초등학교는 보통 출발 7일 전까지 신청서를 내고, 다녀와서 7일 안에 보고서를 내요(학교마다 달라요 · 모의).</p></section>`;
+  const repRow = k => { const f = scFill(k), nm = esc(first(mate(k.who).name)), ln = Object.keys(k.notes || {}).filter(i => k.notes[i]).sort((a, b) => a - b).slice(0, 2);
+    return `<li><div class="li ps-li"><span class="ico ${k.repSent ? 'c3' : 'c1'}">${ic('book')}</span><span class="grow"><b>${esc(mate(k.who).name)} 결과 보고서</b><span class="s">${t19Dt(scRepDue(t, k))}까지 · 배운 점 ${f}/${n}일</span>${ln.map(i => `<span class="s">${+i + 1}일차 · ${esc(k.notes[i])}</span>`).join('')}
+      ${k.repSent ? `<span class="tag ${k.repPend ? 'warn' : ''}">${k.repPend ? '보낼 예정' : `${esc(k.repSent)} 냄`}</span>` : !k.ok ? '<span class="tag mutd">승인 뒤에 내요</span>' : ''}</span>
+      <span class="acts"><button type="button" class="btn sm sec" data-a="scRep" data-v="${k.id}" aria-label="${nm} 보고서 쓰기">쓰기</button>${!k.repSent ? `<button type="button" class="btn sm sec" data-a="scRepSend" data-v="${k.id}" aria-label="${nm} 보고서 내기"${k.ok ? '' : ' disabled'}>내기</button>` : ''}</span></div></li>`; };
+  const rep = `<section class="card"><div class="ch"><h2>다녀와서 결과 보고서</h2><button type="button" class="btn sm sec" data-a="go" data-v="journal">${ic('book', 'sm')}여행 기록</button></div>${reps.length ? `<ul class="list sc-list">${reps.map(repRow).join('')}</ul>`
+      : empty('book', '낼 보고서가 없어요', '유치원 결석 알림은 보고서가 없어요', '')}<p class="xs mut" style="margin-top:8px">날마다 본 것·배운 점을 한 줄씩 적어 두면 보고서가 쉬워요. 사진은 여행 기록에서 골라요.</p></section>`;
+  const dl = `<section class="card"><div class="ch"><h2>학교 빠지는 날</h2></div><ul class="list sc-list">${tripDays(t).map((d, i) => { const wd = pd(d).getDay(), sch = wd > 0 && wd < 6, tx = scDayTxt(t, i);
+      return `<li><div class="li ps-li"><span class="ico ${sch ? 'c2' : ''}">${ic('cal')}</span><span class="grow"><b>${i + 1}일차 · ${md(d)}</b>${tx ? `<span class="s">${esc(tx)}</span>` : ''}<span class="tag ${sch ? 'warn' : 'mutd'}">${sch ? '학교 가는 날' : '주말'}</span></span></div></li>`; }).join('')}</ul>
+      <p class="xs mut" style="margin-top:8px">방학·재량 휴업일이면 빠지는 날에서 빼고 학교에 물어보세요.</p></section>`;
+  return `<div class="grid2"><div class="stack">${hd}${kids}</div><div class="stack">${rep}${dl}</div></div>`;
+};
+W.school = t => {
+  if (!t) return '';
+  const s = scGet(t), nx = scNext(t, s);
+  return `<section class="card"><div class="ch"><h2>학교 체험학습</h2><button type="button" class="link" data-a="go" data-v="school">자세히</button></div><span class="sm mut">아이 ${s.kids.length}명 · 빠지는 날 ${scDays(t).length}일</span>
+    <div class="ps-big" style="margin-top:4px">${s.kids.length ? nx.big : '학교 빠지는 아이 없음'}</div><p class="sm mut" style="margin:2px 0 0">${s.kids.length ? esc(nx.sub) : '아이를 더하면 마감을 알려 드려요'}</p></section>`;
+};
+function scForm(x) {
+  const t = T(), adults = t.mates.filter(id => !/살/.test(mate(id).rel || '')), kids = t.mates.filter(id => /살/.test(mate(id).rel || '')), s = scGet(t);
+  const o = x || { who: (kids.find(id => !s.kids.some(k => k.who === id)) || t.mates[0]), kind: 'elem', org: '', purpose: '', guard: adults[0] || D.me, used: 0, lim: 0 };
+  openMd(`${mdHead(x ? '체험학습 고치기' : '아이 더하기')}<form data-form="scF" data-v="${x ? x.id : ''}" novalidate>
+    <div class="ap-two">${fld('scfW', '누구', `<select id="scfW" class="inp">${t.mates.map(id => `<option value="${id}" ${o.who === id ? 'selected' : ''}>${esc(mate(id).name)}${mate(id).rel ? ` · ${esc(mate(id).rel)}` : ''}</option>`).join('')}</select>`)}${fld('scfK', '어디에 내나', `<select id="scfK" class="inp">${Object.keys(SC_KIND).map(k => `<option value="${k}" ${o.kind === k ? 'selected' : ''}>${SC_KIND[k][0]}</option>`).join('')}</select>`)}</div>
+    ${fld('scfO', '학교·반', `<input id="scfO" class="inp" maxlength="30" value="${esc(o.org)}" placeholder="예: 해솔초등학교 3학년 2반">`)}
+    ${fld('scfP', '체험 목적', `<input id="scfP" class="inp" maxlength="40" value="${esc(o.purpose || '')}" placeholder="예: 겨울 자연과 동물 관찰">`, '초·중·고등학교는 꼭 적어요')}
+    ${fld('scfG', '보호자', `<select id="scfG" class="inp">${(adults.length ? adults : t.mates).map(id => `<option value="${id}" ${o.guard === id ? 'selected' : ''}>${esc(mate(id).name)}</option>`).join('')}</select>`)}
+    <div class="ap-two">${fld('scfU', '올해 이미 쓴 날', `<input id="scfU" class="inp num" inputmode="numeric" maxlength="2" value="${o.used || 0}">`)}${fld('scfL', '1년에 쓸 수 있는 날', `<input id="scfL" class="inp num" inputmode="numeric" maxlength="2" value="${o.lim || ''}" placeholder="모르면 비움">`, '학교 안내문에 있어요')}</div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">${x ? '저장' : '더하기'}</button></div></form>`);
+}
+function scRepForm(k) {
+  const t = T(), ds = tripDays(t);
+  openMd(`${mdHead(`${esc(first(mate(k.who).name))} 결과 보고서`)}<form data-form="scRF" data-v="${k.id}" novalidate>
+    <p class="sm mut" style="margin-bottom:10px">날마다 본 것·배운 점을 한 줄씩 적어요. 비운 날은 빠져요.</p>
+    ${ds.map((d, i) => fld('scr' + i, `${i + 1}일차 · ${t19Dt(pd(d))}`, `<input id="scr${i}" class="inp" maxlength="60" value="${esc((k.notes || {})[i] || '')}" placeholder="${esc(scDayTxt(t, i) || '예: 숙소에서 쉬며 일기 쓰기')}">`)).join('')}
+    <div class="acts" style="margin-bottom:8px"><button type="button" class="btn sm sec" data-a="scFill">${ic('cal', 'sm')}빈 날을 일정에서 채우기</button></div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종19차: ② 지연·결항 대처 — 항공편마다 미리 보기(1·3시간 늦음·결항이면 영향 받는 예약·일정), 지연·결항 적기, 영향 항목 연락함 표시, 가족에게 알리기(오프라인 대기열), 4시간 넘거나 결항이면 보험 청구 서류, 정상 운항으로 정리 ---------- */
+const DL_DUR = { CTS: 165, KIX: 110, ICN: 170, CJU: 65, DAD: 290 };
+const DL_DOC = ['항공사 지연·결항 확인서', '탑승권 또는 전자 항공권', '기다리며 쓴 식비·숙박 영수증', '여권 사본'];
+const dlGet = t => { if (!F.delay.d[t.id] || typeof F.delay.d[t.id] !== 'object') F.delay.d[t.id] = { ev: [] }; const d = F.delay.d[t.id]; if (!Array.isArray(d.ev)) d.ev = []; return d; };
+const dlFl = t => of('bookings', t).filter(b => b.type === 'flight' && b.date && b.time).sort((a, b) => (a.date + a.time) > (b.date + b.time) ? 1 : -1);
+const dlBk = id => D.bookings.find(b => b.id === id);
+const dlLbl = e => e.kind === 'cancel' ? '결항' : e.min >= 60 ? `${Math.floor(e.min / 60)}시간${e.min % 60 ? ` ${e.min % 60}분` : ''} 지연` : `${e.min}분 지연`;
+const dlIns = e => e.kind === 'cancel' || e.min >= 240;
+function dlHit(t, b, kind, min) {   // 10종19차: 그 비행기가 늦으면 같은 날 도착 뒤 걸리는 예약·일정(입국·이동 60분 여유)
+  const day = dDiff(pd(t.start), pd(b.date)), dep = hm(b.time), lim = kind === 'cancel' ? 24 * 60 : dep + (DL_DUR[b.to] || 150) + min + 60;
+  const bks = of('bookings', t).filter(y => y.id !== b.id && y.date === b.date && y.time && hm(y.time) > dep && hm(y.time) < lim);
+  const its = D.items.filter(x => x.trip === t.id && x.day === day && hm(x.time) > dep && hm(x.time) < lim && !bks.some(y => y.time === x.time));
+  return bks.map(y => ({ id: y.id, k: 'bk', n: y.title, time: y.time, how: y.type === 'stay' ? '숙소에 늦게 도착한다고 알리기' : y.type === 'train' || y.type === 'flight' ? '다음 편으로 바꾸기' : '시간 바꾸기·취소 문의' }))
+    .concat(its.map(x => ({ id: x.id, k: 'it', n: x.title, time: x.time, how: x.type === 'food' ? '식당에 늦는다고 연락' : '일정 미루거나 빼기' }))).sort((a, c) => hm(a.time) - hm(c.time));
+}
+const dlOpen = t => dlGet(t).ev.filter(e => !e.fixed);
+SCREENS.delay = () => {
+  const t = T(); if (!t) return noTrip();
+  const fl = dlFl(t), d = dlGet(t), op = dlOpen(t), pv = S.dlPv || '180', pk = pv === 'x' ? 'cancel' : 'late', pm = pv === 'x' ? 0 : +pv;
+  if (!fl.length) return `<section class="card">${empty('plane', '이 여행엔 항공 예약이 없어요', '비행기를 예약하면 지연·결항에 대비해 드려요', `<button type="button" class="btn" data-a="go" data-v="book">${ic('ticket')}예약 보기</button>`)}</section>`;
+  const allHit = op.reduce((a, e) => { const b = dlBk(e.bk); return a.concat(b ? dlHit(t, b, e.kind, e.min).map(h => [e, h]) : []); }, []), called = allHit.filter(p => p[0].calls && p[0].calls[p[1].id]).length;
+  const e0 = op[0], b0 = e0 && dlBk(e0.bk);
+  const hd = `<section class="card"><div class="ch"><h2>지연·결항 대처</h2><button type="button" class="btn sm" data-a="dlNew">${ic('plus', 'sm')}지연·결항 적기</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · 항공편 ${fl.length}개</span><b class="ps-big">${e0 && b0 ? `${esc(b0.title)} ${dlLbl(e0)}` : '지연·결항 소식이 없어요'}</b><span class="sm">${e0 ? `영향 받는 예약·일정 ${allHit.length}개 · 연락 ${called}/${allHit.length}` : '미리 보기로 늦어지면 걸리는 예약을 확인해 두세요 (모의)'}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>지켜보는 항공편</span><b>${fl.length}개</b></div><div><span>영향 받는 것</span><b>${allHit.length}개</b></div><div><span>연락함</span><b>${called}/${allHit.length}</b></div></div></section>`;
+  const evCard = e => { const b = dlBk(e.bk); if (!b) return ''; const hs = dlHit(t, b, e.kind, e.min), c = e.calls || {};
+    return `<section class="card"><div class="ch"><h2>${esc(b.title)} · ${dlLbl(e)}</h2><span class="tag ${e.kind === 'cancel' ? 'neg' : 'warn'}">${e.kind === 'cancel' ? '결항' : '지연'}</span></div>
+      <p class="sm mut" style="margin-bottom:8px">${md(b.date)} <span class="num">${b.time}</span> ${esc(b.fromN || '')} → ${esc(b.toN || '')}${e.kind !== 'cancel' ? ` · 새 출발 <span class="num">${waHM((hm(b.time) + e.min) % 1440)}</span>` : ''}${e.memo ? ` · ${esc(e.memo)}` : ''}</p>
+      ${hs.length ? `<ul class="list wp-ck dl-list">${hs.map(h => `<li><div class="li ps-li"><button type="button" class="ckb" data-a="dlCall" data-v="${e.id}|${h.id}" aria-pressed="${!!c[h.id]}" aria-label="${esc(h.n)} 연락함">${ic('check', 'sm')}</button><span class="grow"><b><span class="num">${h.time}</span> ${esc(h.n)}</b><span class="s">${h.how}</span>${c[h.id] ? `<span class="tag">${esc(c[h.id])} 연락함</span>` : ''}</span>
+        <span class="acts"><button type="button" class="btn sm sec" data-a="go" data-v="${h.k === 'bk' ? 'voucher' : 'plan'}"${h.k === 'bk' ? ` data-p="${h.id}"` : ''} aria-label="${esc(h.n)} ${h.k === 'bk' ? '예약 보기' : '일정 보기'}">${h.k === 'bk' ? '예약' : '일정'}</button></span></div></li>`).join('')}</ul>`
+        : `<p class="sm">${e.kind === 'cancel' ? '이날 뒤에 걸리는 예약이 없어요.' : '늦어져도 걸리는 예약·일정이 없어요.'} 집에 가는 교통만 확인해요.</p>`}
+      ${dlIns(e) ? `<div class="dl-ins"><b class="sm">여행자 보험 지연 보상 대상이에요 (4시간 넘음·결항 · 모의)</b><ul class="list wp-ck dl-list">${DL_DOC.map((x, i) => `<li><div class="li ps-li"><button type="button" class="ckb" data-a="dlDoc" data-v="${e.id}|${i}" aria-pressed="${(e.docs || []).includes(i)}" aria-label="${x} 챙김">${ic('check', 'sm')}</button><span class="grow"><b>${x}</b></span></div></li>`).join('')}</ul>
+        <div class="acts" style="margin-top:6px"><button type="button" class="btn sm sec" data-a="go" data-v="ins">${ic('umb', 'sm')}보험 청구로</button></div></div>` : ''}
+      <div class="acts" style="margin-top:10px">${e.sent ? `<span class="tag ${e.pend ? 'warn' : ''}">${e.pend ? '알림 보낼 예정' : `${esc(e.sent)} 알림`}</span>` : `<button type="button" class="btn sm" data-a="dlSend" data-v="${e.id}">${ic('share', 'sm')}${t.mates.length > 2 ? '가족' : '동행자'}에게 알리기</button>`}<button type="button" class="btn sm sec" data-a="dlFix" data-v="${e.id}">정리 끝</button><button type="button" class="btn sm sec" data-a="dlEd" data-v="${e.id}" aria-label="${esc(b.title)} 지연 고치기">고치기</button><button type="button" class="ibtn" data-a="dlDel" data-v="${e.id}" aria-label="${esc(b.title)} 지연 기록 지우기">${ic('trash', 'sm')}</button></div></section>`; };
+  const pvChips = `<div class="chips" role="group" aria-label="미리 볼 상황">${[['60', '1시간 늦음'], ['180', '3시간 늦음'], ['300', '5시간 늦음'], ['x', '결항']].map(c => `<button type="button" class="chip" data-a="set" data-k="dlPv" data-v="${c[0]}" aria-pressed="${pv === c[0]}">${c[1]}</button>`).join('')}</div>`;
+  const flRow = b => { const e = op.find(x => x.bk === b.id), hs = dlHit(t, b, pk, pm);
+    return `<li><div class="li ps-li"><span class="ico ${e ? (e.kind === 'cancel' ? 'c2' : 'c4') : 'c3'}">${ic('plane')}</span><span class="grow"><b>${esc(b.title)}</b><span class="s">${md(b.date)} <span class="num">${b.time}</span> · ${esc(b.fromN || '')} → ${esc(b.toN || '')}</span>
+      <span class="tag ${e ? (e.kind === 'cancel' ? 'neg' : 'warn') : ''}">${e ? dlLbl(e) : '정상 운항 (모의)'}</span><span class="tag mutd">${pv === 'x' ? '결항이면' : `${pm / 60}시간 늦으면`} ${hs.length ? `${hs.length}개 걸림` : '걸리는 것 없음'}</span></span>
+      ${hs.length ? `<span class="s dl-pv">${hs.map(h => `<span class="num">${h.time}</span> ${esc(h.n)}`).join(' · ')}</span>` : ''}
+      <span class="acts">${e ? '' : `<button type="button" class="btn sm sec" data-a="dlNew" data-v="${b.id}" aria-label="${esc(b.title)} 지연·결항 적기">적기</button>`}</span></div></li>`; };
+  const fls = `<section class="card"><div class="ch"><h2>항공편 미리 보기</h2></div>${pvChips}<ul class="list dl-list" style="margin-top:8px">${fl.map(flRow).join('')}</ul>
+      <p class="xs mut" style="margin-top:8px">도착 뒤 입국·이동에 60분을 더해 계산해요. 눈 오는 날은 공항에 일찍 가요.</p><div class="acts" style="margin-top:8px"><button type="button" class="btn sm sec" data-a="go" data-v="cxl">${ic('hour', 'sm')}취소 마감</button></div></section>`;
+  const old = d.ev.filter(e => e.fixed), past = old.length ? `<section class="card"><div class="ch"><h2>정리한 기록</h2></div><ul class="list dl-list">${old.map(e => { const b = dlBk(e.bk); return `<li><div class="li ps-li"><span class="ico">${ic('check')}</span><span class="grow"><b>${esc(b ? b.title : '항공편')} · ${dlLbl(e)}</b><span class="s">${esc(e.fixed)} 정리 끝</span></span><span class="acts"><button type="button" class="btn sm sec" data-a="dlFix" data-v="${e.id}" aria-label="${esc(b ? b.title : '항공편')} 다시 열기">다시 열기</button></span></div></li>`; }).join('')}</ul></section>` : '';
+  return `<div class="grid2"><div class="stack">${hd}${op.map(evCard).join('')}</div><div class="stack">${fls}${past}</div></div>`;
+};
+W.delay = t => {
+  if (!t) return '';
+  const fl = dlFl(t), op = dlOpen(t), e = op[0], b = e && dlBk(e.bk), nx = fl.find(x => x.date >= iso(TODAY));
+  return `<section class="card"><div class="ch"><h2>지연·결항 대처</h2><button type="button" class="link" data-a="go" data-v="delay">자세히</button></div><span class="sm mut">항공편 ${fl.length}개</span>
+    <div class="ps-big" style="margin-top:4px">${e && b ? `${esc(b.title)} ${dlLbl(e)}` : '지연 소식 없음'}</div><p class="sm mut" style="margin:2px 0 0">${e && b ? `걸리는 것 ${dlHit(t, b, e.kind, e.min).length}개` : nx ? `다음 비행 ${esc(nx.title)} · 3시간 늦으면 ${dlHit(t, nx, 'late', 180).length}개 걸림` : '다가오는 비행이 없어요'}</p></section>`;
+};
+function dlForm(x, bkId) {
+  const t = T(), fl = dlFl(t), o = x || { bk: bkId || (fl.find(b => !dlOpen(t).some(e => e.bk === b.id)) || fl[0]).id, kind: 'late', min: 120, memo: '' };
+  openMd(`${mdHead(x ? '지연·결항 고치기' : '지연·결항 적기')}<form data-form="dlF" data-v="${x ? x.id : ''}" novalidate>
+    ${fld('dlfB', '항공편', `<select id="dlfB" class="inp">${fl.map(b => `<option value="${b.id}" ${o.bk === b.id ? 'selected' : ''}>${esc(b.title)} · ${md(b.date)} ${b.time}</option>`).join('')}</select>`)}
+    <div class="ap-two">${fld('dlfK', '무슨 일', `<select id="dlfK" class="inp"><option value="late" ${o.kind === 'late' ? 'selected' : ''}>지연</option><option value="cancel" ${o.kind === 'cancel' ? 'selected' : ''}>결항</option></select>`)}${fld('dlfM', '몇 분 늦나', `<input id="dlfM" class="inp num" inputmode="numeric" maxlength="4" value="${o.kind === 'late' ? o.min : ''}" placeholder="예: 150">`, '결항이면 비워요')}</div>
+    ${fld('dlfN', '메모', `<input id="dlfN" class="inp" maxlength="40" value="${esc(o.memo || '')}" placeholder="예: 대체편 18:30 · 식사 쿠폰 받음">`, '비워도 돼요')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">${x ? '저장' : '적기'}</button></div></form>`);
+}
+
+/* ---------- 10종19차: ③ 집에 알리기 — 한국에 남은 가족(받는 사람·연락 순서·받을 정보), 출발 전 여행 정보 한 번에 보내기, 날마다 안부(그날 일정으로 문구 채움, 사진 수), 한국 시각 맞춤, 연락이 안 될 때 순서, 보내기는 오프라인 대기열 ---------- */
+const KN_SH = { fl: '항공편', stay: '숙소 주소', plan: '날마다 일정', sos: '비상 연락' };
+const KN_TZ = { JPY: 0, KRW: 0, VND: -2, USD: -14 };
+const knGet = t => { if (!F.kin.d[t.id] || typeof F.kin.d[t.id] !== 'object') F.kin.d[t.id] = { time: '21:00', log: {}, info: '' }; const k = F.kin.d[t.id]; if (!k.log || typeof k.log !== 'object') k.log = {}; if (!/^\d{2}:\d{2}$/.test(k.time || '')) k.time = '21:00'; return k; };
+const knLocal = (t, tm) => { const z = KN_TZ[t.cur] || 0; return z ? waHM((hm(tm) + z * 60 + 1440) % 1440) : ''; };
+const knFind = id => F.kin.to.find(x => x.id === id);
+const knShares = () => Object.keys(KN_SH).filter(k => F.kin.to.some(r => (r.sh || []).includes(k)));
+function knAuto(t, i) {   // 10종19차: 그날 일정으로 안부 문구 채우기
+  const n = tripDays(t).length, its = D.items.filter(x => x.trip === t.id && x.day === i && !['move', 'stay'].includes(x.type)).map(x => x.title), st = of('bookings', t).find(b => b.type === 'stay');
+  if (i === n - 1) { const f = dlFl(t).filter(b => b.date === t.end)[0]; return `오늘 집에 가요.${f ? ` ${f.time} 비행기예요.` : ''} 도착하면 또 연락할게요.`; }
+  return `${i ? `${i + 1}일차도` : '첫날'} 잘 보냈어요.${its.length ? ` 오늘은 ${its.slice(0, 2).join(' · ')} 일정이었어요.` : ' 오늘은 쉬엄쉬엄 다녔어요.'}${st ? ` 지금은 ${st.title}에 있어요.` : ''} 모두 건강해요.`;
+}
+function knInfoTxt(t) {
+  const sh = knShares(), fl = dlFl(t), st = of('bookings', t).find(b => b.type === 'stay'), out = [];
+  if (sh.includes('fl')) out.push(['항공편', fl.length ? fl.map(b => `${b.title} ${md(b.date)} ${b.time}`).join(' / ') : '항공편 없음']);
+  if (sh.includes('stay')) out.push(['숙소', st ? `${st.title}${st.room ? ` · ${st.room}` : ''} · ${t.city}` : '숙소 예약 없음']);
+  if (sh.includes('plan')) out.push(['일정', `${tripDays(t).length}일 · 날마다 안부로 그날 일정을 보내요`]);
+  if (sh.includes('sos')) out.push(['비상 연락', `${mate(D.me).name} · ${F.kin.to.length > 1 || t.mates.length > 1 ? `안 되면 ${t.mates.filter(id => id !== D.me).map(id => first(mate(id).name)).slice(0, 1).join('') || '숙소'} → ` : ''}숙소 프런트`]);
+  return out;
+}
+SCREENS.kin = () => {
+  const t = T(); if (!t) return noTrip();
+  const k = knGet(t), ds = tripDays(t), n = ds.length, rs = F.kin.to, dd = dday(t), sent = Object.keys(k.log).filter(i => k.log[i] && +i < n).length, loc = knLocal(t, k.time), today = dd.k === 'now' ? dd.n - 1 : -1;
+  const big = !rs.length ? '받는 사람이 없어요' : dd.k === 'up' ? (k.info ? `출발하면 매일 ${k.time}에 안부를 보내요` : '출발 전에 여행 정보를 보내 두세요') : dd.k === 'now' ? (k.log[today] ? `오늘 안부를 보냈어요` : `오늘 ${k.time}에 안부를 보내요`) : `다녀왔어요 · 안부 ${sent}번 보냄`;
+  const hd = `<section class="card"><div class="ch"><h2>집에 알리기</h2><button type="button" class="btn sm" data-a="knSend">${ic('share', 'sm')}안부 보내기</button></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${dd.txt}</span><b class="ps-big">${big}</b><span class="sm">받는 사람 ${rs.length}명 · 한국 시각 <span class="num">${k.time}</span>${loc ? ` (현지 <span class="num">${loc}</span>)` : ''}</span></div>
+      <div class="stat3" style="margin-top:10px"><div><span>받는 사람</span><b>${rs.length}명</b></div><div><span>보낸 안부</span><b>${sent}/${n}</b></div><div><span>여행 정보</span><b><span class="t19w">${k.info ? (k.infoPend ? '보낼 예정' : '보냄') : '아직'}</span></b></div></div>
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="knTime">${ic('clock', 'sm')}안부 시각 바꾸기</button></div></section>`;
+  const row = (r, i) => `<li><div class="li ps-li"><span class="ico c1">${ic('kin')}</span><span class="grow"><b>${esc(r.n)}${r.rel ? ` · ${esc(r.rel)}` : ''}</b><span class="s num">${esc(r.ph)}</span>
+      <span class="tag">연락 순서 ${i + 1}</span>${(r.sh || []).map(s => `<span class="tag mutd">${KN_SH[s]}</span>`).join('')}</span>
+      <span class="acts">${i ? `<button type="button" class="ibtn" data-a="knUp" data-v="${r.id}" aria-label="${esc(r.n)} 연락 순서 올리기">${ic('up', 'sm')}</button>` : ''}<button type="button" class="btn sm sec" data-a="knEd" data-v="${r.id}" aria-label="${esc(r.n)} 고치기">고치기</button><button type="button" class="ibtn" data-a="knDel" data-v="${r.id}" aria-label="${esc(r.n)} 지우기">${ic('trash', 'sm')}</button></span></div></li>`;
+  const ppl = `<section class="card"><div class="ch"><h2>받는 사람</h2><button type="button" class="btn sm sec" data-a="knNew">${ic('plus', 'sm')}더하기</button></div>${rs.length ? `<ul class="list kn-list">${rs.map(row).join('')}</ul>`
+      : empty('kin', '받는 사람이 없어요', '집에 남은 가족을 더하면 여행 정보와 안부를 보내요', `<button type="button" class="btn sm" data-a="knNew">${ic('plus', 'sm')}받는 사람 더하기</button>`)}</section>`;
+  const it = knInfoTxt(t);
+  const info = `<section class="card"><div class="ch"><h2>출발 전 여행 정보</h2>${k.info ? `<span class="tag ${k.infoPend ? 'warn' : ''}">${k.infoPend ? '보낼 예정' : `${esc(k.info)} 보냄`}</span>` : ''}</div>
+      ${rs.length && it.length ? `<div class="kn-msg">${it.map(x => `<p class="sm"><b>${x[0]}</b> · ${esc(x[1])}</p>`).join('')}</div><div class="acts" style="margin-top:10px"><button type="button" class="btn sm${k.info ? ' sec' : ''}" data-a="knInfo">${ic('share', 'sm')}${k.info ? '다시 보내기' : '여행 정보 보내기'}</button></div>`
+        : `<p class="sm mut">받는 사람과 받을 정보를 고르면 여기에 미리 보여 드려요.</p>`}</section>`;
+  const dayRow = (d, i) => { const l = k.log[i];
+    return `<li><div class="li ps-li"><span class="ico ${l ? 'c3' : i === today ? 'c4' : ''}">${ic(l ? 'check' : 'cal')}</span><span class="grow"><b>${i + 1}일차 · ${md(d)}</b><span class="s">${esc(l ? l.txt : knAuto(t, i))}</span>
+      ${l ? `<span class="tag ${l.pend ? 'warn' : ''}">${l.pend ? '보낼 예정' : `${esc(l.at)} 보냄`}${l.ph ? ` · 사진 ${l.ph}장` : ''}</span>` : i === today ? '<span class="tag warn">오늘</span>' : ''}</span>
+      ${!l ? `<span class="acts"><button type="button" class="btn sm sec" data-a="knSend" data-v="${i}" aria-label="${i + 1}일차 안부 보내기">보내기</button></span>` : ''}</div></li>`; };
+  const days = `<section class="card"><div class="ch"><h2>날마다 안부</h2></div><p class="sm mut" style="margin-bottom:8px">그날 일정으로 문구를 채워 드려요. 보내기 전에 고칠 수 있어요.</p><ul class="list kn-list">${ds.map(dayRow).join('')}</ul></section>`;
+  const sos = `<section class="card"><div class="ch"><h2>연락이 안 될 때</h2></div><p class="sm">${rs.length ? `안부가 <span class="num">${k.time}</span>에서 2시간 넘게 없으면 ${esc(rs[0].n)}${__jo(rs[0].n, '이(가)')} ${esc(first(mate(D.me).name))}에게 먼저 전화하고, 안 되면 ${t.mates.length > 1 ? `${esc(first(mate(t.mates.find(id => id !== D.me)).name))} → ` : ''}숙소 순서로 연락해요.` : '받는 사람을 더하면 연락 순서를 정해 드려요.'}</p>
+      <div class="acts" style="margin-top:10px"><button type="button" class="btn sm sec" data-a="go" data-v="sos">${ic('shield', 'sm')}비상 안내</button><button type="button" class="btn sm sec" data-a="go" data-v="addr">${ic('pin', 'sm')}주소 카드</button></div></section>`;
+  return `<div class="grid2"><div class="stack">${hd}${ppl}${info}</div><div class="stack">${days}${sos}</div></div>`;
+};
+W.kin = t => {
+  if (!t) return '';
+  const k = knGet(t), n = tripDays(t).length, sent = Object.keys(k.log).filter(i => k.log[i] && +i < n).length;
+  return `<section class="card"><div class="ch"><h2>집에 알리기</h2><button type="button" class="link" data-a="go" data-v="kin">자세히</button></div><span class="sm mut">받는 사람 ${F.kin.to.length}명 · 매일 ${k.time}</span>
+    <div class="ps-big" style="margin-top:4px">안부 ${sent}/${n}번</div><p class="sm mut" style="margin:2px 0 0">${k.info ? `여행 정보 ${esc(k.info)} 보냄` : '여행 정보를 아직 안 보냈어요'}</p></section>`;
+};
+function knForm(x) {
+  const o = x || { n: '', rel: '', ph: '', sh: ['fl', 'stay', 'sos'] };
+  openMd(`${mdHead(x ? '받는 사람 고치기' : '받는 사람 더하기')}<form data-form="knF" data-v="${x ? x.id : ''}" novalidate>
+    <div class="ap-two">${fld('knfN', '부르는 이름', `<input id="knfN" class="inp" maxlength="12" value="${esc(o.n)}" placeholder="예: 외할머니">`)}${fld('knfR', '관계', `<input id="knfR" class="inp" maxlength="16" value="${esc(o.rel || '')}" placeholder="예: 서하 어머니">`, '비워도 돼요')}</div>
+    ${fld('knfP', '휴대폰 번호', `<input id="knfP" class="inp num" inputmode="tel" maxlength="13" value="${esc(o.ph)}" placeholder="010-0000-0000">`)}
+    <fieldset class="fld"><legend>받을 정보</legend><div class="ckrow" id="knfS">${Object.keys(KN_SH).map(k => `<label class="ck"><input type="checkbox" value="${k}" ${o.sh.includes(k) ? 'checked' : ''}>${KN_SH[k]}</label>`).join('')}</div><span class="err" id="knfSE"></span></fieldset>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">${x ? '저장' : '더하기'}</button></div></form>`);
+}
+function knSendForm(day) {
+  const t = T(), k = knGet(t), n = tripDays(t).length, dd = dday(t), d0 = day != null ? day : dd.k === 'now' ? dd.n - 1 : Math.max(0, [...Array(n).keys()].find(i => !k.log[i]) || 0);
+  openMd(`${mdHead('안부 보내기')}<form data-form="knSF" novalidate>
+    <p class="sm mut" style="margin-bottom:10px">${F.kin.to.map(r => esc(r.n)).join(' · ')}에게 보내요.</p>
+    <div class="ap-two">${fld('knsD', '언제 안부', `<select id="knsD" class="inp">${tripDays(t).map((d, i) => `<option value="${i}" ${i === d0 ? 'selected' : ''}>${i + 1}일차 · ${t19Dt(pd(d))}${k.log[i] ? ' (보냄)' : ''}</option>`).join('')}</select>`)}${fld('knsP', '사진', `<select id="knsP" class="inp">${[0, 1, 2, 3].map(v => `<option value="${v}" ${v === 2 ? 'selected' : ''}>${v ? `${v}장` : '없음'}</option>`).join('')}</select>`)}</div>
+    ${fld('knsT', '보낼 말', `<textarea id="knsT" class="inp" maxlength="120" rows="3">${esc(knAuto(t, d0))}</textarea>`, '120자까지')}
+    <div class="acts" style="margin-bottom:8px"><button type="button" class="btn sm sec" data-a="knAuto">${ic('reset', 'sm')}그날 일정으로 다시 채우기</button></div>
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">보내기</button></div></form>`);
+}
+function knTimeForm() {
+  const k = knGet(T());
+  openMd(`${mdHead('안부 시각')}<form data-form="knTF" novalidate>
+    ${fld('kntT', '한국 시각', `<input id="kntT" class="inp num" inputmode="numeric" maxlength="5" value="${k.time}" placeholder="21:00">`, '받는 가족이 보기 편한 시각 · 24시간제')}
+    <div class="md-f"><button type="button" class="btn sec" data-a="mdX">취소</button><button type="submit" class="btn">저장</button></div></form>`);
+}
+
+/* ---------- 10종19차: 실시간 연결 — 데모 이벤트 '항공편 지연 소식'·'집에서 안부 물음', 오프라인 대기열 처리, AI 답 추가, 위젯 ---------- */
+RT_EV.fdelay = ['항공편 지연 소식', 'pdelay'];
+RT_EV.kinask = ['집에서 안부 물음', 'kin'];
+Object.assign(RT_DONE, {
+  school: ref => { Object.values(F.school.d).forEach(s => (s.kids || []).forEach(k => { if (k.id === ref) delete k.pend; if (k.id + '-r' === ref) delete k.repPend; })); },
+  delay: ref => { Object.values(F.delay.d).forEach(d => (d.ev || []).forEach(e => { if (e.id === ref) delete e.pend; })); },
+  kin: ref => { Object.values(F.kin.d).forEach(k => { if (ref === k.infoRef) delete k.infoPend; Object.values(k.log || {}).forEach(l => { if (l && l.id === ref) delete l.pend; }); }); }
+});
+const rtFlush17 = rtFlush;
+rtFlush = function () { const n = rtFlush17(); T19K.forEach(t19Save); return n; };   // 10종19차: 대기열을 보낸 뒤 새 저장소도 함께 저장
+const rtEmit17 = rtEmit;
+rtEmit = function (k) {
+  if (k !== 'fdelay' && k !== 'kinask') return rtEmit17(k);
+  const t = T(); if (!t) return; let a = null;
+  if (k === 'fdelay') {
+    const b = dlFl(t).find(x => !dlOpen(t).some(e => e.bk === x.id)); if (!b) { toast(dlFl(t).length ? '모든 항공편에 지연 기록이 있어요' : '이 여행엔 항공 예약이 없어요'); return; }
+    const e = { id: 'dl' + Date.now(), bk: b.id, kind: 'late', min: 150, memo: '항공사 알림 (모의)', at: todayS(), calls: {}, docs: [], sent: '', fixed: '' }; dlGet(t).ev.push(e); t19Save('delay');
+    a = { cat: 'book', title: `${b.title} 출발이 2시간 30분 늦어져요`, body: `${md(b.date)} ${b.time} → ${waHM((hm(b.time) + 150) % 1440)} · 걸리는 예약 ${dlHit(t, b, 'late', 150).length}개 (모의)`, r: 'delay' };
+  } else {
+    const r = F.kin.to[0]; if (!r) { toast('받는 사람이 없어요'); return; }
+    a = { cat: 'mate', title: `${r.n}${__jo(r.n, '이(가)')} 안부를 물었어요`, body: '“잘 지내고 있니? 아이들 감기 조심하고” · 집에 알리기에서 답해 주세요 (모의)', r: 'kin' };
+  }
+  Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
+  toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+};
+window.__rt.emit = k => rtEmit(k);   // 10종19차: 데모 훅도 새 이벤트를 쓰게
+const aiAnswer17 = aiAnswer;
+aiAnswer = function (q) {
+  const t = T(), has = (...w) => w.some(x => q.indexOf(x) >= 0);
+  if (t && has('체험학습', '결석', '학교', '담임')) {
+    const s = scGet(t), nx = scNext(t, s);
+    return { a: s.kids.length ? `학교 빠지는 날은 ${scDays(t).length}일이에요. ${nx.big}. ${nx.sub}.` : '이 여행엔 학교 빠지는 아이가 없어요. 아이를 더하면 신청서 마감과 보고서를 챙겨 드려요.', links: [['학교 체험학습', 'school']] };
+  }
+  if (t && has('결항', '지연되', '비행기가 늦', '항공편 지연')) {
+    const fl = dlFl(t), op = dlOpen(t), e = op[0], b = e && dlBk(e.bk);
+    if (!fl.length) return { a: '이 여행엔 항공 예약이 없어요.', links: [['지연·결항 대처', 'delay']] };
+    if (e && b) { const hs = dlHit(t, b, e.kind, e.min); return { a: `${b.title}${__jo(b.title, '이(가)')} ${dlLbl(e)}예요. 걸리는 예약·일정 ${hs.length}개${hs.length ? `(${hs.map(h => h.n).join(', ')})` : ''}에 연락하세요.${dlIns(e) ? ' 4시간이 넘어서 여행자 보험 지연 보상 서류를 챙기세요(모의).' : ''}`, links: [['지연·결항 대처', 'delay']] }; }
+    const hs = dlHit(t, fl[0], 'late', 180);
+    return { a: `${fl[0].title}${__jo(fl[0].title, '이(가)')} 3시간 늦으면 ${hs.length ? `${hs.map(h => h.n).join(', ')}에 연락해야 해요` : '걸리는 예약이 없어요'}. 4시간이 넘으면 보험 보상 서류를 챙기세요(모의).`, links: [['지연·결항 대처', 'delay']] };
+  }
+  if (t && has('안부', '집에 알', '할머니', '부모님께')) {
+    const k = knGet(t), rs = F.kin.to;
+    return { a: rs.length ? `${rs.map(r => r.n).join('·')}에게 매일 ${k.time}에 안부를 보내요.${k.info ? '' : ' 출발 전에 항공편·숙소 같은 여행 정보를 한 번 보내 두세요.'}` : '받는 사람이 없어요. 집에 남은 가족을 더하면 여행 정보와 안부를 보내요.', links: [['집에 알리기', 'kin']] };
+  }
+  return aiAnswer17(q);
+};
+AIQ.push('체험학습 언제까지 내?', '비행기가 늦어지면?', '할머니께 안부 보내야 해');
+WIDGETS.push(['school', '학교 체험학습'], ['delay', '지연·결항 대처'], ['kin', '집에 알리기']);
+
+/* ---------- 10종19차: 동작 · 제출 ---------- */
+const scSv = () => { t19Save('school'); render(); }, dlSv = () => { t19Save('delay'); render(); }, knSv = () => { t19Save('kin'); render(); };
+const scFind = id => { const t = T(); return t ? scGet(t).kids.find(x => x.id === id) : null; }, dlFind = id => { const t = T(); return t ? dlGet(t).ev.find(x => x.id === id) : null; };
+Object.assign(A, {
+  scNew: () => { if (S.r !== 'school') go('school'); if (T()) scForm(); },
+  scEd: el => { const k = scFind(el.dataset.v); if (k) scForm(k); },
+  scSend: el => { const k = scFind(el.dataset.v); if (!k) return; const nm = first(mate(k.who).name);
+    if (k.kind !== 'kinder' && !k.purpose) { toast('신청서에 체험 목적을 먼저 적어 주세요'); scForm(k); setTimeout(() => setErr('scfP', '체험 목적을 적어 주세요'), 0); return; }
+    const ok = rtSend('school', k.id, k.kind === 'kinder' ? '결석 알림' : '체험학습 신청서'); k.sent = todayS(); if (ok) delete k.pend; else k.pend = true; scSv(); fcs(k.kind !== 'kinder' ? `[data-a="scOk"][data-v="${k.id}"]` : `[data-a="scEd"][data-v="${k.id}"]`);
+    toast(ok ? `${nm} ${k.kind === 'kinder' ? '결석 알림을' : '신청서를'} 보냈어요` : '오프라인이에요 · 연결되면 보낼게요', () => { k.sent = ''; delete k.pend; t17Undo(k.id); scSv(); }); },
+  scOk: el => { const k = scFind(el.dataset.v); if (!k) return; const was = k.ok; k.ok = was ? '' : todayS(); scSv(); fcs(`[data-a="scOk"][data-v="${k.id}"]`);
+    toast(was ? '승인 표시를 취소했어요' : `${first(mate(k.who).name)} 체험학습 승인을 받았어요`, () => { k.ok = was; scSv(); }); },
+  scRep: el => { const k = scFind(el.dataset.v); if (k) scRepForm(k); },
+  scFill: () => { const t = T(); let c = 0; tripDays(t).forEach((d, i) => { const e = document.getElementById('scr' + i); if (e && !e.value.trim()) { const v = scDayTxt(t, i); if (v) { e.value = v + ' 다녀옴'; c++; } } }); toast(c ? `빈 날 ${c}일을 일정으로 채웠어요` : '채울 일정이 없어요'); },
+  scRepSend: el => { const t = T(), k = scFind(el.dataset.v); if (!k) return; if (!k.ok) { toast('담임 승인을 받은 뒤에 내요'); return; }
+    if (!scFill(k)) { toast('배운 점을 하루 이상 적어 주세요'); scRepForm(k); return; }
+    const ok = rtSend('school', k.id + '-r', '체험학습 보고서'); k.repSent = todayS(); if (ok) delete k.repPend; else k.repPend = true; scSv(); $('#pgT').focus();
+    toast(ok ? `${first(mate(k.who).name)} 결과 보고서를 냈어요 · ${scFill(k)}일 치` : '오프라인이에요 · 연결되면 낼게요', () => { k.repSent = ''; delete k.repPend; t17Undo(k.id + '-r'); scSv(); }); },
+  scDel: el => { const t = T(), s = scGet(t), k = scFind(el.dataset.v); if (!k) return;
+    confirmMd({ t: `${first(mate(k.who).name)} 체험학습을 지울까요?`, d: '신청 상태와 보고서 메모도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = s.kids.indexOf(k); s.kids.splice(i, 1); t17Undo(k.id); t17Undo(k.id + '-r'); scSv(); $('#pgT').focus();
+      toast('체험학습을 지웠어요', () => { s.kids.splice(i, 0, k); scSv(); }); }); },
+  dlNew: el => { if (S.r !== 'delay') go('delay'); const t = T(); if (!t) return; if (!dlFl(t).length) { toast('이 여행엔 항공 예약이 없어요'); return; } dlForm(null, el && el.dataset && el.dataset.v ? el.dataset.v : null); },
+  dlEd: el => { const e = dlFind(el.dataset.v); if (e) dlForm(e); },
+  dlCall: el => { const [id, h] = el.dataset.v.split('|'), e = dlFind(id); if (!e) return; e.calls = e.calls || {}; const was = e.calls[h]; if (was) delete e.calls[h]; else e.calls[h] = todayS(); dlSv(); fcs(`[data-a="dlCall"][data-v="${id}|${h}"]`);
+    toast(was ? '연락함 표시를 취소했어요' : '연락함으로 표시했어요', () => { if (was) e.calls[h] = was; else delete e.calls[h]; dlSv(); }); },
+  dlDoc: el => { const [id, i] = el.dataset.v.split('|'), e = dlFind(id); if (!e) return; e.docs = e.docs || []; const n = +i, on = !e.docs.includes(n); e.docs = on ? e.docs.concat(n) : e.docs.filter(x => x !== n); dlSv(); fcs(`[data-a="dlDoc"][data-v="${id}|${i}"]`); },
+  dlSend: el => { const t = T(), e = dlFind(el.dataset.v); if (!e) return; const b = dlBk(e.bk), ok = rtSend('delay', e.id, '지연 소식 알리기'); e.sent = todayS(); if (ok) delete e.pend; else e.pend = true; dlSv(); $('#pgT').focus();
+    toast(ok ? `${t.mates.length > 2 ? '가족' : '동행자'}에게 ${b ? b.title : '항공편'} ${dlLbl(e)} 소식을 알렸어요` : '오프라인이에요 · 연결되면 알릴게요', () => { e.sent = ''; delete e.pend; t17Undo(e.id); dlSv(); }); },
+  dlFix: el => { const e = dlFind(el.dataset.v); if (!e) return; const was = e.fixed; e.fixed = was ? '' : todayS(); dlSv(); $('#pgT').focus();
+    toast(was ? '다시 열었어요' : '지연 대처를 정리했어요', () => { e.fixed = was; dlSv(); }); },
+  dlDel: el => { const d = dlGet(T()), e = dlFind(el.dataset.v); if (!e) return; const b = dlBk(e.bk);
+    confirmMd({ t: `${esc(b ? b.title : '항공편')} 지연 기록을 지울까요?`, d: '연락함 표시와 보험 서류 체크도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = d.ev.indexOf(e); d.ev.splice(i, 1); t17Undo(e.id); dlSv(); $('#pgT').focus();
+      toast('지연 기록을 지웠어요', () => { d.ev.splice(i, 0, e); dlSv(); }); }); },
+  knNew: () => { if (S.r !== 'kin') go('kin'); if (F.kin.to.length >= 6) { toast('받는 사람은 6명까지예요'); return; } knForm(); },
+  knEd: el => { const r = knFind(el.dataset.v); if (r) knForm(r); },
+  knUp: el => { const i = F.kin.to.findIndex(x => x.id === el.dataset.v); if (i < 1) return; const r = F.kin.to.splice(i, 1)[0]; F.kin.to.splice(i - 1, 0, r); knSv(); fcs(i - 1 ? `[data-a="knUp"][data-v="${r.id}"]` : `[data-a="knEd"][data-v="${r.id}"]`);
+    toast(`${r.n}${__jo(r.n, '을(를)')} 연락 순서 ${i}번으로 올렸어요`, () => { const j = F.kin.to.indexOf(r); F.kin.to.splice(j, 1); F.kin.to.splice(i, 0, r); knSv(); }); },
+  knDel: el => { const r = knFind(el.dataset.v); if (!r) return;
+    confirmMd({ t: `${esc(r.n)}${__jo(r.n, '을(를)')} 지울까요?`, d: '앞으로 안부와 여행 정보를 받지 않아요.', ok: '지우기', danger: true }, () => { const i = F.kin.to.indexOf(r); F.kin.to.splice(i, 1); knSv(); $('#pgT').focus();
+      toast('받는 사람을 지웠어요', () => { F.kin.to.splice(i, 0, r); knSv(); }); }); },
+  knSend: el => { if (S.r !== 'kin') go('kin'); const t = T(); if (!t) return; if (!F.kin.to.length) { toast('받는 사람을 먼저 더해 주세요'); return; } knSendForm(el && el.dataset && el.dataset.v !== undefined && el.dataset.v !== '' ? +el.dataset.v : null); },
+  knAuto: () => { const t = T(), d = +val('knsD'), e = document.getElementById('knsT'); if (e) { e.value = knAuto(t, d); e.focus(); } },
+  knTime: () => { if (T()) knTimeForm(); },
+  knInfo: () => { const t = T(), k = knGet(t); if (!F.kin.to.length) { toast('받는 사람을 먼저 더해 주세요'); return; } const was = { info: k.info, infoPend: k.infoPend, infoRef: k.infoRef }, ref = 'kni' + Date.now(), ok = rtSend('kin', ref, '여행 정보 보내기');
+    k.info = todayS(); k.infoRef = ref; if (ok) delete k.infoPend; else k.infoPend = true; knSv(); fcs('[data-a="knInfo"]');
+    toast(ok ? `${F.kin.to.map(r => r.n).join('·')}에게 여행 정보를 보냈어요` : '오프라인이에요 · 연결되면 보낼게요', () => { t17Undo(ref); Object.assign(k, was); if (!was.infoPend) delete k.infoPend; knSv(); }); }
+});
+Object.assign(SUBMIT, {
+  scF(f) {
+    const t = T(), s = scGet(t), id = f.dataset.v, x = id ? scFind(id) : null, who = val('scfW'), kind = SC_KIND[val('scfK')] ? val('scfK') : 'elem', org = val('scfO'), purpose = val('scfP'), guard = val('scfG'), u = val('scfU') || '0', l = val('scfL');
+    const left = l && /^\d{1,2}$/.test(l) && /^\d{1,2}$/.test(u) ? +l - +u - scDays(t).length : null;
+    const ok1 = setErr('scfW', !t.mates.includes(who) ? '아이를 골라 주세요' : s.kids.some(k => k.who === who && k !== x) ? '이미 적은 아이예요' : ''), ok2 = setErr('scfO', !org ? '학교·반을 적어 주세요' : org.length < 2 ? '조금 더 자세히 적어 주세요' : ''),
+      ok3 = setErr('scfP', kind !== 'kinder' && !purpose ? '체험 목적을 적어 주세요' : ''), ok4 = setErr('scfU', !/^\d{1,2}$/.test(u) ? '0~99 사이 숫자로 적어 주세요' : ''),
+      ok5 = setErr('scfL', l && (!/^\d{1,2}$/.test(l) || +l < 1) ? '1~99 사이 숫자로 적어 주세요' : left != null && left < 0 ? `쓸 수 있는 날을 ${-left}일 넘어요 · 학교에 먼저 물어보세요` : '');
+    if (!ok1 || !ok2 || !ok3 || !ok4 || !ok5) { const fe = f.querySelector('[aria-invalid="true"]'); if (fe) fe.focus(); return false; }
+    const o = { who, kind, org, purpose, guard: t.mates.includes(guard) ? guard : D.me, used: +u, lim: l ? +l : 0 };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); scSv(); fcs(`[data-a="scEd"][data-v="${x.id}"]`); toast('체험학습을 고쳤어요', () => { Object.assign(x, was); scSv(); }); return true; }
+    const y = Object.assign({ id: 'sc' + Date.now(), sent: '', ok: '', notes: {}, repSent: '' }, o); s.kids.push(y); closeMd(); scSv(); $('#pgT').focus();
+    toast(`${first(mate(who).name)} ${SC_KIND[kind][0]}${__jo(SC_KIND[kind][0], '을(를)')} 더했어요 · 마감 ${t19Dt(scDue(t, y))}`, () => { s.kids = s.kids.filter(z => z.id !== y.id); scSv(); }); return true;
+  },
+  scRF(f) {
+    const t = T(), k = scFind(f.dataset.v); if (!k) return false; const n = tripDays(t).length, notes = {};
+    for (let i = 0; i < n; i++) { const v = val('scr' + i); if (v) notes[i] = v; }
+    if (!Object.keys(notes).length) { setErr('scr0', '하루 이상 적어 주세요'); const e = document.getElementById('scr0'); if (e) e.focus(); return false; }
+    const was = k.notes; k.notes = notes; closeMd(); scSv(); fcs(`[data-a="scRep"][data-v="${k.id}"]`);
+    toast(`보고서를 저장했어요 · ${Object.keys(notes).length}/${n}일`, () => { k.notes = was; scSv(); }); return true;
+  },
+  dlF(f) {
+    const t = T(), d = dlGet(t), id = f.dataset.v, x = id ? dlFind(id) : null, bk = val('dlfB'), kind = val('dlfK') === 'cancel' ? 'cancel' : 'late', m = val('dlfM');
+    const ok1 = setErr('dlfB', !dlFl(t).some(b => b.id === bk) ? '항공편을 골라 주세요' : dlOpen(t).some(e => e.bk === bk && e !== x) ? '이 항공편은 이미 적었어요 · 고치기를 눌러 주세요' : ''),
+      ok2 = setErr('dlfM', kind === 'late' && (!/^\d{1,4}$/.test(m) || +m < 10 || +m > 1440) ? '10~1440분 사이로 적어 주세요' : '');
+    if (!ok1 || !ok2) { const fe = f.querySelector('[aria-invalid="true"]'); if (fe) fe.focus(); return false; }
+    const o = { bk, kind, min: kind === 'late' ? +m : 0, memo: val('dlfN') }, b = dlBk(bk), hs = dlHit(t, b, o.kind, o.min);
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); dlSv(); $('#pgT').focus(); toast(`고쳤어요 · 걸리는 것 ${hs.length}개`, () => { Object.assign(x, was); dlSv(); }); return true; }
+    const y = Object.assign({ id: 'dl' + Date.now(), at: todayS(), calls: {}, docs: [], sent: '', fixed: '' }, o); d.ev.push(y); closeMd(); dlSv(); $('#pgT').focus();
+    toast(`${b.title} ${dlLbl(y)} · 걸리는 예약·일정 ${hs.length}개`, () => { d.ev = d.ev.filter(z => z.id !== y.id); dlSv(); }); return true;
+  },
+  knF(f) {
+    const id = f.dataset.v, x = id ? knFind(id) : null, n = val('knfN'), rel = val('knfR'), ph = val('knfP'), sh = [...document.querySelectorAll('#knfS input:checked')].map(i => i.value).filter(k => KN_SH[k]);
+    const ok1 = setErr('knfN', !n ? '부르는 이름을 적어 주세요' : F.kin.to.some(r => r.n === n && r !== x) ? '같은 이름이 있어요' : ''), ok2 = setErr('knfP', !/^01\d-?\d{3,4}-?\d{4}$/.test(ph) ? '010-0000-0000 모양으로 적어 주세요' : ''), e = document.getElementById('knfSE'), m = sh.length ? '' : '받을 정보를 하나 이상 골라 주세요';
+    if (e) e.textContent = m;
+    if (!ok1 || !ok2 || m) { const fe = f.querySelector('[aria-invalid="true"]') || (m ? f.querySelector('#knfS input') : null); if (fe) fe.focus(); return false; }
+    const p = ph.replace(/-/g, ''), o = { n, rel, ph: p.length === 11 ? `${p.slice(0, 3)}-${p.slice(3, 7)}-${p.slice(7)}` : `${p.slice(0, 3)}-${p.slice(3, 6)}-${p.slice(6)}`, sh };
+    if (x) { const was = Object.assign({}, x); Object.assign(x, o); closeMd(); knSv(); fcs(`[data-a="knEd"][data-v="${x.id}"]`); toast(`${n} 정보를 고쳤어요`, () => { Object.assign(x, was); knSv(); }); return true; }
+    const y = Object.assign({ id: 'kn' + Date.now() }, o); F.kin.to.push(y); closeMd(); knSv(); $('#pgT').focus();
+    toast(`${n}${__jo(n, '을(를)')} 더했어요 · 연락 순서 ${F.kin.to.length}`, () => { F.kin.to = F.kin.to.filter(z => z.id !== y.id); knSv(); }); return true;
+  },
+  knSF() {
+    const t = T(), k = knGet(t), d = +val('knsD'), txt = val('knsT'), ph = +val('knsP') || 0;
+    const ok1 = setErr('knsD', !(d >= 0 && d < tripDays(t).length) ? '날을 골라 주세요' : k.log[d] ? '이날 안부는 이미 보냈어요' : ''), ok2 = setErr('knsT', !txt ? '보낼 말을 적어 주세요' : '');
+    if (!ok1 || !ok2) { const fe = document.querySelector('[data-form="knSF"] [aria-invalid="true"]'); if (fe) fe.focus(); return false; }
+    const l = { id: 'knl' + Date.now(), txt, ph, at: todayS() }, ok = rtSend('kin', l.id, '안부 보내기'); if (!ok) l.pend = true; k.log[d] = l; closeMd(); knSv(); $('#pgT').focus();
+    toast(ok ? `${d + 1}일차 안부를 보냈어요` : '오프라인이에요 · 연결되면 보낼게요', () => { delete k.log[d]; t17Undo(l.id); knSv(); }); return true;
+  },
+  knTF() {
+    const k = knGet(T()), v = val('kntT');
+    if (!setErr('kntT', !/^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? '21:00처럼 24시간제로 적어 주세요' : '')) return false;
+    const was = k.time; k.time = v; closeMd(); knSv(); fcs('[data-a="knTime"]');
+    toast(`안부 시각을 ${v}${__jo(v, '(으)로')} 바꿨어요`, () => { k.time = was; knSv(); }); return true;
   }
 });
 

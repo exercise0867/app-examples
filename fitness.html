@@ -565,6 +565,27 @@ kbd { font: 600 11.5px/1 var(--fd); padding: 3px 6px; border-radius: 6px; border
 .t17if { margin-top: 8px; }
 :is([data-concept="pixel"], [data-concept="win98"], [data-concept="brutal"], [data-concept="blueprint"]) .t17cal li i { border-radius: 0; }
 
+/* ===== 10종19차: 밀프렙 · 눈바디 · 동호회 경기 ===== */
+.t19ph { position: relative; display: grid; place-items: end center; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--rs); border: 1px solid var(--ln); background: linear-gradient(180deg, var(--sf2), var(--sf)); color: var(--mut); }
+.t19ph svg { width: 78%; height: auto; display: block; }
+.t19hid svg { filter: blur(9px); opacity: .55; }
+.t19ph-lk { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.t19ph-lk svg { width: 18px; height: 18px; filter: none; opacity: 1; }
+.t19empty { place-items: center; }
+.t19empty svg { width: 32px; }
+.t19pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
+.t19pair.t19one { grid-template-columns: minmax(0, 1fr); max-width: 200px; }
+.t19pair figure { margin: 0; min-width: 0; }
+.t19pair figcaption { margin-top: 6px; font-size: 13px; color: var(--mut); text-align: center; }
+.t19ov { position: relative; max-width: 220px; }
+.t19ov .t19top { position: absolute; inset: 0; background: transparent; border-color: transparent; color: var(--ink); }
+.t19ov > .t19ph:first-child { color: var(--mut); opacity: .55; }
+.t19ov > .t19ph:first-child .t19ph-lk { display: none; } /* 겹쳐 보기: 아래 사진의 '가림' 글자는 위 사진 것만 보이게 */
+.t19shot { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; }
+@media (max-width: 420px) { .t19shot { grid-template-columns: 96px minmax(0, 1fr); } }
+:is([data-concept="pixel"], [data-concept="win98"], [data-concept="brutal"], [data-concept="blueprint"], [data-concept="swiss"]) .t19ph { border-radius: 0; }
+[data-concept="riso"] .t19ph { border: 1.5px solid var(--rb1); border-radius: 3px; }
+
 /* ===== 모션 (화면 전환 · 토스트 · 대화상자) — 움직임 줄이기 설정이면 끔 ===== */
 @keyframes scrIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes pushIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
@@ -1789,7 +1810,7 @@ const FOODS = [
 const MEALS = [['b', '아침'], ['l', '점심'], ['d', '저녁'], ['s', '간식']];
 const NCAT = ['운동', '식단', '수면', '체중', '챌린지', '친구'];
 const NCIC = { 운동: 'dumbbell', 식단: 'meal', 수면: 'moon', 체중: 'scale', 챌린지: 'trophy', 친구: 'users' };
-const W_DEF = [['rings', '오늘의 활동 링'], ['today', '오늘의 운동'], ['meal', '식단 요약'], ['water', '물 마시기'], ['sleep', '어젯밤 수면'], ['weight', '체중 추이'], ['week', '이번 주 운동'], ['chal', '참여 중인 챌린지'], ['fast', '간헐적 단식'], ['run', '이번 주 러닝'], ['pr', '개인 기록'], ['bp', '혈압·맥박'], ['muscle', '부위 밸런스'], ['stretch', '스트레칭'], ['injury', '재활 중인 부상'], ['video', '운동 영상'], ['gear', '장비 교체 시기'], ['hrz', '심박 구간'], ['race', '대회 준비'], ['cycle', '주기 맞춤 운동'], ['pt', 'PT·이용권'], ['ftest', '체력 측정'], ['prog', '증량 도우미'], ['adapt', '상황 맞춤 운동'], ['drink', '음주·회식'], ['cad', '케이던스 훈련'], ['plate', '원판 계산'], ['back', '운동 복귀'], ['supp', '보충제 챙기기'], ['plat', '체중 정체기'], ['itv', '인터벌 타이머'], ['form', '자세 점검'], ['girth', '몸 둘레'], ['sweat', '수분 계획'], ['mate', '운동 약속'], ['eat', '외식 메뉴'], ['year', '올해 결산'], ['course', '내 코스'], ['setup', '기구 세팅'], ['swim', '이번 주 수영'], ['plan', '오늘 계획']]; /* 10종17차: 위젯 3개 더(세팅·수영·계획) */ /* 10종16차: 위젯 3개 더(외식·결산·코스) */ /* 10종12차: 위젯 3개 더(둘레·수분·약속) */ /* 10종10차: 위젯 3개 더(정체기·인터벌·자세) */ /* 10종9차: 위젯 3개 더(원판·복귀·보충제) */ /* 10종8차: 위젯 3개 더(맞춤 운동·음주·케이던스) */ /* 10종6차: 위젯 3개 더(PT·체력·증량) */ // 10종1차: 위젯 3개 추가 · 10종2차: 3개 더 · 10종3차: 3개 더(부상·영상·장비) · 10종5차: 3개 더(심박·대회·주기)
+const W_DEF = [['rings', '오늘의 활동 링'], ['today', '오늘의 운동'], ['meal', '식단 요약'], ['water', '물 마시기'], ['sleep', '어젯밤 수면'], ['weight', '체중 추이'], ['week', '이번 주 운동'], ['chal', '참여 중인 챌린지'], ['fast', '간헐적 단식'], ['run', '이번 주 러닝'], ['pr', '개인 기록'], ['bp', '혈압·맥박'], ['muscle', '부위 밸런스'], ['stretch', '스트레칭'], ['injury', '재활 중인 부상'], ['video', '운동 영상'], ['gear', '장비 교체 시기'], ['hrz', '심박 구간'], ['race', '대회 준비'], ['cycle', '주기 맞춤 운동'], ['pt', 'PT·이용권'], ['ftest', '체력 측정'], ['prog', '증량 도우미'], ['adapt', '상황 맞춤 운동'], ['drink', '음주·회식'], ['cad', '케이던스 훈련'], ['plate', '원판 계산'], ['back', '운동 복귀'], ['supp', '보충제 챙기기'], ['plat', '체중 정체기'], ['itv', '인터벌 타이머'], ['form', '자세 점검'], ['girth', '몸 둘레'], ['sweat', '수분 계획'], ['mate', '운동 약속'], ['eat', '외식 메뉴'], ['year', '올해 결산'], ['course', '내 코스'], ['setup', '기구 세팅'], ['swim', '이번 주 수영'], ['plan', '오늘 계획'], ['prep', '남은 도시락'], ['pic', '눈바디 사진'], ['club', '동호회 모임']]; /* 10종19차: 위젯 3개 더(도시락·눈바디·동호회) */ /* 10종17차: 위젯 3개 더(세팅·수영·계획) */ /* 10종16차: 위젯 3개 더(외식·결산·코스) */ /* 10종12차: 위젯 3개 더(둘레·수분·약속) */ /* 10종10차: 위젯 3개 더(정체기·인터벌·자세) */ /* 10종9차: 위젯 3개 더(원판·복귀·보충제) */ /* 10종8차: 위젯 3개 더(맞춤 운동·음주·케이던스) */ /* 10종6차: 위젯 3개 더(PT·체력·증량) */ // 10종1차: 위젯 3개 추가 · 10종2차: 3개 더 · 10종3차: 3개 더(부상·영상·장비) · 10종5차: 3개 더(심박·대회·주기)
 
 function seed(pid) {
   const pf = PERS[pid] || PERS.p1; seedN = 7 + Object.keys(PERS).indexOf(pid || 'p1') * 13; // 10종1차: 페르소나별 샘플
@@ -1853,7 +1874,7 @@ let D;
 // 10종1차: 지금 페르소나의 데이터 불러오기(없으면 그 페르소나 샘플)
 function loadD() { let d = null; try { const j = localStorage.getItem(dataKey(PID)); d = j ? JSON.parse(j) : null; } catch (e) { d = null; } if (!d || d.v !== 1) d = seed(PID); D = d; normD(); }
 function normD() { const ids = W_DEF.map(w => w[0]); const h = D.hw || {}; h.order = [...new Set((h.order || []).filter(x => ids.includes(x))), ...ids.filter(x => !(h.order || []).includes(x))]; h.hid = (h.hid || []).filter(x => ids.includes(x)); D.hw = h; if (!D.water) D.water = {}; if (!D.meals[TODAY]) D.meals[TODAY] = { b: [], l: [], d: [], s: [] }; if (D.steps[TODAY] == null) D.steps[TODAY] = 0;
-  if (D.prefs && D.prefs['건강'] == null) D.prefs['건강'] = true; if (!h.t2) { h.t2 = 1; if (PID !== 'p3' && !h.hid.includes('bp')) h.hid.push('bp'); } /* 10종2차: 알림 분류 '건강', 혈압 위젯은 최민호만 기본 표시 */ if (!h.t3) { h.t3 = 1; if (PID === 'p3') ['injury', 'gear'].forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종3차: 부상·장비가 없는 최민호는 두 위젯을 처음엔 숨김 */ if (!h.t5) { h.t5 = 1; (PID === 'p2' ? [] : PID === 'p3' ? ['race', 'cycle'] : ['cycle']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종5차: 주기 맞춤은 켠 사람(정다은)만, 대회가 없는 최민호는 대회 위젯도 처음엔 숨김 */ if (!h.t6) { h.t6 = 1; (PID === 'p1' ? ['ftest'] : PID === 'p2' ? ['prog'] : ['pt']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종6차: 페르소나마다 새 위젯 2개만 처음에 보이게 */ if (!h.t8) { h.t8 = 1; (PID === 'p3' ? ['cad'] : ['drink']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종8차: 음주·회식은 최민호만, 케이던스는 러닝하는 둘만 처음에 보이게 */ if (!h.t9) { h.t9 = 1; (PID === 'p1' ? ['back'] : PID === 'p2' ? ['plate', 'back'] : ['plate']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종9차: 원판은 바벨 하는 이서준, 복귀는 복귀 중인 최민호만 처음에 보이게 */ if (!h.t10) { h.t10 = 1; (PID === 'p3' ? ['itv', 'form'] : ['plat']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종10차: 정체기는 감량 중인 최민호만, 인터벌·자세는 운동하는 둘만 처음에 보이게 */ if (!h.t12) { h.t12 = 1; (PID === 'p2' ? ['girth'] : ['sweat']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종12차: 수분 계획은 러닝하는 정다은만, 둘레는 근력·감량하는 둘만 처음에 보이게 */ if (!h.t16) { h.t16 = 1; (PID === 'p1' ? ['course'] : PID === 'p2' ? ['eat'] : []).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종16차: 코스는 러닝·걷기 하는 둘만, 외식은 직장인 둘만 처음에 보이게 */ if (!h.t17) { h.t17 = 1; (PID === 'p1' ? ['swim'] : PID === 'p2' ? ['setup'] : []).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종17차: 수영은 정다은·최민호, 기구 세팅은 헬스장 다니는 둘만 처음에 보이게 */ }
+  if (D.prefs && D.prefs['건강'] == null) D.prefs['건강'] = true; if (!h.t2) { h.t2 = 1; if (PID !== 'p3' && !h.hid.includes('bp')) h.hid.push('bp'); } /* 10종2차: 알림 분류 '건강', 혈압 위젯은 최민호만 기본 표시 */ if (!h.t3) { h.t3 = 1; if (PID === 'p3') ['injury', 'gear'].forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종3차: 부상·장비가 없는 최민호는 두 위젯을 처음엔 숨김 */ if (!h.t5) { h.t5 = 1; (PID === 'p2' ? [] : PID === 'p3' ? ['race', 'cycle'] : ['cycle']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종5차: 주기 맞춤은 켠 사람(정다은)만, 대회가 없는 최민호는 대회 위젯도 처음엔 숨김 */ if (!h.t6) { h.t6 = 1; (PID === 'p1' ? ['ftest'] : PID === 'p2' ? ['prog'] : ['pt']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종6차: 페르소나마다 새 위젯 2개만 처음에 보이게 */ if (!h.t8) { h.t8 = 1; (PID === 'p3' ? ['cad'] : ['drink']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종8차: 음주·회식은 최민호만, 케이던스는 러닝하는 둘만 처음에 보이게 */ if (!h.t9) { h.t9 = 1; (PID === 'p1' ? ['back'] : PID === 'p2' ? ['plate', 'back'] : ['plate']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종9차: 원판은 바벨 하는 이서준, 복귀는 복귀 중인 최민호만 처음에 보이게 */ if (!h.t10) { h.t10 = 1; (PID === 'p3' ? ['itv', 'form'] : ['plat']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종10차: 정체기는 감량 중인 최민호만, 인터벌·자세는 운동하는 둘만 처음에 보이게 */ if (!h.t12) { h.t12 = 1; (PID === 'p2' ? ['girth'] : ['sweat']).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종12차: 수분 계획은 러닝하는 정다은만, 둘레는 근력·감량하는 둘만 처음에 보이게 */ if (!h.t16) { h.t16 = 1; (PID === 'p1' ? ['course'] : PID === 'p2' ? ['eat'] : []).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종16차: 코스는 러닝·걷기 하는 둘만, 외식은 직장인 둘만 처음에 보이게 */ if (!h.t17) { h.t17 = 1; (PID === 'p1' ? ['swim'] : PID === 'p2' ? ['setup'] : []).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종17차: 수영은 정다은·최민호, 기구 세팅은 헬스장 다니는 둘만 처음에 보이게 */ if (!h.t19) { h.t19 = 1; (PID === 'p2' ? ['prep', 'pic'] : PID === 'p3' ? ['club'] : []).forEach(x => { if (!h.hid.includes(x)) h.hid.push(x); }); } /* 10종19차: 도시락·눈바디는 이서준·최민호, 동호회는 모임 있는 둘만 처음에 보이게 */ }
 loadD();
 const save = () => { try { localStorage.setItem(dataKey(PID), JSON.stringify(D)); } catch (e) {} }; // 10종1차: 페르소나별 키
 const U = { route: { tab: 'home', stack: [] }, mday: 0, calM: 0, calSel: TODAY, metric: 'w', period: 'wk', nf: '전체' };
@@ -1994,7 +2015,7 @@ function scrWorkout() {
   <div class="ch"><h2 style="font-size:18px">내 루틴 <span class="mut num" style="font-weight:500">${D.routines.length}</span></h2><button class="btn sm" data-a="go" data-v="routine:new">${ic('plus')}새 루틴</button></div>
   ${D.routines.length ? `<div class="rtl">${D.routines.map(r => `<section class="card rt" aria-label="${esc(r.name)}"><div class="ch" style="margin:0"><h3>${esc(r.name)}</h3>${r === r0 ? '<span class="bdg">오늘</span>' : ''}</div><p>${r.days.length ? r.days.map(d => WD[d]).join('·') + '요일' : '요일 미정'} · ${r.ex.length}종목 · ${r.ex.reduce((a, e) => a + e.sets, 0)}세트</p><p>${r.ex.map(e => esc(e.n)).join(', ')}</p><div style="display:flex;gap:8px;margin-top:4px"><button class="btn sm" style="flex:1" data-a="start" data-v="${r.id}">${ic('play')}시작</button><button class="btn sec sm" data-a="go" data-v="routine:${r.id}" aria-label="${esc(r.name)} 편집">${ic('edit')}편집</button></div></section>`).join('')}</div>`
     : `<div class="card empty">${ic('dumbbell')}<b>루틴이 없어요</b><span>자주 하는 운동을 루틴으로 만들어 두면 바로 시작할 수 있어요.</span><button class="btn" data-a="go" data-v="routine:new">첫 루틴 만들기</button></div>`}
-  ${workT17Strip() /* 10종17차 */}<div style="height:18px"></div>
+  ${workT17Strip() /* 10종17차 */}${workT19Strip() /* 10종19차 */}<div style="height:18px"></div>
   ${card('최근 운동', D.hist.length ? D.hist.slice(-8).reverse().map(h => `<button class="rowb" data-a="wd" data-v="${h.id}"><span class="tic">${ic('dumbbell')}</span><span class="grow"><b>${esc(h.name)}</b><small>${relDay(h.d)} · ${h.dur}분 · ${h.sets}세트 · 볼륨 ${fmt(h.vol)}kg</small></span>${ic('chev')}</button>`).join('') : `<div class="empty">${ic('clock')}<b>아직 운동 기록이 없어요</b></div>`, `<button class="lnk" data-a="tab" data-v="log">전체 기록</button>`)}`;
 }
 
@@ -2055,7 +2076,7 @@ function scrMeal() {
   <div class="g2"><section class="card" aria-label="섭취 요약"><div class="ch"><h2>섭취 요약</h2><span class="bdg">목표 ${fmt(g)}kcal</span></div>
     <div class="rings" style="gap:18px">${ringSvg([s.k / g, s.p / 130, s.c / 275]).replace('viewBox', 'style="width:120px;height:120px" viewBox')}<div class="lg"><p><span class="big num">${fmt(s.k)}</span> <span class="mut">kcal</span></p><p class="${s.k > g ? 'bad' : 'mut'}" style="font-size:13.5px">${s.k > g ? `목표보다 ${fmt(s.k - g)}kcal 많아요` : `${fmt(g - s.k)}kcal 남았어요`}</p></div></div>
     <div class="macro" style="margin-top:14px"><div><span>탄수화물</span>${bar(s.c, 275, 'var(--ring3)')}<span class="num">${s.c} / 275g</span></div><div><span>단백질</span>${bar(s.p, 130, 'var(--ring2)')}<span class="num">${s.p} / 130g</span></div><div><span>지방</span>${bar(s.f, 70, 'var(--ring1)')}<span class="num">${s.f} / 70g</span></div></div></section>
-  ${mealEatStrip(d) /* 10종16차 */}${d === TODAY ? card('물 마시기', wWater()) : ''}
+  ${mealEatStrip(d) /* 10종16차 */}${mealPrepStrip(d) /* 10종19차 */}${d === TODAY ? card('물 마시기', wWater()) : ''}
   ${MEALS.map(([k, nm]) => { const items = m[k] || [], kc = items.reduce((a, x) => a + x.k, 0); return `<section class="card" aria-label="${nm}"><div class="ch"><h2>${nm} <span class="mut num" style="font-weight:500;font-size:14px">${fmt(kc)}kcal</span></h2><button class="btn sec sm" data-a="addfood" data-v="${k}" aria-label="${nm}에 음식 추가">${ic('plus')}추가</button></div>
     ${items.length ? items.map(x => `<div class="food"><span class="grow">${esc(x.n)}<small>탄 ${x.c}g · 단 ${x.p}g · 지 ${x.f}g</small></span><span class="num">${fmt(x.k)}kcal</span><button class="ib" data-a="delfood" data-v="${k}:${x.id}" aria-label="${esc(x.n)} 삭제">${ic('x')}</button></div>`).join('')
       : `<p class="mut" style="font-size:14px">아직 기록이 없어요.</p>`}</section>`; }).join('')}</div>`;
@@ -2108,7 +2129,7 @@ function scrBody() {
   <section class="card" aria-label="오늘 기록하기"><div class="ch"><h2>오늘 기록하기</h2></div>
     <div style="display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))">${[['w', '체중(kg)', '74.2'], ['fat', '체지방률(%)', '20.1'], ['mus', '골격근량(kg)', '33.6']].map(([k, l, ph]) => `<div class="fld"><label for="bd-${k}">${l}${k === 'w' ? '' : ' · 선택'}</label><input id="bd-${k}" class="inp" type="number" inputmode="decimal" step="0.1" placeholder="${ph}" value="${esc(f[k])}" data-in="bd${k}" ${f.err[k] ? `aria-invalid="true" aria-describedby="bd-${k}-e"` : ''}>${f.err[k] ? `<p class="err" id="bd-${k}-e">${f.err[k]}</p>` : ''}</div>`).join('')}</div>
     <button class="btn wide" style="margin-top:16px" data-a="bdsave">${ic('check')}기록 저장</button></section>
-  ${card('최근 기록', D.body.length ? D.body.slice(-6).reverse().map(x => `<div class="row"><span class="grow"><b class="num">${x.w}kg</b><small>${relDay(x.d)} · 체지방 ${x.fat}% · 골격근 ${x.mus}kg</small></span><button class="ib" data-a="delBody" data-v="${x.id}" aria-label="${md(x.d)} 체중 기록 삭제">${ic('trash')}</button></div>`).join('') : `<div class="empty">${ic('scale')}<b>체중 기록이 없어요</b></div>`)}</div>`;
+  ${card('최근 기록', D.body.length ? D.body.slice(-6).reverse().map(x => `<div class="row"><span class="grow"><b class="num">${x.w}kg</b><small>${relDay(x.d)} · 체지방 ${x.fat}% · 골격근 ${x.mus}kg</small></span><button class="ib" data-a="delBody" data-v="${x.id}" aria-label="${md(x.d)} 체중 기록 삭제">${ic('trash')}</button></div>`).join('') : `<div class="empty">${ic('scale')}<b>체중 기록이 없어요</b></div>`)}</div>${bodyPicStrip() /* 10종19차 */}`;
 }
 
 /* ===== 화면: 목표 · 챌린지 ===== */
@@ -2226,6 +2247,7 @@ function rtFlush() {
     if (rtFlushT12(it)) return; // 10종12차: 운동 약속 제안·답장 보내기
     if (rtFlushT16(it)) return; // 10종16차: 결산 카드·축하·코스 공유 보내기
     if (rtFlushT17(it)) return; // 10종17차: 세팅·수영 기록·계획 알림 보내기
+    if (rtFlushT19(it)) return; // 10종19차: 장보기 목록·사진·참석 응답·경기 결과 보내기
     if (it.k !== 'coach') return;
     const mine = it.pid === PID, all = mine ? null : tall('coach'), st = mine ? T.coach : (all[it.pid] || { msgs: [] }), m = st.msgs.find(x => x.id === it.v);
     if (m) { m.st = 'sent'; st.msgs.splice(st.msgs.indexOf(m) + 1, 0, { id: uid(), who: 'ai', ...(mine ? coachAnswer(m.t) : { t: '다시 연결돼서 질문을 받았어요. 이 사용자로 바꾼 뒤 다시 물어봐 주세요.', acts: [] }) }); }
@@ -2245,6 +2267,7 @@ function rtEmit(k) {
   if (k === 'mate' || k === 'sweat') return rtEmitT12(k); // 10종12차: 데모 이벤트
   if (k === 'eat' || k === 'year' || k === 'course') return rtEmitT16(k); // 10종16차: 데모 이벤트
   if (k === 'setup' || k === 'swim' || k === 'plan') return rtEmitT17(k); // 10종17차: 데모 이벤트
+  if (k === 'prep' || k === 'pic' || k === 'club') return rtEmitT19(k); // 10종19차: 데모 이벤트
   if (k === 'cheer') { const n = ['박도윤', '최유나', '윤서아'][D.noti.length % 3]; D.noti.unshift({ id: uid(), c: '친구', t: `${n}님이 실시간으로 응원을 보냈어요`, ago: '방금', go: ['rank'], r: false }); toast(`${n}님이 응원을 보냈어요`); }
   else if (k === 'chal') { const c = D.chal.find(x => x.on); if (c) c.prog = Math.min(c.goal, c.prog + Math.ceil(c.goal * .03)); D.noti.unshift({ id: uid(), c: '챌린지', t: c ? `${c.n} 진행률이 ${Math.round(c.prog / c.goal * 100)}%로 올랐어요` : '새 챌린지가 열렸어요', ago: '방금', go: ['goal'], r: false }); toast('챌린지 소식이 도착했어요'); }
   else if (k === 'sync') { D.steps[TODAY] = (D.steps[TODAY] || 0) + 1200; D.noti.unshift({ id: uid(), c: '운동', t: `워치에서 걸음 1,200보를 가져왔어요 · 오늘 ${fmt(D.steps[TODAY])}보`, ago: '방금', go: ['home'], r: false }); toast(`걸음 수를 동기화했어요 · 오늘 ${fmt(D.steps[TODAY])}보`); }
@@ -2280,6 +2303,7 @@ function heroNext() {
   if (h < 12 && !D.sleep.some(x => x.d === TODAY)) return ['moon', '지난밤 수면을 기록하세요', '잠든 시각과 일어난 시각만 적으면 돼요', 'go', 'sleep', '수면 기록하기'];
   const t16h = heroT16(); if (t16h) return t16h; // 10종16차: 12월 올해 결산(물 안내보다 먼저)
   const t17h = heroT17(); if (t17h) return t17h; // 10종17차: 저녁에 오늘 계획 체크
+  const t19h = heroT19(); if (t19h) return t19h; // 10종19차: 오늘까지 먹을 도시락
   if (water() < D.goals.water) return ['drop', `물 ${D.goals.water - water()}잔이 남았어요`, `지금 ${water()} / ${D.goals.water}잔`, 'water', '1', '물 한 잔 추가'];
   return ['check', '오늘 할 일을 모두 마쳤어요', '내일 루틴을 미리 보거나 코치에게 물어보세요', 'go', 'coach', 'AI 코치에게 묻기'];
 }
@@ -2307,6 +2331,7 @@ function heroHtml() {
 const CO_SUG = ['오늘 뭐 운동할까?', '단백질 충분히 먹었어?', '요즘 잠은 어때?', '체중 잘 줄고 있어?', '내 개인 기록 알려줘', '이번 주 러닝 어땠어?', '단식 중에 운동해도 돼?'];
 function coachAnswer(q) {
   const s = String(q).replace(/\s+/g, ''), r = todayRoutine(), sm = sumMeals(TODAY), b = lastBody();
+  const t19 = coachT19(s); if (t19) return t19; // 10종19차: 도시락·눈바디·동호회 질문
   const t17 = coachT17(s); if (t17) return t17; // 10종17차: 기구 세팅·수영·미루기 질문
   const t16 = coachT16(s); if (t16) return t16; // 10종16차: 외식·결산·코스 질문
   const t12 = coachT12(s); if (t12) return t12; // 10종12차: 둘레·땀·운동 약속 질문
@@ -6090,10 +6115,417 @@ app.addEventListener('keydown', e => { // 10종17차: 입력 칸 Enter로 저장
   if (m) { e.preventDefault(); A[m](); } });
 }
 
+/* ===== 10종19차: 새 기능 3개 — ① 밀프렙(주말 도시락 준비) ② 눈바디(몸 사진 비교) ③ 동호회 경기 기록 (저장 키 fitlog-t19-<기능>, 안에서 페르소나별) ===== */
+Object.assign(IC, { box: 'M4 8h16v11H4zM4 8l2-4h12l2 4M12 8v11M8 12h0M16 12h0', cam: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7', ball: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3.5 9.5c5 1 12 1 17 0M3.5 14.5c5-1 12-1 17 0M12 3c-3 5-3 13 0 18' }); // 10종19차: 새 아이콘
+Object.assign(TK, { prep: P + 't19-prep', pic: P + 't19-pic', club: P + 't19-club' }); // 10종19차
+const MPST = [['fridge', '냉장', 3], ['freezer', '냉동', 21]]; // 10종19차: 보관과 먹을 수 있는 날 수
+const MPMENU = [['닭가슴살 현미 도시락', 450, 40, 50, 9, '닭가슴살, 현미, 브로콜리'], ['연어 고구마 도시락', 520, 32, 55, 16, '연어, 고구마, 양배추'], ['소고기 브로콜리 덮밥', 560, 35, 62, 15, '소고기 우둔, 브로콜리, 잡곡밥'], ['저염 두부 채소볶음', 380, 24, 40, 12, '두부, 애호박, 파프리카'], ['계란 오트밀 컵', 320, 20, 38, 9, '계란, 오트밀, 우유']];
+const MPTO = ['가족', ...MTF.slice(0, 3)];
+const EYPOSE = [['front', '앞모습'], ['side', '옆모습'], ['back', '뒷모습']], EYEV = [7, 14, 28];
+const EYCOND = [['am', '아침 공복 · 화장실 다녀온 뒤'], ['light', '같은 장소 · 같은 조명'], ['wear', '같은 옷 · 같은 자세']];
+const EYTO = ['담당 트레이너', ...MTF.slice(0, 2)];
+const CBSP = [['bad', '배드민턴'], ['ten', '테니스'], ['fut', '풋살'], ['bas', '농구'], ['tt', '탁구'], ['vol', '배구']];
+const CBRPE = [[3, '가벼웠어요'], [5, '적당했어요'], [7, '힘들었어요'], [9, '아주 힘들었어요']];
+const CBRES = [['win', '이겼어요'], ['lose', '졌어요'], ['draw', '비겼어요'], ['none', '기록 안 함']];
+const CBPAIN = [['knee', '무릎'], ['ankle', '발목'], ['shoulder', '어깨'], ['elbow', '팔꿈치'], ['wrist', '손목'], ['back', '허리']];
+const CBRSVP = [['go', '갈게요'], ['no', '못 가요'], ['maybe', '아직 몰라요']];
+Object.assign(TSEED, { // 10종19차: 이서준 도시락 2번·사진 5장·회사 풋살 · 정다은 동네 배드민턴(사진·도시락 없음) · 최민호 저염 반찬(오늘까지)·사진 2장(모임 없음)
+  prep: pid => { const mk = (o, mi, cnt, st, eat, memo) => { const m = MPMENU[mi]; return { id: uid(), n: m[0], made: ds(addD(o)), cnt, st, k: m[1], p: m[2], c: m[3], f: m[4], eat: eat.map(([eo, slot]) => ({ d: ds(addD(eo)), slot })), toss: 0, memo: memo || '' }; };
+    if (pid === 'p1') return { sent: [], shop: [['닭가슴살 1kg', false], ['현미 2kg', false], ['브로콜리 2송이', true], ['방울토마토', false]], list: [mk(-9, 2, 4, 'freezer', [[-6, 'l'], [-3, 'l']], '먹기 전날 냉장실로 옮기기'), mk(-1, 0, 5, 'fridge', [[0, 'l']], '')] };
+    if (pid === 'p3') return { sent: [], shop: [['두부 2모', false], ['애호박', false]], list: [mk(-3, 3, 3, 'fridge', [[-2, 'd']], '간장은 반만')] };
+    return { sent: [], shop: [], list: [] }; },
+  pic: pid => { const mk = (o, pose, w, waist, v) => ({ id: uid(), d: ds(addD(o)), pose, w, waist, v, cond: ['am', 'light', 'wear'], memo: '' });
+    if (pid === 'p1') return { hide: true, every: 14, sent: [], list: [mk(-42, 'front', 78.6, 86, .62), mk(-42, 'side', 78.6, 86, .62), mk(-28, 'front', 78.0, 85, .57), mk(-14, 'front', 77.3, 84, .52), mk(-14, 'side', 77.3, 84, .52)] };
+    if (pid === 'p3') return { hide: true, every: 28, sent: [], list: [mk(-30, 'front', 86.4, 98, .8), mk(-2, 'front', 85.3, 96, .74)] };
+    return { hide: true, every: 14, sent: [], list: [] }; },
+  club: pid => { const nx = wd => { for (let o = 1; o <= 7; o++) if (addD(o).getDay() === wd) return ds(addD(o)); return ds(addD(7)); };
+    const mk = (o, sp, min, rpe, res, score, pain, memo) => ({ id: uid(), d: ds(addD(o)), sp, min, rpe, res, score, pain, memo: memo || '' });
+    if (pid === 'p2') return { name: '동네 배드민턴 클럽', sp: 'bad', next: { d: nx(6), time: '오전 10시', place: '구민 체육관', rsvp: null, chg: '' }, sent: [], list: [mk(-16, 'bad', 90, 5, 'win', '21:17', [], ''), mk(-9, 'bad', 90, 7, 'win', '21:15', [], '복식 3게임'), mk(-2, 'bad', 120, 9, 'lose', '18:21', ['knee'], '점프 스매시 하다 무릎이 시큰')] };
+    if (pid === 'p1') return { name: '회사 풋살 모임', sp: 'fut', next: { d: nx(4), time: '오후 8시', place: '회사 옆 풋살장', rsvp: 'go', chg: '' }, sent: [], list: [mk(-14, 'fut', 60, 7, 'draw', '3:3', [], ''), mk(-7, 'fut', 60, 7, 'win', '5:2', ['ankle'], '발목 살짝 접질림')] };
+    return { name: '', sp: 'bad', next: null, sent: [], list: [] }; }
+});
+const tN = (Ar, k) => (Ar.find(x => x[0] === k) || ['', String(k)])[1]; // 10종19차: [키, 이름] 목록에서 이름
+const wkStart19 = () => ds(addD(-((T0.getDay() + 6) % 7)));
+
+/* ----- 10종19차: ① 밀프렙 (주말에 만든 도시락 · 개수 · 한 개 영양 · 냉장/냉동 기한 · 먹으면 식단에 기록 · 장보기 목록 · 가족에게 보내기) ----- */
+const mpKeep = b => (MPST.find(x => x[0] === b.st) || MPST[0])[2];
+const mpExp = b => { const d = pd(b.made); d.setDate(d.getDate() + mpKeep(b)); return ds(d); };
+const mpLeft = b => Math.max(0, b.cnt - b.eat.length - (b.toss || 0));
+const mpDays = b => dayDiff(mpExp(b)); // 0=오늘까지, 음수=지남
+const mpLive = () => T.prep.list.filter(b => mpLeft(b) > 0).sort((a, b) => mpExp(a) < mpExp(b) ? -1 : 1);
+const mpDue = b => { const n = mpDays(b); return n < 0 ? `기한 ${-n}일 지남` : n === 0 ? '오늘까지' : n === 1 ? '내일까지' : `${n}일 남음`; };
+function mpRow(b) { const l = mpLeft(b), n = mpDays(b); return `<button class="rowb" data-a="go" data-v="prepd:${b.id}"><span class="tic">${ic('box')}</span><span class="grow"><b>${esc(b.n)}</b><small>${tN(MPST, b.st)} · ${l ? `남은 ${l}개 / ${b.cnt}개 · ${mpDue(b)}` : `다 먹었어요 · ${md(b.made)}에 만듦`}</small></span>${l && n <= 0 ? `<span class="bdg">${n < 0 ? '지남' : '오늘까지'}</span>` : ''}${ic('chev')}</button>`; }
+function mpShop() { const S = T.prep.shop, d = S.filter(x => x[1]).length;
+  return `<section class="card" aria-label="장보기 목록" style="margin-bottom:14px"><div class="ch"><h2>장보기 목록</h2><span class="mut num" style="font-size:13px">${d} / ${S.length}</span></div>
+    ${S.length ? S.map((x, i) => `<div class="row"><button class="sw" role="switch" data-a="mprshop" data-v="${i}" aria-checked="${x[1]}" aria-labelledby="mp-s${i}"></button><span class="grow" id="mp-s${i}" style="${x[1] ? 'text-decoration:line-through;color:var(--mut)' : ''}">${esc(x[0])}</span><button class="ib" data-a="mprshopdel" data-v="${i}" aria-label="${esc(x[0])} 빼기">${ic('x')}</button></div>`).join('') : `<p class="mut" style="font-size:14px">살 것이 없어요. 도시락을 만들 때 재료를 넣으면 여기에 모여요.</p>`}
+    <div class="t16srch" style="margin-top:12px"><div class="fld" style="flex:1;min-width:160px"><label for="mp-shop">살 것 더하기</label><input id="mp-shop" class="inp" maxlength="24" placeholder="예: 그릭요거트" value="${esc(U.mpShopIn || '')}" data-in="mpshop" ${U.mpShopErr ? 'aria-invalid="true" aria-describedby="mp-shop-e"' : ''}></div><button class="btn sec" data-a="mprshopadd">${ic('plus')}더하기</button></div>${U.mpShopErr ? `<p class="err" id="mp-shop-e" role="alert">${U.mpShopErr}</p>` : ''}
+    ${d ? `<button class="btn ghost sm" style="margin-top:10px" data-a="mprshopclr">산 것 ${d}개 지우기</button>` : ''}</section>`; }
+function mpSend() { const f = forms.ppd || (forms.ppd = { to: '', err: '' }), sh = T.prep.sent;
+  return `<section class="card" aria-label="장보기 목록 보내기"><div class="ch"><h2>장보기 목록 보내기</h2></div><p class="mut" style="font-size:13.5px;margin-bottom:10px">장 보러 가는 사람에게 아직 안 산 것만 보내요.</p>
+    <div class="chips" role="group" aria-label="받는 사람 고르기" ${f.err ? 'aria-describedby="mp-to-e"' : ''}>${MPTO.map(n => `<button class="chip" data-a="mprto" data-v="${n}" aria-pressed="${f.to === n}">${n === '가족' ? n : n + '님'}</button>`).join('')}</div>${f.err ? `<p class="err" id="mp-to-e" role="alert">${f.err}</p>` : ''}
+    ${sh.length ? `<p class="mut" style="font-size:13.5px;margin-top:10px">${sh.slice(-3).map(x => `${esc(x.to)}${x.to === '가족' ? '' : '님'} ${x.st === 'wait' ? '보낼 예정' : '보냄'}`).join(' · ')}</p>` : ''}
+    <button class="btn sec" style="margin-top:12px" data-a="mprsend">${ic('send')}목록 보내기</button></section>`; }
+function scrPrep() {
+  const L = mpLive(), all = [...T.prep.list].sort((a, b) => a.made < b.made ? 1 : -1), done = all.filter(b => !mpLeft(b)), ws = wkStart19();
+  const eatW = T.prep.list.reduce((s, b) => s + b.eat.filter(e => e.d >= ws).length, 0), left = L.reduce((s, b) => s + mpLeft(b), 0), bad = L.filter(b => mpDays(b) < 0);
+  const intro = `<p class="mut" style="margin-bottom:14px">주말에 한 번에 만든 도시락을 적어 두면 남은 개수와 먹을 수 있는 날을 알려 줘요. 하나 먹을 때 누르면 식단에도 바로 기록돼요.</p>`;
+  if (!all.length) return `${intro}<div class="card empty" style="margin-bottom:14px">${ic('box')}<b>아직 만든 도시락이 없어요</b><span>예: 일요일 저녁 닭가슴살 현미 도시락 5개 · 냉장 3일</span><button class="btn" data-a="go" data-v="prepin">${ic('plus')}첫 도시락 적기</button></div>${mpShop()}${T.prep.shop.length ? mpSend() : ''}`;
+  const nx = L[0];
+  return `${intro}
+  <div class="kv" style="margin-bottom:14px"><div><b class="num">${left}개</b><span>남은 도시락</span></div><div><b class="num">${eatW}개</b><span>이번 주 먹은 것</span></div><div><b>${nx ? mpDue(nx) : '-'}</b><span>가장 급한 도시락</span></div></div>
+  ${bad.length ? `<div class="card t16alert" role="alert" style="margin-bottom:14px"><p style="font-weight:700">${ic('info')} 기한이 지난 도시락이 있어요</p><p style="font-size:14px;margin-top:4px">${bad.map(b => `${esc(b.n)} ${mpLeft(b)}개`).join(', ')} · ${tN(MPST, bad[0].st)} 보관 기한이 지났어요. 냄새나 색이 달라졌다면 먹지 말아 주세요.</p><button class="btn sec sm" style="margin-top:10px" data-a="go" data-v="prepd:${bad[0].id}">확인하기</button></div>` : ''}
+  ${nx && mpDays(nx) >= 0 ? `<div class="card" style="margin-bottom:14px"><p class="mut" style="font-size:13.5px">다음에 먹을 도시락</p><p style="font-size:17px;font-weight:700;margin:2px 0 4px">${esc(nx.n)}</p><p class="mut" style="font-size:13.5px;margin-bottom:10px">${mpDue(nx)} · 한 개 <span class="num">${fmt(nx.k)}kcal</span> · 단백질 <span class="num">${nx.p}g</span></p><button class="btn" data-a="go" data-v="prepd:${nx.id}">${ic('check')}먹으러 가기</button></div>` : ''}
+  <div class="g2">${card('먹고 있는 도시락', L.length ? L.map(mpRow).join('') : `<p class="mut" style="font-size:14px">남은 도시락이 없어요. 이번 주말에 새로 만들어 볼까요?</p>`, `<span class="mut num" style="font-size:13px">${L.length}종류</span>`)}
+  ${done.length ? card('다 먹은 도시락', done.slice(0, 5).map(mpRow).join(''), `<span class="mut num" style="font-size:13px">${done.length}번</span>`) : ''}</div>
+  <div style="height:14px"></div>${mpShop()}${mpSend()}
+  <div class="t3b" style="margin-top:14px"><button class="btn" data-a="go" data-v="prepin">${ic('plus')}새 도시락 적기</button><button class="btn ghost" data-a="coachq" data-v="도시락 며칠까지 먹어도 돼?">코치에게 물어보기</button></div>`;
+}
+function scrPrepIn() {
+  const f = forms.ppi || (forms.ppi = { n: '', cnt: '5', st: 'fridge', day: '0', k: '', p: '', c: '', fa: '', ing: '', shop: true, memo: '', err: {} }), e = f.err;
+  const fld = (k, lb, ph, mx, type) => `<div class="fld"><label for="mp-${k}">${lb}</label><input id="mp-${k}" class="inp" ${type ? `type="number" inputmode="numeric" min="0" max="${mx}"` : `maxlength="${mx}"`} placeholder="${ph}" value="${esc(f[k])}" data-in="mpi:${k}" ${e[k] ? `aria-invalid="true" aria-describedby="mp-${k}-e"` : ''}>${e[k] ? `<p class="err" id="mp-${k}-e">${e[k]}</p>` : ''}</div>`;
+  return `<section class="card" aria-label="새 도시락 적기"><div class="ch"><h2>새 도시락</h2></div>
+    <p class="lbl" id="mp-pre-l" style="margin:0 0 6px">자주 만드는 메뉴</p><div class="chips" role="group" aria-labelledby="mp-pre-l">${MPMENU.map((m, i) => `<button class="chip" data-a="mprpre" data-v="${i}" aria-pressed="${f.n === m[0]}">${m[0]}</button>`).join('')}</div>
+    <div style="margin-top:12px">${fld('n', '메뉴 이름', '예: 닭가슴살 현미 도시락', 24)}</div>
+    <div class="t16rec" style="margin-top:12px">${fld('cnt', '만든 개수', '예: 5', 14, 1)}<div class="fld"><label for="mp-day">만든 날</label><select id="mp-day" class="inp" data-in="mpday">${[0, -1, -2, -3].map(o => `<option value="${o}"${String(o) === String(f.day) ? ' selected' : ''}>${relDay(ds(addD(o)))}</option>`).join('')}</select></div></div>
+    <p class="lbl" id="mp-st-l" style="margin:14px 0 6px">보관</p><div class="seg t12seg" role="group" aria-labelledby="mp-st-l">${MPST.map(([k, n, d]) => `<button data-a="mprst" data-v="${k}" aria-pressed="${f.st === k}">${n} ${d}일</button>`).join('')}</div>
+    <p class="lbl" style="margin:14px 0 6px">한 개 영양</p><div class="t16rec">${fld('k', '열량(kcal)', '450', 1500, 1)}${fld('p', '단백질(g)', '40', 150, 1)}${fld('c', '탄수화물(g) · 선택', '50', 300, 1)}${fld('fa', '지방(g) · 선택', '9', 150, 1)}</div>
+    <div class="fld" style="margin-top:12px"><label for="mp-ing">재료 · 선택 (쉼표로 나눠 적기)</label><input id="mp-ing" class="inp" maxlength="60" placeholder="예: 닭가슴살, 현미, 브로콜리" value="${esc(f.ing)}" data-in="mpi:ing"></div>
+    <div class="row" style="margin-top:8px"><button class="sw" role="switch" data-a="mprshopon" aria-checked="${f.shop}" aria-labelledby="mp-shopon-l"></button><span class="grow" id="mp-shopon-l">재료를 장보기 목록에도 넣기</span></div>
+    <div class="fld" style="margin-top:12px"><label for="mp-memo">메모 · 선택</label><input id="mp-memo" class="inp" maxlength="40" placeholder="예: 먹기 전날 냉장실로 옮기기" value="${esc(f.memo)}" data-in="mpi:memo"></div>
+    <div class="t3b" style="margin-top:16px"><button class="btn" data-a="mprsave">${ic('check')}저장</button><button class="btn ghost" data-a="back">취소</button></div></section>`;
+}
+function scrPrepD(id) {
+  const b = T.prep.list.find(x => x.id === id);
+  if (!b) return `<div class="card empty">${ic('info')}<b>도시락을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="prep">밀프렙으로</button></div>`;
+  const l = mpLeft(b), n = mpDays(b), slot = U.mpSlot || (new Date().getHours() < 10 ? 'b' : new Date().getHours() < 15 ? 'l' : 'd'), fr = U.mpFresh === id;
+  return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>도시락을 적어 두었어요</b><br><span>${b.cnt}개 · ${tN(MPST, b.st)} · ${mpExp(b) === TODAY ? '오늘까지' : md(mpExp(b)) + '까지'}</span></div></div>` : ''}
+  ${l && n < 0 ? `<div class="card t16alert" role="alert" style="margin-bottom:14px"><p style="font-weight:700">${ic('info')} 보관 기한이 ${-n}일 지났어요</p><p style="font-size:14px;margin-top:4px">${tN(MPST, b.st)} ${mpKeep(b)}일이 지났어요. 남은 ${l}개는 먹지 말고 버리는 걸 권해요.</p><button class="btn sec sm" style="margin-top:10px" data-a="mprtoss" data-v="${b.id}">${ic('trash')}남은 ${l}개 버렸어요</button></div>` : ''}
+  <div class="card" style="margin-bottom:14px"><p class="mut" style="font-size:13.5px">${md(b.made)}에 만듦 · ${tN(MPST, b.st)} ${mpKeep(b)}일</p><h2 style="font-size:22px;margin:2px 0 10px">${esc(b.n)}</h2>
+    <div class="kv"><div><b class="num">${l} / ${b.cnt}개</b><span>남은 개수</span></div><div><b>${l ? mpDue(b) : '다 먹음'}</b><span>${md(mpExp(b))}까지</span></div><div><b class="num">${fmt(b.k)}kcal</b><span>한 개 · 단백질 ${b.p}g</span></div></div>
+    ${bar(b.eat.length + (b.toss || 0), b.cnt)}
+    ${b.st === 'freezer' && l ? `<p class="t12ins" style="margin-top:12px">냉동 도시락은 먹기 전날 밤 냉장실로 옮겨 두면 점심에 데우기 좋아요.</p>` : ''}
+    ${b.memo ? `<p class="mut" style="font-size:14px;margin-top:10px">메모: ${esc(b.memo)}</p>` : ''}</div>
+  ${l && n >= 0 ? `<section class="card" aria-label="하나 먹기" style="margin-bottom:14px"><div class="ch"><h2>하나 먹기</h2></div><p class="lbl" id="mp-sl-l" style="margin:0 0 6px">어느 끼니에 먹나요</p><div class="seg t12seg" role="group" aria-labelledby="mp-sl-l">${MEALS.map(([k, nm]) => `<button data-a="mprslot" data-v="${k}" aria-pressed="${slot === k}">${nm}</button>`).join('')}</div>
+    <p class="mut" style="font-size:13.5px;margin:10px 0">오늘 ${tN(MEALS, slot)} 식단에 <span class="num">${fmt(b.k)}kcal</span> · 단백질 <span class="num">${b.p}g</span>으로 기록돼요.</p><button class="btn" data-a="mpreat" data-v="${b.id}">${ic('check')}하나 먹었어요</button></section>` : ''}
+  ${card('먹은 기록', (b.eat.length ? [...b.eat].reverse().slice(0, 8).map(x => `<div class="row"><span class="tic">${ic('meal')}</span><span class="grow"><b>${relDay(x.d)} ${tN(MEALS, x.slot)}</b><small>${fmt(b.k)}kcal · 단백질 ${b.p}g</small></span></div>`).join('') + '' : `<p class="mut" style="font-size:14px">아직 먹은 기록이 없어요.</p>`) + (b.toss ? `<p class="mut" style="font-size:13.5px;margin-top:8px">버린 것 ${b.toss}개</p>` : ''), `<span class="mut num" style="font-size:13px">${b.eat.length}개</span>`)}
+  <div class="t3b" style="margin-top:16px"><button class="btn sec" data-a="mprdel" data-v="${b.id}">${ic('trash')}지우기</button><button class="btn ghost" data-a="go" data-v="prepin">${ic('plus')}새 도시락</button><button class="btn ghost" data-a="go" data-v="prep">전체 도시락</button></div>`;
+}
+function wPrep() { const L = mpLive(), left = L.reduce((s, b) => s + mpLeft(b), 0), nx = L[0];
+  if (!T.prep.list.length) return `<p class="mut" style="font-size:13.5px;margin-bottom:12px">주말에 만든 도시락을 적어 두면 남은 개수와 기한을 챙겨 줘요.</p><button class="btn sec wide" data-a="go" data-v="prepin">${ic('box')}첫 도시락 적기</button>`;
+  return `<p><span class="big num">${left}</span> <span class="mut">개 남은 도시락</span></p><p class="mut" style="font-size:13.5px;margin:6px 0 12px">${nx ? `${esc(nx.n)} · ${mpDue(nx)}` : '다 먹었어요 · 이번 주말에 새로 만들어요'}</p><button class="btn sec wide" data-a="go" data-v="${nx ? 'prepd:' + nx.id : 'prep'}">${ic('box')}${nx ? '도시락 보기' : '밀프렙 보기'}</button>`; }
+
+/* ----- 10종19차: ② 눈바디 (같은 조건 촬영 체크 · 앞/옆/뒤 · 두 날짜 나란히/겹쳐 비교 · 체중·허리 차이 · 다음 촬영일 · 사진 가리기 · 트레이너에게 보내기) ----- */
+const eySort = () => [...T.pic.list].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+const eyLast = () => eySort()[0] || null;
+const eyNext = () => { const l = eyLast(); if (!l) return null; const d = pd(l.d); d.setDate(d.getDate() + T.pic.every); return ds(d); };
+const eyDue = () => { const n = eyNext(); if (!n) return '첫 사진을 찍어 보세요'; const k = dayDiff(n); return k < 0 ? `촬영일이 ${-k}일 지났어요` : k === 0 ? '오늘 찍는 날이에요' : `다음 촬영 ${k}일 뒤`; };
+function eySvg(s, lab, hid) { // 목업 사진: 실루엣 폭으로 몸 변화 표현
+  const v = Math.max(0, Math.min(1, s.v)), w = 15 + v * 9, h = 12 + v * 6, sd = s.pose === 'side', bk = s.pose === 'back';
+  const body = sd ? `<ellipse cx="50" cy="22" rx="8" ry="9"/><path d="M${50 - w * .45} 34 Q${50 + w * .55 + 4} 40 ${50 + h * .5 + 3} 66 L${50 + h * .4} 92 L${50 - h * .5} 92 L${50 - w * .4} 64 Z"/><rect x="${46 - h * .1}" y="90" width="9" height="40" rx="4"/>` : `<ellipse cx="50" cy="22" rx="9" ry="10"/><path d="M${50 - w} 36 Q50 ${30} ${50 + w} 36 L${50 + h + 2} 68 L${50 + h} 92 L${50 - h} 92 L${50 - h - 2} 68 Z"/><rect x="${50 - h}" y="90" width="${h - 1}" height="40" rx="4"/><rect x="51" y="90" width="${h - 1}" height="40" rx="4"/>${bk ? `<path d="M50 40 V88" stroke="var(--sf)" stroke-width="1.5" fill="none" opacity=".5"/>` : ''}`;
+  return `<span class="t19ph${hid ? ' t19hid' : ''}" role="img" aria-label="${lab}"><svg viewBox="0 0 100 134" aria-hidden="true" focusable="false"><g fill="currentColor">${body}</g></svg>${hid ? `<span class="t19ph-lk">${ic('cam')}가림</span>` : ''}</span>`;
+}
+const eyLab = s => `${md(s.d)} ${tN(EYPOSE, s.pose)} 사진 (목업)`;
+function eyRow(s) { return `<button class="rowb" data-a="go" data-v="picd:${s.id}"><span class="tic">${ic('cam')}</span><span class="grow"><b>${relDay(s.d)} · ${tN(EYPOSE, s.pose)}</b><small>${s.w ? `<span class="num">${s.w}kg</span>` : '체중 없음'}${s.waist ? ` · 허리 <span class="num">${s.waist}cm</span>` : ''}${s.cond.length < 3 ? ' · 조건 다름' : ''}</small></span>${ic('chev')}</button>`; }
+const eyDiff = (a, b, k, u) => a[k] && b[k] ? (() => { const d = Math.round((a[k] - b[k]) * 10) / 10; return d === 0 ? `${u === 'kg' ? '체중' : '허리'} 그대로` : `${u === 'kg' ? '체중' : '허리'} ${d > 0 ? '+' : ''}${d}${u}`; })() : '';
+function eyPair(a, b, mode, hid) { // b=먼저, a=나중
+  if (mode === 'over') return `<div class="t19ov">${eySvg(b, eyLab(b), hid)}${eySvg(a, eyLab(a), hid).replace('class="t19ph', 'class="t19ph t19top')}</div><p class="mut" style="font-size:13px;margin-top:6px">흐린 쪽이 ${md(b.d)}, 진한 쪽이 ${md(a.d)} 사진이에요.</p>`;
+  return `<div class="t19pair"><figure>${eySvg(b, eyLab(b), hid)}<figcaption>${md(b.d)}${b.w ? ` · <span class="num">${b.w}kg</span>` : ''}</figcaption></figure><figure>${eySvg(a, eyLab(a), hid)}<figcaption>${md(a.d)}${a.w ? ` · <span class="num">${a.w}kg</span>` : ''}</figcaption></figure></div>`;
+}
+function scrPic() {
+  const P2 = T.pic, L = eySort(), pose = U.eyPose || (L[0] || {}).pose || 'front', LP = L.filter(s => s.pose === pose), hid = P2.hide;
+  const intro = `<p class="mut" style="margin-bottom:14px">체중계 숫자가 그대로여도 몸은 달라질 수 있어요. 같은 조건에서 2주마다 찍어 두고 나란히 비교해요. 사진은 이 기기에만 저장돼요.</p>`;
+  const priv = `<div class="row" style="margin-bottom:14px"><button class="sw" role="switch" data-a="eybhide" aria-checked="${hid}" aria-labelledby="ey-hide-l"></button><span class="grow" id="ey-hide-l"><b>사진 가리기</b><small>다른 사람이 화면을 볼 수 있을 때 켜 두세요</small></span></div>`;
+  if (!L.length) return `${intro}<div class="card empty" style="margin-bottom:14px">${ic('cam')}<b>아직 찍은 사진이 없어요</b><span>아침 공복에, 같은 장소·조명·옷으로 앞모습부터 찍어 보세요.</span><button class="btn" data-a="go" data-v="picin">${ic('cam')}첫 사진 찍기</button></div>`;
+  const a = LP[0], b = LP[LP.length - 1], mode = U.eyMode || 'side';
+  return `${intro}${priv}
+  <div class="kv" style="margin-bottom:14px"><div><b class="num">${L.length}장</b><span>찍은 사진</span></div><div><b>${eyDue()}</b><span>${T.pic.every}일마다</span></div><div><b>${md(L[L.length - 1].d)}</b><span>첫 사진</span></div></div>
+  <section class="card" aria-label="처음과 지금" style="margin-bottom:14px"><div class="ch"><h2>처음과 지금</h2></div>
+    <div class="seg t12seg" role="group" aria-label="자세 고르기" style="margin-bottom:10px">${EYPOSE.map(([k, n]) => `<button data-a="eybpose" data-v="${k}" aria-pressed="${pose === k}">${n} <span class="num">${L.filter(s => s.pose === k).length}</span></button>`).join('')}</div>
+    ${LP.length >= 2 ? `<div class="seg t12seg" role="group" aria-label="보는 방법" style="margin-bottom:12px">${[['side', '나란히'], ['over', '겹쳐 보기']].map(([k, n]) => `<button data-a="eybmode" data-v="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}</div>${eyPair(a, b, mode, hid)}
+      <p class="t12ins" style="margin-top:12px">${dayDiff(b.d) - dayDiff(a.d) === 0 ? '' : `${-dayDiff(b.d) + dayDiff(a.d)}일 동안 `}${[eyDiff(a, b, 'w', 'kg'), eyDiff(a, b, 'waist', 'cm')].filter(Boolean).join(' · ') || '숫자 기록이 없어요'}${a.waist && b.waist && a.waist < b.waist ? '. 허리가 줄었다면 체중보다 몸이 먼저 바뀌고 있는 거예요.' : '.'}</p>`
+      : LP.length === 1 ? `<div class="t19pair t19one"><figure>${eySvg(a, eyLab(a), hid)}<figcaption>${md(a.d)}</figcaption></figure></div><p class="mut" style="font-size:13.5px;margin-top:8px">${tN(EYPOSE, pose)} 사진이 하나예요. 다음 촬영일에 하나 더 찍으면 비교할 수 있어요.</p>` : `<p class="mut" style="font-size:14px">${tN(EYPOSE, pose)} 사진이 아직 없어요.</p><button class="btn sec sm" style="margin-top:8px" data-a="eybnew" data-v="${pose}">${ic('cam')}${tN(EYPOSE, pose)} 찍기</button>`}</section>
+  <section class="card" aria-label="촬영 주기" style="margin-bottom:14px"><div class="ch"><h2>촬영 주기</h2></div><div class="seg t12seg" role="group" aria-label="며칠마다 찍을지">${EYEV.map(d => `<button data-a="eybevery" data-v="${d}" aria-pressed="${T.pic.every === d}">${d}일마다</button>`).join('')}</div><p class="mut" style="font-size:13px;margin-top:8px">${eyNext() ? `다음 촬영일 ${mdw(eyNext())} · 촬영일 아침에 알려 드려요` : ''}</p></section>
+  ${card('찍은 사진', L.slice(0, U.eyAll ? 60 : 6).map(eyRow).join('') + (L.length > 6 && !U.eyAll ? `<button class="btn ghost wide" data-a="eybmore">${L.length - 6}장 더 보기</button>` : ''), `<span class="mut num" style="font-size:13px">${L.length}장</span>`)}
+  <div class="t3b" style="margin-top:14px"><button class="btn" data-a="go" data-v="picin">${ic('cam')}새 사진 찍기</button><button class="btn ghost" data-a="go" data-v="body">체중 기록</button><button class="btn ghost" data-a="coachq" data-v="눈바디 사진 어떻게 찍어?">코치에게 물어보기</button></div>`;
+}
+function scrPicIn() {
+  const lb = lastBody(), f = forms.nbi || (forms.nbi = { pose: U.eyNewPose || 'front', cond: [], shot: null, w: lb ? String(lb.w) : '', waist: '', memo: '', err: {} }), e = f.err;
+  return `<section class="card" aria-label="새 사진 찍기"><div class="ch"><h2>새 사진</h2></div>
+    <p class="lbl" id="ey-c-l" style="margin:0 0 6px">찍기 전 확인 · 같을수록 비교가 정확해요</p><div class="chips" role="group" aria-labelledby="ey-c-l">${EYCOND.map(([k, n]) => `<button class="chip" data-a="eybcond" data-v="${k}" aria-pressed="${f.cond.includes(k)}">${f.cond.includes(k) ? ic('check') : ''}${n}</button>`).join('')}</div>
+    <p class="lbl" id="ey-p-l" style="margin:14px 0 6px">자세</p><div class="seg t12seg" role="group" aria-labelledby="ey-p-l">${EYPOSE.map(([k, n]) => `<button data-a="eybipose" data-v="${k}" aria-pressed="${f.pose === k}">${n}</button>`).join('')}</div>
+    <div class="t19shot">${f.shot ? eySvg({ pose: f.pose, v: f.shot.v, d: TODAY }, `오늘 ${tN(EYPOSE, f.pose)} 사진 미리 보기 (목업)`, false) : `<span class="t19ph t19empty" role="img" aria-label="아직 찍지 않았어요">${ic('cam')}</span>`}
+      <div><p class="mut" style="font-size:13.5px;margin-bottom:10px">${f.shot ? '다시 찍으려면 한 번 더 눌러요.' : '휴대폰을 허리 높이에 두고 타이머로 찍어요. (목업: 버튼을 누르면 사진이 생겨요)'}</p><button class="btn ${f.shot ? 'sec' : ''}" data-a="eybshot" ${e.shot ? 'aria-describedby="ey-shot-e"' : ''}>${ic('cam')}${f.shot ? '다시 찍기' : '사진 찍기'}</button>${e.shot ? `<p class="err" id="ey-shot-e" role="alert" style="margin-top:6px">${e.shot}</p>` : ''}</div></div>
+    <div class="t16rec" style="margin-top:12px"><div class="fld"><label for="ey-w">체중(kg) · 선택</label><input id="ey-w" class="inp" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="예: 77.0" value="${esc(f.w)}" data-in="eyi:w" ${e.w ? 'aria-invalid="true" aria-describedby="ey-w-e"' : ''}>${e.w ? `<p class="err" id="ey-w-e">${e.w}</p>` : ''}</div>
+      <div class="fld"><label for="ey-waist">허리(cm) · 선택</label><input id="ey-waist" class="inp" type="number" inputmode="decimal" min="40" max="200" placeholder="예: 84" value="${esc(f.waist)}" data-in="eyi:waist" ${e.waist ? 'aria-invalid="true" aria-describedby="ey-waist-e"' : ''}>${e.waist ? `<p class="err" id="ey-waist-e">${e.waist}</p>` : ''}</div></div>
+    <div class="fld" style="margin-top:12px"><label for="ey-memo">메모 · 선택</label><input id="ey-memo" class="inp" maxlength="40" placeholder="예: 어깨가 좀 넓어진 느낌" value="${esc(f.memo)}" data-in="eyi:memo"></div>
+    ${f.cond.length < 3 ? `<p class="mut" style="font-size:13px;margin-top:10px">확인하지 않은 조건이 있으면 ‘조건 다름’으로 표시돼요.</p>` : ''}
+    <div class="t3b" style="margin-top:16px"><button class="btn" data-a="eybsave">${ic('check')}저장</button><button class="btn ghost" data-a="back">취소</button></div></section>`;
+}
+function scrPicD(id) {
+  const s = T.pic.list.find(x => x.id === id);
+  if (!s) return `<div class="card empty">${ic('info')}<b>사진을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 사진이에요.</span><button class="btn" data-a="go" data-v="pic">눈바디로</button></div>`;
+  const O = eySort().filter(x => x.pose === s.pose && x.id !== s.id), cmp = O.find(x => x.id === U.eyCmp) || O[O.length - 1], hid = T.pic.hide && !U.eyShow, fr = U.eyFresh === id;
+  const f = forms.nbd && forms.nbd.id === id ? forms.nbd : (forms.nbd = { id, to: '', err: '' }), sh = T.pic.sent.filter(x => x.sid === id), mode = U.eyMode || 'side';
+  const [a, b] = cmp && cmp.d > s.d ? [cmp, s] : [s, cmp];
+  return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>사진을 저장했어요</b><br><span>${tN(EYPOSE, s.pose)}${cmp ? ` · ${md(cmp.d)} 사진과 비교해 보세요` : ' · 다음 촬영일에 비교할 수 있어요'}</span></div></div>` : ''}
+  <div class="card" style="margin-bottom:14px"><p class="mut" style="font-size:13.5px">${relDay(s.d)} · ${s.cond.length === 3 ? '같은 조건으로 찍음' : `조건 ${s.cond.length}/3 확인`}</p><h2 style="font-size:22px;margin:2px 0 10px">${tN(EYPOSE, s.pose)}${s.w ? ` <span class="num">${s.w}kg</span>` : ''}</h2>
+    ${T.pic.hide ? `<button class="btn ghost sm" style="margin-bottom:10px" data-a="eybshow" aria-pressed="${!!U.eyShow}">${U.eyShow ? '다시 가리기' : '이 화면에서만 사진 보기'}</button>` : ''}
+    ${cmp ? `<p class="lbl" style="margin:0 0 6px"><label for="ey-cmp">비교할 사진</label></p><select id="ey-cmp" class="inp" data-in="eycmp" style="margin-bottom:10px">${O.map(x => `<option value="${x.id}"${x === cmp ? ' selected' : ''}>${md(x.d)}${x.w ? ` · ${x.w}kg` : ''}</option>`).join('')}</select>
+      <div class="seg t12seg" role="group" aria-label="보는 방법" style="margin-bottom:12px">${[['side', '나란히'], ['over', '겹쳐 보기']].map(([k, n]) => `<button data-a="eybmode" data-v="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}</div>${eyPair(a, b, mode, hid)}
+      <p class="t12ins" style="margin-top:12px">${md(b.d)} → ${md(a.d)} · ${[eyDiff(a, b, 'w', 'kg'), eyDiff(a, b, 'waist', 'cm')].filter(Boolean).join(' · ') || '숫자 기록이 없어요'}</p>`
+      : `<div class="t19pair t19one"><figure>${eySvg(s, eyLab(s), hid)}<figcaption>${md(s.d)}</figcaption></figure></div><p class="mut" style="font-size:13.5px;margin-top:8px">같은 자세로 찍은 다른 사진이 없어서 아직 비교할 수 없어요.</p>`}
+    ${s.waist ? `<p class="mut" style="font-size:14px;margin-top:10px">허리 <span class="num">${s.waist}cm</span></p>` : ''}${s.memo ? `<p class="mut" style="font-size:14px;margin-top:6px">메모: ${esc(s.memo)}</p>` : ''}</div>
+  <section class="card" aria-label="트레이너에게 보내기"><div class="ch"><h2>트레이너에게 보내기</h2></div><p class="mut" style="font-size:13.5px;margin-bottom:10px">고른 사람에게만 이 사진과 비교 사진을 보내요.</p>
+    <div class="chips" role="group" aria-label="받는 사람 고르기" ${f.err ? 'aria-describedby="ey-to-e"' : ''}>${EYTO.map(n => `<button class="chip" data-a="eybto" data-v="${n}" aria-pressed="${f.to === n}">${n === EYTO[0] ? n : n + '님'}</button>`).join('')}</div>${f.err ? `<p class="err" id="ey-to-e" role="alert">${f.err}</p>` : ''}
+    ${sh.length ? `<p class="mut" style="font-size:13.5px;margin-top:10px">${sh.slice(-3).map(x => `${esc(x.to)} ${x.st === 'wait' ? '보낼 예정' : '보냄'}`).join(' · ')}</p>` : ''}
+    <button class="btn sec" style="margin-top:12px" data-a="eybsend">${ic('send')}사진 보내기</button></section>
+  <div class="t3b" style="margin-top:16px"><button class="btn sec" data-a="eybdel" data-v="${s.id}">${ic('trash')}지우기</button><button class="btn ghost" data-a="go" data-v="picin">${ic('cam')}새 사진</button><button class="btn ghost" data-a="go" data-v="pic">전체 사진</button></div>`;
+}
+function wPic() { const l = eyLast();
+  if (!l) return `<p class="mut" style="font-size:13.5px;margin-bottom:12px">같은 조건에서 2주마다 찍어 두면 몸 변화가 보여요.</p><button class="btn sec wide" data-a="go" data-v="picin">${ic('cam')}첫 사진 찍기</button>`;
+  const k = dayDiff(eyNext());
+  return `<p style="font-size:17px;font-weight:700;margin-bottom:2px">${eyDue()}</p><p class="mut" style="font-size:13.5px;margin-bottom:12px">최근 ${relDay(l.d)} ${tN(EYPOSE, l.pose)} · ${T.pic.list.length}장</p><button class="btn sec wide" data-a="go" data-v="${k <= 0 ? 'picin' : 'pic'}">${ic('cam')}${k <= 0 ? '오늘 사진 찍기' : '사진 비교 보기'}</button>`; }
+
+/* ----- 10종19차: ③ 동호회 경기 기록 (배드민턴·테니스·풋살 등 · 시간·힘든 정도·결과·아픈 곳 · 주간 부하와 부상 주의 · 다음 모임 참석 응답 · 친구에게 결과 보내기) ----- */
+const cbLoad = g => g.min * g.rpe;
+const cbSort = () => [...T.club.list].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+function cbWeek() { const s7 = ds(addD(-6)), s28 = ds(addD(-27)), L = T.club.list, w = L.filter(g => g.d >= s7 && g.d <= TODAY), m = L.filter(g => g.d >= s28 && g.d <= TODAY);
+  const lw = w.reduce((s, g) => s + cbLoad(g), 0), avg = m.reduce((s, g) => s + cbLoad(g), 0) / 4; return { w, min: w.reduce((s, g) => s + g.min, 0), lw, avg, hi: avg > 0 && lw > avg * 1.5 && lw >= 600 }; }
+function cbPainTop() { const c = {}; T.club.list.filter(g => g.d >= ds(addD(-27))).forEach(g => g.pain.forEach(p => c[p] = (c[p] || 0) + 1)); const t = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return t ? { k: t[0], n: t[1] } : null; }
+function cbRow(g) { return `<button class="rowb" data-a="go" data-v="clubd:${g.id}"><span class="tic">${ic('ball')}</span><span class="grow"><b>${tN(CBSP, g.sp)} <span class="num">${g.min}분</span>${g.res !== 'none' ? ` · ${tN(CBRES, g.res).replace('어요', '음').replace('겼음', '김').replace('졌음', '짐')}` : ''}</b><small>${relDay(g.d)} · ${tN(CBRPE, g.rpe)}${g.score ? ` · <span class="num">${esc(g.score)}</span>` : ''}${g.pain.length ? ` · 아픈 곳 ${g.pain.map(p => tN(CBPAIN, p)).join('·')}` : ''}</small></span>${ic('chev')}</button>`; }
+function cbNextCard() { const C = T.club, n = C.next, f = forms.cbr || (forms.cbr = { err: '' });
+  if (!n) return `<section class="card" aria-label="다음 모임" style="margin-bottom:14px"><div class="ch"><h2>다음 모임</h2></div><p class="mut" style="font-size:14px;margin-bottom:10px">다음 모임 날짜가 아직 없어요.</p><button class="btn sec sm" data-a="clbedit">${ic('edit')}모임 정보 고치기</button></section>`;
+  const st = C.sent.filter(x => x.k === 'rsvp' && x.nd === n.d).slice(-1)[0];
+  return `<section class="card${n.chg ? ' t16alert' : ''}" aria-label="다음 모임" style="margin-bottom:14px"><div class="ch"><h2>다음 모임</h2><span class="bdg">${dayDiff(n.d) === 0 ? '오늘' : dayDiff(n.d) === 1 ? '내일' : `${dayDiff(n.d)}일 뒤`}</span></div>
+    ${n.chg ? `<p role="alert" style="font-weight:700;margin-bottom:6px">${ic('info')} ${esc(n.chg)}</p>` : ''}
+    <p style="font-size:17px;font-weight:700">${mdw(n.d)} ${esc(n.time)}</p><p class="mut" style="font-size:13.5px;margin:2px 0 10px">${esc(C.name)} · ${esc(n.place)}</p>
+    <p class="lbl" id="cb-r-l" style="margin:0 0 6px">참석 응답</p><div class="seg t12seg" role="group" aria-labelledby="cb-r-l">${CBRSVP.map(([k, nm]) => `<button data-a="clbrsvp" data-v="${k}" aria-pressed="${n.rsvp === k}">${nm}</button>`).join('')}</div>
+    <p class="mut" style="font-size:13px;margin-top:8px" aria-live="polite">${n.rsvp ? `${tN(CBRSVP, n.rsvp)} · ${st && st.st === 'wait' ? '연결되면 모임에 알려요' : '모임에 알렸어요'}` : '아직 응답하지 않았어요'}</p>
+    ${n.chg ? `<button class="btn sec sm" style="margin-top:10px" data-a="clbchgok">확인했어요</button>` : ''}</section>`; }
+function cbEditForm() { const C = T.club, f = forms.cbe || (forms.cbe = { name: C.name, sp: C.sp, wd: C.next ? String(pd(C.next.d).getDay()) : '6', time: C.next ? C.next.time : '오전 10시', place: C.next ? C.next.place : '', err: {} }), e = f.err;
+  const fld = (k, lb, ph, mx) => `<div class="fld"><label for="cb-${k}">${lb}</label><input id="cb-${k}" class="inp" maxlength="${mx}" placeholder="${ph}" value="${esc(f[k])}" data-in="cbe:${k}" ${e[k] ? `aria-invalid="true" aria-describedby="cb-${k}-e"` : ''}>${e[k] ? `<p class="err" id="cb-${k}-e">${e[k]}</p>` : ''}</div>`;
+  return `<section class="card" aria-label="모임 정보" style="margin-bottom:14px"><div class="ch"><h2>${C.name ? '모임 정보 고치기' : '모임 등록'}</h2></div>
+    ${fld('name', '모임 이름', '예: 동네 배드민턴 클럽', 20)}
+    <p class="lbl" id="cb-es-l" style="margin:14px 0 6px">종목</p><div class="seg t12seg" role="group" aria-labelledby="cb-es-l">${CBSP.map(([k, n]) => `<button data-a="clbesp" data-v="${k}" aria-pressed="${f.sp === k}">${n}</button>`).join('')}</div>
+    <div class="t16rec" style="margin-top:12px"><div class="fld"><label for="cb-wd">다음 모임 요일</label><select id="cb-wd" class="inp" data-in="cbwd">${[1, 2, 3, 4, 5, 6, 0].map(d => `<option value="${d}"${String(d) === f.wd ? ' selected' : ''}>${WD[d]}요일</option>`).join('')}</select></div>${fld('time', '시간', '예: 오전 10시', 12)}${fld('place', '장소', '예: 구민 체육관', 20)}</div>
+    <div class="t3b" style="margin-top:16px"><button class="btn" data-a="clbesave">${ic('check')}저장</button>${C.name ? `<button class="btn ghost" data-a="clbeditx">취소</button>` : ''}</div></section>`; }
+function scrClub() {
+  const C = T.club, L = cbSort(), wk = cbWeek(), pt = cbPainTop(), r10 = L.slice(0, 10).filter(g => g.res === 'win' || g.res === 'lose' || g.res === 'draw'), win = r10.filter(g => g.res === 'win').length;
+  const intro = `<p class="mut" style="margin-bottom:14px">배드민턴·테니스·풋살 같은 모임 운동도 기록해요. 뛴 시간과 힘든 정도로 한 주 운동량을 계산하고, 너무 늘면 부상을 조심하라고 알려 줘요.</p>`;
+  if (!C.name) return `${intro}<div class="card empty" style="margin-bottom:14px">${ic('ball')}<b>아직 등록한 모임이 없어요</b><span>모임 이름과 요일·장소를 적으면 다음 모임 참석 응답을 바로 보낼 수 있어요.</span></div>${cbEditForm()}${L.length ? card('경기 기록', L.slice(0, 6).map(cbRow).join('')) : `<button class="btn ghost" data-a="go" data-v="clubin">${ic('plus')}모임 없이 경기만 기록하기</button>`}`;
+  return `${intro}${U.cbEdit ? cbEditForm() : cbNextCard()}
+  <div class="kv" style="margin-bottom:14px"><div><b class="num">${wk.min}분</b><span>최근 7일 경기</span></div><div><b class="num">${fmt(wk.lw)}</b><span>운동량 · 4주 평균 ${fmt(Math.round(wk.avg))}</span></div><div><b class="num">${r10.length ? `${win}승 ${r10.filter(g => g.res === 'lose').length}패${r10.some(g => g.res === 'draw') ? ` ${r10.filter(g => g.res === 'draw').length}무` : ''}` : '-'}</b><span>최근 경기</span></div></div>
+  ${wk.hi ? `<p class="t12ins" role="note" style="margin-bottom:14px">최근 7일 운동량이 4주 평균의 ${(wk.lw / wk.avg).toFixed(1)}배예요. 갑자기 늘면 무릎·발목을 다치기 쉬워요. 이번 주는 경기 시간을 줄이거나 하루 더 쉬어요.</p>` : ''}
+  ${pt && pt.n >= 1 ? `<div class="card" style="margin-bottom:14px"><p style="font-weight:700">${tN(CBPAIN, pt.k)}${__jo(tN(CBPAIN, pt.k), '이(가)')} 최근 4주에 ${pt.n}번 아팠어요</p><p class="mut" style="font-size:13.5px;margin:4px 0 10px">계속 아프면 부상 기록에 남기고 재활 운동을 따라 해 보세요.</p><button class="btn sec sm" data-a="go" data-v="injury">${ic('bandage')}부상 기록으로</button></div>` : ''}
+  ${card('경기 기록', L.length ? L.slice(0, U.cbAll ? 60 : 6).map(cbRow).join('') + (L.length > 6 && !U.cbAll ? `<button class="btn ghost wide" data-a="clbmore">${L.length - 6}개 더 보기</button>` : '') : `<p class="mut" style="font-size:14px">아직 경기 기록이 없어요. 모임에 다녀오면 뛴 시간만 적어도 돼요.</p>`, `<span class="mut num" style="font-size:13px">${L.length}번</span>`)}
+  <div class="t3b" style="margin-top:14px"><button class="btn" data-a="go" data-v="clubin">${ic('plus')}경기 기록</button>${U.cbEdit ? '' : `<button class="btn ghost" data-a="clbedit">${ic('edit')}모임 정보</button>`}<button class="btn ghost" data-a="coachq" data-v="배드민턴 치고 무릎이 아파요">코치에게 물어보기</button></div>`;
+}
+function scrClubIn() {
+  const f = forms.cbi || (forms.cbi = { sp: T.club.sp || 'bad', day: '0', min: '', rpe: 5, res: 'none', score: '', pain: [], memo: '', err: {} }), e = f.err;
+  const sg = (Ar, k, a, lb) => `<p class="lbl" id="cb-${k}-l" style="margin:14px 0 6px">${lb}</p><div class="seg t12seg" role="group" aria-labelledby="cb-${k}-l">${Ar.map(([v, n]) => `<button data-a="${a}" data-v="${v}" aria-pressed="${String(f[k]) === String(v)}">${n}</button>`).join('')}</div>`;
+  return `<section class="card" aria-label="경기 기록 남기기"><div class="ch"><h2>경기 기록</h2></div>
+    ${sg(CBSP, 'sp', 'clbisp', '종목').replace('margin:14px 0 6px', 'margin:0 0 6px')}
+    <div class="t16rec" style="margin-top:12px"><div class="fld"><label for="cb-day">날짜</label><select id="cb-day" class="inp" data-in="cbday">${[0, -1, -2, -3, -4, -5, -6].map(o => `<option value="${o}"${String(o) === String(f.day) ? ' selected' : ''}>${relDay(ds(addD(o)))}</option>`).join('')}</select></div>
+      <div class="fld"><label for="cb-min">뛴 시간(분)</label><input id="cb-min" class="inp" type="number" inputmode="numeric" min="5" max="300" placeholder="예: 90" value="${esc(f.min)}" data-in="cbi:min" ${e.min ? 'aria-invalid="true" aria-describedby="cb-min-e"' : ''}>${e.min ? `<p class="err" id="cb-min-e">${e.min}</p>` : ''}</div>
+      <div class="fld"><label for="cb-score">점수 · 선택</label><input id="cb-score" class="inp" maxlength="12" placeholder="예: 21:17" value="${esc(f.score)}" data-in="cbi:score"></div></div>
+    ${sg(CBRPE, 'rpe', 'clbirpe', '힘든 정도')}${sg(CBRES, 'res', 'clbires', '결과')}
+    <p class="lbl" id="cb-pn-l" style="margin:14px 0 6px">아픈 곳 · 선택</p><div class="chips" role="group" aria-labelledby="cb-pn-l">${CBPAIN.map(([k, n]) => `<button class="chip" data-a="clbipain" data-v="${k}" aria-pressed="${f.pain.includes(k)}">${n}</button>`).join('')}</div>
+    <div class="fld" style="margin-top:12px"><label for="cb-memo">메모 · 선택</label><input id="cb-memo" class="inp" maxlength="40" placeholder="예: 복식 3게임" value="${esc(f.memo)}" data-in="cbi:memo"></div>
+    <div class="t3b" style="margin-top:16px"><button class="btn" data-a="clbsave">${ic('check')}기록 저장</button><button class="btn ghost" data-a="back">취소</button></div></section>`;
+}
+function scrClubD(id) {
+  const g = T.club.list.find(x => x.id === id);
+  if (!g) return `<div class="card empty">${ic('info')}<b>경기 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="club">동호회 경기로</button></div>`;
+  const fr = U.cbFresh === id, f = forms.cbd && forms.cbd.id === id ? forms.cbd : (forms.cbd = { id, to: '', err: '' }), sh = T.club.sent.filter(x => x.gid === id), ld = cbLoad(g), hard = g.rpe >= 7 || g.min >= 120;
+  return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>경기 기록을 남겼어요</b><br><span>${tN(CBSP, g.sp)} ${g.min}분 · 운동량 ${fmt(ld)}</span></div></div>` : ''}
+  <div class="card" style="margin-bottom:14px"><p class="mut" style="font-size:13.5px">${relDay(g.d)}${T.club.name && g.sp === T.club.sp ? ` · ${esc(T.club.name)}` : ''}</p><h2 style="font-size:22px;margin:2px 0 10px">${tN(CBSP, g.sp)} <span class="num">${g.min}분</span></h2>
+    <div class="kv"><div><b>${g.res === 'none' ? '-' : tN(CBRES, g.res)}</b><span>${g.score ? `점수 ${esc(g.score)}` : '결과'}</span></div><div><b>${tN(CBRPE, g.rpe)}</b><span>힘든 정도 ${g.rpe}/10</span></div><div><b class="num">${fmt(ld)}</b><span>운동량 (분×힘든 정도)</span></div></div>
+    <p class="t12ins" style="margin-top:12px">${g.pain.length ? `${g.pain.map(p => tN(CBPAIN, p)).join('·')}${__jo(tN(CBPAIN, g.pain[g.pain.length - 1]), '이(가)')} 아팠다면 이틀은 점프·방향 전환을 쉬고, 얼음찜질 15분을 해요. 부어오르거나 걷기 힘들면 진료를 받아요.` : hard ? '많이 뛴 날이에요. 다음 날은 가벼운 걷기와 스트레칭으로 회복해요.' : '가볍게 즐긴 날이에요. 이 정도면 다음 날 평소 운동을 해도 괜찮아요.'}</p>
+    ${g.memo ? `<p class="mut" style="font-size:14px;margin-top:10px">메모: ${esc(g.memo)}</p>` : ''}
+    <div class="t3b">${g.pain.length ? `<button class="btn sec sm" data-a="go" data-v="injury">${ic('bandage')}부상 기록</button>` : ''}<button class="btn ghost sm" data-a="go" data-v="stretch">${ic('stretch')}회복 스트레칭</button></div></div>
+  <section class="card" aria-label="친구에게 결과 보내기"><div class="ch"><h2>친구에게 결과 보내기</h2></div>
+    <div class="chips" role="group" aria-label="친구 고르기" ${f.err ? 'aria-describedby="cb-to-e"' : ''}>${MTF.map(n => `<button class="chip" data-a="clbto" data-v="${n}" aria-pressed="${f.to === n}">${n}님</button>`).join('')}</div>${f.err ? `<p class="err" id="cb-to-e" role="alert">${f.err}</p>` : ''}
+    ${sh.length ? `<p class="mut" style="font-size:13.5px;margin-top:10px">${sh.slice(-3).map(x => `${esc(x.to)}님 ${x.st === 'wait' ? '보낼 예정' : '보냄'}`).join(' · ')}</p>` : ''}
+    <button class="btn sec" style="margin-top:12px" data-a="clbsend">${ic('send')}결과 보내기</button></section>
+  <div class="t3b" style="margin-top:16px"><button class="btn sec" data-a="clbdel" data-v="${g.id}">${ic('trash')}지우기</button><button class="btn ghost" data-a="go" data-v="clubin">${ic('plus')}새 경기</button><button class="btn ghost" data-a="go" data-v="club">전체 경기</button></div>`;
+}
+function wClub() { const C = T.club, n = C.next, wk = cbWeek();
+  if (!C.name) return `<p class="mut" style="font-size:13.5px;margin-bottom:12px">배드민턴·테니스·풋살 모임을 등록하면 참석 응답과 경기 기록을 챙겨 줘요.</p><button class="btn sec wide" data-a="go" data-v="club">${ic('ball')}모임 등록</button>`;
+  return `<p style="font-size:17px;font-weight:700;margin-bottom:2px">${n ? `${mdw(n.d)} ${esc(n.time)}` : '다음 모임 미정'}</p><p class="mut" style="font-size:13.5px;margin-bottom:12px">${esc(C.name)}${n ? ` · ${n.rsvp ? tN(CBRSVP, n.rsvp) : '응답 전'}` : ''} · 최근 7일 ${wk.min}분</p><button class="btn sec wide" data-a="go" data-v="club">${ic('ball')}${n && !n.rsvp ? '참석 응답하기' : '모임 보기'}</button>`; }
+tload(); // 10종19차: 새 키 3개 불러오기(없으면 샘플)
+
+/* ----- 10종19차: 연결(위젯·메뉴·⌘K·알림·실시간·AI 코치·히어로·탭 진입) ----- */
+Object.assign(SUB, { prep: ['밀프렙 도시락', 'box'], prepin: ['새 도시락', 'box'], prepd: ['도시락', 'box'], pic: ['눈바디 사진', 'cam'], picin: ['새 사진', 'cam'], picd: ['사진 비교', 'cam'], club: ['동호회 경기', 'ball'], clubin: ['경기 기록 남기기', 'ball'], clubd: ['경기 기록', 'ball'] });
+Object.assign(WFN, { prep: wPrep, pic: wPic, club: wClub });
+Object.assign(WLNK, { prep: ['go', 'prep', '밀프렙'], pic: ['go', 'pic', '눈바디'], club: ['go', 'club', '동호회'] });
+ALL[0][1].push(['go:prep', '밀프렙 도시락', 'box', '만든 개수·기한·먹기'], ['go:club', '동호회 경기', 'ball', '배드민턴·풋살 기록·참석']);
+ALL[1][1].push(['go:pic', '눈바디 사진', 'cam', '같은 조건 촬영·비교']);
+Object.assign(RTEV, { prep: '도시락 기한 알림', pic: '눈바디 촬영일 알림', club: '모임 공지' });
+function heroT19() { // 10종19차: 오늘까지 먹어야 하는 도시락이 남았으면
+  const b = mpLive().find(x => mpDays(x) === 0); if (!b) return null;
+  return ['box', `${b.n} ${mpLeft(b)}개는 오늘까지 먹어요`, `${tN(MPST, b.st)} ${mpKeep(b)}일째 · 하나 먹으면 식단에 바로 기록돼요`, 'go', 'prepd:' + b.id, '도시락 보기'];
+}
+function rtEmitT19(k) {
+  if (k === 'prep') { const b = mpLive().find(x => mpDays(x) <= 1);
+    D.noti.unshift(b ? { id: uid(), c: '식단', t: `${b.n} ${mpLeft(b)}개가 ${mpDays(b) < 0 ? '기한이 지났어요' : mpDays(b) === 0 ? '오늘까지예요' : '내일까지예요'}`, ago: '방금', go: ['prepd', b.id], r: false } : { id: uid(), c: '식단', t: '주말에 도시락을 만들어 두면 평일 식단이 쉬워져요 · 밀프렙 적기', ago: '방금', go: ['prepin'], r: false }); toast('도시락 기한 알림이 도착했어요'); }
+  else if (k === 'pic') { D.noti.unshift({ id: uid(), c: '체중', t: eyLast() ? `눈바디 촬영일이에요 · 지난번과 같은 조건(아침 공복·같은 조명)으로 찍어요` : '첫 눈바디 사진을 찍어 보세요 · 아침 공복 앞모습부터', ago: '방금', go: ['picin'], r: false }); toast('눈바디 촬영일 알림이 도착했어요'); }
+  else if (k === 'club') { const C = T.club;
+    if (C.name && C.next) { C.next.chg = `모임 공지: 장소가 ${C.next.place === '학교 체육관' ? '구민 체육관' : '학교 체육관'}으로 바뀌었어요`; C.next.place = C.next.place === '학교 체육관' ? '구민 체육관' : '학교 체육관'; tsave('club'); D.noti.unshift({ id: uid(), c: '운동', t: `${C.name} · ${C.next.chg.replace('모임 공지: ', '')}`, ago: '방금', go: ['club'], r: false }); toast('모임 공지가 도착했어요'); }
+    else { D.noti.unshift({ id: uid(), c: '운동', t: '배드민턴·풋살 모임을 등록하면 참석 응답과 경기 기록을 챙겨 드려요', ago: '방금', go: ['club'], r: false }); toast('모임 안내가 도착했어요'); } }
+  else return false;
+  save(); render(); return true;
+}
+function rtFlushT19(it) { // 10종19차: 다시 연결되면 보낼 예정이던 장보기 목록·사진·참석 응답·경기 결과를 보냄
+  const map = { mprsend: 'prep', eybsend: 'pic', clbrsvp: 'club', clbsend: 'club' }, k = map[it.k]; if (!k) return false;
+  const mine = it.pid === PID, all = mine ? null : tall(k), st = mine ? T[k] : all[it.pid], x = st && (st.sent || []).find(y => y.id === it.v);
+  if (x && x.st === 'wait') x.st = 'sent';
+  if (mine) tsave(k); else if (st) { try { localStorage.setItem(TK[k], JSON.stringify(all)); } catch (e) {} }
+  return true;
+}
+function coachT19(s) {
+  if (/도시락|밀프렙|반찬만들|며칠까지|냉장보관|냉동보관/.test(s)) { const L = mpLive(), left = L.reduce((a, b) => a + mpLeft(b), 0);
+    return { t: `만든 도시락은 냉장 3일, 냉동 3주 안에 먹는 게 안전해요. 냉동한 건 먹기 전날 냉장실로 옮겨 녹이고, 한 번 데운 건 다시 넣지 말아요.${left ? ` 지금 남은 도시락은 ${left}개고, 가장 급한 도시락은 ${L[0].n} · ${mpDue(L[0])}.` : ' 주말에 단백질 위주 도시락을 4~5개 만들어 두면 평일 식단이 쉬워져요.'}`, acts: [['go', 'prep', '밀프렙 도시락']] }; }
+  if (/눈바디|몸사진|바디사진|사진비교|사진찍/.test(s)) { const l = eyLast();
+    return { t: `같은 시간(아침 공복), 같은 장소·조명, 같은 옷과 자세로 앞·옆·뒤를 찍어요. 휴대폰은 허리 높이에 두고 타이머를 쓰면 매번 비슷하게 나와요. 2주 간격이면 변화가 잘 보여요.${l ? ` ${eyDue()}.` : ''}`, acts: [['go', 'pic', '눈바디 사진'], ['go', 'picin', '사진 찍기']] }; }
+  if (/배드민턴|테니스|풋살|농구|탁구|배구|동호회/.test(s)) { const wk = cbWeek(), knee = /무릎|발목/.test(s);
+    return { t: `${knee ? '점프와 방향 전환이 많은 운동이라 무릎·발목에 부담이 커요. 아픈 날은 이틀 쉬고 얼음찜질을 하고, 다음 경기 전엔 5분 가볍게 뛰고 다리 스트레칭을 해요. ' : '경기 전 5~10분 몸을 데우고, 끝나면 하체 스트레칭으로 마무리해요. '}최근 7일 경기는 ${wk.min}분이에요.${wk.hi ? ' 4주 평균보다 많이 늘었으니 이번 주는 조금 줄여요.' : ''}`, acts: [['go', 'club', '동호회 경기'], ['go', 'clubin', '경기 기록']] }; }
+  return null;
+}
+CO_SUG.push('도시락 며칠까지 먹어도 돼?', '눈바디 사진 어떻게 찍어?', '배드민턴 치고 무릎이 아파요');
+function searchT19(it) {
+  it.push({ t: '밀프렙 도시락 (남은 개수·기한)', k: '기능', i: 'box', run: () => go('prep') },
+    { t: '새 도시락 적기', k: '기능', i: 'box', run: () => go('prepin') },
+    { t: '장보기 목록', k: '기능', i: 'box', run: () => go('prep') },
+    { t: '눈바디 사진 비교', k: '기능', i: 'cam', run: () => go('pic') },
+    { t: '눈바디 새 사진 찍기', k: '기능', i: 'cam', run: () => go('picin') },
+    { t: '동호회 경기 기록 (배드민턴·테니스·풋살)', k: '기능', i: 'ball', run: () => go('club') },
+    { t: '경기 기록 남기기', k: '기능', i: 'ball', run: () => go('clubin') },
+    { t: '데모 이벤트: 도시락 기한 알림', k: '기능', i: 'box', run: () => rtEmit('prep') },
+    { t: '데모 이벤트: 눈바디 촬영일 알림', k: '기능', i: 'cam', run: () => rtEmit('pic') },
+    { t: '데모 이벤트: 모임 공지', k: '기능', i: 'ball', run: () => rtEmit('club') });
+  mpLive().forEach(b => it.push({ t: `도시락: ${b.n} (남은 ${mpLeft(b)}개)`, k: '기능', i: 'box', run: () => go('prepd', b.id) }));
+}
+const mealPrepStrip = d => d === TODAY ? (() => { const L = mpLive(), left = L.reduce((s, b) => s + mpLeft(b), 0); return `<button class="card rowb" style="padding:14px 18px" data-a="go" data-v="prep"><span class="tic">${ic('box')}</span><span class="grow"><b>만들어 둔 도시락</b><small>${left ? `남은 ${left}개 · ${esc(L[0].n)} ${mpDue(L[0])}` : '주말에 만든 도시락 적기'}</small></span>${ic('chev')}</button>`; })() : ''; // 10종19차: 식단 탭에서 밀프렙으로
+const workT19Strip = () => `<button class="card rowb" style="padding:14px 18px;margin-top:14px;width:100%" data-a="go" data-v="club"><span class="tic">${ic('ball')}</span><span class="grow"><b>동호회 경기</b><small>${T.club.name ? `${esc(T.club.name)}${T.club.next ? ` · 다음 ${mdw(T.club.next.d)}` : ''}` : '배드민턴·테니스·풋살 기록'}</small></span>${ic('chev')}</button>`; // 10종19차: 운동 탭에서 동호회로
+const bodyPicStrip = () => `<button class="card rowb" style="padding:14px 18px;margin-top:14px;width:100%" data-a="go" data-v="pic"><span class="tic">${ic('cam')}</span><span class="grow"><b>눈바디 사진</b><small>${eyLast() ? `${eyDue()} · ${T.pic.list.length}장` : '같은 조건으로 찍고 비교하기'}</small></span>${ic('chev')}</button>`; // 10종19차: 체중 화면에서 눈바디로
+function t19Bind() { // 10종19차: 동작·이벤트 연결(A·app 준비 뒤 호출)
+const focusA = a => setTimeout(() => { const b = app.querySelector(`[data-a="${a}"]`); if (b) b.focus(); }, 0);
+const reF = (a, v) => { render(); focusA(a + (v != null ? `"][data-v="${CSS.escape(String(v))}` : '')); };
+const sendNoti = (c, t, g) => { D.noti.unshift({ id: uid(), c, t, ago: '방금', go: g, r: true }); save(); };
+const pick = (f, v, a, list) => { if (!f || !list.includes(v)) return; f.to = f.to === v ? '' : v; f.err = ''; reF(a, v); };
+const send19 = (q, key, f, x, label, okMsg, noti, g, pickA, sendA) => { if (!f.to) { f.err = '받는 사람을 골라 주세요.'; render(); focusA(pickA); return; }
+  x.id = uid(); x.to = f.to; x.d = TODAY; x.st = RT.on ? 'sent' : 'wait'; T[key].sent.push(x); if (T[key].sent.length > 60) T[key].sent.shift(); tsave(key);
+  sendNoti('친구', `${noti} ${RT.on ? '보냈어요' : '보낼 예정이에요'}`, g); const to = f.to; f.to = ''; f.err = ''; render(); focusA(sendA);
+  if (!RT.on) rtQueue({ k: q, v: x.id, label }); else toast(okMsg(to)); };
+const num = v => v === '' ? null : +v;
+Object.assign(A, {
+  // 밀프렙
+  mprpre: v => { const f = forms.ppi, m = MPMENU[+v]; if (!f || !m) return; Object.assign(f, { n: m[0], k: String(m[1]), p: String(m[2]), c: String(m[3]), fa: String(m[4]), ing: m[5] }); f.err = {}; reF('mprpre', v); },
+  mprst: v => { if (forms.ppi && MPST.some(x => x[0] === v)) { forms.ppi.st = v; reF('mprst', v); } },
+  mprshopon: () => { if (forms.ppi) { forms.ppi.shop = !forms.ppi.shop; reF('mprshopon'); } },
+  mprsave: () => { const f = forms.ppi; if (!f) return; ['n', 'cnt', 'k', 'p', 'c', 'fa', 'ing', 'memo'].forEach(k => { const el = $('#mp-' + k); if (el) f[k] = el.value.trim(); }); const dy = $('#mp-day'); if (dy) f.day = dy.value; const e = f.err = {};
+    if (!f.n) e.n = '메뉴 이름을 적어 주세요.';
+    if (!/^\d{1,2}$/.test(f.cnt) || +f.cnt < 1 || +f.cnt > 14) e.cnt = '1~14개로 적어 주세요.';
+    if (!/^\d{1,4}$/.test(f.k) || +f.k < 50 || +f.k > 1500) e.k = '50~1500kcal로 적어 주세요.';
+    if (!/^\d{1,3}$/.test(f.p) || +f.p > 150) e.p = '0~150g으로 적어 주세요.';
+    if (f.c !== '' && (!/^\d{1,3}$/.test(f.c) || +f.c > 300)) e.c = '0~300g으로 적어 주세요.';
+    if (f.fa !== '' && (!/^\d{1,3}$/.test(f.fa) || +f.fa > 150)) e.fa = '0~150g으로 적어 주세요.';
+    const bad = ['n', 'cnt', 'k', 'p', 'c', 'fa'].find(k => e[k]); if (bad) { render(); const q = $('#mp-' + bad); if (q) q.focus(); return; }
+    const b = { id: uid(), n: f.n, made: ds(addD(+f.day || 0)), cnt: +f.cnt, st: f.st, k: +f.k, p: +f.p, c: +f.c || 0, f: +f.fa || 0, eat: [], toss: 0, memo: f.memo };
+    T.prep.list.push(b); if (T.prep.list.length > 40) T.prep.list.shift();
+    let added = 0; if (f.shop && f.ing) f.ing.split(/[,，·]/).map(x => x.trim()).filter(Boolean).slice(0, 8).forEach(x => { if (!T.prep.shop.some(y => y[0] === x) && T.prep.shop.length < 30) { T.prep.shop.push([x, false]); added++; } });
+    tsave('prep'); forms.ppi = null; U.mpFresh = b.id; sendNoti('식단', `도시락 ${b.cnt}개를 적었어요 · ${b.n}`, ['prepd', b.id]); replace('prepd', b.id);
+    toast(`${b.n} ${b.cnt}개를 적었어요${added ? ` · 장보기 ${added}개 추가` : ''}`, () => { T.prep.list = T.prep.list.filter(x => x.id !== b.id); if (added) T.prep.shop.splice(-added, added); U.mpFresh = null; tsave('prep'); if (cur().s === 'prepd') replace('prep'); else render(); }); },
+  mprslot: v => { if (MEALS.some(m => m[0] === v)) { U.mpSlot = v; reF('mprslot', v); } },
+  mpreat: v => { const b = T.prep.list.find(x => x.id === v); if (!b || !mpLeft(b) || mpDays(b) < 0) return; const slot = U.mpSlot || (new Date().getHours() < 10 ? 'b' : new Date().getHours() < 15 ? 'l' : 'd');
+    const food = { id: uid(), n: `${b.n} (밀프렙)`, k: b.k, c: b.c, p: b.p, f: b.f }; if (!D.meals[TODAY]) D.meals[TODAY] = { b: [], l: [], d: [], s: [] }; D.meals[TODAY][slot].push(food);
+    const ev = { d: TODAY, slot, fid: food.id }; b.eat.push(ev); tsave('prep'); save(); U.mpFresh = null; render(); focusA(mpLeft(b) ? 'mpreat' : 'mprdel');
+    srLive(`남은 도시락 ${mpLeft(b)}개`); toast(`${tN(MEALS, slot)} 식단에 기록했어요 · 남은 ${mpLeft(b)}개`, () => { const ml = D.meals[TODAY][slot], i = ml.findIndex(x => x.id === food.id); if (i >= 0) ml.splice(i, 1); b.eat = b.eat.filter(x => x !== ev); tsave('prep'); save(); render(); }); },
+  mprtoss: v => { const b = T.prep.list.find(x => x.id === v), l = b && mpLeft(b); if (!l) return; confirmDlg('남은 도시락을 버렸나요?', `${b.n} ${l}개를 버린 것으로 표시해요. 식단에는 기록되지 않아요.`, '버렸어요', () => { b.toss = (b.toss || 0) + l; tsave('prep'); render(); const h = $('#ttl'); if (h) h.focus(); toast(`${l}개를 버린 것으로 표시했어요`, () => { b.toss -= l; tsave('prep'); render(); }); }, false); },
+  mprdel: v => { const L = T.prep.list, i = L.findIndex(x => x.id === v); if (i < 0) return; const b = L[i]; confirmDlg('도시락 기록을 지울까요?', `${b.n} 기록이 지워져요. 이미 식단에 넣은 ${b.eat.length}개는 그대로 남아요.`, '지우기', () => { L.splice(i, 1); U.mpFresh = null; tsave('prep'); replace('prep'); toast('도시락 기록을 지웠어요', () => { T.prep.list.splice(i, 0, b); tsave('prep'); render(); }); }); },
+  mprshop: v => { const x = T.prep.shop[+v]; if (!x) return; x[1] = !x[1]; tsave('prep'); reF('mprshop', v); },
+  mprshopdel: v => { const i = +v, x = T.prep.shop[i]; if (!x) return; T.prep.shop.splice(i, 1); tsave('prep'); render(); focusA('mprshopadd'); toast(`${x[0]}${__jo(x[0], '을(를)')} 뺐어요`, () => { T.prep.shop.splice(i, 0, x); tsave('prep'); render(); }); },
+  mprshopadd: () => { const el = $('#mp-shop'), n = el ? el.value.trim() : ''; U.mpShopIn = n;
+    U.mpShopErr = !n ? '살 것을 적어 주세요.' : T.prep.shop.some(y => y[0] === n) ? '이미 목록에 있어요.' : T.prep.shop.length >= 30 ? '장보기 목록은 30개까지예요. 산 것을 먼저 지워 주세요.' : '';
+    if (U.mpShopErr) { render(); const q = $('#mp-shop'); if (q) q.focus(); return; }
+    T.prep.shop.push([n, false]); U.mpShopIn = ''; tsave('prep'); render(); const q = $('#mp-shop'); if (q) q.focus(); srLive(`${n}${__jo(n, '을(를)')} 더했어요`); },
+  mprshopclr: () => { const S = T.prep.shop, old = S.slice(), n = S.filter(x => x[1]).length; if (!n) return; T.prep.shop = S.filter(x => !x[1]); tsave('prep'); render(); focusA('mprshopadd'); toast(`산 것 ${n}개를 지웠어요`, () => { T.prep.shop = old; tsave('prep'); render(); }); },
+  mprto: v => pick(forms.ppd, v, 'mprto', MPTO),
+  mprsend: () => { const f = forms.ppd || (forms.ppd = { to: '', err: '' }), left = T.prep.shop.filter(x => !x[1]); if (f.to && !left.length) { f.err = '보낼 것이 없어요. 장보기 목록에 살 것을 먼저 더해 주세요.'; render(); focusA('mprshopadd'); return; }
+    send19('mprsend', 'prep', f, { n: left.length }, '장보기 목록', to => `${to === '가족' ? '가족' : to + '님'}에게 장보기 목록을 보냈어요`, `${f.to === '가족' ? '가족' : f.to + '님'}에게 장보기 목록 ${left.length}개를`, ['prep'], 'mprto', 'mprsend'); },
+  // 눈바디
+  eybhide: () => { T.pic.hide = !T.pic.hide; U.eyShow = false; tsave('pic'); reF('eybhide'); srLive(T.pic.hide ? '사진을 가렸어요' : '사진을 보여 줘요'); },
+  eybshow: () => { U.eyShow = !U.eyShow; reF('eybshow'); },
+  eybpose: v => { if (EYPOSE.some(x => x[0] === v)) { U.eyPose = v; reF('eybpose', v); } },
+  eybmode: v => { if (v === 'side' || v === 'over') { U.eyMode = v; reF('eybmode', v); } },
+  eybevery: v => { if (!EYEV.includes(+v)) return; const o = T.pic.every; T.pic.every = +v; tsave('pic'); reF('eybevery', v); toast(`${v}일마다 찍도록 바꿨어요`, () => { T.pic.every = o; tsave('pic'); render(); }); },
+  eybmore: () => { U.eyAll = 1; render(); const r = app.querySelectorAll('[aria-label="찍은 사진"] .rowb')[6]; if (r) r.focus(); },
+  eybnew: v => { U.eyNewPose = EYPOSE.some(x => x[0] === v) ? v : 'front'; forms.nbi = null; go('picin'); U.eyNewPose = ''; },
+  eybcond: v => { const f = forms.nbi; if (!f || !EYCOND.some(x => x[0] === v)) return; const i = f.cond.indexOf(v); if (i >= 0) f.cond.splice(i, 1); else f.cond.push(v); reF('eybcond', v); },
+  eybipose: v => { const f = forms.nbi; if (f && EYPOSE.some(x => x[0] === v)) { f.pose = v; f.shot = null; reF('eybipose', v); } },
+  eybshot: () => { const f = forms.nbi; if (!f) return; const l = eySort().find(x => x.pose === f.pose), base = l ? l.v : .6; f.shot = { v: Math.max(.05, Math.min(.95, base - .02 - Math.random() * .03)) }; delete f.err.shot; reF('eybshot'); srLive('사진을 찍었어요'); },
+  eybsave: () => { const f = forms.nbi; if (!f) return; ['w', 'waist', 'memo'].forEach(k => { const el = $('#ey-' + k); if (el) f[k] = el.value.trim(); }); const e = f.err = {};
+    if (!f.shot) e.shot = '사진을 먼저 찍어 주세요.';
+    if (f.w !== '' && !(+f.w >= 30 && +f.w <= 250)) e.w = '30~250kg으로 적어 주세요.';
+    if (f.waist !== '' && !(+f.waist >= 40 && +f.waist <= 200)) e.waist = '40~200cm로 적어 주세요.';
+    const bad = ['shot', 'w', 'waist'].find(k => e[k]); if (bad) { render(); const q = bad === 'shot' ? app.querySelector('[data-a="eybshot"]') : $('#ey-' + bad); if (q) q.focus(); return; }
+    const s = { id: uid(), d: TODAY, pose: f.pose, w: num(f.w), waist: num(f.waist), v: f.shot.v, cond: [...f.cond], memo: f.memo };
+    T.pic.list.push(s); if (T.pic.list.length > 60) T.pic.list.shift(); tsave('pic'); forms.nbi = null; U.eyFresh = s.id; U.eyCmp = null; U.eyPose = s.pose;
+    sendNoti('체중', `${tN(EYPOSE, s.pose)} 사진을 저장했어요`, ['picd', s.id]); replace('picd', s.id);
+    toast('사진을 저장했어요', () => { T.pic.list = T.pic.list.filter(x => x.id !== s.id); U.eyFresh = null; tsave('pic'); if (cur().s === 'picd') replace('pic'); else render(); }); },
+  eybto: v => pick(forms.nbd, v, 'eybto', EYTO),
+  eybsend: () => { const f = forms.nbd, s = f && T.pic.list.find(x => x.id === f.id); if (!s) return; send19('eybsend', 'pic', f, { sid: s.id }, '눈바디 사진', to => `${to === EYTO[0] ? to : to + '님'}에게 사진을 보냈어요`, `${f.to === EYTO[0] ? f.to : f.to + '님'}에게 ${tN(EYPOSE, s.pose)} 사진을`, ['picd', s.id], 'eybto', 'eybsend'); },
+  eybdel: v => { const L = T.pic.list, i = L.findIndex(x => x.id === v); if (i < 0) return; const s = L[i]; confirmDlg('사진을 지울까요?', `${relDay(s.d)} ${tN(EYPOSE, s.pose)} 사진이 이 기기에서 지워져요.`, '지우기', () => { L.splice(i, 1); U.eyFresh = null; tsave('pic'); replace('pic'); toast('사진을 지웠어요', () => { T.pic.list.splice(i, 0, s); tsave('pic'); render(); }); }); },
+  // 동호회
+  clbedit: () => { U.cbEdit = 1; forms.cbe = null; render(); const q = $('#cb-name'); if (q) q.focus(); },
+  clbeditx: () => { U.cbEdit = 0; forms.cbe = null; render(); focusA('clbedit'); },
+  clbesp: v => { if (forms.cbe && CBSP.some(x => x[0] === v)) { forms.cbe.sp = v; reF('clbesp', v); } },
+  clbesave: () => { const f = forms.cbe; if (!f) return; ['name', 'time', 'place'].forEach(k => { const el = $('#cb-' + k); if (el) f[k] = el.value.trim(); }); const w = $('#cb-wd'); if (w) f.wd = w.value; const e = f.err = {};
+    if (!f.name) e.name = '모임 이름을 적어 주세요.'; if (!f.time) e.time = '시간을 적어 주세요.'; if (!f.place) e.place = '장소를 적어 주세요.';
+    const bad = ['name', 'time', 'place'].find(k => e[k]); if (bad) { render(); const q = $('#cb-' + bad); if (q) q.focus(); return; }
+    const C = T.club, old = JSON.stringify({ name: C.name, sp: C.sp, next: C.next }); let nd = ds(addD(7)); for (let o = 1; o <= 7; o++) if (addD(o).getDay() === +f.wd) { nd = ds(addD(o)); break; }
+    const same = C.next && C.next.d === nd; C.name = f.name; C.sp = f.sp; C.next = { d: nd, time: f.time, place: f.place, rsvp: same ? C.next.rsvp : null, chg: '' }; tsave('club'); U.cbEdit = 0; forms.cbe = null; render(); const h = $('#ttl'); if (h) h.focus();
+    toast('모임 정보를 저장했어요', () => { Object.assign(C, JSON.parse(old)); tsave('club'); render(); }); },
+  clbrsvp: v => { const C = T.club, n = C.next; if (!n || !CBRSVP.some(x => x[0] === v)) return; const o = n.rsvp; n.rsvp = v; const x = { id: uid(), k: 'rsvp', nd: n.d, v, to: C.name, d: TODAY, st: RT.on ? 'sent' : 'wait' }; C.sent.push(x); if (C.sent.length > 60) C.sent.shift(); tsave('club');
+    sendNoti('운동', `${C.name}에 ‘${tN(CBRSVP, v)}’ ${RT.on ? '응답했어요' : '응답할 예정이에요'}`, ['club']); reF('clbrsvp', v);
+    if (!RT.on) rtQueue({ k: 'clbrsvp', v: x.id, label: '참석 응답' }); else toast(`${C.name}에 알렸어요`, () => { n.rsvp = o; C.sent = C.sent.filter(y => y !== x); tsave('club'); render(); }); },
+  clbchgok: () => { const n = T.club.next; if (!n) return; n.chg = ''; tsave('club'); render(); focusA('clbrsvp"][data-v="go'); },
+  clbmore: () => { U.cbAll = 1; render(); const r = app.querySelectorAll('[aria-label="경기 기록"] .rowb')[6]; if (r) r.focus(); },
+  clbisp: v => { if (forms.cbi && CBSP.some(x => x[0] === v)) { forms.cbi.sp = v; reF('clbisp', v); } },
+  clbirpe: v => { if (forms.cbi && CBRPE.some(x => x[0] === +v)) { forms.cbi.rpe = +v; reF('clbirpe', v); } },
+  clbires: v => { if (forms.cbi && CBRES.some(x => x[0] === v)) { forms.cbi.res = v; reF('clbires', v); } },
+  clbipain: v => { const f = forms.cbi; if (!f || !CBPAIN.some(x => x[0] === v)) return; const i = f.pain.indexOf(v); if (i >= 0) f.pain.splice(i, 1); else f.pain.push(v); reF('clbipain', v); },
+  clbsave: () => { const f = forms.cbi; if (!f) return; ['min', 'score', 'memo'].forEach(k => { const el = $('#cb-' + k); if (el) f[k] = el.value.trim(); }); const dy = $('#cb-day'); if (dy) f.day = dy.value; const e = f.err = {};
+    if (!/^\d{1,3}$/.test(f.min) || +f.min < 5 || +f.min > 300) e.min = '5~300분으로 적어 주세요.';
+    if (e.min) { render(); const q = $('#cb-min'); if (q) q.focus(); return; }
+    const g = { id: uid(), d: ds(addD(+f.day || 0)), sp: f.sp, min: +f.min, rpe: f.rpe, res: f.res, score: f.score, pain: [...f.pain], memo: f.memo };
+    T.club.list.push(g); if (T.club.list.length > 120) T.club.list.shift(); tsave('club'); forms.cbi = null; U.cbFresh = g.id;
+    sendNoti('운동', `${tN(CBSP, g.sp)} ${g.min}분을 기록했어요`, ['clubd', g.id]); replace('clubd', g.id);
+    toast(`${tN(CBSP, g.sp)} ${g.min}분 기록했어요`, () => { T.club.list = T.club.list.filter(x => x.id !== g.id); U.cbFresh = null; tsave('club'); if (cur().s === 'clubd') replace('club'); else render(); }); },
+  clbto: v => pick(forms.cbd, v, 'clbto', MTF),
+  clbsend: () => { const f = forms.cbd, g = f && T.club.list.find(x => x.id === f.id); if (!g) return; send19('clbsend', 'club', f, { gid: g.id }, '경기 결과', to => `${to}님에게 경기 결과를 보냈어요`, `${f.to}님에게 ${tN(CBSP, g.sp)} 경기 결과를`, ['clubd', g.id], 'clbto', 'clbsend'); },
+  clbdel: v => { const L = T.club.list, i = L.findIndex(x => x.id === v); if (i < 0) return; const g = L[i]; confirmDlg('경기 기록을 지울까요?', `${relDay(g.d)} ${tN(CBSP, g.sp)} ${g.min}분 기록이 지워져요.`, '지우기', () => { L.splice(i, 1); U.cbFresh = null; tsave('club'); replace('club'); toast('경기 기록을 지웠어요', () => { T.club.list.splice(i, 0, g); tsave('club'); render(); }); }); }
+});
+app.addEventListener('input', e => { // 10종19차: 새 화면 입력 칸(다시 그려도 값 유지)
+  const k = e.target.dataset && e.target.dataset.in, v = e.target.value; if (!k) return;
+  if (k === 'mpshop') U.mpShopIn = v;
+  else if (forms.ppi && k.startsWith('mpi:')) forms.ppi[k.slice(4)] = v;
+  else if (forms.nbi && k.startsWith('eyi:')) forms.nbi[k.slice(4)] = v;
+  else if (forms.cbe && k.startsWith('cbe:')) forms.cbe[k.slice(4)] = v;
+  else if (forms.cbi && k.startsWith('cbi:')) forms.cbi[k.slice(4)] = v;
+});
+app.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.in, v = e.target.value; // 10종19차: 고르기 칸
+  if (k === 'mpday' && forms.ppi) forms.ppi.day = v; else if (k === 'cbday' && forms.cbi) forms.cbi.day = v; else if (k === 'cbwd' && forms.cbe) forms.cbe.wd = v;
+  else if (k === 'eycmp') { U.eyCmp = v; render(); const q = $('#ey-cmp'); if (q) q.focus(); } });
+app.addEventListener('keydown', e => { // 10종19차: 입력 칸 Enter로 저장·더하기
+  if (e.key !== 'Enter' || e.isComposing || !e.target.id || e.target.tagName === 'SELECT') return; const id = e.target.id, m = id === 'mp-shop' ? 'mprshopadd' : /^mp-/.test(id) ? 'mprsave' : /^ey-(w|waist|memo)$/.test(id) ? 'eybsave' : /^cb-(name|time|place)$/.test(id) ? 'clbesave' : /^cb-(min|score|memo)$/.test(id) ? 'clbsave' : null;
+  if (m) { e.preventDefault(); A[m](); } });
+}
+
 /* ===== 셸 렌더링 ===== */
 // 10종7차: 6차 남은 문제 — 사이드 '더 보기' 21개를 묶음으로 접기(지금 화면이 든 묶음 자동 펼침·펼침 상태 저장 fitlog-t7-side, 전체 메뉴도 같은 묶음)
-const NAVG = [['train', '운동·훈련', 'dumbbell', ['run', 'stretch', 'video', 'pr', 'prog', 'ftest', 'pt', 'hrz', 'race', 'gear', 'adapt', 'cad' /* 10종8차: 묶음에 추가 */, 'plate', 'back' /* 10종9차: 묶음에 추가 */, 'itv', 'form' /* 10종10차: 묶음에 추가 */, 'course' /* 10종16차: 묶음에 추가 */, 'swim', 'setup' /* 10종17차: 묶음에 추가 */]], ['body', '몸·회복', 'heart', ['sleep', 'body', 'bp', 'muscle', 'injury', 'cycle', 'fast', 'drink' /* 10종8차: 묶음에 추가 */, 'supp' /* 10종9차: 묶음에 추가 */, 'plat' /* 10종10차: 묶음에 추가 */, 'girth', 'sweat' /* 10종12차: 묶음에 추가 */, 'eat' /* 10종16차: 묶음에 추가 */]], ['app', '코치·관리', 'spark', ['coach', 'rank', 'mate' /* 10종12차: 묶음에 추가 */, 'year' /* 10종16차: 묶음에 추가 */, 'plan' /* 10종17차: 묶음에 추가 */, 'noti', 'settings']]];
-const NAVPAR = { bpdetail: 'bp', stretchp: 'stretch', stretchgo: 'stretch', injdetail: 'injury', vdetail: 'video', vplay: 'video', geardetail: 'gear', hrzgo: 'hrz', hrzdetail: 'hrz', racedetail: 'race', cycday: 'cycle', ptdetail: 'pt', ftgo: 'ftest', ftdetail: 'ftest', progex: 'prog', girthin: 'girth', girthd: 'girth', sweatin: 'sweat', sweatd: 'sweat', matenew: 'mate', matedetail: 'mate' /* 10종12차 */, eatd: 'eat', yeargoal: 'year', yearcard: 'year', coursein: 'course', coursed: 'course' /* 10종16차 */, setupin: 'setup', setupd: 'setup', swimin: 'swim', swimd: 'swim', planin: 'plan', pland: 'plan' /* 10종17차 */ }; // 10종7차: 상세 화면도 부모 묶음이 열리게
+const NAVG = [['train', '운동·훈련', 'dumbbell', ['run', 'stretch', 'video', 'pr', 'prog', 'ftest', 'pt', 'hrz', 'race', 'gear', 'adapt', 'cad' /* 10종8차: 묶음에 추가 */, 'plate', 'back' /* 10종9차: 묶음에 추가 */, 'itv', 'form' /* 10종10차: 묶음에 추가 */, 'course' /* 10종16차: 묶음에 추가 */, 'swim', 'setup' /* 10종17차: 묶음에 추가 */, 'club' /* 10종19차: 묶음에 추가 */]], ['body', '몸·회복', 'heart', ['sleep', 'body', 'bp', 'muscle', 'injury', 'cycle', 'fast', 'drink' /* 10종8차: 묶음에 추가 */, 'supp' /* 10종9차: 묶음에 추가 */, 'plat' /* 10종10차: 묶음에 추가 */, 'girth', 'sweat' /* 10종12차: 묶음에 추가 */, 'eat' /* 10종16차: 묶음에 추가 */, 'prep', 'pic' /* 10종19차: 묶음에 추가 */]], ['app', '코치·관리', 'spark', ['coach', 'rank', 'mate' /* 10종12차: 묶음에 추가 */, 'year' /* 10종16차: 묶음에 추가 */, 'plan' /* 10종17차: 묶음에 추가 */, 'noti', 'settings']]];
+const NAVPAR = { bpdetail: 'bp', stretchp: 'stretch', stretchgo: 'stretch', injdetail: 'injury', vdetail: 'video', vplay: 'video', geardetail: 'gear', hrzgo: 'hrz', hrzdetail: 'hrz', racedetail: 'race', cycday: 'cycle', ptdetail: 'pt', ftgo: 'ftest', ftdetail: 'ftest', progex: 'prog', girthin: 'girth', girthd: 'girth', sweatin: 'sweat', sweatd: 'sweat', matenew: 'mate', matedetail: 'mate' /* 10종12차 */, eatd: 'eat', yeargoal: 'year', yearcard: 'year', coursein: 'course', coursed: 'course' /* 10종16차 */, setupin: 'setup', setupd: 'setup', swimin: 'swim', swimd: 'swim', planin: 'plan', pland: 'plan' /* 10종17차 */, prepin: 'prep', prepd: 'prep', picin: 'pic', picd: 'pic', clubin: 'club', clubd: 'club' /* 10종19차 */ }; // 10종7차: 상세 화면도 부모 묶음이 열리게
 const NAVOKEY = P + 't7-side'; let NAVO = {}, sideList = []; try { NAVO = JSON.parse(localStorage.getItem(NAVOKEY)) || {}; } catch (e) { NAVO = {}; }
 function navGroups() { const used = NAVG.flatMap(g => g[3]), rest = sideList.map(m => m[0]).filter(id => !used.includes(id));
   return NAVG.map(([g, n, i, ids]) => [g, n, i, (g === 'app' ? [...rest, ...ids] : ids).filter(id => sideList.some(m => m[0] === id))]); }
@@ -6104,7 +6536,7 @@ function sideMore(item) { const here = navHere(), un = unread();
     return `<div class="nvgw"><button class="nvg${has ? ' has' : ''}" data-a="navg" data-v="${g}" aria-expanded="${open}" aria-controls="nvl-${g}">${ic(i)}<span>${n}${has && !open ? '<span class="sr">, 지금 보는 화면이 여기 있어요</span>' : ''}${nb ? `<span class="sr">, 안 읽은 알림 ${un}개</span>` : ''}</span>${nb ? `<span class="bdg" aria-hidden="true">${un}</span>` : ''}${nb ? '' : `<small class="nvn" aria-hidden="true">${ids.length}</small>`}${ic('chev', 'nvch')}</button>
     <div class="nvl" id="nvl-${g}"${open ? '' : ' hidden'}>${ids.map(id => item(sideList.find(m => m[0] === id))).join('')}</div></div>`; }).join(''); }
 function side() {
-  const c = cur(), more = [['coach', 'AI 코치', 'spark'], ['run', '러닝·걷기', 'steps'], ['fast', '간헐적 단식', 'clock'], ['pr', '개인 기록', 'trophy'], ['bp', '혈압·맥박', 'pulse'], ['muscle', '부위 밸런스', 'muscle'], ['stretch', '스트레칭', 'stretch'], /* 10종2차 */ ['injury', '부상·재활', 'bandage'], ['video', '운동 영상', 'video'], ['gear', '장비 수명', 'shoe'], /* 10종3차 */ ['hrz', '심박 구간', 'hrz'], ['race', '대회 준비', 'medal'], ['cycle', '주기 맞춤 운동', 'cycle'], /* 10종5차 */ ['pt', 'PT·이용권', 'ticket'], ['ftest', '체력 측정', 'gauge'], ['prog', '증량 도우미', 'trend'], /* 10종6차 */ ['adapt', '상황 맞춤 운동', 'shuffle'], ['cad', '케이던스 훈련', 'metro'], ['drink', '음주·회식', 'glass'], /* 10종8차: 사이드 더 보기 */ ['plate', '원판·워밍업 계산', 'plate'], ['back', '운동 복귀', 'comeback'], ['supp', '보충제 챙기기', 'pill'], /* 10종9차: 사이드 더 보기 */ ['plat', '체중 정체기 점검', 'plateau'], ['itv', '인터벌 타이머', 'timer'], ['form', '자세 셀프 점검', 'posture'], /* 10종10차: 사이드 더 보기 */ ['girth', '몸 둘레 기록', 'tape'], ['sweat', '땀 손실 테스트', 'sweat'], ['mate', '함께 운동 약속', 'mate'], /* 10종12차: 사이드 더 보기 */ ['eat', '외식 메뉴 고르기', 'fork'], ['year', '올해 운동 결산', 'yr'], ['course', '러닝·걷기 코스', 'route'], /* 10종16차: 사이드 더 보기 */ ['setup', '기구 세팅 메모', 'slider'], ['swim', '수영 기록', 'wave'], ['plan', '미루지 않기 계획', 'plan'], /* 10종17차: 사이드 더 보기 */ ['sleep', '수면', 'moon'], ['body', '체중·체성분', 'scale'], /* 10종1차 */ ['rank', '친구 랭킹', 'trophy'], ['noti', '알림 센터', 'bell'], ['settings', '설정', 'gear']]; sideList = more; // 10종7차: 묶음 계산용
+  const c = cur(), more = [['coach', 'AI 코치', 'spark'], ['run', '러닝·걷기', 'steps'], ['fast', '간헐적 단식', 'clock'], ['pr', '개인 기록', 'trophy'], ['bp', '혈압·맥박', 'pulse'], ['muscle', '부위 밸런스', 'muscle'], ['stretch', '스트레칭', 'stretch'], /* 10종2차 */ ['injury', '부상·재활', 'bandage'], ['video', '운동 영상', 'video'], ['gear', '장비 수명', 'shoe'], /* 10종3차 */ ['hrz', '심박 구간', 'hrz'], ['race', '대회 준비', 'medal'], ['cycle', '주기 맞춤 운동', 'cycle'], /* 10종5차 */ ['pt', 'PT·이용권', 'ticket'], ['ftest', '체력 측정', 'gauge'], ['prog', '증량 도우미', 'trend'], /* 10종6차 */ ['adapt', '상황 맞춤 운동', 'shuffle'], ['cad', '케이던스 훈련', 'metro'], ['drink', '음주·회식', 'glass'], /* 10종8차: 사이드 더 보기 */ ['plate', '원판·워밍업 계산', 'plate'], ['back', '운동 복귀', 'comeback'], ['supp', '보충제 챙기기', 'pill'], /* 10종9차: 사이드 더 보기 */ ['plat', '체중 정체기 점검', 'plateau'], ['itv', '인터벌 타이머', 'timer'], ['form', '자세 셀프 점검', 'posture'], /* 10종10차: 사이드 더 보기 */ ['girth', '몸 둘레 기록', 'tape'], ['sweat', '땀 손실 테스트', 'sweat'], ['mate', '함께 운동 약속', 'mate'], /* 10종12차: 사이드 더 보기 */ ['eat', '외식 메뉴 고르기', 'fork'], ['year', '올해 운동 결산', 'yr'], ['course', '러닝·걷기 코스', 'route'], /* 10종16차: 사이드 더 보기 */ ['setup', '기구 세팅 메모', 'slider'], ['swim', '수영 기록', 'wave'], ['plan', '미루지 않기 계획', 'plan'], /* 10종17차: 사이드 더 보기 */ ['prep', '밀프렙 도시락', 'box'], ['pic', '눈바디 사진', 'cam'], ['club', '동호회 경기', 'ball'], /* 10종19차: 사이드 더 보기 */ ['sleep', '수면', 'moon'], ['body', '체중·체성분', 'scale'], /* 10종1차 */ ['rank', '친구 랭킹', 'trophy'], ['noti', '알림 센터', 'bell'], ['settings', '설정', 'gear']]; sideList = more; // 10종7차: 묶음 계산용
   return `<aside class="side" aria-label="주 메뉴"><div class="brand"><span class="logo">${ic('flame')}</span><b>핏로그</b></div><nav aria-label="탭">${TABS.map(([id, n, i]) => `<button data-a="tab" data-v="${id}" ${U.route.tab === id && !U.route.stack.length ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span></button>`).join('')}</nav>
   <div class="more"><h2>더 보기</h2>${sideMore(([id, n, i]) => `<button data-a="sidego" data-v="${id}" ${c.s === id ? 'aria-current="page"' : ''}>${ic(i)}${n}${id === 'noti' && unread() ? ` <span class="bdg" style="margin-left:auto">${unread()}</span>` : ''}</button>`) /* 10종7차: 묶음으로 접기 */}</div>
   <button class="me" data-a="sidego" data-v="settings"><span class="av" aria-hidden="true">${esc((D.name || '나').slice(1, 2) || '나')}</span><span>${esc(D.name)}<small>주 ${D.goals.wk}회 운동 목표</small></span></button></aside>`;
@@ -6125,7 +6557,7 @@ function screen() {
     case 'bp': return scrBP(); case 'bpdetail': return scrBPDetail(c.p); case 'muscle': return scrMuscle(); case 'stretch': return scrStretch(); case 'stretchp': return scrStretchP(c.p); case 'stretchgo': return scrStretchGo(); // 10종2차
     case 'injury': return scrInjury(); case 'injdetail': return scrInjDetail(c.p); case 'video': return scrVideo(); case 'vdetail': return scrVDetail(c.p); case 'vplay': return scrVPlay(); case 'gear': return scrGear(); case 'geardetail': return scrGearDetail(c.p); // 10종3차
     case 'hrz': return scrHrz(); case 'hrzgo': return scrHrzGo(); case 'hrzdetail': return scrHrzDetail(c.p); case 'race': return scrRace(); case 'racedetail': return scrRaceDetail(c.p); case 'cycle': return scrCycle(); case 'cycday': return scrCycDay(c.p); // 10종5차
-    case 'pt': return scrPt(); case 'ptdetail': return scrPtDetail(c.p); case 'ftest': return scrFtest(); case 'ftgo': return scrFtGo(); case 'ftdetail': return scrFtDetail(c.p); case 'prog': return scrProg(); case 'progex': return scrProgEx(c.p); case 'adapt': return scrAdapt(); case 'adaptdetail': return scrAdaptDetail(c.p); case 'drink': return scrDrink(); case 'drinkday': return scrDrinkDay(c.p); case 'cad': return scrCad(); case 'cadgo': return scrCadGo(); case 'caddetail': return scrCadDetail(c.p); /* 10종8차: 새 화면 7개 */ case 'plate': return scrPlate(); case 'platefav': return scrPlateFav(c.p); case 'back': return scrBack(); case 'backday': return scrBackDay(c.p); case 'supp': return scrSupp(); case 'suppdetail': return scrSuppDetail(c.p); case 'suppedit': return scrSuppEdit(c.p); /* 10종9차: 새 화면 7개 */ case 'plat': return scrPlat(); case 'platexp': return scrPlatExp(c.p); case 'itv': return scrItv(); case 'itvedit': return scrItvEdit(c.p); case 'itvgo': return scrItvGo(); case 'form': return scrForm(); case 'formgo': return scrFormGo(c.p); case 'formdetail': return scrFormDetail(c.p); /* 10종10차: 새 화면 8개 */ case 'girth': return scrGirth(); case 'girthin': return scrGirthIn(c.p); case 'girthd': return scrGirthD(c.p); case 'sweat': return scrSweat(); case 'sweatin': return scrSweatIn(); case 'sweatd': return scrSweatD(c.p); case 'mate': return scrMate(); case 'matenew': return scrMateNew(c.p); case 'matedetail': return scrMateD(c.p); /* 10종12차: 새 화면 9개 */ case 'eat': return scrEat(); case 'eatd': return scrEatD(c.p); case 'year': return scrYear(); case 'yeargoal': return scrYearGoal(); case 'yearcard': return scrYearCard(); case 'course': return scrCourse(); case 'coursein': return scrCourseIn(c.p); case 'coursed': return scrCourseD(c.p); /* 10종16차: 새 화면 8개 */ case 'setup': return scrSetup(); case 'setupin': return scrSetupIn(c.p); case 'setupd': return scrSetupD(c.p); case 'swim': return scrSwim(); case 'swimin': return scrSwimIn(); case 'swimd': return scrSwimD(c.p); case 'plan': return scrPlan(); case 'planin': return scrPlanIn(c.p); case 'pland': return scrPlanD(c.p); /* 10종17차: 새 화면 9개 */ // 10종6차
+    case 'pt': return scrPt(); case 'ptdetail': return scrPtDetail(c.p); case 'ftest': return scrFtest(); case 'ftgo': return scrFtGo(); case 'ftdetail': return scrFtDetail(c.p); case 'prog': return scrProg(); case 'progex': return scrProgEx(c.p); case 'adapt': return scrAdapt(); case 'adaptdetail': return scrAdaptDetail(c.p); case 'drink': return scrDrink(); case 'drinkday': return scrDrinkDay(c.p); case 'cad': return scrCad(); case 'cadgo': return scrCadGo(); case 'caddetail': return scrCadDetail(c.p); /* 10종8차: 새 화면 7개 */ case 'plate': return scrPlate(); case 'platefav': return scrPlateFav(c.p); case 'back': return scrBack(); case 'backday': return scrBackDay(c.p); case 'supp': return scrSupp(); case 'suppdetail': return scrSuppDetail(c.p); case 'suppedit': return scrSuppEdit(c.p); /* 10종9차: 새 화면 7개 */ case 'plat': return scrPlat(); case 'platexp': return scrPlatExp(c.p); case 'itv': return scrItv(); case 'itvedit': return scrItvEdit(c.p); case 'itvgo': return scrItvGo(); case 'form': return scrForm(); case 'formgo': return scrFormGo(c.p); case 'formdetail': return scrFormDetail(c.p); /* 10종10차: 새 화면 8개 */ case 'girth': return scrGirth(); case 'girthin': return scrGirthIn(c.p); case 'girthd': return scrGirthD(c.p); case 'sweat': return scrSweat(); case 'sweatin': return scrSweatIn(); case 'sweatd': return scrSweatD(c.p); case 'mate': return scrMate(); case 'matenew': return scrMateNew(c.p); case 'matedetail': return scrMateD(c.p); /* 10종12차: 새 화면 9개 */ case 'eat': return scrEat(); case 'eatd': return scrEatD(c.p); case 'year': return scrYear(); case 'yeargoal': return scrYearGoal(); case 'yearcard': return scrYearCard(); case 'course': return scrCourse(); case 'coursein': return scrCourseIn(c.p); case 'coursed': return scrCourseD(c.p); /* 10종16차: 새 화면 8개 */ case 'setup': return scrSetup(); case 'setupin': return scrSetupIn(c.p); case 'setupd': return scrSetupD(c.p); case 'swim': return scrSwim(); case 'swimin': return scrSwimIn(); case 'swimd': return scrSwimD(c.p); case 'plan': return scrPlan(); case 'planin': return scrPlanIn(c.p); case 'pland': return scrPlanD(c.p); /* 10종17차: 새 화면 9개 */ case 'prep': return scrPrep(); case 'prepin': return scrPrepIn(); case 'prepd': return scrPrepD(c.p); case 'pic': return scrPic(); case 'picin': return scrPicIn(); case 'picd': return scrPicD(c.p); case 'club': return scrClub(); case 'clubin': return scrClubIn(); case 'clubd': return scrClubD(c.p); /* 10종19차: 새 화면 9개 */ // 10종6차
   }
   U.route = { tab: 'home', stack: [] }; return scrHome();
 }
@@ -6164,7 +6596,7 @@ function foodRes() {
 function searchItems() {
   const it = [];
   TABS.forEach(([id, n, i]) => it.push({ t: n, k: '화면', i, run: () => tab(id) }));
-  Object.entries(SUB).forEach(([id, [n, i]]) => { if (!['session', 'wdetail', 'routine', 'rundetail', 'prdetail', 'bpdetail', 'stretchp', 'stretchgo', 'injdetail', 'vdetail', 'vplay', 'geardetail' /* 10종3차 */, 'hrzgo', 'hrzdetail', 'racedetail', 'cycday' /* 10종5차 */, 'ptdetail', 'ftgo', 'ftdetail', 'progex' /* 10종6차 */, 'adaptdetail', 'drinkday', 'cadgo', 'caddetail' /* 10종8차: 상세 화면은 검색에서 뺌 */, 'platefav', 'backday', 'suppdetail', 'suppedit' /* 10종9차: 상세 화면은 검색에서 뺌 */, 'platexp', 'itvedit', 'itvgo', 'formgo', 'formdetail' /* 10종10차: 상세 화면은 검색에서 뺌 */, 'girthin', 'girthd', 'sweatin', 'sweatd', 'matenew', 'matedetail' /* 10종12차: 상세 화면은 검색에서 뺌 */, 'eat', 'eatd', 'year', 'yeargoal', 'yearcard', 'course', 'coursein', 'coursed' /* 10종16차: searchT16에서 따로 넣음 */, 'setup', 'setupin', 'setupd', 'swim', 'swimin', 'swimd', 'plan', 'planin', 'pland' /* 10종17차: searchT17에서 따로 넣음 */].includes(id)) it.push({ t: n, k: '화면', i, run: () => go(id) }); });
+  Object.entries(SUB).forEach(([id, [n, i]]) => { if (!['session', 'wdetail', 'routine', 'rundetail', 'prdetail', 'bpdetail', 'stretchp', 'stretchgo', 'injdetail', 'vdetail', 'vplay', 'geardetail' /* 10종3차 */, 'hrzgo', 'hrzdetail', 'racedetail', 'cycday' /* 10종5차 */, 'ptdetail', 'ftgo', 'ftdetail', 'progex' /* 10종6차 */, 'adaptdetail', 'drinkday', 'cadgo', 'caddetail' /* 10종8차: 상세 화면은 검색에서 뺌 */, 'platefav', 'backday', 'suppdetail', 'suppedit' /* 10종9차: 상세 화면은 검색에서 뺌 */, 'platexp', 'itvedit', 'itvgo', 'formgo', 'formdetail' /* 10종10차: 상세 화면은 검색에서 뺌 */, 'girthin', 'girthd', 'sweatin', 'sweatd', 'matenew', 'matedetail' /* 10종12차: 상세 화면은 검색에서 뺌 */, 'eat', 'eatd', 'year', 'yeargoal', 'yearcard', 'course', 'coursein', 'coursed' /* 10종16차: searchT16에서 따로 넣음 */, 'setup', 'setupin', 'setupd', 'swim', 'swimin', 'swimd', 'plan', 'planin', 'pland' /* 10종17차: searchT17에서 따로 넣음 */, 'prep', 'prepin', 'prepd', 'pic', 'picin', 'picd', 'club', 'clubin', 'clubd' /* 10종19차: searchT19에서 따로 넣음 */].includes(id)) it.push({ t: n, k: '화면', i, run: () => go(id) }); });
   it.push({ t: '기록 달력', k: '화면', i: 'cal', run: () => tab('log') }, { t: '챌린지', k: '화면', i: 'trophy', run: () => tab('goal') });
   D.routines.forEach(r => it.push({ t: `운동 시작: ${r.name}`, k: '기능', i: 'play', run: () => startR(r.id) }));
   MEALS.forEach(([k, n]) => it.push({ t: `${n}에 음식 추가`, k: '기능', i: 'meal', run: () => { tab('meal'); U.mday = 0; openFood(k); } }));
@@ -6182,6 +6614,7 @@ function searchItems() {
   searchT12(it); // 10종12차: 새 기능 검색
   searchT16(it); // 10종16차: 새 기능 검색
   searchT17(it); // 10종17차: 새 기능 검색
+  searchT19(it); // 10종19차: 새 기능 검색
   return it;
 }
 function searchRes() {
@@ -6446,6 +6879,7 @@ t10Bind(); // 10종10차: 동작 연결
 t12Bind(); // 10종12차: 동작 연결
 t16Bind(); // 10종16차: 동작 연결
 t17Bind(); // 10종17차: 동작 연결
+t19Bind(); // 10종19차: 동작 연결
 /* ===== 이벤트 ===== */
 app.addEventListener('click', e => {
   const si = e.target.closest('[data-si]'); if (si && dlg && dlg.k === 'search') { const x = dlg.res[+si.dataset.si]; if (!x) return; if (x.more) { srMore(x.more); return; } /* 10종15차 */ dlg = null; render(); x.run(); return; }
