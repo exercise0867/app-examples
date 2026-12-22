@@ -20,7 +20,8 @@ window.__appErrLog = function (clear) { if (clear) { L = []; try { localStorage.
 })();
 function __jo(w, p) { var t = String(w == null ? '' : w).replace(/[\s’'"」)\]]+$/, ''), c = t.charCodeAt(t.length - 1), j = 0, d = t.slice(-1); if (c >= 0xAC00 && c <= 0xD7A3) j = (c - 0xAC00) % 28; else if (/[0-9]/.test(d)) j = '178'.indexOf(d) >= 0 ? 8 : ('036'.indexOf(d) >= 0 ? 1 : 0); var y = j > 0; if (p === '(으)로') return y && j !== 8 ? '으로' : '로'; if (p === '와(과)') return y ? '과' : '와'; return y ? p.charAt(0) : p.charAt(2); }
 const $ = s => document.querySelector(s);
-const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const logOl = (L, lab = '진행 기록', suf = '') => `<ol class="sf25-log" aria-label="${lab}">${L.map(([t, l]) => `<li><span class="meta num">${esc(t)}${suf}</span><span>${esc(l)}</span></li>`).join('')}</ol>`;
 const I = {
 home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
 heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',
@@ -149,7 +150,6 @@ const nextV = () => ORD().find(v => !isDone(v));
 const doneN = () => VISITS.filter(isDone).length;
 const vNo = v => S.order.indexOf(v.id) + 1;
 const legOf = v => { const o = ORD(), i = o.indexOf(v); if (i <= 0) return [15, 3.1]; const a = o[i - 1].xy, b = v.xy, d = Math.hypot(a[0] - b[0], a[1] - b[1]); return [Math.round(4 + d * 0.32), Math.round(d * 0.8) / 10]; };
-const leftMin = () => ORD().filter(v => !isDone(v)).reduce((s, v) => s + legOf(v)[0] + v.dur, 0);
 const leftMv = () => ORD().filter(v => !isDone(v)).reduce((s, v) => s + legOf(v)[0], 0), leftWk = () => ORD().filter(v => !isDone(v)).reduce((s, v) => s + v.dur, 0);
 const leftTxt = () => `이동 ${leftMv()}분 + 작업 ${leftWk()}분`;
 const endAt = () => { const n = nextV(); if (!n) return '업무 끝'; const [h, m] = vtm(ORD().filter(v => !isDone(v)).slice(-1)[0]).split(':').map(Number), e = h * 60 + m + ORD().filter(v => !isDone(v)).slice(-1)[0].dur; return `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; };
@@ -292,7 +292,7 @@ parts: () => { const lo = lowParts(); return (lo.length ? lo.map(p => wli('go', 
 perf: () => `<div class="wstat"><span><b class="num" data-cu="pf1">${perfDone()}</b><span class="meta">방문 완료 / ${PERF.goal}</span></span><span><b class="num">${PERF.sat}</b><span class="meta">만족도</span></span><span><b class="num">${PERF.rerent + PERF.sale}</b><span class="meta">재렌탈 · 판매</span></span></div><span class="meta">예상 수수료 <b class="num" data-cu="pf2">${won(perfFee())}</b></span>`,
 opp: () => { const l = Object.keys(CUS).filter(c => CUS[c].opp && !S.opp[c]); return l.length ? l.slice(0, 3).map(c => wli('user', c, 'gift', esc(CN(c)) + ' 고객', esc(CUS[c].opp))).join('') : wempty('지금 표시할 상담 기회가 없어요'); },
 alarm: () => { const al = S.alarms.map((a, i) => [a, i]).filter(x => !x[0].read).slice(0, 3);
-return al.length ? al.map(([a, i]) => wli('alarm', i, 'bell', a.t, `${a.d} · ${a.time}`)).join('') : wempty('새 알림이 없어요', 'go', 'alarm', '알림 전체 보기'); }
+return al.length ? al.map(([a, i]) => wli('alarm', i, 'bell', esc(a.t), `${esc(a.d)} · ${a.time}`  )).join('') : wempty('새 알림이 없어요', 'go', 'alarm', '알림 전체 보기'); }
 };
 const WMORE = { next: ['go', 'route', '전체 경로'], route: ['go', 'route', '경로 크게'], prog: null, diag: null, req: ['go', 'sched', '일정 탭'], msg: ['go', 'chat', '메시지 전체'], parts: ['go', 'parts', '재고 전체'], perf: ['go', 'perf', '실적 탭'], opp: ['cf', 'opp', '고객 목록'], alarm: ['go', 'alarm', '알림 전체'] };
 function widget(id) {
@@ -445,15 +445,13 @@ return `<div class="back"><button class="ib" data-a="close" aria-label="뒤로">
     <div class="tags qrep" aria-label="빠른 답장">${QUICKR.map(t => `<button class="tag" data-a="qsend" data-v="${esc(t)}">${esc(t)}</button>`).join('')}<button class="tag" data-a="tk26room" data-v="${c.who}">${ic('talk', 15)} 응대 문구</button><!-- 26차 --></div>
     <div class="cin"><input class="fld" id="m1" data-enter="send" value="${draft('m1')}" placeholder="메시지 보내기" aria-label="메시지" autocomplete="off"><button class="go" data-a="send" aria-label="전송">${ic('send', 18, 2)}</button></div>`;
 }
-const alarmList = () => S.alarms.length ? S.alarms.slice(0, 6).map((a, i) => `<button class="al ${a.read ? 'read' : ''}" data-a="alarm" data-v="${i}"><i></i><div>${a.read ? '' : '<span class="vh">안 읽음 · </span>'  }<b>${a.t}</b><span>${a.d}</span><br><span>${alTime(a)} · ${RTCL[alCat(a)]}</span></div></button>`).join('') + (S.alarms.length > 6 ? `<p class="meta rt-dmore">외 ${S.alarms.length - 6}건은 알림 센터에서 볼 수 있어요</p>` : '') : '<div class="empty" style="padding:24px">새 알림이 없어요</div>';
+const alarmList = () => S.alarms.length ? S.alarms.slice(0, 6).map((a, i) => `<button class="al ${a.read ? 'read' : ''}" data-a="alarm" data-v="${i}"><i></i><div>${a.read ? '' : '<span class="vh">안 읽음 · </span>'  }<b>${esc(a.t)}</b><span>${esc(a.d)  }</span><br><span>${alTime(a)} · ${RTCL[alCat(a)]}</span></div></button>`).join('') + (S.alarms.length > 6 ? `<p class="meta rt-dmore">외 ${S.alarms.length - 6}건은 알림 센터에서 볼 수 있어요</p>` : '') : '<div class="empty" style="padding:24px">새 알림이 없어요</div>';
 function alarmView() {
 const sk = rtAlSk(), u = unread();
 return subHead('알림') + `<div class="drop-h rt-ah vh22"><h3 class="sec">알림 센터 <span class="meta num">안 읽음 ${u}</span></h3><span class="rt-aa"><button class="tag" data-a="readall"${u ? '' : ' disabled'}>모두 읽음</button><button class="tag" data-a="rtnpset">${ic('gear', 13)} 알림 설정</button></span></div>
     <div class="tags rt-cats" role="group" aria-label="알림 분류">${RTC.map(([k, l]) => { const n = S.alarms.filter(a => !a.read && (k === 'all' || alCat(a) === k)).length; return `<button class="tag${RT.cat === k ? ' on' : ''}" data-a="rtcat" data-v="${k}" aria-pressed="${RT.cat === k}">${l}${n ? ` <span class="num">${n}</span>` : ''}</button>`; }).join('')}</div>
     <div class="rt-alb" aria-busy="${sk}">${sk ? rtSkH(4) : alarmBody()}</div>`;
 }
-const alarmSw = () => S.alarms.map((a, i) => `<div class="swp"><div class="swp-act" aria-hidden="true"><button class="swp-b rd" data-a="alread" data-v="${i}" tabindex="-1">${ic(a.read ? 'bell' : 'check', 18, 2.2)}<span>${a.read ? '안 읽음' : '읽음'}</span></button><button class="swp-b del" data-a="aldel" data-v="${i}" tabindex="-1">${ic('trash', 18, 2)}<span>삭제</span></button></div>
-  <button class="al swp-row ${a.read ? 'read' : ''}" data-a="alarm" data-v="${i}" aria-keyshortcuts="Delete R"><i></i><div>${a.read ? '' : '<span class="vh">안 읽음 · </span>'  }<b>${a.t}</b><span>${a.d}</span><br><span>${a.time}</span></div></button></div>`).join('');
 function allView() { return fm20View(); }
 let cmdRes = [];
 function cmdItems() {
@@ -668,7 +666,7 @@ const dlgK = dlgKey();
 $('#app').className = S.det || S.room ? 'detail-m' : '';
 const fwk = S.room ? 'room' : S.user ? 'user' : S.dev ? 'dev' : S.det ? 'det' : S.nav === 'route' ? 'home' : S.nav === 'home' ? 'dash' : S.nav;
 const aiP = aiBefore();
-$('#app').innerHTML = header + `<div class="shell${homeOn ? ' nob' : ''}">${left}<main id="main"><h1 id="pgh" class="vh" tabindex="-1">${esc(pageTitle())}</h1>${mobileHeader()  }<div class="viewwrap fw-${fwk}${ent && !vt ? ' enter' + (kind && motOK() ? ' vt-' + kind : '') : ''  }">${winBar()}${mainView()}</div></main>${right}</div>` + bottom + thumbBar() + writeDialog() + sheetDialog() + onbDialog()   + cmdDialog() + aiLayer()   + (S.toast ? `<div class="toast${S.undo ? ' has-undo' : ''}">${S.toast}${S.undo ? `<button class="toast-undo" data-a="aiundo" aria-keyshortcuts="${UNDOK[1]}">되돌리기 <kbd class="tu-k" aria-hidden="true">${UNDOK[0]}</kbd></button>` : ''}</div>` : '')  ;
+$('#app').innerHTML = header + `<div class="shell${homeOn ? ' nob' : ''}">${left}<main id="main"><h1 id="pgh" class="vh" tabindex="-1">${esc(pageTitle())}</h1>${mobileHeader()  }<div class="viewwrap fw-${fwk}${ent && !vt ? ' enter' + (kind && motOK() ? ' vt-' + kind : '') : ''  }">${winBar()}${mainView()}</div></main>${right}</div>` + bottom + thumbBar() + writeDialog() + sheetDialog() + onbDialog()   + cmdDialog() + aiLayer()   + (S.toast ? `<div class="toast${S.undo ? ' has-undo' : ''}">${esc(S.toast)  }${S.undo ? `<button class="toast-undo" data-a="aiundo" aria-keyshortcuts="${UNDOK[1]}">되돌리기 <kbd class="tu-k" aria-hidden="true">${UNDOK[0]}</kbd></button>` : ''}</div>` : '')  ;
 if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {   } } }
 else if (fsel && !ent) { const el = (fInDlg ? document.querySelector('.dlg ' + fsel) : null) || document.querySelector(fsel); if (el) el.focus({ preventScroll: true }); }
 const dl = document.querySelector('.dlg');
@@ -822,7 +820,6 @@ const zf = () => VS.fs === 'xl' ? 1.25 : VS.fs === 'l' ? 1.125 : 1;
 function vsApply() { const r = document.documentElement; r.classList.toggle('rm', VS.motion === 'reduce'); if (VS.fs) r.dataset.fs = VS.fs; else delete r.dataset.fs; }
 vsApply();
 const aiPick = (a, s) => a[(s || 0) % a.length];
-const cut = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
 const jo = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); };
 const aiMenu = () => MENU.filter(x => S.aiOn || x[3] !== 'aiopen');
 const aiCard = o => Object.assign({ id: 'c' + (++aiSeq), st: 'wait' }, o);
@@ -1946,7 +1943,7 @@ const alDay = a => { if (a.at) { const d = new Date(a.at), n = new Date(), dd = 
 return /어제/.test(a.time) ? 'yday' : /일 전|\d+월/.test(a.time) ? 'old' : 'today'; };
 const alId = a => a.id || (a.id = 'al' + Date.now().toString(36) + (++RT.idN));
 const alRow = ([a, i], extra = '') => `<li class="swp"><div class="swp-act" aria-hidden="true"><button class="swp-b rd" data-a="alread" data-v="${i}" tabindex="-1">${ic(a.read ? 'bell' : 'check', 18, 2.2)}<span>${a.read ? '안 읽음' : '읽음'}</span></button><button class="swp-b del" data-a="aldel" data-v="${i}" tabindex="-1">${ic('trash', 18, 2)}<span>삭제</span></button></div>
-  <button class="al swp-row ${a.read ? 'read' : ''}" data-a="alarm" data-v="${i}" aria-keyshortcuts="Delete R"><i></i><div>${a.read ? '' : '<span class="vh">안 읽음 · </span>'}<b>${a.t}${extra}</b><span>${a.d}</span><br><span><span${a.at ? ` data-rt-at="${a.at}"` : ''}>${alTime(a)}</span> · ${RTCL[alCat(a)]}</span></div></button></li>`;
+  <button class="al swp-row ${a.read ? 'read' : ''}" data-a="alarm" data-v="${i}" aria-keyshortcuts="Delete R"><i></i><div>${a.read ? '' : '<span class="vh">안 읽음 · </span>'}<b>${esc(a.t)}${extra}</b><span>${esc(a.d)  }</span><br><span><span${a.at ? ` data-rt-at="${a.at}"` : ''}>${alTime(a)}</span> · ${RTCL[alCat(a)]}</span></div></button></li>`;
 function alarmBody() {
 const L = S.alarms.map((a, i) => [a, i]).filter(([a]) => RT.cat === 'all' || alCat(a) === RT.cat);
 if (!L.length) return `<div class="empty">${RT.cat === 'all' ? '새 알림이 없어요' : `‘${RTC.find(c => c[0] === RT.cat)[1]}’ 알림이 없어요`}</div>`;
@@ -2171,7 +2168,7 @@ rtset: v => { S.sheet = { k: 'settings' }; setTimeout(() => { const h = document
 rtnpset: () => { S.sheet = { k: 'settings' }; setTimeout(() => { const h = document.getElementById('np-sh'); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start' }); }, 40); }
 }); }
 WBODY.alarm = () => { const al = S.alarms.map((a, i) => [a, i]).filter(x => !x[0].read).slice(0, 3);
-return al.length ? al.map(([a, i]) => wli('alarm', i, 'bell', a.t, `${a.d} · ${alTime(a)}`)).join('') : wempty('새 알림이 없어요', 'go', 'alarm', '알림 전체 보기'); };
+return al.length ? al.map(([a, i]) => wli('alarm', i, 'bell', esc(a.t), `${esc(a.d)} · ${alTime(a)}`  )).join('') : wempty('새 알림이 없어요', 'go', 'alarm', '알림 전체 보기'); };
 const rtRadio = (id, lbl, list, cur, a) => `<div class="rt-row"><span class="rt-rl" id="${id}">${lbl}</span><div class="tags" role="radiogroup" aria-labelledby="${id}">${list.map(([k, l]) => `<button class="tag${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-a="${a}" data-v="${k}">${l}</button>`).join('')}</div></div>`;
 const rtSetH = () => `<div class="side-h" id="rt-sh" style="margin:4px 0 0">데모 · 실시간 시뮬레이션</div><span class="meta">서버 없이 이 화면 안에서 이동 시간 · 고객 메시지 · 일정 변경 · 실적 갱신을 흉내 내요. 기획 시연용이에요.</span>
   <div class="mlist"><button class="swr" role="switch" aria-checked="${RT.on}" data-a="rton"><span><b>실시간 시뮬레이션</b><span class="meta">켜면 30~60초마다 새 소식이 오고 이동 시간 · 실적이 바뀌어요 · ${rtAgoT()}</span></span><span class="sw" aria-hidden="true"></span></button>
@@ -2607,7 +2604,7 @@ const det = !v ? '' : `<section class="box cn-sec ct24-det" aria-labelledby="ct2
         ${sg ? '' : `<div class="btns2"><button class="tag" data-a="sign" data-v="${v.id}">${ic('sign', 15, 2)} 지금 서명 받기</button><button class="tag" data-a="ct24rs" data-v="${v.id}"${S.ct24.rs[v.id] ? ' disabled' : ''}>${ic('send', 15)} ${S.ct24.rs[v.id] ? '서명 요청 보냄 · 기다리는 중' : '원격 서명 요청'}</button></div>`}
         <div class="cn-vlab" id="ct24-cl">보낼 곳</div><div class="tags" role="radiogroup" aria-labelledby="ct24-cl">${CTCH.map(([k, t, i]) => `<button class="tag${S.ct24ch === k ? ' on' : ''}" role="radio" aria-checked="${S.ct24ch === k}" data-a="ct24ch" data-v="${k}">${ic(i, 15)} ${t}</button>`).join('')}</div>
         <span class="meta">${S.ct24ch === 'sms' ? esc(CUS[v.c].ph) : S.ct24ch === 'mail' ? '고객 앱에 등록된 이메일' : '고객 앱 › 케어 이력에 확인서가 들어가요'}</span>
-        ${S.ct24err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(S.ct24err)}</span></p>` : ''}
+        ${err28(S.ct24err)}
         ${c && c.q ? `<span class="meta">${ic('cloud', 12)} 오프라인이라 연결되면 보내요</span>` : `<button class="go cn-bigb" data-a="ct24send" data-v="${v.id}">${ic('send', 18, 2.2)} 확인서 보내기</button>`}`}</section>`;
 return subHead('작업 확인서') + `<div class="drop-h vh22"><h3 class="sec">작업 확인서</h3>${aiCtx('aict24', '', 'AI 확인서 점검')}</div>
   <div class="pad"><div class="wstat"><span><b class="num">${l.length}</b><span class="meta">오늘 확인서</span></span><span><b class="num">${due}</b><span class="meta">보낼 차례</span></span><span><b class="num">${sent}</b><span class="meta">보냄</span></span></div>
@@ -2650,7 +2647,7 @@ return `<div class="scrim" data-a="sbg"><div class="dlg" role="dialog" aria-moda
     <p class="meta" style="margin:0;font-size:.875rem">${fd22(TD.m, x.d)} · ${x.c ? esc(CN(x.c)) + ' 고객 · ' : ''}${PRT24[x.k][0]} · ${won(x.amt)}</p>
     <div class="cn-vlab" id="pyw-l">이유</div><div class="tags" role="radiogroup" aria-labelledby="pyw-l">${PYWHY.map(w => `<button class="tag${f.why === w ? ' on' : ''}" role="radio" aria-checked="${f.why === w}" data-a="pyw" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>
     <label class="cn-vlab" for="pym24">설명 (선택)</label><input class="fld" id="pym24" autocomplete="off" maxlength="80" data-enter="pyds" value="${draft('pym24')}" placeholder="예) A/S였는데 정기 방문으로 잡혔어요">
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2"><button class="tag" data-a="sclose">취소</button><button class="go" data-a="pyds" data-v="${x.id}">${ic('send', 16, 2.2)} 정산팀에 보내기</button></div></div></div>`; } });
 const al24 = (k, t, d, views) => { const a = { t, d, k, time: '방금', at: Date.now(), read: S.nav === k && !sub(), c: AKC[k], ty: k, np: '' }; alId(a); S.alarms.unshift(a); if (S.alarms.length > 40) S.alarms.length = 40;
 RT.ago = 0; RT.lastHM = hm(); saveState(); rtBadges(); if (S.nav === k && !sub()) announce(`${t} · ${d}`); else rtBanner(a); rtSoft(views || ['home', 'alarm', k]); rtPatch(); return a; };
@@ -2765,7 +2762,7 @@ return `<button class="tag${on ? ' on' : ''}" role="radio" aria-checked="${on}" 
       ${meet.length ? `<p class="nx-req" role="note">${ic('alert', 14)} <span><b>회의 · 교육이 있어요</b> ${meet.map(e => `${esc(e.tm)} ${esc(e.t)}`).join(' · ')} · 신청하면 불참으로 알려요</span></p>` : ''}</div>` : '<span class="meta">날짜를 고르면 그날 내 방문과 대체 근무자를 정할 수 있어요</span>'}
     <label class="cn-vlab" for="lv25why">사유${f.k === 'sick' ? ' (필수)' : ' (선택)'}</label><input class="fld" id="lv25why" autocomplete="off" maxlength="60" data-enter="lv25send" value="${draft('lv25why')}" placeholder="${f.k === 'sick' ? '예) 몸살 · 병원 진료' : '예) 가족 행사'}">
     <button class="cn-chk ct24-chk" aria-pressed="${!!L.notify}" data-a="lv25nt"><span class="cn-box" aria-hidden="true">${L.notify ? ic('check', 14, 3) : ''}</span><span>승인되면 그날 고객에게 바뀐 관리사를 문자로 안내</span></button>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <button class="go cn-bigb" data-a="lv25send">${ic('send', 18, 2.2)} 팀장에게 신청하기</button></section>`;
 return subHead('휴가 · 근무 신청') + `<div class="drop-h vh22"><h3 class="sec" id="lv25-h" tabindex="-1">휴가 · 근무 신청</h3>${aiCtx('ailv25', '', 'AI 휴가 날짜 추천')}</div>
   <div class="pad"><div class="wstat"><span><b class="num">${left}</b><span class="meta">남은 연차(일)</span></span><span><b class="num">${lvUsed()}</b><span class="meta">쓴 연차 / ${LV_TOT}</span></span><span><b class="num">${pend.length}</b><span class="meta">승인 대기</span></span></div>
@@ -2793,7 +2790,7 @@ return `<section class="box cn-sec sf25-det" aria-labelledby="sf25-dh"><div clas
     ${x.cx ? '' : `<ol class="ct24-steps" aria-label="처리 단계">${SFS.map((t, i) => `<li class="${x.q ? '' : i < x.st || x.st >= 3 ? 'ok' : i === x.st ? 'on' : ''}"${!x.q && i === x.st && x.st < 3 ? ' aria-current="step"' : ''}><b class="ct24-n">${i + 1}</b>${t}</li>`).join('')}</ol>`}
     <dl class="ct24-dl"><dt>정도</dt><dd>${esc((SFV.find(v => v[0] === x.sev) || SFV[0])[1])}</dd><dt>장소</dt><dd>${esc(sfW(x.w))}</dd><dt>신고</dt><dd>${esc(x.at)}</dd><dt>사진</dt><dd>${x.ph ? `${x.ph}장` : '없음'}</dd></dl>
     <p class="m022">${esc(x.d)}</p>
-    ${x.log && x.log.length ? `<ol class="sf25-log" aria-label="처리 기록">${x.log.map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>` : ''}
+    ${x.log && x.log.length ? logOl(x.log, '처리 기록') : ''}
     ${x.cx ? '<span class="meta">취소한 신고예요</span>' : x.q ? `<span class="meta">${ic('cloud', 12)} 오프라인이라 연결되면 보내요 · 급하면 전화로 먼저 알려 주세요</span>` : ''}
     <div class="btns2">${!x.cx && x.st === 0 ? `<button class="tag" data-a="sf25cx" data-v="${x.id}">신고 취소</button>` : ''}${x.st >= 3 && !x.ack ? `<button class="go" data-a="sf25ack" data-v="${x.id}">${ic('check', 16, 2.4)} 조치 내용 확인했어요</button>` : ''}${x.st >= 3 && x.ack ? `<span class="meta">${ic('check', 12, 2.4)} 조치 내용을 확인했어요</span>` : ''}</div><button class="tag as22" data-a="sf25sel" data-v="">${ic('back', 15)} 새 신고 쓰기</button></section>`;
 }
@@ -2809,7 +2806,7 @@ const form = `<section class="box cn-sec" aria-labelledby="sf-fh"><h3 class="sid
     <div class="cn-vlab" id="sf-pl">사진 <span class="meta">(최대 3장 · 얼굴 · 주소가 보이지 않게)</span></div>
     <div class="sf25-ph" role="group" aria-labelledby="sf-pl">${Array.from({ length: f.ph }, (_, i) => `<span class="sf25-pt"><span class="meta" aria-hidden="true">${ic('camera', 20)}</span><span class="meta">사진 ${i + 1}</span><button class="ib" data-a="sf25phx" data-v="${i}" aria-label="사진 ${i + 1} 지우기">${ic('x', 16)}</button></span>`).join('')}${f.ph < 3 ? `<button class="sf25-pt add" data-a="sf25ph">${ic('plus', 20)}<span>사진 찍기</span></button>` : ''}</div>
     <label class="cn-vlab" for="sf25d">상황 설명 (필수)</label><input class="fld" id="sf25d" autocomplete="off" maxlength="120" data-enter="sf25send" value="${draft('sf25d')}" placeholder="예) 베란다 바닥이 젖어 있어 미끄러짐 · 무릎 찰과상">
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <button class="go cn-bigb" data-a="sf25send">${ic('send', 18, 2.2)} 안전 담당에게 신고하기</button></section>`;
 const row = x => { const s = sfSt(x); return `<button class="lrow ph22-row" data-a="sf25sel" data-v="${x.id}"><span class="sic" aria-hidden="true">${ic((SFT.find(y => y[0] === x.t) || SFT[5])[2], 16)}</span><span class="lrt"><b>${esc(sfT(x.t))} · ${esc(sfW(x.w))}</b><span class="meta">${esc(x.at)} · ${esc(x.d)}</span></span><span class="st${s[1]}">${s[0]}</span></button>`; };
 return subHead('현장 안전 신고') + `<div class="drop-h vh22"><h3 class="sec" id="sf25-h" tabindex="-1">현장 안전 신고</h3>${aiCtx('aisf25', '', 'AI 안전 수칙')}</div>
@@ -2837,14 +2834,14 @@ function ldDet(x) {
 const s = ldSt(x), u = CUS[x.by];
 const next = x.lost ? `<p class="nx-req" role="note">${ic('alert', 14)} <span><b>보류 · ${esc(x.lost)}</b> 다시 연락이 되면 이어서 진행할 수 있어요</span></p><button class="tag as22" data-a="ld25back" data-v="${x.id}">${ic('redo', 15)} 다시 진행</button>`
 : x.st === 0 ? `<div class="cn-vlab">첫 연락 기록</div><div class="btns2"><button class="tag" data-a="ld25c" data-v="${x.id}|전화">${ic('phone', 15)} 전화했어요</button><button class="go" data-a="ld25c" data-v="${x.id}|문자">${ic('chat', 15)} 소개 인사 문자 보내기</button></div>`
-: x.st === 1 ? `<div class="cn-vlab" id="ld-al">상담 시간 고르기</div><div class="tags" role="radiogroup" aria-labelledby="ld-al">${ldSlots().map(t => `<button class="tag${S.ld25ap === t ? ' on' : ''}" role="radio" aria-checked="${S.ld25ap === t}" data-a="ld25ap" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>${S.ldf.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(S.ldf.err)}</span></p>` : ''}<button class="go as22" data-a="ld25book" data-v="${x.id}">${ic('cal', 16)} 상담 예약하기</button>`
+: x.st === 1 ? `<div class="cn-vlab" id="ld-al">상담 시간 고르기</div><div class="tags" role="radiogroup" aria-labelledby="ld-al">${ldSlots().map(t => `<button class="tag${S.ld25ap === t ? ' on' : ''}" role="radio" aria-checked="${S.ld25ap === t}" data-a="ld25ap" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>${err28(S.ldf.err)}<button class="go as22" data-a="ld25book" data-v="${x.id}">${ic('cal', 16)} 상담 예약하기</button>`
 : x.st === 2 ? `<span class="meta">${ic('cal', 12)} 상담 ${esc(x.ap || '')}</span><div class="btns2"><button class="tag" data-a="ld25st" data-v="${x.id}|1">시간 다시 잡기</button><button class="go" data-a="ld25won" data-v="${x.id}">${ic('check', 16, 2.4)} 계약했어요</button></div>`
 : `<div class="h22-sent"><b>${ic('check', 16, 2.4)} ${esc(x.done || '')} 계약 · ${DT[x.want][0]}</b><span class="meta">소개 수당 ${won(LD_FEE)} · 수당 명세서 다음 달 정산 · ${esc(u ? u.n : '')} 고객에게 소개 혜택(1개월 렌탈료 면제) 적용</span>${x.thx ? `<span class="meta">${ic('check', 12, 2.4)} ${esc(u ? u.n : '')} 고객에게 감사 메시지를 보냈어요</span>` : `<button class="tag" data-a="ld25thx" data-v="${x.id}">${ic('heart', 15)} 소개해 준 ${esc(u ? u.n : '')} 고객에게 감사 메시지</button>`}</div>`;
 return `<section class="box cn-sec ld25-det" aria-labelledby="ld25-dh"><div class="ph22-hh"><h3 class="sec" id="ld25-dh" tabindex="-1">${esc(x.n)} 님</h3><span class="st${s[1]}">${s[0]}</span></div>
     <ol class="ct24-steps" aria-label="상담 단계">${LDS.map((t, i) => `<li class="${x.lost ? '' : i < x.st || x.st >= 3 ? 'ok' : i === x.st ? 'on' : ''}"${!x.lost && i === x.st && x.st < 3 ? ' aria-current="step"' : ''}><b class="ct24-n">${i + 1}</b>${t}</li>`).join('')}</ol>
     <dl class="ct24-dl"><dt>연락처</dt><dd class="num">${esc(x.ph)}</dd><dt>소개</dt><dd>${u ? `<button class="lkn" data-a="user" data-v="${x.by}">${esc(u.n)} 고객</button>` : '직접 문의'}</dd><dt>관심</dt><dd>${DT[x.want] ? DT[x.want][0] : '미정'}</dd>${x.memo ? `<dt>메모</dt><dd>${esc(x.memo)}</dd>` : ''}</dl>
     ${next}
-    ${x.log && x.log.length ? `<ol class="sf25-log" aria-label="진행 기록">${x.log.map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>` : ''}
+    ${x.log && x.log.length ? logOl(x.log) : ''}
     ${!x.lost && x.st < 3 ? `<div class="cn-vlab" id="ld-ll">보류하기 <span class="meta">진행이 어려우면 이유를 골라 보류해 두세요</span></div><div class="tags" role="group" aria-labelledby="ld-ll">${LDWHY.map(w => `<button class="tag" data-a="ld25lost" data-v="${x.id}|${esc(w)}" aria-label="보류 · ${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}
     <button class="tag as22" data-a="ld25sel" data-v="">${ic('back', 15)} 목록으로</button></section>`;
 }
@@ -2867,7 +2864,7 @@ return `<div class="scrim" data-a="sbg"><div class="dlg" role="dialog" aria-moda
     <div class="cn-vlab" id="ld-wl">관심 제품</div><div class="tags" role="radiogroup" aria-labelledby="ld-wl">${Object.entries(DT).map(([k, [t, i]]) => `<button class="tag${f.want === k ? ' on' : ''}" role="radio" aria-checked="${f.want === k}" data-a="ld25want" data-v="${k}">${ic(i, 15)} ${t}</button>`).join('')}</div>
     <label class="cn-vlab" for="ld25m">메모 (선택)</label><input class="fld" id="ld25m" autocomplete="off" maxlength="60" value="${draft('ld25m')}" placeholder="예) 저녁 통화 선호">
     <span class="meta">소개받은 분의 동의를 받고 등록해요 · 연락처는 상담에만 써요</span>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2"><button class="tag" data-a="sclose">취소</button><button class="go" data-a="ld25save">${ic('check', 16, 2.4)} 등록</button></div></div></div>`; } });
 lvCI = calItems;
 { const _ci25 = calItems; calItems = function () { const o = _ci25();
@@ -3021,12 +3018,12 @@ const form = `<section class="box cn-sec" aria-labelledby="cn-fh"><h3 class="sid
     <div class="cn-vlab" id="cn-kl">분류</div><div class="tags" role="radiogroup" aria-labelledby="cn-kl">${Object.entries(CNC).map(([k, [t, i]]) => `<button class="tag${f.k === k ? ' on' : ''}" role="radio" aria-checked="${f.k === k}" data-a="cn26k" data-v="${k}">${ic(i, 15)} ${t}</button>`).join('')}</div>
     <label class="cn-vlab" for="cn26t">내용 (필수)</label><input class="fld" id="cn26t" autocomplete="off" maxlength="60" data-enter="cn26add" value="${draft('cn26t')}" placeholder="${f.k === 'warn' ? '예) 거실 바닥 원목 · 덧신 꼭 신기' : f.k === 'pet' ? '예) 고양이 2마리 · 현관문 바로 닫기' : f.k === 'door' ? '예) 공동현관 비밀번호는 문자로 받음' : f.k === 'talk' ? '예) 방문 30분 전 문자' : '예) 필터 교체는 조용히 · 설명 짧게'}">
     <button class="cn-chk ct24-chk" aria-pressed="${!!f.pin}" data-a="cn26pin"><span class="cn-box" aria-hidden="true">${f.pin ? ic('check', 14, 3) : ''}</span><span>방문 화면 위에 고정(방문 전 꼭 볼 내용)</span></button>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <button class="go cn-bigb" data-a="cn26add">${ic('plus', 18, 2.2)} 메모 저장</button></section>`;
 const row = x => { const ed = f.ed === x.id, hx = f.hx === x.id && x.hist && x.hist.length;
-return `<div class="lrow cn26-row${x.pin ? ' pin' : ''}"><span class="sic" aria-hidden="true">${ic(CNC[x.k][1], 16)}</span><span class="lrt">${ed ? `<label class="cn-vlab" for="cn26e">메모 고치기 · ${CNC[x.k][0]}</label><input class="fld" id="cn26e" autocomplete="off" maxlength="60" data-enter="cn26es" value="${draft('cn26e')}">${f.eerr ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.eerr)}</span></p>` : ''}<span class="btns2"><button class="tag" data-a="cn26ex">취소</button><button class="go" data-a="cn26es" data-v="${x.id}">${ic('check', 15, 2.4)} 고친 내용 저장</button></span>`
+return `<div class="lrow cn26-row${x.pin ? ' pin' : ''}"><span class="sic" aria-hidden="true">${ic(CNC[x.k][1], 16)}</span><span class="lrt">${ed ? `<label class="cn-vlab" for="cn26e">메모 고치기 · ${CNC[x.k][0]}</label><input class="fld" id="cn26e" autocomplete="off" maxlength="60" data-enter="cn26es" value="${draft('cn26e')}">${err28(f.eerr)}<span class="btns2"><button class="tag" data-a="cn26ex">취소</button><button class="go" data-a="cn26es" data-v="${x.id}">${ic('check', 15, 2.4)} 고친 내용 저장</button></span>`
 : `<b>${x.pin ? `<span class="st s1">고정</span> ` : ''}${esc(x.t)}</b><span class="meta">${CNC[x.k][0]} · ${cnSrc(x)}</span>`}
-      ${hx ? `<ol class="sf25-log" aria-label="이전 내용">${x.hist.slice().reverse().map(([t, l]) => `<li><span class="meta num">${esc(t)}까지</span><span>${esc(l)}</span></li>`).join('')}</ol>` : ''}</span>
+      ${hx ? logOl(x.hist.slice().reverse(), '이전 내용', '까지') : ''}</span>
       ${ed ? '' : `<span class="lv25-ac"><button class="tag py24-q" aria-pressed="${!!x.pin}" data-a="cn26tp" data-v="${x.id}" aria-label="${x.pin ? '고정 풀기' : '방문 화면에 고정'} · ${esc(x.t)}">${x.pin ? '고정 풀기' : '고정'}</button><button class="tag py24-q" data-a="cn26ed" data-v="${x.id}" aria-label="고치기 · ${esc(x.t)}">고치기</button>${x.hist && x.hist.length ? `<button class="tag py24-q" aria-expanded="${!!hx}" data-a="cn26hx" data-v="${x.id}" aria-label="이전 내용 ${x.hist.length}개 · ${esc(x.t)}">기록 ${x.hist.length}</button>` : ''}<button class="tag py24-q" data-a="cn26del" data-v="${x.id}" aria-label="지우기 · ${esc(x.t)}">지우기</button></span>`}</div>`; };
 const tv = VISITS.find(v => v.c === c);
 return subHead('선호 · 주의 메모') + `<div class="drop-h vh22"><h3 class="sec" id="cn26-h" tabindex="-1">선호 · 주의 메모</h3>${aiCtx('aicn26', '', 'AI 방문 전 요약')}</div>
@@ -3077,14 +3074,14 @@ return `<div class="lrow tk26-row"><span class="lrt"><span class="tk26-h"><span 
 const add = `<section class="box cn-sec" aria-labelledby="tk-mh"><h3 class="side-h" id="tk-mh" tabindex="-1">내 문구 더하기</h3>
     <div class="cn-vlab" id="tk-ml">상황</div><div class="tags" role="radiogroup" aria-labelledby="tk-ml">${TKS.map(([k, t]) => `<button class="tag${f.ms === k ? ' on' : ''}" role="radio" aria-checked="${f.ms === k}" data-a="tk26ms" data-v="${k}">${t}</button>`).join('')}</div>
     <label class="cn-vlab" for="tk26t">문구 (필수) <span class="meta">{고객}은 고른 고객 이름으로 바뀌어요</span></label><input class="fld" id="tk26t" autocomplete="off" maxlength="120" data-enter="tk26add" value="${draft('tk26t')}" placeholder="예) {고객} 고객님, 주차 자리가 없어 5분만 기다려 주세요.">
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <button class="go as22" data-a="tk26add">${ic('plus', 16, 2.2)} 내 문구 저장</button></section>`;
 const faq = `<section class="box cn-sec" aria-labelledby="tk-qh"><h3 class="side-h" id="tk-qh">현장 FAQ <span class="num">${TKF.length}</span></h3><div class="tk26-faq">${TKF.map(([id, qq, a]) => { const o = f.open === id;
 return `<div class="tk26-q"><button class="lrow ph22-row" aria-expanded="${o}" aria-controls="tkq-${id}" data-a="tk26q" data-v="${id}"><span class="sic" aria-hidden="true">${ic(o ? 'up' : 'down', 16)}</span><span class="lrt"><b>${esc(qq)}</b></span></button>${o ? `<div class="tk26-a" id="tkq-${id}" role="region" aria-label="${esc(qq)} 답">${esc(a)}</div>` : ''}</div>`; }).join('')}</div></section>`;
 return subHead('응대 문구 · FAQ') + `<div class="drop-h vh22"><h3 class="sec" id="tk26-h" tabindex="-1">응대 문구 · FAQ</h3>${aiCtx('aitk26', '', 'AI 문구 추천')}</div>
   <div class="pad"><div class="wstat"><span><b class="num">${tkAll().length}</b><span class="meta">문구</span></span><span><b class="num">${fav.length}</b><span class="meta">즐겨찾기</span></span><span><b class="num">${Object.values(S.tk26.use).reduce((s, n) => s + (+n || 0), 0)}</b><span class="meta">이번 달 쓴 횟수</span></span></div>
   <div class="cn-vlab" id="tk-to">받는 고객 <span class="meta">고르면 문구에 이름이 들어가요</span></div><div class="tags" role="radiogroup" aria-labelledby="tk-to"><button class="tag${!to ? ' on' : ''}" role="radio" aria-checked="${!to}" data-a="tk26to" data-v="">안 고름</button>${[...tcs, ...chats].map(k => `<button class="tag${to === k ? ' on' : ''}" role="radio" aria-checked="${to === k}" data-a="tk26to" data-v="${k}">${esc(CUS[k].n)}${tcs.includes(k) ? ' · 오늘' : ''}</button>`).join('')}</div>
-  ${f.serr ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.serr)}</span></p>` : ''}
+  ${err28(f.serr)}
   <label class="cn-vlab" for="tk26q">문구 찾기</label><div class="tk26-sr"><input class="fld" id="tk26q" type="search" autocomplete="off" maxlength="30" value="${draft('tk26q')}" placeholder="예) 늦어요, 위약금, 사진">${q ? `<button class="tag" data-a="tk26qx">지우기</button>` : ''}</div>
   <div class="tags" role="radiogroup" aria-label="상황 고르기">${[['all', '전체'], ['fav', '즐겨찾기'], ...TKS.map(([k, t]) => [k, t]), ['mine', '내 문구']].map(([k, t]) => `<button class="tag${f.s === k ? ' on' : ''}" role="radio" aria-checked="${f.s === k}" data-a="tk26s" data-v="${k}">${t}</button>`).join('')}</div>
   <section class="box cn-sec" aria-labelledby="tk-lh"><h3 class="side-h" id="tk-lh" tabindex="-1">문구 <span class="num">${L.length}</span></h3>${L.length ? `<div class="mlist">${L.map(card).join('')}</div>` : `<div class="cn-empty">${illo('empty')}<b>${q ? `‘${esc(q)}’ 찾기 결과가 없어요` : f.s === 'fav' ? '즐겨찾기한 문구가 없어요' : f.s === 'mine' ? '아직 내 문구가 없어요' : '문구가 없어요'}</b><span class="meta">${q ? '다른 낱말로 찾거나 상황을 ‘전체’로 바꿔 보세요' : '자주 쓰는 문구에 별을 눌러 두면 여기 모여요'}</span>${q ? `<button class="tag" data-a="tk26qx">찾기 지우기</button>` : ''}</div>`}</section>
@@ -3124,9 +3121,9 @@ const plan = `<section class="box cn-sec" aria-labelledby="gl-ph"><div class="ph
     ${g.re ? `<p class="${g.st === 3 ? 'nx-req' : 'meta'}" role="note">${ic(g.st === 3 ? 'alert' : 'check', 14)} <span><b>팀장 답</b> ${esc(g.re)}</span></p>` : ''}
     <div class="mlist">${GLM.map(step).join('')}</div>
     <dl class="ct24-dl"><dt>예상 수당</dt><dd class="num">${won(glPay(g.plan))}</dd><dt>하루 방문</dt><dd class="num">${(g.plan.visit / glWd(1, new Date(TD.y, nm, 0).getDate())).toFixed(1)}건(근무일 기준)</dd><dt>지점 최소</dt><dd>방문 완료 100건 · 만족도 4.5점</dd></dl>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2">${lock ? `${g.st === 1 && !g.q ? `<button class="tag" data-a="gl26cx">제출 취소</button>` : ''}${g.st === 2 ? `<button class="tag" data-a="gl26edit">${ic('pen', 15)} 목표 고치기</button>` : ''}` : `<button class="tag" data-a="gl26rec">권장값으로</button><button class="go" data-a="gl26send">${ic('send', 16, 2.2)} 팀장에게 제출</button>`}</div>
-    ${g.log.length ? `<ol class="sf25-log" aria-label="제출 기록">${g.log.slice(-5).reverse().map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>` : ''}</section>`;
+    ${g.log.length ? logOl(g.log.slice(-5).reverse(), '제출 기록') : ''}</section>`;
 return subHead('월 실적 목표') + `<div class="drop-h vh22"><h3 class="sec" id="gl26-h" tabindex="-1">월 실적 목표</h3>${aiCtx('aigl26', '', 'AI 목표 점검')}</div>
   <div class="pad"><div class="wstat w4"><span><b class="num">${done}/${rows.length}</b><span class="meta">달성 항목</span></span><span><b class="num">${rows[0].pct}%</b><span class="meta">방문 완료</span></span><span><b class="num">${left}</b><span class="meta">남은 근무일</span></span><span><b class="num">${s[0]}</b><span class="meta">${nm}월 목표</span></span></div>
   <div class="tags" role="radiogroup" aria-label="목표 보기">${[['now', `${TD.m}월 진행`], ['next', `${nm}월 목표 세우기`]].map(([k, t]) => `<button class="tag${f.t === k ? ' on' : ''}" role="radio" aria-checked="${f.t === k}" data-a="gl26t" data-v="${k}">${t}</button>`).join('')}</div>
@@ -3283,7 +3280,7 @@ return `<section class="box cn-sec ld25-det" aria-labelledby="wq27-dh"><div clas
     <div class="cn-vlab" id="wq-pl">측정 위치</div><div class="tags" role="radiogroup" aria-labelledby="wq-pl">${Object.entries(WQPT).map(([k, t]) => `<button class="tag${f.pt === k ? ' on' : ''}" role="radio" aria-checked="${f.pt === k}" data-a="wq27pt" data-v="${k}">${t}</button>`).join('')}</div>
     <div class="wq27-in"><span class="wq27-f"><label class="cn-vlab" for="wq27v">정수 TDS (필수 · ppm)</label><input class="fld num" id="wq27v" inputmode="numeric" autocomplete="off" maxlength="3" data-enter="wq27add" value="${draft('wq27v')}" placeholder="예) 12"></span>
       <span class="wq27-f"><label class="cn-vlab" for="wq27r">원수(수돗물) TDS (선택)</label><input class="fld num" id="wq27r" inputmode="numeric" autocomplete="off" maxlength="3" data-enter="wq27add" value="${draft('wq27r')}" placeholder="예) 140"></span></div>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2"><button class="go" data-a="wq27add" data-v="${d.id}">${ic('check', 16, 2.4)} 측정 저장</button>${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 15)} 오늘 ${vtm(tv)} 방문</button>` : ''}<button class="tag" data-a="dev" data-v="${d.id}">${ic('air', 15)} 원격 진단</button></div>
     ${L.length ? `<div class="cn-vlab">측정 기록 <span class="num">${L.length}</span></div><div class="mlist">${L.slice().reverse().map(x => `<div class="lrow cn26-row"><span class="lrt"><b><span class="num">${x.v}</span>ppm · ${WQPT[x.pt] || '정수'} <span class="st${wqG(x.v)[2]}">${wqG(x.v)[1]}</span></b><span class="meta">${esc(x.at)}${x.raw ? ` · 원수 ${x.raw}ppm · 제거율 ${wqRate(x)}%` : ''}${x.sent ? ' · 고객에게 보냄' : ''}${x.q ? ' · 연결되면 올려요' : ''}</span></span>${x.at === ldDay() ? `<span class="lv25-ac"><button class="tag py24-q" data-a="wq27del" data-v="${x.id}" aria-label="지우기 · ${esc(x.at)} ${x.v}ppm">지우기</button></span>` : ''}</div>`).join('')}</div>` : ''}
     <button class="tag as22" data-a="wq27sel" data-v="">${ic('back', 15)} 목록으로</button></section>`;
@@ -3325,7 +3322,7 @@ const act = x.st >= 4 ? `<div class="h22-sent"><b>${ic('check', 16, 2.4)} ${esc(
     <div class="btns2"><button class="${x.st === 0 ? 'go' : 'tag'}" data-a="du27msg" data-v="${x.id}">${ic('chat', 15)} 안내 문자 보내기</button><button class="tag" data-a="call" data-v="${x.c}">${ic('phone', 15)} 전화</button></div>
     <div class="cn-vlab" id="du-pl">② 납부 약속 날짜</div><div class="tags" role="radiogroup" aria-labelledby="du-pl">${lvDays().slice(0, 6).map(([m, d]) => { const t = fd22(m, d); return `<button class="tag${f.pr === t ? ' on' : ''}" role="radio" aria-checked="${f.pr === t}" data-a="du27pr" data-v="${esc(t)}">${esc(t)}</button>`; }).join('')}</div>
     <div class="cn-vlab" id="du-wl">납부 방법</div><div class="tags" role="radiogroup" aria-labelledby="du-wl">${Object.entries(DUWAY).map(([k, t]) => `<button class="tag${f.way === k ? ' on' : ''}" role="radio" aria-checked="${f.way === k}" data-a="du27way" data-v="${k}">${t}</button>`).join('')}</div>
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2"><button class="tag" data-a="du27prsave" data-v="${x.id}">${ic('cal', 15)} 약속 기록</button><button class="${x.st >= 1 ? 'go' : 'tag'}" data-a="du27link" data-v="${x.id}"${x.st === 3 ? ' aria-disabled="true"' : ''}>${ic('send', 15, 2.2)} ${x.st === 3 ? '결제 링크 보냄 · 결제 기다리는 중' : '③ 결제 링크 보내기'}</button></div>
     <button class="tag as22" data-a="du27paid" data-v="${x.id}">${ic('check', 15, 2.4)} 납부 확인했어요(이체 확인)</button>`;
 return `<section class="box cn-sec ld25-det" aria-labelledby="du27-dh"><div class="ph22-hh"><h3 class="sec" id="du27-dh" tabindex="-1">${esc(u.n)} 고객 · <span class="num">${won(duTot(x))}</span></h3><span class="st${s[1]}">${s[0]}</span></div>
@@ -3333,7 +3330,7 @@ return `<section class="box cn-sec ld25-det" aria-labelledby="du27-dh"><div clas
     <dl class="ct24-dl"><dt>미납</dt><dd>${x.mon.map(esc).join(' · ')}분 · ${x.mon.length}개월 × <span class="num">${won(x.amt)}</span></dd><dt>연체</dt><dd class="num">${x.st >= 4 ? '없음' : `${x.late}일`}</dd><dt>사유</dt><dd>${esc(x.why)}</dd>${x.pr ? `<dt>약속</dt><dd>${esc(x.pr)} · ${DUWAY[x.way] || ''}</dd>` : ''}<dt>연락처</dt><dd class="num">${esc(u.ph)}</dd></dl>
     ${act}
     <div class="btns2"><button class="tag" data-a="user" data-v="${x.c}">${ic('user', 15)} 고객 카드</button>${tv ? `<button class="tag" data-a="det" data-v="${tv.id}">${ic('clock', 15)} 오늘 ${vtm(tv)} 방문</button>` : ''}</div>
-    <ol class="sf25-log" aria-label="진행 기록">${x.log.map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>
+    ${logOl(x.log)}
     <button class="tag as22" data-a="du27sel" data-v="">${ic('back', 15)} 목록으로</button></section>`;
 }
 function duesView() {
@@ -3377,7 +3374,7 @@ return `<section class="box cn-sec ld25-det" aria-labelledby="qt27-fh"><h3 class
     <div class="cn-vlab" id="qt-il">항목 담기 <span class="meta">누를 때마다 1개씩</span></div><div class="tags" role="group" aria-labelledby="qt-il">${[...(dv ? PARTS.filter(p => (dv.k === 'air' && /^AF/.test(p.code)) || (dv.k === 'water' && /^(WF|SC)/.test(p.code)) || (dv.k === 'bidet' && /^(BN|SC)/.test(p.code)) || (dv.k === 'mat' && /^MT/.test(p.code))).map(p => p.id) : []), ...QTLAB.map(x => x[0])].map(k => `<button class="tag" data-a="qt27add" data-v="${k}" aria-label="담기 · ${esc(qtItem(k)[0])} ${won(qtItem(k)[1])}">${ic('plus', 14, 2.2)} ${esc(PT(k) ? PT(k).code : qtItem(k)[0])} <span class="num">${won(qtItem(k)[1])}</span></button>`).join('')}</div>
     ${f.items.length ? `<div class="mlist">${f.items.map(([k, n]) => `<div class="lrow"><span class="lrt"><b>${esc(qtItem(k)[0])}</b><span class="meta">${won(qtItem(k)[1])} × ${n}</span></span><span class="seg qty" role="group" aria-label="${esc(qtItem(k)[0])} 수량"><button data-a="qt27n" data-v="${k}|-1" aria-label="수량 줄이기 · ${esc(qtItem(k)[0])}">−</button><b class="num">${n}</b><button data-a="qt27n" data-v="${k}|1" aria-label="수량 늘리기 · ${esc(qtItem(k)[0])}"${n >= 5 ? ' disabled' : ''}>+</button></span></div>`).join('')}</div>${qtTbl(tmp)}` : '<span class="meta">아직 담은 항목이 없어요</span>'}
     <label class="cn-vlab" for="qt27m">고장 내용 (선택)</label><input class="fld" id="qt27m" autocomplete="off" maxlength="60" value="${draft('qt27m')}" placeholder="예) 노즐 끝이 부러져 물이 새요">
-    ${f.err ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(f.err)}</span></p>` : ''}
+    ${err28(f.err)}
     <div class="btns2"><button class="tag" data-a="qt27cx">취소</button><button class="tag" data-a="qt27save" data-v="site">${ic('sign', 15)} 현장 서명으로 동의</button><button class="go" data-a="qt27save" data-v="send">${ic('send', 15, 2.2)} 고객에게 동의 요청</button></div></section>`;
 }
 function qtDet(x) {
@@ -3390,7 +3387,7 @@ return `<section class="box cn-sec ld25-det" aria-labelledby="qt27-dh"><div clas
     <ol class="ct24-steps" aria-label="견적 단계">${QTS.map((t, i) => `<li class="${i < cur || x.st === 4 ? 'ok' : i === cur && x.st !== 3 ? 'on' : ''}"${i === cur && x.st < 4 && x.st !== 3 ? ' aria-current="step"' : ''}><b class="ct24-n">${i + 1}</b>${t}</li>`).join('')}</ol>
     <dl class="ct24-dl"><dt>원인</dt><dd>${esc(QTWHY[x.why][0])} · ${qtFree(x) ? '무상' : '유상'}</dd><dt>기기</dt><dd>${esc(d.n)} · 약정 ${d.left}개월 남음</dd>${x.memo ? `<dt>내용</dt><dd>${esc(x.memo)}</dd>` : ''}<dt>작성</dt><dd>${esc(x.at)}${x.sig ? ' · 현장 서명' : ''}</dd></dl>
     ${qtTbl(x)}${nx}
-    <ol class="sf25-log" aria-label="진행 기록">${x.log.map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>
+    ${logOl(x.log)}
     <button class="tag as22" data-a="qt27sel" data-v="">${ic('back', 15)} 목록으로</button></section>`;
 }
 function quoteView() {
@@ -3528,7 +3525,7 @@ Object.assign(I, { calok: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4' });
 const CFK = 'codinote-f28-cfm', VCK = 'codinote-f28-voc', RRK = 'codinote-f28-ret';
 const arr28 = arr25;
 const log28 = (x, t) => { if (!Array.isArray(x.log)) x.log = []; x.log.push([ldDay(), t]); };
-const logHtml28 = x => `<ol class="sf25-log" aria-label="진행 기록">${(x.log || []).map(([t, l]) => `<li><span class="meta num">${esc(t)}</span><span>${esc(l)}</span></li>`).join('')}</ol>`;
+const logHtml28 = x => logOl(x.log || []);
 const radios28 = (lab, id, list, cur, a) => `<div class="cn-vlab" id="${id}">${lab}</div><div class="tags" role="radiogroup" aria-labelledby="${id}">${list.map(([k, t]) => `<button class="tag${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-a="${a}" data-v="${esc(k)}">${t}</button>`).join('')}</div>`;
 const err28 = e => e ? `<p class="nx-req" role="alert">${ic('alert', 14)} <span>${esc(e)}</span></p>` : '';
 const CFS = [['연락 전', ' s1'], ['답 기다림', ''], ['확정', ' s2'], ['변경 희망', ' s1'], ['연락 안 됨', ' s1']];
@@ -4345,7 +4342,6 @@ S.ho2.inn = arr28(S.ho2.inn).filter(x => typeof x.nm === 'string' && HIS2[x.st] 
 S.hof = { f: 'out', sel: null, nw: false, rs: null, to: null, cs: [], dt: null, fv: null, err: '' };
 const hoAct = x => x.st < 3, hiAct = x => x.st < 2;
 const hoOf = c => S.ho2.out.find(x => x.cs.includes(c) && hoAct(x)) || S.ho2.out.find(x => x.cs.includes(c));
-const hoTodo = () => S.ho2.out.filter(x => x.st === 1).length + S.ho2.inn.filter(hiAct).length;
 const hoAuto = cs => cs.map(c => `${CN(c)} — ${devsOf(c).map(d => DT[d.k][0]).join(' · ') || '기기 없음'}${CUS[c].memo ? ' · ' + CUS[c].memo : ''}`).join('\n');
 const hoMsg = x => `고객님, 관리사 ${ME}예요. ${x.dt}부터 담당 관리사가 ${x.to} 관리사로 바뀌어요. 관리 내용과 요청하신 점은 모두 넘겨 드렸어요. 그동안 고마웠어요.`;
 function hoForm() {

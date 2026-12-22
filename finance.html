@@ -70,7 +70,7 @@ const CATM = { 5: [560000, 122000, 600000, 210000, 128000], 6: [540000, 118000, 
 const BANKS = [['한빛은행', 532100, '0087'], ['바다은행', 87400, '3316'], ['누리저축은행', 2310000, '9020'], ['새솔증권', 640250, '1475'], ['푸른신협', 158900, '6608']];
 const WHEN = { now: '지금 바로', tmr: '내일 · 10월 8일 (목)', d10: '10월 10일 (토)', m25: '매달 25일 자동이체' };
 const PIN_OK = '123456', PIN_MAX = 5;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const S = { tab: 'home', flow: null, hide: false, txf: '전체', mon: 10, bEdit: null, toast: null, q: '', txc: '전체', loading: false, anim: false,
 goal: { n: '제주 여행 자금', t: 1500000, v: 870000 },
 subs: [{ n: '뮤직플러스', a: 10900, d: 12, p: '머니로그 체크', since: '2024.06', noti: true }, { n: '스트림박스 프리미엄', a: 13500, d: 21, p: '머니로그 체크', since: '2025.01', noti: true },
@@ -442,6 +442,7 @@ return `<div class="txbar"><div class="chips" role="group" aria-label="리포트
     <div class="grid rep">${hero}${cmp}${tr}${insight}</div>`;
 }
 const fhd = (t, back) => `<div class="fh">${back || (S.flow && S.flow.fmb)   ? `<button class="ib" data-a="fback" aria-label="뒤로">${ic('back')}</button>` : '<span style="width:36px"></span>'}<span class="t" role="heading" aria-level="2" id="flow-t">${t}</span><button class="ib" data-a="fclose" aria-label="닫기">${ic('x')}</button></div>`;
+const fbOk = (a, t) => `<div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="${a}">${t}</button></div>`;
 const kv = rows => rows.map(([k, v]) => `<div class="set"><span class="lbl">${k}</span><span class="kvv">${v}</span></div>`).join('');
 const fwrap = (h, label) => { const k = S.flow.k + (S.flow.step || 0);
 return `<div class="flowwrap ${flowKey ? '' : 'anim-in'}${S.flow.k === 'ai' ? ' ai-wrap' : ''  }" data-a="flowbg"><div class="flow ${k !== flowKey ? 'anim' : ''}" role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1">${h}</div></div>`; };
@@ -491,7 +492,7 @@ function notiSheet() {
 const f = S.flow, cat = f.cat || 'all', all = visNoti(), n = unread(), off = S.noti.length - all.length;
 const L = all.filter(([x]) => cat === 'all' || ncCat(x) === cat), cnt = c => all.filter(([x]) => !x.r && (c === 'all' || ncCat(x) === c)).length;
 const tabs = `<div class="chips seg nc-cats" role="group" aria-label="알림 분류">${NC_CAT.map(([k, l]) => { const u = cnt(k); return `<button class="${cat === k ? 'on' : ''}" data-a="ncat" data-v="${k}" aria-pressed="${cat === k}" aria-label="${l}${u ? ` · 안 읽음 ${u}개` : ''}">${l}${u ? `<span class="nc-n" aria-hidden="true">${u}</span>` : ''}</button>`; }).join('')}</div>`;
-const item = ([x, i], more) => swp(`<button class="rcp ${x.r ? 'read' : ''}" data-a="ngo" data-v="${i}"><span class="av">${ic(ncIc(x), 18)}</span><div class="fx1">${ncCat(x) === 'imp' ? '<span class="badge neg nc-imp">중요</span> ' : ''}${x.t}<small>${ncSub(x)}</small></div>${x.r ? '' : '<span class="udot" aria-label="읽지 않음"></span>'}</button>`,
+const item = ([x, i], more) => swp(`<button class="rcp ${x.r ? 'read' : ''}" data-a="ngo" data-v="${i}"><span class="av">${ic(ncIc(x), 18)}</span><div class="fx1">${ncCat(x) === 'imp' ? '<span class="badge neg nc-imp">중요</span> ' : ''}${esc(x.t)  }<small>${esc(ncSub(x))}</small></div>${x.r ? '' : '<span class="udot" aria-label="읽지 않음"></span>'}</button>`,
 [['nread', i, x.r ? '안 읽음' : '읽음', 'check', 'mut'], ['ndel', i, '삭제', 'x', 'neg full']]) + (more || '');
 const days = [[0, '오늘'], [1, '어제'], [2, '이전']].map(([d, l]) => [l, L.filter(([x]) => ncDay(x) === d)]).filter(([, D]) => D.length);
 const sec = ([l, D]) => { const seen = {}, rows = [];
@@ -646,7 +647,7 @@ const f = S.flow, amt = +f.amt || 0, out = f.io === 'out', st = `<div class="ste
 if (f.step === 1) { const b = out && S.bud.find(y => y.c === f.c);
 return fhd(out ? '어디에 썼나요?' : '어디서 받았나요?', true) + st + `<div class="fb"><div class="fhero"><span class="lbl">${out ? '지출' : '수입'} · 10월 ${f.d}일</span><span class="n ${out ? '' : 'pos'}">${out ? '−' : '+'}${won(amt)}</span></div>
     <span class="lbl">내용</span><input class="inp" id="addn" data-in="addn" data-enter="addsave" maxlength="20" value="${esc(f.name || '')}" placeholder="${out ? '예: 시장 반찬가게, 경조사비' : '예: 중고 거래, 부모님 용돈'}" aria-label="내용" aria-invalid="${!!f.err}" ${f.err ? 'aria-describedby="adderr"' : ''}>
-    ${f.err ? `<div class="pinmsg e" id="adderr" role="alert" style="text-align:left">${f.err}</div>` : ''}
+    ${f.err ? `<div class="pinmsg e" id="adderr" role="alert" style="text-align:left">${esc(f.err)  }</div>` : ''}
     <span class="lbl">분류</span><div class="chips" role="group" aria-label="분류">${(out ? ADD_OUT : ADD_IN).map(c => `<button class="${f.c === c ? 'on' : ''}" data-a="addcat" data-v="${c}" aria-pressed="${f.c === c}">${c}</button>`).join('')}</div>
     <span class="lbl">날짜</span><div class="chips scr" role="group" aria-label="날짜">${[7, 6, 5, 4, 3, 2, 1].map(d => `<button class="${f.d === d ? 'on' : ''}" data-a="addday" data-v="${d}" aria-pressed="${f.d === d}">${d === 7 ? '오늘' : d === 6 ? '어제' : `${d}일 (${WD[(3 + d) % 7]})`}</button>`).join('')}</div>
     <span class="lbl">메모 (선택)</span><input class="inp" id="addm" data-in="memo" data-enter="addsave" maxlength="30" value="${esc(f.memo || '')}" placeholder="예: 친구 결혼식" aria-label="메모">
@@ -866,7 +867,7 @@ $('#app').innerHTML = `${mobileFlow ? '' : `<nav class="rail" aria-label="주요
       ${TABS.map(([k, l, i]) => `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" data-tip="${l}" aria-label="${l}" ${S.tab === k ? 'aria-current="page"' : ''}>${ic(i)}<span class="t">${l}</span></button>`).join('')}
       <span class="sep desk" aria-hidden="true"></span><button class="desk" data-a="send" data-tip="송금" aria-label="송금">${ic('send')}</button><button class="desk fmrail" data-a="fmap" data-v="rail" data-tip="전체 기능" aria-label="전체 기능">${ic('fmap20')}<span class="t">전체 기능</span></button>${''  }${isW ? `<span class="w98clock">${nowHM()}</span>` : ''}</nav>
     <main id="main" tabindex="-1" class="main ${S.anim ? 'enter' + (vtFb ? ' m13' + vtFb : '') : ''}" ${S.flow ? 'inert' : ''}>${content}</main>${fab16()  }`}
-    ${S.flow ? flowHtml() : ''}${S.toast ? `<div class="toast${toastDrawn === toastSeq ? ' m13seen' : ''}">${S.toast}${S.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''  }</div>` : ''}`;
+    ${S.flow ? flowHtml() : ''}${S.toast ? `<div class="toast${toastDrawn === toastSeq ? ' m13seen' : ''}">${esc(S.toast)  }${S.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''  }</div>` : ''}`;
 document.body.classList.toggle('flow-open', !!S.flow); toastDrawn = S.toast ? toastSeq : -1;
 if (S.flow && dswOpen) { dswOpen = false; renderDsw(); }
 if (fx) { const el = document.getElementById(fx); if (el) { el.focus(); if (keepVal != null && el.value === '') el.value = keepVal; try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {   } } }
@@ -1028,11 +1029,11 @@ if (!n) { f.err = out ? '어디에 썼는지 적어 주세요' : '어디서 받�
 txIns(10, { d: f.d, t: f.d === 7 ? nowHM() : '12:00', n, c: f.c, a: out ? -a : a, m: (f.memo || '').trim() || undefined, cash: true });
 const b = out && S.bud.find(y => y.c === f.c);
 if (b) { const was = b.u > b.b; b.u += a; if (!was && b.u > b.b) notify(`${b.c} 예산을 ${won(b.u - b.b)} 넘었어요`, '예산 · 방금', 'budget', 'budget'); }
-S.flow = null; S.mon = 10; toast(`${esc(n)} ${won(a)} ${out ? '지출' : '수입'}을 기록했어요${b ? ' · 예산에 반영했어요' : ''}`); },
+S.flow = null; S.mon = 10; toast(`${n} ${won(a)} ${out ? '지출' : '수입'}을 기록했어요${b ? ' · 예산에 반영했어요' : ''}`); },
 txdelask: () => S.flow.cfm = true, txdelno: () => S.flow.cfm = false,
 txdel: () => { const f = S.flow, x = f.x, L = TX[f.m], i = L.indexOf(x); if (i >= 0) L.splice(i, 1);
 const b = f.m === 10 && x.a < 0 && S.bud.find(y => y.c === x.c); if (b) b.u = Math.max(0, b.u + x.a);
-S.flow = null; toast(`${esc(x.n)} 내역을 지웠어요${b ? ' · 예산에서도 뺐어요' : ''}`); },
+S.flow = null; toast(`${x.n} 내역을 지웠어요${b ? ' · 예산에서도 뺐어요' : ''}`); },
 credit: () => S.flow = { k: 'credit', step: S.credit.ok ? 1 : 0, ag: { t1: false, t2: true } },
 cag: v => S.flow.ag[v] = !S.flow.ag[v],
 crgo: () => { const f = S.flow; if (!f.ag.t1 || f.loading) return; f.loading = true;
@@ -1879,7 +1880,7 @@ return fhd('읽은 내용 확인', true) + `<div class="fb">
       <span class="lbl">날짜</span><div class="chips" role="group" aria-label="날짜">${[5, 6, 7].map(d => `<button class="${f.d === d ? 'on' : ''}" data-a="ocrd" data-v="${d}" aria-pressed="${f.d === d}">10월 ${d}일${d === 7 ? ' (오늘)' : ''}</button>`).join('')}</div>
       <span class="lbl">분류${f.low === 'c' ? ' <span class="ocr-chk">확인 필요</span>' : ''}</span><div class="chips ${f.low === 'c' ? 'ocr-lowc' : ''}" role="group" aria-label="분류">${ADD_OUT.map(c => `<button class="${f.c === c ? 'on' : ''}" data-a="ocrc" data-v="${c}" aria-pressed="${f.c === c}">${c}</button>`).join('')}</div>
       <section class="card"><h3>품목 ${f.it.length}개</h3>${kv(f.it.map(([n, v]) => [esc(n), won(v)]))}<div id="ocrsum" class="lbl mt8">${ocrSum()}</div></section>
-      ${f.err ? `<div class="err" role="alert">${f.err}</div>` : ''}</div>
+      ${f.err ? `<div class="err" role="alert">${esc(f.err)  }</div>` : ''}</div>
     <div class="fbtns"><button class="fbtn sub" data-a="fback">다시 찍기</button><button class="fbtn" data-a="ocrsave">가계부에 저장</button></div>`; }
 if (f.step === 3) { const b = S.bud.find(y => y.c === f.c);
 return fhd('기록했어요') + `<div class="fb"><div class="done ml-done">${mlArt('done')}<span class="ft">${esc(f.n)}<br><b class="n">${won(f.a)}</b></span>
@@ -1977,7 +1978,7 @@ onbdone: () => { S.flow = null; lsSet(ONBK, '1'); toast('준비됐어요. 오늘
 });
 Object.assign(I, { donut: 'M12 3a9 9 0 1 0 9 9h-4a5 5 0 1 1-5-5zM15 3.5A9 9 0 0 1 20.5 9H15z',
 scissors: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.2 7.8L20 20M8.2 16.2L20 4' });
-const ml18Err = t => t ? `<div class="err ml18-err" role="alert">${t}</div>` : '';
+const ml18Err = t => t ? `<div class="err ml18-err" role="alert">${esc(t)  }</div>` : '';
 const PF_CL = [['dom', '국내 주식', 'var(--b1)'], ['ovs', '해외 주식', 'var(--b2)'], ['bond', '채권', 'var(--b3)'], ['cash', '현금성', 'var(--b4)']];
 const PF_H = [['국내 대표지수 ETF', 'dom', 642000], ['누리전자', 'dom', 321000], ['미국 대형주 ETF', 'ovs', 856300], ['국고채 3년 ETF', 'bond', 214000], ['예수금', 'cash', 107000]];
 const PF_R = { m1: [2.0, .6, .3, .2], m3: [3.4, 5.1, .8, .6], y1: [9.8, 16.2, 3.1, 2.4], all: [6.2, 4.5, 2.0, 0] };
@@ -2013,7 +2014,7 @@ if (f.step === 1) { const P = pfPlan(tg), buy = P.filter(v => v > 0).reduce((a, 
 return fhd('이렇게 사고팔까요?', true) + `<div class="fb"><div class="fhero"><span class="lbl">모의 리밸런싱 · 사고팔 금액</span><span class="n">${won(buy + sell)}</span><span class="lbl">수수료 약 ${won(Math.round((buy + sell) * .00015 / 10) * 10)} (0.015%, 예시)</span></div>
       <section class="card">${kv(PF_CL.map(([, n], i) => [`${n} <small>${pfPct(C[i] / T)}% → ${tg[i]}%</small>`, P[i] ? `${P[i] > 0 ? '사기' : '팔기'} <b class="n">${won(Math.abs(P[i]))}</b>` : '그대로']))}</section>
       <div class="hint">${ic('lock', 16)}<span>머니로그에서는 실제 주문이 나가지 않아요. 결과를 보유 비중에 반영해 두고 언제든 되돌릴 수 있어요 (예시)</span></div></div>
-      <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="pfrun">반영하기</button></div>`; }
+      ${fbOk('pfrun', '반영하기')}`; }
 if (f.step === 2) return fhd('반영했어요') + `<div class="fb"><div class="done ml-done">${mlArt('done')}<span class="ft">목표 비중에 맞췄어요</span>
       <span class="lbl">${PF_CL.map(([, n], i) => `${n} ${tg ? tg[i] : 0}%`).join(' · ')}</span></div>
       <section class="card">${kv([['평가금액', hid(won(T))], ['반영한 때', S.pf.last ? S.pf.last.at : '—'], ['되돌리기', '포트폴리오 화면에서 언제든']])}</section></div>
@@ -2550,7 +2551,7 @@ RT.ban = { n, until: RT.now + 5000, hold: false, out: false }; rtBanDraw(true); 
 function rtBanDraw(fresh) {
 const B = RT.ban; if (!B) { banEl.innerHTML = ''; return; } const n = B.n, imp = ncCat(n) === 'imp';
 banEl.innerHTML = `<div class="rt-ban card${imp ? ' imp' : ''}${fresh && !still() ? ' rt-in' : fresh && rmOn() ? ' rt-fade' : ''}" role="${imp ? 'alert' : 'status'}">
-    <button class="rt-ban-go" data-a="rtbgo" aria-keyshortcuts="Alt+N" title="열기 (Alt+N으로 이동 · Esc로 닫기)"><span class="rt-ban-ic" aria-hidden="true">${ic(ncIc(n), 18)}</span><span class="rt-ban-tx"><small>머니로그 · ${ncGrp(n)}${imp ? ' · 중요' : ''} · <time>${n.ts ? rtHM(n.ts) : nowHM()}</time></small><b>${n.t}</b><small>${String(n.s).split(' · ').slice(1).join(' · ') || '눌러서 자세히 보기'}</small></span></button>
+    <button class="rt-ban-go" data-a="rtbgo" aria-keyshortcuts="Alt+N" title="열기 (Alt+N으로 이동 · Esc로 닫기)"><span class="rt-ban-ic" aria-hidden="true">${ic(ncIc(n), 18)}</span><span class="rt-ban-tx"><small>머니로그 · ${esc(ncGrp(n))}${imp ? ' · 중요' : ''} · <time>${n.ts ? rtHM(n.ts) : nowHM()}</time></small><b>${esc(n.t)  }</b><small>${esc(String(n.s).split(' · ').slice(1).join(' · ')) || '눌러서 자세히 보기'}</small></span></button>
     <button class="ib rt-ban-x" data-a="rtbx" aria-label="배너 닫기">${ic('x', 16)}</button>${RT.bq.length ? `<span class="rt-ban-q">+${RT.bq.length}<span class="sr-only">개 더 기다리는 중</span></span>` : ''}</div>`;
 }
 function rtBanClose(noFocus) {
@@ -2889,7 +2890,7 @@ return fhd(f.up ? '낸 돈 기록하기' : '경조사 기록 추가', true) + `<
     <label class="lbl" for="gfd">날짜</label><input class="inp" id="gfd" type="date" data-in="gfd" value="${esc(f.d || '')}" min="2000-01-01" max="2030-12-31" aria-describedby="gf-e" ${f.err && f.ef === 'd' ? 'aria-invalid="true"' : ''}>
     <label class="lbl" for="gfmemo">메모 (선택)</label><input class="inp" id="gfmemo" data-in="gfmemo" data-enter="gfsave" maxlength="20" value="${esc(f.memo || '')}" placeholder="예: 대학 동기 · 강남 웨딩홀" autocomplete="off">
     <div id="gf-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="gfsave">저장</button></div>`;
+  ${fbOk('gfsave', '저장')}`;
 }
 function giftSheet() {
 const f = S.flow, G = M22.gift, L = G.list;
@@ -3212,7 +3213,7 @@ return fhd('환불 추적 추가', true) + `<div class="fb">
     <span class="lbl">판매자가 안내한 기간</span><div class="chips" role="group" aria-label="걸리는 기간">${RF_DAYS.map(k => `<button class="${f.days === k ? 'on' : ''}" data-a="rfdays" data-v="${k}" aria-pressed="${f.days === k}">${k}영업일</button>`).join('')}</div>
     <div class="hint">${ic('cal', 16)}<span>오늘 요청 기준 <b>${rfMD(rfDue({ d: '2026.10.07', days: f.days }))}</b>까지 들어와야 해요. 늦어지면 알려 드려요</span></div>
     <div id="rf-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rfsave">추적 시작</button></div>`;
+  ${fbOk('rfsave', '추적 시작')}`;
 }
 function rfdSheet() {
 const f = S.flow, L = M24.rfd.list;
@@ -3518,7 +3519,7 @@ return fhd('새 여행', true) + `<div class="fb">
     <label class="lbl" for="trpb">예산 (원)</label><input class="inp n" id="trpb" data-in="trpb" inputmode="numeric" maxlength="12" value="${f.b ? (+f.b).toLocaleString() : ''}" placeholder="예: 1,000,000" autocomplete="off" aria-describedby="trp-e" ${f.ef === 'b' ? 'aria-invalid="true"' : ''}>
     <span class="lbl">함께 가는 사람 · 나 포함 ${f.mates.length + 1}명</span><div class="chips" role="group" aria-label="함께 가는 사람">${TRP_PPL.map(p => `<button class="${f.mates.includes(p) ? 'on' : ''}" data-a="trpmate" data-v="${p}" aria-pressed="${f.mates.includes(p)}">${p}</button>`).join('')}</div>
     <div id="trp-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="trpsave">여행 만들기</button></div>`; }
+  ${fbOk('trpsave', '여행 만들기')}`; }
 function trpExForm(f, t) { const k = f.ecur === 'KRW' ? +f.a || 0 : Math.round((+f.a || 0) * t.rate);
 return fhd('쓴 돈 적기', true) + `<div class="fb">
     <label class="lbl" for="trpxn">내용</label><input class="inp" id="trpxn" data-in="trpxn" maxlength="16" value="${esc(f.n || '')}" placeholder="예: 저녁 라멘" autocomplete="off" aria-describedby="trpx-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}>
@@ -3529,7 +3530,7 @@ return fhd('쓴 돈 적기', true) + `<div class="fb">
     <span class="lbl">낸 사람</span><div class="chips" role="group" aria-label="낸 사람">${t.mates.map((m, i) => `<button class="${f.by === i ? 'on' : ''}" data-a="trpeby" data-v="${i}" aria-pressed="${f.by === i}">${esc(m)}</button>`).join('')}</div>
     ${t.mates.length > 1 ? `<div class="hint">${ic('users', 16)}<span>${t.mates.length}명이 똑같이 나눠요. 여행이 끝나면 누가 누구에게 얼마를 보낼지 정리해 드려요</span></div>` : ''}
     <div id="trpx-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="trpexsave">저장</button></div>`; }
+  ${fbOk('trpexsave', '저장')}`; }
 function trpEnd(f, t) { const s = trpSettle(t), over = s.tot - t.bud, top = trpByCat(t).sort((a, b) => b[3] - a[3])[0], days = Math.max(1, left25(t.to) - left25(t.from) + 1), toMe = s.X.filter(x => x[1] === 0), fromMe = s.X.filter(x => x[0] === 0);
 return fhd('여행 정산 요약', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(t.n)} · ${t.mates.length}명 · ${days}일</span><span class="n">${won(s.tot)}</span><span class="lbl">한 사람 ${won(s.share)} · 하루 ${won(Math.round(s.tot / days / 10) * 10)}</span></div>
     <section class="card">${kv([['예산', `${won(t.bud)} · ${over > 0 ? `<span class="f24-late">${won(over)} 넘음</span>` : `<span class="f24-pos">${won(-over)} 남음</span>`}`], ['가장 많이 쓴 곳', top ? `${top[1]} ${won(top[3])}` : '—'],
@@ -3588,7 +3589,7 @@ return fhd('납부일 추가', true) + `<div class="fb">
     <span class="lbl">미리 알림</span><div class="chips" role="group" aria-label="미리 알림">${TXC_REM.map(([d, l]) => `<button class="${f.rem === d ? 'on' : ''}" data-a="txcfrem" data-v="${d}" aria-pressed="${f.rem === d}">${l}</button>`).join('')}</div>
     <div class="hint">${ic('bulb', 16)}<span>고지서의 납부 기한을 적어 두세요. 지난 날짜를 넣고 아직 안 냈다면 ‘기한 지남’으로 보여 드려요</span></div>
     <div id="txc-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="txcsave">저장</button></div>`; }
+  ${fbOk('txcsave', '저장')}`; }
 function txcSheet() {
 const f = S.flow, L = M25.txc.list;
 if (f.step >= 1 && f.md === 'add') return txcForm(f);
@@ -3633,7 +3634,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('아이 넣기', true) + `<div cla
     ${kidAmtChips(f, [5000, 10000, 20000, 30000])}
     <div class="hint">${ic('bulb', 16)}<span>저축 약속은 처음에 10%로 잡아 둬요. 아이와 함께 정해서 나중에 바꿔 주세요</span></div>
     <div id="kid-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="kidsave">넣기</button></div>`;
+  ${fbOk('kidsave', '넣기')}`;
 const x = f.step >= 1 ? kidGet(f.id) : null;
 if (f.step >= 1 && !x) return fhd('자녀 용돈', true) + `<div class="fb">${mlEmpty('이 아이 정보는 지워졌어요', '목록으로 돌아가 확인하세요')}</div><div class="fbtns"><button class="fbtn" data-a="kidhome">목록으로</button></div>`;
 if (f.step === 2 && f.md2 === 'use') return fhd(`${esc(x.n)} · 쓴 돈 적기`, true) + `<div class="fb">
@@ -3642,7 +3643,7 @@ if (f.step === 2 && f.md2 === 'use') return fhd(`${esc(x.n)} · 쓴 돈 적기`,
     <label class="lbl" for="kidua">쓴 돈 (원)</label><input class="inp n" id="kidua" data-in="kidua" data-enter="kidusesave" inputmode="numeric" maxlength="9" value="${f.a ? (+f.a).toLocaleString() : ''}" placeholder="예: 3,000" autocomplete="off" aria-describedby="kid-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}>
     ${kidAmtChips(f, [1000, 3000, 5000])}
     <div id="kid-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="kidusesave">저장</button></div>`;
+  ${fbOk('kidusesave', '저장')}`;
 if (f.step === 2 && f.md2 === 'rule') { const s = Math.round((+f.a || 0) * f.sp / 100 / 100) * 100;
 return fhd(`${esc(x.n)} 용돈 규칙`, true) + `<div class="fb">
     <span class="lbl">주는 때</span><div class="chips seg" role="group" aria-label="주는 때">${[['week', '매주 월요일'], ['month', '매달 1일']].map(([k, l]) => `<button class="${f.cyc === k ? 'on' : ''}" data-a="kidcyc" data-v="${k}" aria-pressed="${f.cyc === k}">${l}</button>`).join('')}</div>
@@ -3938,14 +3939,14 @@ return fhd('고지서 넣기', true) + `<div class="fb">
       <div><label class="lbl" for="utlu">사용량 (${utlK(f.kd)[3]})</label><input class="inp n" id="utlu" data-in="utlu" data-enter="utlsave" inputmode="numeric" maxlength="6" value="${esc(f.u || '')}" placeholder="예: ${f.kd === 'elec' ? 281 : 12}" autocomplete="off" aria-describedby="utl-e" ${f.ef === 'u' ? 'aria-invalid="true"' : ''}></div></div>
     <div class="hint">${ic('bulb', 16)}<span>고지서의 ‘이번 달 요금’과 ‘사용량’을 적어 주세요. 같은 달 고지서가 있으면 새 값으로 바꿔요</span></div>
     <div id="utl-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="utlsave">저장</button></div>`; }
+  ${fbOk('utlsave', '저장')}`; }
 function utlSheet() {
 const f = S.flow, U = M26.utl, m = utlLast(), c = U.cmp;
 if (f.step >= 1 && f.md === 'add') return utlForm(f);
 if (f.step >= 1 && f.md === 'cb') return fhd('캐시백을 신청할까요?', true) + `<div class="fb"><div class="fhero"><div class="emp-ic">${ic('bolt', 26)}</div><span class="ft">전기 절약 캐시백</span><span class="lbl">작년보다 전기를 덜 쓰면 줄인 만큼 돌려받아요</span></div>
       <section class="card f26-kv">${kv([['조건', '지난 2년 같은 달보다 3% 넘게 줄이기'], ['돌려받는 돈', 'kWh당 30원 · 다음 해 요금에서 빼요'], ['이번 달 기준', (() => { const b = utlBill('elec', '2026-10'); return b ? `${b.u}kWh · 작년 ${UTL_LY.elec[1]}kWh보다 ${Math.max(0, UTL_LY.elec[1] - b.u)}kWh 적어요` : '고지서가 없어요'; })()], ['받는 계좌', '머니뱅크 ••• 3021']])}</section>
       <div class="hint">${ic('lock', 16)}<span>실제 신청은 전기 공급사에서 해요. 머니로그는 신청 상태만 기록해 둬요 (예시)</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="utlcbok">신청하기</button></div>`;
+    ${fbOk('utlcbok', '신청하기')}`;
 if (f.step >= 1) { const k = f.id, K = utlK(k), B = M26.utl.bills.filter(b => b.k === k).sort((a, b) => b.m.localeCompare(a.m)), b = B[0];
 if (!b) return fhd(`${K[1]} 요금`, true) + `<div class="fb">${mlEmpty(`${K[1]} 고지서가 없어요`, '고지서를 넣으면 지난달·작년·비슷한 집과 비교해 드려요', `<button class="fbtn ml18-cta" data-a="utladd" data-v="${k}">${ic('plus', 18)} 고지서 넣기</button>`)}</div><div class="fbtns"><button class="fbtn" data-a="fback">공과금으로</button></div>`;
 const pv = utlBill(k, utlPrevM(b.m)), T = UTL_TIP.filter(t => t[1] === k);
@@ -3991,7 +3992,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('사고 싶은 것 넣기', true) 
     <span class="lbl">얼마나 기다려 볼까요?</span><div class="chips seg" role="group" aria-label="기다릴 기간">${WSH_CD.map(([d, l]) => `<button class="${f.cd === d ? 'on' : ''}" data-a="wshcd" data-v="${d}" aria-pressed="${f.cd === d}">${l}</button>`).join('')}</div>
     <div class="hint">${ic('bulb', 16)}<span>${f.p >= 100000 ? '10만 원이 넘으면 7일 넘게 기다려 보길 권해요. 그래도 갖고 싶으면 그때 사도 늦지 않아요' : '기다리는 동안 마음이 바뀌면 아낀 돈을 저축 목표로 옮길 수 있어요'}</span></div>
     <div id="wsh-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="wshsave">기다리기 시작</button></div>`;
+  ${fbOk('wshsave', '기다리기 시작')}`;
 const x = f.step >= 1 ? wshGet(f.id) : null;
 if (f.step >= 1 && !x) return fhd('사고 싶은 것', true) + `<div class="fb">${mlEmpty('이 항목은 지워졌어요', '목록으로 돌아가 확인하세요')}</div><div class="fbtns"><button class="fbtn" data-a="wshhome">목록으로</button></div>`;
 if (f.step >= 2 && f.md2 === 'early') return fhd('기다리지 않고 살까요?', true) + `<div class="fb"><div class="fhero"><span class="ft">${esc(x.n)}</span><span class="n">${won(x.p)}</span><span class="lbl">기다림이 ${wshLeft(x)}일 남았어요</span></div>
@@ -4043,7 +4044,7 @@ return fhd('예·적금 넣기', true) + `<div class="fb">
     <label class="lbl" for="matd">가입한 날</label><input class="inp" id="matd" type="date" data-in="matd" value="${esc(f.d || '')}" min="2023-01-01" max="2026-10-07" aria-describedby="mat-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}>
     <div class="hint">${ic('bulb', 16)}<span>만기일과 세후 이자를 계산해 두고, 만기 30일 전부터 처리 방법을 물어볼게요</span></div>
     <div id="mat-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="matsave">저장</button></div>`; }
+  ${fbOk('matsave', '저장')}`; }
 function matSheet() {
 const f = S.flow, L = M26.mat.list;
 if (f.step >= 1 && f.md === 'add') return matForm(f);
@@ -4317,7 +4318,7 @@ return fhd('작업비 청구 넣기', true) + `<div class="fb">
     <span class="lbl">세금</span><div class="chips seg" role="group" aria-label="원천징수">${[[1, '3.3% 떼고 받아요'], [0, '그대로 받아요']].map(([v, l]) => `<button class="${!!f.wh === !!v ? 'on' : ''}" data-a="frlwh" data-v="${v}" aria-pressed="${!!f.wh === !!v}">${l}</button>`).join('')}</div>
     <div class="hint">${ic('bulb', 16)}<span>${f.wh ? `개인에게 일을 맡긴 회사는 보통 3.3%를 떼고 보내요${+f.a ? ` · 받을 돈 약 ${won(frlNet({ a: +f.a, wh: true }))}` : ''}` : '사업자끼리 세금계산서로 거래하면 떼지 않고 받아요'}</span></div>
     <div id="frl-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="frlsave">저장</button></div>`; }
+  ${fbOk('frlsave', '저장')}`; }
 function frlSheet() {
 const f = S.flow;
 if (f.step >= 1 && f.md === 'add') return frlForm(f);
@@ -4374,7 +4375,7 @@ return fhd(edit ? '규칙 고치기' : '분류 규칙 만들기', true) + `<div 
     <div class="hint">${ic('list', 16)}<span id="rul-pv" aria-live="polite">${rulPv(f.kw, f.c)}</span></div>
     <div class="hint">${ic('bulb', 16)}<span>새 결제부터 바로 적용돼요. 지난 내역은 저장한 뒤 한 번에 바꿀 수 있어요</span></div>
     <div id="rul-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rulsave">저장</button></div>`; }
+  ${fbOk('rulsave', '저장')}`; }
 function rulSheet() {
 const f = S.flow, L = M27.rul.list;
 if (f.step >= 1 && f.md === 'add') return rulForm(f, false);
@@ -4426,7 +4427,7 @@ return fhd('병원비 넣기', true) + `<div class="fb">
       <div><label class="lbl" for="clmd">진료받은 날</label><input class="inp" id="clmd" type="date" data-in="clmd" value="${esc(f.d || '')}" min="2023-10-08" max="2026-10-07" aria-describedby="clm-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
     <div class="hint">${ic('bulb', 16)}<span>실손 보험은 진료받은 날부터 3년 안에 청구할 수 있어요</span></div>
     <div id="clm-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="clmsave">저장</button></div>`; }
+  ${fbOk('clmsave', '저장')}`; }
 function clmSheet() {
 const f = S.flow;
 if (f.step >= 1 && f.md === 'add') return clmForm(f);
@@ -4565,7 +4566,7 @@ rulc: v => { if (RUL_CAT.includes(v)) S.flow.c = v; },
 rulsave: () => { const f = S.flow, kw = (f.kw || '').trim(), L = M27.rul.list, ed = f.md2 === 'edit' ? rulGet(f.id) : null;
 if (!kw) return f24Err(f, 'kw', '가맹점 이름에 들어갈 낱말을 적어 주세요', '#rulk');
 if (kw.length < 2) return f24Err(f, 'kw', '두 글자 넘게 적어 주세요. 한 글자는 너무 많은 내역에 맞아요', '#rulk');
-if (L.some(r => r !== ed && r.kw.toLowerCase() === kw.toLowerCase())) return f24Err(f, 'kw', `‘${esc(kw)}’ 규칙이 이미 있어요`, '#rulk');
+if (L.some(r => r !== ed && r.kw.toLowerCase() === kw.toLowerCase())) return f24Err(f, 'kw', `‘${kw}’ 규칙이 이미 있어요`  , '#rulk');
 if (ed) { const pv = { kw: ed.kw, c: ed.c }; Object.assign(ed, { kw, c: f.c }); Object.assign(f, { step: 1, md: 'it', md2: '', err: '', ef: '' });
 undoToast(`규칙을 고쳤어요 · ‘${kw}’ → ${f.c}`, () => Object.assign(ed, pv)); return; }
 const r = { id: M27.rul.nid++, kw, c: f.c, on: true, n: 0 }; L.unshift(r);
@@ -4696,14 +4697,14 @@ if (f.step >= 1 && f.md === 'ess') return fhd('한 달 필수 생활비', true) 
     <label class="lbl" for="efde">직접 정하기 (원)</label><input class="inp n" id="efde" data-in="efde" data-enter="efdesssave" inputmode="numeric" maxlength="11" value="${f28Amt(f.ess)}" placeholder="비우면 자동 계산 ${efdAuto().toLocaleString()}" autocomplete="off" aria-describedby="efd-e" ${f.ef === 'ess' ? 'aria-invalid="true"' : ''}>
     <div class="hint">${ic('bulb', 16)}<span>일이 끊겨도 꼭 나가는 돈만 넣어요. 외식·쇼핑은 빼요</span></div>
     <div id="efd-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="efdesssave">저장</button></div>`;
+  ${fbOk('efdesssave', '저장')}`;
 if (f.step >= 1 && f.md === 'add') return fhd('꺼내 쓴 돈 넣기', true) + `<div class="fb">
     <label class="lbl" for="efdw">어디에 썼나요?</label><input class="inp" id="efdw" data-in="efdw" maxlength="16" value="${esc(f.why || '')}" placeholder="예: 보일러 수리, 병원비" autocomplete="off" aria-describedby="efd-e" ${f.ef === 'why' ? 'aria-invalid="true"' : ''}>
     <div class="f25-two"><div><label class="lbl" for="efda">금액 (원)</label><input class="inp n" id="efda" data-in="efda" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="예: 200,000" autocomplete="off" aria-describedby="efd-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
       <div><label class="lbl" for="efdd">꺼낸 날</label><input class="inp" id="efdd" type="date" data-in="efdd" value="${esc(f.d || '')}" min="2025-10-07" max="2026-10-07" aria-describedby="efd-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
     <div class="hint">${ic('bulb', 16)}<span>넣어 두면 다시 채울 돈을 챙겨 드려요. 계좌 잔액은 바꾸지 않아요</span></div>
     <div id="efd-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="efdsave">저장</button></div>`;
+  ${fbOk('efdsave', '저장')}`;
 if (f.md === 'plan') { const p = f.p || 200000, n = efdEta(p);
 if (f.step >= 2) return fhd('자동이체를 걸었어요', true) + `<div class="fb"><div class="done"><i>${ic('check', 36, 2.6)}</i><span class="ft">매달 25일<br>${won(p)}씩 모아요</span>
       <span class="lbl">${f.q ? '연결되면 자동으로 걸어요 · 보낼 예정에 담았어요' : n ? `${efdEtaL(n)}쯤 생활비 ${E.mo}달치를 채워요` : '이미 목표를 채웠어요'}</span></div></div><button class="fbtn" data-a="efdhome">확인</button>`;
@@ -4761,7 +4762,7 @@ return fhd(b ? '빌린 돈 넣기' : '빌려준 돈 넣기', true) + `<div class
     <label class="lbl" for="ioum">메모 (선택)</label><input class="inp" id="ioum" data-in="ioum" maxlength="20" value="${esc(f.memo || '')}" placeholder="예: 항공권 대신 결제" autocomplete="off">
     <div class="hint">${ic('bulb', 16)}<span>${b ? '갚을 날 사흘 전에 알려 드려요' : '약속일이 지나면 알려 드리고, 부드러운 알림 메시지도 만들어 드려요'}</span></div>
     <div id="iou-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="iousave">저장</button></div>`; }
+  ${fbOk('iousave', '저장')}`; }
 function iouSheet() {
 const f = S.flow;
 if (f.step >= 1 && f.md === 'add') return iouForm(f);
@@ -4827,7 +4828,7 @@ return fhd('차 유지비 넣기', true) + `<div class="fb">
     <label class="lbl" for="crm">메모 (선택)</label><input class="inp" id="crm" data-in="crm" maxlength="20" value="${esc(f.memo || '')}" placeholder="${fu ? '예: 집 앞 주유소' : '예: 엔진오일 교체'}" autocomplete="off">
     ${fu ? `<div class="hint">${ic('bulb', 16)}<span>넣은 양과 주행거리를 함께 적으면 연비를 계산해 드려요</span></div>` : ''}
     <div id="car-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="carsave">저장</button></div>`; }
+  ${fbOk('carsave', '저장')}`; }
 function carSheet() {
 const f = S.flow, C = M28.car;
 if (f.step >= 1 && f.md === 'add') return carForm(f);
@@ -4835,7 +4836,7 @@ if (f.step >= 1 && f.md === 'km') return fhd('주행거리 고치기', true) + `
     <label class="lbl" for="crkm">지금 주행거리 (km)</label><input class="inp n" id="crkm" data-in="crkm" data-enter="carkmok" inputmode="numeric" maxlength="9" value="${f28Amt(f.km)}" autocomplete="off" aria-describedby="car-e" ${f.ef === 'km' ? 'aria-invalid="true"' : ''}>
     <div class="hint">${ic('bulb', 16)}<span>계기판 숫자를 적어 주세요. 엔진오일 교체 시기를 다시 계산해요</span></div>
     <div id="car-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="carkmok">저장</button></div>`;
+  ${fbOk('carkmok', '저장')}`;
 if (f.step >= 1 && f.md === 'it') { const x = carGet(f.id); if (!x) return f28Gone('차 유지비', 'carhome'); const K = carK(x.k);
 return fhd(K[1], true) + `<div class="fb"><div class="fhero"><span class="lbl">${ymd25(x.d)}${x.memo ? ` · ${esc(x.memo)}` : ''}</span><span class="n">${hid(won(x.a))}</span><span class="lbl">${carYr(x) ? '1년치 · 한 달 평균에는 12달로 나눠 넣어요' : K[1]}</span></div>
       <section class="card f26-kv">${kv([['종류', K[1]], ['날짜', ymd25(x.d)]].concat(x.km ? [['주행거리', `${(+x.km).toLocaleString()}km`]] : [], x.l ? [['넣은 양', `${x.l}L`], ['1L당', won(Math.round(x.a / x.l))]] : [], [['메모', x.memo ? esc(x.memo) : '없음']]))}</section>
@@ -4884,7 +4885,7 @@ if (f.step >= 1 && f.md === 'set') return fhd('은퇴 계획 바꾸기', true) +
     <label class="lbl" for="pnneed">은퇴 뒤 한 달 생활비 (원)</label><input class="inp n" id="pnneed" data-in="pnneed" data-enter="pensetok" inputmode="numeric" maxlength="11" value="${f28Amt(f.need)}" placeholder="예: 2,500,000" autocomplete="off" aria-describedby="pen-e" ${f.ef === 'need' ? 'aria-invalid="true"' : ''}>
     <div class="hint">${ic('bulb', 16)}<span>연금저축·IRP는 55세부터 연금으로 받을 수 있어요. 지금 생활비의 70% 정도를 많이 잡아요</span></div>
     <div id="pen-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="pensetok">저장</button></div>`;
+  ${fbOk('pensetok', '저장')}`;
 if (f.md === 'top') { const x = penGet(f.pid);
 if (f.step >= 2) return fhd('추가로 넣었어요', true) + `<div class="fb"><div class="done"><i>${ic('check', 36, 2.6)}</i><span class="ft">${x ? esc(x.n) : '연금 계좌'}에<br>${won(f.done || 0)} 넣었어요</span>
       <span class="lbl">${f.q ? '연결되면 자동으로 보내요 · 보낼 예정에 담았어요' : `내년 연말정산 때 약 ${won(penBack(f.done || 0))} 더 돌려받아요 (예시)`}</span></div></div><button class="fbtn" data-a="penhome">확인</button>`;
@@ -4898,7 +4899,7 @@ return fhd('추가 납입', true) + `<div class="fb"><div class="fhero"><span cl
       ${over ? `<div class="hint">${ic('bulb', 16)}<span>연금저축은 1년에 600만 원까지만 공제돼요. 넘는 돈은 IRP에 넣으면 공제받아요</span></div>` : ''}
       <div id="pen-e">${ml18Err(f.err)}</div>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 이체하지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="pentopok">넣기</button></div>`; }
+    ${fbOk('pentopok', '넣기')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = penGet(f.id); if (!x) return f28Gone('연금 계좌', 'penhome');
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.org)} · ${penKL(x.k)}</span><span class="n">${hid(won(x.bal))}</span><span class="lbl">${P.ret}세에 약 ${won(Math.round(penFV(x) / 1e4) * 1e4)} (예시)</span></div>
       <section class="card f26-kv">${kv([['올해 넣은 돈', won(x.yr)], ['세액공제 한도', x.k === 'psv' ? '1년 600만 원 (IRP와 합쳐 900만 원)' : 'IRP와 연금저축 합쳐 900만 원']])}</section>
@@ -5217,7 +5218,7 @@ return fhd('반려동물 지출 넣기', true) + `<div class="fb">
     <label class="lbl" for="ptm">메모 (선택)</label><input class="inp" id="ptm" data-in="ptm" maxlength="20" value="${esc(f.memo || '')}" placeholder="${f.kd === 'vet' ? '예: 예방접종, 피부 진료' : '예: 사료 6kg'}" autocomplete="off">
     ${f.kd === 'vet' ? `<div class="hint">${ic('bulb', 16)}<span>펫보험에 들었다면 진료비 영수증을 챙겨 두세요. 보험금을 청구할 수 있어요</span></div>` : ''}
     <div id="pet-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="petsave">저장</button></div>`; }
+  ${fbOk('petsave', '저장')}`; }
 function petSheet() {
 const f = S.flow, P = M29.pet;
 if (f.step >= 1 && f.md === 'add') return petForm(f);
@@ -5226,7 +5227,7 @@ if (f.step >= 1 && f.md === 'np') return fhd('반려동물 넣기', true) + `<di
     <span class="lbl" id="pet-sl">종류</span><div class="chips seg" role="group" aria-labelledby="pet-sl">${PET_SP.map(([k, l]) => `<button class="${f.sp === k ? 'on' : ''}" data-a="petsp" data-v="${k}" aria-pressed="${f.sp === k}">${l}</button>`).join('')}</div>
     <div class="hint">${ic('bulb', 16)}<span>${f.sp === 'cat' ? '고양이는 석 달마다 구충제, 1년마다 종합백신을 챙겨 드려요' : f.sp === 'dog' ? '강아지는 한 달마다 심장사상충 약, 1년마다 종합백신을 챙겨 드려요' : '지출 기록을 마리별로 나눠 볼 수 있어요'}</span></div>
     <div id="pet-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="petnpok">넣기</button></div>`;
+  ${fbOk('petnpok', '넣기')}`;
 if (f.step >= 1 && f.md === 'it') { const x = petGet(f.id); if (!x) return f28Gone('반려동물 지출', 'pethome'); const K = petK(x.k), p = petP(x.pid);
 return fhd(K[1], true) + `<div class="fb"><div class="fhero"><span class="lbl">${p ? esc(p.n) + ' · ' : ''}${ymd25(x.d)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl">${x.memo ? esc(x.memo) : K[1]}</span></div>
       <section class="card f26-kv">${kv([['반려동물', p ? esc(p.n) : '—'], ['종류', K[1]], ['날짜', ymd25(x.d)], ['메모', x.memo ? esc(x.memo) : '없음']])}</section>
@@ -5271,7 +5272,7 @@ return fhd(M29.hou.on ? '계약 정보 고치기' : '계약 넣기', true) + `<d
       <div><label class="lbl" for="hend">계약 만기</label><input class="inp" id="hend" type="date" data-in="hend" value="${esc(f.end || '')}" min="2026-10-08" max="2030-12-31" aria-describedby="hou-e" ${f.ef === 'end' ? 'aria-invalid="true"' : ''}></div></div>
     <label class="lbl" for="hown">집주인 이름</label><input class="inp" id="hown" data-in="hown" data-enter="housave" maxlength="10" value="${esc(f.own || '')}" placeholder="예: 김주인" autocomplete="off" aria-describedby="hou-e" ${f.ef === 'own' ? 'aria-invalid="true"' : ''}>
     <div id="hou-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="housave">저장</button></div>`; }
+  ${fbOk('housave', '저장')}`; }
 function houSheet() {
 const f = S.flow, H = M29.hou;
 if (f.step >= 1 && f.md === 'edit') return houForm(f);
@@ -5328,7 +5329,7 @@ return fhd('상품권 넣기', true) + `<div class="fb">
       <div><label class="lbl" for="vcf">보낸 사람 (선택)</label><input class="inp" id="vcf" data-in="vcf" maxlength="10" value="${esc(f.from || '')}" placeholder="예: 김민지" autocomplete="off"></div></div>
     <div class="hint">${ic('bulb', 16)}<span>유효기간 7일 전과 하루 전에 알려 드려요</span></div>
     <div id="vch-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="vchsave">저장</button></div>`; }
+  ${fbOk('vchsave', '저장')}`; }
 function vchSheet() {
 const f = S.flow;
 if (f.step >= 1 && f.md === 'add') return vchForm(f);
@@ -5344,7 +5345,7 @@ if (x && f.step >= 2 && f.md2 === 'gv') return fhd('선물하기', true) + `<div
 if (x && f.step >= 2 && f.md2 === 'use') return fhd('쓴 금액 넣기', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.n)} · 남은 금액</span><span class="n">${won(x.bal)}</span><span class="lbl">${esc(x.at)}</span></div>
       <label class="lbl" for="vcu">이번에 쓴 금액 (원)</label><input class="inp n" id="vcu" data-in="vcu" data-enter="vchuseok" inputmode="numeric" maxlength="9" value="${f28Amt(f.ua)}" placeholder="예: 12,000" autocomplete="off" aria-describedby="vch-e" ${f.ef === 'ua' ? 'aria-invalid="true"' : ''}>
       <div id="vch-e">${ml18Err(f.err)}</div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="vchuseok">저장</button></div>`;
+    ${fbOk('vchuseok', '저장')}`;
 if (x) { const st = vchSt(x), l = left25(x.exp), hot = st === 'exp' || (st === 'live' && l <= 7);
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.at)} · ${x.amt ? '금액권' : '교환권'}</span><span class="n">${hid(won(vchShow(x)))}</span><span class="lbl ${hot ? 'f24-late' : st === 'live' ? '' : 'f24-pos'}">${vchStL(x)}</span></div>
       ${st === 'live' ? `<section class="card"><h3>매장에서 이 번호를 보여 주세요</h3><div class="f29-code n">${esc(x.code || vchCode(x.id))}</div></section>` : ''}
@@ -5489,7 +5490,7 @@ Object.assign(f, { step: 0, md: '', err: '', ef: '' });
 undoToast(was ? '계약 정보를 고쳤어요' : `계약을 넣었어요 · 만기 ${ymd25(f.end)}`, () => { M29.hou = pv; }); },
 houpay: () => { if (!houWol() || houPaid()) return; Object.assign(S.flow, { step: 1, md: 'pay', err: '', ef: '', q: false, cfm: false }); },
 houpayok: () => { const f = S.flow, H = M29.hou, a = H.rent; if (!houWol() || houPaid()) return;
-if (a > S.acc[0].v) { f.err = `${esc(S.acc[0].n)} 잔액 ${won(S.acc[0].v)}${__jo(won(S.acc[0].v), '이(가)')} 모자라요. 다른 계좌에서 옮긴 뒤 보내 주세요`; return; }
+if (a > S.acc[0].v) { f.err = `${S.acc[0].n} 잔액 ${won(S.acc[0].v)}${__jo(won(S.acc[0].v), '이(가)')} 모자라요. 다른 계좌에서 옮긴 뒤 보내 주세요`; return; }
 const p = { id: H.nid++, m: '2026-10', d: today27, a }, tx = { d: 7, t: nowHM(), n: '10월 월세', c: '주거', a: -a };
 H.pays.unshift(p); S.acc[0].v -= a; TX[10].unshift(tx); Object.assign(f, { step: 2, err: '' }); f.q = ml22Q(`10월 월세 · ${H.own} ${won(a)}`);
 if (!f.q) notify(`10월 월세 ${won(a)}${__jo(won(a), '을(를)')} 보냈어요`, `전·월세 계약 · ${H.own}님`, 'hou', null, { cat: 'tx', g: 'hou' });
@@ -5635,7 +5636,7 @@ return fhd('명세서 넣기', true) + `<div class="fb">
       <button class="link f28-l" data-a="pslman" data-v="0" style="align-self:flex-start">자동 계산으로 돌아가기</button>`
 : `<section class="card f26-kv"><div class="row"><h3 class="m0">공제 (자동 계산)</h3><button class="link f28-l" data-a="pslman" data-v="1">직접 적기</button></div>${kv(PSL_D.filter(([k]) => k !== 'etc').map(([k, l]) => [l, `<span class="n" id="psl-d-${k}">${+f.g ? won(A[k]) : '—'}</span>`]).concat([['실수령 예상', `<b class="n" id="psl-net">${+f.g ? won(+f.g - PSL_D.reduce((t, [k]) => t + A[k], 0)) : '—'}</b>`]]))}<span class="lbl" style="display:block;margin-top:4px">세전 금액을 적으면 바로 계산해요</span></section>`}
     <div id="psl-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="pslsave">저장</button></div>`; }
+  ${fbOk('pslsave', '저장')}`; }
 function pslSheet() {
 const f = S.flow, P = MT1.psl;
 if (f.step >= 1 && f.md === 'add') return pslForm(f);
@@ -5704,7 +5705,7 @@ return fhd('보낸 돈 지급정지', true) + `<div class="fb"><span class="lbl"
       <div class="f24-list" role="radiogroup" aria-label="지급정지할 거래">${O.length ? O.map((y, i) => `<button class="ac" role="radio" aria-checked="${+f.sel === i && f.sel !== ''}" data-a="scmsel" data-v="${i}"><span class="f24-ic" aria-hidden="true">${ic(+f.sel === i && f.sel !== '' ? 'check' : 'send', 16)}</span><div class="fx1">${esc(y.n)}<small>10월 ${y.d}일 ${esc(y.t)} · ${esc(y.c)}</small></div><span class="f24-amt"><span class="n">${won(-y.a)}</span></span></button>`).join('') : '<div class="lbl lpad">이번 달 나간 돈이 없어요</div>'}</div>
       <div id="scm-e">${ml18Err(f.err)}</div>
       <div class="hint">${ic('bulb', 16)}<span>급하면 은행 고객센터나 경찰청 112에 바로 전화하세요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="scmnext">다음</button></div>`; }
+    ${fbOk('scmnext', '다음')}`; }
 if (f.step >= 1 && f.md === 'res') { const x = scmGet(f.id); if (!x) return f28Gone('금융 사기 점검', 'scmhome');
 const lv = scmLv(x.t), L = SCM_LV[lv], H = scmHit(x.t), num = scmNum(x.t), blk = num && C.blk.includes(num), rep = C.rep.includes(x.id);
 if (f.step >= 2 && f.md2 === 'repok') return fhd('신고를 보냈어요', true) + `<div class="fb"><div class="done"><i>${ic('check', 36, 2.6)}</i><span class="ft">사기 의심 문자 신고</span>
@@ -5761,7 +5762,7 @@ return fhd(MT1.myh.on ? '계획 고치기' : '내 집 마련 계획 세우기', 
     <div class="f25-two"><div><label class="lbl" for="mhr">대출 금리 (연 %)</label><input class="inp n" id="mhr" data-in="mhr" inputmode="decimal" maxlength="5" value="${esc(String(f.rate || ''))}" placeholder="예: 4.2" autocomplete="off" aria-describedby="myh-e" ${f.ef === 'rate' ? 'aria-invalid="true"' : ''}></div><div></div></div>
     <span class="lbl" id="myh-fl">처음 사는 집인가요?</span><div class="chips seg" role="group" aria-labelledby="myh-fl">${[[1, '네, 생애 첫 집'], [0, '아니요']].map(([v, l]) => `<button class="${!!f.first === !!v ? 'on' : ''}" data-a="myhfirst" data-v="${v}" aria-pressed="${!!f.first === !!v}">${l}</button>`).join('')}</div>
     <div id="myh-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="myhsave">저장</button></div>`; }
+  ${fbOk('myhsave', '저장')}`; }
 function myhSheet() {
 const f = S.flow, H = MT1.myh, B = H.sub;
 if (f.step >= 1 && f.md === 'edit') return myhForm(f);
@@ -5943,7 +5944,7 @@ myhmon: v => { const H = MT1.myh; H.mon = Math.max(0, Math.min(10000000, H.mon +
 myhprice: v => { const H = MT1.myh; if (+v > 0) { H.price = +v; a11ySay(`${eok1(H.price)} 집 · 필요한 내 돈 ${eok1(myhNeed())}`); } },
 myhpay: () => { if (!MT1.myh.on || myhPaid()) return; Object.assign(S.flow, { step: 1, md: 'pay', err: '', ef: '', q: false, cfm: false }); },
 myhpayok: () => { const f = S.flow, B = MT1.myh.sub, a = B.amt; if (myhPaid()) return;
-if (a > S.acc[0].v) { f.err = `${esc(S.acc[0].n)} 잔액 ${won(S.acc[0].v)}${__jo(won(S.acc[0].v), '이(가)')} 모자라요`; return; }
+if (a > S.acc[0].v) { f.err = `${S.acc[0].n} 잔액 ${won(S.acc[0].v)}${__jo(won(S.acc[0].v), '이(가)')} 모자라요`; return; }
 const p = { id: B.nid++, m: '2026-10', d: today27, a }, tx = { d: 7, t: nowHM(), n: '주택청약 납입', c: '저축', a: -a };
 B.pays.unshift(p); B.cnt++; S.acc[0].v -= a; TX[10].unshift(tx); Object.assign(f, { step: 2, err: '' }); f.q = ml22Q(`10월 청약 납입 ${won(a)}`);
 if (!f.q) notify(`10월 청약 ${won(a)}${__jo(won(a), '을(를)')} 넣었어요`, `내 집 마련 · ${B.cnt}회차`, 'myh', null, { cat: 'ast', g: 'myh' });
@@ -6054,7 +6055,7 @@ return fhd('할부 넣기', true) + `<div class="fb">
     <div><label class="lbl" for="inss">첫 청구 달</label><input class="inp" id="inss" type="month" data-in="inss" value="${esc(f.st || '')}" min="2025-10" max="2026-12" aria-describedby="ins-e" ${f.ef === 'st' ? 'aria-invalid="true"' : ''}></div>
     <div class="fhero"><span class="lbl">매달 내는 돈 (첫 회차)</span><span class="n" id="ins-pv" aria-live="polite">${a >= 50000 ? won(insBill({ a, mo: +f.mo, fr, rate: 15.9 }, 1)) : '—'}</span><span class="lbl" id="ins-pf">${a >= 50000 ? (fr >= +f.mo ? '수수료 없이 나눠 내요' : `수수료 합계 약 ${won(insTotFee(a, +f.mo, fr, 15.9))} (연 15.9%)`) : '금액을 적으면 바로 계산해요'}</span></div>
     <div id="ins-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="inssave">저장</button></div>`; }
+  ${fbOk('inssave', '저장')}`; }
 function insSheet() {
 const f = S.flow;
 if (f.step >= 1 && f.md === 'add') return insForm(f);
@@ -6269,7 +6270,7 @@ Object.assign(f, { step: 1, md: 'it', id: x.id, md2: '', err: '', ef: '' });
 undoToast(`${x.n} ${mo}개월 할부를 넣었어요 · 매달 ${won(insBill(x, 1))}`, () => { const i = L.indexOf(x); if (i >= 0) L.splice(i, 1); if (S.flow && S.flow.k === 'ins' && S.flow.id === x.id) Object.assign(S.flow, { step: 0, md: '' }); }); },
 inspre: () => { const x = insGet(S.flow.id); if (x && insOn(x) && insN(x) >= 1 && insN(x) < x.mo) Object.assign(S.flow, { step: 2, md2: 'pre', err: '', ef: '', q: false }); },
 inspreok: () => { const f = S.flow, x = insGet(f.id); if (!x || x.pre) return; const pa = insPreAmt(x), sv = insFeeAfter(x), A0 = S.acc[0];
-if (pa > A0.v) { f.err = `${esc(A0.n)} 잔액 ${won(A0.v)}${__jo(won(A0.v), '이(가)')} 모자라요`; f.ef = 'pre'; return; }
+if (pa > A0.v) { f.err = `${A0.n} 잔액 ${won(A0.v)}${__jo(won(A0.v), '이(가)')} 모자라요`; f.ef = 'pre'; return; }
 const tx = { d: 7, t: nowHM(), n: `${x.n} 할부 선결제`, c: '쇼핑', a: -pa };
 x.pre = today27; A0.v -= pa; TX[10].unshift(tx); Object.assign(f, { md2: 'preok', pa, sv, err: '' }); f.q = ml22Q(`${x.n} 할부 선결제 ${won(pa)}`);
 if (!f.q) notify(`${x.n} 할부 ${won(pa)}${__jo(won(pa), '을(를)')} 선결제했어요`, `카드 할부${sv ? ` · 수수료 ${won(sv)} 아낌` : ''}`, 'ins:' + x.id, null, { cat: 'tx', g: 'ins' });
@@ -6432,7 +6433,7 @@ return fhd('보험 넣기', true) + `<div class="fb">
     <section class="card"><div class="set f24-rule"><div id="cov-ml">실손 의료비 보장<small>병원비를 돌려받는 보험이에요</small></div>${t3Sw(f.med, 'covmed', 'cov-ml')}</div>
       <div class="set f24-rule"><div id="cov-rl">갱신형<small>몇 년마다 보험료가 다시 정해져요</small></div>${t3Sw(f.ren, 'covren', 'cov-rl')}</div></section>
     <div id="cov-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="covsave">저장</button></div>`; }
+  ${fbOk('covsave', '저장')}`; }
 function covSheet() {
 const f = S.flow, C = MT3.cov;
 if (f.step >= 1 && f.md === 'add') return covForm(f);
@@ -6500,7 +6501,7 @@ return fhd('준 돈 적기', true) + `<div class="fb">
     <div class="fhero"><span class="lbl">적고 나면 남은 비과세 한도</span><span class="n" id="gvt-pv" aria-live="polite">${gvtPvT(f)}</span></div>
     <div id="gvt-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>한도 안이라도 신고해 두면 나중에 자녀가 집을 살 때 돈의 출처를 밝히기 쉬워요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="gvtsave">저장</button></div>`; }
+  ${fbOk('gvtsave', '저장')}`; }
 const gvtPvT = f => { const k = gvtKid(f.kid), a = +f.a || 0; if (!k || !a) return '—'; const l = gvtLeft(k) - a; return l >= 0 ? won(l) : `${won(-l)} 넘어요`; };
 function gvtSheet() {
 const f = S.flow, G = MT3.gvt;
@@ -6523,7 +6524,7 @@ if (f.md2 === 'repok') return t3Done('신고를 보냈어요', f.q ? T3Q : `${es
 if (f.md2 === 'rep') return fhd('증여 신고', true) + `<div class="fb"><span class="lbl">아래 내용으로 세무서에 증여 신고를 보내요</span>
       <section class="card f26-kv">${kv([['받는 사람', `${esc(k.n)} (만 ${gvtAge(k, x.d)}세)`], ['준 날', ymd25(x.d)], ['금액', `<b class="n">${won(x.a)}</b>`], ['방법', gvtHowL(x.how)], ['신고 기한', `${ymd25(due)} (${dd29(due)})`]])}</section>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제 신고는 국세청 누리집에서 해요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="gvtrepok">신고 보내기</button></div>`;
+    ${fbOk('gvtrepok', '신고 보내기')}`;
 return fhd('준 돈', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(k.n)} · ${ymd25(x.d)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl ${!x.rep && l >= 0 ? 'f24-late' : ''}">${x.rep ? `${x.rd ? ymd25(x.rd) + ' ' : ''}신고했어요` : l < 0 ? '신고 기한이 지났어요 · 한도 안이면 가산세는 없어요' : `신고 기한 ${ymd25(due)} (${dd29(due)})`}</span></div>
       <section class="card f26-kv">${kv([['방법', gvtHowL(x.how)], ['메모', x.memo ? esc(x.memo) : '—'], ['10년 합산에서 빠지는 날', ymd25(ymdAddY(x.d, 10))]])}</section>
       ${!f.cfm ? '<button class="link f28-l asc" data-a="gvtdelask">이 기록 지우기</button>' : ''}</div>
@@ -6555,7 +6556,7 @@ return fhd(edit ? '항목 고치기' : '항목 넣기', true) + `<div class="fb"
     <div><label class="lbl" for="lgcm">가족이 찾는 법 · 연락처</label><textarea class="inp t1-ta" id="lgcm" data-in="lgcm" maxlength="80" rows="3" placeholder="예: 지점 이름, 콜센터 번호, 자동이체 날짜" aria-describedby="lgc-e lgc-h" ${f.ef === 'm' ? 'aria-invalid="true"' : ''}>${esc(f.note || '')}</textarea></div>
     <div id="lgc-e">${ml18Err(f.err)}</div>
     <div class="hint" id="lgc-h">${ic('lock', 16)}<span>비밀번호·주민등록번호·카드 번호 전체는 적지 마세요. 노트에 넣을 수 없어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="lgcsave">저장</button></div>`; }
+  ${fbOk('lgcsave', '저장')}`; }
 function lgcSheet() {
 const f = S.flow, L = MT3.lgc;
 if (f.step >= 1 && f.md === 'add') return lgcForm(f, false);
@@ -6563,14 +6564,14 @@ if (f.step >= 1 && f.md === 'who') return fhd('받을 가족', true) + `<div cla
     <div><label class="lbl" for="lgcw">이름</label><input class="inp" id="lgcw" data-in="lgcw" maxlength="12" value="${esc(f.wn || '')}" placeholder="예: 김지수" autocomplete="off" aria-describedby="lgc-e" ${f.ef === 'wn' ? 'aria-invalid="true"' : ''}></div>
     <span class="lbl" id="lgc-rl">관계</span><div class="chips" role="group" aria-labelledby="lgc-rl">${LGC_REL.map(r => `<button class="${f.rel === r ? 'on' : ''}" data-a="lgcrel" data-v="${r}" aria-pressed="${f.rel === r}">${r}</button>`).join('')}</div>
     <div id="lgc-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="lgcwhook">저장</button></div>`;
+  ${fbOk('lgcwhook', '저장')}`;
 if (f.step >= 1 && f.md === 'send') { if (f.md2 === 'sent') return t3Done('노트를 보냈어요', f.q ? T3Q : `${esc(L.who ? L.who.n : '')}님만 열어 볼 수 있어요 · 언제든 보내기를 멈출 수 있어요`, 'lgchome');
 const nn = lgcNoNote().length;
 return fhd('가족에게 보내기', true) + `<div class="fb"><span class="lbl">${esc(L.who.n)}(${esc(L.who.rel)})님에게 노트를 보내요. 금액·잔액은 보내지 않아요</span>
       <section class="card f26-kv">${kv([['받을 사람', esc(L.who.n)], ['항목', `${L.list.length}개`], ['메모 없는 항목', nn ? `<span class="f24-late">${nn}개</span>` : '없음'], ['마지막 점검', ymd25(L.rev)]])}</section>
       ${nn ? `<div class="hint">${ic('bulb', 16)}<span>메모가 없는 항목은 가족이 찾기 어려워요. 보내기 전에 채워 보세요</span></div>` : ''}
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 보내지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="lgcsendok">보내기</button></div>`; }
+    ${fbOk('lgcsendok', '보내기')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = lgcGet(f.id); if (!x) return f28Gone('비상 금융 노트', 'lgchome');
 if (f.md2 === 'edit') return lgcForm(f, true);
 const T = lgcTy(x.ty);
@@ -6831,12 +6832,12 @@ if (f.step >= 1 && f.md === 'set') return fhd('나누는 법', true) + `<div cla
 : `<span class="lbl">${P.sib.length}명이 ${Math.floor(100 / P.sib.length)}%씩 나눠요${100 % P.sib.length ? ` · 남는 ${100 % P.sib.length}%는 ${esc(me.n)}님 몫` : ''}</span>`}
     <div id="prt-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>소득이 다르면 비율을 직접 정하는 집이 많아요. 형제와 먼저 이야기해 보세요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prtsetok">저장</button></div>`;
+  ${fbOk('prtsetok', '저장')}`;
 if (f.step >= 1 && f.md === 'send') { if (f.md2 === 'sent') return t3Done('내 몫을 보냈어요', f.q ? T5Q : `${PRT_TO[0]} · ${won(prtAmt(me))} · 형제에게도 알렸어요`, 'prthome');
 return fhd('내 몫 보내기', true) + `<div class="fb"><div class="fhero"><span class="lbl">${+NOWM2.slice(5)}월 생활비 · 내 몫 ${me.sh}%</span><span class="n">${won(prtAmt(me))}</span><span class="lbl">받는 곳 ${PRT_TO[0]} · ${PRT_TO[1]}</span></div>
       <section class="card f26-kv">${kv([['한 달 합계', won(P.amt)], ['보내는 날', `매달 ${P.day}일`], ['보낸 형제', `${P.sib.length - prtLeft().length}명 / ${P.sib.length}명`]])}</section>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 돈이 나가지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prtsendok">보내기</button></div>`; }
+    ${fbOk('prtsendok', '보내기')}`; }
 if (f.step >= 1 && f.md === 'sib') { const s = prtSib(f.id); if (!s) return f28Gone('부모님 생활비', 'prthome');
 const p = prtPaid(s.id), pm = t5Ym(NOWM2, -1), pp = prtPaid(s.id, pm), nd = P.nudge[s.id];
 if (f.md2 === 'nudged') return t3Done('알림을 보냈어요', f.q ? T5Q : `${esc(s.n)}님에게 ${+NOWM2.slice(5)}월 생활비 ${won(prtAmt(s))}${__jo(won(prtAmt(s)), '을(를)')} 알렸어요`, 'prthome');
@@ -6851,7 +6852,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('큰돈 나누기', true) + `<div 
       <div><label class="lbl" for="prtba">금액 (원)</label><input class="inp n" id="prtba" data-in="prtba" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="예: 1,200,000" autocomplete="off" aria-describedby="prt-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div></div>
     <span class="lbl" id="prt-wl">먼저 낸 사람</span><div class="chips" role="group" aria-labelledby="prt-wl">${P.sib.map(s => `<button class="${+f.who === s.id ? 'on' : ''}" data-a="prtwho" data-v="${s.id}" aria-pressed="${+f.who === s.id}">${prtNm(s)}</button>`).join('')}</div>
     <div id="prt-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prtbigsave">나누기</button></div>`;
+  ${fbOk('prtbigsave', '나누기')}`;
 if (f.step >= 1 && f.md === 'big') { const b = prtBig(f.id); if (!b) return f28Gone('부모님 생활비', 'prthome');
 const w = prtSib(b.who), O = P.sib.filter(s => s.id !== b.who);
 return fhd(esc(b.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${ymd25(b.d)} · ${w ? prtNm(w) : '누군가'} 먼저 냄</span><span class="n">${hid(won(b.a))}</span><span class="lbl">${prtOpen(b).length ? `정산 ${prtOpen(b).length}명 남음` : '모두 정산했어요'}</span></div>
@@ -6891,7 +6892,7 @@ return fhd('연간 지출 넣기', true) + `<div class="fb">
     <span class="lbl" id="snk-ml">나가는 달</span><div class="chips" role="group" aria-labelledby="snk-ml" ${f.ef === 'due' ? 'aria-invalid="true"' : ''}>${M.map(m => `<button class="${f.due === m ? 'on' : ''}" data-a="snkdue" data-v="${m}" aria-pressed="${f.due === m}">${ymL1(m)}</button>`).join('')}</div>
     <span class="lbl" id="snk-pv" aria-live="polite">${+f.a > 0 && f.due ? `매달 ${won(Math.ceil(+f.a / Math.max(1, ymGap2(NOWM2, f.due)) / 1000) * 1000)}씩 ${Math.max(1, ymGap2(NOWM2, f.due))}달 모으면 돼요` : '금액과 달을 고르면 매달 모을 돈을 알려 드려요'}</span>
     <div id="snk-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="snksave">저장</button></div>`; }
+  ${fbOk('snksave', '저장')}`; }
 function snkSheet() {
 const f = S.flow, K = MT5.snk;
 if (f.step >= 1 && f.md === 'add') return snkForm(f);
@@ -6900,16 +6901,16 @@ const X = K.list.filter(x => snkNeed(x));
 return fhd('이번 달 몫 한 번에 넣기', true) + `<div class="fb"><div class="fhero"><span class="lbl">생활비 통장 → 연간 지출 통장</span><span class="n">${won(snkNeedAll())}</span><span class="lbl">${X.length}개 항목 · ${+NOWM2.slice(5)}월</span></div>
       <section class="card"><div class="f24-list">${X.map(x => `<div class="set f24-rule"><div>${esc(x.n)}<small>${ymL1(x.due)}</small></div><span class="n">${won(snkNeed(x))}</span></div>`).join('')}</div></section>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 돈이 옮겨지지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="snkallok">넣기</button></div>`; }
+    ${fbOk('snkallok', '넣기')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = snkGet(f.id); if (!x) return f28Gone('연간 큰 지출', 'snkhome');
 const st = snkSt(x);
 if (f.md2 === 'dep') return fhd(`${esc(x.n)}에 넣기`, true) + `<div class="fb"><span class="lbl">남은 돈 ${won(Math.max(0, x.a - x.sv))} · 이번 달 몫 ${won(snkNeed(x))}</span>
       <div><label class="lbl" for="snkd">넣을 돈 (원)</label><input class="inp n" id="snkd" data-in="snkd" inputmode="numeric" maxlength="11" value="${f28Amt(f.d)}" autocomplete="off" aria-describedby="snk-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div>
       <div id="snk-e">${ml18Err(f.err)}</div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="snkdepok">넣기</button></div>`;
+    ${fbOk('snkdepok', '넣기')}`;
 if (f.md2 === 'use') return fhd('다 썼어요', true) + `<div class="fb"><span class="lbl">${esc(x.n)}에 모은 돈을 썼으면 모은 돈을 비우고 다음 해 ${ymL1(t5Ym(x.due, 12))}${__jo(ymL1(t5Ym(x.due, 12)), '을(를)')} 향해 다시 모아요</span>
       <section class="card f26-kv">${kv([['모은 돈', won(x.sv)], ['다음 나가는 달', ymL1(t5Ym(x.due, 12))], ['다음 해 매달', won(Math.ceil(x.a / Math.max(1, ymGap2(NOWM2, t5Ym(x.due, 12))) / 1000) * 1000)]])}</section></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="snkuseok">다음 해로 넘기기</button></div>`;
+    ${fbOk('snkuseok', '다음 해로 넘기기')}`;
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${ymL1(x.due)}에 나가요 · ${st[1]}</span><span class="n">${hid(won(x.sv))}</span><span class="lbl">필요한 돈 ${hid(won(x.a))} 중 ${Math.min(100, Math.round(x.sv / x.a * 100))}%</span>
       <div class="track f28-tr" aria-hidden="true"><i style="width:${Math.min(100, x.sv / x.a * 100)}%"></i></div></div>
       <section class="card f26-kv">${kv([['남은 달', `${snkMl(x)}달`], ['매달 모을 돈', snkNeed(x) ? `<b class="n">${won(snkNeed(x))}</b>` : '다 모았어요'], ['한 달 평균', won(Math.round(x.a / 12 / 10) * 10)]])}</section>
@@ -6950,7 +6951,7 @@ if (f.step >= 1 && f.md === 'pl') return fhd('다음엔 이렇게', true) + `<di
     <div><label class="lbl" for="rvwt">다짐</label><input class="inp" id="rvwt" data-in="rvwt" maxlength="30" value="${esc(f.t || '')}" placeholder="예: 배달은 주말에만" autocomplete="off" aria-describedby="rvw-e" ${f.ef === 't' ? 'aria-invalid="true"' : ''}></div>
     <div id="rvw-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>‘안 쓰기’보다 ‘언제·얼마까지’처럼 지킬 수 있게 적으면 오래가요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rvwplsave">저장</button></div>`;
+  ${fbOk('rvwplsave', '저장')}`;
 if (f.step >= 1 && f.md === 'pli') { const p = rvwPl(f.id); if (!p) return f28Gone('소비 만족 돌아보기', 'rvwhome');
 const after = [9, 10].flatMap(rvwBad).filter(x => x.c === p.c && rvwDt(x) > p.d);
 return fhd('다짐', true) + `<div class="fb"><div class="fhero"><span class="lbl">${p.c} · ${ymd25(p.d)}부터</span><span class="n ftd">${esc(p.t)}</span><span class="lbl ${after.length ? 'f24-late' : ''}">${after.length ? `그 뒤 ${p.c}에서 후회한 결제 ${after.length}건` : '그 뒤 후회한 결제가 없어요'}</span></div>
@@ -7269,7 +7270,7 @@ return fhd(x ? `${esc(x.n)} 값 넣기` : '값 넣기', true) + `<div class="fb"
       <div><label class="lbl" for="prcq">양${x ? ` (${x.u === '10개' ? '10개 묶음' : x.u === '100g' ? '100g 단위' : x.u} 기준)` : ''}</label><input class="inp n" id="prcq" data-in="prcq" inputmode="decimal" maxlength="6" value="${esc(f.q || '')}" placeholder="${x && x.u === 'L' ? '예: 0.9' : '예: 1'}" autocomplete="off" aria-describedby="prc-e prc-pv" ${f.ef === 'q' ? 'aria-invalid="true"' : ''}></div></div>
     <span class="lbl" id="prc-pv" aria-live="polite">${up ? `${u}당 ${won(up)}${L ? ` · 지난번 ${won(prcUp(L))}보다 ${up === prcUp(L) ? '같아요' : `${won(Math.abs(up - prcUp(L)))} ${up > prcUp(L) ? '비싸요' : '싸요'}`}` : ''}` : '값과 양을 넣으면 단가를 알려 드려요'}</span>
     <div id="prc-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prcrecsave">저장</button></div>`; }
+  ${fbOk('prcrecsave', '저장')}`; }
 function prcSheet() {
 const f = S.flow, P = MT6.prc;
 if (f.step >= 1 && f.md === 'new') return fhd('물건 넣기', true) + `<div class="fb">
@@ -7278,14 +7279,14 @@ if (f.step >= 1 && f.md === 'new') return fhd('물건 넣기', true) + `<div cla
     <span class="lbl" id="prc-ul">어떤 단위로 비교할까요</span><div class="chips" role="group" aria-labelledby="prc-ul">${PRC_U.map(([k, l]) => `<button class="${f.u === k ? 'on' : ''}" data-a="prcu" data-v="${k}" aria-pressed="${f.u === k}">${l}당</button>`).join('')}</div>
     <div id="prc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>용량이 달라도 같은 단위로 바꿔 비교해요. 큰 묶음이 늘 싼 건 아니에요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prcnewsave">다음</button></div>`;
+  ${fbOk('prcnewsave', '다음')}`;
 if (f.step >= 1 && f.md === 'rec') return prcRecForm(f);
 if (f.step >= 1 && f.md === 'share') { if (f.md2 === 'sent') return t3Done('싼 곳을 보냈어요', f.q ? T3Q : '함께 쓰는 가계부 가족에게 보냈어요', 'prchome');
 const X = P.items.filter(x => prcBest(x).length);
 return fhd('싼 곳 가족에게 보내기', true) + `<div class="fb"><span class="lbl">장 보러 가기 전에 물건마다 가장 싸게 산 곳을 보내요</span>
       <section class="card"><div class="f24-list">${X.map(x => { const b = prcBest(x)[0]; return `<div class="set f24-rule"><div>${esc(x.n)}<small>${esc(b.st)} · ${ymd25(b.d)}</small></div><span class="n">${won(b.u)}<small class="lbl"> / ${prcU(x)}</small></span></div>`; }).join('')}</div></section>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 메시지가 나가지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="prcshareok">보내기</button></div>`; }
+    ${fbOk('prcshareok', '보내기')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = prcGet(f.id); if (!x) return f28Gone('물가 노트', 'prchome');
 const R = prcSorted(x), L = R[0], c = prcChg(x), B = prcBest(x), hi = R.length ? R.reduce((m, r) => prcUp(r) > prcUp(m) ? r : m, R[0]) : null;
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${prcU(x)}당 · ${L ? `${ymd25(L.d)} ${esc(L.st)}` : '기록 없음'}</span><span class="n">${L ? won(prcUp(L)) : '—'}</span><span class="lbl ${(c || 0) >= 0.005 ? 'f24-late' : ''}">${c == null ? (R.length ? '두 번째 기록부터 비교해요' : '처음 산 값을 넣어 보세요') : `지난번보다 ${prcPct(c)}`}</span></div>
@@ -7333,13 +7334,13 @@ return fhd('내 조건', true) + `<div class="fb"><span class="lbl">답한 내�
       ${grp('age', '나이', 'age', [[true, '19~34살'], [false, '35살 이상']])}${grp('rent', '사는 집', 'rent', [[true, '월세 (무주택)'], [false, '자가·전세']])}
       ${grp('inc', '가구 소득 (중위 소득 기준)', 'inc', BNF_INC)}
       <div id="bnf-e">${ml18Err(f.err)}</div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="bnfpfok">저장</button></div>`; }
+    ${fbOk('bnfpfok', '저장')}`; }
 if (f.step >= 1 && f.md === 'it') { const b = bnfGet(f.id); if (!b) return f28Gone('지원금 챙기기', 'bnfhome');
 const st = B.st[b.id] || {}, e = bnfEl(b), s = st.s || '', doc = st.doc || {}, nd = b.docs.filter((_, i) => !doc[i]).length;
 if (f.md2 === 'apply') return fhd('신청서 보내기', true) + `<div class="fb"><div class="fhero"><span class="lbl">${b.n}</span><span class="n">${manW(bnfY(b))}</span><span class="lbl">1년 예상 · ${b.how}</span></div>
       <section class="card f26-kv">${kv([['신청하는 곳', b.from], ['챙긴 서류', `${b.docs.length}개 모두`], ['받을 계좌', '머니뱅크 ••• 4021']])}</section>
       <div class="hint">${ic('lock', 16)}<span>예시 화면이에요. 실제로 신청서가 나가지 않아요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="bnfapplyok">보내기</button></div>`;
+    ${fbOk('bnfapplyok', '보내기')}`;
 if (f.md2 === 'sent') return t3Done('신청서를 보냈어요', f.q ? T3Q : `${b.n} · 결과가 나오면 알려 드려요`, 'bnfhome');
 const canA = bnfOpen(b) && e !== 'no';
 return fhd(b.n, true) + `<div class="fb"><div class="fhero"><span class="lbl">${bnfElL(e)}${s ? ` · ${bnfStL(b)}` : ''}</span><span class="n">${hid(manW(bnfY(b)))}</span><span class="lbl">1년${b.id === 'work' ? ' 최대' : ''} 예상 · ${b.how}</span></div>
@@ -7394,7 +7395,7 @@ return fhd('돈 마련 계획', true) + `<div class="fb">
     <span class="lbl" id="urg-ml">몇 달 안에 갚을까요</span><div class="chips" role="group" aria-labelledby="urg-ml">${URG_M.map(m => `<button class="${+f.m === m ? 'on' : ''}" data-a="urgm" data-v="${m}" aria-pressed="${+f.m === m}">${m}달</button>`).join('')}</div>
     <span class="lbl">지금 마련할 수 있는 돈 ${hid(won(urgCap()))} · 뺀 방법 ${URG_SRC.length - urgOn().length}개</span>
     <div id="urg-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="urgcalc">가장 싼 조합 찾기</button></div>`; }
+  ${fbOk('urgcalc', '가장 싼 조합 찾기')}`; }
 if (f.step >= 1 && f.md === 'res') { const P = f.mix || [], tot = P.reduce((t, x) => t + x.c, 0), w = urgWorst(+f.a, +f.m);
 if (f.md2 === 'sent') return t3Done('계획을 저장했어요', f.q ? T3Q : '꺼내기 요청을 보냈어요 · 갚는 날마다 알려 드려요', 'urghome');
 return fhd('가장 싼 조합', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(f.n || '급한 돈')} · ${f.m}달 안에 갚기</span><span class="n">${hid(won(+f.a))}</span><span class="lbl">예상 비용 ${hid(won(tot))}${w > tot ? ` · 카드론만 쓸 때보다 ${hid(won(w - tot))} 아껴요` : ''}</span></div>
@@ -7679,7 +7680,7 @@ return fhd('심사 결과 넣기', true) + `<div class="fb"><span class="lbl">${
       ${rs === 'ok' ? `<div><label class="lbl" for="rcr1">새 금리 (연 %)</label><input class="inp n" id="rcr1" data-in="rcr1" inputmode="decimal" maxlength="5" value="${esc(f.r1 || '')}" placeholder="예: ${(r.r0 - .3).toFixed(1)}" autocomplete="off" aria-describedby="rc-e" ${f.ef === 'r1' ? 'aria-invalid="true"' : ''}></div>` : ''}
       ${rs === 'no' ? `<div class="hint">${ic('bulb', 16)}<span>같은 이유로는 보통 6개월 뒤(${ymd25(t8Add(today27, 182))}부터) 다시 요청할 수 있어요 · 새 변화가 생기면 바로 다시 보낼 수 있어요</span></div>` : ''}
       <div id="rc-e">${ml18Err(f.err)}</div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rcressave">저장</button></div>`; }
+    ${fbOk('rcressave', '저장')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = rcLn(f.id); if (!x) return f28Gone('금리 인하 요구', 'rchome');
 const w = rcWait(x), H = R.req.filter(r => r.ln === x.id).sort((a, b) => b.d.localeCompare(a.d));
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.b)} · 지금 금리</span><span class="n">연 ${rcRate(x)}%</span><span class="lbl">남은 원금 ${hid(won(lnBal(x)))}</span></div>
@@ -7721,7 +7722,7 @@ return fhd('지난 1년 혜택 고치기', true) + `<div class="fb"><span class=
       <div><label class="lbl" for="feeb">받은 혜택 (원)</label><input class="inp n" id="feeb" data-in="feeb" inputmode="numeric" maxlength="10" value="${f28Amt(f.b)}" placeholder="예: 120,000" autocomplete="off" aria-describedby="fee-e" ${f.ef === 'b' ? 'aria-invalid="true"' : ''}></div>
       <div id="fee-e">${ml18Err(f.err)}</div>
       <div class="hint">${ic('bulb', 16)}<span>카드사 앱의 ‘연간 혜택’이나 명세서 할인 금액을 더해 넣어요</span></div></div>
-    <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="feebensave">저장</button></div>`; }
+    ${fbOk('feebensave', '저장')}`; }
 if (f.step >= 1 && f.md === 'cut') { const c = feeGet(f.id); if (!c) return f28Gone('카드 연회비 점검', 'feehome');
 if (f.md2 === 'sent') return t3Done('해지를 요청했어요', f.q ? T3Q : (c.rf ? `남은 연회비 ${won(c.rf)}${__jo(won(c.rf), '은(는)')} 다음 달 결제 계좌로 돌려받아요` : '카드사가 처리하면 알려 드려요'), 'feehome');
 const ck = f.ck || {}, K = feeChk(c);
@@ -7773,7 +7774,7 @@ return fhd(MT8.job.on ? '이직 계획 고치기' : '이직 계획 세우기', t
     <div><label class="lbl" for="joblive">한 달 생활비 (원)</label><input class="inp n" id="joblive" data-in="joblive" inputmode="numeric" maxlength="11" value="${f28Amt(f.live)}" placeholder="예: 2,300,000" autocomplete="off" aria-describedby="job-e" ${f.ef === 'live' ? 'aria-invalid="true"' : ''}></div>
     <div id="job-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>월급 명세서의 세전 금액을 넣으면 가장 정확해요 · 상여금은 빼고 넣어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="jobsetsave">저장</button></div>`; }
+  ${fbOk('jobsetsave', '저장')}`; }
 function jobSheet() {
 const f = S.flow, J = MT8.job;
 if (f.step >= 1 && f.md === 'set') return jobSetForm(f);
@@ -8024,7 +8025,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('나갈 돈 더하기', true) + `<
       <div><label class="lbl" for="lba">금액 (원)</label><input class="inp n" id="lba" data-in="lba" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="예: 350,000" autocomplete="off" aria-describedby="lb-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="lb-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>정기결제·예약 이체·대출 상환은 이미 들어 있어요 · 카드 대금처럼 달마다 금액이 다른 출금만 넣어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="lbsave">더하기</button></div>`;
+  ${fbOk('lbsave', '더하기')}`;
 if (f.step >= 1 && f.md === 'fill') { const Sx = lbSrc();
 if (f.md2 === 'sent') return t3Done('채워 두었어요', f.q ? T3Q : `${esc(A.n)} 잔액 ${hid(won(A.v))}`, 'lbhome');
 const L = lbProj(), need = lbNeed(L), fr = Sx.find(([, i]) => i === +f.fr);
@@ -8143,7 +8144,7 @@ return fhd('가입한 상품 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="wda">${K[3]} (원)</label><input class="inp n" id="wda" data-in="wda" inputmode="numeric" maxlength="12" value="${f28Amt(f.a)}" placeholder="예: ${K[0] === 'ins' ? '45,000' : K[0] === 'loan' ? '3,000,000' : '1,000,000'}" autocomplete="off" aria-describedby="wd-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
     <div id="wd-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>${K[0] === 'ins' ? '보험은 증권 받은 날부터 15일, 가입일부터 30일 중 빠른 날까지 철회할 수 있어요' : K[0] === 'loan' ? '대출은 계약서를 받은 날부터 14일 안에 철회할 수 있어요' : '펀드 같은 투자 상품은 가입하고 7일 안에 철회할 수 있어요'}</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="wdsave">더하기</button></div>`; }
+  ${fbOk('wdsave', '더하기')}`; }
 function wdSheet() {
 const f = S.flow, W = MT9.wdr;
 if (f.step >= 1 && f.md === 'add') return wdForm(f);
@@ -8420,7 +8421,7 @@ if (f.md === 'acct') return fhd('새 통장 정하기', true) + `<div class="fb"
       <div><label class="lbl" for="mvabk">은행 (선택)</label><input class="inp" id="mvabk" data-in="mvabk" maxlength="12" value="${esc(f.bank || '')}" placeholder="예: 하늘은행" autocomplete="off"></div></div>
     <div id="mva-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>지금 주거래 통장(${esc(mvaOld())})에서 옮겨 갈 통장이에요 · 계좌 연결에서 먼저 열어 두면 편해요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mvaaccok">저장</button></div>`;
+  ${fbOk('mvaaccok', '저장')}`;
 const kd = f.kd || 'auto';
 return fhd('옮길 것 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="mvan">이름</label><input class="inp" id="mvan" data-in="mvan" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 휴대폰 요금" autocomplete="off" aria-describedby="mva-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -8429,7 +8430,7 @@ return fhd('옮길 것 더하기', true) + `<div class="fb">
       <div><label class="lbl" for="mvad">매달 며칠</label><input class="inp n" id="mvad" data-in="mvad" inputmode="numeric" maxlength="2" value="${esc(f.d || '')}" placeholder="1~31" autocomplete="off" aria-describedby="mva-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="mva-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>${mvaKd(kd)[3]}</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mvasave">더하기</button></div>`;
+  ${fbOk('mvasave', '더하기')}`;
 }
 function mvaSheet() {
 const f = S.flow, M = MT10.mvacc, to = M.to || '새 통장';
@@ -8492,7 +8493,7 @@ return fhd('리볼빙 카드 더하기', true) + `<div class="fb">
     <span class="lbl" id="rvo-pl">약정 결제 비율 (대금 가운데 내는 몫)</span><div class="chips seg" role="group" aria-labelledby="rvo-pl">${RVO_PCT.map(v => `<button class="${+(f.pct || 10) === v ? 'on' : ''}" data-a="rvopct" data-v="${v}" aria-pressed="${+(f.pct || 10) === v}">${v}%</button>`).join('')}</div>
     <div id="rvo-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>카드사 앱 ‘결제 금액 이월 약정’에서 잔액과 수수료율을 볼 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rvosave">더하기</button></div>`;
+  ${fbOk('rvosave', '더하기')}`;
 }
 function rvoSheet() {
 const f = S.flow, R = MT10.revo;
@@ -8557,7 +8558,7 @@ return fhd('무료 체험 더하기', true) + `<div class="fb">
     <span class="lbl" id="ftr-pl">결제 수단</span><div class="chips" role="group" aria-labelledby="ftr-pl">${FTR_PAY.map(v => `<button class="${(f.pay || FTR_PAY[0]) === v ? 'on' : ''}" data-a="ftrpay" data-v="${esc(v)}" aria-pressed="${(f.pay || FTR_PAY[0]) === v}">${esc(v)}</button>`).join('')}</div>
     <div id="ftr-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>가입할 때 받은 안내 메일이나 앱 결제 설정에서 체험이 끝나는 날을 볼 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="ftrsave">더하기</button></div>`;
+  ${fbOk('ftrsave', '더하기')}`;
 }
 function ftrSheet() {
 const f = S.flow, T = MT10.trial;
@@ -8844,13 +8845,13 @@ if (f.md === 'pay') return fhd('월급날 바꾸기', true) + `<div class="fb">
     <div><label class="lbl" for="cycpd">월급날 (매달 며칠)</label><input class="inp n" id="cycpd" data-in="cycpd" inputmode="numeric" maxlength="2" value="${esc(f.pd || '')}" placeholder="1~31" autocomplete="off" aria-describedby="cyc-e" ${f.ef === 'pd' ? 'aria-invalid="true"' : ''}></div>
     <div id="cyc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>월급날이 주말·공휴일이면 보통 하루 이틀 앞당겨 들어와요 · 카드 대금은 월급 뒤 며칠 안에 나가게 맞추면 잔액이 넉넉할 때 빠져나가요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="cycpayok">저장</button></div>`;
+  ${fbOk('cycpayok', '저장')}`;
 return fhd('카드 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="cycn">카드 이름</label><input class="inp" id="cycn" data-in="cycn" maxlength="16" value="${esc(f.n || '')}" placeholder="예: 바다 체크" autocomplete="off" aria-describedby="cyc-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
     <div><label class="lbl" for="cycd">지금 결제일 (매달 며칠)</label><input class="inp n" id="cycd" data-in="cycd" inputmode="numeric" maxlength="2" value="${esc(f.d || '')}" placeholder="1~27" autocomplete="off" aria-describedby="cyc-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div>
     <div id="cyc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>결제일은 카드사 앱의 ‘결제 계좌·결제일’ 메뉴나 이용 대금 명세서 첫 줄에 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="cycsave">더하기</button></div>`;
+  ${fbOk('cycsave', '더하기')}`;
 }
 function cycSheet() {
 const f = S.flow, C = MT12.cyc;
@@ -8899,7 +8900,7 @@ return fhd('소액결제 더하기', true) + `<div class="fb">
     <span class="lbl" id="mp-al">결제 방식</span><div class="chips seg" role="group" aria-labelledby="mp-al">${[['0', '한 번'], ['1', '매달 자동']].map(([k, l]) => `<button class="${(f.auto ? '1' : '0') === k ? 'on' : ''}" data-a="mpauto" data-v="${k}" aria-pressed="${(f.auto ? '1' : '0') === k}">${l}</button>`).join('')}</div>
     <div id="mp-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>통신사 앱의 ‘소액결제 이용 내역’이나 결제 문자를 보고 적어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mpsave">더하기</button></div>`;
+  ${fbOk('mpsave', '더하기')}`;
 }
 function mpSheet() {
 const f = S.flow, M = MT12.mpay;
@@ -8959,7 +8960,7 @@ return fhd('목돈 더하기', true) + `<div class="fb">
     <span class="lbl" id="wnd-sl">어디서 온 돈인가요</span><div class="chips" role="group" aria-labelledby="wnd-sl">${WND_SRC.map(([k, l]) => `<button class="${sc === k ? 'on' : ''}" data-a="wndsrc" data-v="${k}" aria-pressed="${sc === k}">${l}</button>`).join('')}</div>
     <div id="wnd-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>들어오기 전에 미리 나눌 곳을 정해 두면 통장에 머무는 사이 흐지부지 쓰는 일을 막아요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="wndsave">더하기</button></div>`;
+  ${fbOk('wndsave', '더하기')}`;
 }
 function wndSheet() {
 const f = S.flow;
@@ -9239,7 +9240,7 @@ return fhd('잘못 보낸 돈 적기', true) + `<div class="fb">
     <span class="lbl" id="mis-wl">무엇을 잘못했나요</span><div class="chips" role="group" aria-labelledby="mis-wl">${MIS_W.map(([k, l]) => `<button class="${w === k ? 'on' : ''}" data-a="misw" data-v="${k}" aria-pressed="${w === k}">${l}</button>`).join('')}</div>
     <div id="mis-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>금액을 더 보냈다면 더 보낸 만큼만 적어요 · 이체 확인증의 받는 사람·은행을 보고 적어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="missave">저장</button></div>`;
+  ${fbOk('missave', '저장')}`;
 }
 function misSheet() {
 const f = S.flow, M = MT16.mis;
@@ -9297,7 +9298,7 @@ if (f.md === 'set') return fhd('예식일·총예산', true) + `<div class="fb">
       <div><label class="lbl" for="wedbud">총예산 (원)</label><input class="inp n" id="wedbud" data-in="wedbud" inputmode="numeric" maxlength="13" value="${f28Amt(f.bud)}" placeholder="예: 30,000,000" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'bud' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="wed-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>두 사람이 모은 돈과 양가 도움을 합친 금액으로 정하면 계획하기 쉬워요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="wedsetok">저장</button></div>`;
+  ${fbOk('wedsetok', '저장')}`;
 const con = f.md === 'con', c = f.c || 'hall', who = f.who || 'me';
 return fhd(con ? '계약 내용 적기' : '준비 항목 더하기', true) + `<div class="fb">
     ${con ? '' : `<div><label class="lbl" for="wedn">항목 이름</label><input class="inp" id="wedn" data-in="wedn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 청첩장" autocomplete="off" aria-describedby="wed-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -9357,7 +9358,7 @@ return fhd('누구의 정리인가요', true) + `<div class="fb">
     <div><label class="lbl" for="estdd">돌아가신 날</label><input class="inp" id="estdd" type="date" data-in="estdd" value="${esc(f.dd || '')}" min="${t8Add(today27, -730)}" max="${today27}" aria-describedby="est-e" ${f.ef === 'dd' ? 'aria-invalid="true"' : ''}></div>
     <div id="est-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>이 날짜로 상속 결정·신고 기한을 계산해요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="estsetok">저장</button></div>`; }
+  ${fbOk('estsetok', '저장')}`; }
 const k = f.kd || 'bank';
 return fhd('찾은 금융 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="estn">기관·상품 이름</label><input class="inp" id="estn" data-in="estn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 바다은행 정기예금" autocomplete="off" aria-describedby="est-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -9365,7 +9366,7 @@ return fhd('찾은 금융 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="esta">금액 (원)${k === 'card' ? ' · 선택' : ''}</label><input class="inp n" id="esta" data-in="esta" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="${k === 'loan' ? '남은 빚 예: 6,500,000' : '예: 4,200,000'}" autocomplete="off" aria-describedby="est-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
     <div id="est-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>한꺼번에 조회한 결과나 우편물·통장을 보고 적어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="estsave">더하기</button></div>`;
+  ${fbOk('estsave', '더하기')}`;
 }
 function estSheet() {
 const f = S.flow, E = MT16.est;
@@ -9671,7 +9672,7 @@ return fhd('후원 더하기', true) + `<div class="fb">
 : `<div><label class="lbl" for="dond">낸 날</label><input class="inp" id="dond" type="date" data-in="dond" value="${esc(f.d || '')}" min="${t17Y}-01-01" max="${today27}" aria-describedby="don-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div>`}</div>
     <div id="don-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>${ty === 'mo' ? '이번 달부터 시작으로 적어요 · ' : ''}공제받으려면 단체에서 기부금 영수증을 받아 두어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="donsave">더하기</button></div>`;
+  ${fbOk('donsave', '더하기')}`;
 }
 function donSheet() {
 const f = S.flow, D = MT17.don;
@@ -9723,7 +9724,7 @@ return fhd('투자 소득 더하기', true) + `<div class="fb">
       <div><label class="lbl" for="itxd">${k === 'ovs' ? '판 날' : '받은 날 (예정도 돼요)'}</label><input class="inp" id="itxd" type="date" data-in="itxd" value="${esc(f.d || '')}" min="${t17Y}-01-01" max="${k === 'ovs' ? today27 : `${t17Y}-12-31`}" aria-describedby="itx-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="itx-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>${k === 'ovs' ? '원화로 바꾼 손익을 적어요 · 증권사 앱의 실현 손익을 보면 돼요' : '세금 떼기 전 금액을 적어요 · 통장에 들어온 돈 ÷ 0.846 쯤이에요'}</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="itxsave">더하기</button></div>`;
+  ${fbOk('itxsave', '더하기')}`;
 }
 function itxSheet() {
 const f = S.flow, X = MT17.itx;
@@ -9777,7 +9778,7 @@ if (f.md === 'set') return fhd('1년 자동차 보험료', true) + `<div class="
     <div><label class="lbl" for="accprem">1년 보험료 (원)</label><input class="inp n" id="accprem" data-in="accprem" inputmode="numeric" maxlength="9" value="${f28Amt(f.prem)}" placeholder="예: 980,000" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'prem' ? 'aria-invalid="true"' : ''}></div>
     <div id="acc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>보험 처리했을 때 오를 보험료를 이 금액으로 계산해요 · 보험증권에서 확인해요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="accsetok">저장</button></div>`;
+  ${fbOk('accsetok', '저장')}`;
 const fl = ACC_FL.includes(+f.fl) ? +f.fl : 50;
 return fhd('사고 적기', true) + `<div class="fb">
     <div class="f25-two"><div><label class="lbl" for="accn">무슨 사고</label><input class="inp" id="accn" data-in="accn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 주차장 접촉" autocomplete="off" aria-describedby="acc-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -9787,7 +9788,7 @@ return fhd('사고 적기', true) + `<div class="fb">
     <span class="lbl" id="acc-fl">내 과실</span><div class="chips" role="group" aria-labelledby="acc-fl">${ACC_FL.map(v => `<button class="${fl === v ? 'on' : ''}" data-a="accfl" data-v="${v}" aria-pressed="${fl === v}">${v}%</button>`).join('')}</div>
     <div id="acc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>수리비는 정비소 견적을 적어요 · 과실은 보험사가 알려 준 비율로 적어요 · 다친 사람이 있으면 먼저 보험사에 알려요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="accsave">비교해 보기</button></div>`;
+  ${fbOk('accsave', '비교해 보기')}`;
 }
 function accSheet() {
 const f = S.flow, A = MT17.acc;
@@ -10085,7 +10086,7 @@ return fhd('출산·휴직 정보 바꾸기', true) + `<div class="fb">
     <span class="lbl" id="bby-ll">육아휴직</span><div class="chips seg" role="group" aria-labelledby="bby-ll">${BBY_LM.map(m => `<button class="${lm === m ? 'on' : ''}" data-a="bbylm" data-v="${m}" aria-pressed="${lm === m}">${m ? `${m}달` : '안 써요'}</button>`).join('')}</div>
     <div id="bby-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>휴직은 태어난 달부터 시작으로 계산해요 · 휴직 급여 규칙은 예시예요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="bbysetok">저장</button></div>`; }
+  ${fbOk('bbysetok', '저장')}`; }
 const k = f.kd || 'prep';
 return fhd('첫해 지출 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="bbyn">무엇</label><input class="inp" id="bbyn" data-in="bbyn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 아기 침대" autocomplete="off" aria-describedby="bby-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -10093,7 +10094,7 @@ return fhd('첫해 지출 더하기', true) + `<div class="fb">
     <div><label class="lbl" for="bbya">${k === 'mo' ? '한 달 금액' : '금액'} (원)</label><input class="inp n" id="bbya" data-in="bbya" inputmode="numeric" maxlength="11" value="${f28Amt(f.a)}" placeholder="${k === 'mo' ? '예: 200,000' : '예: 350,000'}" autocomplete="off" aria-describedby="bby-e" ${f.ef === 'a' ? 'aria-invalid="true"' : ''}></div>
     <div id="bby-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>${k === 'mo' ? '매달 육아비는 첫해 12달로 곱해 계산해요' : '물려받을 물건은 빼고 적으면 계획이 더 정확해요'}</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="bbysave">더하기</button></div>`;
+  ${fbOk('bbysave', '더하기')}`;
 }
 function bbySheet() {
 const f = S.flow, B = MT19.bby;
@@ -10152,7 +10153,7 @@ return fhd('비용 더하기', true) + `<div class="fb"><div class="fhero"><span
       <div><label class="lbl" for="rntxd">쓴 날</label><input class="inp" id="rntxd" type="date" data-in="rntxd" value="${esc(f.d || '')}" min="${t17Y}-01-01" max="${today27}" aria-describedby="rnt-e" ${f.ef === 'd' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="rnt-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('receipt', 16)}<span>수리·관리 영수증을 남겨 두면 임대 소득을 신고할 때 경비로 쓸 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rntexsave">더하기</button></div>`; }
+  ${fbOk('rntexsave', '더하기')}`; }
 return fhd('세 준 집 더하기', true) + `<div class="fb">
     <div class="f25-two"><div><label class="lbl" for="rntn">집 이름</label><input class="inp" id="rntn" data-in="rntn" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 합정 오피스텔 5층" autocomplete="off" aria-describedby="rnt-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
       <div><label class="lbl" for="rnttn">세입자</label><input class="inp" id="rnttn" data-in="rnttn" maxlength="12" value="${esc(f.tn || '')}" placeholder="예: 김도윤" autocomplete="off" aria-describedby="rnt-e" ${f.ef === 'tn' ? 'aria-invalid="true"' : ''}></div></div>
@@ -10162,7 +10163,7 @@ return fhd('세 준 집 더하기', true) + `<div class="fb">
       <div><label class="lbl" for="rntend">계약 끝나는 날</label><input class="inp" id="rntend" type="date" data-in="rntend" value="${esc(f.end || '')}" min="${t8Add(today27, 1)}" max="${+t17Y + 5}-12-31" aria-describedby="rnt-e" ${f.ef === 'end' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="rnt-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>이번 달부터 받을 월세로 적어요 · 지난달까지 받은 돈은 집 화면에서 달마다 표시해요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rntsave">더하기</button></div>`;
+  ${fbOk('rntsave', '더하기')}`;
 }
 function rntSheet() {
 const f = S.flow, R = MT19.rnt;
@@ -10211,7 +10212,7 @@ return fhd('소득 구간·총급여', true) + `<div class="fb">
     <div><label class="lbl" for="mdcsal">1년 총급여 (원)</label><input class="inp n" id="mdcsal" data-in="mdcsal" inputmode="numeric" maxlength="12" value="${f28Amt(f.sal)}" placeholder="예: 52,000,000" autocomplete="off" aria-describedby="mdc-e" ${f.ef === 'sal' ? 'aria-invalid="true"' : ''}></div>
     <div id="mdc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>소득 구간은 매달 내는 건강보험료로 정해져요 · 공단 앱에서 확인할 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mdcsetok">저장</button></div>`; }
+  ${fbOk('mdcsetok', '저장')}`; }
 const w = f.w || 'me', nc = f.nc ? 'y' : 'n';
 return fhd('병원비 더하기', true) + `<div class="fb">
     <span class="lbl" id="mdc-wl">누구</span><div class="chips seg" role="group" aria-labelledby="mdc-wl">${MDC_W.map(([k, l]) => `<button class="${w === k ? 'on' : ''}" data-a="mdcw" data-v="${k}" aria-pressed="${w === k}">${l}</button>`).join('')}</div>
@@ -10221,7 +10222,7 @@ return fhd('병원비 더하기', true) + `<div class="fb">
     <span class="lbl" id="mdc-cl">건강보험 적용</span>${`<div class="chips seg" role="group" aria-labelledby="mdc-cl">${[['n', '급여 (보험 됨)'], ['y', '비급여']].map(([k, l]) => `<button class="${nc === k ? 'on' : ''}" data-a="mdcnc" data-v="${k}" aria-pressed="${nc === k}">${l}</button>`).join('')}</div>`}
     <div id="mdc-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>영수증의 ‘본인부담금’ 칸을 보면 급여·비급여가 나뉘어 있어요 · 상한에는 급여만 쳐요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="mdcsave">더하기</button></div>`;
+  ${fbOk('mdcsave', '더하기')}`;
 }
 function mdcSheet() {
 const f = S.flow, M = MT19.mdc;
@@ -10377,7 +10378,7 @@ if (on) h.pd.push(v); else h.pd.splice(i, 1); h.pd.sort(); a11ySay(`${t19Mo(v)} 
 undoToast(`${h.n} ${t19Mo(v)} 월세 · ${on ? '받았어요' : '안 받은 것으로 돌렸어요'}`, () => { const j = h.pd.indexOf(v); if (on && j >= 0) h.pd.splice(j, 1); else if (!on && j < 0) { h.pd.push(v); h.pd.sort(); } }); },
 rntrq: () => { const f = S.flow, h = rntGet(f.id); if (!h || f.md2 === 'sent') return; const L = rntLate(h);
 if (!L.length) return f24Err(f, 'rq', '밀린 월세가 없어 보낼 게 없어요', '[data-a="rntexa"]');
-const o = h.rq; h.rq = today27; f.md2 = 'sent'; f.dn = `${h.tn} 님에게 입금 부탁을 보냈어요`; f.q = ml22Q(`${h.n} 월세 입금 부탁`);
+const o = h.rq; h.rq = today27; f.md2 = 'sent'; f.dn = `${esc(h.tn)} 님에게 입금 부탁을 보냈어요`;   f.q = ml22Q(`${h.n} 월세 입금 부탁`);
 if (!f.q) notify(`${h.n} · ${h.tn} 님에게 입금 부탁을 보냈어요`, `월세 받는 집 장부 · ${L.map(t19Mo).join('·')} ${won(L.length * h.rent)}`, 'rnt:' + h.id, null, { cat: 'tx', g: 'rnt' });
 a11ySay('입금 부탁 보냄'); undoToast('입금 부탁을 되돌릴 수 있어요', () => { h.rq = o; rntBack(h.id)(); }); },
 rntexa: () => { const h = rntGet(S.flow.id); if (h) Object.assign(S.flow, t6Home(), { step: 1, md: 'exa', id: h.id, n: '', a: '', d: today27, cx: 0 }); },
@@ -10555,12 +10556,12 @@ return fhd('배정 결과 적기', true) + `<div class="fb"><div class="fhero"><
     <div><label class="lbl" for="ipog">배정받은 주 수 (0~${mx}주)</label><input class="inp n" id="ipog" data-in="ipog" inputmode="numeric" maxlength="6" value="${esc(f.g == null ? '' : f.g)}" placeholder="예: 2" autocomplete="off" aria-describedby="ipo-e" ${f.ef === 'g' ? 'aria-invalid="true"' : ''}></div>
     <div id="ipo-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>증권사 앱 ‘청약 결과’에서 배정 주 수를 확인할 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="ipogok">적기</button></div>`; }
+  ${fbOk('ipogok', '적기')}`; }
 if (f.md === 'sp') { const sp = +f.sp || 0, pf = sp ? x.m.got * (sp - x.p) : 0;
 return fhd('판 값 적기', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.n)} · ${x.m.got}주 · 공모가 ${hid(won(x.p))}</span><span class="n">${pf < 0 ? '−' : ''}${hid(won(Math.abs(pf)))}</span><span class="lbl">${pf < 0 ? '손해' : '수익'} (수수료·세금 빼기 전)</span></div>
     <div><label class="lbl" for="iposp">한 주에 판 값 (원)</label><input class="inp n" id="iposp" data-in="iposp" inputmode="numeric" maxlength="11" value="${f28Amt(f.sp)}" placeholder="예: 36,000" autocomplete="off" aria-describedby="ipo-e" ${f.ef === 'sp' ? 'aria-invalid="true"' : ''}></div>
     <div id="ipo-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="iposok">적기</button></div>`; }
+  ${fbOk('iposok', '적기')}`; }
 const sec = f.sec || 'saesol';
 return fhd('청약 일정 더하기', true) + `<div class="fb">
     <div class="f25-two"><div><label class="lbl" for="ipon">회사 이름</label><input class="inp" id="ipon" data-in="ipon" maxlength="20" value="${esc(f.n || '')}" placeholder="예: 다온로보틱스" autocomplete="off" aria-describedby="ipo-e" ${f.ef === 'n' ? 'aria-invalid="true"' : ''}></div>
@@ -10570,7 +10571,7 @@ return fhd('청약 일정 더하기', true) + `<div class="fb">
       <div><label class="lbl" for="ipols">상장일</label><input class="inp" id="ipols" type="date" data-in="ipols" value="${esc(f.ls || '')}" min="${today27}" max="${t8Add(today27, 150)}" aria-describedby="ipo-e" ${f.ef === 'ls' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="ipo-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>환불일은 청약 시작 사흘 뒤로 적어 둬요 · 증권사 공지와 다르면 고쳐 주세요 (예시)</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="iposave">더하기</button></div>`;
+  ${fbOk('iposave', '더하기')}`;
 }
 function ipoSheet() {
 const f = S.flow, P = MT21.ipo;
@@ -10610,7 +10611,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('다른 곳 조건 더하기', tru
       <div><label class="lbl" for="rficost">부대비용 (원)</label><input class="inp n" id="rficost" data-in="rficost" inputmode="numeric" maxlength="9" value="${f28Amt(f.cost)}" placeholder="없으면 0" autocomplete="off" aria-describedby="rfi-e" ${f.ef === 'cost' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="rfi-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>부대비용은 취급 수수료·인지세처럼 새로 빌릴 때 한 번 내는 돈이에요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="rfisave">더하기</button></div>`;
+  ${fbOk('rfisave', '더하기')}`;
 if (f.step >= 1 && ['of', 'ap'].includes(f.md)) { const o = rfiGet(f.id); if (!o) return f28Gone('대출 갈아타기 비교', 'rfihome'); const r = rfiCalc(o, x);
 if (f.md === 'ap') { if (f.md2 === 'sent') return t3Done('갈아타기를 신청했어요', f.q ? T3Q : `${esc(o.bk)} 심사 결과가 오면 알려 드려요 · 보통 2~3영업일 (예시)`, 'rfihome');
 return fhd('갈아타기 신청', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.n)} → ${esc(o.bk)}</span><span class="n">${hid(won(r.c.B))}</span><span class="lbl">새 곳에서 빌려 지금 대출을 갚아요</span></div>
@@ -10650,7 +10651,7 @@ if (f.step >= 1 && f.md === 'add') return fhd('보험 더하기', true) + `<div 
       <div><label class="lbl" for="surtot">내야 할 달 수</label><input class="inp n" id="surtot" data-in="surtot" inputmode="numeric" maxlength="4" value="${esc(f.tot || '')}" placeholder="예: 240 (20년)" autocomplete="off" aria-describedby="sur-e" ${f.ef === 'tot' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="sur-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>해지 환급금은 보험사 앱 ‘계약 조회’나 고객센터에서 알 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="sursave">더하기</button></div>`;
+  ${fbOk('sursave', '더하기')}`;
 if (f.step >= 1 && ['p', 'ok'].includes(f.md)) { const p = surGet(f.id); if (!p) return f28Gone('보험 해지 전 따져 보기', 'surhome'); const c = U.ch[p.id], o = f.o || (c ? c.o : 'keep'), r = surOpt(p, o), ck = f.ck || [];
 if (f.md === 'ok') { if (f.md2 === 'sent') return t3Done(`${SUR_O.find(s => s[0] === o)[1]}${__jo(SUR_O.find(s => s[0] === o)[1], '을(를)')} 신청했어요`, f.q ? T3Q : `${esc(p.org)}에서 처리되면 알려 드려요 · 마음이 바뀌면 ‘다시 생각하기’를 눌러요`, 'surhome');
 return fhd(`${SUR_O.find(s => s[0] === o)[1]} 신청`, true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(p.n)} · ${esc(p.org)}</span><span class="n">${hid(won(r.mo))}</span><span class="lbl">한 달에 덜 내는 보험료</span></div>
@@ -10748,7 +10749,6 @@ sursv: v => { S.flow.sv = dig25(v, 11); if (S.flow.ef === 'sv') f24Clr('#sur-e')
 surpd: v => { S.flow.pd = dig25(v, 4); if (S.flow.ef === 'pd') f24Clr('#sur-e'); },
 surtot: v => { S.flow.tot = dig25(v, 4); if (S.flow.ef === 'tot') f24Clr('#sur-e'); }
 });
-const ipoBack = id => () => { if (S.flow && S.flow.k === 'ipo') Object.assign(S.flow, t6Home(), { step: 1, md: 'it', id }); };
 Object.assign(ACT, {
 ipo: v => { S.flow = { k: 'ipo', step: 0 }; const s = String(v || ''); if (s === 'add') ACT.ipoadd(); else if (s && ipoGet(s)) Object.assign(S.flow, { step: 1, md: 'it', id: +s }); },
 ipohome: () => { Object.assign(t10Flow('ipo'), t6Home()); },
@@ -10951,7 +10951,6 @@ const dblRow = x => `<button class="ac" data-a="dblit" data-v="${x.id}"><span cl
 const cmvGet = id => MT24.cmv.it.find(x => x.id === +id);
 const cmvKL = k => (CMV_K.find(x => x[0] === k) || CMV_K[0])[1];
 const cmvLeft = () => MT24.cmv.on ? MT24.cmv.it.filter(x => !x.dn) : [];
-const cmvDone = () => MT24.cmv.it.filter(x => x.dn).length;
 const cmvBill = () => cmvLeft().filter(x => x.k === 'bill');
 const cmvDd = () => t19Days(MT24.cmv.end);
 const cmvSt = () => { const C = MT24.cmv, n = cmvLeft().length, dd = cmvDd(); if (!C.on) return '바뀌는 카드가 없어요';
@@ -10969,7 +10968,7 @@ return fhd('예금 더하기', true) + `<div class="fb">
     <span class="lbl" id="dps-prl">예금자 보호</span>${t19Chips('dpspr', pr ? 'y' : 'n', [['y', '보호돼요'], ['n', '보호 안 돼요']], '예금자 보호')}
     <div id="dps-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>예금·적금·입출금 통장은 보호돼요 · 증권사 CMA·펀드·주식은 대부분 보호되지 않아요 (예시)</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="dpssave">더하기</button></div>`; }
+  ${fbOk('dpssave', '더하기')}`; }
 if (f.step >= 1 && f.md === 'it') { const x = dpsGet(f.id); if (!x) return f28Gone('예금자 보호 한도 점검', 'dpshome');
 return fhd(esc(x.n), true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(x.org)} · 연 ${t21Pct(x.r)}</span><span class="n">${hid(won(x.a))}</span><span class="lbl ${x.pr ? '' : 'f24-late'}">${x.pr ? `보호돼요 · 1년 이자 ${hid(won(dpsInt(x)))} 예상` : '예금자 보호가 안 되는 상품이에요'}</span></div>
       <section class="card">${kv([['금융회사', esc(x.org)], ['원금', hid(won(x.a))], ['금리', `연 ${t21Pct(x.r)}`], ['보호', x.pr ? '원금과 이자를 합쳐 한도까지' : '보호 안 돼요']])}</section>
@@ -11013,7 +11012,7 @@ return fhd('수상한 결제 적기', true) + `<div class="fb">
     <span class="lbl">어떤 일인가요</span>${t19Chips('dblk', k, DBL_K, '어떤 일인가요')}
     <div id="dbl-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>카드사 이의 제기는 결제한 날부터 60일 안에 할 수 있어요 (예시)</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="dblsave">적기</button></div>`; }
+  ${fbOk('dblsave', '적기')}`; }
 if (f.step >= 1 && ['it', 'rq'].includes(f.md)) { const x = dblGet(f.id); if (!x) return f28Gone('이중 결제 찾기', 'dblhome');
 if (f.md === 'rq') { if (f.md2 === 'sent') return t3Done('취소를 요청했어요', f.q ? T3Q : `${esc(x.m)} ${hid(won(x.a))} · 처리되면 알려 드려요 · 보통 3~5영업일 (예시)`, 'dblhome');
 const rw = f.rw || 'shop';
@@ -11054,7 +11053,7 @@ return fhd('카드 바꾸기 시작', true) + `<div class="fb">
       <div><label class="lbl" for="cmvend">옛 카드 마지막 날</label><input class="inp" id="cmvend" type="date" data-in="cmvend" value="${esc(f.end || '')}" min="${today27}" max="${t8Add(today27, 90)}" aria-describedby="cmv-e" ${f.ef === 'end' ? 'aria-invalid="true"' : ''}></div></div>
     <div id="cmv-e">${ml18Err(f.err)}</div>
     <div class="hint">${ic('bulb', 16)}<span>정기 결제와 자주 나가는 공과금을 옮길 곳으로 불러와요 · 빠진 곳은 나중에 더할 수 있어요</span></div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="cmvstart">시작하기</button></div>`; }
+  ${fbOk('cmvstart', '시작하기')}`; }
 if (!C.on) return fhd('카드 바뀔 때 결제 옮기기') + `<div class="fb">${mlEmpty('바뀌는 카드가 없어요', '카드를 재발급받거나 유효기간이 끝나면, 그 카드에 걸린 결제를 하나씩 새 카드로 옮기게 도와 드려요', '<button class="fbtn sub ml18-cta" data-a="cmvnew">카드 바꾸기 시작</button>')}
     <div class="hint">${ic('bulb', 16)}<span>잃어버린 카드는 ‘분실 신고·재발급’에서 먼저 막아요</span></div></div><div class="fbtns"><button class="fbtn sub" data-a="fclose">닫기</button><button class="fbtn" data-a="cmvnew">${ic('plus', 16)} 카드 바꾸기 시작</button></div>`;
 if (f.step >= 1 && f.md === 'add') { const k = f.k2 || 'sub';
@@ -11064,7 +11063,7 @@ return fhd('옮길 곳 더하기', true) + `<div class="fb">
     <span class="lbl">종류</span>${t19Chips('cmvk', k, CMV_K, '종류')}
     <div><label class="lbl" for="cmvhow">바꾸는 곳 (메모)</label><input class="inp" id="cmvhow" data-in="cmvhow" maxlength="40" value="${esc(f.how || '')}" placeholder="예: 앱 › 결제 수단" autocomplete="off" aria-describedby="cmv-e"></div>
     <div id="cmv-e">${ml18Err(f.err)}</div></div>
-  <div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="cmvsave">더하기</button></div>`; }
+  ${fbOk('cmvsave', '더하기')}`; }
 if (f.step >= 1 && f.md === 'rq') { const B = cmvBill();
 if (f.md2 === 'sent') return t3Done('카드사에 신청했어요', f.q ? T3Q : `공과금·통신 ${f.n2 || 0}곳을 새 카드 ••• ${esc(C.nw)}${__jo(C.nw, '(으)로')} 바꿔요 · 보통 다음 청구부터 (예시)`, 'cmvhome');
 return fhd('자동 납부 한 번에 바꾸기', true) + `<div class="fb"><div class="fhero"><span class="lbl">${esc(C.old)} → ••• ${esc(C.nw)}</span><span class="n">${B.length}곳</span><span class="lbl">카드사에 공과금·통신 자동 납부 변경을 한 번에 신청해요</span></div>

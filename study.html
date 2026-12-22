@@ -302,6 +302,8 @@ const r = 44, c = 2 * Math.PI * r, p = Math.min(1, max ? val / max : 0);
 return `<div class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="${r}"/><circle class="rv" cx="50" cy="50" r="${r}" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}"/></svg><div class="ring-in" aria-hidden="true">${inner}</div></div>`;
 }
 const empty = (icon, t, d, action = '') => `<div class="empty">${ic(icon, 'empty-ic')}<p class="empty-t">${t}</p><p class="mut">${d}</p>${action}</div>`;
+const emptyCard = (...a) => `<div class="narrow"><div class="card">${empty(...a)}</div></div>`;
+const qzHist = hist => hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : '';
 const chip = (a, v, label, on, ex = '') => `<button type="button" class="chip${on ? ' on' : ''}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}" ${ex}>${label}</button>`;
 const sw = (a, label, on, desc = '') => `<button type="button" class="setrow" role="switch" aria-checked="${on}" data-a="${a}"><span class="sr-txt"><b>${label}</b>${desc ? `<small>${desc}</small>` : ''}</span><span class="sw" aria-hidden="true"><i></i></span></button>`;
 const speakable = () => 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
@@ -819,7 +821,7 @@ return `<div class="layer" data-ov="edit"><div class="scrim" data-a="closeov"></
 function ovDlg() {
 const d = U.dlg;
 return `<div class="layer" data-ov="dlg"><div class="scrim"></div><div class="sheet center-sheet dlg${d.drawn ? '' : ' pop'}" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h" aria-describedby="dlg-b">
-    <h2 class="h2" id="dlg-h">${d.title}</h2><p id="dlg-b">${d.body}</p><div class="row-btns end">${B('dlgno', null, d.no || '취소', 'g')}${B('dlgok', null, d.ok, d.danger ? 'd' : 'p')}</div></div></div>`;
+    <h2 class="h2" id="dlg-h">${esc(d.title)}</h2><p id="dlg-b">${esc(d.body)}</p><div class="row-btns end">${B('dlgno', null, d.no || '취소', 'g')}${B('dlgok', null, d.ok, d.danger ? 'd' : 'p')}</div></div></div>`;
 }
 function ovOnb() {
 const st = U.onb.step;
@@ -1347,7 +1349,7 @@ t1Toast(`‘${name}’ ${dday(ex)} 계획 ${ex.plan.length}개를 만들었어�
 }
 function examDetail(id) {
 const e = examList().find(x => x.id === id);
-if (!e) return `<div class="narrow"><div class="card">${empty('cal', '시험을 찾을 수 없어요', '삭제됐거나 다른 사용자의 시험이에요', B('back', null, '시험 목록으로', 'p'))}</div></div>`;
+if (!e) return emptyCard('cal', '시험을 찾을 수 없어요', '삭제됐거나 다른 사용자의 시험이에요', B('back', null, '시험 목록으로', 'p'));
 const dn = e.plan.filter(x => x.done).length, weeks = [...new Set(e.plan.map(x => x.w))], W = weeks.length, left = e.date - today();
 const curW = Math.max(0, Math.min(W - 1, W - Math.ceil(left / 7)));
 return `<div class="cols"><div class="col-main"><section class="card hero t1-exhero" aria-labelledby="exd-h"><p class="eyebrow">${COURSE[e.lang].name}${e.goal ? ' · 목표 ' + esc(e.goal) : ''}</p><h2 class="h2" id="exd-h">${esc(e.name)}</h2>
@@ -1534,7 +1536,7 @@ return `<div class="cols"><div class="col-main"><div class="toolbar"><p class="m
         <section class="card" aria-labelledby="rl-tip"><h2 class="h2" id="rl-tip">점수 기준</h2><ul class="rlist small"><li><span class="badge ok">2점</span><div><p>상황에 맞고 자연스러운 대답</p></div></li><li><span class="badge">1점</span><div><p>뜻은 통하지만 어색한 대답</p></div></li><li><span class="badge">다시</span><div><p>상황에 안 맞으면 다시 골라요 (1점 깎여요)</p></div></li></ul></section></aside></div>`;
 }
 const r = roleFind(c.id);
-if (!r) return `<div class="narrow"><div class="card">${empty('chat', '회화 상황을 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 상황이에요', B('back', null, '상황 목록으로', 'p'))}</div></div>`;
+if (!r) return emptyCard('chat', '회화 상황을 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 상황이에요', B('back', null, '상황 목록으로', 'p'));
 if (!U.rl || U.rl.id !== r.id || U.rl.lang !== S.lang) roleInit(r.id);
 const rl = U.rl, total = r.turns.length;
 const npc = (tn, k) => `<li class="t1-msg ai"><div class="t1-bub"><p lang="${S.lang}">${esc(jaDisp(tn[0]))}</p>${rl.tr ? `<p class="small t2-tr">${esc(tn[1])}</p>` : ''}<div class="row-btns">${IB('say', tn[0], 'play', `상대 말 ${k + 1} 듣기`, 'soft sm')}</div></div></li>`;
@@ -1594,7 +1596,7 @@ return `<div class="narrow wide2"><div class="toolbar"><div class="chips" role="
 : `<div class="card">${empty(f === 'mark' ? 'pin' : 'gram', f === 'mark' ? '헷갈림 표시한 문법이 없어요' : f === 'done' ? '다 맞힌 문법이 아직 없어요' : '모두 확인했어요', f === 'mark' ? '문법 상세에서 ‘헷갈려요’를 누르면 여기에 모여요' : '확인 문제를 풀면 여기에 모여요', B('gmf', 'all', '전체 보기', 'g'))}</div>`}</div>`;
 }
 const g = gramFind(c.id);
-if (!g) return `<div class="narrow"><div class="card">${empty('gram', '문법을 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 문법이에요', B('back', null, '문법 목록으로', 'p'))}</div></div>`;
+if (!g) return emptyCard('gram', '문법을 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 문법이에요', B('back', null, '문법 목록으로', 'p'));
 const m = U.gm && U.gm.id === g.id ? U.gm : (U.gm = { id: g.id, ans: {}, res: null, err: '', memo: gd.memo[g.id] || '', merr: '' });
 const qs = g.qs.map(([q, opts], k) => `<fieldset class="t1-q"><legend class="t1-lbl">${k + 1}. <span lang="${S.lang}">${esc(jaDisp(q))}</span></legend><div class="seg col">${gramOrd(g, k).map(o => { const on = m.ans[k] === o, cls = m.res ? (o === 0 ? ' t1-right' : on ? ' t1-wrong' : '') : ''; return `<button type="button" data-a="gmans" data-v="${k}:${o}" aria-pressed="${on}" class="${on ? 'on' : ''}${cls}"><b lang="${S.lang}">${esc(opts[o])}</b>${m.res && o === 0 ? '<small>정답</small>' : m.res && on ? '<small>내 답</small>' : ''}</button>`; }).join('')}</div></fieldset>`).join('');
 const wrongN = m.res ? g.qs.filter((_, k) => m.ans[k] !== 0).length : 0;
@@ -1830,7 +1832,7 @@ return `<li class="card t1-rcard"><div class="t1-exb"><p class="eyebrow">${t.lv}
 : empty('pen', '아직 작문 기록이 없어요', '주제를 골라 첫 글을 써 보세요')}</section></aside></div>`;
 }
 const t = wTopic(c.id);
-if (!t || t.id[0] !== (S.lang === 'ja' ? 'j' : 'e')) return `<div class="narrow"><div class="card">${empty('pen', '주제를 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 주제예요', B('wrlist', null, '주제 목록으로', 'p'))}</div></div>`;
+if (!t || t.id[0] !== (S.lang === 'ja' ? 'j' : 'e')) return emptyCard('pen', '주제를 찾을 수 없어요', '학습 언어가 바뀌었거나 없는 주제예요', B('wrlist', null, '주제 목록으로', 'p'));
 const f = U.wr && U.wr.id === t.id ? U.wr : (U.wr = { id: t.id, text: wd.draft[t.id] || '', err: '' }), n = wCount(f.text, S.lang);
 return `<div class="cols"><div class="col-main"><form class="card form" data-form="write" novalidate aria-labelledby="wr-h"><p class="eyebrow">${t.lv} · ${C().name} 작문</p><h2 class="h2 t1-ptitle" id="wr-h">${esc(t.t)}</h2>
       <div class="t2-fbrow t3-qrow"><p class="note t3-q" lang="${S.lang}">${ic('pen')}<span>${esc(t.q)}</span></p>${IB('say', t.q, 'play', '주제 문장 듣기', 'soft')}</div>
@@ -1844,7 +1846,7 @@ return `<div class="cols"><div class="col-main"><form class="card form" data-for
 }
 function writeResult(rid) {
 const h = writeData().hist.find(x => x.id === rid), t = h && wTopic(h.tid);
-if (!h || !t) return `<div class="narrow"><div class="card">${empty('pen', '작문 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요', B('wrlist', null, '작문 목록으로', 'p'))}</div></div>`;
+if (!h || !t) return emptyCard('pen', '작문 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요', B('wrlist', null, '작문 목록으로', 'p'));
 if (h.st === 'wait') return `<div class="narrow"><section class="card" aria-labelledby="wres-h"><p class="eyebrow">${esc(t.t)} · ${h.at}</p><h2 class="h2" id="wres-h">첨삭을 기다리는 중</h2>
     ${empty('wifi', '연결되면 첨삭 결과가 도착해요', '보낸 글은 안전하게 모아 두었어요. 연결되면 알림으로 알려 드려요.', RT.off ? B('t1net', null, `${ic('wifi')}<span>네트워크 다시 연결 (데모)</span>`, 'p') : '')}
     <p class="t3-orig" lang="${h.lang}">${esc(h.text)}</p></section></div>`;
@@ -1922,7 +1924,7 @@ u.st = 'done'; u.sent = sent; U.anim = 'tab'; U.focus = '#du-res'; render(); win
 const DRES = { win: '이겼어요!', lose: '아쉽게 졌어요', draw: '비겼어요' };
 function scrDuel() {
 const dd = duelData(), u = U.du;
-if (!duelOK()) return `<div class="narrow"><div class="card">${empty('cards', '단어가 4개 이상 있어야 대결할 수 있어요', `지금 ${C().name} 단어장에 ${L().words.length}개가 있어요. 뜻이 다른 단어를 더 담아 주세요.`, B('go', 'wordform', `${ic('plus')}<span>단어 추가</span>`, 'p'))}</div></div>`;
+if (!duelOK()) return emptyCard('cards', '단어가 4개 이상 있어야 대결할 수 있어요', `지금 ${C().name} 단어장에 ${L().words.length}개가 있어요. 뜻이 다른 단어를 더 담아 주세요.`, B('go', 'wordform', `${ic('plus')}<span>단어 추가</span>`, 'p'));
 if (u && u.st === 'play') {
 const q = u.qs[u.i], o = dOpp(u.opp), lg = u.log[u.i];
 return `<div class="narrow"><div class="ls-top">${IB('duquit', null, 'close', '대결 그만두기', 'soft')}${prog(u.i + (u.fb ? 1 : 0), u.qs.length, `${u.qs.length}문제 중 ${u.i + 1}번째`)}<span class="ls-n num" aria-hidden="true">${u.i + 1}/${u.qs.length}</span></div>
@@ -2120,7 +2122,7 @@ function scrClass() {
 const cd = classData(), c = cur();
 if (c.rid) {
 const b = cd.bk.find(x => x.id === c.rid);
-if (!b) return `<div class="narrow"><div class="card">${empty('video', '예약을 찾을 수 없어요', '취소했거나 지운 예약이에요', B('cllist', null, '예약 목록', 'p'))}</div></div>`;
+if (!b) return emptyCard('video', '예약을 찾을 수 없어요', '취소했거나 지운 예약이에요', B('cllist', null, '예약 목록', 'p'));
 const t = cTut(b.tid), w = b.st === 'wait';
 return `<div class="narrow"><section class="card t5-done" aria-labelledby="cl-res"><p class="eyebrow">${t.name} 선생님 · ${CMIN}분</p><h2 class="h2" id="cl-res" tabindex="-1">${w ? '연결되면 예약을 확정해요' : '예약했어요'}</h2>
       <dl class="t5-dl"><div><dt>날짜</dt><dd>${mdw(b.day)} ${b.hm}</dd></div><div><dt>주제</dt><dd>${b.top}</dd></div><div><dt>남은 수업권</dt><dd><b class="num">${cd.tk}</b>회</dd></div>${b.memo ? `<div><dt>요청 메모</dt><dd>${esc(b.memo)}</dd></div>` : ''}</dl>
@@ -2431,7 +2433,7 @@ function spStop() { clearInterval(spT); spT = null; if (U.t6r) U.t6r.run = false
 function scrSpeech() {
 const c = cur();
 if (c.v === 'form') return spForm();
-if (c.id) { const x = spTalk(c.id); return x ? spRehearse(x) : `<div class="narrow"><div class="card">${empty('podium', '발표를 찾을 수 없어요', '지웠거나 다른 사용자의 발표예요', B('tsplist', null, '발표 목록', 'p'))}</div></div>`; }
+if (c.id) { const x = spTalk(c.id); return x ? spRehearse(x) : emptyCard('podium', '발표를 찾을 수 없어요', '지웠거나 다른 사용자의 발표예요', B('tsplist', null, '발표 목록', 'p')); }
 const ts = spMine(), runs = ts.reduce((a, x) => a + x.runs.length, 0), last = ts.map(x => x.runs[0]).filter(Boolean).sort((p, q) => q.day - p.day)[0];
 return `<div class="tiles"><div class="tile"><span class="mut small">내 발표</span><b class="num">${ts.length}개</b></div><div class="tile"><span class="mut small">리허설</span><b class="num">${runs}번</b></div><div class="tile"><span class="mut small">최근 시간 맞춤</span><b class="num">${last ? last.sc + '점' : '–'}</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="ts-lh"><div class="t1-hd"><h2 class="h2" id="ts-lh">내 발표</h2>${B('tspnew', null, `${ic('plus')}<span>새 발표</span>`, 'p sm')}</div>
@@ -2565,7 +2567,7 @@ U.t6q = { id, qs, i: 0, heard: false, hint: false, err: '', res: null, retry: !!
 }
 function scrPair() {
 const c = cur(), x = c.id && paSet(c.id);
-if (c.id) return x ? paQuiz(x) : `<div class="narrow"><div class="card">${empty('pairs', '소리 짝을 찾을 수 없어요', '언어를 바꿨거나 없는 소리예요', B('tpalist', null, '소리 목록', 'p'))}</div></div>`;
+if (c.id) return x ? paQuiz(x) : emptyCard('pairs', '소리 짝을 찾을 수 없어요', '언어를 바꿨거나 없는 소리예요', B('tpalist', null, '소리 목록', 'p'));
 const d = pairData(), l = PSET[S.lang], mine = d.hist.filter(h => l.some(s => s.id === h.set)), w = paWeak(), tried = l.filter(s => d.best[s.id] != null);
 return `<div class="tiles"><div class="tile"><span class="mut small">연습한 소리</span><b class="num">${tried.length}/${l.length}</b></div><div class="tile"><span class="mut small">평균 정답률</span><b class="num">${mine.length ? Math.round(mine.reduce((a, h) => a + h.ok / h.n * 100, 0) / mine.length) + '%' : '–'}</b></div><div class="tile"><span class="mut small">가장 헷갈리는 소리</span><b class="num t6-wk">${d.best[w.id] != null ? w.t : '–'}</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="pa-lh"><h2 class="h2" id="pa-lh">${C().name} 헷갈리는 소리</h2><p class="mut small">비슷하게 들리는 두 낱말 중 들린 것을 골라요. 귀가 구별해야 입으로도 구별해서 말할 수 있어요.</p>
@@ -2639,7 +2641,7 @@ const reRecs = () => realData().recs.filter(r => RCH[S.lang].some(x => x.id === 
 function scrReal() {
 const c = cur();
 if (c.rid) return reSaved(c.rid);
-if (c.cid) { const x = reCh(c.cid); return x ? reForm(x) : `<div class="narrow"><div class="card">${empty('walk', '도전을 찾을 수 없어요', '언어를 바꿨거나 없는 도전이에요', B('trllist', null, '실전 써 보기', 'p'))}</div></div>`; }
+if (c.cid) { const x = reCh(c.cid); return x ? reForm(x) : emptyCard('walk', '도전을 찾을 수 없어요', '언어를 바꿨거나 없는 도전이에요', B('trllist', null, '실전 써 보기', 'p')); }
 const a = reMine(), recs = reRecs(), more = RCH[S.lang].filter(x => !a.includes(x.id)), okN = recs.filter(r => r.res === 'ok').length;
 return `<div class="tiles"><div class="tile"><span class="mut small">이번 주 도전</span><b class="num">${a.filter(reDone).length}/${a.length}</b></div><div class="tile"><span class="mut small">통한 표현</span><b class="num">${okN}개</b></div><div class="tile"><span class="mut small">실전 기록</span><b class="num">${recs.length}번</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="re-ah"><div class="t1-hd"><h2 class="h2" id="re-ah" tabindex="-1">이번 주 도전</h2><span class="mut small">${a.length}개 · 최대 ${RMAX}개</span></div><p class="mut small">앱에서 배운 표현을 실제 상황에서 한 번 써 보고 어땠는지 남겨요.</p>
@@ -2677,7 +2679,7 @@ announce('실전 기록을 저장했어요');
 }
 function reSaved(rid) {
 const r = realData().recs.find(z => z.id === rid);
-if (!r) return `<div class="narrow"><div class="card">${empty('walk', '기록을 찾을 수 없어요', '지운 기록이에요', B('trllist', null, '실전 써 보기', 'p'))}</div></div>`;
+if (!r) return emptyCard('walk', '기록을 찾을 수 없어요', '지운 기록이에요', B('trllist', null, '실전 써 보기', 'p'));
 const x = reCh(r.cid), rr = RRES.find(z => z[0] === r.res);
 const nx = r.res === 'ok' ? RCH[x.id[1] === 'j' ? 'ja' : 'en'].find(y => y.id !== x.id && !realData().act.includes(y.id)) : null;
 const tip = r.res === 'ok' ? ['써 본 표현이 내 것이 됐어요. 다음 도전으로 넓혀 보세요.', nx ? [['trladd', nx.id, `${ic('plus')}<span>다음 도전 · ${nx.t}</span>`]] : []]
@@ -2849,7 +2851,7 @@ return { hit, out: s };
 }
 function scrTone() {
 const c = cur();
-if (c.id) { const x = toSit(c.id); return x && TSIT[S.lang].includes(x) ? toQuiz(x) : `<div class="narrow"><div class="card">${empty('tone', '상황을 찾을 수 없어요', '언어를 바꿨거나 없는 상황이에요', B('ttolist', null, '상황 목록', 'p'))}</div></div>`; }
+if (c.id) { const x = toSit(c.id); return x && TSIT[S.lang].includes(x) ? toQuiz(x) : emptyCard('tone', '상황을 찾을 수 없어요', '언어를 바꿨거나 없는 상황이에요', B('ttolist', null, '상황 목록', 'p')); }
 const d = toneData(), l = TSIT[S.lang], mine = d.hist.filter(h => l.some(x => x.id === h.sit)), kp = toKeep(), ck = U.t8c || (U.t8c = { txt: '', err: '', res: null }), pk = toPick();
 return `<div class="tiles"><div class="tile"><span class="mut small">연습한 상황</span><b class="num">${l.filter(x => d.best[x.id] != null).length}/${l.length}</b></div><div class="tile"><span class="mut small">평균 정답률</span><b class="num">${mine.length ? Math.round(mine.reduce((a, h) => a + h.ok / h.n * 100, 0) / mine.length) + '%' : '–'}</b></div><div class="tile"><span class="mut small">모은 표현</span><b class="num">${kp.length}개</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="to-lh"><h2 class="h2" id="to-lh">상황별 말투 연습</h2><p class="mut small">같은 뜻이라도 상대와 자리에 따라 알맞은 말이 달라요. 딱딱하거나 무례하게 들리는 말을 공손하게 바꿔 봐요.</p>
@@ -2932,7 +2934,7 @@ const AANS = { gram: '예문 속 자리를 보면 쉬워요. 수업 때 비슷�
 function scrAsk() {
 const c = cur();
 if (c.v === 'form') return akForm();
-if (c.id) { const x = akQ(c.id); return x ? akDetail(x) : `<div class="narrow"><div class="card">${empty('ask', '질문을 찾을 수 없어요', '지웠거나 다른 사용자의 질문이에요', B('taklist', null, '질문 목록', 'p'))}</div></div>`; }
+if (c.id) { const x = akQ(c.id); return x ? akDetail(x) : emptyCard('ask', '질문을 찾을 수 없어요', '지웠거나 다른 사용자의 질문이에요', B('taklist', null, '질문 목록', 'p')); }
 const all = akMine(), f = U.t8af || 'all', l = all.filter(x => akIs(x, f)), cnt = k => all.filter(x => akIs(x, k)).length;
 return `<div class="tiles"><div class="tile"><span class="mut small">답 기다림</span><b class="num">${cnt('open')}개</b></div><div class="tile"><span class="mut small">답 옴</span><b class="num">${cnt('done')}개</b></div><div class="tile"><span class="mut small">해결</span><b class="num">${cnt('solved')}개</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="ak-lh"><div class="t1-hd"><h2 class="h2" id="ak-lh">내 질문</h2>${B('taknew', null, `${ic('plus')}<span>새 질문</span>`, 'p sm')}</div>
@@ -3043,7 +3045,7 @@ U.t8n = { cat, lang: S.lang, qs, i: 0, typed: '', heard: false, show: false, err
 }
 function scrNums() {
 const c = cur();
-if (c.id) { const k = NUCAT.find(x => x[0] === c.id); return k ? nuQuiz(k) : `<div class="narrow"><div class="card">${empty('nums', '유형을 찾을 수 없어요', '없는 숫자 유형이에요', B('tnlist', null, '숫자 듣기', 'p'))}</div></div>`; }
+if (c.id) { const k = NUCAT.find(x => x[0] === c.id); return k ? nuQuiz(k) : emptyCard('nums', '유형을 찾을 수 없어요', '없는 숫자 유형이에요', B('tnlist', null, '숫자 듣기', 'p')); }
 const d = numsData(), b = nuBest(), mine = d.hist.filter(h => h.lang === S.lang), w = nuWeak();
 return `<div class="tiles"><div class="tile"><span class="mut small">연습한 유형</span><b class="num">${NUCAT.filter(x => b[x[0]] != null).length}/${NUCAT.length}</b></div><div class="tile"><span class="mut small">평균 정답률</span><b class="num">${mine.length ? Math.round(mine.reduce((a, h) => a + h.ok / h.n * 100, 0) / mine.length) + '%' : '–'}</b></div><div class="tile"><span class="mut small">말 빠르기</span><b class="num wd">${d.speed === 'f' ? '빠르게' : '보통'}</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="nu-lh"><h2 class="h2" id="nu-lh">${C().name} 숫자 듣기</h2><p class="mut small">가격·시각·전화번호·날짜는 말이 빨라 놓치기 쉬워요. 듣고 숫자로 받아 적어요.</p>
@@ -3231,8 +3233,8 @@ U.t9c = { set, lang, qs, i: 0, typed: '', err: '', hint: false, res: null, retry
 const cjNorm = s => S.lang === 'ja' ? s.replace(/[\s　]/g, '') : s.trim().toLowerCase().replace(/\s+/g, ' ');
 function scrConj() {
 const c = cur();
-if (c.v === 'table') { const st = cjSet(c.id); return st && cjMine(c.id) ? cjTable(st) : `<div class="narrow"><div class="card">${empty('conj', '동사표를 찾을 수 없어요', '언어를 바꿨거나 없는 묶음이에요', B('n9cjlist', null, '동사 활용', 'p'))}</div></div>`; }
-if (c.id) { if (c.id === 'weak' || cjMine(c.id)) return cjQuiz(c.id); return `<div class="narrow"><div class="card">${empty('conj', '묶음을 찾을 수 없어요', '언어를 바꿨거나 없는 묶음이에요', B('n9cjlist', null, '동사 활용', 'p'))}</div></div>`; }
+if (c.v === 'table') { const st = cjSet(c.id); return st && cjMine(c.id) ? cjTable(st) : emptyCard('conj', '동사표를 찾을 수 없어요', '언어를 바꿨거나 없는 묶음이에요', B('n9cjlist', null, '동사 활용', 'p')); }
+if (c.id) { if (c.id === 'weak' || cjMine(c.id)) return cjQuiz(c.id); return emptyCard('conj', '묶음을 찾을 수 없어요', '언어를 바꿨거나 없는 묶음이에요', B('n9cjlist', null, '동사 활용', 'p')); }
 const d = conjData(), l = CJSET[S.lang], mine = d.hist.filter(h => h.lang === S.lang), wk = cjWeak(), pk = cjPick();
 return `<div class="tiles"><div class="tile"><span class="mut small">연습한 묶음</span><b class="num">${l.filter(x => d.best[x.id] != null).length}/${l.length}</b></div><div class="tile"><span class="mut small">평균 정답률</span><b class="num">${mine.length ? Math.round(mine.reduce((a, h) => a + h.ok / h.n * 100, 0) / mine.length) + '%' : '–'}</b></div><div class="tile"><span class="mut small">약한 동사</span><b class="num">${wk.length}개</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="cj-lh"><h2 class="h2" id="cj-lh">${S.lang === 'ja' ? '일본어 동사 모양 바꾸기' : '영어 불규칙 동사'}</h2><p class="mut small">${S.lang === 'ja' ? '사전형을 보고 ます형·て형·ない형·た형을 직접 써 봐요. て형은 소리가 바뀌는 곳이 많아 자주 헷갈려요.' : '동사원형을 보고 과거형·과거분사를 직접 써 봐요. 시험과 회화에서 가장 자주 틀리는 곳이에요.'}</p>
@@ -3251,7 +3253,7 @@ return `<div class="narrow"><section class="card" aria-labelledby="ct-t"><p clas
 function cjQuiz(set) {
 const u = U.t9c && U.t9c.set === set && U.t9c.lang === S.lang ? U.t9c : (cjMake(set), U.t9c);
 const name = set === 'weak' ? '약한 동사' : cjSet(set).t;
-if (!u.qs.length) return `<div class="narrow"><div class="card">${empty('conj', '연습할 약한 동사가 없어요', '묶음 연습에서 틀린 동사가 여기에 모여요', B('n9cjlist', null, '묶음 고르기', 'p'))}</div></div>`;
+if (!u.qs.length) return emptyCard('conj', '연습할 약한 동사가 없어요', '묶음 연습에서 틀린 동사가 여기에 모여요', B('n9cjlist', null, '묶음 고르기', 'p'));
 if (u.res) return cjResult(name, u);
 const q = u.qs[u.i], v = cjV(S.lang, q.b), a = cjAns(S.lang, v, q.f), done = q.ok != null, fn = cjFn(q.f);
 return `<div class="narrow"><section class="card" aria-labelledby="cq-t"><p class="eyebrow">${name}${u.retry ? ' · 틀린 것 다시' : ''} · ${u.i + 1}/${u.qs.length}</p><h2 class="h2" id="cq-t" tabindex="-1">${fn}${__jo(fn, '(으)로')} 바꿔 써요</h2>
@@ -3323,8 +3325,8 @@ const cuMine = () => CULT[S.lang];
 const cuNext = () => { const d = cultData(); return cuMine().find(x => !d.st[x.id]) || cuMine().find(x => d.st[x.id] !== 'ok'); };
 function scrCult() {
 const c = cur();
-if (c.v === 'memo') { const x = cuCard(c.id); return x && cuMineCard(c.id) ? cuForm(x) : `<div class="narrow"><div class="card">${empty('cult', '노트를 찾을 수 없어요', '언어를 바꿨거나 없는 노트예요', B('n9culist', null, '문화 노트', 'p'))}</div></div>`; }
-if (c.id) { const x = cuMineCard(c.id); return x ? cuDetail(x) : `<div class="narrow"><div class="card">${empty('cult', '노트를 찾을 수 없어요', '언어를 바꿨거나 없는 노트예요', B('n9culist', null, '문화 노트', 'p'))}</div></div>`; }
+if (c.v === 'memo') { const x = cuCard(c.id); return x && cuMineCard(c.id) ? cuForm(x) : emptyCard('cult', '노트를 찾을 수 없어요', '언어를 바꿨거나 없는 노트예요', B('n9culist', null, '문화 노트', 'p')); }
+if (c.id) { const x = cuMineCard(c.id); return x ? cuDetail(x) : emptyCard('cult', '노트를 찾을 수 없어요', '언어를 바꿨거나 없는 노트예요', B('n9culist', null, '문화 노트', 'p')); }
 const d = cultData(), all = cuMine(), f = U.t9uf || 'all', cats = CUCAT[S.lang], flt = [['all', '전체'], ['new', '안 본 것'], ...cats];
 const pass = x => f === 'all' || (f === 'new' ? !d.st[x.id] : x.cat === f), l = all.filter(pass), cnt = k => all.filter(x => k === 'all' || (k === 'new' ? !d.st[x.id] : x.cat === k)).length;
 const okN = all.filter(x => d.st[x.id] === 'ok').length, memos = all.filter(x => d.memo[x.id]), nx = cuNext();
@@ -3544,7 +3546,7 @@ if (c.s === 'circ' && c.v === 'rec') return '설명 기록';
 if (c.s === 'circ' && c.id) return ciCard(c.id) ? '설명하기' : null;
 return null;
 }
-const t10nf = (icon, t, a, label) => `<div class="narrow"><div class="card">${empty(icon, t, '언어를 바꿨거나 지워진 항목이에요', B(a, null, label, 'p'))}</div></div>`;
+const t10nf = (icon, t, a, label) => emptyCard(icon, t, '언어를 바꿨거나 지워진 항목이에요', B(a, null, label, 'p'));
 const t10stars = n => `<span class="t10-stars" role="img" aria-label="별 3개 중 ${n}개">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}" aria-hidden="true"></i>`).join('')}</span>`;
 const SLCAT = { en: [['thing', '물건'], ['life', '생활·장소'], ['talk', '말·행동']], ja: [['kanji', '같은 한자 다른 뜻'], ['word', '외래어'], ['talk', '인사·표현']] };
 const SLIP = {
@@ -4660,7 +4662,7 @@ t1Toast(old && old.fb ? '자기소개를 고쳤어요. 새로 첨삭을 받아 �
 }
 function inPractice(sit) {
 const r = inRec(sit.id);
-if (!r) return `<div class="narrow"><div class="card">${empty('intro', '아직 만들지 않은 자기소개예요', '빈칸을 채워 먼저 만들어 주세요', B('n16iedit', sit.id, `${ic('plus')}<span>만들기</span>`, 'p'))}</div></div>`;
+if (!r) return emptyCard('intro', '아직 만들지 않은 자기소개예요', '빈칸을 채워 먼저 만들어 주세요', B('n16iedit', sit.id, `${ic('plus')}<span>만들기</span>`, 'p'));
 const ls = inLines(sit, r.on, r.v), lv = U.t16ih || 0, sec = inSec(ls), lvs = [['0', '모두 보기'], ['1', '첫 글자만'], ['2', '모두 가리기']];
 return `<div class="narrow"><section class="card" aria-labelledby="ip-t"><p class="eyebrow">${sit.who} · 약 ${sec}초 · 목표 ${sit.sec}초</p><h2 class="h2" id="ip-t" tabindex="-1">${sit.t} 자기소개</h2>
     <div class="seg t8-seg" role="group" aria-label="문장 가리기">${lvs.map(([k, t]) => `<button type="button" data-a="n16ihide" data-v="${k}" aria-pressed="${lv === +k}" class="${lv === +k ? 'on' : ''}"><b>${t}</b></button>`).join('')}</div>
@@ -4929,7 +4931,7 @@ return `<div class="tiles"><div class="tile"><span class="mut small">익힌 낱�
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="fm-lh"><h2 class="h2" id="fm-lh">${S.lang === 'ja' ? '한자 한 글자로 낱말 늘리기' : '앞뒤에 붙는 말로 낱말 늘리기'}</h2><p class="mut small">${S.lang === 'ja' ? '会·電처럼 한 글자를 알면 처음 보는 낱말도 뜻을 짐작할 수 있어요.' : 'un-, -tion 같은 조각을 알면 낱말 하나로 서너 개를 함께 외울 수 있어요.'}</p>
     <ul class="rlist">${fmGs().map(g => { const n = g.ws.filter(x => fmGot(x.w)).length, w = g.ws.filter(x => fmMiss(x.w) && !fmGot(x.w)).length, mn = fmMine(g.id).length; return `<li><span class="badge${n === g.ws.length ? ' ok' : ''}">${n}/${g.ws.length}</span><div class="t2-grow"><p><b lang="${S.lang === 'ja' ? 'ja' : 'en'}">${esc(g.a)}</b> <span class="mut small">${g.k}</span></p><p class="mut small">${esc(g.t.split(' · ')[1])}${w ? ` · 다시 볼 낱말 ${w}개` : ''}${mn ? ` · 내가 찾은 낱말 ${mn}개` : ''}</p></div>${B('n17fopen', g.id, '보기', 'g sm', `aria-label="${esc(g.a)} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
     <aside class="col-side" aria-label="맞히기와 내 단어장"><section class="card" aria-labelledby="fm-qh"><h2 class="h2" id="fm-qh">가족 맞히기</h2><p class="mut small">${FMQN}문제 · 조각을 붙인 낱말이나 뜻을 골라요.${weak.length ? ` 다시 볼 낱말 ${weak.length}개부터 나와요.` : ''}</p>${B('n17fquiz', null, `${ic('fam')}<span>맞히기 시작</span>`, 'p')}
-      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      ${qzHist(hist)}</section>
       <section class="card" aria-labelledby="fm-fh"><h2 class="h2" id="fm-fh">내 단어장에서 찾은 가족</h2>${fd.length ? `<ul class="rlist">${fd.map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.w)}</b></p><p class="mut small">${esc(x.m || '')} · ${esc(x.g.a)} 가족</p></div>${B('n17fopen', x.g.id, '묶음', 'g sm', `aria-label="${esc(x.w)}의 ${esc(x.g.a)} 묶음 보기"`)}</li>`).join('')}</ul>`
 : `<p class="mut small">단어장 낱말 가운데 이 묶음들과 이어지는 낱말이 아직 없어요. 묶음에서 단어장에 담아 보세요.</p>`}</section></aside></div>`;
 }
@@ -5314,7 +5316,7 @@ return `<div class="tiles"><div class="tile"><span class="mut small">${S.lang ==
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="g9-lh"><h2 class="h2" id="g9-lh">${glHead()}</h2><p class="mut small">${S.lang === 'ja' ? '한 행씩 소리와 함께 익혀요. 히라가나를 익힌 뒤 외래어를 쓰는 가타카나로 넘어가요.' : '소리와 철자가 다르게 가는 규칙을 묶음으로 익혀요. 받아쓰기에서 자주 틀리는 철자가 줄어요.'}</p>
     <ul class="rlist">${glGs().map(g => { const n = g.its.filter(x => glGot(x[0])).length, w = g.its.filter(x => glMiss(x[0]) && !glGot(x[0])).length; return `<li><span class="badge${n === g.its.length ? ' ok' : ''}">${n}/${g.its.length}</span><div class="t2-grow"><p><b>${esc(g.t)}</b> <span class="mut small">${g.k}</span></p><p class="mut small" lang="${S.lang}">${g.its.slice(0, 5).map(x => esc(x[0])).join(' ')}</p>${w ? `<p class="mut small">헷갈린 것 ${w}개</p>` : ''}</div>${B('n19copen', g.id, '보기', 'g sm', `aria-label="${esc(g.t)} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
     <aside class="col-side" aria-label="맞히기와 헷갈린 것"><section class="card" aria-labelledby="g9-qh"><h2 class="h2" id="g9-qh">글자 맞히기</h2><p class="mut small">${CHQN}문제 · ${S.lang === 'ja' ? '글자를 보고 읽는 법을 고르거나 직접 써요.' : '소리를 듣고 철자를 고르거나 직접 써요.'}${weak.length ? ` 헷갈린 것 ${weak.length}개부터 나와요.` : ''}</p>${B('n19cquiz', null, `${ic('char')}<span>맞히기 시작</span>`, 'p')}
-      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      ${qzHist(hist)}</section>
       <section class="card" aria-labelledby="g9-wh"><h2 class="h2" id="g9-wh" tabindex="-1">헷갈린 것</h2>${weak.length ? `<ul class="rlist">${weak.slice(0, 6).map(x => `<li><div class="t2-grow"><p lang="${S.lang}"><b>${esc(x.c)}</b> <span class="mut small">${esc(x.r)}</span></p><p class="mut small">${esc(x.m)} · <span class="num">${glMiss(x.c)}</span>번 틀림</p></div>${IB('n19csay', x.c, 'play', `${x.c} 듣기`, 'soft')}${B('n19copen', x.g, '묶음', 'g sm', `aria-label="${esc(x.c)} 묶음 보기"`)}</li>`).join('')}</ul>` : `<p class="mut small">헷갈린 글자가 없어요. 맞히기에서 틀린 것이 여기에 모여요.</p>`}</section></aside></div>`;
 }
 function glDetail(g) {
@@ -5394,7 +5396,7 @@ return `<div class="tiles"><div class="tile"><span class="mut small">익힌 표�
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="k9-lh"><h2 class="h2" id="k9-lh">하는 일로 묶은 표현</h2><p class="mut small">${S.lang === 'ja' ? 'でも·だから처럼' : 'however·so처럼'} 문장과 문장을 잇는 말을 알면 말이 길고 논리적으로 들려요. 오늘의 묶음 · ${pk.t}</p>
     <ul class="rlist">${lkGs().map(g => { const n = g.ws.filter(x => lkGot(x[0])).length, mn = lkMine(g.id).length; return `<li><span class="badge${n === g.ws.length ? ' ok' : ''}">${n}/${g.ws.length}</span><div class="t2-grow"><p><b>${g.t}</b>${g.id === pk.id ? ' <span class="badge">오늘</span>' : ''}</p><p class="mut small"><span lang="${S.lang}">${g.ws.map(x => esc(x[0])).join(' · ')}</span></p><p class="mut small">${g.d}${mn ? ` · 이은 문장 ${mn}개` : ''}</p></div>${B('n19nopen', g.id, '보기', 'g sm', `aria-label="${g.t} 묶음 보기"`)}</li>`; }).join('')}</ul></section></div>
     <aside class="col-side" aria-label="빈칸 채우기와 요령"><section class="card" aria-labelledby="k9-qh"><h2 class="h2" id="k9-qh">빈칸 채우기</h2><p class="mut small">${CNQN}문제 · 문장 사이 빈칸에 알맞은 표현을 골라요.${lkWeakBl().length ? ` 틀렸던 문장 ${lkWeakBl().length}개부터 나와요.` : ''}</p>${B('n19nquiz', null, `${ic('conn')}<span>빈칸 채우기</span>`, 'p')}
-      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      ${qzHist(hist)}</section>
       <section class="card" aria-labelledby="k9-th"><h2 class="h2" id="k9-th">말과 글은 달라요</h2><ul class="t12-scr"><li>${S.lang === 'ja' ? 'でも·だから·けど는 말할 때, しかし·そのため는 글에서 많이 써요.' : 'so·like는 말할 때, therefore·moreover는 글이나 시험 에세이에서 많이 써요.'}</li><li>말하기 시험에서는 한 답에 두세 개만 써도 충분해요.</li></ul></section></aside></div>`;
 }
 function lkDetail(g) {
@@ -5717,7 +5719,7 @@ const pv = U.stack[U.stack.length - 2]; if (ed && pv && pv.s === 'line' && pv.id
 }
 function lnMake() { const a = lnAll(), o = a.filter(x => x.miss && !x.got).concat(cjShuf(a.filter(x => !x.miss && !x.got)), cjShuf(a.filter(x => x.got))); U.t21lq = { lang: S.lang, ids: [...new Set(o.map(x => x.id))].slice(0, 5), i: 0, show: false, ok: [], res: null }; }
 function lnQuiz() {
-if (!lnAll().length) return `<div class="narrow"><div class="card">${empty('line', '떠올릴 대사가 없어요', '대사를 하나 이상 모으면 시작할 수 있어요.', B('n21ladd', null, `${ic('plus')}<span>대사 적기</span>`, 'p'))}</div></div>`;
+if (!lnAll().length) return emptyCard('line', '떠올릴 대사가 없어요', '대사를 하나 이상 모으면 시작할 수 있어요.', B('n21ladd', null, `${ic('plus')}<span>대사 적기</span>`, 'p'));
 const u = U.t21lq && U.t21lq.lang === S.lang ? U.t21lq : (lnMake(), U.t21lq);
 if (u.res) { const miss = u.ids.filter((id, k) => !u.ok[k]).map(lnGet).filter(Boolean);
 return `<div class="narrow"><section class="card t5-done" aria-labelledby="u21q-rt"><p class="eyebrow">대사 떠올리기</p><h2 class="h2" id="u21q-rt" tabindex="-1">${u.res.ok}/${u.res.n} 떠올렸어요</h2><p class="mut small">${miss.length ? '놓친 대사는 다음 떠올리기에서 먼저 나와요.' : '모두 떠올렸어요. 오늘 실제 대화에서 하나 써 보세요.'}</p>
@@ -5796,7 +5798,7 @@ return `<div class="tiles"><div class="tile"><span class="mut small">익힌 문�
       ${mine.length ? `<ul class="rlist">${mine.map(x => `<li><div class="t2-grow"><p>${skMineShow(x)} ${x.sync ? t19wait(x) : ''}</p>${x.fb ? `<p class="small">${esc(x.fb)}</p>` : ''}</div>${IB('n21tmsay', x.id, 'play', `${x.t} 듣기`, 'soft')}${x.sync ? '' : B('n21task', x.id, `${ic('send')}<span>선생님께 확인</span>`, 'g sm', `aria-label="${esc(x.t)} 선생님께 확인"`)}${IB('n21tmdel', x.id, 'trash', `${x.t} 지우기`, 'soft')}</li>`).join('')}</ul>` : `<p class="mut small">아직 표시한 문장이 없어요.</p>`}
       <div class="row-btns t1-mt">${B('n21tmine', null, `${ic('plus')}<span>내 문장 표시하기</span>`, 'g')}</div></section></div>
     <aside class="col-side" aria-label="맞히기와 요령"><section class="card" aria-labelledby="u21t-qh"><h2 class="h2" id="u21t-qh">${S.lang === 'ja' ? '높낮이 맞히기' : '강세 맞히기'}</h2><p class="mut small">${STQN}문제 · 문장을 보고 힘주는 곳이나 끝 억양을 골라요.${skWeak().length ? ` 틀렸던 문장 ${skWeak().length}개부터 나와요.` : ''}</p>${B('n21tquiz', null, `${ic('stress')}<span>맞히기 시작</span>`, 'p')}
-      ${hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : ''}</section>
+      ${qzHist(hist)}</section>
       <section class="card" aria-labelledby="u21t-th"><h2 class="h2" id="u21t-th">소리 구별과 달라요</h2><ul class="t12-scr"><li>헷갈리는 소리 구별은 낱소리(r·l)를, 여기서는 문장 전체의 힘과 높낮이를 익혀요.</li><li>${S.lang === 'ja' ? '높낮이는 손을 올렸다 내리며 따라 하면 쉬워요.' : '힘주는 낱말에서 고개를 살짝 끄덕이면 자연스럽게 세져요.'}</li></ul></section></aside></div>`;
 }
 function skDetail(g) {

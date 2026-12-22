@@ -190,6 +190,7 @@ const nameS = () => { const n = (D.name || '').trim(); return n.length >= 3 ? n.
 const unread = () => D.noti.filter(n => D.prefs[n.c] && !n.r).length;
 const streak = () => { let n = 0; for (let i = 0; i < 60; i++) { const d = ds(addD(-i)); if (histOn(d).length) n++; else if (i > 0 && addD(-i).getDay() !== 0) break; } return n; };
 const card = (ttl, body, extra = '', cls = '', hl = 'h2') => `<section class="card ${cls}" aria-label="${esc(ttl)}"><div class="ch"><${hl}>${esc(ttl)}</${hl}>${extra}</div>${body}</section>`;
+const nfCard = (b, s, v, l, a = 'go') => `<div class="card empty">${ic('info')}<b>${b}</b>${s ? `<span>${s}</span>` : ''}<button class="btn" data-a="${a}" data-v="${v}">${l}</button></div>`;
 const bar = (v, max, color) => `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(clamp(v / max, 0, 1) * 100)}" aria-label="진행 ${Math.round(clamp(v / max, 0, 1) * 100)}%"><i style="width:${clamp(v / max, 0, 1) * 100}%${color ? ';background:' + color : ''}"></i></div>`;
 const stepper = (id, val, label, unit = '') => `<span class="step"><button class="ib" data-a="step" data-v="${id}:-1" aria-label="${esc(label)} 줄이기">${ic('minus')}</button><output aria-live="polite" aria-label="${esc(label)}">${val}${unit}</output><button class="ib" data-a="step" data-v="${id}:1" aria-label="${esc(label)} 늘리기">${ic('plus')}</button></span>`;
 function ringSvg(vals) {
@@ -300,7 +301,7 @@ return `<div class="card" style="margin-bottom:14px;display:flex;align-items:cen
 }
 function scrWDetail(id) {
 const h = D.hist.find(x => x.id === id);
-if (!h) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>삭제됐거나 초기화된 기록이에요.</span><button class="btn" data-a="tab" data-v="workout">운동 화면으로</button></div>`;
+if (!h) return nfCard('기록을 찾을 수 없어요', '삭제됐거나 초기화된 기록이에요.', 'workout', '운동 화면으로', 'tab');
 const fresh = U.fresh === id;
 const best = h.ex.flatMap(e => e.u ? [] : e.sets.filter(s => s.done).map(s => ({ n: e.n, ...s }))).sort((a, b) => b.kg * b.reps - a.kg * a.reps)[0];
 return `${fresh ? `<div class="result" role="status">${ic('trophy')}<div><b>운동 완료! 수고했어요, ${esc(nameS())}님</b><br><span class="mut">기록이 저장됐어요. 이번 주 ${weekCount()}회째 운동이에요.</span></div></div>` : ''}
@@ -657,7 +658,7 @@ return `<div class="kv mb4"><div><b>${L.length}</b><span>기록한 종목</span>
 }
 function scrPRDetail(n) {
 const m = prList().find(x => x.n === n);
-if (!m) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>‘${esc(n)}’ 운동 기록이 없거나 지워졌어요.</span><button class="btn" data-a="go" data-v="pr">개인 기록으로</button></div>`;
+if (!m) return nfCard('기록을 찾을 수 없어요', `‘${esc(n)}’ 운동 기록이 없거나 지워졌어요.`, 'pr', '개인 기록으로');
 const u = m.bw ? '회' : 'kg', cv = m.bw ? m.maxReps : kg1(m.best), tg = T.pr.targets[n], f = forms.pt && forms.pt.n === n ? forms.pt : (forms.pt = { n, v: tg ? String(tg) : '', err: '' });
 const pts = Object.entries(m.pts).sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ l: md(d).replace('월 ', '/').replace('일', ''), y: +v.toFixed(1) }));
 const ses = D.hist.filter(h => h.ex.some(e => e.n === n)).slice(-5).reverse();
@@ -697,7 +698,7 @@ return `${top}<div class="kv mb4"><div><b>${wkm.toFixed(1)}km</b><span>이번 �
 }
 function scrRunDetail(id) {
 const r = T.run.list.find(x => x.id === id);
-if (!r) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="run">러닝 기록으로</button></div>`;
+if (!r) return nfCard('기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'run', '러닝 기록으로');
 const avg = r.sec / r.km;
 return `${U.freshRun === id ? `<div class="result" role="status">${ic('trophy')}<div><b>${KIND[r.kind]} 완료! ${r.km}km 수고했어요</b><br><span>기록이 저장됐어요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${mdw(r.d)} · ${r.src === 'track' ? '기록' : '직접 입력'}</p><h2 class="fs6 mt1 mb4">${KIND[r.kind]} ${r.km}km</h2>
@@ -793,7 +794,7 @@ return `<p class="mut cnote">${ic('info')}<span>참고용 분류예요. 진단�
 }
 function scrBPDetail(id) {
 const x = T.bp.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="bp">혈압 기록으로</button></div>`;
+if (!x) return nfCard('기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'bp', '혈압 기록으로');
 const c = bpCls(x.sys, x.dia), a = bpAvg(7, x.w), ds2 = a ? x.sys - a.sys : 0;
 return `<div class="card mb4"><p class="mut fs2">${mdw(ds(new Date(x.t)))} · ${BPW[x.w]} ${hhmm(x.t)}</p><h2 class="fs6 mt1 mb4">${bpTxt(x)}mmHg <span class="bdg">${c[0]}</span></h2>
     <div class="kv"><div><b>${x.sys}</b><span>수축기(mmHg)</span></div><div><b>${x.dia}</b><span>이완기(mmHg)</span></div><div><b>${x.pulse || '-'}</b><span>맥박(분당)</span></div><div><b>${a ? bpTxt(a) : '-'}</b><span>7일 ${BPW[x.w]} 평균</span></div></div>
@@ -879,7 +880,7 @@ return `${a ? `<div class="result" role="status">${ic('play')}<div class="grow">
 : `<div class="empty">${ic('stretch')}<b>아직 스트레칭 기록이 없어요</b><span>프로그램을 끝까지 따라 하면 여기에 쌓여요.</span></div>`)}</div>`;
 }
 function scrStretchP(id) {
-const p = stP(id); if (!p) return `<div class="card empty">${ic('info')}<b>프로그램을 찾을 수 없어요</b><button class="btn" data-a="go" data-v="stretch">스트레칭 목록</button></div>`;
+const p = stP(id); if (!p) return nfCard('프로그램을 찾을 수 없어요', '', 'stretch', '스트레칭 목록');
 const L = T.stretch.log.filter(x => x.pid === id);
 return `<div class="card mb4"><p class="mut fs2">${esc(p.d)}</p><h2 class="fs6 mt1 mb3">${p.mv.length}동작 · 약 ${Math.ceil(stSec(p) / 60)}분</h2><button class="btn" data-a="ststart" data-v="${p.id}">${ic('play')}따라 하기 시작</button></div>
   ${card('동작 순서', `<ol class="st-ol">${p.mv.map(([n, d, s]) => `<li><b>${esc(n)}</b> <span class="mut num">${s}초</span><br><span class="mut">${esc(d)}</span></li>`).join('')}</ol>`)}
@@ -1059,7 +1060,7 @@ return `<p class="mut cnote">${ic('info')}<span>재활 단계와 운동은 일�
 }
 function scrInjDetail(id) {
 const x = T.injury.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>부상 기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="injury">부상·재활로</button></div>`;
+if (!x) return nfCard('부상 기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'injury', '부상·재활로');
 const P0 = x.pain.slice().sort((a, b) => a.t - b.t), lp = ijLastPain(x), c = painCls(lp || 0), ex = ijEx(x), ck = ijChk(x), on = x.st === 'act';
 const f = forms.ijp || (forms.ijp = { v: lp == null ? 3 : lp, m: '', err: '' }), sf = forms.ijs || (forms.ijs = { to: 'pt', err: '' }), cl = on ? ijClash(x) : [];
 const pts = P0.slice(-12).map(p => ({ l: md(ds(new Date(p.t))).replace('월 ', '/').replace('일', ''), y: p.v })), sh = T.injury.share.filter(s => s.iid === x.id).slice(0, 3);
@@ -1131,7 +1132,7 @@ return `${a ? `<div class="result" role="status">${ic('play')}<div class="grow">
   <div class="sp4"></div>${card('최근 본 영상', T.video.log.length ? T.video.log.slice(0, 8).map(vLogRow).join('') : `<div class="empty">${ic('video')}<b>아직 본 영상이 없어요</b><span>영상을 끝까지 따라 하면 여기에 쌓여요.</span></div>`)}`;
 }
 function scrVDetail(id) {
-const v = vV(id); if (!v) return `<div class="card empty">${ic('info')}<b>영상을 찾을 수 없어요</b><span>내려갔거나 주소가 잘못됐어요.</span><button class="btn" data-a="go" data-v="video">영상 목록</button></div>`;
+const v = vV(id); if (!v) return nfCard('영상을 찾을 수 없어요', '내려갔거나 주소가 잘못됐어요.', 'video', '영상 목록');
 const w = vWarn(v), fav = T.video.fav.includes(v.id), dl = T.video.dl.includes(v.id), a = T.video.act, L = T.video.log.filter(x => x.vid === id);
 return `<div class="card mb4">${vThumb(v)}<p class="mut fs2 mt3">${esc(v.coach)} · ${v.cat} · ${v.lv}</p><h2 class="fs6 mt1 mb2">${esc(v.n)}</h2><p class="fs3">${esc(v.d)}</p>
     <div class="kv mt3 mb3"><div><b>${Math.round(vTot(v) / 60)}분</b><span>길이</span></div><div><b>${v.ch.length}개</b><span>구간</span></div><div><b>${v.kcal}kcal</b><span>예상 소모</span></div></div>
@@ -1198,7 +1199,7 @@ return `${pre ? `<div class="result" role="status">${ic('check')}<div class="gro
 }
 function scrGearDetail(id) {
 const g = T.gear.list.find(x => x.id === id);
-if (!g) return `<div class="card empty">${ic('info')}<b>장비를 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 장비예요.</span><button class="btn" data-a="go" data-v="gear">장비 목록</button></div>`;
+if (!g) return nfCard('장비를 찾을 수 없어요', '삭제됐거나 다른 사용자의 장비예요.', 'gear', '장비 목록');
 const t = GT[g.type], u = gUsed(g), p = gPct(g), st = gSt(g), runs = gRuns(g), km = t[1] === 'km';
 const f = forms.gd || (forms.gd = { km: '', lim: String(g.lim), err: {} }), er = k => f.err[k] ? `aria-invalid="true" aria-describedby="gd-${k}-e"` : '', em = k => f.err[k] ? `<p class="err" id="gd-${k}-e">${f.err[k]}</p>` : '';
 return `${U.grFresh === g.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${esc(g.name)}${__jo(g.name, '을(를)')} 등록했어요</b><br><span>${km ? (g.def ? '이제 러닝 기록 거리가 이 신발에 더해져요.' : '기본 러닝화로 정하면 러닝 기록 거리가 더해져요.') : '쓴 기간으로 교체 시기를 알려 드려요.'}</span></div></div>` : ''}
@@ -1441,7 +1442,7 @@ return `<section class="card t5go" aria-label="구간 훈련"><div class="ch"><h
 }
 function scrHrzDetail(id) {
 const x = T.hrz.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>심박 기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="hrz">심박 구간으로</button></div>`;
+if (!x) return nfCard('심박 기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'hrz', '심박 구간으로');
 const pin = hzIn(x), sf = forms.hzsh || (forms.hzsh = { err: '' }), sent = x.sh;
 return `${U.hzFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>구간 훈련을 기록했어요</b><br><span>${x.tgt != null ? `목표 ${HZ[x.tgt][0]} 안에서 ${pin}%를 운동했어요. ${pin >= 60 ? '잘 지켰어요!' : '다음엔 속도를 조금 더 맞춰 보세요.'}` : '구간별 시간을 확인하세요.'}</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${dayLbl(x.at)} ${hhmm(x.at)} · ${HZK[x.kind]}</p><h2 class="fs6 mt1 mb2">${hzMinT(x.sec)} ${x.tgt != null ? `<span class="bdg">${HZ[x.tgt][0]} 목표</span>` : ''}</h2>
@@ -1507,7 +1508,7 @@ return `${n ? `<section class="card hero" aria-label="다가오는 대회"><div 
 }
 function scrRaceDetail(id) {
 const r = T.race.list.find(y => y.id === id);
-if (!r) return `<div class="card empty">${ic('info')}<b>대회를 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 대회예요.</span><button class="btn" data-a="go" data-v="race">대회 준비로</button></div>`;
+if (!r) return nfCard('대회를 찾을 수 없어요', '삭제됐거나 다른 사용자의 대회예요.', 'race', '대회 준비로');
 const P0 = rcPlan(r), N = P0.length, wi = rcNow(r), w = P0[wi], past = rcPast(r), d = RDIST[r.dist], wd = weekDays(), runKm = T.run.list.filter(x => wd.includes(x.d)).reduce((a, x) => a + x.km, 0);
 const rf = forms.rcr || (forms.rcr = { t: '', err: '' }), cf = forms.rcc || (forms.rcc = { err: '' }), short = N < d[2];
 return `${U.rcFresh === r.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${esc(r.n)} 플랜을 만들었어요</b><br><span>${N}주 플랜이에요. 이번 주 훈련부터 체크해 보세요.</span></div></div>` : ''}
@@ -1574,7 +1575,7 @@ return `${t && t.late ? `<div class="result" role="status">${ic('info')}<div cla
 }
 function scrCycDay(s) {
 const C = T.cycle; if (!C.on) return `<div class="card empty">${ic('cycle')}<b>주기 맞춤 운동이 꺼져 있어요</b><span>켜면 날짜별 단계와 운동 강도를 볼 수 있어요.</span><button class="btn" data-a="go" data-v="cycle">주기 맞춤 운동으로</button></div>`;
-if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return `<div class="card empty">${ic('info')}<b>날짜를 찾을 수 없어요</b><button class="btn" data-a="go" data-v="cycle">주기 맞춤 운동으로</button></div>`;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return nfCard('날짜를 찾을 수 없어요', '', 'cycle', '주기 맞춤 운동으로');
 const x = cyDay(s), p = x ? cyPh(x.d) : null, P0 = p && CPH[p], lg = C.log[s], fut = s > TODAY;
 return `<div class="card mb4"><p class="mut fs2">${mdw(s)}${fut ? ' · 예상' : ''}</p><h2 class="fs6 mt1 mb2">${P0 ? `${P0[0]} <span class="bdg">${x.d}일째</span>` : '단계 정보 없음'}</h2>
     <p class="fs3">${P0 ? P0[2] : '이 날짜 전에 기록된 시작일이 없어요.'}</p></div>
@@ -1803,7 +1804,7 @@ return `${dd != null && dd < 0 ? `<div class="result" role="status">${ic('info')
 }
 function scrPtDetail(id) {
 ptSync(); const x = T.pt.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>수업을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 수업이에요.</span><button class="btn" data-a="go" data-v="pt">PT·이용권으로</button></div>`;
+if (!x) return nfCard('수업을 찾을 수 없어요', '지워졌거나 다른 사용자의 수업이에요.', 'pt', 'PT·이용권으로');
 const op = ptOpen(x), late = op && ptAt(x) - Date.now() < 24 * H1, nf = forms.ptn || (forms.ptn = { v: x.note || '', err: '' });
 return `${U.ptFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${x.st === 'wait' ? '예약을 보낼 예정이에요' : '수업을 예약했어요'}</b><br><span>${x.st === 'wait' ? '연결되면 트레이너에게 예약을 보내요.' : `${ptWhen(x)} · 하루 전에 알려 드려요.`}</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${esc(T.pt.tr || '담당 트레이너')}</p><h2 class="fs6 mt1 mb2">${ptWhen(x)} <span class="bdg">${PTST[x.st]}</span></h2>
@@ -1882,7 +1883,7 @@ return `<section class="card t6go" aria-label="체력 측정 ${dr.i + 1}단계">
 }
 function scrFtDetail(id) {
 const x = T.ftest.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>측정 기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="ftest">체력 측정으로</button></div>`;
+if (!x) return nfCard('측정 기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'ftest', '체력 측정으로');
 const pv = ftPrev(x), K = ftKeys(x), wk = K.slice().sort((a, b) => ftSc(a, x.v[a]) - ftSc(b, x.v[b]))[0], tip = FTTIP[wk], tot = ftTot(x), ag = ftAge(x);
 return `${U.ftFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>체력 측정을 기록했어요</b><br><span>${pv ? `지난번보다 ${tot - ftTot(pv) >= 0 ? tot - ftTot(pv) + '점 올랐어요' : ftTot(pv) - tot + '점 내려갔어요'}.` : '첫 측정이에요.'} 4주 뒤에 다시 재면 알려 드려요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${dayLbl(x.at)} ${hhmm(x.at)} · ${K.length}가지 측정</p><h2 class="fs6 mt1 mb2">체력 점수 ${tot}점 <span class="bdg">${ftGr(tot)}</span></h2>
@@ -1945,7 +1946,7 @@ return `${dl ? `<div class="result" role="status">${ic('info')}<div class="grow"
 }
 function scrProgEx(key) {
 const it = pgIt(key);
-if (!it) return `<div class="card empty">${ic('info')}<b>종목을 찾을 수 없어요</b><span>루틴에서 지웠거나 무게를 쓰지 않는 종목으로 바뀌었어요.</span><button class="btn" data-a="go" data-v="prog">증량 도우미로</button></div>`;
+if (!it) return nfCard('종목을 찾을 수 없어요', '루틴에서 지웠거나 무게를 쓰지 않는 종목으로 바뀌었어요.', 'prog', '증량 도우미로');
 const a = pgAna(it), last = a.S[0], dl = T.prog.dl;
 return `<div class="card mb4"><p class="mut fs2">${esc(it.r.name)} · ${it.e.sets}세트 × ${it.e.reps}회</p><h2 class="fs6 mt1 mb2">${esc(it.e.n)} <span class="bdg">${dl ? '디로드 중' : PGK[a.k][0]}</span></h2>
     <div class="kv"><div><b>${it.e.kg}kg</b><span>지금 루틴 무게</span></div><div><b>${a.to != null && !dl ? a.to + 'kg' : '-'}</b><span>제안 무게</span></div><div><b>${a.S.length}번</b><span>살펴본 운동</span></div></div></div>
@@ -2164,7 +2165,7 @@ return `<p class="mut mb4">야근·출장·헬스장 휴무일에도 오늘 루�
 }
 function scrAdaptDetail(id) {
 const s = T.adapt.saved.find(x => x.id === id);
-if (!s) return `<div class="card empty">${ic('info')}<b>맞춤 운동을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="adapt">상황 맞춤 운동으로</button></div>`;
+if (!s) return nfCard('맞춤 운동을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'adapt', '상황 맞춤 운동으로');
 const tr = T.pt && T.pt.tr, sets = s.ex.reduce((a, o) => a + o.sets, 0);
 return `${U.adFresh === s.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>맞춤 운동을 저장했어요</b><br><span>상황 맞춤 운동 화면과 ⌘K에서 바로 시작할 수 있어요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${adPl(s.place)[1]} · ${adEqTxt(s.eq)} · ${dayLbl(s.at)} 저장</p><h2 class="fs6 mt1 mb2">${esc(s.n)}</h2>
@@ -2234,7 +2235,7 @@ return `${hang ? `<div class="result" role="status">${ic('info')}<div class="gro
     <p class="mut fs2 mt3">혈압약을 먹거나 간 수치가 높다면 의사와 상의해 더 낮게 정하세요.</p></section></div>`;
 }
 function scrDrinkDay(d) {
-if (!d || !/^\d{4}-\d\d-\d\d$/.test(d) || isNaN(pd(d)) || d > TODAY) return `<div class="card empty">${ic('info')}<b>날짜를 찾을 수 없어요</b><span>지난 날짜만 볼 수 있어요.</span><button class="btn" data-a="go" data-v="drink">음주·회식으로</button></div>`;
+if (!d || !/^\d{4}-\d\d-\d\d$/.test(d) || isNaN(pd(d)) || d > TODAY) return nfCard('날짜를 찾을 수 없어요', '지난 날짜만 볼 수 있어요.', 'drink', '음주·회식으로');
 const L = dkOn(d), std = dkStd(d), kc = dkKcal(d), mf = forms.dkm || (forms.dkm = { v: T.drink.memo[d] || '', err: '' });
 return `<div class="card mb4"><p class="mut fs2">${mdw(d)}</p><h2 class="fs6 mt1 mb2">${std ? `${std}표준잔` : '술 없는 날'}</h2>
     <div class="kv"><div><b class="num">${fmt(kc)}kcal</b><span>술 칼로리</span></div><div><b class="num">${Math.round(kc / 4)}분</b><span>걷기로 쓰려면</span></div><div><b class="num">${std >= 4 ? '회복' : std ? '보통' : '-'}</b><span>다음 날</span></div></div></div>
@@ -2287,7 +2288,7 @@ return `<section class="card t6go" aria-label="케이던스 재기"><div class="
 }
 function scrCadDetail(id) {
 const x = T.cad.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>케이던스 기록을 찾을 수 없어요</b><span>삭제됐거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="cad">케이던스 훈련으로</button></div>`;
+if (!x) return nfCard('케이던스 기록을 찾을 수 없어요', '삭제됐거나 다른 사용자의 기록이에요.', 'cad', '케이던스 훈련으로');
 const L = cdList(), pv = L.find(y => y.at < x.at), up = Math.min(180, Math.round(x.spm * 1.05 / 2) * 2);
 return `${U.cdFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>케이던스를 저장했어요</b><br><span>${pv ? `지난번보다 ${x.spm - pv.spm >= 0 ? '+' : ''}${x.spm - pv.spm}걸음이에요.` : '첫 기록이에요.'} 다음 목표는 ${up} bpm이에요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${dayLbl(x.at)} ${hhmm(x.at)} · ${x.src === 'watch' ? '워치 숫자' : '30초 탭'}</p><h2 class="fs6 mt1 mb2">분당 ${x.spm}걸음 <span class="bdg">${cdGr(x.spm)}</span></h2>
@@ -2503,7 +2504,7 @@ return `<p class="mut mb4">바벨에 몇 kg 원판을 끼울지 매번 암산하
 }
 function scrPlateFav(id) {
 const x = T.plate.fav.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>저장한 무게를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="plate">원판 계산으로</button></div>`;
+if (!x) return nfCard('저장한 무게를 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'plate', '원판 계산으로');
 const have = T.plate.have.length ? T.plate.have : PLW, fit = plFit(x.kg, x.bar, have), side = fit.ok ? fit.side : plSide(x.kg, x.bar, PLW).side, wu = plWarm(x.kg, x.bar, fit.ok ? have : PLW);
 return `${U.plFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>즐겨찾는 무게로 저장했어요</b><br><span>원판 계산 화면과 ⌘K에서 바로 불러올 수 있어요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${dayLbl(x.at)} 저장 · 바 ${x.bar}kg</p><h2 class="fs6 mt1 mb2">${esc(x.n || '종목 없음')} <span class="num">${x.kg}kg</span></h2>
@@ -2572,9 +2573,9 @@ return `${fin ? `<div class="result" role="status" style="grid-column:1/-1">${ic
 }
 function scrBackDay(v) {
 const p = T.back.plan, i = +v;
-if (!p || !(i >= 0 && i < bkTotal(p)) || String(i) !== String(v)) return `<div class="card empty">${ic('info')}<b>복귀 회차를 찾을 수 없어요</b><span>복귀 계획이 끝났거나 지워졌어요.</span><button class="btn" data-a="go" data-v="back">운동 복귀로</button></div>`;
+if (!p || !(i >= 0 && i < bkTotal(p)) || String(i) !== String(v)) return nfCard('복귀 회차를 찾을 수 없어요', '복귀 계획이 끝났거나 지워졌어요.', 'back', '운동 복귀로');
 const w = Math.floor(i / p.per), pct = bkPct(p, i), r = bkRt(p, i), d = bkDone(p, i);
-if (!r) return `<div class="card empty">${ic('info')}<b>이 회차의 루틴이 지워졌어요</b><span>복귀 계획을 그만두고 다시 만들어 주세요.</span><button class="btn" data-a="go" data-v="back">운동 복귀로</button></div>`;
+if (!r) return nfCard('이 회차의 루틴이 지워졌어요', '복귀 계획을 그만두고 다시 만들어 주세요.', 'back', '운동 복귀로');
 const ex = bkEx(r, pct, w);
 return `${d ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${relDay(d.d)} 마친 회차예요 · ${(BKFEEL.find(f => f[0] === d.feel) || ['', ''])[1]}</b><br><span>느낌을 바꾸면 다음 주 무게도 다시 맞춰요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${w + 1}주차 · ${i + 1}/${bkTotal(p)}회차</p><h2 class="fs6 mt1 mb2">${esc(r.name)}</h2>
@@ -2619,7 +2620,7 @@ return `<p class="mut mb4">프로틴·크레아틴처럼 매일 챙기는 보충
 }
 function scrSuppDetail(id) {
 const x = T.supp.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>보충제를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="supp">보충제 챙기기로</button></div>`;
+if (!x) return nfCard('보충제를 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'supp', '보충제 챙기기로');
 const days = Array.from({ length: 14 }, (_, i) => ds(addD(-13 + i))), due = days.filter(d => spDue(x, d) && d < TODAY), ok = due.filter(d => spTaken(x, d)).length;
 return `${U.spFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>보충제를 저장했어요</b><br><span>${spWh(x.when)}마다 오늘 먹을 것에 보여요.</span></div></div>` : ''}
   ${spLow(x) ? `<div class="result t8warn" role="status">${ic('info')}<div class="grow"><b>${x.left ? `${x.left}회분(약 ${spDays(x)}일) 남았어요` : '다 떨어졌어요'}</b><br><span>새 통을 열면 아래에서 채워 주세요.</span></div></div>` : ''}
@@ -2635,7 +2636,7 @@ function spForm(id) { if (forms.sp && forms.sp.id === id) return forms.sp; const
 return (forms.sp = x ? { id, n: x.n, kind: x.kind, when: x.when, dose: x.dose, left: String(x.left), pack: String(x.pack), only: x.only, err: {} } : { id: 'new', n: '프로틴', kind: 'protein', when: 'post', dose: '1스쿱', left: '30', pack: '30', only: 'train', err: {} }); }
 function scrSuppEdit(id) {
 const isNew = id === 'new', x = isNew ? null : T.supp.list.find(y => y.id === id);
-if (!isNew && !x) return `<div class="card empty">${ic('info')}<b>보충제를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="supp">보충제 챙기기로</button></div>`;
+if (!isNew && !x) return nfCard('보충제를 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'supp', '보충제 챙기기로');
 const f = spForm(id), e = f.err, fl = (k, lab, attrs, ph) => `<div class="fld"><label for="sp-${k}">${lab}</label><input id="sp-${k}" class="inp" ${attrs} placeholder="${ph}" value="${esc(f[k])}" data-in="sp${k}" ${e[k] ? `aria-invalid="true" aria-describedby="sp-${k}-e"` : ''}>${e[k] ? `<p class="err" id="sp-${k}-e">${e[k]}</p>` : ''}</div>`;
 return `<section class="card" aria-label="${isNew ? '보충제 더하기' : '보충제 고치기'}"><div class="ch"><h2>${isNew ? '보충제 더하기' : '보충제 고치기'}</h2></div>
     <p class="lbl mb2" id="sp-k-l">종류 · 고르면 시간과 양을 채워 드려요</p><div class="chips" role="group" aria-labelledby="sp-k-l">${SPK.map(k => `<button class="chip" data-a="spkind" data-v="${k[0]}" aria-pressed="${f.kind === k[0]}">${k[1]}${k[4] ? ' · 카페인' : ''}</button>`).join('')}</div>
@@ -2865,7 +2866,7 @@ return `<section class="card t10exp mb4" aria-label="진행 중인 실험"><div 
 }
 function scrPlatExp(id) {
 const P10 = T.plat, e = P10.exp && P10.exp.id === id ? P10.exp : null, x = e ? null : P10.past.find(y => y.id === id);
-if (!e && !x) return `<div class="card empty">${ic('info')}<b>실험을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="plat">정체기 점검으로</button></div>`;
+if (!e && !x) return nfCard('실험을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'plat', '정체기 점검으로');
 if (e) { const pts = D.body.filter(b => b.d >= ds(addD(dayDiff(e.start) - 7))).map(b => ({ y: b.w, l: md(b.d).replace('월 ', '/').replace('일', '') }));
 return `${plExpCard(e)}${card('실험 기간 체중', lineChart(pts, { label: '실험 기간 체중 그래프', h: 180 }) + `<p class="mut fs2 mt2">${md(e.start)}에 시작했어요 · 체중은 체중·체성분에서 기록해요</p>`)}
     <div class="t3b mt4"><button class="btn sec" data-a="go" data-v="body">${ic('scale')}오늘 체중 기록</button><button class="btn ghost" data-a="plstop">${ic('stop')}실험 그만두기</button></div>`; }
@@ -2923,7 +2924,7 @@ return (forms.it = p ? { id, n: p.n, mode: p.mode, work: String(p.work), rest: S
 : { id: 'new', n: '', mode: 'tabata', work: '20', rest: '10', rounds: '8', min: '12', moves: '', err: {} }); }
 function scrItvEdit(id) {
 const isNew = id === 'new', p = isNew ? null : T.itv.list.find(x => x.id === id);
-if (!isNew && !p) return `<div class="card empty">${ic('info')}<b>구성을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 구성이에요.</span><button class="btn" data-a="go" data-v="itv">인터벌 타이머로</button></div>`;
+if (!isNew && !p) return nfCard('구성을 찾을 수 없어요', '지워졌거나 다른 사용자의 구성이에요.', 'itv', '인터벌 타이머로');
 const f = itForm(id), e = f.err, fl = (k, lab, attrs, ph) => `<div class="fld"><label for="it-${k}">${lab}</label><input id="it-${k}" class="inp" ${attrs} placeholder="${ph}" value="${esc(f[k])}" data-in="it${k}" ${e[k] ? `aria-invalid="true" aria-describedby="it-${k}-e"` : ''}>${e[k] ? `<p class="err" id="it-${k}-e">${e[k]}</p>` : ''}</div>`, num = 'type="number" inputmode="numeric"';
 const nums = f.mode === 'custom' ? fl('work', '운동 (초)', num + ' min="5" max="300"', '예: 30') + fl('rest', '쉼 (초)', num + ' min="0" max="300"', '예: 15') + fl('rounds', '라운드', num + ' min="1" max="50"', '예: 10')
 : f.mode === 'tabata' ? fl('rounds', '라운드 (20초·10초 고정)', num + ' min="1" max="50"', '예: 8') : fl('min', f.mode === 'emom' ? '몇 분 동안 (1분마다)' : '몇 분 동안', num + ' min="1" max="60"', '예: 10');
@@ -2994,7 +2995,7 @@ return `<p class="mut mb4">거울이나 영상으로 내 자세를 체크포인�
 }
 function scrFormGo(k) {
 const x = FMX.find(y => y[0] === k);
-if (!x) return `<div class="card empty">${ic('info')}<b>종목을 찾을 수 없어요</b><span>목록에서 다시 골라 주세요.</span><button class="btn" data-a="go" data-v="form">자세 점검으로</button></div>`;
+if (!x) return nfCard('종목을 찾을 수 없어요', '목록에서 다시 골라 주세요.', 'form', '자세 점검으로');
 const f = forms.fm && forms.fm.x === k ? forms.fm : (forms.fm = { x: k, how: 'video', a: x[2].map(() => ''), kg: '', memo: '', err: '', kge: '' }), l = fmLast(k);
 return `<section class="card" aria-label="${fmT(x)} 점검"><div class="ch"><h2>${fmT(x)} 점검</h2>${l ? `<span class="bdg">지난번 ${fmScore(l)}점</span>` : ''}</div>
     <p class="lbl mb2" id="fm-h-l">어떻게 봤나요</p><div class="seg" role="group" aria-labelledby="fm-h-l">${FMHOW.map(h => `<button data-a="fmhow" data-v="${h[0]}" aria-pressed="${f.how === h[0]}">${h[1]}</button>`).join('')}</div>
@@ -3006,7 +3007,7 @@ return `<section class="card" aria-label="${fmT(x)} 점검"><div class="ch"><h2>
 }
 function scrFormDetail(id) {
 const c = T.form.list.find(y => y.id === id);
-if (!c) return `<div class="card empty">${ic('info')}<b>점검 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="form">자세 점검으로</button></div>`;
+if (!c) return nfCard('점검 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'form', '자세 점검으로');
 const x = fmX(c.x), sc = fmScore(c), pv = fmPrev(c), bad = c.a.map((v, i) => [v, i]).filter(([v]) => v !== 'ok'), tr = T.pt && T.pt.tr;
 return `${U.fmFresh === c.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>점검을 저장했어요</b><br><span>${pv ? `지난번보다 ${sc - fmScore(pv) >= 0 ? '+' : ''}${sc - fmScore(pv)}점이에요.` : '첫 점검이에요.'} 2주 뒤에 다시 점검해 보세요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${dayLbl(c.at)} ${hhmm(c.at)} · ${(FMHOW.find(h => h[0] === c.how) || FMHOW[0])[1]}${c.kg ? ` · ${esc(c.kg)}kg` : ''}</p><h2 class="fs6 mt1 mb2">${x[1]} <span class="num">${sc}점</span></h2>
@@ -3181,7 +3182,6 @@ tload();
 const GTP = [['waist', '허리', '배꼽 높이, 숨을 편히 내쉰 뒤', 40, 200], ['hip', '엉덩이', '가장 튀어나온 곳', 50, 200], ['chest', '가슴', '팔을 내리고 가장 넓은 곳', 50, 200], ['arm', '팔', '힘을 뺀 오른쪽 위팔 가장 굵은 곳', 15, 70], ['thigh', '허벅지', '오른쪽 엉덩이 주름 바로 아래', 25, 110]];
 const GCOND = [['am', '아침 공복'], ['same', '같은 줄자·같은 자리'], ['mirror', '거울로 수평 확인']];
 const GCMP = [['prev', '지난번'], ['4w', '4주 전'], ['first', '처음']];
-const gName = k => (GTP.find(p => p[0] === k) || ['', k])[1];
 const gList = () => [...T.girth.list].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
 const gLim = () => PID === 'p2' ? 85 : 90;
 const gWAt = d => { const b = D.body.filter(x => x.d <= d).pop(); return b ? b.w : null; };
@@ -3229,7 +3229,7 @@ return `<p class="mut mb4">체중만으로는 몸이 바뀌는 걸 놓치기 쉬
 }
 function scrGirthIn(p) {
 const ed = p && p !== 'new' ? T.girth.list.find(x => x.id === p) : null;
-if (p && p !== 'new' && !ed) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="girth">몸 둘레 기록으로</button></div>`;
+if (p && p !== 'new' && !ed) return nfCard('기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'girth', '몸 둘레 기록으로');
 const f = forms.g && forms.g.id === (ed ? ed.id : 'new') ? forms.g : (forms.g = ed ? { id: ed.id, d: ed.d, v: Object.fromEntries(GTP.map(([k]) => [k, ed.v[k] != null ? String(ed.v[k]) : ''])), cond: [...ed.cond], memo: ed.memo, err: {} } : { id: 'new', d: TODAY, v: Object.fromEntries(GTP.map(([k]) => [k, ''])), cond: ['am'], memo: '', err: {} });
 const e = f.err, pv = k => { const r = gList().find(x => x.id !== f.id && x.d <= (f.d || TODAY) && x.v[k] != null); return r ? `${r.v[k]}cm · ${md(r.d)}` : ''; };
 return `<section class="card" aria-label="${ed ? '둘레 기록 고치기' : '둘레 재기'}"><div class="ch"><h2>${ed ? '둘레 기록 고치기' : '오늘 잰 둘레'}</h2></div>
@@ -3243,7 +3243,7 @@ return `<section class="card" aria-label="${ed ? '둘레 기록 고치기' : '�
 }
 function scrGirthD(id) {
 const r = T.girth.list.find(x => x.id === id);
-if (!r) return `<div class="card empty">${ic('info')}<b>기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="girth">몸 둘레 기록으로</button></div>`;
+if (!r) return nfCard('기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'girth', '몸 둘레 기록으로');
 const pw = r.v.waist != null ? gPrevOf(r, 'waist') : null, w = gWAt(r.d);
 return `${U.gFresh === r.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>둘레를 기록했어요</b><br><span>${pw ? `허리가 지난번(${md(pw.d)})보다 ${gSign(r.v.waist - pw.v.waist)}cm예요.` : '첫 기록이에요.'} 2주 뒤 같은 조건으로 다시 재 보세요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${md(r.d)} · ${relDay(r.d)}${w != null ? ` · 그때 체중 ${w}kg` : ''}</p><h2 class="fs6 mt1 mb2">${r.v.waist != null ? `허리 <span class="num">${r.v.waist}cm</span>` : '몸 둘레'}</h2>
@@ -3313,7 +3313,7 @@ return `<section class="card" aria-label="땀 손실 테스트"><div class="ch">
 }
 function scrSweatD(id) {
 const x = T.sweat.list.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>테스트를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="sweat">땀 손실 테스트로</button></div>`;
+if (!x) return nfCard('테스트를 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'sweat', '땀 손실 테스트로');
 const v = swVerdict(x), p = swPlan(x.min, x.temp);
 return `${U.swFresh === x.id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>테스트를 저장했어요</b><br><span>수분 계획에 이 결과를 반영했어요.</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${md(x.d)} · ${(SWK.find(k => k[0] === x.kind) || SWK[3])[1]} ${x.min}분 · ${(SWT.find(t => t[0] === x.temp) || SWT[1])[1]}</p><h2 class="fs6 mt1 mb2">시간당 <span class="num">${fmt(swRate(x))}ml</span></h2>
@@ -3365,7 +3365,7 @@ return `<section class="card" aria-label="운동 약속 만들기"><div class="c
 }
 function scrMateD(id) {
 const m = T.mate.list.find(x => x.id === id);
-if (!m) return `<div class="card empty">${ic('info')}<b>약속을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 약속이에요.</span><button class="btn" data-a="go" data-v="mate">함께 운동 약속으로</button></div>`;
+if (!m) return nfCard('약속을 찾을 수 없어요', '지워졌거나 다른 사용자의 약속이에요.', 'mate', '함께 운동 약속으로');
 const s = mtSt(m), steps = [['제안', true], ['답', !['ask', 'old'].includes(s) || m.by === 'fr'], ['확정', ['ok', 'done', 'miss'].includes(s)], ['함께 운동', s === 'done']];
 const acts = s === 'ask' ? `<button class="btn sec" data-a="mtcancel" data-v="${m.id}">${ic('x')}제안 취소</button>`
 : s === 'inv' ? `<button class="btn" data-a="mtyes" data-v="${m.id}">${ic('check')}수락</button><button class="btn sec" data-a="mtno" data-v="${m.id}">거절</button>`
@@ -3578,7 +3578,7 @@ return `<p class="mut mb4">밖에서 먹는 날에도 오늘 남은 칼로리와
 }
 function scrEatD(id) {
 const m = eatM(id);
-if (!m) return `<div class="card empty">${ic('info')}<b>메뉴를 찾을 수 없어요</b><span>목록에서 다시 골라 주세요.</span><button class="btn" data-a="go" data-v="eat">외식 메뉴로</button></div>`;
+if (!m) return nfCard('메뉴를 찾을 수 없어요', '목록에서 다시 골라 주세요.', 'eat', '외식 메뉴로');
 const f = forms.et && forms.et.id === id ? forms.et : (forms.et = { id, tips: [] }), n = eatCalc(m, f.tips), slot = T.eat.slot, { R, t } = eatTgt(slot), ft = eatFit(n.k, t), fav = T.eat.fav.includes(id), fr = U.eatFresh && U.eatFresh.mid === id ? T.eat.log.find(x => x.id === U.eatFresh.lid) : null;
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${eatSlotN(fr.slot)} 식단에 기록했어요</b><br><span>${fmt(fr.k)}kcal · 단백질 ${fr.p}g · 남은 칼로리 ${fmt(Math.max(0, D.goals.kcal - sumMeals(TODAY).k))}kcal</span></div><button class="btn sm sec" data-a="tab" data-v="meal">식단 보기</button></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${eatCat(m[1])}${f.tips.length ? ' · 주문 요령 ' + f.tips.length + '개 적용' : ''}</p><div class="ch mt1"><h2 class="fs6 fx1">${esc(m[2])}</h2><span class="bdg t16fit" data-s="${t ? ft : 'over'}">${t ? EFIT[ft] : '가볍게'}</span></div>
@@ -3686,7 +3686,7 @@ return `<p class="mut mb4">자주 뛰고 걷는 길을 저장해 두면 오늘 �
 }
 function scrCourseIn(p) {
 const ed = p && p !== 'new' ? T.course.list.find(x => x.id === p) : null;
-if (p && p !== 'new' && !ed) return `<div class="card empty">${ic('info')}<b>코스를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 코스예요.</span><button class="btn" data-a="go" data-v="course">코스 목록으로</button></div>`;
+if (p && p !== 'new' && !ed) return nfCard('코스를 찾을 수 없어요', '지워졌거나 다른 사용자의 코스예요.', 'course', '코스 목록으로');
 const f = forms.cr && forms.cr.id === (ed ? ed.id : 'new') ? forms.cr : (forms.cr = ed ? { id: ed.id, name: ed.name, km: String(ed.km), kind: ed.kind, surf: ed.surf, slope: ed.slope, feat: [...ed.feat], memo: ed.memo, err: {} } : { id: 'new', name: '', km: '', kind: T.course.kind, surf: 'park', slope: 'flat', feat: [], memo: '', err: {} }), e = f.err;
 const sg = (A, k, a, lb) => `<p class="lbl mt4 mb2" id="ci-${k}-l">${lb}</p><div class="seg t12seg" role="group" aria-labelledby="ci-${k}-l">${A.map(([v, n]) => `<button data-a="${a}" data-v="${v}" aria-pressed="${f[k] === v}">${n}</button>`).join('')}</div>`;
 return `<section class="card" aria-label="${ed ? '코스 고치기' : '코스 저장'}"><div class="ch"><h2>${ed ? '코스 고치기' : '새 코스'}</h2></div>
@@ -3699,7 +3699,7 @@ return `<section class="card" aria-label="${ed ? '코스 고치기' : '코스 �
 }
 function scrCourseD(id) {
 const c = T.course.list.find(x => x.id === id);
-if (!c) return `<div class="card empty">${ic('info')}<b>코스를 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 코스예요.</span><button class="btn" data-a="go" data-v="course">코스 목록으로</button></div>`;
+if (!c) return nfCard('코스를 찾을 수 없어요', '지워졌거나 다른 사용자의 코스예요.', 'course', '코스 목록으로');
 const b = crBest(c), R = [...c.runs].sort((x, y) => x.d < y.d ? 1 : -1), f = forms.cd && forms.cd.id === id ? forms.cd : (forms.cd = { id, day: '0', laps: '1', mm: '', ss: '', to: '', err: {} }), e = f.err, fr = U.crFresh ? c.runs.find(r => r.id === U.crFresh) : null, sh = T.course.sent.filter(x => x.cid === id);
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${b != null && fr.sec / (c.km * fr.laps) <= b + .01 && c.runs.length > 1 ? '이 코스 최고 기록이에요!' : '코스 기록을 남겼어요'}</b><br><span>${+(c.km * fr.laps).toFixed(1)}km · ${mmss(fr.sec)} · ${mmss(fr.sec / (c.km * fr.laps))}/km · 러닝·걷기 기록에도 넣었어요</span></div></div>` : ''}
   ${c.warn ? `<div class="card t16alert mb4" role="alert"><p class="fw7">${ic('info')} 코스 알림</p><p class="fs3 mt1 mb3">${esc(c.warn)}</p><button class="btn sm sec" data-a="crwarnok" data-v="${c.id}">확인했어요</button></div>` : ''}
@@ -3916,7 +3916,7 @@ return `${intro}
 }
 function scrSetupIn(p) {
 const ed = p && p !== 'new' ? T.setup.list.find(x => x.id === p) : null, S = T.setup;
-if (p && p !== 'new' && !ed) return `<div class="card empty">${ic('info')}<b>세팅을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 세팅이에요.</span><button class="btn" data-a="go" data-v="setup">세팅 목록으로</button></div>`;
+if (p && p !== 'new' && !ed) return nfCard('세팅을 찾을 수 없어요', '지워졌거나 다른 사용자의 세팅이에요.', 'setup', '세팅 목록으로');
 if (!S.gyms.length) return `<div class="card empty">${ic('slider')}<b>헬스장을 먼저 추가해 주세요</b><span>세팅은 헬스장마다 따로 저장돼요.</span><button class="btn" data-a="go" data-v="setup">헬스장 추가하러 가기</button></div>`;
 const f = forms.si && forms.si.id === (ed ? ed.id : 'new') ? forms.si : (forms.si = ed ? { id: ed.id, ex: ed.ex, gym: ed.gym, keys: ed.vals.map(x => x[0]), v: Object.fromEntries(ed.vals), memo: ed.memo, err: {} } : { id: 'new', ex: U.stNew || '', gym: S.gyms.some(g => g.id === S.gym) ? S.gym : S.gyms[0].id, keys: ['seat', 'back'], v: {}, memo: '', err: {} }), e = f.err;
 return `<section class="card" aria-label="${ed ? '세팅 고치기' : '세팅 적기'}"><div class="ch"><h2>${ed ? '세팅 고치기' : '새 기구 세팅'}</h2></div>
@@ -3929,7 +3929,7 @@ return `<section class="card" aria-label="${ed ? '세팅 고치기' : '세팅 �
 }
 function scrSetupD(id) {
 const s = T.setup.list.find(x => x.id === id);
-if (!s) return `<div class="card empty">${ic('info')}<b>세팅을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 세팅이에요.</span><button class="btn" data-a="go" data-v="setup">세팅 목록으로</button></div>`;
+if (!s) return nfCard('세팅을 찾을 수 없어요', '지워졌거나 다른 사용자의 세팅이에요.', 'setup', '세팅 목록으로');
 const last = stLast(s.ex), others = T.setup.gyms.filter(g => g.id !== s.gym), f = forms.sd && forms.sd.id === id ? forms.sd : (forms.sd = { id, to: '', err: '' }), sh = T.setup.sent.filter(x => x.sid === id);
 return `${s.chk ? `<div class="card t16alert mb4" role="alert"><p class="fw7">${ic('info')} 다시 확인해 주세요</p><p class="fs3 mt1 mb3">${esc(s.chk)}</p><div class="t3b"><button class="btn sm sec" data-a="go" data-v="setupin:${s.id}">${ic('edit')}세팅 고치기</button><button class="btn sm ghost" data-a="tsuok" data-v="${s.id}">그대로 맞아요</button></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${esc(stGym(s.gym))} · ${relDay(s.upd)} 적음</p><h2 class="fs6 mt1 mb3">${esc(s.ex)}</h2>
@@ -3983,7 +3983,7 @@ return `<section class="card" aria-label="수영 기록 남기기"><div class="c
 }
 function scrSwimD(id) {
 const r = T.swim.list.find(x => x.id === id);
-if (!r) return `<div class="card empty">${ic('info')}<b>수영 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="swim">수영 기록으로</button></div>`;
+if (!r) return nfCard('수영 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'swim', '수영 기록으로');
 const p = swPace(r), b = swBest(r.st, r.id), fr = U.wmFresh === id, f = forms.wx && forms.wx.id === id ? forms.wx : (forms.wx = { id, to: '', err: '' }), sh = T.swim.sent.filter(x => x.rid === id);
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${b != null && p < b ? `${swN(SWST, r.st)} 최고 페이스예요!` : '수영 기록을 남겼어요'}</b><br><span>${fmt(swM(r))}m · ${mmss(r.sec)} · 100m ${mmss(p)}</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${relDay(r.d)} · ${r.pool}m 풀 · ${swN(SWFEEL, r.feel)}${r.src === 'watch' ? ' · 워치에서 들어온 기록' : ''}</p><h2 class="fs6 mt1 mb3">${swN(SWST, r.st)} <span class="num">${fmt(swM(r))}m</span></h2>
@@ -4033,7 +4033,7 @@ return `${intro}
 }
 function scrPlanIn(id) {
 const ed = id && id !== 'new' ? T.plan.list.find(x => x.id === id) : null;
-if (id && id !== 'new' && !ed) return `<div class="card empty">${ic('info')}<b>계획을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 계획이에요.</span><button class="btn" data-a="go" data-v="plan">계획 목록으로</button></div>`;
+if (id && id !== 'new' && !ed) return nfCard('계획을 찾을 수 없어요', '지워졌거나 다른 사용자의 계획이에요.', 'plan', '계획 목록으로');
 const f = forms.pi && forms.pi.id === (ed ? ed.id : 'new') ? forms.pi : (forms.pi = ed ? { id: ed.id, days: [...ed.days], when: ed.when, where: ed.where, what: ed.what, mini: ed.mini, ifs: [0, 1, 2].map(i => ed.ifs[i] ? [...ed.ifs[i]] : ['', '']), err: {} } : { id: 'new', days: [], when: '', where: '', what: '', mini: '', ifs: [['', ''], ['', ''], ['', '']], err: {} }), e = f.err;
 const fld = (k, lb, ph, mx, help) => `<div class="fld"><label for="pi-${k}">${lb}</label><input id="pi-${k}" class="inp" maxlength="${mx}" placeholder="${ph}" value="${esc(f[k])}" data-in="pi${k}" ${e[k] ? `aria-invalid="true" aria-describedby="pi-${k}-e"` : help ? `aria-describedby="pi-${k}-h"` : ''}>${help && !e[k] ? `<small class="mut fs1" id="pi-${k}-h">${help}</small>` : ''}${e[k] ? `<p class="err" id="pi-${k}-e">${e[k]}</p>` : ''}</div>`;
 return `<section class="card" aria-label="${ed ? '계획 고치기' : '새 계획'}"><div class="ch"><h2>${ed ? '계획 고치기' : '새 계획'}</h2></div>
@@ -4048,7 +4048,7 @@ return `<section class="card" aria-label="${ed ? '계획 고치기' : '새 계�
 }
 function scrPlanD(id) {
 const p = T.plan.list.find(x => x.id === id);
-if (!p) return `<div class="card empty">${ic('info')}<b>계획을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 계획이에요.</span><button class="btn" data-a="go" data-v="plan">계획 목록으로</button></div>`;
+if (!p) return nfCard('계획을 찾을 수 없어요', '지워졌거나 다른 사용자의 계획이에요.', 'plan', '계획 목록으로');
 const s = pnStat(p), td = p.on && p.days.includes(T0.getDay()), f = forms.pd && forms.pd.id === id ? forms.pd : (forms.pd = { id, to: '', err: '' }), sh = T.plan.sent.filter(x => x.pid2 === id);
 return `<div class="card mb4"><p class="mut fs2">${p.on ? '진행 중인 계획' : '잠시 쉬는 계획'} · ${md(p.made)}부터</p><p class="t17sen" style="font-size:1.1875rem;margin:4px 0 10px">${esc(plSent(p))}</p>
     <div class="kv"><div><b class="num">${s.rate}%</b><span>최근 4주 지킴</span></div><div><b class="num">${s.streak}번</b><span>연속 지킴</span></div><div><b class="num">${s.mini}번</b><span>최소 버전</span></div></div>
@@ -4286,7 +4286,7 @@ return `<section class="card" aria-label="새 도시락 적기"><div class="ch">
 }
 function scrPrepD(id) {
 const b = T.prep.list.find(x => x.id === id);
-if (!b) return `<div class="card empty">${ic('info')}<b>도시락을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="prep">밀프렙으로</button></div>`;
+if (!b) return nfCard('도시락을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'prep', '밀프렙으로');
 const l = mpLeft(b), n = mpDays(b), slot = U.mpSlot || (new Date().getHours() < 10 ? 'b' : new Date().getHours() < 15 ? 'l' : 'd'), fr = U.mpFresh === id;
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>도시락을 적어 두었어요</b><br><span>${b.cnt}개 · ${tN(MPST, b.st)} · ${mpExp(b) === TODAY ? '오늘까지' : md(mpExp(b)) + '까지'}</span></div></div>` : ''}
   ${l && n < 0 ? `<div class="card t16alert mb4" role="alert"><p class="fw7">${ic('info')} 보관 기한이 ${-n}일 지났어요</p><p class="fs3 mt1">${tN(MPST, b.st)} ${mpKeep(b)}일이 지났어요. 남은 ${l}개는 먹지 말고 버리는 걸 권해요.</p><button class="btn sec sm mt3" data-a="mprtoss" data-v="${b.id}">${ic('trash')}남은 ${l}개 버렸어요</button></div>` : ''}
@@ -4351,7 +4351,7 @@ return `<section class="card" aria-label="새 사진 찍기"><div class="ch"><h2
 }
 function scrPicD(id) {
 const s = T.pic.list.find(x => x.id === id);
-if (!s) return `<div class="card empty">${ic('info')}<b>사진을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 사진이에요.</span><button class="btn" data-a="go" data-v="pic">눈바디로</button></div>`;
+if (!s) return nfCard('사진을 찾을 수 없어요', '지워졌거나 다른 사용자의 사진이에요.', 'pic', '눈바디로');
 const O = eySort().filter(x => x.pose === s.pose && x.id !== s.id), cmp = O.find(x => x.id === U.eyCmp) || O[O.length - 1], hid = T.pic.hide && !U.eyShow, fr = U.eyFresh === id;
 const f = forms.nbd && forms.nbd.id === id ? forms.nbd : (forms.nbd = { id, to: '', err: '' }), sh = T.pic.sent.filter(x => x.sid === id), mode = U.eyMode || 'side';
 const [a, b] = cmp && cmp.d > s.d ? [cmp, s] : [s, cmp];
@@ -4421,7 +4421,7 @@ return `<section class="card" aria-label="경기 기록 남기기"><div class="c
 }
 function scrClubD(id) {
 const g = T.club.list.find(x => x.id === id);
-if (!g) return `<div class="card empty">${ic('info')}<b>경기 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="club">동호회 경기로</button></div>`;
+if (!g) return nfCard('경기 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'club', '동호회 경기로');
 const fr = U.cbFresh === id, f = forms.cbd && forms.cbd.id === id ? forms.cbd : (forms.cbd = { id, to: '', err: '' }), sh = T.club.sent.filter(x => x.gid === id), ld = cbLoad(g), hard = g.rpe >= 7 || g.min >= 120;
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>경기 기록을 남겼어요</b><br><span>${tN(CBSP, g.sp)} ${g.min}분 · 운동량 ${fmt(ld)}</span></div></div>` : ''}
   <div class="card mb4"><p class="mut fs2">${relDay(g.d)}${T.club.name && g.sp === T.club.sp ? ` · ${esc(T.club.name)}` : ''}</p><h2 class="fs6 mt1 mb3">${tN(CBSP, g.sp)} <span class="num">${g.min}분</span></h2>
@@ -4673,7 +4673,7 @@ return `<section class="card" aria-label="새 산행 계획"><div class="ch"><h2
 }
 function scrHikeD(id) {
 const p = T.hike.list.find(x => x.id === id);
-if (!p) return `<div class="card empty">${ic('info')}<b>산행 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="hike">등산으로</button></div>`;
+if (!p) return nfCard('산행 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'hike', '등산으로');
 const c = hkPlan(p), fr = U.hkFresh === id, f = forms.hkd && forms.hkd.id === id ? forms.hkd : (forms.hkd = { id, to: p.who || '', min: '', knee: 0, err: '', merr: '' }), sh = T.hike.sent.filter(x => x.pid === id);
 const tl = [['출발', c.st], ['정상 도착 예상', c.top], ['돌아설 시각 (늦어도 이때까지 정상)', c.turn, 1], ['하산 완료 예상', c.end], ['하산 마감 (일몰 1시간 전)', c.dl, 1]].sort((a, b) => a[1] - b[1]);
 return `${fr ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>산행 계획을 저장했어요</b><br><span>${mdw(p.d)} ${m2ko(c.st)} 출발 · 예상 ${durKo(c.est)}</span></div></div>` : ''}
@@ -4731,7 +4731,7 @@ return `${intro}
 }
 function scrSitD(k) {
 const m = SITMV.find(x => x[0] === k);
-if (!m) return `<div class="card empty">${ic('info')}<b>동작을 찾을 수 없어요</b><span>목록에서 다시 골라 주세요.</span><button class="btn" data-a="go" data-v="sit">자리에서 일어나기로</button></div>`;
+if (!m) return nfCard('동작을 찾을 수 없어요', '목록에서 다시 골라 주세요.', 'sit', '자리에서 일어나기로');
 const n = T.sit.log.filter(x => x.m === k).length, steps = { calf: ['발을 골반 너비로 벌리고 서요', '책상을 가볍게 잡아요', '2초 동안 발뒤꿈치를 올리고 2초 동안 내려요'], squat: ['의자 앞에 서서 발을 어깨너비로 벌려요', '엉덩이를 뒤로 빼며 의자에 닿을 듯 앉아요', '닿기 직전에 발바닥으로 밀고 일어나요'], chest: ['일어나서 양손을 등 뒤로 깍지 껴요', '어깨를 뒤로 모으고 가슴을 내밀어요', '20초 버티고 쉬었다가 한 번 더 해요'], walk: ['컵을 들고 정수기까지 걸어가요', '돌아올 때 조금 돌아서 와요', '2분이 안 되면 복도를 한 바퀴 더 걸어요'], stair: ['가까운 계단으로 가요', '난간을 잡고 한 층 올라가요', '천천히 내려와요'], neck: ['일어나서 어깨를 뒤로 크게 5번 돌려요', '귀를 어깨 쪽으로 기울여 10초씩 버텨요', '턱을 살짝 당기고 숨을 크게 쉬어요'] }[k];
 return `<div class="card mb4"><p class="mut fs2">2분 동작 · ${m[3]}</p><h2 class="fs6 mt1 mb3">${m[1]}</h2><p class="mb3">${m[2]}</p>
     <ol class="t21tl t21steps" aria-label="순서">${steps.map((x, i) => `<li><span class="num">${i + 1}</span><span>${x}</span></li>`).join('')}</ol>
@@ -4760,7 +4760,7 @@ return `${intro}
 }
 function scrBagD(id) {
 const k = bgFind(id);
-if (!k) return `<div class="card empty">${ic('info')}<b>가방을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 가방이에요.</span><button class="btn" data-a="go" data-v="bag">운동 가방으로</button></div>`;
+if (!k) return nfCard('가방을 찾을 수 없어요', '지워졌거나 다른 사용자의 가방이에요.', 'bag', '운동 가방으로');
 const d = k.items.filter(x => x.c).length, f = forms.bgd && forms.bgd.id === id ? forms.bgd : (forms.bgd = { id, to: '', err: '', miss: [], in: '', inErr: '' }), sh = T.bag.sent.filter(x => x.kid === id), un = k.items.filter(x => !x.c);
 return `${U.bgFresh === id ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${esc(k.n)} 가방을 만들었어요</b><br><span>기본 ${k.items.length}개를 넣어 두었어요. 내 것에 맞게 더하고 빼세요.</span></div></div>` : ''}
   ${k.out.length ? `<div class="card t16alert mb4"><p class="fw7">${ic('info')} 다녀와서 할 일 ${k.out.length}개가 남았어요</p><p class="fs3 mt1">${k.out.map(esc).join(', ')}</p><button class="btn sec sm mt3" data-a="go" data-v="bag">할 일 보기</button></div>` : ''}
@@ -4782,7 +4782,7 @@ return `${U.bgFresh === id ? `<div class="result" role="status">${ic('check')}<d
 function wBag() { const K = T.bag.kits, O = bgOut();
 if (!K.length) return `<p class="mut fs2 mb3">헬스·수영 가방에 챙길 것을 적어 두면 나가기 전에 확인할 수 있어요.</p><button class="btn sec wide" data-a="go" data-v="bag">${ic('bag')}가방 만들기</button>`;
 const k = K.find(x => x.gone) || K[0];
-return `<p class="fs5 fw7 mb1">${O.length ? `다녀와서 할 일 ${O.length}개` : `${esc(k.n)} 가방 ${k.items.filter(x => x.c).length} / ${k.items.length}`}</p><p class="mut fs2 mb3">${O.length ? esc(O[0].n) : K.map(x => x.n).join(' · ')}</p><button class="btn sec wide" data-a="go" data-v="${O.length ? 'bag' : 'bagd:' + k.id}">${ic('bag')}${O.length ? '할 일 보기' : '가방 챙기기'}</button>`; }
+return `<p class="fs5 fw7 mb1">${O.length ? `다녀와서 할 일 ${O.length}개` : `${esc(k.n)} 가방 ${k.items.filter(x => x.c).length} / ${k.items.length}`}</p><p class="mut fs2 mb3">${O.length ? esc(O[0].n) : K.map(x => esc(x.n)).join(' · ')  }</p><button class="btn sec wide" data-a="go" data-v="${O.length ? 'bag' : 'bagd:' + k.id}">${ic('bag')}${O.length ? '할 일 보기' : '가방 챙기기'}</button>`; }
 tload();
 Object.assign(SUB, { hike: ['등산 계획', 'mtn'], hikein: ['새 산행 계획', 'mtn'], hiked: ['산행', 'mtn'], sit: ['자리에서 일어나기', 'chair'], sitd: ['2분 동작', 'chair'], bag: ['운동 가방', 'bag'], bagd: ['가방 챙기기', 'bag'] });
 Object.assign(WFN, { hike: wHike, sit: wSit, bag: wBag });
@@ -4825,7 +4825,7 @@ it.push({ t: '새 산행 계획 (걸리는 시간 계산)', k: '기능', i: 'mtn
 { t: '데모 이벤트: 가방 챙기기 알림', k: '기능', i: 'bag', run: () => rtEmit('bag') });
 T.bag.kits.forEach(k => it.push({ t: `운동 가방: ${k.n}`, k: '기능', i: 'bag', run: () => go('bagd', k.id) }));
 }
-const workT21Strip = () => `<button class="card rowb lkc" data-a="go" data-v="bag"><span class="tic">${ic('bag')}</span><span class="grow"><b>운동 가방 챙기기</b><small>${T.bag.kits.length ? `${bgOut().length ? `다녀와서 할 일 ${bgOut().length}개 · ` : ''}${T.bag.kits.map(k => k.n).join(' · ')}` : '종목별 챙길 것 목록'}</small></span>${ic('chev')}</button>`;
+const workT21Strip = () => `<button class="card rowb lkc" data-a="go" data-v="bag"><span class="tic">${ic('bag')}</span><span class="grow"><b>운동 가방 챙기기</b><small>${T.bag.kits.length ? `${bgOut().length ? `다녀와서 할 일 ${bgOut().length}개 · ` : ''}${T.bag.kits.map(k => esc(k.n)).join(' · ')  }` : '종목별 챙길 것 목록'}</small></span>${ic('chev')}</button>`;
 function t21Bind() {
 const reF = reFEsc;
 const pick = (f, v, a, list) => { if (!f || !list.includes(v)) return; f.to = f.to === v ? '' : v; f.err = ''; reF(a, v); };
@@ -4992,7 +4992,7 @@ return `${intro}
 }
 function scrSwapD(i) {
 const n = saName(i);
-if (!n) return `<div class="card empty">${ic('info')}<b>동작을 찾을 수 없어요</b><span>대체 동작 정보가 없는 동작이에요.</span><button class="btn" data-a="go" data-v="swap">대체 동작으로</button></div>`;
+if (!n) return nfCard('동작을 찾을 수 없어요', '대체 동작 정보가 없는 동작이에요.', 'swap', '대체 동작으로');
 const S = T.swap, L = saAlts(n).filter(a => S.eq.includes(a.eq)), last = U.saFresh && S.log.find(x => x.id === U.saFresh), cs = cwSlot(new Date().getHours()), cv = cs >= 0 ? cwAvg(new Date().getDay(), cs) : null, live = D.active && D.active.ex.some(e => e.n === n);
 return `${last ? `<div class="result" role="status">${ic('check')}<div class="grow"><b>${esc(last.from)} 대신 ${esc(last.to)}${__jo(last.to, '(으)로')} 바꿨어요</b><br><span>${last.live ? '운동 중 기록에 바로 반영했어요. 세트·무게는 그대로예요.' : '오늘 이 루틴을 시작하면 바꾼 동작으로 들어가요.'}</span>
     <p class="lbl mt3 mb2" id="sa-rt-l">해 보니 어땠나요?</p><div class="chips" role="group" aria-labelledby="sa-rt-l"><button class="chip" data-a="sarate" data-v="1" aria-pressed="${last.ok === 1}">괜찮았어요</button><button class="chip" data-a="sarate" data-v="0" aria-pressed="${last.ok === 0}">별로였어요</button></div></div></div>` : ''}
@@ -5043,7 +5043,7 @@ return `${intro}
 }
 function scrWearD(id) {
 const x = T.wear.log.find(y => y.id === id);
-if (!x) return `<div class="card empty">${ic('info')}<b>옷차림 기록을 찾을 수 없어요</b><span>지워졌거나 다른 사용자의 기록이에요.</span><button class="btn" data-a="go" data-v="wear">옷차림으로</button></div>`;
+if (!x) return nfCard('옷차림 기록을 찾을 수 없어요', '지워졌거나 다른 사용자의 기록이에요.', 'wear', '옷차림으로');
 return `<section class="card mb4" aria-label="그날 조건"><div class="ch"><h2>${mdw(x.d)}</h2></div><p class="fs3">${esc(wrSum(x))} · 강도 ${tN(WINT, x.int)}</p></section>
   <section class="card mb4" aria-label="그날 입은 옷">${wrResult(x)}</section>
   <section class="card mb4" aria-label="어땠나요"><div class="ch"><h2>어땠나요?</h2></div><p class="mut fs2 mb3">추웠다면 다음부터 한 겹 더, 더웠다면 한 겹 덜 골라 줘요.</p>

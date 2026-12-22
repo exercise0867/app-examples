@@ -1215,6 +1215,10 @@ clearTimeout(tsT); tsUndo = null; tsGo = fn;
 $('#ts').innerHTML = `<div class="toast"><span>${esc(msg)}</span><button type="button" data-a="tsGo">${label}</button></div>`;
 tsT = setTimeout(() => { $('#ts').innerHTML = ''; tsGo = null; }, 6000);
 }
+function rtAlert(a) {
+Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
+toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+}
 window.__rt = { get on() { return RT.on; }, get q() { return F.rt.q; }, set: rtSet, emit: rtEmit, flush: rtFlush };
 function nowDo(t) {
 if (!t) return null;
@@ -1826,8 +1830,8 @@ const polH = pol ? `<section class="card"><div class="ch"><h2>가입 정보</h2>
       <div class="dp-hd"><span class="k">${esc(INSP[pol.plan][0])}</span><b class="ps-big">${esc(pol.co)}</b><span class="sm num">증권번호 ${esc(pol.no)} · ${mdS(pol.start)}–${mdS(pol.end)}</span>
         <span class="tag ${iss.length ? 'warn' : ''}">${iss.length ? `확인할 것 ${iss.length}개` : '여행 기간·동행자 모두 맞아요'}</span></div>
       <p class="sm mt3">가입한 사람 ${pol.who.length}명 · ${pol.who.map(id => esc(first(mate(id).name))).join(', ')}</p></section>
-    ${iss.length ? `<section class="card"><div class="ch"><h2>빠진 곳 점검</h2></div><ul class="list">${iss.map(x => `<li><div class="li ps-li"><span class="ico c2">${ic('info')}</span><span class="grow"><b>${x.t}</b><span class="s">${x.s}</span></span>
-      <span class="acts"><button type="button" class="btn sm" data-a="insFix" data-v="${x.k}" data-k="${x.v || ''}">${x.fix}</button></span></div></li>`).join('')}</ul><p class="xs mut mt2">모의 화면이에요. 실제 변경은 보험사에 따로 신청해야 해요.</p></section>` : ''}
+    ${iss.length ? `<section class="card"><div class="ch"><h2>빠진 곳 점검</h2></div><ul class="list">${iss.map(x => `<li><div class="li ps-li"><span class="ico c2">${ic('info')}</span><span class="grow"><b>${esc(x.t)  }</b><span class="s">${x.s}</span></span>
+      <span class="acts"><button type="button" class="btn sm" data-a="insFix" data-v="${x.k}" data-k="${x.v || ''}">${esc(x.fix)}</button></span></div></li>`).join('')}</ul><p class="xs mut mt2">모의 화면이에요. 실제 변경은 보험사에 따로 신청해야 해요.</p></section>` : ''}
     <section class="card"><div class="ch"><h2>보장 범위</h2></div><ul class="list">${INSP[pol.plan][1].map(r => `<li><div class="li"><span class="ico">${ic('check')}</span><span class="grow"><b>${r[0]}</b><span class="s">${r[1]}</span></span></div></li>`).join('')}</ul>
       <div class="acts mt2"><button type="button" class="btn sm sec" data-a="go" data-v="sos">${ic('shield', 'sm')}긴급 지원 번호</button><button type="button" class="btn sm sec" data-a="insDel">${ic('trash', 'sm')}가입 정보 지우기</button></div></section>`
 : `<section class="card">${empty('umb', '이 여행 보험 정보가 없어요', '가입한 보험을 적어 두면 여행 기간·동행자가 빠졌는지 점검하고, 사고가 나면 청구 서류를 챙겨 드려요', `<button type="button" class="btn" data-a="insEdit">${ic('plus')}가입 정보 등록</button>`)}</section>`;
@@ -1942,8 +1946,7 @@ const c = netCalc(t), x = c.per.find(r => r.p === 'wifi') || c.per.find(r => r.p
 if (!x) { toast('데이터를 고른 사람이 없어요'); return; }
 a = { cat: 'plan', title: x.p === 'wifi' ? '포켓 와이파이 오늘 데이터를 80% 썼어요' : `${first(x.m.name)}님 eSIM 오늘 데이터를 80% 썼어요`, body: '영상은 숙소 와이파이에서 보세요 (모의)', r: 'net' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer2 = aiAnswer;
@@ -2290,8 +2293,7 @@ if (!x) { toast('이미 모든 날을 대비하고 있어요'); return; }
 (F.wxalt.wx[t.id] = F.wxalt.wx[t.id] || {})[x.d] = 'storm'; t5Save('wxalt');
 a = { cat: 'plan', title: `${x.d + 1}일차 ${mdS(x.dt)}에 ${t.country === '베트남' ? '소나기' : '눈보라'} 예보가 나왔어요`, body: `야외 일정 ${x.its.length}개 · 실내 대안을 골라 두세요 (모의)`, r: 'wxalt' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer3 = aiAnswer;
@@ -2625,8 +2627,7 @@ F.diet.chk[pl.id] = 'ok'; t6Save('diet');
 const x = s.al.concat(s.no).map(q => DI[q][0]).join('·');
 a = { cat: 'safe', title: `${pl.name}에서 답이 왔어요`, body: `${x}${__jo(x, '이(가)')} 안 들어간 메뉴가 있대요 (모의)`, r: 'diet' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer5 = aiAnswer;
@@ -2992,8 +2993,7 @@ const tr = wpTrips().find(y => wpOf(y).money.some(m => !m.got)); if (!tr) { toas
 const m = wpOf(tr).money.find(y => !y.got); m.got = true; t8Save('wrap');
 a = { cat: 'money', title: `${m.n} ${won(m.amt)}이 들어왔어요`, body: `${tr.name} · 돌아와서 마무리에서 확인하세요 (모의)`, r: 'wrap' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer6 = aiAnswer;
@@ -3362,8 +3362,7 @@ const w = bgWins(t).find(x => { const p = bgP(x); return p && p.m === 'hotel' &&
 const p = bgP(w); p.ask = Object.assign(p.ask || { id: 'bq' + Date.now(), at: '방금' }, { ans: true }); delete p.ask.pend; t9Save('bag');
 a = { cat: 'book', title: `${w.place}에서 체크인 전에 짐을 맡아 준대요`, body: `${w.day + 1}일차 ${w.from}부터 · 안내 데스크에 맡기세요 (모의)`, r: 'bag' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer8 = aiAnswer;
@@ -3525,7 +3524,7 @@ const board = `<section class="card"><div class="ch"><h2>빙고 판</h2><button 
       <div class="bn-grid" role="group" aria-label="빙고 판 3×3, 찍은 칸 ${n}개">${b.cells.map((c, i) => `<button type="button" class="bn-cell${c.who ? ' on' : ''}${on.has(i) ? ' ln' : ''}" data-a="bnCell" data-v="${i}" aria-label="${esc(c.t)}, ${c.who ? `${esc(first(mate(c.who).name))} 찍음` : '아직 안 찍음'}${on.has(i) ? ', 빙고 줄' : ''}"><b>${esc(c.t)}</b>${c.who ? `<span class="bn-st">${ic('check', 'sm')}${esc(first(mate(c.who).name))}</span>` : `<span class="s h">${esc(c.h)}</span>`}</button>`).join('')}</div>
       <div class="acts mt3"><button type="button" class="btn sm sec" data-a="bnMix">${ic('swap', 'sm')}칸 섞기</button><button type="button" class="btn sm sec" data-a="bnClear" ${n ? '' : 'disabled'}>${ic('reset', 'sm')}새 판으로</button><button type="button" class="btn sm sec" data-a="bnShare">${ic('share', 'sm')}판 보내기</button></div>
       <p class="xs mut mt2">칸을 누르면 누가 했는지 찍거나 취소할 수 있어요.</p></section>`;
-const rank = `<section class="card"><div class="ch"><h2>누가 많이 찍었나</h2></div><ul class="list bn-rank">${t.mates.slice().sort((a, z) => (cnt[z] || 0) - (cnt[a] || 0)).map(id => `<li><div class="li ps-li">${av(mate(id))}<span class="grow"><b>${esc(mate(id).name)}</b><span class="s">${cnt[id] ? b.cells.filter(c => c.who === id).map(c => c.t).slice(0, 2).join(' · ') + (cnt[id] > 2 ? ` 외 ${cnt[id] - 2}칸` : '') : '아직 없어요'}</span></span><span class="tag ${cnt[id] ? '' : 'mutd'}">${cnt[id] || 0}칸</span></div></li>`).join('')}</ul></section>`;
+const rank = `<section class="card"><div class="ch"><h2>누가 많이 찍었나</h2></div><ul class="list bn-rank">${t.mates.slice().sort((a, z) => (cnt[z] || 0) - (cnt[a] || 0)).map(id => `<li><div class="li ps-li">${av(mate(id))}<span class="grow"><b>${esc(mate(id).name)}</b><span class="s">${cnt[id] ? b.cells.filter(c => c.who === id).map(c => esc(c.t)  ).slice(0, 2).join(' · ') + (cnt[id] > 2 ? ` 외 ${cnt[id] - 2}칸` : '') : '아직 없어요'}</span></span><span class="tag ${cnt[id] ? '' : 'mutd'}">${cnt[id] || 0}칸</span></div></li>`).join('')}</ul></section>`;
 const sent = F.bingo.sent.filter(x => x.trip === t.id);
 const sh = sent.length ? `<section class="card"><div class="ch"><h2>보낸 판</h2></div><ul class="list">${sent.slice(0, 3).map(a => `<li><div class="li ps-li"><span class="ico">${ic('share')}</span><span class="grow"><b>${esc(a.txt)}</b><span class="s">${esc(a.at)}</span></span><span class="tag ${a.pend ? 'warn' : ''}">${a.pend ? '보낼 예정' : '보냄'}</span></div></li>`).join('')}</ul></section>` : '';
 return `<div class="grid2"><div class="stack">${sum}${board}</div><div class="stack">${rank}${sh}</div></div>`;
@@ -3677,8 +3676,7 @@ Object.assign(b.cells[i], { who: w, at: todayS(), memo: '' }); t10Save('bingo');
 const n1 = bnLines(b).length;
 a = { cat: 'mate', title: `${first(mate(w).name)}님이 ‘${b.cells[i].t}’ 칸을 찍었어요`, body: n1 > n0 ? `빙고 ${n1}줄 완성! · ${b.prize}` : `${bnN(b)}/9칸 · 여행 빙고`, r: 'bingo' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer9 = aiAnswer;
@@ -3850,7 +3848,6 @@ const RC_PART = [['front', '앞 범퍼'], ['rear', '뒤 범퍼'], ['left', '왼�
 const RC_FUEL = { full: '가득 채워 반납', same: '받은 만큼 채워 반납' };
 const rcCar = t => t ? F.rcar.list.find(c => c.trip === t.id) || null : null;
 const rcKids = t => t.mates.filter(apKid).length;
-const rcAt = (t, day, tm) => { const d = pd(tripDays(t)[Math.min(day, tripDays(t).length - 1)]); const m = hm(tm); d.setHours(Math.floor(m / 60), m % 60); return d; };
 function rcNeed(t, c) {
 const ds = Object.keys(c.drv), out = [];
 ds.forEach((id, i) => { const d = c.drv[id]; out.push([!!d.idp, `${first(mate(id).name)} 국제운전면허증`], [!!d.lic, `${first(mate(id).name)} 한국 면허증 원본`]); if (i === 0) out.push([!!d.card, `${first(mate(id).name)} 본인 명의 카드`]); });
@@ -4052,8 +4049,7 @@ l.st = 'found'; delete l.pend; t12Save('leave');
 const b = D.bookings.find(x => x.id === l.bid);
 a = { cat: 'book', title: `숙소에서 ‘${l.n}’${__jo(l.n, '을(를)')} 찾았대요`, body: `${b ? b.title : '숙소'} · ${(LV_HOW[l.how] || LV_HOW.home)[0]} (모의)`, r: 'leave' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer10 = aiAnswer;
@@ -4415,8 +4411,7 @@ const l = shList(t).filter(y => !y.done), x = l.find(y => y.tm === 'gold' || y.t
 if (!x) { toast('해 질 녘에 찍을 장면이 없어요'); return; }
 a = { cat: 'plan', title: `30분 뒤 해가 져요 · ${x.n}`, body: `${t.city} 해 지는 시각 ${shSun(t)[1]} · ${x.pl || '장소 미정'} · 찍을 사람 ${first(mate(x.who).name)} (모의)`, r: 'shot' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer12 = aiAnswer;
@@ -4755,8 +4750,7 @@ if (!TF_RULE[t.cur]) { toast('이 여행은 면세 봉투가 없어요'); return
 const c = tfGet(t), b = tfBags(t, c), n = b.filter(x => !x.open).length;
 a = { cat: 'money', title: n ? `출국 전 면세 봉투 ${n}개를 확인하세요` : '출국 전 면세 영수증을 확인하세요', body: `${t.name} · 봉투는 뜯지 말고 기내 수하물로 (모의)`, r: 'tfree' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer16 = aiAnswer;
@@ -4924,7 +4918,7 @@ const t = T(); if (!t) return noTrip();
 const s = scGet(t), days = scDays(t), n = tripDays(t).length, nx = scNext(t, s);
 const sent = s.kids.filter(k => k.sent).length, reps = s.kids.filter(scHasRep), repd = reps.filter(k => k.repSent).length;
 const hd = `<section class="card"><div class="ch"><h2>학교 체험학습</h2><button type="button" class="btn sm" data-a="scNew">${ic('plus', 'sm')}아이 더하기</button></div>
-      <div class="dp-hd"><span class="k">${esc(t.name)} · ${t19Dt(pd(t.start))}~${t19Dt(pd(t.end))}</span><b class="ps-big">${s.kids.length ? nx.big : '학교 빠지는 아이가 없어요'}</b><span class="sm">${s.kids.length ? esc(nx.sub) : '아이와 함께 가면 체험학습 신청서와 보고서를 챙겨 드려요'}</span></div>
+      <div class="dp-hd"><span class="k">${esc(t.name)} · ${t19Dt(pd(t.start))}~${t19Dt(pd(t.end))}</span><b class="ps-big">${s.kids.length ? esc(nx.big)   : '학교 빠지는 아이가 없어요'}</b><span class="sm">${s.kids.length ? esc(nx.sub) : '아이와 함께 가면 체험학습 신청서와 보고서를 챙겨 드려요'}</span></div>
       <div class="stat3 mt3"><div><span>학교 빠지는 날</span><b>${days.length}일</b></div><div><span>신청·알림</span><b>${sent}/${s.kids.length}</b></div><div><span>결과 보고서</span><b>${reps.length ? `${repd}/${reps.length}` : '<span class="t19w">없음</span>'}</b></div></div></section>`;
 const row = k => { const m = mate(k.who), st = scSt(k), kd = SC_KIND[k.kind], left = scLeft(t, k), due = dDiff(TODAY, scDue(t, k)), nm = esc(first(m.name));
 return `<li><div class="li ps-li">${k.kind !== 'kinder' && k.sent ? `<button type="button" class="ckb" data-a="scOk" data-v="${k.id}" aria-pressed="${!!k.ok}" aria-label="${nm} 담임 승인 받음">${ic('check', 'sm')}</button>` : `<span class="ico ${kd[1]}">${ic('school')}</span>`}<span class="grow"><b>${esc(m.name)} · ${esc(k.org)}</b><span class="s">${kd[0]} · 보호자 ${esc(first(mate(k.guard).name))} · 빠지는 날 ${days.length}일${left != null ? ` · 올해 남는 날 ${left}일` : ''}</span>${k.purpose ? `<span class="s">목적 · ${esc(k.purpose)}</span>` : ''}
@@ -4948,7 +4942,7 @@ W.school = t => {
 if (!t) return '';
 const s = scGet(t), nx = scNext(t, s);
 return `<section class="card"><div class="ch"><h2>학교 체험학습</h2><button type="button" class="link" data-a="go" data-v="school">자세히</button></div><span class="sm mut">아이 ${s.kids.length}명 · 빠지는 날 ${scDays(t).length}일</span>
-    <div class="ps-big mt1">${s.kids.length ? nx.big : '학교 빠지는 아이 없음'}</div><p class="sm mut mt05">${s.kids.length ? esc(nx.sub) : '아이를 더하면 마감을 알려 드려요'}</p></section>`;
+    <div class="ps-big mt1">${s.kids.length ? esc(nx.big)   : '학교 빠지는 아이 없음'}</div><p class="sm mut mt05">${s.kids.length ? esc(nx.sub) : '아이를 더하면 마감을 알려 드려요'}</p></section>`;
 };
 function scForm(x) {
 const t = T(), adults = t.mates.filter(id => !/살/.test(mate(id).rel || '')), kids = t.mates.filter(id => /살/.test(mate(id).rel || '')), s = scGet(t);
@@ -5122,8 +5116,7 @@ a = { cat: 'book', title: `${b.title} 출발이 2시간 30분 늦어져요`, bod
 const r = F.kin.to[0]; if (!r) { toast('받는 사람이 없어요'); return; }
 a = { cat: 'mate', title: `${r.n}${__jo(r.n, '이(가)')} 안부를 물었어요`, body: '“잘 지내고 있니? 아이들 감기 조심하고” · 집에 알리기에서 답해 주세요 (모의)', r: 'kin' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer17 = aiAnswer;
@@ -5166,7 +5159,7 @@ if (!scFill(k)) { toast('배운 점을 하루 이상 적어 주세요'); scRepFo
 const ok = rtSend('school', k.id + '-r', '체험학습 보고서'); k.repSent = todayS(); if (ok) delete k.repPend; else k.repPend = true; scSv(); $('#pgT').focus();
 toast(ok ? `${first(mate(k.who).name)} 결과 보고서를 냈어요 · ${scFill(k)}일 치` : '오프라인이에요 · 연결되면 낼게요', () => { k.repSent = ''; delete k.repPend; t17Undo(k.id + '-r'); scSv(); }); },
 scDel: el => { const t = T(), s = scGet(t), k = scFind(el.dataset.v); if (!k) return;
-confirmMd({ t: `${first(mate(k.who).name)} 체험학습을 지울까요?`, d: '신청 상태와 보고서 메모도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = s.kids.indexOf(k); s.kids.splice(i, 1); t17Undo(k.id); t17Undo(k.id + '-r'); scSv(); $('#pgT').focus();
+confirmMd({ t: `${esc(first(mate(k.who).name))  } 체험학습을 지울까요?`, d: '신청 상태와 보고서 메모도 함께 지워져요.', ok: '지우기', danger: true }, () => { const i = s.kids.indexOf(k); s.kids.splice(i, 1); t17Undo(k.id); t17Undo(k.id + '-r'); scSv(); $('#pgT').focus();
 toast('체험학습을 지웠어요', () => { s.kids.splice(i, 0, k); scSv(); }); }); },
 dlNew: el => { if (S.r !== 'delay') go('delay'); const t = T(); if (!t) return; if (!dlFl(t).length) { toast('이 여행엔 항공 예약이 없어요'); return; } dlForm(null, el && el.dataset && el.dataset.v ? el.dataset.v : null); },
 dlEd: el => { const e = dlFind(el.dataset.v); if (e) dlForm(e); },
@@ -5580,8 +5573,7 @@ if (!o) { toast('이미 먹은 기록이 많아요'); return; }
 g.log.push(Object.assign({ id: 'mkl' + Date.now(), memo: '38.2도 (모의)', by }, o)); t21Save('medkit');
 a = { cat: 'safe', title: `${first(mate(by).name)}님이 ${first(mate(kid).name)}에게 ${kt.n}${__jo(kt.n, '을(를)')} 먹였어요`, body: `${o.day + 1}일차 ${o.time} · 같은 약은 ${mkWhen(mkAbs(o) + kt.gap * 60)}부터 (모의)`, r: 'medkit' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer19 = aiAnswer;
@@ -5943,8 +5935,7 @@ if (!z) { toast(K.length ? '잠 기록을 모두 적었어요' : '아이와 함�
 g.log[z[0] + '|' + z[1]] = 'good'; t24Save('nap');
 a = { cat: 'mate', title: `${first(mate(by).name)}님이 ${first(mate(z[0]).name)} 잠 기록을 적었어요`, body: `${z[1] + 1}일차 · 잘 잤어요 (모의)`, r: 'nap' };
 }
-Object.assign(a, { id: uid('a'), t: '방금', read: false }); D.alerts.unshift(a); save(); render();
-toastGo(a.title, '보기', () => { a.read = true; save(); go(a.r); });
+rtAlert(a);
 };
 window.__rt.emit = k => rtEmit(k);
 const aiAnswer21 = aiAnswer;

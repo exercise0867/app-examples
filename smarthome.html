@@ -40,7 +40,7 @@ box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', paw: 'M8 9a2 2 0 1 0 0-4 
 };
 const icw = (sz, sw) => sw >= 2.6 ? sw : sz <= 14 ? 2.2 : sz <= 18 ? 2 : 1.8;
 const ic = (n, sz = 22, sw = 1.8) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${icw(sz, sw)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const sw = (on, a, v = '', label = '켜기/끄기') => `<button class="sw ${on ? 'on' : ''}" data-a="${a}" data-v="${v}" aria-pressed="${on}" aria-label="${label}"></button>`;
+const sw = (on, a, v = '', label = '켜기/끄기') => `<button class="sw ${on ? 'on' : ''}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(label)}"></button>`;
 const mqDesk = matchMedia('(min-width: 1024px)');
 const AE = (trig, act, o = {}) => Object.assign({ trig, act, tm: 420, days: '매일', th: trig === 'hum' ? 35 : 36, cnd: '없음' }, o);
 const S = { page: 'dash', drawer: false, room: '전체', det: null, toast: null, flow: null, ed: null, cf: null, ep: '월', nf: '전체', load: null, at: 'scene', he: false, hw: null, fav: [1, 2, 8], cmd: null,
@@ -223,7 +223,7 @@ const HUB = [
 const ROOMS = () => ['전체', ...S.rooms];
 const FT = { auto: '자동화 편집', add: '기기 추가', mem: '구성원 권한', inv: '구성원 초대', scn: '장면', rooms: '방 관리', fw: '펌웨어 업데이트', fix: '문제 해결', away: '외출 모드', goal: '에너지 목표', ask: '1:1 문의',
   cons: '소모품 관리', hist: '사용 기록', pin: '임시 비밀번호', as: '고장 진단 · AS 접수', dset: '기기 설정' };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const curHome = () => S.homes.find(h => h.id === S.home);
 const TRG = [['time', '시간'], ['pm', '미세먼지'], ['hum', '습도'], ['away', '외출'], ['sunset', '일몰']];
 const TH = { pm: [5, 15, 80, '㎍/㎥ 이상'], hum: [5, 20, 60, '% 미만'] };
@@ -613,7 +613,7 @@ Object.assign(I, { moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z', pl
 const undoToast = (msg, f) => { toast(msg); S.undo = () => { f(); toast('되돌렸어요'); }; clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; S.undo = null; render(); }, 6000); };
 const hm24 = m => `${String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}:${String((((m % 1440) + 1440) % 1440) % 60).padStart(2, '0')}`;
 const durTxt = m => `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}`;
-const radios = (lab, a, L, cur, fmt = x => x) => `<div class="seg" role="radiogroup" aria-label="${lab}">${L.map(x => `<button class="${cur === x ? 'on' : ''}" data-a="${a}" data-v="${x}" role="radio" aria-checked="${cur === x}">${fmt(x)}</button>`).join('')}</div>`;
+const radios = (lab, a, L, cur, fmt = esc) => `<div class="seg" role="radiogroup" aria-label="${esc(lab)}">${L.map(x => `<button class="${cur === x ? 'on' : ''}" data-a="${a}" data-v="${esc(x)}" role="radio" aria-checked="${cur === x}">${fmt(x)}</button>`).join('')}</div>`;
 const SLP0 = () => ({ on: true, bed: 1380, wake: 420, days: '매일', skip: false, dimv: 30, acv: 26, sunv: 20, st: { dim: true, lock: true, ac: true, air: true, hum: false, sun: true, lr: true, water: true, acoff: false } });
 const SLS = [
 ['dim', 'b', () => S.dev.find(d => d.k === 'light' && d.room === '침실') || S.dev.find(d => d.k === 'light'), '침실 조명 서서히 끄기', o => `잠자리 ${o.dimv}분 전부터 밝기를 천천히 낮춰요`, 'dimv', [15, 30, 45], '분', o => o.bed - o.dimv],
@@ -645,7 +645,7 @@ return `<ol class="tl tl18" aria-label="수면·기상 루틴 미리보기">${ev
 function sleepHtml() {
 const o = slD(), sv = S.slp, E = slErr(o), dirty = slDirty(), m = slDur(o);
 const row = s => { const [c, x] = slDevSt(s), on = !!o.st[s[0]];
-return `<div class="setrow sl18"><div class="mw0"><span class="ct">${s[3]}</span><div class="mut">${s[4](o)}${c !== 'ok' ? ` · <span class="${c === 'bad' ? 'bad-t' : ''}">${x}</span>` : ''}</div>
+return `<div class="setrow sl18"><div class="mw0"><span class="ct">${s[3]}</span><div class="mut">${s[4](o)}${c !== 'ok' ? ` · <span class="${c === 'bad' ? 'bad-t' : ''}">${esc(x)  }</span>` : ''}</div>
       ${on && s[5] ? radios(`${s[3]} ${s[7] === '분' ? '시간' : '온도'}`, 'slval', s[6].map(v => `${s[5]}:${v}`), `${s[5]}:${o[s[5]]}`, v => v.split(':')[1] + s[7]) : ''}</div>${sw(on, 'slst', s[0], s[3])}</div>`; };
 const pm = (k, l) => `<div class="pm sl-pm"><button data-a="sltm" data-v="${k}:-30" aria-label="${l} 30분 앞당기기">−</button><b class="num">${ampm(o[k])}</b><button data-a="sltm" data-v="${k}:30" aria-label="${l} 30분 늦추기">+</button></div>`;
 return `<section class="crd fl" aria-label="수면·기상 루틴 켜기"><div class="nbt setrow"><div class="mw0"><b class="cth">${ic('moon', 16, 2)} 수면·기상 루틴</b><div class="mut">${sv.on ? `${slNext(sv)} · 동작 ${slOn(sv).length}개` : '꺼져 있어요 · 켜면 저장한 시간에 맞춰 침실을 준비해요'}</div></div>${sw(sv.on, 'slon', '', '수면·기상 루틴')}</div>
@@ -1015,10 +1015,6 @@ function lostBanner() {
 const L = S.dev.filter(d => d.lost); if (!L.length) return '';
 return `<div class="crd warnbox"><div class="row"><b>${ic('wifi', 16, 2)} ${esc(L[0].n)}${L.length > 1 ? ` 외 ${L.length - 1}대` : ''} 연결 끊김</b><button class="lnk" data-a="fix" data-v="${L[0].id}">문제 해결</button></div><div class="mut">2시간째 신호가 없어요. 자동화와 장면에서 이 기기는 건너뛰어요.</div></div>`;
 }
-function consBanner() {
-if (S.set.cn === false) return ''; const L = consLow(); if (!L.length) return '';
-return `<div class="crd warnbox"><div class="row"><b>${ic('drop', 16, 2)} ${esc(L[0].d.n)} ${L[0].n}${L.length > 1 ? ` 외 ${L.length - 1}개` : ''} 교체 시기</b><button class="lnk" data-a="cons" data-v="0">소모품 보기</button></div><div class="mut">남은 수명 ${L[0].p}% · 약 ${L[0].days}일 안에 바꿔 주세요.</div></div>`;
-}
 function roomsNoti() {
 return `<div class="rooms" role="tablist" aria-label="알림 종류">${['전체', '기기', '보안', '자동화', '에너지'].map(r => { const c = S.noti.filter(n => !n.r && (r === '전체' || n.k === r)).length;
 return `<button class="${S.nf === r ? 'on' : ''}" data-a="nf" data-v="${r}" role="tab" aria-selected="${S.nf === r}">${r}${c ? ` · ${c}` : ''}</button>`; }).join('')}</div>`;
@@ -1185,7 +1181,7 @@ else if (th) trig = `<div class="pm"><button data-a="eth" data-v="-1" aria-label
 else trig = `<div class="mut">${e.trig === 'away' ? '구성원 4명의 위치가 모두 집 반경 300m 밖이면 실행돼요.' : '오늘 일몰은 오후 6:02예요. 날짜에 따라 자동으로 바뀌어요.'}</div>`;
 return wrap(`<div class="crd fl"><b>1. 언제 · IF</b><div class="seg wrap">${TRG.map(([k, l]) => `<button class="${e.trig === k ? 'on' : ''}" data-a="etrig" data-v="${k}">${l}</button>`).join('')}</div>${trig}</div>
       <div class="crd fl"><b>2. 추가 조건 · AND</b><div class="seg wrap">${CND.map(k => `<button class="${e.cnd === k ? 'on' : ''}" data-a="ecnd" data-v="${k}">${k}</button>`).join('')}</div></div>
-      <div class="crd fl"><div class="row"><b class="ct">3. 실행 · THEN</b><span class="mut">${e.act.length}개 선택</span></div>${ACTS.map((t, i) => `<div class="setrow"><span class="ct">${t}</span>${sw(e.act.includes(t), 'eact', i, t)}</div>`).join('')}${e.act.filter(t => !ACTS.includes(t)).map(t => `<div class="setrow"><span class="ct">${esc(t)} <span class="ai-tag">${ic('spark', 11, 2)}AI</span></span>${sw(true, 'eactx', esc(t), t + ' 빼기')}</div>`).join('')  }</div>
+      <div class="crd fl"><div class="row"><b class="ct">3. 실행 · THEN</b><span class="mut">${e.act.length}개 선택</span></div>${ACTS.map((t, i) => `<div class="setrow"><span class="ct">${t}</span>${sw(e.act.includes(t), 'eact', i, t)}</div>`).join('')}${e.act.filter(t => !ACTS.includes(t)).map(t => `<div class="setrow"><span class="ct">${esc(t)} <span class="ai-tag">${ic('spark', 11, 2)}AI</span></span>${sw(true, 'eactx', t, t + ' 빼기')  }</div>`).join('')  }</div>
       <div class="crd"><div class="ift"><span><i>IF</i>${trigTxt(e)}</span>${e.cnd !== '없음' ? `<span><i>AND</i>${e.cnd}</span>` : ''}<span><i class="th">THEN</i>${e.act.join(' · ') || '<span class="mut">동작을 골라 주세요</span>'}</span></div></div>
       <button class="cta" data-a="esave" ${e.act.length ? '' : 'disabled'}>${e.idx === null ? '자동화 저장' : '변경 사항 저장'}</button>
       <button class="pw" data-a="etest" ${e.act.length ? '' : 'disabled'}>지금 한 번 실행해 보기</button>
@@ -1215,14 +1211,14 @@ return wrap(`<div class="crd"><div class="mem"><div class="av" style="background
       ${me ? `<div class="crd mut">관리자는 모든 기기와 설정을 관리할 수 있어요. 관리자 권한은 다른 구성원에게 넘긴 뒤에 바꿀 수 있어요.</div>` : `
       <div class="crd fl"><b>역할</b><div class="seg">${['관리자', '구성원', '게스트'].map(r => `<button class="${m.role === r ? 'on' : ''}" data-a="mrole" data-v="${r}">${r}</button>`).join('')}</div>
         ${m.role === '게스트' ? `<div class="row"><span class="mut">사용 기간</span><div class="seg">${['10.15', '10.31', '11.30'].map(u => `<button class="${m.until === u ? 'on' : ''}" data-a="muntil" data-v="${u}">${u}까지</button>`).join('')}</div></div>` : ''}</div>
-      <div class="crd fl"><div class="row"><b class="ct">사용할 수 있는 기기</b><span class="mut">${m.devs.length}/${S.dev.length}대</span></div>${S.dev.map(d => `<div class="setrow"><span class="ct">${d.n} <span class="mut">${d.room}</span></span>${sw(m.devs.includes(d.id), 'mdev', d.id, d.n + ' 권한')}</div>`).join('')}</div>
+      <div class="crd fl"><div class="row"><b class="ct">사용할 수 있는 기기</b><span class="mut">${m.devs.length}/${S.dev.length}대</span></div>${S.dev.map(d => `<div class="setrow"><span class="ct">${esc(d.n)} <span class="mut">${esc(d.room)  }</span></span>${sw(m.devs.includes(d.id), 'mdev', d.id, d.n + ' 권한')}</div>`).join('')}</div>
       <button class="pw" data-a="mdel">${ic('trash', 16)} 우리집에서 내보내기</button>`}`, m.n, '권한과 사용 기기');
 }
 if (f.t === 'inv') {
 let h = steps(f.step, 3);
 if (f.step === 1) h += `<div class="crd fl"><b>어떤 권한으로 초대할까요?</b>${[['구성원', '모든 기기 사용 · 자동화 편집 가능'], ['게스트', '정한 기간 동안 고른 기기만 사용']].map(([r, d]) => `<button class="mem nrow ${f.role === r ? 'sel' : ''}" data-a="irole" data-v="${r}" aria-pressed="${f.role === r}"><div class="av" style="background:${r === '구성원' ? '#6FA8FF' : '#C9A5F0'}">${ic('users', 18)}</div><div><b>${r}</b><div class="mut">${d}</div></div>${f.role === r ? `<span class="role">${ic('check', 14, 2.6)} 선택</span>` : ''}</button>`).join('')}</div><button class="cta" data-a="inext">다음</button>`;
 else if (f.step === 2) h += `${f.role === '게스트' ? `<div class="crd fl"><b>사용 기간</b><div class="seg">${['10.15', '10.31', '11.30'].map(u => `<button class="${f.until === u ? 'on' : ''}" data-a="iuntil" data-v="${u}">${u}까지</button>`).join('')}</div></div>` : ''}
-      <div class="crd fl"><div class="row"><b class="ct">사용할 수 있는 기기</b><span class="mut">${f.devs.length}대</span></div>${S.dev.map(d => `<div class="setrow"><span class="ct">${d.n} <span class="mut">${d.room}</span></span>${sw(f.devs.includes(d.id), 'idev', d.id, d.n)}</div>`).join('')}</div>
+      <div class="crd fl"><div class="row"><b class="ct">사용할 수 있는 기기</b><span class="mut">${f.devs.length}대</span></div>${S.dev.map(d => `<div class="setrow"><span class="ct">${esc(d.n)} <span class="mut">${esc(d.room)  }</span></span>${sw(f.devs.includes(d.id), 'idev', d.id, d.n)}</div>`).join('')}</div>
       <button class="cta" data-a="imake" ${f.devs.length ? '' : 'disabled'}>초대 링크 만들기</button><button class="pw" data-a="iback">이전</button>`;
 else h += `<div class="dial"><div>${ic('link', 38)}<b class="n20">링크 준비 완료</b><small>48시간 동안 유효</small></div></div>
       <div class="crd"><div class="row"><span class="num ct" style="word-break:break-all">house.example/i/K7Q2-${f.role === '게스트' ? 'G' : 'M'}9</span><button class="pw" style="width:auto;padding:8px 14px" data-a="icopy">복사</button></div><div class="mt6 mut">${f.role}${f.role === '게스트' ? ` · ${f.until}까지` : ''} · 기기 ${f.devs.length}대</div></div>
@@ -1376,7 +1372,7 @@ FMAP.forEach((x, j) => add20({ g: '화면·기능', l: x.n, d: x.d, i: x.i, a: x
 AT.forEach(([k, n]) => add20({ g: '화면·기능', l: `자동화 › ${n}`, d: '', i: 'flow', a: 'page', v: 'auto:' + k }));
 S.dev.forEach(d => L.push({ g: '기기', l: d.n, d: `${d.room} · ${dStat(d)}`, i: DIC[d.k], a: 'cdev', v: d.id, k: KN[d.k] }));
 S.rooms.forEach(r => L.push({ g: '방', l: r, d: `기기 ${S.dev.filter(d => d.room === r).length}대`, i: 'grid', a: 'croom', v: r }));
-scnList().forEach((c, i) => L.push({ g: '장면', l: `${c.n} 장면 실행`, d: c.d.replace(/<[^>]+>/g, ''), i: 'scene', a: 'scene', v: i }));
+scnList().forEach((c, i) => L.push({ g: '장면', l: `${c.n} 장면 실행`, d: c.d.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" })[m])  , i: 'scene', a: 'scene', v: i }));
 S.autos.forEach((x, i) => L.push({ g: '자동화', l: x.i, d: x.t, i: 'flow', a: 'cauto', v: i }));
 S.mem.forEach(m => L.push({ g: '구성원', l: m.n, d: roleTxt(m), i: 'users', a: 'cmem', v: m.id }));
 if (String(q || '').trim()) CONCEPTS.forEach(([id, n, era]) => L.push({ g: '디자인', l: `디자인: ${n}`, d: id === concept ? `${era} · 사용 중` : era, sw: id, a: 'cconcept', v: id, k: `컨셉 테마 디자인 ${n} ${n.replace(/\s+/g, '')}` }));
@@ -1564,7 +1560,7 @@ airm: v => { const d = S.dev.find(x => x.id === S.det); d.v = v; d.on = true; },
 hotlock: () => { const d = S.dev.find(x => x.id === S.det); d.v = d.v === '온수 잠금' ? '온수 사용 가능' : '온수 잠금'; },
 saver: () => S.saver = !S.saver,
 scene: v => { const c = scnList()[+v]; if (!c) return; const b = JSON.stringify(S.dev.map(d => [d.on, d.v])); c.f(S.dev.filter(d => !d.lost)); const a = S.dev.map(d => [d.on, d.v]), bb = JSON.parse(b);
-const n = a.filter((x, i) => JSON.stringify(x) !== JSON.stringify(bb[i])).length; S.dev.forEach((d, i) => { if (JSON.stringify(a[i]) !== JSON.stringify(bb[i])) dlog(d, 'auto', `${c.n} 장면 실행`); }); toast(`${c.n} 장면 실행 · 기기 ${n}대 변경`); logEv('기기', `${esc(c.n)} 장면 실행`, `기기 ${n}대 변경 · 엄마`, ['page', 'auto:scene']); },
+const n = a.filter((x, i) => JSON.stringify(x) !== JSON.stringify(bb[i])).length; S.dev.forEach((d, i) => { if (JSON.stringify(a[i]) !== JSON.stringify(bb[i])) dlog(d, 'auto', `${c.n} 장면 실행`); }); toast(`${c.n} 장면 실행 · 기기 ${n}대 변경`); logEv('기기', `${c.n} 장면 실행`, `기기 ${n}대 변경 · 엄마`, ['page', 'auto:scene']); },
 auto: v => S.autos[+v].on = !S.autos[+v].on,
 addauto: () => { S.ed = Object.assign(AE('time', []), { idx: null }); S.flow = { t: 'auto' }; window.scrollTo(0, 0); },
 aedit: v => { S.ed = Object.assign(JSON.parse(JSON.stringify(S.autos[+v].e)), { idx: +v }); S.flow = { t: 'auto' }; window.scrollTo(0, 0); },
@@ -1589,13 +1585,13 @@ froom: v => S.flow.room = v,
 fname: v => S.flow.ni = +v,
 fconnect: () => { const f = S.flow, p = FOUND[f.pick], id = Math.max(0, ...S.dev.map(d => d.id)) + 1, n = addNames(f)[f.ni];
 S.dev.push({ id, n, room: f.room, k: p.k, on: false, v: p.k === 'air' ? '자동' : 50, md: p.md, nw: true });   S.mem.forEach(m => { if (m.role !== '게스트') m.devs.push(id); });
-p.used = true; f.id = id; f.step = 4; toast('새 기기를 연결했어요'); logEv('기기', `${esc(n)} 연결됨`, `${f.room}에 추가 · ${p.md}`, ['det', id]); },
+p.used = true; f.id = id; f.step = 4; toast('새 기기를 연결했어요'); logEv('기기', `${n} 연결됨`, `${f.room}에 추가 · ${p.md}`, ['det', id]); },
 fopen: () => { const id = S.flow.id; S.flow = null; S.page = 'space'; S.room = '전체'; S.det = id; window.scrollTo(0, 0); },
 fclose: () => closeFlow(),
 tmr: v => { const d = S.dev.find(x => x.id === S.det); d.tm = +v; toast(+v ? `${TMR.find(t => t[0] === +v)[1]} 뒤 ${ampm(NOW + +v)}에 꺼지도록 예약했어요` : '끄기 예약을 취소했어요'); },
 sch: () => { const d = S.dev.find(x => x.id === S.det); d.sch = !d.sch; toast(d.sch ? `매일 ${ampm(SCH[d.k])}에 켜져요` : '매일 켜기 예약을 껐어요'); },
 ddel: () => { const d = S.dev.find(x => x.id === (S.flow && S.flow.t === 'dset' ? S.flow.id : S.det)); confirmBox(`${d.n}${__jo(d.n, '을(를)')} 삭제할까요?`, '이 기기가 들어간 장면·자동화에서도 빠지고, 다시 쓰려면 기기 추가를 다시 해야 해요.', '기기 삭제', 'xdev', d.id); },
-xdev: v => { const i = S.dev.findIndex(x => x.id === +v), d = S.dev[i]; S.dev.splice(i, 1); S.mem.forEach(m => m.devs = m.devs.filter(x => x !== +v)); S.scn.forEach(c => c.ids = c.ids.filter(x => x !== +v)); S.fav = S.fav.filter(x => x !== +v); S.det = null; if (S.flow && DFL.includes(S.flow.t) && S.flow.id === +v) closeFlow(); toast(`${d.n}${__jo(d.n, '을(를)')} 삭제했어요`); logEv('기기', `${esc(d.n)} 삭제됨`, `${esc(d.room)} · 엄마`, ['page', 'dash']); },
+xdev: v => { const i = S.dev.findIndex(x => x.id === +v), d = S.dev[i]; S.dev.splice(i, 1); S.mem.forEach(m => m.devs = m.devs.filter(x => x !== +v)); S.scn.forEach(c => c.ids = c.ids.filter(x => x !== +v)); S.fav = S.fav.filter(x => x !== +v); S.det = null; if (S.flow && DFL.includes(S.flow.t) && S.flow.id === +v) closeFlow(); toast(`${d.n}${__jo(d.n, '을(를)')} 삭제했어요`); logEv('기기', `${d.n} 삭제됨`, `${d.room} · 엄마`, ['page', 'dash']); },
 addscn: () => { S.flow = { t: 'scn', n: '아침', ids: S.dev.some(d => d.id === 1) ? [1] : [], id: null }; window.scrollTo(0, 0); },
 scnedit: v => { const c = S.scn.find(x => x.id === +v); S.flow = { t: 'scn', n: c.n, ids: c.ids.slice(), id: c.id }; window.scrollTo(0, 0); },
 sname: v => S.flow.n = v,
@@ -1671,14 +1667,14 @@ mvroom: v => { const d = S.dev.find(x => x.id === S.det); if (d.room === v) retu
 fw: v => { S.flow = { t: 'fw', id: v ? +v : S.det, step: 1, pct: 0, tries: 0 }; window.scrollTo(0, 0); },
 fwgo: () => { const f = S.flow, d = S.dev.find(x => x.id === f.id); f.step = 2; f.pct = 0; d.up = 0; clearInterval(fwT);
 fwT = setInterval(() => { f.pct = Math.min(100, f.pct + 8); d.up = f.pct;
-if (d.k === 'robot' && !f.tries && f.pct >= 62) { clearInterval(fwT); f.pct = 62; f.step = 'x'; f.tries++; delete d.up; logEv('기기', `${esc(d.n)} 업데이트 실패`, '오류 E-203 · 이전 버전 유지', ['det', d.id]); if (S.flow !== f) toast(`${d.n} 업데이트에 실패했어요`); }
-else if (f.pct >= 100) { clearInterval(fwT); f.step = 3; d.fw = d.nfw; delete d.nfw; delete d.up; dlog(d, 'sys', `펌웨어 v${d.fw} 설치 완료`); logEv('기기', `${esc(d.n)} 업데이트 완료`, `v${d.fw} 설치`, ['det', d.id]); if (S.flow !== f) toast(`${d.n} 업데이트를 마쳤어요`); }
+if (d.k === 'robot' && !f.tries && f.pct >= 62) { clearInterval(fwT); f.pct = 62; f.step = 'x'; f.tries++; delete d.up; logEv('기기', `${d.n} 업데이트 실패`, '오류 E-203 · 이전 버전 유지', ['det', d.id]); if (S.flow !== f) toast(`${d.n} 업데이트에 실패했어요`); }
+else if (f.pct >= 100) { clearInterval(fwT); f.step = 3; d.fw = d.nfw; delete d.nfw; delete d.up; dlog(d, 'sys', `펌웨어 v${d.fw} 설치 완료`); logEv('기기', `${d.n} 업데이트 완료`, `v${d.fw} 설치`, ['det', d.id]); if (S.flow !== f) toast(`${d.n} 업데이트를 마쳤어요`); }
 render(); }, 220); },
 fix: v => { S.flow = { t: 'fix', id: +v, step: 1, ck: [false, false, false], tries: 0 }; window.scrollTo(0, 0); },
 fck: v => S.flow.ck[+v] = !S.flow.ck[+v],
 fixgo: () => { const f = S.flow; f.step = 2; clearTimeout(flowT);
 flowT = setTimeout(() => { if (S.flow !== f) return; const d = S.dev.find(x => x.id === f.id); f.tries++;
-if (d && f.ck.every(Boolean)) { d.lost = false; f.step = 3; dlog(d, 'sys', '다시 연결됨 · 문제 해결'); S.noti.forEach(n => { if (n.go[0] === 'det' && n.go[1] === d.id) n.r = true; }); logEv('기기', `${esc(d.n)} 다시 연결됨`, '문제 해결 · 엄마', ['det', d.id]); } else f.step = 4;
+if (d && f.ck.every(Boolean)) { d.lost = false; f.step = 3; dlog(d, 'sys', '다시 연결됨 · 문제 해결'); S.noti.forEach(n => { if (n.go[0] === 'det' && n.go[1] === d.id) n.r = true; }); logEv('기기', `${d.n} 다시 연결됨`, '문제 해결 · 엄마', ['det', d.id]); } else f.step = 4;
 render(); }, 1800); },
 fixback: () => S.flow.step = 1,
 fixdone: () => { const id = S.flow.id; closeFlow(); if (!['dash', 'space', 'devices'].includes(S.page)) S.page = 'space'; S.det = id; },
@@ -1707,9 +1703,9 @@ askdone: () => closeFlow(),
 cons: v => { const id = +v || 0; S.flow = { t: 'cons', id: S.dev.some(d => d.id === id && CONS[d.k]) ? id : 0 }; S.drawer = false; S.ord = false; window.scrollTo(0, 0); },
 crep: v => { const [id, i] = v.split(':').map(Number), d = S.dev.find(x => x.id === id), c = consOf(d)[i]; if (!c) return;
 d.cp = Object.assign({}, d.cp, { [i]: 100 }); d.co = Object.assign({}, d.co, { [i]: false }); S.noti.forEach(n => { if (n.go[0] === 'cons' && n.go[1] === id) n.r = true; });
-dlog(d, 'app', `${c.n} 교체 · 엄마`); toast(`${c.n} 교체 완료 · 수명을 100%로 다시 셌어요`); logEv('기기', `${esc(d.n)} ${c.n} 교체`, `다음 교체는 약 ${Math.round(c.life / 30)}개월 뒤예요`, ['cons', id]); },
+dlog(d, 'app', `${c.n} 교체 · 엄마`); toast(`${c.n} 교체 완료 · 수명을 100%로 다시 셌어요`); logEv('기기', `${d.n} ${c.n} 교체`, `다음 교체는 약 ${Math.round(c.life / 30)}개월 뒤예요`, ['cons', id]); },
 cbuy: v => { const [id, i] = v.split(':').map(Number), d = S.dev.find(x => x.id === id), c = consOf(d)[i]; if (!c || c.ord) return;
-d.co = Object.assign({}, d.co, { [i]: true }); toast(`${c.n} 주문 완료 · 10월 9일 도착 예정 (예시)`); logEv('기기', `${c.n} 주문`, `${esc(d.n)} · ${c.price} · 10월 9일 도착 예정`, ['cons', id]); },
+d.co = Object.assign({}, d.co, { [i]: true }); toast(`${c.n} 주문 완료 · 10월 9일 도착 예정 (예시)`); logEv('기기', `${c.n} 주문`, `${d.n} · ${c.price} · 10월 9일 도착 예정`, ['cons', id]); },
 cnal: () => { S.set.cn = S.set.cn === false; toast(S.set.cn ? '소모품 교체 시기를 알려 드릴게요' : '소모품 교체 알림을 껐어요'); },
 hist: v => { S.flow = { t: 'hist', id: v ? +v : S.det, s: '' }; window.scrollTo(0, 0); },
 hs: v => S.flow.s = v || '',
@@ -1721,7 +1717,7 @@ pmake: () => { const f = S.flow, d = S.dev.find(x => x.id === f.id), who = Strin
 d.pins = d.pins || []; if (d.pins.length >= 5) return toast('임시 비밀번호는 5개까지 만들 수 있어요');
 const code = String(Math.floor(100000 + Math.random() * 900000)), until = PT[f.typ].find(o => o[0] === f.per)[1];
 d.pins.push({ id: ++nid, who, typ: f.typ, until, code }); Object.assign(f, { step: 2, code, until, who });
-dlog(d, 'app', `임시 비밀번호 발급 · ${who}`); toast('임시 비밀번호를 만들었어요'); logEv('보안', '임시 비밀번호 발급', `${esc(who)} · ${f.typ} · ${until}`, ['det', d.id]); },
+dlog(d, 'app', `임시 비밀번호 발급 · ${who}`); toast('임시 비밀번호를 만들었어요'); logEv('보안', '임시 비밀번호 발급', `${who} · ${f.typ} · ${until}`, ['det', d.id]); },
 pcopy: () => toast('비밀번호를 복사했어요 (예시)'),
 psms: () => toast('예시 화면이라 문자를 보내지 않아요'),
 pindel: v => { const d = S.dev.find(x => (x.pins || []).some(p => p.id === +v)); if (!d) return; const p = d.pins.find(x => x.id === +v);
@@ -1742,7 +1738,7 @@ astm: v => S.flow.tm = v,
 assend: () => { const f = S.flow, d = S.dev.find(x => x.id === f.id); if (!f.day) return toast('방문 날짜를 골라 주세요');
 f.no = `AS-1007-${String(5200 + S.svc.length * 41).slice(-4)}`; f.step = 4;
 S.svc.unshift({ no: f.no, dv: d.n, sym: f.sym, day: f.day, tm: f.tm, st: '접수됨' }); dlog(d, 'app', `방문 AS 접수 · ${f.day}`);
-toast('방문 AS를 접수했어요'); logEv('기기', `${esc(d.n)} 방문 AS 접수`, `${f.day} ${f.tm} · ${f.no}`, ['page', 'support']); },
+toast('방문 AS를 접수했어요'); logEv('기기', `${d.n} 방문 AS 접수`, `${f.day} ${f.tm} · ${f.no}`, ['page', 'support']); },
 asview: () => { closeFlow(); S.det = null; S.page = 'support'; window.scrollTo(0, 0); },
 svcx: v => { const s = S.svc.find(x => x.no === v); if (s) confirmBox('방문 AS 접수를 취소할까요?', `${s.no} · ${s.day} ${s.tm} 방문 일정이 취소돼요.`, '접수 취소', 'xsvc', s.no); },
 xsvc: v => { const s = S.svc.find(x => x.no === v); if (!s) return; s.st = '취소됨'; toast('방문 접수를 취소했어요'); },
@@ -2213,7 +2209,7 @@ const tid = +t.dataset.id, a = S.dev.findIndex(d => d.id === dragId), b = S.dev.
 document.addEventListener('dragend', () => { if (dragId === null) return; dragId = null; document.querySelectorAll('.tile.ord').forEach(x => x.classList.remove('drag', 'over')); });
 mqDesk.addEventListener('change', render);
 matchMedia('(min-width: 768px)').addEventListener('change', () => { S.drawer = false; render(); });
-const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const RM = aiRM;
 const still = () => RM.matches || concept === 'win98' || VS.rm;
 const MO = { block: 0, pend: false, fx: null, cu: {}, sw: null, eat: false, y0: null, src: null, mk: '', tk: null };
 let navCls = '';
@@ -3217,7 +3213,7 @@ const featSave = (K, O, where) => { try { for (const k of Object.keys(K)) localS
 const F24K = { ar: 'house-f24-arrive', ht: 'house-f24-heat', ch: 'house-f24-chore' };
 const f24Load = k => featLoad(F24K, k, 'f24');
 const q24 = (a, lab, go) => { if (RT.net === 'off') { RT.q.push({ a, v: '', lab, f: go }); toast(`연결이 없어 보낼 예정 목록에 넣었어요 · ${lab} (${RT.q.length}건)`); rtNetSync(); return; } go(); };
-const sw24 = (on, a, t, d, lab) => `<div class="setrow"><div class="mw0"><span class="ct">${t}</span><div class="mut">${d}</div></div>${sw(on, a, '', lab || t)}</div>`;
+const sw24 = (on, a, t, d, lab, v = '') => `<div class="setrow"><div class="mw0"><span class="ct">${esc(t)}</span><div class="mut">${d}</div></div>${sw(on, a, v, lab || t)}</div>`;
 const AR24ETA = [['30', '30분 뒤'], ['60', '1시간 뒤'], ['1140', '저녁 7시'], ['', '모름']];
 const AR0 = () => ({ al: true, eco: true, wel: true, H: { h1: { 1: { st: 'home', share: true }, 2: { st: 'out', share: true, at: '회사 근처 · 8.2km', eta: 1170 }, 3: { st: 'out', share: true, at: '학원 · 1.1km', eta: 960 } } },
 log: [['오늘 08:10', '하윤 외출', '학교 · 위치 공유'], ['오늘 07:40', '아빠 외출', '회사 · 위치 공유'], ['어제 19:05', '아빠 도착', '귀가 장면 실행']] });
@@ -5887,7 +5883,7 @@ const md5Has = () => S.home === 'h1';
 const md5Dew = (t, h) => { const g = Math.log(h / 100) + 17.62 * t / (243.12 + t); return 243.12 * g / (17.62 - g); };
 const md5Rows = out => { const o = FT5.md, ov = MD5OV[out || UT5.md.out]; return MD5R.map(([n, t, h, k]) => { const hh = Math.max(30, h - (o.adj[n] ? 12 : 0)), w = t - k * (t - ov), dp = md5Dew(t, hh), m = w - dp;
 return { n, t, h: hh, w: Math.round(w * 10) / 10, dp: Math.round(dp * 10) / 10, m: Math.round(m * 10) / 10, lv: m <= 0 ? 2 : m <= 3 ? 1 : 0, adj: !!o.adj[n] }; }); };
-const md5Sw = (k, t, d) => `<div class="setrow"><div class="mw0"><span class="ct">${t}</span><div class="mut">${d}</div></div>${sw(FT5.md.auto[k], 'md5auto', k, t)}</div>`;
+const md5Sw = (k, t, d) => sw24(FT5.md.auto[k], 'md5auto', t, d, '', k);
 const MD5LV = [['안전', 'okc'], ['주의', ''], ['결로', 'warnc']];
 const md5St = () => { if (FT5.md.tank) return ['제습기 물통 가득', 'warnc']; const R = md5Rows(), b = R.filter(r => r.lv === 2).length, c = R.filter(r => r.lv === 1).length;
 return b ? [`결로 위험 ${b}곳`, 'warnc'] : c ? [`결로 주의 ${c}곳`, ''] : ['결로 걱정 없어요', 'okc']; };
@@ -6068,7 +6064,7 @@ const qt6Held = () => FT6.qt.jobs.filter(j => !j.mv && qt6In(j.at) && FT6.qt.hol
 const qt6Lim = () => qt6In(simMin()) ? 34 : 39;
 const qt6St = () => { const o = FT6.qt; if (!o.sens) return ['바닥 소리 센서 끊김', 'warnc']; if (!o.on) return ['조용한 시간 꺼짐', ''];
 const c = qt6Clash().length; return c ? [`밤 예약 ${c}개 겹침`, 'warnc'] : ['밤에도 조용해요', 'okc']; };
-const qt6Sw = (on, a, v, t, d) => `<div class="setrow"><div class="mw0"><span class="ct">${t}</span><div class="mut">${d}</div></div>${sw(on, a, v, t)}</div>`;
+const qt6Sw = (on, a, v, t, d) => sw24(on, a, t, d, '', v);
 function quietHtml() {
 if (!ft6Has()) return emptyBox('empty', `${esc(curHome().n)}에는 바닥 소리 센서가 없어요`, '아파트처럼 위아래 이웃이 있는 집에 소리 센서를 두면, 밤에 도는 가전과 큰 소리를 살펴 이웃을 배려하도록 도와 드려요.', 'addev', '', '기기 추가');
 const o = FT6.qt, u = UT6.qt, C = qt6Clash(), H = qt6Held(), db = QT6LV[u.lv], lim = qt6Lim(), loud = db > lim, [stT, stC] = qt6St();
@@ -6408,7 +6404,6 @@ log: [['오늘 02:14', '침실 → 화장실 밤길 조명이 켜졌어요', '10
 const nt8Places = () => NT8P[S.home] || [...new Set([...S.rooms, '복도', '화장실'])];
 const nt8Mine = () => FT8.nt.R.filter(r => r.hm === S.home);
 const nt8Path = r => [r.a, '복도', r.b].filter((x, i, A) => A.indexOf(x) === i);
-const nt8In = m => { const o = FT8.nt, f = NT8FV[o.from], t = NT8TV[o.to]; return f > t ? (m >= f || m < t) : (m >= f && m < t); };
 const nt8St = () => { const o = FT8.nt; if (!o.sens) return ['복도 움직임 센서 끊김', 'warnc']; if (!o.on) return ['꺼져 있어요', ''];
 const n = nt8Mine().filter(r => r.on).length; return n ? [`길 ${n}개 · 밝기 ${o.lv}`, 'okc'] : ['켜 둔 길 없음', '']; };
 function niteHtml() {
@@ -6482,7 +6477,7 @@ const bRow = (b, i) => `<li class="fr22it"><div class="row"><span class="fr22n">
 const C = ez8Cand();
 const list = `<section class="crd fl" aria-label="버튼 순서"><div class="row"><b class="ct">버튼 순서</b><span class="mut">${B.length}개</span></div>
       ${B.length ? `<ul class="fr22l" aria-label="버튼 목록">${B.map(bRow).join('')}</ul>` : '<div class="mt8 mut">버튼이 없어요.</div>'}
-      <div class="mt6 mut">버튼 더하기</div>${C.length ? `<div class="pk8">${radios('더할 버튼', 'ez8pick', C, u.pick, ez8CandName)}</div>` : '<div class="mut">더할 수 있는 기기를 모두 넣었어요.</div>'}
+      <div class="mt6 mut">버튼 더하기</div>${C.length ? `<div class="pk8">${radios('더할 버튼', 'ez8pick', C, u.pick, v => esc(ez8CandName(v))  )}</div>` : '<div class="mut">더할 수 있는 기기를 모두 넣었어요.</div>'}
       ${u.err ? `<div class="mut bad-t" id="ez8e" role="alert">${esc(u.err)}</div>` : ''}${C.length ? `<div class="fr22b"><button class="cta" data-a="ez8add"${u.err ? ' aria-describedby="ez8e"' : ''}>${ic('plus', 16, 2)} 버튼 더하기</button></div>` : ''}</section>`;
 const lock = `<section class="crd fl" aria-label="설정 잠금"><div class="ln27h"><b>${ic('lock', 16, 2)} 설정 잠금</b><span class="hchip ${h.pin ? 'okc' : ''}">${h.pin ? '잠겨 있어요' : '풀려 있어요'}</span></div>
       ${h.pin ? `<div class="mut">${esc(h.who)}${__jo(h.who, '이(가)')} 실수로 버튼을 지우거나 바꾸지 못해요. 바꿀 땐 이 앱에서만 풀 수 있어요.</div><div class="fr22b"><button class="pw sm" data-a="ez8unlock">${ic('x', 14, 2)} 잠금 풀기</button></div>`
@@ -7838,7 +7833,6 @@ if (type === 'nt16x') { const h = nt16H(); h.ok = false; FT16.nt.tr = 0; f27Log(
 return N('가족', '쪽지를 가족에게 전하지 못했어요', '쪽지는 그대로 있어요 · 눌러서 다시 보내기', ['page', 'note'], true); }
 return m0(type); }; }
 const wf16M = v => (wf16H().M || []).find(x => x.id === v);
-const bg16L = v => (bg16H().L || []).find(x => x.id === v);
 const nt16N = v => (nt16H().N || []).find(x => x.id === v);
 Object.assign(ACT, {
 wf16who: v => { UT16.wf.who = v; UT16.wf.err = ''; },

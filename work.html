@@ -566,8 +566,8 @@ const undoTo = s => () => { S.d = JSON.parse(s); save(); render(); };
 function fkey(el) {
 if (!el || el === document.body || !el.getAttribute) return null;
 if (el.id) return '#' + CSS.escape(el.id);
-const a = el.getAttribute('data-a'); if (a) { const v = el.getAttribute('data-v'); return `[data-a="${a}"]` + (v != null ? `[data-v="${CSS.escape(v)}"]` : ''); }
-if (el.name) return `[name="${el.name}"]`;
+const a = el.getAttribute('data-a'); if (a) { const v = el.getAttribute('data-v'); return `[data-a="${CSS.escape(a)}"]` + (v != null ? `[data-v="${CSS.escape(v)}"]` : ''); }
+if (el.name) return `[name="${CSS.escape(el.name)}"]`;
 return null;
 }
 function openDlg(k, a) { if (!S.dlg) S.dlgRet = fkey(document.activeElement); S.dlg = { k, a: a || '', vals: null }; S.err = {}; if (k === 'search') { S.kq = ''; S.ksel = 0; S.kopen = []; } S.focusNext = '@dlg'; render(); }
@@ -1284,7 +1284,7 @@ return `${cardH(`<span id="w-polls">진행 중 투표</span>`, more('polls', '',
 });
 Object.assign(DLG, {
 t1minnew: () => { const E = S.d.ev.filter(e => e.k === 'meet' && e.who.includes('me') && e.d >= addD(TODAY, -7) && e.d <= addD(TODAY, 7)).sort((a, b) => (a.d + a.s) < (b.d + b.s) ? -1 : 1);
-return { t: '회의록 쓰기', b: `<form data-f="t1minnew" novalidate><div class="fld"><label for="mn-ev">회의</label><select class="in" id="mn-ev" name="ev">${opt('', '일정에 없는 회의 (직접 입력)', fv('ev', ''))}${E.map(e => opt(e.id, `${mdS(e.d)} ${e.s} ${e.ti}`, fv('ev', ''))).join('')}</select><span class="hint">일정을 고르면 제목·날짜·참석자를 가져와요</span></div>
+return { t: '회의록 쓰기', b: `<form data-f="t1minnew" novalidate><div class="fld"><label for="mn-ev">회의</label><select class="in" id="mn-ev" name="ev">${opt('', '일정에 없는 회의 (직접 입력)', fv('ev', ''))}${E.map(e => opt(e.id, `${mdS(e.d)} ${e.s} ${esc(e.ti)}`, fv('ev', ''))).join('')}</select><span class="hint">일정을 고르면 제목·날짜·참석자를 가져와요</span></div>
       <div class="fld"><label for="mn-ti">제목 (직접 입력할 때)</label><input class="in" id="mn-ti" name="ti" maxlength="40" value="${esc(fv('ti', ''))}" placeholder="예: 긴급 장애 회고" ${ferr('ti')}>${fmsg('ti')}</div>${foot('만들기')}</form>` }; },
 t1minshare: o => { const m = minById(o.a); if (!m) return { t: '공유', b: empty('note', '회의록을 찾을 수 없어요', '') };
 return { t: '회의록 공유', b: `<form data-f="t1minshare" data-v="${m.id}" novalidate><p class="mut u-b3">결정 사항 ${m.dec.length}개와 액션 아이템 ${m.acts.length}개를 대화방에 올려요.</p>
@@ -1842,7 +1842,6 @@ const akSt = e => e.ack ? 'ok' : e.rd ? 'rd' : 'no';
 const akDone = a => a.st.filter(e => e.ack).length;
 const akMiss = a => a.st.filter(e => !e.ack);
 const akPct = a => a.st.length ? Math.round(akDone(a) / a.st.length * 100) : 0;
-const akOpen = a => !a.closed && akNotice(a);
 const akLead = () => T3.ack.list.filter(a => akNotice(a) && akNotice(a).by === 'me');
 const akMe = a => a.st.find(e => e.p === 'me');
 const akToMe = () => T3.ack.list.filter(a => akNotice(a) && akMe(a));
@@ -3927,7 +3926,7 @@ const t10Q = rtQ;
 const t10Undo = rtUnq;
 const n10 = (k, p) => p + (++T10[k].seq);
 const t10Lead = () => isLead() ? 'me' : PER;
-const t10Who = p => p === 'me' ? '나' : pn(p);
+const t10Who = t9Who;
 const t10Days = (n, inc) => { const L = []; let d = inc ? TODAY : addD(TODAY, 1); while (L.length < n) { const w = DT(d).getDay(); if (w > 0 && w < 6) L.push(d); d = addD(d, 1); } return L; };
 const t10Hrs = (a, b) => { const L = []; for (let m = hm2m(a); m <= hm2m(b); m += 30) L.push(m2hm(m)); return L; };
 const t10Close = () => { S.dlg = null; S.dlgRet = null; S.err = {}; };
@@ -3941,7 +3940,6 @@ const fuSeedMsgs = () => { const T = TODAY;
 return isLead() ? [['d3', { id: 'm10a', f: 'me', d: addD(T, -1), t: '17:20', x: '지훈 님, 결제 재시도 부하 테스트 결과는 언제쯤 나올까요?' }],
 ['c2', { id: 'm10b', f: 'me', d: T, t: '10:40', x: '@문가람 팀장님, 결제 모듈 QA가 끝나면 12/10 배포에 같이 넣어도 될까요?' }]]
 : [['c1', { id: 'm10c', f: 'me', d: addD(T, -1), t: '16:10', x: `@${P(PER).n} ${P(PER).r}님, 다음 주 화요일 오전 반차 결재 올려도 될까요?` }]]; };
-const fuName = id => P(id).n;
 const fuChOk = c => c && (c.k === 'dm' || (c.mem || []).includes('me'));
 const fuTo = (c, m) => { if (c.k === 'dm') return c.who; const h = Object.keys(PEOPLE).find(p => p !== 'me' && m.x.includes('@' + P(p).n)); return h || null; };
 function fuIn() {
@@ -4322,7 +4320,7 @@ else if (d === TODAY && hm2m(s) < hm2m(nowHM())) err.vst = '오늘 이미 지난
 if (car && !/^\d{2,3}[가-힣]\s?\d{4}$/.test(car)) err.vscar = '차량 번호를 123가 4567처럼 적어 주세요.';
 else if (car && vsPark(d) >= VSPARK) err.vscar = `그날 손님 주차가 다 찼어요 (하루 ${VSPARK}대). 대중교통을 안내해 주세요.`;
 if (rm && !err.vst) { const n = Number(E.n.value); if (n + 1 > room(rm).cap) err.vsrm = `${room(rm).n}은 ${room(rm).cap}명까지예요.`;
-else { const c = S.d.ev.find(x => x.rm === rm && x.d === d && hm2m(x.s) < hm2m(e) && hm2m(x.e) > hm2m(s)); if (c) err.vsrm = `그 시간에 ‘${c.ti}’ 예약이 있어요.`; } }
+else { const c = S.d.ev.find(x => x.rm === rm && x.d === d && hm2m(x.s) < hm2m(e) && hm2m(x.e) > hm2m(s)); if (c) err.vsrm = `그 시간에 ‘${esc(c.ti)}’ 예약이 있어요.`; } }
 if (T10.vs.v.some(v => v.nm === nm && v.d === d && v.st !== 'cancel')) err.vsnm = '같은 날 같은 손님이 이미 등록돼 있어요.';
 if (Object.keys(err).length) return fail(f, err);
 const digits = ph.replace(/-/g, ''), o = t10Snap('vs'), oe = JSON.stringify(S.d.ev);
@@ -4714,7 +4712,7 @@ const o = t12Snap('cd'); t.rc = false; delete t.rcAt; t12Save('cd'); S.focusNext
 t12cdsub: () => { cdSync(); const O = cdOpen(), N = cdNeed();
 if (cdWait()) { toast('이미 결재 중인 정산이 있어요'); return; }
 if (!O.length) { toast('올릴 내역이 없어요'); return; }
-if (N.length) { S.err = { cd: `정리 필요 ${N.length}건: ${N.slice(0, 3).map(t => t.mer).join(', ')}${N.length > 3 ? ' 등' : ''}` }; S.t12.cdf = 'todo'; S.focusNext = '#cds-h'; render(); return; }
+if (N.length) { S.err = { cd: `정리 필요 ${N.length}건: ${N.slice(0, 3).map(t => esc(t.mer)).join(', ')}${N.length > 3 ? ' 등' : ''}` }; S.t12.cdf = 'todo'; S.focusNext = '#cds-h'; render(); return; }
 const co = O.filter(t => t.use !== 'personal').reduce((s, t) => s + t.amt, 0), pe = O.filter(t => t.use === 'personal').reduce((s, t) => s + t.amt, 0), ap = cdAp();
 confirmDlg(`${cdMonN()}월 카드 정산을 올릴까요?`, `${O.length}건 · 회사 부담 ${won(co)}${pe ? ` · 본인 부담 ${won(pe)}` : ''}. ${esc(pn(ap))} 검토 뒤 재무팀 ${esc(P('de').n)}${__jo(P('de').n, '이(가)')} 확인해요.`, '결재 올리기', () => {
 const o = t12Snap('cd'), oa = JSON.stringify(S.d.appr), id = nid('a');
@@ -5423,7 +5421,6 @@ const glFind = t => T17.gl.w.find(w => glNorm(w.t) === glNorm(t));
 const glHit = q => { const s = glNorm(q); if (!s) return []; return T17.gl.w.filter(w => glNorm(w.t + w.full).includes(s)).concat(T17.gl.w.filter(w => !glNorm(w.t + w.full).includes(s) && glNorm(w.m + w.ex).includes(s))); };
 const glWait = () => T17.gl.q.filter(q => q.st === 'wait');
 const glToAns = () => glWait().filter(q => q.by !== 'me');
-const glMineQ = () => T17.gl.q.filter(q => q.by === 'me');
 const glCan = w => isLead() || w.by === 'me';
 const glTop = () => T17.gl.w.slice().sort((a, b) => b.n - a.n || (a.t < b.t ? -1 : 1)).slice(0, 5);
 const glNew = () => T17.gl.w.filter(w => dd(DT0(w.at)) >= -30);
@@ -5679,7 +5676,7 @@ return { t: '좌석 수 바꾸기', b: `<form data-f="t17lcseat" data-v="${t.id}
 Object.assign(ACT, {
 t17obck: v => { const [oid, iid] = sp(v), o = obById(oid), x = obIt(o, iid); if (!x || !obCan(o, x)) return;
 const det = S.nav.v === 'offbd';
-if (x.g === '업무 넘기기' && !x.to) { S.err = { ob: `‘${x.x}’ — 받을 사람을 먼저 정해 주세요.` }; S.t17.obg = x.g; S.focusNext = det ? `[data-a="t17obck"][data-v="${v}"]` : '#obm-h'; render(); return; }
+if (x.g === '업무 넘기기' && !x.to) { S.err = { ob: `‘${esc(x.x)}’ — 받을 사람을 먼저 정해 주세요.` };   S.t17.obg = x.g; S.focusNext = det ? `[data-a="t17obck"][data-v="${v}"]` : '#obm-h'; render(); return; }
 const so = t17Snap('ob'), sl = t17Snap('lc'); x.dn = !x.dn; if (x.dn) x.at = t3Now(); else delete x.at;
 if (x.lc) obSeat(x, o, x.dn);
 t17Log(o, `‘${x.x}’ ${x.dn ? (x.g === '업무 넘기기' && !isLead() ? '넘겨받음' : '끝') : '다시 열기'}`); if (t17Q('t17ob', `떠날 때 정리 · ${x.x}`, o.id + ':' + x.id)) x.pend = true; t17Save('ob'); S.err = {}; S.focusNext = det ? `[data-a="t17obck"][data-v="${v}"]` : '#obm-h'; render();
@@ -5690,7 +5687,7 @@ confirmDlg('작별 인사를 보낼까요?', `팀 채널에 ‘${esc(obShort(o))
 const so = t17Snap('ob'), m = t10Send('c1', msg); x.dn = true; x.at = t3Now(); t17Log(o, '팀 채널에 작별 인사를 보냈어요'); if (m.pend) x.pend = true; t17Save('ob'); S.focusNext = '#obe-h';
 toast(m.pend ? '보낼 예정 · 다시 연결되면 보낼게요' : '팀 채널에 작별 인사를 보냈어요', () => { t10Unsend('c1', m); t17Back('ob', so); render(); }); }, false); },
 t17obend: id => { const o = obById(id); if (!o || !isLead() || o.st === 'done') return; const L = obLeft(o);
-if (L.length) { S.err = { obe: `아직 끝나지 않은 항목이 ${L.length}개 있어요 (${L.slice(0, 2).map(x => x.x).join(', ')}${L.length > 2 ? ' 등' : ''}).` }; S.focusNext = '#obe-h'; render(); return; }
+if (L.length) { S.err = { obe: `아직 끝나지 않은 항목이 ${L.length}개 있어요 (${L.slice(0, 2).map(x => esc(x.x)).join(', ')}${L.length > 2 ? ' 등' : ''}).` }; S.focusNext = '#obe-h'; render(); return; }
 confirmDlg('정리를 마칠까요?', `${esc(obName(o))}의 정리를 끝난 정리로 옮겨요. 기록은 남아요.`, '정리 마치기', () => {
 const so = t17Snap('ob'); o.st = 'done'; o.end = mdS(TODAY); t17Log(o, '정리를 마쳤어요'); t17Save('ob'); S.err = {}; S.focusNext = '#obc-h'; toast('정리를 마쳤어요', () => { t17Back('ob', so); render(); }); }, false); },
 t17obdel: id => { const o = obById(id); if (!o || !isLead()) return;
@@ -5707,7 +5704,7 @@ const so = t17Snap('gl'); T17.gl.q = T17.gl.q.filter(x => x !== q); t10Undo('t17
 t17lcok: id => { const r = T17.lc.rq.find(x => x.id === id), t = r && lcById(r.tl); if (!r || r.st !== 'wait' || !isLead()) return;
 if (!t) { r.st = 'no'; t17Save('lc'); render(); return; }
 if (lcHas(t, r.p)) { r.st = 'ok'; t17Save('lc'); S.focusNext = '#lcw-h'; render(); toast('이미 좌석이 있어요 · 요청을 닫았어요'); return; }
-if (!lcFree(t)) { S.err = { lcq: `‘${t.n}’에 빈 좌석이 없어요. 안 쓰는 좌석을 회수하거나 좌석 수를 늘린 뒤 승인해 주세요.` }; S.focusNext = '#lcw-h'; render(); return; }
+if (!lcFree(t)) { S.err = { lcq: `‘${esc(t.n)}’에 빈 좌석이 없어요. 안 쓰는 좌석을 회수하거나 좌석 수를 늘린 뒤 승인해 주세요.` }; S.focusNext = '#lcw-h'; render(); return; }
 const so = t17Snap('lc'); r.st = 'ok'; t.u.push({ p: r.p, last: TODAY }); t17Log(t, `${P(r.p).n} 좌석 배정 · 요청 승인`); if (t17Q('t17lc', `좌석 요청 승인 · ${t.n}`, r.id)) r.pend = true; t17Save('lc'); S.err = {}; S.focusNext = '#lcw-h'; render();
 toast(`${r.pend ? '보낼 예정 · ' : ''}${P(r.p).n}에게 ‘${t.n}’ 좌석을 줬어요`, () => { t17Back('lc', so); t10Undo('t17lc', r.id); render(); }); },
 t17lcno: id => { const r = T17.lc.rq.find(x => x.id === id); if (!r || r.st !== 'wait' || !isLead()) return;
@@ -5725,7 +5722,7 @@ t17lcqx: id => { const r = T17.lc.rq.find(x => x.id === id); if (!r || r.p !== '
 const so = t17Snap('lc'); T17.lc.rq = T17.lc.rq.filter(x => x !== r); t10Undo('t17lc', r.id); t17Save('lc'); S.focusNext = '#lcx-h'; render(); toast('요청을 취소했어요', () => { t17Back('lc', so); render(); }); }
 });
 function glVal(f, self) { const E = f.elements, t = E.t.value.trim(), m = E.m.value.trim(), err = {}, dup = glFind(t);
-if (t.length < 2) err.glt = '낱말을 2자 이상 적어 주세요.'; else if (dup && dup !== self) err.glt = `‘${dup.t}’${__jo(dup.t, '은(는)')} 이미 용어집에 있어요.`;
+if (t.length < 2) err.glt = '낱말을 2자 이상 적어 주세요.'; else if (dup && dup !== self) err.glt = `‘${esc(dup.t)}’${__jo(dup.t, '은(는)')} 이미 용어집에 있어요.`;
 if (m.length < 8) err.glm = '뜻을 8자 이상 적어 주세요.';
 return { err, v: { t, full: E.full.value.trim(), m, ex: E.ex.value.trim(), g: E.g.value, own: E.own.value } }; }
 Object.assign(FORM, {
@@ -5756,7 +5753,7 @@ const so = t17Snap('gl'); Object.assign(w, v); t17Log(w, '뜻 고침'); if (t17Q
 toast(`${w.pend ? '보낼 예정 · ' : ''}뜻을 고쳤어요`, () => { t17Back('gl', so); t10Undo('t17gl', w.id); render(); }); },
 t17glask: f => { const E = f.elements, t = E.t.value.trim(), w = glFind(t);
 if (t.length < 2) return fail(f, { gla: '모르는 말을 2자 이상 적어 주세요.' });
-if (w) return fail(f, { gla: `‘${w.t}’${__jo(w.t, '은(는)')} 이미 용어집에 있어요. 찾기에서 확인해 보세요.` });
+if (w) return fail(f, { gla: `‘${esc(w.t)}’${__jo(w.t, '은(는)')} 이미 용어집에 있어요. 찾기에서 확인해 보세요.` });
 if (glWait().some(q => glNorm(q.t) === glNorm(t))) return fail(f, { gla: '같은 말을 이미 물어봤어요. 답을 기다려 주세요.' });
 const so = t17Snap('gl'), q = { id: n17('gl', 'gq'), t, ctx: E.ctx.value.trim(), by: 'me', at: t3Now(), st: 'wait' }; T17.gl.q.unshift(q); if (t17Q('t17gl', `용어 질문 · ${t}`, q.id)) q.pend = true; t17Save('gl'); t10Close(); if (S.nav.v !== 'gloss') tab('gloss'); S.focusNext = '#glw-h'; render();
 toast(`${q.pend ? '보낼 예정 · ' : ''}‘${t}’${__jo(t, '을(를)')} 물어봤어요 · 답이 오면 알려 드려요`, () => { t17Back('gl', so); t10Undo('t17gl', q.id); render(); }); },
@@ -6388,7 +6385,7 @@ const t21Back = t21St.back;
 const t21Q = rtQ;
 const n21 = (k, p) => p + (++T21[k].seq);
 const t21Log = histLog;
-const t21Rad = (name, M, cur) => `<div class="t5-ops t8-rec">${Object.keys(M).map(k => `<label class="chk t2-rad"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}><span>${Array.isArray(M[k]) ? M[k][0] : M[k]}</span></label>`).join('')}</div>`;
+const t21Rad = t19Rad;
 const t21Dd = d => { const n = dd(d); return n === 0 ? '오늘 마감' : n > 0 ? `D-${n}` : '마감'; };
 const EVTY = { wed: ['결혼', 'c'], baby: ['출산', 'c'], fun: ['부고', ''], etc: ['기타 경사', 'c'] };
 const EVREL = ['본인', '배우자', '자녀', '부모', '배우자 부모', '조부모', '형제자매'];
@@ -6569,7 +6566,6 @@ const lg = `<section class="card" aria-labelledby="dch-h">${cardH(`<span id="dch
 return `<div class="twocol"><div>${head}${alt}</div><div>${act}${rv}${lg}</div></div>`;
 }
 const dcAltP = s => String(s || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.split(/\s+[—–-]\s+/); return { n: m[0].trim().slice(0, 40), w: m.slice(1).join(' — ').trim().slice(0, 80) }; });
-const dcAltS = A => A.map(a => a.n + (a.w ? ' — ' + a.w : '')).join('\n');
 RTEV.push(['ev', '경조사 소식', 'evt'], ['jp', '사내 공모 소식', 'jpo'], ['dc', '결정 기록 소식', 'dcs']);
 const T21RT = {
 ev: () => {
@@ -6670,7 +6666,7 @@ if (D) N.push({ id: 't21o3', k: 'life', x: `다시 볼 날이 된 결정 · ${D.
 S.d.noti.push(...N); }
 }
 const t21No = dlgNone;
-const t21Leg = t => `<legend class="lb u-lb">${t}</legend>`;
+const t21Leg = t19Leg;
 const t21Days = (a, b) => { const D = []; for (let n = a; n <= b; n++) D.push(addD(TODAY, n)); return D; };
 Object.assign(DLG, {
 t21evrule: () => ({ t: '회사 경조 지원', b: `<p class="mut small u-ld">본인 경조사를 알릴 때 함께 신청하면 인사팀이 확인해요. 경조금은 다음 급여일에 들어와요.</p>
