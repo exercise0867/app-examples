@@ -29,13 +29,16 @@ try { localStorage.setItem(K, JSON.stringify(L)); } catch (_) {}
 try { console.warn('[앱 오류] ' + kind + ': ' + e.msg + (e.at ? ' @ ' + e.at : '')); } catch (_) {} }
 addEventListener('error', function (e) { if (e.target && e.target !== window) return; var f = String(e.filename || '').split('/').pop(); rec('error', e.message, f || e.lineno ? f + ':' + e.lineno + ':' + e.colno : ''); });
 addEventListener('unhandledrejection', function (e) { var r = e.reason; rec('rejection', r && r.message ? r.message : r, r && r.stack ? String(r.stack).split('\n').slice(0, 2).join(' | ') : ''); });
-window.__noteErr = function (where, err) { try { rec('caught', err && err.message ? (err.name ? err.name + ': ' : '') + err.message : err, where); } catch (_) {} };
+var SF = 0, SFMSG = '기기에 저장하지 못했어요 · 저장 공간이 부족하면 새로고침할 때 방금 바꾼 내용이 사라질 수 있어요';
+window.__noteErr = function (where, err) { try { rec('caught', err && err.message ? (err.name ? err.name + ': ' : '') + err.message : err, where); } catch (_) {}
+try { if (!SF && err && (err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED' || err.name === 'SecurityError' || err.code === 22)) { SF = 1;
+setTimeout(function () { try { if (typeof toast === 'function') { toast(SFMSG); if (typeof render === 'function') render(); } } catch (_) {} }, 0); } } catch (_) {} };
 window.__appErrLog = function (clear) { if (clear) { L = []; try { localStorage.removeItem(K); } catch (_) {} } return L.slice(); };
 })();
 function __jo(w, p) { var t = String(w == null ? '' : w).replace(/[\s’'"」)\]]+$/, ''), c = t.charCodeAt(t.length - 1), j = 0, d = t.slice(-1); if (c >= 0xAC00 && c <= 0xD7A3) j = (c - 0xAC00) % 28; else if (/[0-9]/.test(d)) j = '178'.indexOf(d) >= 0 ? 8 : ('036'.indexOf(d) >= 0 ? 1 : 0); var y = j > 0; if (p === '(으)로') return y && j !== 8 ? '으로' : '로'; if (p === '와(과)') return y ? '과' : '와'; return y ? p.charAt(0) : p.charAt(2); }
 const $ = s => document.querySelector(s);
 const won = n => n.toLocaleString('ko-KR') + '원';
-const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const OFFNEWS = '오프라인이라 새 소식을 받을 수 없어요 · 연결되면 다시 와요', OFFCX = '연결이 없어 지금은 취소할 수 없어요 · 연결되면 다시 시도해 주세요';
 const I = {
 home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -2564,8 +2567,10 @@ RT.q.push(x); toast(`연결이 없어 ‘${lb}’ 동작을 보낼 예정 목록
 }
 function rtFlush() {
 const Q = RT.q; if (!Q.length) return; RT.q = [];
-Q.forEach(x => { try { if (x.memo != null) s.f.memo = x.memo; ACT[x.a](x.v == null ? undefined : x.v); } catch (e) { __noteErr('rtFlush ' + x.a, e); } });
-toast(`다시 연결됐어요 · 보낼 예정이던 ${Q.length}건을 보냈어요`); save();
+let sent = 0;
+Q.forEach(x => { try { if (x.memo != null) s.f.memo = x.memo; ACT[x.a](x.v == null ? undefined : x.v); sent++; } catch (e) { __noteErr('rtFlush ' + x.a, e); } });
+const bad = Q.length - sent;
+toast(bad === 0 ? `다시 연결됐어요 · 보낼 예정이던 ${Q.length}건을 보냈어요` : sent === 0 ? `다시 연결됐어요 · 보낼 예정이던 ${Q.length}건을 보내지 못했어요` : `다시 연결됐어요 · 보낼 예정이던 ${sent}건을 보냈고, ${bad}건은 보내지 못했어요`); save();
 }
 function rtNet(n) {
 if (!RTNET.some(x => x[0] === n) || RT.net === n) return false;
