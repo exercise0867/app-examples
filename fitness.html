@@ -193,6 +193,7 @@ const nameS = () => { const n = (D.name || '').trim(); return n.length >= 3 ? n.
 const unread = () => D.noti.filter(n => D.prefs[n.c] && !n.r).length;
 const streak = () => { let n = 0; for (let i = 0; i < 60; i++) { const d = ds(addD(-i)); if (histOn(d).length) n++; else if (i > 0 && addD(-i).getDay() !== 0) break; } return n; };
 const card = (ttl, body, extra = '', cls = '', hl = 'h2') => `<section class="card ${cls}" aria-label="${esc(ttl)}"><div class="ch"><${hl}>${esc(ttl)}</${hl}>${extra}</div>${body}</section>`;
+function safeTpl(where, fn, fb = '') { try { return fn(); } catch (e) { __noteErr('render ' + where, e); try { return typeof fb === 'function' ? fb() : fb; } catch (_) { return ''; } } }
 const nfCard = (b, s, v, l, a = 'go') => `<div class="card empty">${ic('info')}<b>${b}</b>${s ? `<span>${s}</span>` : ''}<button class="btn" data-a="${a}" data-v="${v}">${l}</button></div>`;
 const bar = (v, max, color) => `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(clamp(v / max, 0, 1) * 100)}" aria-label="진행 ${Math.round(clamp(v / max, 0, 1) * 100)}%"><i style="width:${clamp(v / max, 0, 1) * 100}%${color ? ';background:' + color : ''}"></i></div>`;
 const stepper = (id, val, label, unit = '') => `<span class="step"><button class="ib" data-a="step" data-v="${id}:-1" aria-label="${esc(label)} 줄이기">${ic('minus')}</button><output aria-live="polite" aria-label="${esc(label)}">${val}${unit}</output><button class="ib" data-a="step" data-v="${id}:1" aria-label="${esc(label)} 늘리기">${ic('plus')}</button></span>`;
@@ -276,9 +277,9 @@ function scrHome() {
 const h = new Date().getHours(), hi = h < 11 ? '좋은 아침이에요' : h < 17 ? '오늘도 힘내요' : '오늘 하루 수고했어요';
 const ws = D.hw.order.filter(id => !D.hw.hid.includes(id));
 return `<div class="hello"><div><p>${mdw(TODAY)}</p><h2>${hi}, ${esc(nameS())}님</h2></div><button class="btn sec sm" data-a="go" data-v="homeedit">${ic('layout')}홈 편집</button></div>
-  ${heroHtml()}<!-- 10종1차: 홈 히어로 + 이어서 하기 -->
-  ${fmBand()  }
-  ${ws.length ? `<div class="wg">${ws.map(id => { const l = WLNK[id], nm = W_DEF.find(w => w[0] === id)[1]; return card(nm, WFN[id](), l ? `<button class="lnk" data-a="${l[0]}" data-v="${l[1]}">${l[2]}</button>` : '', 'w-' + id); }).join('')}</div>`
+  ${safeTpl('hero', heroHtml)  }<!-- 10종1차: 홈 히어로 + 이어서 하기 -->
+  ${safeTpl('fmBand', fmBand)  }
+  ${ws.length ? `<div class="wg">${ws.map(id => { const l = WLNK[id], nm = W_DEF.find(w => w[0] === id)[1]; return card(nm, safeTpl('widget ' + id, WFN[id], () => `<div class="empty">${ic('info')}<b>이 위젯을 그리지 못했어요</b></div>`)  , l ? `<button class="lnk" data-a="${l[0]}" data-v="${l[1]}">${l[2]}</button>` : '', 'w-' + id); }).join('')}</div>`
 : `<div class="card empty">${ic('layout')}<b>모든 위젯을 숨겼어요</b><span>홈 편집에서 보고 싶은 위젯을 켜세요.</span><button class="btn" data-a="go" data-v="homeedit">홈 편집</button></div>`}`;
 }
 function scrWorkout() {
@@ -5306,11 +5307,11 @@ const inDsw = fa && fa.closest && fa.closest('#dsw');
 const c = cur(), key = c.s + ':' + (c.p || '');
 const anim = key !== lastKey ? (navDir === 'push' ? 'push' : 'enter') : ''; lastKey = key;
 document.documentElement.classList.toggle('modal-open', !!dlg);
-app.innerHTML = `<a class="skip" href="#main">본문으로 건너뛰기</a><div class="shell">${side()}<div class="main" ${dlg ? 'inert' : ''}>${hdr()}<main id="main" class="wrap scr ${anim}" tabindex="-1">${offBanner()}${screen()}</main></div>${tabbar()}</div>
-    <div class="toast">${toastS ? `<span>${esc(toastS.m)}</span>${toastS.undo ? '<button data-a="undo">되돌리기</button>' : ''}` : ''}</div>${dlgHtml()}`;
+app.innerHTML = `<a class="skip" href="#main">본문으로 건너뛰기</a><div class="shell">${safeTpl('side', side)}<div class="main" ${dlg ? 'inert' : ''}>${safeTpl('hdr', hdr, '<header class="hdr"><h1 id="ttl" tabindex="-1">핏로그</h1></header>')}<main id="main" class="wrap scr ${anim}" tabindex="-1">${safeTpl('offBanner', offBanner)}${safeTpl('screen ' + c.s, screen, () => nfCard('이 화면을 그리지 못했어요', '홈에서 다시 열어 보세요.', 'home', '홈으로', 'tab'))}</main></div>${safeTpl('tabbar', tabbar)}</div>
+    <div class="toast">${toastS ? `<span>${esc(toastS.m)}</span>${toastS.undo ? '<button data-a="undo">되돌리기</button>' : ''}` : ''}</div>${safeTpl('dlg ' + (dlg && dlg.k), dlgHtml, '<div class="ov" data-ov="1"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dl-t"><h2 id="dl-t">이 창을 그리지 못했어요</h2><p>닫고 다시 열어 보세요.</p><div class="acts"><button class="btn" data-a="dlgClose">닫기</button></div></div></div>')}`;
 if (dlg) { app.querySelectorAll('.side, .tabbar').forEach(e => e.setAttribute('inert', '')); }
 if (fk && !inDsw && !dlg) { const e = app.querySelector(fk); if (e && !e.disabled) e.focus({ preventScroll: true }); }
-document.title = (dlg && dlg.k === 'onb' ? '' : title(c) + ' · ') + '핏로그';
+document.title = (dlg && dlg.k === 'onb' ? '' : safeTpl('title', () => title(c) + ' · ')) + '핏로그';
 save();
 }
 function toast(m, undo) {
@@ -5343,7 +5344,7 @@ D.noti.unshift({ id: uid(), c: '운동', t: `${a.name} 완료 · ${dur}분 · ${
 U.fresh = h.id; save(); U.route = { tab: 'workout', stack: [{ s: 'wdetail', p: h.id }] }; navDir = 'push'; afterNav();
 }
 function addWater(n) { D.water[TODAY] = clamp(water() + n, 0, 20); save(); render(); toast(n > 0 ? `물 ${water()}잔째예요${water() >= D.goals.water ? ' · 오늘 목표 달성!' : ''}` : `물 ${water()}잔으로 고쳤어요`); }
-function openFood(meal) { openDlg({ k: 'food', meal, tab: 's', q: '', d: { n: '', k: '', c: '', p: '', f: '' }, err: {} }); }
+function openFood(meal) { if (!MEALS.some(m => m[0] === meal)) return;   openDlg({ k: 'food', meal, tab: 's', q: '', d: { n: '', k: '', c: '', p: '', f: '' }, err: {} }); }
 function mealDay() { return ds(addD(U.mday)); }
 function addFood(meal, f) { const d = mealDay(); if (!D.meals[d]) D.meals[d] = { b: [], l: [], d: [], s: [] }; const item = { id: uid(), ...f }; D.meals[d][meal].push(item); dlg = null; save(); render(); const b = app.querySelector(`[data-a="addfood"][data-v="${meal}"]`); if (b) b.focus(); toast(`${f.n}${__jo(f.n, '을(를)')} ${MEALS.find(m => m[0] === meal)[1]}에 추가했어요`, () => { D.meals[d][meal] = D.meals[d][meal].filter(x => x.id !== item.id); }); }
 function openDsw() { dswOpen = true; renderDsw(); const on = dswEl.querySelector('.dsw-panel .on'); if (on) on.focus(); }
@@ -5354,11 +5355,11 @@ go: v => { const [s, p] = v.split(':'); go(s, p); }, sidego: v => { U.route = { 
 navg: v => { const g = navGroups().find(x => x[0] === v); if (!g) return; NAVO[v] = !navOpen(v, g[3]); try { localStorage.setItem(NAVOKEY, JSON.stringify(NAVO)); } catch (e) { __noteErr('사이드 묶음 저장', e); } render(); },
 menu: v => { if (v === 'search') return A.search(); const [k, s] = v.split(':'); k === 'tab' ? tab(s) : go(s); },
 wd: v => go('wdetail', v), start: v => startR(v), water: v => addWater(+v),
-setdone: v => { const [e, s] = v.split(':').map(Number), st = D.active.ex[e].sets[s]; st.done = !st.done; if (st.done) { D.active.rest = Date.now() + 90000; } save(); render(); },
-addset: v => { const e = D.active.ex[+v], l = e.sets[e.sets.length - 1]; e.sets.push({ kg: l ? l.kg : 0, reps: l ? l.reps : 10, done: false }); save(); render(); },
-delset: v => { const e = D.active.ex[+v]; if (e.sets.length > 1) e.sets.pop(); save(); render(); },
+setdone: v => { const [e, s] = String(v).split(':').map(Number), st = D.active && D.active.ex[e] && D.active.ex[e].sets[s]; if (!st) return;   st.done = !st.done; if (st.done) { D.active.rest = Date.now() + 90000; } save(); render(); },
+addset: v => { const e = D.active && D.active.ex[+v]; if (!e) return;   const l = e.sets[e.sets.length - 1]; e.sets.push({ kg: l ? l.kg : 0, reps: l ? l.reps : 10, done: false }); save(); render(); },
+delset: v => { const e = D.active && D.active.ex[+v]; if (!e) return;   if (e.sets.length > 1) e.sets.pop(); save(); render(); },
 rest: v => { const a = D.active; if (!a || !a.rest) return; if (+v === 0) a.rest = null; else { a.rest = Math.max(Date.now() + 5000, a.rest + v * 1000); } save(); render(); },
-finish: () => { const a = D.active, done = a.ex.reduce((s, e) => s + e.sets.filter(x => x.done).length, 0), all = a.ex.reduce((s, e) => s + e.sets.length, 0);
+finish: () => { const a = D.active; if (!a) return;   const done = a.ex.reduce((s, e) => s + e.sets.filter(x => x.done).length, 0), all = a.ex.reduce((s, e) => s + e.sets.length, 0);
 if (!done) return toast('완료한 세트가 없어요. 끝낸 세트의 체크 버튼을 눌러 주세요');
 if (done < all) return confirmDlg('운동을 마칠까요?', `완료하지 않은 세트 ${all - done}개는 건너뛴 것으로 저장돼요.`, '운동 완료', () => finishSess(), false);
 finishSess(); },
@@ -5381,10 +5382,10 @@ if (k === 'g') { const L = { wk: [1, 7, 1], steps: [2000, 30000, 1000], kcal: [1
 const e = forms.rt.ex[+id]; if (k === 'rs') e.sets = clamp(e.sets + n, 1, 10); if (k === 'rr') e.reps = clamp(e.reps + n * (e.u ? 15 : 1), 1, 300); if (k === 'rk') e.kg = clamp(+(e.kg + n * 2.5).toFixed(1), 0, 400); render(); },
 mday: v => { U.mday = Math.min(0, U.mday + +v); render(); }, mealday: v => { U.mday = dayDiff(v); tab('meal'); },
 addfood: v => openFood(v),
-delfood: v => { const [k, id] = v.split(':'), d = mealDay(), arr = D.meals[d][k], i = arr.findIndex(x => x.id === id), [x] = arr.splice(i, 1); save(); render(); const b = app.querySelector(`[data-a="addfood"][data-v="${k}"]`); if (b) b.focus(); toast(`${x.n}${__jo(x.n, '을(를)')} 삭제했어요`, () => { arr.splice(i, 0, x); }); },
-ftab: v => { dlg.tab = v; dlg.err = {}; render(); focusDlg(); },
-fpick: v => { const f = FOODS.find(x => x[0] === v); addFood(dlg.meal, { n: f[0], k: f[1], c: f[2], p: f[3], f: f[4] }); },
-fdsave: () => { const d = dlg.d, e = {}; const num = s => s === '' ? NaN : Number(s);
+delfood: v => { const [k, id] = String(v).split(':'), d = mealDay(), arr = D.meals[d] && D.meals[d][k], i = arr ? arr.findIndex(x => x.id === id) : -1; if (i < 0) return;   const [x] = arr.splice(i, 1); save(); render(); const b = app.querySelector(`[data-a="addfood"][data-v="${k}"]`); if (b) b.focus(); toast(`${x.n}${__jo(x.n, '을(를)')} 삭제했어요`, () => { arr.splice(i, 0, x); }); },
+ftab: v => { if (!dlg) return;   dlg.tab = v; dlg.err = {}; render(); focusDlg(); },
+fpick: v => { const f = FOODS.find(x => x[0] === v); if (!f || !dlg) return;   addFood(dlg.meal, { n: f[0], k: f[1], c: f[2], p: f[3], f: f[4] }); },
+fdsave: () => { if (!dlg || !dlg.d) return;   const d = dlg.d, e = {}; const num = s => s === '' ? NaN : Number(s);
 if (!d.n.trim()) e.n = '음식 이름을 입력하세요.';
 const k = num(d.k); if (d.k === '') e.k = '칼로리를 입력하세요.'; else if (!Number.isFinite(k) || k < 1 || k > 3000) e.k = '칼로리는 1~3,000 사이 숫자로 입력하세요.';
 ['c', 'p', 'f'].forEach(x => { if (d[x] !== '' && (!Number.isFinite(num(d[x])) || num(d[x]) < 0 || num(d[x]) > 300)) e[x] = '0~300'; });
@@ -5425,8 +5426,8 @@ hwmv: v => { const [i, d] = v.split(':').map(Number), o = D.hw.order, j = i + d;
 hwtog: v => { const h = D.hw; h.hid = h.hid.includes(v) ? h.hid.filter(x => x !== v) : [...h.hid, v]; save(); render(); },
 hwreset: () => { D.hw = { order: W_DEF.map(w => w[0]), hid: [] }; save(); render(); toast('홈을 기본 배치로 되돌렸어요'); },
 undo: () => { if (toastS && toastS.undo) { toastS.undo(); toastS = null; save(); render(); toast('되돌렸어요'); } },
-dlgClose: () => closeDlg(), dlgOk: () => { const fn = dlg.fn; dlg = null; render(); fn(); },
-onbNext: () => { if (dlg.i < 2) { dlg.i++; render(); focusDlg(); } else onbDone(true); }, onbSkip: () => onbDone(false),
+dlgClose: () => closeDlg(), dlgOk: () => { if (!dlg) return;   const fn = dlg.fn; dlg = null; render(); if (fn) fn(); },
+onbNext: () => { if (!dlg) return;   if (dlg.i < 2) { dlg.i++; render(); focusDlg(); } else onbDone(true); }, onbSkip: () => onbDone(false),
 onbwk: v => { D.goals.wk = +v; save(); render(); const b = app.querySelector(`[data-a="onbwk"][data-v="${v}"]`); if (b) b.focus(); }
 };
 function onbDone(full) { try { localStorage.setItem(ONBKEY, '1'); } catch (e) { __noteErr('온보딩 저장', e); } dlg = null; render(); const h = $('#ttl'); if (h) h.focus(); toast(full ? `주 ${D.goals.wk}회 목표로 시작해요. 화이팅, ${nameS()}님!` : `${nameS()}님, 핏로그에 오신 걸 환영해요`); }
@@ -5737,6 +5738,7 @@ if (t.id === 'fm-q') { if (e.key === 'ArrowDown') { e.preventDefault(); rows[0].
 const i = rows.indexOf(t); if (i < 0) return; e.preventDefault();
 if (e.key === 'ArrowDown') { if (rows[i + 1]) rows[i + 1].focus(); } else if (i > 0) rows[i - 1].focus(); else { const q = $('#fm-q'); if (q) q.focus(); }
 });
+Object.keys(A).forEach(k => { const f = A[k]; if (typeof f === 'function') A[k] = function (...a) { try { return f.apply(this, a); } catch (e) { __noteErr('act ' + k, e); try { render(); } catch (e2) { __noteErr('act ' + k + ' 다시 그리기', e2); } } }; });
 renderDsw();
 if (U.route.stack.some(x => x.s === 'session') && !D.active) U.route = { tab: 'workout', stack: [] };
 let onbSeen = false; try { onbSeen = !!localStorage.getItem(ONBKEY); } catch (e) { __noteErr('온보딩 읽기', e); }

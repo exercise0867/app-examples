@@ -263,6 +263,8 @@ const PRI = { hi: ['높음', 'neg'], md: ['보통', 'warn'], lo: ['낮음', ''] 
 const NK = { msg: '메시지', appr: '결재', task: '할 일', cal: '일정', notice: '공지', work: '협업' };
 const NKI = { msg: 'chat', appr: 'appr', task: 'task', cal: 'cal', notice: 'notice', work: 'report' };
 const empty = (icn, t, s, act = '') => `<div class="empty">${ic(icn)}<b>${t}</b>${s ? `<span>${s}</span>` : ''}${act ? `<div class="btns">${act}</div>` : ''}</div>`;
+function safeTpl(where, fn, fb) { try { return fn(); } catch (e) { __noteErr('render ' + where, e); try { return typeof fb === 'function' ? fb() : fb; } catch (e2) { return ''; } } }
+const failCard = (t, act = '') => empty('refresh', t, '잠시 뒤 다시 열어 보세요.', act);
 const bdg = (t, k = '') => `<span class="bdg ${k}">${t}</span>`;
 const hiMention = s => esc(s).replace(/@[가-힣]{2,4}/g, m => `<span class="mention">${m}</span>`);
 const cardH = (t, act = '', tag = 'h2') => `<div class="ch"><${tag}>${t}</${tag}>${act}</div>`;
@@ -271,7 +273,7 @@ function vHome() {
 const h = new Date().getHours(), hi = h < 11 ? '좋은 아침이에요' : h < 17 ? '오늘도 힘내세요' : '오늘 하루 수고 많았어요';
 const order = S.pf.home.order.filter(k => WIDGETS[k] && !S.pf.home.off.includes(k));
 return `<div class="hello"><h2>${esc(P('me').n)} ${esc(P('me').r)  }님, ${hi}</h2><p>${md(TODAY)} · 결재 ${apprIn().length}건, 오늘 일정 ${myEvents(TODAY).length}개가 있어요</p></div>
-  ${heroH()  }${contH()  }${t20Band()  }
+  ${safeTpl('hero', heroH, '')  }${safeTpl('cont', contH, '')  }${safeTpl('t20band', t20Band, '')  }
   <div class="quick" role="group" aria-label="빠른 실행">
     <button type="button" data-a="go" data-v="draft">${ic('appr')}기안 작성</button>
     <button type="button" data-a="dlg" data-v="book">${ic('room')}회의실 예약</button>
@@ -279,7 +281,7 @@ return `<div class="hello"><h2>${esc(P('me').n)} ${esc(P('me').r)  }님, ${hi}</
     <button type="button" data-a="dlg" data-v="addtask">${ic('plus')}할 일 추가</button>
   </div>
   <div class="ch"><h2 class="sec u-m0">내 위젯</h2><button type="button" class="lnk" data-a="dlg" data-v="homeedit">${ic('widget', 's')} 홈 편집</button></div>
-  ${order.length ? `<div class="widgets">${order.map(k => `<section class="card w-${k}" aria-labelledby="w-${k}">${W[k]()}</section>`).join('')}</div>`
+  ${order.length ? `<div class="widgets">${order.map(k => `<section class="card w-${k}" aria-labelledby="w-${k}">${safeTpl('widget ' + k, () => W[k](), () => `<h2 id="w-${k}" class="sec u-m0">${esc(WIDGETS[k])}</h2>${failCard('이 위젯을 그리지 못했어요')}`)  }</section>`).join('')}</div>`
 : `<div class="card">${empty('widget', '켜진 위젯이 없어요', '홈 편집에서 보고 싶은 위젯을 켜 보세요.', `<button type="button" class="btn pri" data-a="dlg" data-v="homeedit">홈 편집</button>`)}</div>`}`;
 }
 const W = {
@@ -549,8 +551,8 @@ ai: { t: '워크톡 비서', root: 'ai', r: vAi }
 const TABS = [['home', '홈', 'home'], ['chat', '메신저', 'chat'], ['tasks', '할 일', 'task'], ['appr', '결재', 'appr'], ['cal', '일정', 'cal']];
 const SIDE2 = [['notice', '공지', 'notice'], ['att', '근태', 'att'], ['org', '조직도', 'org'], ['files', '파일함', 'file'], ['ai', '비서', 'spark']  ];
 function setV(v, p, dir) { recAdd(v, p == null ? null : p);   S.nav.v = v; S.nav.p = p == null ? null : p; S.anim = dir; S.mpop = false; S.err = {}; save(); S.focusNext = '#ttl'; render(); window.scrollTo(0, 0); }
-function tab(v) { S.nav.hist = []; setV(v, null, 'in-tab'); }
-function go(v, p) { if (S.nav.v === v && S.nav.p === (p == null ? null : p)) return; S.nav.hist.push({ v: S.nav.v, p: S.nav.p }); if (S.nav.hist.length > 30) S.nav.hist.shift(); setV(v, p, VIEWS[v].sub ? 'in-push' : 'in-tab'); }
+function tab(v) { if (!VIEWS[v]) return;   S.nav.hist = []; setV(v, null, 'in-tab'); }
+function go(v, p) { if (!VIEWS[v]) return;   if (S.nav.v === v && S.nav.p === (p == null ? null : p)) return; S.nav.hist.push({ v: S.nav.v, p: S.nav.p }); if (S.nav.hist.length > 30) S.nav.hist.shift(); setV(v, p, VIEWS[v].sub ? 'in-push' : 'in-tab'); }
 function back() { const h = S.nav.hist.pop(); if (h && VIEWS[h.v]) setV(h.v, h.p, 'in-pop'); else setV(VIEWS[S.nav.v].root, null, 'in-pop'); }
 function goLink(v, p) {
 if (v === 'cal') { S.f.day = p || TODAY; return VIEWS[S.nav.v].root === 'cal' ? render() : go('cal'); }
@@ -573,7 +575,7 @@ const a = el.getAttribute('data-a'); if (a) { const v = el.getAttribute('data-v'
 if (el.name) return `[name="${CSS.escape(el.name)}"]`;
 return null;
 }
-function openDlg(k, a) { if (!S.dlg) S.dlgRet = fkey(document.activeElement); S.dlg = { k, a: a || '', vals: null }; S.err = {}; if (k === 'search') { S.kq = ''; S.ksel = 0; S.kopen = []; } S.focusNext = '@dlg'; render(); }
+function openDlg(k, a) { if (!DLG[k]) return;   if (!S.dlg) S.dlgRet = fkey(document.activeElement); S.dlg = { k, a: a || '', vals: null }; S.err = {}; if (k === 'search') { S.kq = ''; S.ksel = 0; S.kopen = []; } S.focusNext = '@dlg'; render(); }
 function closeDlg() { S.dlg = null; S.err = {}; S.focusNext = S.dlgRet || '#ttl'; S.dlgRet = null; render(); }
 function confirmDlg(t, x, ok, fn, dng = true) { const r = S.dlg ? null : fkey(document.activeElement); S.dlg = { k: 'confirm', t, x, ok, fn, dng }; if (r) S.dlgRet = r; S.focusNext = '@dlg'; render(); }
 const fv = (n, d) => S.dlg && S.dlg.vals && S.dlg.vals[n] != null ? S.dlg.vals[n] : d;
@@ -609,9 +611,9 @@ notice: () => ({ t: '팀 공지 쓰기', b: `<form data-f="notice" novalidate><p
       <div class="fld"><label for="n-ti">제목</label><input class="in" id="n-ti" name="ti" maxlength="60" value="${esc(fv('ti', ''))}" ${ferr('ti')}>${fmsg('ti')}</div>
       <div class="fld"><label for="n-x">내용</label><textarea class="in" id="n-x" name="x" maxlength="1000" ${ferr('x')}>${esc(fv('x', ''))}</textarea>${fmsg('x')}</div>
       <label class="chk"><input type="checkbox" name="must" value="1" ${fv('must', '') ? 'checked' : ''}>필독으로 올리기 (확인 여부를 모아 봐요)</label>${foot('올리기')}</form>` }),
-approve: o => { const a = S.d.appr.find(x => x.id === o.a); return { t: '승인할까요?', b: `<form data-f="approve" data-v="${a.id}" novalidate><p class="mut u-b3">${esc(a.ti)}</p>
+approve: o => { const a = S.d.appr.find(x => x.id === o.a); if (!a) return { t: '결재 문서', b: empty('appr', '결재 문서를 찾을 수 없어요', '') };   return { t: '승인할까요?', b: `<form data-f="approve" data-v="${a.id}" novalidate><p class="mut u-b3">${esc(a.ti)}</p>
       <div class="fld"><label for="ap-m">의견 (선택)</label><input class="in" id="ap-m" name="m" maxlength="80" placeholder="예: 확인했습니다"></div>${foot('승인')}</form>` }; },
-reject: o => { const a = S.d.appr.find(x => x.id === o.a); return { t: '반려할까요?', b: `<form data-f="reject" data-v="${a.id}" novalidate><p class="mut u-b3">${esc(a.ti)}</p>
+reject: o => { const a = S.d.appr.find(x => x.id === o.a); if (!a) return { t: '결재 문서', b: empty('appr', '결재 문서를 찾을 수 없어요', '') };   return { t: '반려할까요?', b: `<form data-f="reject" data-v="${a.id}" novalidate><p class="mut u-b3">${esc(a.ti)}</p>
       <div class="fld"><label for="rj-m">반려 사유</label><textarea class="in" id="rj-m" name="m" maxlength="200" placeholder="기안자가 고칠 수 있게 구체적으로 적어 주세요" ${ferr('m')}>${esc(fv('m', ''))}</textarea>${fmsg('m')}</div>${foot('반려', true)}</form>` }; },
 thread: o => { const [ch, mid] = o.a.split(':'), m = (S.d.msgs[ch] || []).find(x => x.id === mid); if (!m) return { t: '스레드', b: empty('chat', '메시지를 찾을 수 없어요', '') };
 return { t: '스레드', b: `<div class="thread-src"><div class="who small" style="font-weight:700">${esc(pn(m.f))} <span class="mut" style="font-weight:400">${m.t}</span></div><div>${hiMention(m.x || (m.file ? m.file.n : ''))}</div></div>
@@ -633,7 +635,7 @@ search: () => ({ t: '검색', cls: 'srch', b: `<div class="kq">${ic('search')}<i
       <ul class="kres" id="kres" role="listbox" aria-label="검색 결과">${kList()}</ul><p class="kn" id="kn">${kCount()  }</p><p class="hint" style="margin:8px 4px 0">↑↓로 고르고 Enter로 열어요 · Esc 닫기 · ⌘K / Ctrl+K로 언제든 열기</p>` })
 };
 function dlgHtml() {
-const o = S.dlg, d = DLG[o.k](o);
+const o = S.dlg, d = safeTpl('dlg ' + o.k, () => DLG[o.k](o), () => ({ t: '열지 못했어요', cls: 'cfm', b: `${failCard('이 창을 그리지 못했어요')}<div class="bf"><button type="button" class="btn" data-a="dlgx">닫기</button></div>` }));
 return `<div class="dlg"><button type="button" class="scrim" tabindex="-1" aria-label="대화상자 닫기" data-a="dlgx"></button><div class="box ${d.cls || ''}" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="bh"><h2 id="dlgt">${esc(d.t)}</h2><button type="button" class="ib" data-a="dlgx" aria-label="닫기">${ic('x')}</button></div>${d.b}</div></div>`;
 }
 let kCache = [];
@@ -732,7 +734,7 @@ function kRun(i) { const x = kCache[i]; if (!x) return;
 if (x.more) { S.kopen = [...(S.kopen || []), x.g]; S.ksel = i; kUpdate(); const inp = $('#kin'); if (inp) inp.focus(); return; }
 const r = S.dlgRet, v0 = S.nav.v + '|' + S.nav.p; S.dlg = null; S.dlgRet = null; S.focusNext = null; x.run(); if (S.dlg) S.dlgRet = r; else if (S.nav.v + '|' + S.nav.p === v0) { S.focusNext = r || '#ttl'; render(); } }
 function shell() {
-const v = S.nav.v, V = VIEWS[v], root = V.root, title = typeof V.t === 'function' ? V.t(S.nav.p) : V.t;
+const v = S.nav.v, V = VIEWS[v], root = V.root, title = typeof V.t === 'function' ? safeTpl('title ' + v, () => V.t(S.nav.p), '워크톡') : V.t;
 const cnt = { chat: unreadMsgs(), tasks: taskBadge(), appr: apprIn().length }, nu = notiUnread();
 const cl = { chat: n => `안 읽은 메시지 ${n}개`, tasks: n => `오늘까지 할 일 ${n}개`, appr: n => `결재 대기 ${n}건` };
 const nav = (L, cls) => L.map(([k, t, i]) => `<button type="button" class="${cls}" data-a="tab" data-v="${k}" ${root === k ? 'aria-current="page"' : ''} ${cnt[k] ? `aria-label="${t}, ${cl[k](cnt[k])}"` : ''}>${ic(i)}<span>${t}</span>${cnt[k] ? `<span class="cnt" aria-hidden="true">${cnt[k]}</span>` : ''}</button>`).join('');
@@ -741,7 +743,7 @@ return `<a class="skip" href="#main">본문 바로가기</a>
   <nav class="side" aria-label="주 메뉴"><div class="logo"><i aria-hidden="true">W</i><span>워크톡</span></div>${nav(TABS, 'nv')}<div class="sep"></div>${nav(SIDE2, 'nv')}<div class="grow"></div>${nav([['noti', '알림', 'bell'], ['settings', '설정', 'set']], 'nv')}</nav>
   <main class="main" id="main"><header class="top"><div class="tt">${V.sub && !wideRoom ? `<button type="button" class="ib" data-a="back" aria-label="뒤로">${ic('back')}</button>` : ''}<h1 id="ttl" tabindex="-1">${esc(title)}</h1></div>
     <div class="acts"><button type="button" class="ib" data-a="dlg" data-v="search" aria-label="검색 (⌘K)" aria-keyshortcuts="Meta+K Control+K">${ic('search')}</button><button type="button" class="ib" data-a="tab" data-v="noti" aria-label="알림 센터${nu ? `, 안 읽은 알림 ${nu}개` : ''}">${ic('bell')}${nu ? `<span class="dot" aria-hidden="true">${nu}</span>` : ''}</button><button type="button" class="ib" data-a="tab" data-v="menu" aria-label="전체 메뉴">${ic('menu')}</button></div></header>
-    <div class="pg ${S.anim || ''}" data-view="${v}">${netBar()  }${V.r()}</div></main>
+    <div class="pg ${S.anim || ''}" data-view="${v}">${safeTpl('net', netBar, '')  }${safeTpl('view ' + v, () => V.r(), () => `<div class="card">${failCard('이 화면을 그리지 못했어요', v === 'home' ? '' : '<button type="button" class="btn" data-a="tab" data-v="home">홈으로</button>')}</div>`)  }</div></main>
   <nav class="tabbar" aria-label="탭 메뉴">${nav(TABS, '')}</nav>`;
 }
 const ONB = [
@@ -767,7 +769,7 @@ function render() {
 const fk = S.focusNext !== undefined && S.focusNext !== null ? S.focusNext : fkey(document.activeElement); S.focusNext = null;
 markSeen();
 const app = $('#app'), modal = !!(S.dlg || S.onb);
-app.innerHTML = `<div class="shell" data-v="${S.nav.v}" ${modal ? 'inert' : ''}>${shell()}</div>${S.dlg ? dlgHtml() : ''}${S.onb ? onbHtml() : ''}`;
+app.innerHTML = `<div class="shell" data-v="${S.nav.v}" ${modal ? 'inert' : ''}>${shell()}</div>${S.dlg ? dlgHtml() : ''}${S.onb ? safeTpl('onb', onbHtml, '<div class="onb"><div class="box" role="dialog" aria-modal="true" aria-labelledby="onbt"><h2 id="onbt">안내를 그리지 못했어요</h2><div class="bf"><button type="button" class="btn pri" id="onbnext" data-a="onbskip">건너뛰기</button></div></div></div>')   : ''}`;
 document.body.classList.toggle('has-dlg', modal);
 S.anim = null;
 let el = null;
@@ -802,33 +804,33 @@ if (!a.in) { a.in = t; save(); render(); toast(`출근을 기록했어요 · ${t
 else if (!a.out) { a.out = t; save(); render(); toast(`퇴근을 기록했어요 · ${t} 수고 많았어요`, undoTo(s)); } },
 clockreset: () => toast('인사팀에 근태 정정 요청을 보냈어요'),
 tdone: id => { const t = S.d.tasks.find(x => x.id === id), s = snap(); if (!t) return; if (t.st === 'done') { t.st = t.prev || 'todo'; save(); render(); toast('완료를 취소했어요'); } else { t.prev = t.st; t.st = 'done'; save(); render(); toast(`‘${t.ti}’ 완료`, undoTo(s)); } },
-tmove: v => { const [id, d] = sp(v), t = S.d.tasks.find(x => x.id === id); const i = TORDER.indexOf(t.st) + Number(d); if (i < 0 || i > 3) return; t.st = TORDER[i]; save(); const sel = `[data-a="tmove"][data-v="${id}:${d}"]`; S.focusNext = sel; render(); if (!$(sel)) { const b = $(`[data-a="tmove"][data-v="${id}:${-d}"]`); if (b) b.focus(); } toast(`${TST[t.st]}${__jo(TST[t.st], '(으)로')} 옮겼어요`); },
-tset: v => { const [id, st] = sp(v), t = S.d.tasks.find(x => x.id === id); t.st = st; save(); render(); toast(`상태를 ‘${TST[st]}’${__jo(TST[st], '(으)로')} 바꿨어요`); },
-ck: v => { const [id, i] = sp(v), t = S.d.tasks.find(x => x.id === id); t.ck[i].ok = !t.ck[i].ok; save(); render(); },
-tdel: id => { const t = S.d.tasks.find(x => x.id === id); confirmDlg('할 일을 삭제할까요?', `‘${esc(t.ti)}’${__jo(t.ti, '을(를)')} 삭제해요. 잠시 동안은 되돌릴 수 있어요.`, '삭제', () => { const s = snap(); S.d.tasks = S.d.tasks.filter(x => x.id !== id); save(); S.nav.hist = []; S.nav.v = 'tasks'; S.nav.p = null; S.focusNext = '#ttl'; S.anim = 'in-pop'; toast('할 일을 삭제했어요', undoTo(s)); }); },
+tmove: v => { const [id, d] = sp(v), t = S.d.tasks.find(x => x.id === id); if (!t) return;   const i = TORDER.indexOf(t.st) + Number(d); if (i < 0 || i > 3) return; t.st = TORDER[i]; save(); const sel = `[data-a="tmove"][data-v="${id}:${d}"]`; S.focusNext = sel; render(); if (!$(sel)) { const b = $(`[data-a="tmove"][data-v="${id}:${-d}"]`); if (b) b.focus(); } toast(`${TST[t.st]}${__jo(TST[t.st], '(으)로')} 옮겼어요`); },
+tset: v => { const [id, st] = sp(v), t = S.d.tasks.find(x => x.id === id); if (!t) return;   t.st = st; save(); render(); toast(`상태를 ‘${TST[st]}’${__jo(TST[st], '(으)로')} 바꿨어요`); },
+ck: v => { const [id, i] = sp(v), t = S.d.tasks.find(x => x.id === id); if (!t || !t.ck || !t.ck[i]) return;   t.ck[i].ok = !t.ck[i].ok; save(); render(); },
+tdel: id => { const t = S.d.tasks.find(x => x.id === id); if (!t) return;   confirmDlg('할 일을 삭제할까요?', `‘${esc(t.ti)}’${__jo(t.ti, '을(를)')} 삭제해요. 잠시 동안은 되돌릴 수 있어요.`, '삭제', () => { const s = snap(); S.d.tasks = S.d.tasks.filter(x => x.id !== id); save(); S.nav.hist = []; S.nav.v = 'tasks'; S.nav.p = null; S.focusNext = '#ttl'; S.anim = 'in-pop'; toast('할 일을 삭제했어요', undoTo(s)); }); },
 tf: k => { S.f.task = k; render(); }, tmode: m => { S.pf.tmode = m; save(); render(); },
 af: k => { S.f.appr = k; render(); }, nf: c => { S.f.notice = c; render(); }, ff: k => { S.f.file = k; render(); }, ntf: k => { S.f.noti = k; render(); },
-react: v => { const [ch, mid, em] = sp(v), m = S.d.msgs[ch].find(x => x.id === mid); m.re = m.re || {}; const L = m.re[em] = m.re[em] || []; const i = L.indexOf('me'); if (i >= 0) L.splice(i, 1); else L.push('me'); save(); const sel = `[data-a="react"][data-v="${CSS.escape(v)}"]`; S.focusNext = sel; render(); if (!$(sel)) { const b = $(`[data-a="dlg"][data-v="thread:${ch}:${mid}"]`); if (b) b.focus(); } },
-delmsg: v => { const [ch, mid] = sp(v), s = snap(); S.d.msgs[ch] = S.d.msgs[ch].filter(x => x.id !== mid); save(); S.focusNext = '#msgin'; render(); toast('메시지를 삭제했어요', undoTo(s)); },
-attach: ch => { const pool = [['회의록_초안.docx', 'docx', '46KB'], ['화면_캡처_1123.png', 'png', '820KB'], ['주간_지표.xlsx', 'xlsx', '38KB']], f = pool[(S.d.seq) % 3], id = nid('f');
+react: v => { const [ch, mid, em] = sp(v), m = (S.d.msgs[ch] || []).find(x => x.id === mid); if (!m) return;   m.re = m.re || {}; const L = m.re[em] = m.re[em] || []; const i = L.indexOf('me'); if (i >= 0) L.splice(i, 1); else L.push('me'); save(); const sel = `[data-a="react"][data-v="${CSS.escape(v)}"]`; S.focusNext = sel; render(); if (!$(sel)) { const b = $(`[data-a="dlg"][data-v="thread:${ch}:${mid}"]`); if (b) b.focus(); } },
+delmsg: v => { const [ch, mid] = sp(v), s = snap(); if (!S.d.msgs[ch]) return;   S.d.msgs[ch] = S.d.msgs[ch].filter(x => x.id !== mid); save(); S.focusNext = '#msgin'; render(); toast('메시지를 삭제했어요', undoTo(s)); },
+attach: ch => { if (!S.d.msgs[ch]) return;   const pool = [['회의록_초안.docx', 'docx', '46KB'], ['화면_캡처_1123.png', 'png', '820KB'], ['주간_지표.xlsx', 'xlsx', '38KB']], f = pool[(S.d.seq) % 3], id = nid('f');
 S.d.files.push({ id, n: f[0], ext: f[1], sz: f[2], by: 'me', d: TODAY, ch }); S.d.msgs[ch].push({ id: nid('m'), f: 'me', d: TODAY, t: nowHM(), x: '', file: { n: f[0], ext: f[1], sz: f[2] } }); save(); S.focusNext = '#msgin'; render(); toast(`${f[0]} 파일을 보냈어요`); },
 mpop: () => { S.mpop = !S.mpop; render(); },
 mention: p => { const ch = S.nav.v === 'room' ? S.nav.p : S.d.lastRoom; S.draft[ch] = ((S.draft[ch] || '').replace(/\s*$/, ' ') + '@' + P(p).n + ' ').replace(/^\s+/, ''); S.mpop = false; S.focusNext = '#msgin'; render(); const i = $('#msgin'); if (i) i.setSelectionRange(i.value.length, i.value.length); },
 dm: id => { let c = S.d.ch.find(x => x.k === 'dm' && x.who === id); if (!c) { c = { id: nid('d'), k: 'dm', who: id, un: 0 }; S.d.ch.push(c); S.d.msgs[c.id] = []; save(); } goLink('room', c.id); },
 call: id => toast(`${pn(id)}에게 전화를 거는 중이에요 (목업 · 내선 ${P(id).ext})`),
 wk: n => { S.f.day = addD(S.f.day, Number(n)); render(); }, day: d => { S.f.day = d; render(); },
-ack: id => { const n = S.d.notices.find(x => x.id === id); n.ack = !n.ack; n.acks += n.ack ? 1 : -1; save(); S.focusNext = '[data-a="ack"]'; render(); toast(n.ack ? '공지를 확인했어요' : '확인을 취소했어요'); },
+ack: id => { const n = S.d.notices.find(x => x.id === id); if (!n) return;   n.ack = !n.ack; n.acks += n.ack ? 1 : -1; save(); S.focusNext = '[data-a="ack"]'; render(); toast(n.ack ? '공지를 확인했어요' : '확인을 취소했어요'); },
 ndel: id => confirmDlg('공지를 삭제할까요?', '팀원 화면에서도 사라져요.', '삭제', () => { const s = snap(); S.d.notices = S.d.notices.filter(x => x.id !== id); save(); S.nav.v = 'notice'; S.nav.p = null; S.nav.hist = []; S.focusNext = '#ttl'; toast('공지를 삭제했어요', undoTo(s)); }),
-recall: id => confirmDlg('기안을 회수할까요?', '결재가 멈추고 ‘회수’ 상태가 돼요. 내용을 고쳐 다시 올릴 수 있어요.', '회수', () => { const a = S.d.appr.find(x => x.id === id); a.st = 'cancel'; a.ln.forEach(l => { if (l.st === 'now') l.st = 'wait'; }); save(); toast('기안을 회수했어요'); }, false),
-redraft: id => { const a = S.d.appr.find(x => x.id === id); S.dr = { ty: DTY.includes(a.ty) ? a.ty : '품의', ti: a.ti, amt: a.amt ? String(a.amt) : '', per: a.per || '', bd: a.bd, ln: a.ln.filter(l => l.p !== 'me').map(l => l.p) }; S.nav.hist.push({ v: S.nav.v, p: S.nav.p }); setV('draft', null, 'in-push'); },
-drty: t => { S.dr.ty = t; delete S.err.amt; delete S.err.per; render(); },
-lnmv: v => { const [i, d] = sp(v).map(Number), L = S.dr.ln, j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; S.focusNext = `[data-a="lnmv"][data-v="${j}:${d}"]`; render(); if (!document.activeElement || document.activeElement === document.body) { const b = $(`[data-a="lnmv"][data-v="${j}:${-d}"]`); if (b) b.focus(); } },
-lnrm: i => { S.dr.ln.splice(Number(i), 1); S.focusNext = '#lnadd'; render(); },
+recall: id => S.d.appr.some(x => x.id === id) &&   confirmDlg('기안을 회수할까요?', '결재가 멈추고 ‘회수’ 상태가 돼요. 내용을 고쳐 다시 올릴 수 있어요.', '회수', () => { const a = S.d.appr.find(x => x.id === id); a.st = 'cancel'; a.ln.forEach(l => { if (l.st === 'now') l.st = 'wait'; }); save(); toast('기안을 회수했어요'); }, false),
+redraft: id => { const a = S.d.appr.find(x => x.id === id); if (!a) return;   S.dr = { ty: DTY.includes(a.ty) ? a.ty : '품의', ti: a.ti, amt: a.amt ? String(a.amt) : '', per: a.per || '', bd: a.bd, ln: a.ln.filter(l => l.p !== 'me').map(l => l.p) }; S.nav.hist.push({ v: S.nav.v, p: S.nav.p }); setV('draft', null, 'in-push'); },
+drty: t => { if (!S.dr) return;   S.dr.ty = t; delete S.err.amt; delete S.err.per; render(); },
+lnmv: v => { if (!S.dr) return;   const [i, d] = sp(v).map(Number), L = S.dr.ln, j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; S.focusNext = `[data-a="lnmv"][data-v="${j}:${d}"]`; render(); if (!document.activeElement || document.activeElement === document.body) { const b = $(`[data-a="lnmv"][data-v="${j}:${-d}"]`); if (b) b.focus(); } },
+lnrm: i => { if (!S.dr) return;   S.dr.ln.splice(Number(i), 1); S.focusNext = '#lnadd'; render(); },
 lnadd: () => { const s = $('#lnadd'); if (!s || !s.value) return; S.dr.ln.push(s.value); delete S.err.ln; S.focusNext = '#lnadd'; render(); },
-lvcancel: id => confirmDlg('휴가 신청을 취소할까요?', '올린 결재도 함께 회수돼요.', '신청 취소', () => { const r = S.d.leave.reqs.find(x => x.id === id), a = S.d.appr.find(x => x.id === r.ap); S.d.leave.reqs = S.d.leave.reqs.filter(x => x !== r); if (a) { a.st = 'cancel'; a.ln.forEach(l => { if (l.st === 'now') l.st = 'wait'; }); } save(); toast('휴가 신청을 취소했어요'); }),
+lvcancel: id => S.d.leave.reqs.some(x => x.id === id) &&   confirmDlg('휴가 신청을 취소할까요?', '올린 결재도 함께 회수돼요.', '신청 취소', () => { const r = S.d.leave.reqs.find(x => x.id === id), a = S.d.appr.find(x => x.id === r.ap); S.d.leave.reqs = S.d.leave.reqs.filter(x => x !== r); if (a) { a.st = 'cancel'; a.ln.forEach(l => { if (l.st === 'now') l.st = 'wait'; }); } save(); toast('휴가 신청을 취소했어요'); }),
 dtog: id => { S.f.open[id] = !S.f.open[id]; render(); },
 nall: () => { const s = snap(); visNoti().forEach(n => n.r = true); save(); render(); toast('알림을 모두 읽음으로 표시했어요', undoTo(s)); },
-nopen: id => { const n = S.d.noti.find(x => x.id === id); n.r = true; save(); goLink(n.go[0], n.go[1]); },
+nopen: id => { const n = S.d.noti.find(x => x.id === id); if (!n) return;   n.r = true; save(); goLink(n.go[0], n.go[1]); },
 np: k => { S.pf.np[k] = S.pf.np[k] === false; save(); render(); }, dnd: () => { S.pf.dnd = !S.pf.dnd; save(); render(); toast(S.pf.dnd ? '방해 금지를 켰어요' : '방해 금지를 껐어요'); },
 dswopen: () => { if (S.dlg) { S.dlg = null; render(); } dswOpen = true; renderDsw(); const on = $('#dsw .dsw-panel .on'); if (on) on.focus(); },
 onbagain: () => { S.onb = true; S.onbStep = 0; render(); },
@@ -838,9 +840,9 @@ hwtog: k => { const o = S.pf.home.off, i = o.indexOf(k); if (i >= 0) o.splice(i,
 hwmv: v => { const [k, d] = sp(v), L = S.pf.home.order, i = L.indexOf(k), j = i + Number(d); if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; save(); render(); const ae = document.activeElement; if (!ae || ae === document.body || ae.disabled) { const b = $(`[data-a="hwmv"][data-v="${k}:${-d}"]`); if (b) b.focus(); } },
 hwreset: () => { S.pf.home = defPrefs().home; save(); render(); toast('홈 위젯을 기본값으로 되돌렸어요'); },
 kgo: i => kRun(Number(i)),
-evdel: id => { const s = snap(), e = S.d.ev.find(x => x.id === id); S.d.ev = S.d.ev.filter(x => x.id !== id); save(); closeDlg(); toast(`‘${e.ti}’ ${e.rm ? '예약을 취소했어요' : '일정을 삭제했어요'}`, undoTo(s)); },
+evdel: id => { const s = snap(), e = S.d.ev.find(x => x.id === id); if (!e) return;   S.d.ev = S.d.ev.filter(x => x.id !== id); save(); closeDlg(); toast(`‘${e.ti}’ ${e.rm ? '예약을 취소했어요' : '일정을 삭제했어요'}`, undoTo(s)); },
 fileprev: id => { if (id) openDlg('fileprev', id); else toast('파일함에서 찾을 수 없어요'); },
-fdl: id => { const f = S.d.files.find(x => x.id === id); toast(`${f.n} 내려받기를 시작했어요 (목업)`); },
+fdl: id => { const f = S.d.files.find(x => x.id === id); if (!f) return toast('파일함에서 찾을 수 없어요');   toast(`${f.n} 내려받기를 시작했어요 (목업)`); },
 froom: ch => { S.dlg = null; S.dlgRet = null; goLink('room', ch); },
 doreset: () => { try { Object.keys(localStorage).filter(k => k.indexOf('worktalk-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { __noteErr('reset', e); }
 S.dlg = null; S.dlgRet = null; PER = 'me'; perApply(); S.d = seed(); S.pf = defPrefs();     S.nav = { v: 'home', p: null, hist: [] }; S.dr = null; S.draft = {}; S.onb = true; S.onbStep = 0; t1Init(true); t2Init(true); t3Init(true); t5Init(true); t6Init(true); t8Init(true); t9Init(true); t10Init(true); t12Init(true); t16Init(true); t17Init(true); t19Init(true); t21Init(true); t24Init(true);     render(); toast('앱을 처음 상태로 되돌렸어요'); }
@@ -1323,11 +1325,11 @@ t1minev: id => { const e = S.d.ev.find(x => x.id === id); if (!e) return; const 
 t1act: v => { const [mid, aid] = sp(v), m = minById(mid), a = m && m.acts.find(x => x.id === aid); if (!a) return; const t = a.task && S.d.tasks.find(x => x.id === a.task);
 if (t) { if (t.st === 'done') t.st = t.prev || 'todo'; else { t.prev = t.st; t.st = 'done'; } save(); } else a.done = !a.done; t1Save('min'); const sel = `[data-a="t1act"][data-v="${v}"]`; S.focusNext = sel; render();
 if (!$(sel)) { const h = $('#mna-h') || $('#w-actions') || $('#act-h'); if (h) { h.tabIndex = -1; h.focus(); } } toast(actDone(a) ? `‘${a.x}’ 완료` : '완료를 취소했어요'); },
-t1act2task: v => { const [mid, aid] = sp(v), m = minById(mid), a = m.acts.find(x => x.id === aid), t = { id: nid('t'), ti: a.x, st: 'todo', who: a.who, due: a.due, pri: 'md', ds: `회의록 ‘${m.ti}’ 액션 아이템`, ck: [] };
+t1act2task: v => { const [mid, aid] = sp(v), m = minById(mid), a = m && m.acts.find(x => x.id === aid); if (!a) return;   const t = { id: nid('t'), ti: a.x, st: 'todo', who: a.who, due: a.due, pri: 'md', ds: `회의록 ‘${m.ti}’ 액션 아이템`, ck: [] };
 S.d.tasks.push(t); a.task = t.id; save(); t1Save('min'); S.focusNext = `[data-a="go"][data-v="task:${t.id}"]`; render(); toast(`할 일로 보냈어요 · ${pn(a.who)} 담당`); },
-t1actdel: v => { const [mid, aid] = sp(v), m = minById(mid), s = JSON.stringify(T1.min), a = m.acts.find(x => x.id === aid); m.acts = m.acts.filter(x => x.id !== aid); t1Save('min'); S.focusNext = '#ac-x'; render(); toast(`‘${a.x}’ 액션 아이템을 지웠어요`, () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); },
-t1decdel: v => { const [mid, i] = sp(v), m = minById(mid), s = JSON.stringify(T1.min); m.dec.splice(Number(i), 1); t1Save('min'); S.focusNext = '#dec-in'; render(); toast('결정 사항을 지웠어요', () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); },
-t1mindel: id => { const m = minById(id); confirmDlg('회의록을 삭제할까요?', `‘${esc(m.ti)}’ 회의록과 액션 아이템 ${m.acts.length}개가 지워져요. 할 일로 보낸 항목은 남아요.`, '삭제', () => { const s = JSON.stringify(T1.min); T1.min.list = T1.min.list.filter(x => x.id !== id); t1Save('min'); S.nav.v = 'minutes'; S.nav.p = null; S.nav.hist = []; S.focusNext = '#ttl'; S.anim = 'in-pop'; toast('회의록을 삭제했어요', () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); }); },
+t1actdel: v => { const [mid, aid] = sp(v), m = minById(mid), s = JSON.stringify(T1.min), a = m && m.acts.find(x => x.id === aid); if (!a) return;   m.acts = m.acts.filter(x => x.id !== aid); t1Save('min'); S.focusNext = '#ac-x'; render(); toast(`‘${a.x}’ 액션 아이템을 지웠어요`, () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); },
+t1decdel: v => { const [mid, i] = sp(v), m = minById(mid), s = JSON.stringify(T1.min); if (!m) return;   m.dec.splice(Number(i), 1); t1Save('min'); S.focusNext = '#dec-in'; render(); toast('결정 사항을 지웠어요', () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); },
+t1mindel: id => { const m = minById(id); if (!m) return;   confirmDlg('회의록을 삭제할까요?', `‘${esc(m.ti)}’ 회의록과 액션 아이템 ${m.acts.length}개가 지워져요. 할 일로 보낸 항목은 남아요.`, '삭제', () => { const s = JSON.stringify(T1.min); T1.min.list = T1.min.list.filter(x => x.id !== id); t1Save('min'); S.nav.v = 'minutes'; S.nav.p = null; S.nav.hist = []; S.focusNext = '#ttl'; S.anim = 'in-pop'; toast('회의록을 삭제했어요', () => { T1.min = JSON.parse(s); t1Save('min'); render(); }); }); },
 t1wkfill: () => { const W = T1.wk, L = wkSub(); W.mine.done = L.map(p => `· ${P(p).n}: ${W.reps[p].done}`).join('\n'); W.mine.next = L.map(p => `· ${P(p).n}: ${W.reps[p].next}`).join('\n'); W.mine.issue = L.filter(p => W.reps[p].issue).map(p => `· ${P(p).n}: ${W.reps[p].issue}`).join('\n'); t1Save('wk'); S.err = {}; S.focusNext = '#wk-done'; render(); toast(`팀원 보고 ${L.length}개를 모아 넣었어요 · 다듬어서 제출하세요`); },
 t1wkremind: p => { const W = T1.wk, L = p ? [p] : wkMissing().filter(x => !W.remind.includes(x)); if (!L.length) return; W.remind.push(...L); const sent = !T1.rt.off; if (!sent) rtQueue('remind', `주간 보고 제출 알림 (${L.map(x => P(x).n).join(', ')})`, L.join(','));
 t1Save('wk'); if (S.dlg) { S.dlg = null; S.focusNext = S.dlgRet || '#ttl'; S.dlgRet = null; } else S.focusNext = '#wkt-h'; render(); const h = $('#wkt-h'); if (h && !S.dlg && document.activeElement === document.body) { h.tabIndex = -1; h.focus(); } toast(sent ? `${L.map(x => P(x).n).join(', ')}에게 제출 알림을 보냈어요` : '연결이 끊겨 있어요 · 다시 연결되면 알림을 보낼게요'); },
@@ -1337,13 +1339,13 @@ t1vote: v => { const [pid, i] = sp(v), p = pollById(pid); if (!p || pollClosed(p
 if (!p.multi) p.opts.forEach(x => { x.v = x.v.filter(y => y !== 'me'); }); if (on) o.v = o.v.filter(y => y !== 'me'); else o.v.push('me');
 if (T1.rt.off) { p.pend = true; if (!T1.rt.q.some(q => q.kind === 'vote' && q.ref === pid)) rtQueue('vote', `투표 · ${p.q}`, pid); }
 t1Save('poll'); S.focusNext = `[data-a="t1vote"][data-v="${v}"]`; render(); toast(T1.rt.off ? '보낼 예정 · 다시 연결되면 반영돼요' : on ? '선택을 취소했어요' : `‘${o.t}’에 투표했어요`); },
-t1unvote: id => { const p = pollById(id); p.opts.forEach(x => { x.v = x.v.filter(y => y !== 'me'); }); t1Save('poll'); S.focusNext = '#pq-h'; render(); const h = $('#pq-h'); if (h) { h.tabIndex = -1; h.focus(); } toast('내 표를 취소했어요'); },
-t1pclose: id => confirmDlg('투표를 지금 마감할까요?', '더는 투표할 수 없고 결과가 확정돼요.', '마감', () => { const p = pollById(id), s = JSON.stringify(T1.poll); p.closed = true; t1Save('poll'); toast('투표를 마감했어요', () => { T1.poll = JSON.parse(s); t1Save('poll'); render(); }); }, false),
-t1pshare: id => { const p = pollById(id), tot = p.opts.reduce((a, o) => a + o.v.length, 0), w = p.opts.slice().sort((a, b) => b.v.length - a.v.length)[0], m = { id: nid('m'), f: 'me', d: TODAY, t: nowHM(), x: `투표 결과 · ${p.q}\n${p.opts.map(o => `${o.t} ${o.v.length}표`).join(' / ')}\n→ ‘${w.t}’${__jo(w.t, '(으)로')} 정했어요 (총 ${tot}표)` };
+t1unvote: id => { const p = pollById(id); if (!p) return;   p.opts.forEach(x => { x.v = x.v.filter(y => y !== 'me'); }); t1Save('poll'); S.focusNext = '#pq-h'; render(); const h = $('#pq-h'); if (h) { h.tabIndex = -1; h.focus(); } toast('내 표를 취소했어요'); },
+t1pclose: id => !!pollById(id) &&   confirmDlg('투표를 지금 마감할까요?', '더는 투표할 수 없고 결과가 확정돼요.', '마감', () => { const p = pollById(id), s = JSON.stringify(T1.poll); p.closed = true; t1Save('poll'); toast('투표를 마감했어요', () => { T1.poll = JSON.parse(s); t1Save('poll'); render(); }); }, false),
+t1pshare: id => { const p = pollById(id); if (!p) return;   const tot = p.opts.reduce((a, o) => a + o.v.length, 0), w = p.opts.slice().sort((a, b) => b.v.length - a.v.length)[0], m = { id: nid('m'), f: 'me', d: TODAY, t: nowHM(), x: `투표 결과 · ${p.q}\n${p.opts.map(o => `${o.t} ${o.v.length}표`).join(' / ')}\n→ ‘${w.t}’${__jo(w.t, '(으)로')} 정했어요 (총 ${tot}표)` };
 S.d.msgs[p.ch].push(m); if (T1.rt.off) { m.pend = true; rtQueue('msg', `${chName(chById(p.ch))}에 투표 결과`, p.ch + ':' + m.id); } save(); render(); toast(T1.rt.off ? '보낼 예정 · 다시 연결되면 공유돼요' : `${chName(chById(p.ch))}에 결과를 공유했어요`); },
 t1pdel: id => confirmDlg('투표를 삭제할까요?', '대화방 사람들도 더는 볼 수 없어요. 잠시 동안은 되돌릴 수 있어요.', '삭제', () => { const s = JSON.stringify(T1.poll); T1.poll.list = T1.poll.list.filter(x => x.id !== id); t1Save('poll'); S.nav.v = 'polls'; S.nav.p = null; S.nav.hist = []; S.focusNext = '#ttl'; S.anim = 'in-pop'; toast('투표를 삭제했어요', () => { T1.poll = JSON.parse(s); t1Save('poll'); render(); }); }),
-t1poadd: (v, b) => { const f = b.closest('form'); S.dlg.vals = keepVals(f); S.dlg.vals.n = Math.min(6, S.dlg.vals.n + 1); S.focusNext = '#po-o' + (S.dlg.vals.n - 1); render(); },
-t1porm: (i, b) => { const f = b.closest('form'), o = keepVals(f), n = o.n; for (let k = Number(i); k < n - 1; k++) o['o' + k] = o['o' + (k + 1)]; delete o['o' + (n - 1)]; o.n = Math.max(2, n - 1); S.dlg.vals = o; S.focusNext = '#po-o' + Math.min(Number(i), o.n - 1); render(); }
+t1poadd: (v, b) => { const f = b.closest('form'); if (!f || !S.dlg) return;   S.dlg.vals = keepVals(f); S.dlg.vals.n = Math.min(6, S.dlg.vals.n + 1); S.focusNext = '#po-o' + (S.dlg.vals.n - 1); render(); },
+t1porm: (i, b) => { const f = b.closest('form'); if (!f || !S.dlg) return;   const o = keepVals(f), n = o.n; for (let k = Number(i); k < n - 1; k++) o['o' + k] = o['o' + (k + 1)]; delete o['o' + (n - 1)]; o.n = Math.max(2, n - 1); S.dlg.vals = o; S.focusNext = '#po-o' + Math.min(Number(i), o.n - 1); render(); }
 });
 Object.assign(FORM, {
 t1ask: f => { const q = f.elements.q.value; aiAsk(q); },

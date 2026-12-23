@@ -354,7 +354,7 @@ return `<section class="cosec ctx" aria-label="지금 할 일"><div class="ctxh"
 function vHome() {
 const st = hwSt(), ed = s.hEdit, vis = st.order.filter(id => !st.hide.includes(id) && (id !== 'ai' || aiOn())  ), w98 = concept === 'win98';
 const msearch = `<button class="msearch m-only" data-a="pal">${ic('search', 18)} 기기, 필터, 방문 일정 검색</button>`;
-const W = vis.map((id, k) => { const sz = hwSize(st, id), [act, body] = wBody(id, sz === 2), nm = hwName(id);
+const W = vis.map((id, k) => { const sz = hwSize(st, id), [act, body] = safeTpl('widget ' + id, () => wBody(id, sz === 2), () => ['', emptyH('empty', '이 위젯을 그리지 못했어요', '잠시 뒤 다시 보여 드릴게요.', '', 1)])  , nm = hwName(id);
 const head = `<div class="sec"><h3>${nm}${id === 'insight' && w98 ? '<span class="w98new">NEW!</span>' : ''}</h3>${ed ? '' : act}</div>`;
 const ctl = ed ? `<div class="wctl" role="group" aria-label="${nm} 위젯 편집"><span class="whandle" aria-hidden="true" title="끌어서 순서 바꾸기"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><b>${nm}</b><span class="sp"></span>
       <button class="chip" id="hw-up-${id}" data-a="hwmv" data-v="${id},-1" aria-label="${nm} 위로" ${k ? '' : 'disabled'}>${ic('up', 14, 2.4)}</button><button class="chip" id="hw-dn-${id}" data-a="hwmv" data-v="${id},1" aria-label="${nm} 아래로" ${k < vis.length - 1 ? '' : 'disabled'}>${ic('down', 14, 2.4)}</button>
@@ -366,8 +366,8 @@ const bar = ed ? `<section class="cosec hebar" aria-label="홈 편집"><div clas
       <div class="oacts"><button class="btn sub" data-a="hwreset">기본값으로</button><button class="btn" data-a="hedit" id="hw-done">완료</button></div></section>` : '';
 return `<div class="wrap home">${msearch}
     ${w98 ? '<div class="w98mq" aria-hidden="true"><span>★ 거실 공기 좋음 ★ 정수기 필터 교체 D-12 ★ 10/30(금) 14:00 박지은 관리사 방문 ★ 재렌탈하면 월 요금 할인 ★</span></div>' : ''}
-    ${ed ? '' : `<div class="htop">${heroH()}${qaH()}</div>`  }${ed ? '' : fmBand()  }${ctxBar()}${ed ? '' : pzHome()  }${bar}<div class="wgrid ${ed ? 'editing' : ''}">${W || wEmpty('보이는 위젯이 없어요', '<button class="chip" data-a="hwreset">기본 위젯 다시 보기</button>')}</div>
-    ${!ed && hid.length ? `<div class="mut hwhint">숨긴 위젯 ${hid.length}개 · <button class="lnk" data-a="hedit">홈 편집에서 다시 보이기</button></div>` : ''}${ed ? '' : heroCta()  }</div>`;
+    ${ed ? '' : `<div class="htop">${safeTpl('hero', heroH)}${safeTpl('qa', qaH)}</div>`  }${ed ? '' : safeTpl('fmband', fmBand)  }${safeTpl('ctxbar', ctxBar)}${ed ? '' : safeTpl('pzhome', pzHome)  }${bar}<div class="wgrid ${ed ? 'editing' : ''}">${W || wEmpty('보이는 위젯이 없어요', '<button class="chip" data-a="hwreset">기본 위젯 다시 보기</button>')}</div>
+    ${!ed && hid.length ? `<div class="mut hwhint">숨긴 위젯 ${hid.length}개 · <button class="lnk" data-a="hedit">홈 편집에서 다시 보이기</button></div>` : ''}${ed ? '' : safeTpl('herocta', heroCta)  }</div>`;
 }
 const devCard = d => `<div class="dvcard ${devOn(d) ? 'on' : ''}"><button class="dvlink" data-a="dev" data-v="${d.id}" aria-label="${esc(d.n)} 상세 · ${devLine(d)}">${dvTh(d, 1)}<span class="dvinf"><small>${d.m}</small><b>${esc(d.n)}</b><span class="mut"${d.k === 'ap' ? ` data-rtdl="${d.id}"` : ''  }>${devLine(d)}</span></span></button>${pwrBtn(d)}</div>`;
 function vDev() {
@@ -536,6 +536,7 @@ return `<div class="wrap cartp"><h1>방문 일정</h1><div class="cg"><div class
       <div class="mut">방문 주소 · ${HOME.a}</div><button class="btn sub" data-a="review">지난 방문 평가${rvTodo().length ? ` · ${rvTodo().length}건` : ''}</button><!-- 18차 --><button class="btn sub" data-a="mgp">관리사 변경·방문 선호</button><!-- 29차 --><button class="btn sub" data-a="vrep">지난 방문 결과${vrTodo().length ? ` · 확인 전 ${vrTodo().length}건` : ''}</button><!-- 10종1차 --></section></aside></div></div>`;
 }
 function vGuide(t) {
+if (!GUIDES[t.id]) return '<div class="wrap pg"><div class="empty"><b>가이드를 찾을 수 없어요</b><button class="chip" data-a="back">뒤로</button></div></div>';
 const g = GUIDES[t.id], i = Math.min(s.gst, g.steps.length - 1), d = devBy(g.dev), last = i === g.steps.length - 1;
 return `<div class="wrap pg guidep"><h1 class="d-only">${g.n}</h1><section class="cosec"><div class="sec"><span class="mut">${esc(d ? d.n : '')} · 약 ${g.min}분</span><span class="num mut">${i + 1} / ${g.steps.length}</span></div>
     <span class="trkbar" role="progressbar" aria-valuemin="1" aria-valuemax="${g.steps.length}" aria-valuenow="${i + 1}" aria-label="가이드 진행"><i style="width:${(i + 1) / g.steps.length * 100}%"></i></span>
@@ -793,12 +794,12 @@ function palFill() { const el = $('#pallist'); if (!el) return; el.innerHTML = p
 let palRet = null;
 function palOpen() { palRet = document.activeElement; s.pal = { q: '', i: 0 }; render(); }
 function palClose() { s.pal = null; render(); if (palRet && document.body.contains(palRet)) palRet.focus(); else { const b = [...document.querySelectorAll('.kbd, .msrch')].find(x => x.getClientRects().length); if (b) b.focus(); } palRet = null; }
-function palRun() { const L = palOpts(s.pal.q), x = L[Math.min(s.pal.i, L.length - 1)]; if (!x) return; if (x.more) return palMore(x.more);   s.pal = null; palRet = null; ACT[x.a](String(x.v)); render(); save(); syncHist(); }
+function palRun() { const L = palOpts(s.pal.q), x = L[Math.min(s.pal.i, L.length - 1)]; if (!x) return; if (x.more) return palMore(x.more);   s.pal = null; palRet = null; actRun(x.a, String(x.v)); render(); save(); syncHist(); }
 const coachHtml = () => s.coach == null ? '' : `<div class="coach" role="dialog" aria-modal="true" aria-labelledby="coacht" aria-describedby="coachd"><div class="coachring" aria-hidden="true"></div>
   <div class="coachtip"><span class="mut num">${s.coach + 1} / ${COACH.length}</span><b id="coacht">${COACH[s.coach][1]}</b><div id="coachd">${COACH[s.coach][2]}</div>
   <div class="acts"><button class="lnk" data-a="coachx">건너뛰기</button><span class="cdots" aria-hidden="true">${COACH.map((_, i) => `<i class="${i === s.coach ? 'on' : ''}"></i>`).join('')}</span><button class="btn" data-a="coachn" id="coachn">${s.coach === COACH.length - 1 ? '시작하기' : '다음'}</button></div></div></div>`;
 function placeCoach() {
-if (s.coach == null) return;
+if (s.coach == null || !COACH[s.coach]) return;
 const sels = COACH[s.coach][0], el = sels.map(x => document.querySelector(x)).find(x => x && x.getBoundingClientRect().width > 0);
 const ring = $('.coachring'), tip = $('.coachtip'); if (!ring || !tip) return;
 if (!el) { ring.style.cssText = 'left:50%;top:40%;width:0;height:0'; tip.style.left = Math.max(16, (innerWidth - tip.offsetWidth) / 2) + 'px'; tip.style.top = '40%'; tip.style.bottom = 'auto'; return; }
@@ -829,6 +830,9 @@ return `<button role="radio" aria-checked="${on}" class="chip ${on ? 'on' : ''}"
 const dlgHtml = () => s.dlg ? `<div class="scrim" data-a="dlgx"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><b id="dlgt">${s.dlg.t}</b><div class="mut">${s.dlg.m}</div>
   <div class="acts"><button class="btn sub" data-a="dlgx" id="dlgno">${s.dlg.no || '취소'}</button><button class="btn" data-a="dlgok">${s.dlg.ok}</button></div></div>` : '';
 const vSkel = () => `<div class="wrap skel" aria-busy="true" aria-label="불러오는 중"><div class="sk sk-hero"></div><div class="grid">${'<div><div class="sk sk-th"></div><div class="sk sk-ln"></div><div class="sk sk-ln s"></div></div>'.repeat(4)}</div></div>`;
+function safeTpl(where, fn, fb) { try { return fn(); } catch (e) { __noteErr('render ' + where, e); try { return typeof fb === 'function' ? fb() : fb || ''; } catch (e2) { return ''; } } }
+const pgFail = () => `<div class="wrap pg">${emptyH('empty', '이 화면을 그리지 못했어요', '잠시 뒤 다시 열어 보세요.', `${topPage() ? '<button class="btn sub" data-a="back">뒤로</button>' : ''}<button class="btn" data-a="home">홈으로</button>`)}</div>`;
+const ovFail = (x, id) => `<div class="scrim" data-a="${x}"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-label="안내"><b>이 화면을 그리지 못했어요</b><div class="mut">잠시 뒤 다시 열어 보세요.</div><div class="acts"><button class="btn" data-a="${x}"${id ? ` id="${id}"` : ''}>닫기</button></div></div>`;
 let lastView = '';
 const FORMINIT = {
 visit: () => ({ memo: s.visit.memo || '' }),
@@ -842,12 +846,12 @@ ensureForm(t);
 const view = t ? t.t + (t.id || t.no || '') : s.tab;
 let main;
 if (s.loading) main = vSkel();
-else if (t) main = { dev: vDevD, pair: vPair, visit: vVisit, guide: vGuide, diag: vDiag, as: vAs, hist: vHist, ctr: vCtr, bills: vBills, calc: vCalc, subs: vSubs, mem: vMem, pay: vPay,
-noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone  , quote: vQuote, review: vReview, away: vAway  , ...V22  , ...V24  , ...V25  , ...V26  , ...V27  , ...V28, ...VT2  , ...VT3  , ...VT5  , ...VT6  , ...VT8  , ...VT9  , ...VT10  , ...VT12  , ...VT16  , ...VT17  , ...VT19  , ...VT21  , ...VT24  , ...VT1  , ...V29     }[t.t](t);
-else main = { home: vHome, dev: vDev, search: vSearch, care: vCare, rent: vRent, my: vMy }[s.tab]();
-main = rtNetBar()   + crumbH() + main;
+else if (t) main = safeTpl('view ' + t.t, () => ({ dev: vDevD, pair: vPair, visit: vVisit, guide: vGuide, diag: vDiag, as: vAs, hist: vHist, ctr: vCtr, bills: vBills, calc: vCalc, subs: vSubs, mem: vMem, pay: vPay,
+noti: vNoti, set: vSet, all: vAll, cs: vCs, fam: vFam, report: vReport, move: vMove, done: vDone  , quote: vQuote, review: vReview, away: vAway  , ...V22  , ...V24  , ...V25  , ...V26  , ...V27  , ...V28, ...VT2  , ...VT3  , ...VT5  , ...VT6  , ...VT8  , ...VT9  , ...VT10  , ...VT12  , ...VT16  , ...VT17  , ...VT19  , ...VT21  , ...VT24  , ...VT1  , ...V29     })[t.t](t), pgFail);
+else main = safeTpl('tab ' + s.tab, () => ({ home: vHome, dev: vDev, search: vSearch, care: vCare, rent: vRent, my: vMy })[s.tab](), pgFail);
+main = safeTpl('netbar', rtNetBar)   + safeTpl('crumb', crumbH) + main;
 if (concept === 'win98') {
-const wt = t ? stTitle(t) : TG[s.tab] ? SUBN[s.tab] : TABN[s.tab];
+const wt = safeTpl('w98 title', () => t ? stTitle(t) : TG[s.tab] ? SUBN[s.tab] : TABN[s.tab]);
 main = `<div class="w98win"><div class="w98title"><span>케어온 - ${esc(wt)}</span><span class="w98btns"><button data-a="noop" aria-label="최소화">_</button><button data-a="noop" aria-label="최대화">□</button><button data-a="home" aria-label="닫고 홈으로">×</button></span></div><div class="w98body">${main}</div></div>`;
 }
 const hasBB = false;
@@ -855,7 +859,7 @@ const fx = document.activeElement && document.activeElement.id;
 pghF = fx === 'pgh';
 const ae0 = document.activeElement, fa = !fx && ae0 && ae0 !== document.body && ae0.closest && ae0.closest('#app') && ae0.dataset && ae0.dataset.a ? { a: ae0.dataset.a, v: ae0.dataset.v } : null;
 const enter = view !== lastView, aiY = aiScr();
-$('#app').innerHTML = dHeader() + mHeader() + `<main id="main" tabindex="-1" class="${hasBB ? 'has-bb' : ''} ${enter && !vtPaint   ? 'enter' : ''}">${main}</main>` + footer() + tabBar() + (s.toast ? `<div class="toast${s.undo ? ' has-undo' : ''}">${esc(s.toast)  }${s.undo ? '<button class="tundo" data-a="undo" aria-keyshortcuts="Control+Z Meta+Z" title="되돌리기 (Ctrl/⌘+Z)">되돌리기</button>' : ''  }</div>` : '') + sheetHtml() + aiHtml()   + dlgHtml() + palHtml() + coachHtml() + introHtml()   + pzHtml()  ;
+$('#app').innerHTML = safeTpl('dheader', dHeader) + safeTpl('mheader', mHeader) + `<main id="main" tabindex="-1" class="${hasBB ? 'has-bb' : ''} ${enter && !vtPaint   ? 'enter' : ''}">${main}</main>` + safeTpl('footer', footer) + safeTpl('tabbar', tabBar) + (s.toast ? `<div class="toast${s.undo ? ' has-undo' : ''}">${esc(s.toast)  }${s.undo ? '<button class="tundo" data-a="undo" aria-keyshortcuts="Control+Z Meta+Z" title="되돌리기 (Ctrl/⌘+Z)">되돌리기</button>' : ''  }</div>` : '') + safeTpl('sheet ' + s.sheet, sheetHtml, () => ovFail('sheetx')) + safeTpl('ai', aiHtml, () => ovFail('aix'))   + safeTpl('dlg', dlgHtml, () => ovFail('dlgx', 'dlgno')) + safeTpl('pal', palHtml, () => ovFail('palx')) + safeTpl('coach', coachHtml, () => ovFail('coachx', 'coachn')) + safeTpl('intro', introHtml, () => ovFail('introx'))   + safeTpl('pz', pzHtml, () => ovFail('pzx'))  ;
 if (enter) { window.scrollTo(0, 0); lastView = view; }
 else if (fx) { const el = document.getElementById(fx); if (el) el.focus(); }
 else if (fa) { const el = findAct(fa, '#app'); if (el) el.focus({ preventScroll: true }); }
@@ -903,26 +907,28 @@ const notiAdd = (k, t, x = {}) => { if (s.prefs[k] === false) return null; const
 function filMerge(id) { const f = filOf(FIL.find(x => x.id === id)); if (!f || merged(id)) return null;
 s.visit.add.push(id); const d = devBy(f.dev);
 return () => { s.visit.add = s.visit.add.filter(x => x !== id); }; }
+const noDev = v => !devBy(String(v).split(',')[0]), dgBad = () => { const d = s.dg && devBy(s.dg.dev); return !d || !(DIAG[d.k] || {})[s.dg.sym]; };
+const actRun = (a, v) => { try { return ACT[a](v); } catch (e) { __noteErr('act ' + a, e); } };
 const ACT = {
-go: v => { s.tab = v; s.stack = []; if (v !== 'home') s.hEdit = false; if (v === 'dev') s.room = s.room || ''; }, home: () => { s.stack = []; s.tab = 'home'; },
+go: v => { if (!TABN[v] && !TG[v]) return;   s.tab = v; s.stack = []; if (v !== 'home') s.hEdit = false; if (v === 'dev') s.room = s.room || ''; }, home: () => { s.stack = []; s.tab = 'home'; },
 back: () => { const h = history.state; if (h && h.d > 0 && h.k === navKey()) { try { history.back(); return; } catch (e) { __noteErr('history.back', e); } } if (s.stack.length) s.stack.pop(); else if (TG[s.tab]) s.tab = TG[s.tab]; },
 crumb: v => { if (v === 'devtab') return ACT.go('dev');   if (v === 'root') { s.stack = []; s.tab = tabOf(s.tab); } else if (v === 'sub') s.stack = []; else s.stack = s.stack.slice(0, +v + 1); },
 noop: () => toast('예시 화면이라 이동하지 않아요'),
-sheetx: () => { s.sheet = false; s.vsel = null; }, dlgx: () => s.dlg = null, dlgok: () => { const f = s.dlg.fn; s.dlg = null; f(); },
+sheetx: () => { s.sheet = false; s.vsel = null; }, dlgx: () => s.dlg = null, dlgok: () => { const f = s.dlg && s.dlg.fn; s.dlg = null; if (f) f(); }  ,
 search: v => doSearch(v), clearq: () => s.q = '', rmrecent: v => s.recent.splice(+v, 1), clrrecent: () => ask('최근 검색어를 모두 지울까요?', '지운 검색어는 되돌릴 수 없어요.', '전체 삭제', () => s.recent = []),
 room: v => { s.stack = []; s.tab = 'dev'; s.room = v || ''; s.hEdit = false; },
 dev: v => { if (!devBy(v)) return; push('dev', { id: +v }); skel(); },
-pwr: v => { const d = devBy(v), x = dvSt(v); x.on = !x.on; toast(`${d.n} 전원을 ${x.on ? '켰어요' : '껐어요'}`); },
-dtog: v => { const [id, k] = v.split(','), d = devBy(id), x = dvSt(id); x[k] = !x[k];
+pwr: v => { if (noDev(v)) return;   const d = devBy(v), x = dvSt(v); x.on = !x.on; toast(`${d.n} 전원을 ${x.on ? '켰어요' : '껐어요'}`); },
+dtog: v => { if (noDev(v)) return; const [id, k] = v.split(','), d = devBy(id), x = dvSt(id); x[k] = !x[k];
 const N = { on: '전원', cold: '냉수', hot: '온수', lock: d.k === 'wp' ? '온수 잠금' : '버튼 잠금', eco: '절전', nz: '노즐 자동 세척', heat: '온열', alarm: '수면 리포트 알림' };
 if (k === 'hot' && x.hot && x.lock) toast('온수를 켰어요 · 잠금이 걸려 있어 기기에서 잠금을 풀어야 나와요');
 else toast(`${d.n} ${N[k] || k} ${x[k] ? '켰어요' : '껐어요'}`); },
-dset: v => { const [id, k, val] = v.split(','), d = devBy(id), x = dvSt(id); x[k] = pv(val);
+dset: v => { if (noDev(v)) return; const [id, k, val] = v.split(','), d = devBy(id), x = dvSt(id); x[k] = pv(val);
 if (d.k === 'ap' && !x.on) { x.on = true; }
 if (d.k === 'ap' && k === 'mode' && x.mode === 'turbo') x.fan = 3; },
 chm: v => s.ch.m = v, chper: v => s.ch.per = +v,
-steril: v => { const d = devBy(v); STER.unshift([`${TODAY} ${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`, '수동 UV 살균', '앱에서 시작']); clogAdd(+v, '수동 UV 살균', '앱'); toast(`${d.n} 살균을 시작했어요 · 약 10분 걸려요`); },
-nzwash: v => toast(`${devBy(v).n} 노즐 세척을 시작했어요 · 30초 걸려요`),
+steril: v => { if (noDev(v)) return; const d = devBy(v); STER.unshift([`${TODAY} ${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`, '수동 UV 살균', '앱에서 시작']); clogAdd(+v, '수동 UV 살균', '앱'); toast(`${d.n} 살균을 시작했어요 · 약 10분 걸려요`); },
+nzwash: v => noDev(v) || toast(`${devBy(v).n} 노즐 세척을 시작했어요 · 30초 걸려요`),
 mcrun: v => { const x = dvSt(v); x.run = { p: x.prog, min: x.min, str: x.str }; toast(`${PROGS[x.prog]} ${x.min}분을 원격으로 시작했어요 · 앉으면 바로 움직여요`); },
 mcstop: v => { dvSt(v).run = null; toast('안마의자를 멈췄어요'); },
 scene: v => { const sc = SCENES.find(x => x[0] === v); if (!sc) return; const prev = JSON.parse(JSON.stringify(s.dv)), ps = s.scene;
@@ -930,10 +936,10 @@ sc[4].forEach(([id, k, val]) => { if (s.dv[id]) s.dv[id][k] = val; }); s.scene =
 aiToast(`‘${sc[1]}’ 장면을 실행했어요 · ${sc[4].length}가지 설정을 바꿨어요`, () => { s.dv = prev; s.scene = ps; }); },
 autocook: () => { s.auto.cook = !s.auto.cook; toast(s.auto.cook ? '조리 시간(18~20시)에 VOC가 오르면 자동으로 터보로 바꿔요' : '조리 시간 자동 터보를 껐어요'); },
 pair: () => { s.pair = { st: 0, k: null, wifi: null, room: '안방' }; push('pair'); },
-pairk: v => s.pair.k = v,
-pairwifi: v => { s.pair.wifi = v; s.f.pw = s.f.pw || ''; },
-pairprev: () => { s.pair.st = Math.max(0, s.pair.st - 1); },
-pairroom: v => s.pair.room = v,
+pairk: v => s.pair && (s.pair.k = v),
+pairwifi: v => { if (!s.pair) return; s.pair.wifi = v; s.f.pw = s.f.pw || ''; },
+pairprev: () => { if (!s.pair) return; s.pair.st = Math.max(0, s.pair.st - 1); },
+pairroom: v => s.pair && (s.pair.room = v),
 pairnext: () => { const p = s.pair; if (!p) return;
 if (p.st === 1) { if ((s.f.pw || '').length < 8) { s.fErr = { pw: 'Wi-Fi 비밀번호를 8자 이상 입력해 주세요' }; return toast(s.fErr.pw); } s.fErr = {}; p.st = 2; p.done = false;
 setTimeout(() => { if (s.pair === p && p.st === 2) { p.done = true; say('연결됐어요. 다음 버튼을 눌러 이름을 정해 주세요.'); render(); } }, rm.matches ? 0 : 1400); return; }
@@ -946,26 +952,26 @@ notiAdd('care', `${n}${__jo(n, '을(를)')} 연결했어요 · ${p.wifi}`, { dev
 visit: () => push('visit'),
 visitok: () => { s.visit.ok = true; clogAdd(3, `방문 일정 확인 · ${s.visit.d} ${s.visit.tm}`, '고객'); toast(`${s.visit.d}(${dow(s.visit.d)}) ${s.visit.tm} 방문을 확인했어요 · ${MGR.n} 관리사에게 전달됐어요`); },
 visitchg: () => { s.sheet = 'visit'; s.vsel = [s.visit.d, s.visit.tm]; },
-vslot: v => { s.vsel = v.split(','); },
-vslotok: () => { const v = s.visit, old = [v.d, v.tm], [d, tm] = s.vsel; v.d = d; v.tm = tm; v.ok = true; s.sheet = false; s.vsel = null;
+vslot: v => { if (v) s.vsel = v.split(','); },
+vslotok: () => { if (!s.vsel) return; const v = s.visit, old = [v.d, v.tm], [d, tm] = s.vsel; v.d = d; v.tm = tm; v.ok = true; s.sheet = false; s.vsel = null;
 aiToast(`방문을 ${d}(${dow(d)}) ${tm}로 바꿨어요`, () => { v.d = old[0]; v.tm = old[1]; }); },
 memosub: () => { s.visit.memo = (s.f.memo || '').trim(); toast(s.visit.memo ? '요청사항을 저장했어요 · 관리사에게 전달돼요' : '요청사항을 비웠어요'); },
 memoadd: v => { const m = (s.f.memo || '').trim(); if (m.includes(v)) return; s.f.memo = m ? `${m} · ${v}` : v; s.visit.memo = s.f.memo; toast('요청사항에 추가했어요'); },
 mgrcall: () => toast('예시 화면이라 전화를 걸지 않아요 · 실제 앱에서는 안심번호로 연결돼요'),
 mgrmsg: () => toast(`${MGR.n} 관리사에게 메시지 창을 열어요 (예시)`),
-filmerge: v => { const f = filOf(FIL.find(x => x.id === v)), d = devBy(f.dev);
+filmerge: v => { if (!FIL.find(x => x.id === v)) return; const f = filOf(FIL.find(x => x.id === v)), d = devBy(f.dev);
 ask(`${s.visit.d} 방문 때 함께 교체할까요?`, `${esc(d.n)} ${f.n} · 남은 수명 ${f.pct}%<br>${f.was ? `원래 ${f.was} 예정 → ` : ''}${s.visit.d}(${dow(s.visit.d)}) ${s.visit.tm} ${MGR.n} 관리사 방문 때 교체해요. 추가 비용은 없어요.`, '앞당기기', () => {
 const un = filMerge(v); if (un) aiToast(`${f.n} 교체를 ${s.visit.d} 방문에 넣었어요`, un); }, '그대로 두기'); },
 guide: v => { if (!GUIDES[v]) return; s.gst = 0; push('guide', { id: v }); },
-gstep: v => { const t = topPage(); s.gst = Math.max(0, Math.min(GUIDES[t.id].steps.length - 1, s.gst + +v)); setTimeout(() => { const h = $('#gst-t'); if (h) say(h.textContent); }); },
-gdone: v => { const g = GUIDES[v], prev = JSON.parse(JSON.stringify(s.filx));
+gstep: v => { const t = topPage(); if (!t || !GUIDES[t.id]) return; s.gst = Math.max(0, Math.min(GUIDES[t.id].steps.length - 1, s.gst + +v)); setTimeout(() => { const h = $('#gst-t'); if (h) say(h.textContent); }); },
+gdone: v => { if (!GUIDES[v]) return; const g = GUIDES[v], prev = JSON.parse(JSON.stringify(s.filx));
 g.fil.forEach(id => { const f = FIL.find(x => x.id === id); s.filx[id] = { pct: 100, dd: f.cyc * 30 }; delete RT.w[id];   }); clogAdd(g.dev, g.n.replace(/^.+? /, '') + ' (셀프)', '셀프'); s.pts += 300; s.stack.pop();
 aiToast(`${g.n} 완료 · 수명을 초기화하고 300P를 드렸어요`, () => { s.filx = prev; s.clog.shift(); s.pts -= 300; }); },
 diag: v => { s.dg = { dev: v ? +v : null, sym: null, chk: [] }; push('diag'); },
 dgdev: v => { s.dg = { dev: +v, sym: null, chk: [] }; }, dgsym: v => { s.dg.sym = +v; s.dg.chk = []; },
 dgchk: v => { const C = s.dg.chk, i = +v; C.includes(i) ? C.splice(C.indexOf(i), 1) : C.push(i); },
-dgok: () => { const d = devBy(s.dg.dev), sy = DIAG[d.k][s.dg.sym][0]; clogAdd(d.id, `자가 진단으로 해결 · ${sy}`, '셀프'); s.stack.pop(); toast('해결돼서 다행이에요 · 케어 이력에 남겼어요'); },
-dgno: () => { const d = devBy(s.dg.dev), sy = DIAG[d.k][s.dg.sym][0]; s.stack.push({ t: 'as', dev: d.id, sym: sy }); },
+dgok: () => { if (dgBad()) return; const d = devBy(s.dg.dev), sy = DIAG[d.k][s.dg.sym][0]; clogAdd(d.id, `자가 진단으로 해결 · ${sy}`, '셀프'); s.stack.pop(); toast('해결돼서 다행이에요 · 케어 이력에 남겼어요'); },
+dgno: () => { if (dgBad()) return; const d = devBy(s.dg.dev), sy = DIAG[d.k][s.dg.sym][0]; s.stack.push({ t: 'as', dev: d.id, sym: sy }); },
 as: v => push('as', v ? { dev: +v } : {}),
 assub: () => { const f = s.f, E = s.fErr = {}; if (!devBy(f.dev)) E.dev = '기기를 골라 주세요'; if ((f.sym || '').trim().length < 2) E.sym = '증상을 2자 이상 적어 주세요';
 if (Object.keys(E).length) return toast(Object.values(E)[0]);
@@ -974,28 +980,28 @@ clogAdd(d.id, `A/S 접수 · ${f.sym.trim()}`, '고객'); notiAdd('as', `A/S ${n
 s.fFor = ''; s.stack = s.stack.filter(x => x.t !== 'diag' && x.t !== 'as'); if (!s.stack.length) { s.tab = 'care'; } toast(`A/S를 접수했어요 · 접수번호 ${no}`); },
 hist: v => { s.histF = v ? +v : 0; push('hist'); }, histf: v => s.histF = +v,
 ctr: v => push('ctr', { id: +v }),
-rerent: v => { const c = ctrOf(v), d = devBy(v);
+rerent: v => { if (!ctrOf(v) || noDev(v)) return; const c = ctrOf(v), d = devBy(v);
 ask('재렌탈을 신청할까요?', `${esc(d.n)} · 월 ${won(c.fee)} → ${won(c.fee - 4000)}<br>새 약정 36개월 · 다음 방문 때 새 필터로 바꿔 드려요.`, '재렌탈 신청', () => { const old = { ...c };
 Object.assign(c, { re: true, fee: c.fee - 4000, start: '2026.10', mon: 36 }); clogAdd(d.id, '재렌탈 신청 · 36개월', '고객');
 aiToast(`${d.n} 재렌탈을 신청했어요 · 월 ${won(c.fee)}`, () => Object.assign(c, old, { re: undefined })); }); },
 upg: v => { const q = QM.find(x => x.sw === +v) || QM[0]; ACT.quote(q.id); },
 bills: () => push('bills'), pay: () => push('pay'), mem: () => push('mem'),
-paycard: v => { s.pay.card = +v; toast(`결제 수단을 ‘${CARDS[+v]}’로 바꿨어요`); }, payday: v => { s.pay.day = +v; toast(`결제일을 매월 ${v}일로 바꿨어요 · 다음 달부터 적용`); },
+paycard: v => { if (!CARDS[+v]) return; s.pay.card = +v; toast(`결제 수단을 ‘${CARDS[+v]}’로 바꿨어요`); }, payday: v => { s.pay.day = +v; toast(`결제일을 매월 ${v}일로 바꿨어요 · 다음 달부터 적용`); },
 calc: v => { if (v) s.calc = { dev: +v, m: 0 }; push('calc'); }, calcdev: v => s.calc = { dev: +v, m: 0 },
 calcm: v => { const c = ctrOf(s.calc.dev); s.calc.m = Math.max(0, Math.min(leftM(c), s.calc.m + +v)); },
 subs: () => push('subs'),
 subadd: v => { if (!s.subs.some(x => x.id === v)) { const nx = md(TODAY, 5); s.subs.push({ id: v, cyc: 6, next: nx, st: 'on', n: 0 }); toast(`정기배송을 신청했어요 · 첫 배송 ${nx}(${dow(nx)})`); } },
-subcyc: v => { const [id, c] = v.split(','), x = s.subs.find(y => y.id === id); if (!x || x.cyc === +c) return; x.cyc = +c; toast(`${c}개월마다 보내 드릴게요`); },
+subcyc: v => { if (!v) return; const [id, c] = v.split(','), x = s.subs.find(y => y.id === id); if (!x || x.cyc === +c) return; x.cyc = +c; toast(`${c}개월마다 보내 드릴게요`); },
 subskip: v => { const x = s.subs.find(y => y.id === v); if (!x) return; x.next = md(x.next, x.cyc * 30); toast(`이번 회차를 건너뛰었어요 · 다음 배송 ${x.next}(${dow(x.next)})`); },
 subpause: v => { const x = s.subs.find(y => y.id === v); if (!x) return; if (x.st === 'on') { x.st = 'pause'; toast('정기배송을 일시정지했어요'); } else { x.st = 'on'; x.next = md(TODAY, 5); toast(`다시 시작했어요 · 다음 배송 ${x.next}(${dow(x.next)})`); } },
-subend: v => { const p = subIt(v); ask('정기배송을 해지할까요?', `${p.n} 정기배송이 끝나요. 이미 준비 중인 회차는 그대로 보내 드려요.`, '해지', () => { s.subs = s.subs.filter(x => x.id !== v); toast('정기배송을 해지했어요'); }, '유지'); },
+subend: v => { const p = subIt(v); if (!p) return; ask('정기배송을 해지할까요?', `${p.n} 정기배송이 끝나요. 이미 준비 중인 회차는 그대로 보내 드려요.`, '해지', () => { s.subs = s.subs.filter(x => x.id !== v); toast('정기배송을 해지했어요'); }, '유지'); },
 noti: () => push('noti'),
 notiall: () => s.noti.forEach(n => n.rd = true), notidel: v => { const i = +v, n = s.noti[i]; if (!n) return; s.noti.splice(i, 1);   aiToast('알림을 지웠어요', () => s.noti.splice(Math.min(i, s.noti.length), 0, n)); },
 notigo: v => { const n = s.noti[+v]; if (!n) return; n.rd = true;
 if (n.dev && devBy(n.dev)) return ACT.dev(n.dev); if (n.go === 'visit') return ACT.visit(); if (['fam', 'move', 'report', 'quote', 'review', 'away'  , 'chat', 'wq', 'cal', 'ref'  , 'yrep', 'docs', 'plan'  , 'coupon', 'prv', 'term'  , 'paym', 'shop', 'xfer'  , 'enrg', 'fw', 'hcs'  , 'sch', 'prot', 'eco'  , 'gift', 'mgp', 'rcl'  , 'vrep', 'dfr', 'relo'  , 'trial', 'loan', 'priv'  , 'expiry', 'verify', 'site'  , 'billq', 'allergy', 'urgent'  , 'kids', 'perk', 'spare'  , 'buyvs', 'promise', 'hfeat'  , 'repq', 'reno', 'callbk'  , 'lemon', 'qna', 'paysp'  , 'tnc', 'precheck', 'showroom'  , 'absent', 'cond', 'refurb'  , 'restart', 'sign', 'parent'  , 'unbox', 'switch', 'helper'  , 'frost', 'reqs', 'guest'  , 'cup', 'rest', 'nbill'  ].includes(n.go)) return ACT[n.go]();   if (n.go === 'bills') return ACT.bills(); ACT.go(n.go || 'care'); },
 set: () => push('set'), all: () => { if (!topPage() || topPage().t !== 'all') { s.allq = ''; s.stack.push({ t: 'all' }); } }, cs: () => push('cs'),
 faq: v => s.faqOpen = s.faqOpen === +v ? -1 : +v,
-fset: v => { const i = v.indexOf(','), k = v.slice(0, i), x = v.slice(i + 1); s.f[k] = x === '-' ? '' : /^\d+$/.test(x) ? +x : x; delete s.fErr[k]; },
+fset: v => { if (!v) return; const i = v.indexOf(','), k = v.slice(0, i), x = v.slice(i + 1); s.f[k] = x === '-' ? '' : /^\d+$/.test(x) ? +x : x; delete s.fErr[k]; },
 pref: v => { s.prefs[v] = !s.prefs[v]; toast(s.prefs[v] ? '알림을 켰어요' : '알림을 껐어요'); },
 dzset: id => { const c = CONCEPTS.find(x => x[0] === id); if (!c) return; setConcept(id); toast(`디자인을 ${pzJo(c[1], '으로', '로')} 바꿨어요`); },
 dzopen: () => { dzOpen = true; renderDz(); setTimeout(() => { const el = $('#dz .dz-item.on'); if (el) el.focus(); }); },
@@ -1003,12 +1009,12 @@ obagain: () => { s.stack = []; s.tab = 'home'; s.hEdit = false; s.coach = null; 
 coachn: () => { if (s.coach < COACH.length - 1) s.coach++; else { s.coach = null; s.ob = true; toast('케어온에 오신 걸 환영해요!'); } },
 coachx: () => { s.coach = null; s.ob = true; },
 hedit: () => { if (s.tab !== 'home' || topPage()) { s.stack = []; s.tab = 'home'; s.hEdit = true; } else s.hEdit = !s.hEdit; if (!s.hEdit) toast('홈 구성을 저장했어요'); },
-hwmv: v => { const [id, d] = v.split(','), st = hwSt(), vis = st.order.filter(x => !st.hide.includes(x)), i = vis.indexOf(id), j = i + +d;
+hwmv: v => { if (!v) return; const [id, d] = v.split(','), st = hwSt(), vis = st.order.filter(x => !st.hide.includes(x)), i = vis.indexOf(id), j = i + +d;
 if (i < 0 || j < 0 || j >= vis.length) return; const a = st.order.indexOf(id), b = st.order.indexOf(vis[j]); [st.order[a], st.order[b]] = [st.order[b], st.order[a]]; s.hw = st;
 hwF = [`hw-${+d < 0 ? 'up' : 'dn'}-${id}`, `hw-${+d < 0 ? 'dn' : 'up'}-${id}`]; },
-hwsz: v => { const st = hwSt(); st.size[v] = hwSize(st, v) === 2 ? 1 : 2; s.hw = st; hwF = [`hw-sz-${v}`]; toast(`${hwName(v)} 위젯을 ${st.size[v] === 2 ? '크게' : '작게'} 바꿨어요`); },
-hwhide: v => { const st = hwSt(); if (!st.hide.includes(v)) st.hide.push(v); s.hw = st; hwF = [`hw-sh-${v}`]; toast(`${hwName(v)} 위젯을 숨겼어요`); },
-hwshow: v => { const st = hwSt(); st.hide = st.hide.filter(x => x !== v); s.hw = st; hwF = [`hw-hd-${v}`]; toast(`${hwName(v)} 위젯을 다시 보여요`); },
+hwsz: v => { if (!HW.find(x => x[0] === v)) return; const st = hwSt(); st.size[v] = hwSize(st, v) === 2 ? 1 : 2; s.hw = st; hwF = [`hw-sz-${v}`]; toast(`${hwName(v)} 위젯을 ${st.size[v] === 2 ? '크게' : '작게'} 바꿨어요`); },
+hwhide: v => { if (!HW.find(x => x[0] === v)) return; const st = hwSt(); if (!st.hide.includes(v)) st.hide.push(v); s.hw = st; hwF = [`hw-sh-${v}`]; toast(`${hwName(v)} 위젯을 숨겼어요`); },
+hwshow: v => { if (!HW.find(x => x[0] === v)) return; const st = hwSt(); st.hide = st.hide.filter(x => x !== v); s.hw = st; hwF = [`hw-hd-${v}`]; toast(`${hwName(v)} 위젯을 다시 보여요`); },
 hwreset: () => { s.hw = null; toast(pzAny(pz.a) ? '홈 위젯을 맞춤 추천 구성으로 되돌렸어요' : '홈 위젯을 기본 구성으로 되돌렸어요');   },
 resetdemo: () => ask('데모 데이터를 초기화할까요?', '기기 설정·방문 일정·케어 기록·A/S 등 이 브라우저에 저장된 예시 데이터가 처음 상태로 돌아가요. 디자인 컨셉은 그대로예요.', '초기화', () => {
 try { localStorage.removeItem(SKEY); localStorage.removeItem(PZKEY);   Object.values(K22).forEach(k => localStorage.removeItem(k));   Object.values(K24).forEach(k => localStorage.removeItem(k));   Object.values(K25).forEach(k => localStorage.removeItem(k));   Object.values(K26).forEach(k => localStorage.removeItem(k));   Object.values(K27).forEach(k => localStorage.removeItem(k));   Object.values(K28).forEach(k => localStorage.removeItem(k));   Object.values(K29).forEach(k => localStorage.removeItem(k));   Object.values(KT1).forEach(k => localStorage.removeItem(k));   Object.values(KT2).forEach(k => localStorage.removeItem(k));   Object.values(KT3).forEach(k => localStorage.removeItem(k));   Object.values(KT5).forEach(k => localStorage.removeItem(k));   Object.values(KT6).forEach(k => localStorage.removeItem(k));   Object.values(KT8).forEach(k => localStorage.removeItem(k));   Object.values(KT9).forEach(k => localStorage.removeItem(k));   Object.values(KT10).forEach(k => localStorage.removeItem(k));   Object.values(KT12).forEach(k => localStorage.removeItem(k));   Object.values(KT16).forEach(k => localStorage.removeItem(k));   Object.values(KT17).forEach(k => localStorage.removeItem(k));   Object.values(KT19).forEach(k => localStorage.removeItem(k));   Object.values(KT21).forEach(k => localStorage.removeItem(k));   Object.values(KT24).forEach(k => localStorage.removeItem(k));   Object.values(KT20).forEach(k => localStorage.removeItem(k));   } catch (e) { __noteErr('reset clear', e); } try { history.replaceState(null, ''); } catch (e) { __noteErr('reset history', e); } location.reload(); })
@@ -1193,13 +1199,13 @@ aisub: () => { const el = $('#aiq'), q = (el ? el.value : '').trim(); if (!q) { 
 aiwsub: () => { const el = $('#aiwq'), q = (el ? el.value : '').trim(); s.aiwd = ''; ACT.ai(q); },
 aistop: () => { aiHalt(); aiFocus = 'aiq'; },
 aire: v => { const m = s.ai && s.ai.msgs[+v]; if (!m) return; aiHalt(); m.seed = (m.seed || 0) + 1; aiRun(m); },
-aiclr: () => { aiHalt(); s.ai.msgs = []; aiFocus = 'aiq'; },
-aifb: v => { const [i, f] = v.split(',').map(Number), m = s.ai && s.ai.msgs[i]; if (!m) return; m.fb = m.fb === f ? 0 : f; aiFocus = null;
+aiclr: () => { if (!s.ai) return; aiHalt(); s.ai.msgs = []; aiFocus = 'aiq'; },
+aifb: v => { if (!v) return; const [i, f] = v.split(',').map(Number), m = s.ai && s.ai.msgs[i]; if (!m) return; m.fb = m.fb === f ? 0 : f; aiFocus = null;
 if (m.fb) toast(f > 0 ? '의견 고마워요 · 비슷한 질문에 참고할게요' : '아쉬웠군요 · ‘다시 생성’으로 다른 답을 받아 보세요'); },
 aicopy: v => { const m = s.ai && s.ai.msgs[+v]; if (!m) return; const t = (m.txt || '') + (m.plain ? '\n' + m.plain : '');
 const ok = () => { toast('답변을 복사했어요'); render(); }, no = () => { toast('복사하지 못했어요 · 글자를 길게 눌러 직접 복사해 주세요'); render(); };
 try { navigator.clipboard.writeText(t).then(ok, no); } catch (e) { setTimeout(no); } },
-aigo: v => { const [k, x] = v.split(','); aiClose(true);
+aigo: v => { if (!v) return; const [k, x] = v.split(','); aiClose(true);
 ({ dev: () => ACT.dev(x), care: () => ACT.go('care'), rent: () => ACT.go('rent'), visit: () => ACT.visit(), bills: () => ACT.bills(), hist: () => ACT.hist(), diag: () => ACT.diag(x), as: () => ACT.as(x), guide: () => ACT.guide(x), fam: () => ACT.fam(), report: () => ACT.report(), move: () => ACT.move()  , quote: () => ACT.quote(), review: () => ACT.review(), away: () => ACT.away()  , chat: () => ACT.chat(), wq: () => ACT.wq(), cal: () => ACT.cal(), ref: () => ACT.ref(), mem: () => ACT.mem()  , yrep: () => ACT.yrep(), docs: () => ACT.docs(), plan: () => ACT.plan()  , coupon: () => ACT.coupon(), prv: () => ACT.prv(x), pvw: () => ACT.pvw(x), term: () => ACT.term(x), calc: () => ACT.calc()  , paym: () => ACT.paym(), shop: () => ACT.shop(x), xfer: () => ACT.xfer(x)   }[k] || (PT[k] && ACT[k] ? () => ACT[k](x) : () => {}))(); },
 aiact: v => { const m = s.ai && s.ai.msgs[+v]; if (!m || !m.act) return; m.pend = m.act; m.cf = 1; aiFocus = 'aiok-' + v; },
 aino: v => { const m = s.ai && s.ai.msgs[+v]; if (m) { m.cf = 0; m.pend = null; } aiFocus = 'aiq'; },
@@ -1239,7 +1245,7 @@ if (s.pal && b.closest('.pal')) { s.pal = null; palRet = null; }
 const fn = ACT[b.dataset.a];
 const modal = () => !!(s.dlg || s.sheet), was = modal();
 if (fn && rtHold(b.dataset.a, b.dataset.v, b)) { render(); save(); return; }
-if (fn) { fn(b.dataset.v); render(); save(); syncHist();
+if (fn) { actRun(b.dataset.a, b.dataset.v); render(); save(); syncHist();
 if (!was && modal()) retF = [b.dataset.a, b.dataset.v]; else if (was && !modal() && retF) { const el = document.querySelector(`[data-a="${retF[0]}"]${retF[1] != null ? `[data-v="${CSS.escape(retF[1])}"]` : ''}`); if (el) el.focus(); retF = null; }
 if (bump) { bump = false; document.querySelectorAll('.badge').forEach(x => { if (x.parentElement.matches('[data-a="cart"], [data-v="cart"]')) x.classList.add('bump'); }); } }
 });
@@ -1291,7 +1297,7 @@ else if (e.key === 'Escape' && inAc) { const ac = inAc.querySelector('.ac'); if 
 document.addEventListener('submit', e => {
 const fa = e.target.dataset.form && FORMS[e.target.dataset.form];
 if (fa && rtHold(fa, null, e.target)) { e.preventDefault(); render(); save(); return; }
-if (fa) { e.preventDefault(); ACT[fa](); render(); save(); syncHist(); const bad = $('#app [aria-invalid="true"]'); if (bad) bad.focus(); return; }
+if (fa) { e.preventDefault(); actRun(fa); render(); save(); syncHist(); const bad = $('#app [aria-invalid="true"]'); if (bad) bad.focus(); return; }
 const f = e.target.closest('[data-form="search"]');
 if (!f) return;
 e.preventDefault(); doSearch(f.elements.q.value); render(); save(); syncHist();
@@ -1498,7 +1504,7 @@ if (close) {
 d.sh.style.transition = ok ? 'transform .22s cubic-bezier(.4,0,1,1)' : 'none'; d.sh.style.transform = 'translateY(110%)';
 if (d.sc) { d.sc.style.transition = ok ? 'opacity .22s' : 'none'; d.sc.style.opacity = '0'; }
 const a = d.sc && d.sc.dataset.a;
-setTimeout(() => { if (a && ACT[a]) { ACT[a](); render(); save(); } else if (rPend) render(); }, ok ? 210 : 0);
+setTimeout(() => { if (a && ACT[a]) { actRun(a); render(); save(); } else if (rPend) render(); }, ok ? 210 : 0);
 } else {
 d.sh.style.transition = ok ? 'transform .4s cubic-bezier(.2,.9,.3,1.3)' : 'none'; d.sh.style.transform = '';
 if (d.sc) { d.sc.style.transition = ok ? 'opacity .3s' : 'none'; d.sc.style.opacity = ''; }
@@ -1538,7 +1544,7 @@ const ok = mo();
 d.c.style.transition = ok ? 'transform .3s cubic-bezier(.2,.9,.3,1.1)' : 'none';
 if (e.type !== 'pointercancel' && -d.x > d.W * .55) {
 d.c.style.transform = `translateX(${-d.W}px)`; d.r.style.setProperty('--sx', d.W + 'px'); d.r.classList.add('gone');
-const a = d.r.dataset.full, v = d.r.dataset.v; setTimeout(() => { if (ACT[a]) { ACT[a](v); save(); } render(); }, ok ? 220 : 0);
+const a = d.r.dataset.full, v = d.r.dataset.v; setTimeout(() => { if (ACT[a]) { actRun(a, v); save(); } render(); }, ok ? 220 : 0);
 return;
 }
 if (e.type !== 'pointercancel' && -d.x > SWA / 2) { d.c.style.transform = `translateX(${-SWA}px)`; d.r.style.setProperty('--sx', SWA + 'px'); d.r.classList.add('open'); }
@@ -1851,7 +1857,7 @@ report: () => { s.rep = 0; push('report'); }, repgo: v => { const n = STORY().le
 setTimeout(() => { const t = $('#story-t'); if (t) say(`${j + 1}번째 카드 · ${t.textContent}`); }); },
 repshare: () => toast('리포트 링크를 가족 채팅방에 보냈어요 (예시)'),
 fam: () => push('fam'),
-famp: v => { const [id, k] = v.split(','), m = s.fam.mem.find(x => x.id === id); if (!m || m.own || k === 'v') return; const prev = { ...m.p }, on = !m.p[k], N = PERM.find(p => p[0] === k)[1];
+famp: v => { if (!v) return; const [id, k] = v.split(','), m = s.fam.mem.find(x => x.id === id); if (!m || m.own || k === 'v') return; const prev = { ...m.p }, on = !m.p[k], N = PERM.find(p => p[0] === k)[1];
 const go = () => { m.p[k] = on ? 1 : 0; if (k === 'b' && on) m.p.c = 1; if (k === 'c' && !on) m.p.b = 0;
 aiToast(`${m.n} 님 ${N} 권한을 ${on ? '켰어요' : '껐어요'}${k === 'b' && on && !prev.c ? ' · 제어도 함께 켰어요' : k === 'c' && !on && prev.b ? ' · 결제도 함께 껐어요' : ''}`, () => { m.p = prev; }); };
 if (k === 'b' && on) ask('결제 권한을 줄까요?', `${esc(m.n)} 님이 렌탈 요금 결제 수단을 바꾸거나 재렌탈·해약 상담을 신청할 수 있어요. 제어 권한도 함께 켜져요.`, '결제 권한 켜기', go); else go(); },
@@ -1867,10 +1873,10 @@ if (Object.keys(E).length) return toast(Object.values(E)[0]);
 const p = { v: 1, c: f.pr >= 2 ? 1 : 0, b: f.pr === 3 ? 1 : 0 }, x = { id: 'i' + (s.fam.inv.length + 1) + ph.slice(-4), n, ph: f.ph, rel: f.rel || '기타', p, code: 'CARE-' + (4800 + ph.slice(-4) % 97 * 13), d: TODAY, exp: md(TODAY, 7) };
 s.fam.inv.unshift(x); notiAdd('care', `${n} 님에게 가족 초대를 보냈어요 · 코드 ${x.code}`, { go: 'fam' }); s.fFor = ''; s.stack.push({ t: 'done', k: 'inv', id: x.id }); },
 move: () => { if (topPage() && topPage().t === 'done') s.stack.pop(); if (!s.move) s.move = moveNew(); push('move'); },
-movefar: v => { s.move.far = v === '1'; },
-movedev: v => { const D = s.move.devs, id = +v; D.includes(id) ? D.splice(D.indexOf(id), 1) : D.push(id); },
-moved: v => { s.move.d = v; }, moveslot: v => { s.move.slot = v; }, moveok: () => { s.move.ok = !s.move.ok; },
-moveprev: () => { s.move.st = Math.max(0, (s.move.st || 0) - 1); setTimeout(() => { const h = $('#mv-h'); if (h) say(h.textContent); }); },
+movefar: v => { if (!s.move) return; s.move.far = v === '1'; },
+movedev: v => { if (!s.move) return; const D = s.move.devs, id = +v; D.includes(id) ? D.splice(D.indexOf(id), 1) : D.push(id); },
+moved: v => { if (s.move) s.move.d = v; }, moveslot: v => { if (s.move) s.move.slot = v; }, moveok: () => { if (s.move) s.move.ok = !s.move.ok; },
+moveprev: () => { if (!s.move) return; s.move.st = Math.max(0, (s.move.st || 0) - 1); setTimeout(() => { const h = $('#mv-h'); if (h) say(h.textContent); }); },
 movenext: () => { const m = s.move; if (!m) return;
 if ((m.st || 0) === 0) { const a = (s.f.addr || '').trim(); if (a.length < 5) { s.fErr = { addr: '새 주소를 5자 이상 적어 주세요 (예: 서울시 은평구 진관2로 45)' }; return toast(s.fErr.addr); } s.fErr = {}; m.addr = a; m.addr2 = (s.f.addr2 || '').trim(); }
 if (m.st === 1 && !m.devs.length) return toast('옮길 기기를 하나 이상 골라 주세요');
@@ -2052,20 +2058,20 @@ qsel: v => { const S = s.quote.sel, i = S.indexOf(v), q = qmOf(v); if (!q) retur
 if (i >= 0) { S.splice(i, 1); say(`${q.n} 뺐어요 · ${S.length}개 비교 중`); }
 else if (S.length >= 3) toast('비교는 3개까지 할 수 있어요 · 하나를 빼고 골라 주세요');
 else { S.push(v); say(`${q.n} 담았어요 · ${S.length}개 비교 중 · 견적 후 월 ${won(qCalc().after)}`); } },
-qself: v => { const Q = s.quote; Q.self[v] = !Q.self[v]; toast(`${qmOf(v).n} ${Q.self[v] ? '셀프 관리로 바꿨어요 · 월 3,000원 할인' : '방문 관리로 바꿨어요'} · 견적 후 월 ${won(qCalc().after)}`); },
+qself: v => { if (!qmOf(v)) return; const Q = s.quote; Q.self[v] = !Q.self[v]; toast(`${qmOf(v).n} ${Q.self[v] ? '셀프 관리로 바꿨어요 · 월 3,000원 할인' : '방문 관리로 바꿨어요'} · 견적 후 월 ${won(qCalc().after)}`); },
 qreq: () => { if (!s.quote.sel.length) return toast('비교할 제품을 먼저 골라 주세요'); s.qtm = 0; s.sheet = 'quote'; },
 qtm: v => { s.qtm = +v; },
 qsub: () => { const Q = s.quote, C = qCalc(); if (!C.R.length) { s.sheet = false; return toast('비교할 제품을 먼저 골라 주세요'); }
 const tm = QTM()[s.qtm][0], old = Q.req; Q.req = { no: 'QT' + (3100 + Q.sel.reduce((a, id) => a + +id.slice(1) * 7, 0) + (old ? 1 : 0)), at: TODAY, tm, sel: [...Q.sel], after: C.after };
 clogAdd(C.R[0].sw || 0, `견적 상담 신청 · ${C.R.map(x => x.q.n).join(', ')}`, '고객'); notiAdd('care', `견적 상담 ${Q.req.no} 신청 · ${tm} 연락드려요`, { go: 'quote' });
 s.sheet = false; s.stack.push({ t: 'done', k: 'quote' }); },
-qcx: () => ask('견적 상담을 취소할까요?', `${esc(s.quote.req.no)} 상담 신청이 취소돼요. 고른 제품과 비교표는 그대로 남아요.`, '상담 취소', () => { const old = s.quote.req; s.quote.req = null; aiToast('견적 상담을 취소했어요', () => { s.quote.req = old; }); }, '유지'),
+qcx: () => s.quote.req && ask('견적 상담을 취소할까요?', `${esc(s.quote.req.no)} 상담 신청이 취소돼요. 고른 제품과 비교표는 그대로 남아요.`, '상담 취소', () => { const old = s.quote.req; s.quote.req = null; aiToast('견적 상담을 취소했어요', () => { s.quote.req = old; }); }, '유지'),
 review: () => push('review'),
 rvopen: v => { const x = rvAll().find(y => y.key === v); if (!x) return; if (!x.open && !s.rev[v]) return toast('방문 뒤 60일이 지나 평가할 수 없어요');
 const r = s.rev[v]; s.rvd = { key: v, st: r ? r.st : 0, tags: r ? [...r.tags] : [], cs: true }; s.f.rvtxt = r ? r.txt : ''; s.rvErr = 0; s.sheet = 'rv'; },
-rvst: v => { s.rvd.st = +v; s.rvErr = 0; say(`${v}점 · ${RVW[+v]}`); },
-rvtag: v => { const T = s.rvd.tags, i = +v; T.includes(i) ? T.splice(T.indexOf(i), 1) : T.push(i); },
-rvcs: () => { s.rvd.cs = !s.rvd.cs; },
+rvst: v => { if (!s.rvd) return; s.rvd.st = +v; s.rvErr = 0; say(`${v}점 · ${RVW[+v]}`); },
+rvtag: v => { if (!s.rvd) return; const T = s.rvd.tags, i = +v; T.includes(i) ? T.splice(T.indexOf(i), 1) : T.push(i); },
+rvcs: () => { if (s.rvd) s.rvd.cs = !s.rvd.cs; },
 rvsub: () => { const R = s.rvd; if (!R) return; if (!R.st) { s.rvErr = 1; setTimeout(() => { const b = document.querySelector('.rvstars button'); if (b) b.focus(); }); return; }
 const prev = s.rev[R.key], x = rvAll().find(y => y.key === R.key), txt = (s.f.rvtxt || '').trim().slice(0, 200);
 s.rev[R.key] = { st: R.st, tags: [...R.tags].sort(), txt, d: TODAY }; if (!prev) s.pts += 200;
@@ -2075,8 +2081,8 @@ aiToast(`${x.d} 방문 평가를 ${prev ? '고쳤어요' : '남겼어요 · 200P
 rvdel: v => { if (!s.rev[v]) return; ask('평가를 지울까요?', '적립된 200P도 함께 회수돼요. 60일 안이면 다시 남길 수 있어요.', '지우기', () => { const old = s.rev[v]; delete s.rev[v]; s.pts -= 200; aiToast('평가를 지웠어요 · 200P 회수', () => { s.rev[v] = old; s.pts += 200; }); }, '취소'); },
 away: () => { if (!s.away) s.away = awNew(); push('away'); },
 awfrom: v => { if (awOn() || !AWD.includes(v)) return; s.away.from = v; say(`부재 기간 ${v} ~ ${awTo(s.away)}`); },
-awn: v => { if (awOn()) return; s.away.n = +v; say(`${v}박 · ${s.away.from} ~ ${awTo(s.away)}`); },
-awopt: v => { if (awOn()) return; const o = s.away.opt; o[v] = o[v] ? 0 : 1; },
+awn: v => { if (awOn() || !s.away) return; s.away.n = +v; say(`${v}박 · ${s.away.from} ~ ${awTo(s.away)}`); },
+awopt: v => { if (awOn() || !s.away) return; const o = s.away.opt; o[v] = o[v] ? 0 : 1; },
 awstart: () => { const a = s.away; if (!a || awOn()) return; const P = awPlan(a).filter(p => p[3] && a.opt[p[0]]); if (!P.length) return toast('켜진 항목이 없어요 · 하나 이상 켜 주세요');
 ask('부재 케어를 예약할까요?', `${a.from}(${dow(a.from)}) ~ ${awTo(a)}(${dow(awTo(a))}) · ${a.n}박<br>${P.map(p => esc(p[1])).join(' · ')}`, '예약하기', () => {
 const v = s.visit, bak = { v: { d: v.d, tm: v.tm, ok: v.ok }, subs: s.subs.map(x => ({ id: x.id, next: x.next })) }, to = awTo(a), done = [];
@@ -2305,10 +2311,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && s.pzq != n
 Object.assign(ACT, {
 pzintro: () => { s.intro = null; s.ob = true; pzOpen('new', 0); pzSay(); },
 pzgo: v => { pzRet = (document.activeElement && document.activeElement.id) || null; pzOpen(v === 'new' ? 'new' : 'again', 0); pzSay(); },
-pzedit: v => { pzRet = 'pz-e' + v; pzOpen('edit', +v); pzSay(); },
+pzedit: v => { if (!PZQ[+v]) return; pzRet = 'pz-e' + v; pzOpen('edit', +v); pzSay(); },
 pzset: () => { push('set'); pzFoc = 'pz-e0'; },
 pzdemo: () => { push('set'); pzFoc = 'pz-p-' + (pz.per || 'mine'); },
-pzpick: v => { const [k, val] = v.split(','), q = PZQ.find(x => x[0] === k), D = s.pzD || (s.pzD = {}); if (!q) return;
+pzpick: v => { if (!v) return; const [k, val] = v.split(','), q = PZQ.find(x => x[0] === k), D = s.pzD || (s.pzD = {}); if (!q) return;
 if (q[4]) { const L = D[k] || (D[k] = []), j = L.indexOf(val); if (j < 0) L.push(val); else L.splice(j, 1); say(`${pzOpt(k, val)} ${j < 0 ? '선택' : '선택 해제'} · ${L.length}개 고름`); }
 else { D[k] = val; say(`${pzOpt(k, val)} 선택`); } },
 pznext: () => { s.pzq = Math.min(pzN, (s.pzq || 0) + 1); pzSay(); },
@@ -2318,12 +2324,12 @@ pzdone: () => { const D = pzClean(s.pzD), m = s.pzM; s.pzq = null; s.pzD = null;
 if (!pzAny(D)) { toast(m === 'new' ? '케어온에 오신 걸 환영해요!' : '고른 답이 없어서 그대로 두었어요'); return; }
 if (m === 'new') { pz.a = D; pz.recX = false; s.prefs = pzPrefs(D, s.prefs); pzSave(); toast(`케어온에 오신 걸 환영해요! 홈을 맞췄어요 · ${pzFocusTx()}`); }
 else pzCommit(D, `맞춤 설정을 바꿨어요 · 홈에 바로 반영했어요${s.hw ? ' · 직접 편집한 위젯 순서는 그대로예요' : ''}`); },
-pzsave: () => { const D = pzClean({ ...(pz.a || {}), ...s.pzD }), q = PZQ[s.pzq], v = pzVal(D, q[0]); s.pzq = null; s.pzD = null; pzCommit(D, `${q[1]}: ${pzJo(v, '으로', '로')} 바꿨어요 · 홈에 반영했어요`); },
+pzsave: () => { if (!PZQ[s.pzq]) return; const D = pzClean({ ...(pz.a || {}), ...s.pzD }), q = PZQ[s.pzq], v = pzVal(D, q[0]); s.pzq = null; s.pzD = null; pzCommit(D, `${q[1]}: ${pzJo(v, '으로', '로')} 바꿨어요 · 홈에 반영했어요`); },
 pzcardx: () => { pz.card = true; pzSave(); toast('안내 카드를 닫았어요 · 설정 › 맞춤 설정에서 언제든 할 수 있어요'); pzFoc = 'pgh'; },
 pzrec: () => { const prev = s.hw; s.hw = null; aiToast('추천 위젯 구성을 적용했어요', () => { s.hw = prev; }); },
 pzrecx: () => { pz.recX = true; pzSave(); toast('추천 구성 제안을 닫았어요'); pzFoc = 'pgh'; },
 pzcont: v => { const e = pz.log[+v]; if (!e) return; const [t, id] = e.k.split(':');
-if (t === 'guide') { ACT.guide(id); s.gst = Math.min(e.p || 0, GUIDES[id].steps.length - 1); } else if (t === 'report') { ACT.report(); s.rep = e.p || 0; }
+if (t === 'guide') { if (!GUIDES[id]) return;   ACT.guide(id); s.gst = Math.min(e.p || 0, GUIDES[id].steps.length - 1); } else if (t === 'report') { ACT.report(); s.rep = e.p || 0; }
 else if (t === 'diag') ACT.diag(); else if (ACT[t]) ACT[t](); },
 pzuse: () => { pz.use = !pz.use; pzLastK = null; pzSave(); toast(pz.use ? '사용 기록 기반 추천을 켰어요' : '사용 기록 기반 추천을 껐어요 · 새 기록도 남기지 않아요'); },
 pzclr: () => { if (!pz.log.length) return toast('지울 사용 기록이 없어요'); ask('사용 기록을 지울까요?', `이 브라우저에 저장된 화면 사용 기록 ${pz.log.length}개를 지워요. 홈의 ‘자주 쓰는 기능 · 이어서 하기’가 빈 상태로 돌아가요. 맞춤 설정 답은 그대로예요.`, '기록 지우기', () => { const L = pz.log; pz.log = []; pzLastK = null; pzSave(); aiToast('사용 기록을 지웠어요', () => { pz.log = L; pzSave(); }); }, '취소'); },

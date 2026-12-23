@@ -52,6 +52,9 @@ pie: 'M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A9 9 0 0 1 20.5 9H15z'
 const ic = (n, sz = 22, sw = 1.8) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const errP = (id, e) => e ? `<p class="fd-err" id="${id}" role="alert">${esc(e)}</p>` : '';
+const safeTpl = (where, fn, fb = '') => { try { return fn(); } catch (e) { __noteErr('render ' + where, e); try { return typeof fb === 'function' ? fb() : fb; } catch (e2) { __noteErr('render ' + where + ' 안내', e2); return ''; } } };
+const failBox = (t, a, v, lb) => emptyBox(t, '잠시 뒤 다시 열어 주세요') + (a ? `<button class="btn y mt-2" data-a="${a}"${v != null ? ` data-v="${v}"` : ''}>${lb}</button>` : '');
+const failTab = () => failBox('이 화면을 그리지 못했어요', 'tab', 'home', '홈으로');
 const SEC = { 생활: '#0A5CFF', 금융: '#12B886', 이동: '#7048E8', 쇼핑: '#F76707', 건강: '#E64980' };
 const SV = [['bill', '공과금 납부', '생활'], ['parcel', '택배 조회', '생활'], ['park', '주차 정산', '생활'], ['laundry', '세탁 예약', '생활'],
 ['send', '송금', '금융'], ['pconv', '포인트 전환', '금융'], ['ins', '보험 조회', '금융'], ['credit', '신용 점수', '금융'],
@@ -241,6 +244,7 @@ const cdRows = () => newCps().length ? newCps().map(c => `<div class="ms"><div c
 const couponsCard = () => `<div class="blk cp-card"><div class="sh"><b>내 쿠폰 ${myCps().length}장</b><button data-a="cpbox" data-v="own">쿠폰함 ›</button></div><div class="cps">${myCps().slice(0, 3).map(cpBtn).join('') || emptyBox('보유한 쿠폰이 없어요')}</div></div>`;
 const cdCard = () => `<div class="blk cd-card"><div class="sh"><b>받을 수 있는 쿠폰 ${newCps().length}장</b>${newCps().length ? '<button data-a="cpall">모두 받기</button>' : ''}</div>${cdRows()}</div>`;
 const notiList = () => rtNotiList();
+const notiFail = () => failBox('알림을 그리지 못했어요', 'noti', null, '닫기');
 const unreadN = () => st.nts.filter(n => !n.read).length;
 const benefitN = () => st.mis.filter(m => m.ok && !m.got).length + (st.att ? 0 : 1);
 const match = q => SV.filter(x => !q || x.n.replace(/\s/g, '').includes(q.replace(/\s/g, '')) || x.sec === q);
@@ -437,8 +441,8 @@ const one = (id, k) => { const w = wgOf(id), z = H.z[id];
 return `<section class="wg wg-${z}${ed ? ' wg-ed' : ''}" data-wid="${id}" aria-label="${w.n} 위젯">${ed ? `<div class="wg-bar" role="toolbar" aria-label="${w.n} 위젯 편집"><span class="wg-grip" aria-hidden="true" title="끌어서 옮기기">${ic('grip', 18, 2.6)}</span><b>${w.n}</b>
       <button class="ib" data-a="wmv" data-v="${id}:-1" aria-label="${w.n} 위로" ${k ? '' : 'disabled'}>${ic('up', 18)}</button><button class="ib" data-a="wmv" data-v="${id}:1" aria-label="${w.n} 아래로" ${k < vis.length - 1 ? '' : 'disabled'}>${ic('down', 18)}</button>
       <div class="secs wg-sz" role="group" aria-label="${w.n} 크기">${[['s', '작게'], ['l', '크게']].map(([v, n]) => `<button class="${z === v ? 'on' : ''}" data-a="wsz" data-v="${id}:${v}" aria-pressed="${z === v}">${n}</button>`).join('')}</div>
-      <button class="txtb" data-a="whide" data-v="${id}" aria-label="${w.n} 숨기기">숨기기</button></div>` : ''}<div class="wg-c" ${ed ? 'inert' : ''}>${WFN[id]()}</div></section>`; };
-return `${ed ? trayCard() : ''}<div class="wgrid${concept === 'bento' ? ' bento' : ''}">${vis.map(one).join('')}</div>`;
+      <button class="txtb" data-a="whide" data-v="${id}" aria-label="${w.n} 숨기기">숨기기</button></div>` : ''}<div class="wg-c" ${ed ? 'inert' : ''}>${safeTpl('widget ' + id, WFN[id], () => failBox('이 위젯을 그리지 못했어요'))  }</div></section>`; };
+return `${ed ? trayCard() : ''}<div class="wgrid${concept === 'bento' ? ' bento' : ''}">${vis.map((id, k) => safeTpl('widget ' + id, () => one(id, k), () => `<section class="wg wg-s"><div class="wg-c">${failBox('이 위젯을 그리지 못했어요')}</div></section>`)).join('')  }</div>`;
 }
 function svcPage(wide) {
 const used = st.used.map(sv).filter(Boolean), hide = !!st.aq || st.allSec !== '전체';
@@ -736,7 +740,13 @@ return `<div class="bd-r"><div class="bd-h"><span class="bd-dot" style="backgrou
       <div class="cfb mt-2"><button class="btn y" data-a="tohist">이용 내역</button><button class="btn" data-a="sheet" data-v="subs">구독료 줄이기</button></div>`; },
 confirm: () => `${shHd(st.cf.t)}<p class="cfd">${st.cf.d}</p><div class="cfb"><button class="btn y" data-a="sheet" data-v="${st.cf.back || ''}">취소</button><button class="btn danger" data-a="cfok">${st.cf.lbl}</button></div>`
 };
-function sheetBody() {
+const sheetFail = () => `<div class="sh nav"><b class="fs-h" id="dlg-t">올인원</b><button class="ib" data-a="sheet" aria-label="닫기">${ic('x', 20)}</button></div>${failBox('이 화면을 그리지 못했어요', 'sheet', null, '닫기')}`;
+function sheetBody() { return safeTpl('sheet ' + st.sheet, sheetBody0, sheetFail); }
+const SHNEED = { confirm: () => st.cf, cpd: () => cpn(st.ci), foodo: () => st.fd && fmenu(st.fd.s, st.fd.m), mvdone: () => st.tix[st.ti], paydone: () => st.rc, pin: () => st.pin, qrdone: () => st.qrr,
+snddone: () => st.sndr, txdone: () => st.rdone, txing: () => st.ride, txon: () => st.ride, usedc: () => uOf(st.ud.i), usedp: () => uOf(st.ud.i) };
+const SHUP = { foodo: 'foods', usedc: 'usedd', usedp: 'usedd' };
+function shCtx() { const k = st.sheet; if (!k) return; let has; try { has = SHEETS[k] ? !SHNEED[k] || !!SHNEED[k]() : !!sv(k); } catch (e) { __noteErr('sheet ctx ' + k, e); has = false; } if (!has) st.sheet = SHEETS[k] && SHUP[k] || null; }
+function sheetBody0() {
 if (SHEETS[st.sheet]) return SHEETS[st.sheet]();
 const x = sv(st.sheet), inQ = st.quick.includes(x.id);
 return `${crumb(x.sec, x.n)}<div style="display:flex;gap:12px;align-items:center"><i style="width:54px;height:54px;border-radius:14px;background:${SEC[x.sec]};color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none" aria-hidden="true">${svIc(x, 28)  }</i>
@@ -752,15 +762,15 @@ if (st.tab === 'home') {
 body = `<h1 class="sr-only" tabindex="-1">홈 · ${greet()}, ${meN()} 님</h1><div class="m-top"><div class="m-hd"><span class="m-logo" aria-hidden="true">${LOGO(26)  }</span><button class="loc" data-a="noop">성수2가 ${ic('down', 16)}</button>
       <button class="ib" data-a="qrgo" aria-label="QR·바코드 결제">${ic('qr')}</button><button class="ib" data-a="noti" aria-label="${rtBellL()  }">${ic('bell')}${unreadN() ? `<span class="badge" aria-hidden="true">${unreadN()}</span>` : ''}</button>${st.aiOn ? `<button class="ib ai-ib" data-a="aiopen" aria-label="AI 비서">${ic('spark')}</button>` : ''  }<button class="ib${st.hedit ? ' on' : ''}" data-a="hedit" aria-label="홈 편집" aria-pressed="${st.hedit}">${ic('edit')}</button></div>
       <button class="m-srch" data-a="cmd">${ic('search', 16)} 서비스·기능·내역 검색</button></div>
-      ${pad(`${st.hedit ? '' : homeTop20()   + heroCard() + scRow() + fmBand()   + nowBar()  }${widgets()}${st.hedit ? '' : `<button class="txtb wg-edb" data-a="hedit">${ic('edit', 16)}홈 화면 편집</button>`}`)}${st.hedit ? '' : thumbFab()  }`;
+      ${pad(`${st.hedit ? '' : safeTpl('home top', () => homeTop20()   + heroCard() + scRow() + fmBand()   + nowBar()  , failTab)  }${safeTpl('widgets', widgets, failTab)}${st.hedit ? '' : `<button class="txtb wg-edb" data-a="hedit">${ic('edit', 16)}홈 화면 편집</button>`}`)}${st.hedit ? '' : safeTpl('fab', thumbFab)  }`;
 } else if (st.tab === 'svc') {
-body = mHd('서비스') + pad(svcPage(false));
+body = mHd('서비스') + pad(safeTpl('tab svc', () => svcPage(false), failTab));
 } else if (st.tab === 'pay') {
-body = mHd('결제', `<button class="ib" data-a="qrgo" aria-label="QR·바코드 결제">${ic('qr')}</button>`) + pad(payPage(false));
+body = mHd('결제', `<button class="ib" data-a="qrgo" aria-label="QR·바코드 결제">${ic('qr')}</button>`) + pad(safeTpl('tab pay', () => payPage(false), failTab));
 } else if (st.tab === 'my') {
-body = mHd('마이') + pad(`${fmEntry()  }${memberCard()}${pointsCard()}${myMenuCard()}${fitMyCard()  }${aiSetCard()  }${myTixCard()}${giveCard()}${demoCard()}`);
+body = mHd('마이') + pad(safeTpl('tab my', () => `${fmEntry()  }${memberCard()}${pointsCard()}${myMenuCard()}${fitMyCard()  }${aiSetCard()  }${myTixCard()}${giveCard()}${demoCard()}`, failTab));
 } else {
-body = mHd('혜택') + pad(st.loading ? `<div class="skel" style="height:86px;border-radius:14px"></div>${skel(2)}${skel(3)}` : pointsCard() + stampsCard(true) + missionsCard() + couponsCard() + cdCard());
+body = mHd('혜택') + pad(safeTpl('tab benefit', () => st.loading ? `<div class="skel" style="height:86px;border-radius:14px"></div>${skel(2)}${skel(3)}` : pointsCard() + stampsCard(true) + missionsCard() + couponsCard() + cdCard(), failTab));
 }
 const nav = concept === 'win98' ? `<nav class="m-bt w98bar" aria-label="주요 메뉴"><button class="start ${st.tab === 'svc' ? 'on' : ''}" data-a="tab" data-v="svc" ${st.tab === 'svc' ? 'aria-current="page"' : ''} aria-label="서비스 (시작)"><i aria-hidden="true"></i>시작</button>${TABS.filter(t => t[0] !== 'svc').map(([k, l]) =>
 `<button class="task ${st.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" ${st.tab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}<span class="clock num">${clockHM()}</span></nav>` : `<nav class="m-bt" aria-label="주요 메뉴">${TABS.map(([k, l, i]) =>
@@ -768,8 +778,8 @@ const nav = concept === 'win98' ? `<nav class="m-bt w98bar" aria-label="주요 �
 let over = '';
 if (st.cmd) over += `<div class="full cmd${fx.full ? ' in' : ''}" role="dialog" aria-modal="true" aria-label="검색 · 바로가기"><div class="full-hd"><b>검색 · 바로가기</b><button class="ib" data-a="cmd" aria-label="닫기">${ic('x')}</button></div>
     <div class="full-sr"><input id="hq" data-live="hq" placeholder="서비스·기능·쿠폰·내역 (예: 송금, 보안)" aria-label="앱 전체 검색" autocomplete="off"></div>
-    <div class="full-body"><div class="drop cmdl" id="hqres">${hqResults('')}</div></div></div>`;
-if (st.noti) over += `<div class="full${fx.full ? ' in' : ''}" role="dialog" aria-modal="true" aria-label="알림"><div class="full-hd"><b>알림</b><button class="ib" data-a="noti" aria-label="닫기">${ic('x')}</button></div><div class="full-body">${notiList()}</div></div>`;
+    <div class="full-body"><div class="drop cmdl" id="hqres">${safeTpl('search', () => hqResults(''))}</div></div></div>`;
+if (st.noti) over += `<div class="full${fx.full ? ' in' : ''}" role="dialog" aria-modal="true" aria-label="알림"><div class="full-hd"><b>알림</b><button class="ib" data-a="noti" aria-label="닫기">${ic('x')}</button></div><div class="full-body">${safeTpl('noti', notiList, notiFail)}</div></div>`;
 if (st.sheet) over += `<div class="scrim${fx.sheet ? ' in' : ''}" data-a="scrim"><div class="sheet${fx.sheet ? ' in' : fx.step ? ' step' + (navDir ? ' ' + navDir : '')   : ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="grab"></div>${sheetBody()}</div></div>`;
 return `<main id="main" tabindex="-1">${body}</main>` + nav + over;
 }
@@ -778,31 +788,31 @@ function desktop() {
 const header = `<header class="gh"><div class="gh-in">
     <button class="logo" data-a="tab" data-v="home" aria-label="올인원 홈">${LOGO(26)  }올인원<span>.</span></button>
     <button class="gloc" data-a="noop">${ic('pin', 16)}성수2가${ic('down', 14)}</button>
-    <div class="gsearch"><label>${ic('search', 18)}<input id="hq" data-live="hq" placeholder="서비스·기능·내역 검색" aria-label="앱 전체 검색 (${KMOD}K)" aria-keyshortcuts="Control+K Meta+K" autocomplete="off"><kbd class="kbd" aria-hidden="true">${KMOD}K</kbd></label><div class="drop" id="hqres">${hqResults('')}</div>${concept === 'win98' ? '<button class="w98go" data-a="hqgo">검색</button>' : ''}</div>
+    <div class="gsearch"><label>${ic('search', 18)}<input id="hq" data-live="hq" placeholder="서비스·기능·내역 검색" aria-label="앱 전체 검색 (${KMOD}K)" aria-keyshortcuts="Control+K Meta+K" autocomplete="off"><kbd class="kbd" aria-hidden="true">${KMOD}K</kbd></label><div class="drop" id="hqres">${safeTpl('search', () => hqResults(''))}</div>${concept === 'win98' ? '<button class="w98go" data-a="hqgo">검색</button>' : ''}</div>
     <nav class="gnav" aria-label="주요 메뉴">
       ${TABS.map(([k, l]) => `<button class="lk ${st.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" ${st.tab === k ? 'aria-current="page"' : ''}>${l}${k === 'benefit' && benefitN() ? `<span class="cnt num">${benefitN()}</span>` : ''}</button>`).join('')}<button class="lk fm-lk" data-a="fmap">${ic('grid', 16)}전체 기능</button>${ ''}
       ${st.aiOn ? `<button class="ib ai-ib" data-a="aiopen" aria-label="AI 비서" title="AI 비서">${ic('spark')}</button>` : ''  }<button class="ib" data-a="qrgo" aria-label="QR·바코드 결제" title="QR·바코드 결제">${ic('qr')}</button>
       <div class="bellw"><button class="ib" data-a="noti" aria-label="${rtBellL()  }" aria-expanded="${st.noti}">${ic('bell')}${unreadN() ? `<span class="badge" aria-hidden="true">${unreadN()}</span>` : ''}</button>
-        ${st.noti ? `<div class="npanel${fx.full ? ' in' : ''}" role="dialog" aria-label="알림"><div class="h"><b>알림</b><button class="ib" data-a="noti" aria-label="닫기">${ic('x', 18)}</button></div>${notiList()}</div>` : ''}</div>
+        ${st.noti ? `<div class="npanel${fx.full ? ' in' : ''}" role="dialog" aria-label="알림"><div class="h"><b>알림</b><button class="ib" data-a="noti" aria-label="닫기">${ic('x', 18)}</button></div>${safeTpl('noti', notiList, notiFail)}</div>` : ''}</div>
       <div class="me" role="button" tabindex="0" data-a="tab" data-v="my" aria-label="마이 페이지 · 등급과 포인트"><div class="av">${meN()}</div><div><b>${meN(1)} 님</b><small class="num">${TIERS[tierOf(st.xp)].n} · ${st.pts.toLocaleString()}P</small></div></div>
     </nav></div>
   </header>`;
 const title = (h, p, x = '') => `<div class="ptitle"><div><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>${x}</div>`;
 let main;
 if (st.tab === 'home') {
-main = `${ticker()}${title(`${greet()}, ${meN()} 님`  , '', `<button class="txtb wg-edb" data-a="hedit" aria-pressed="${st.hedit}">${ic('edit', 16)}${st.hedit ? '편집 완료' : '홈 편집'}</button>`)}${st.hedit ? '' : `${homeTop20()  }<div class="hz-top">${heroCard()}<div class="hz-side"><h2>바로가기</h2>${scRow()}</div></div>${fmBand()  }${nowBar()}`  }
-      ${concept === 'win98' ? `<div class="dash"><div class="s3 lk-col">${linksCard()}</div><div class="s9">${widgets()}</div></div>` : widgets()}`;
+main = `${ticker()}${title(`${greet()}, ${meN()} 님`  , '', `<button class="txtb wg-edb" data-a="hedit" aria-pressed="${st.hedit}">${ic('edit', 16)}${st.hedit ? '편집 완료' : '홈 편집'}</button>`)}${st.hedit ? '' : safeTpl('home top', () => `${homeTop20()  }<div class="hz-top">${heroCard()}<div class="hz-side"><h2>바로가기</h2>${scRow()}</div></div>${fmBand()  }${nowBar()}`, failTab)  }
+      ${safeTpl('widgets', () => concept === 'win98' ? `<div class="dash"><div class="s3 lk-col">${linksCard()}</div><div class="s9">${widgets()}</div></div>` : widgets(), failTab)}`;
 } else if (st.tab === 'svc') {
-main = `${ticker()}${title('서비스', `생활 · 금융 · 이동 · 쇼핑 · 건강 ${SV.length}개 서비스와 앱의 모든 기능을 한곳에서 찾아요.`)}${svcPage(true)}`;
+main = `${ticker()}${title('서비스', `생활 · 금융 · 이동 · 쇼핑 · 건강 ${SV.length}개 서비스와 앱의 모든 기능을 한곳에서 찾아요.`)}${safeTpl('tab svc', () => svcPage(true), failTab)}`;
 } else if (st.tab === 'pay') {
-main = `${ticker()}${title('결제', 'QR 결제, 송금, 공과금 납부와 이용 내역을 한 지갑에서.')}${payPage(true)}`;
+main = `${ticker()}${title('결제', 'QR 결제, 송금, 공과금 납부와 이용 내역을 한 지갑에서.')}${safeTpl('tab pay', () => payPage(true), failTab)}`;
 } else if (st.tab === 'my') {
 main = `${ticker()}${title('마이', '등급, 예매·기부 내역, 자동납부, 보안 설정을 한곳에서 관리하세요.')}
-      <div class="dash"><div class="s6 stack">${memberCard()}${myTixCard()}${giveCard()}</div><div class="s6 stack">${pointsCard()}${myMenuCard()}${fitMyCard()  }${aiSetCard()  }${demoCard()}</div></div>`;
+      ${safeTpl('tab my', () => `<div class="dash"><div class="s6 stack">${memberCard()}${myTixCard()}${giveCard()}</div><div class="s6 stack">${pointsCard()}${myMenuCard()}${fitMyCard()  }${aiSetCard()  }${demoCard()}</div></div>`, failTab)}`;
 } else {
 main = `${ticker()}${title('혜택', '출석과 미션으로 포인트를 모으고, 받은 쿠폰을 확인하세요.')}
-      ${st.loading ? `<div class="dash"><div class="s4">${skel(3)}</div><div class="s4">${skel(3)}</div><div class="s4">${skel(3)}</div></div>`
-: `<div class="dash"><div class="s4 stack">${pointsCard()}${stampsCard(true)}</div><div class="s4 stack">${missionsCard()}${adCard()}</div><div class="s4 stack">${couponsCard()}${cdCard()}</div></div>`}`;
+      ${safeTpl('tab benefit', () => st.loading ? `<div class="dash"><div class="s4">${skel(3)}</div><div class="s4">${skel(3)}</div><div class="s4">${skel(3)}</div></div>`
+: `<div class="dash"><div class="s4 stack">${pointsCard()}${stampsCard(true)}</div><div class="s4 stack">${missionsCard()}${adCard()}</div><div class="s4 stack">${couponsCard()}${cdCard()}</div></div>`, failTab)}`;
 }
 const modal = st.sheet ? `<div class="scrim center${fx.sheet ? ' in' : ''}" data-a="scrim"><div class="modal${fx.sheet ? ' in' : fx.step ? ' step' + (navDir ? ' ' + navDir : '')   : ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-t">${sheetBody()}</div></div>` : '';
 return header + `<main class="main${fx.view ? ' view-in' : ''}" id="main" tabindex="-1">${main}</main><footer class="foot">올인원 · 예시 서비스이며 제품명, 금액, 인물은 모두 가상입니다.</footer>` + modal;
@@ -811,6 +821,7 @@ let fx = {}, last = {};
 function render() {
 if (gestBusy()) { gestPend = true; return; }
 fmRet20Chk();
+shCtx();
 const fo = document.activeElement && document.activeElement.id;
 const caret = fo && document.activeElement.selectionStart;
 const hqVal = ($('#hq') || {}).value || '';
@@ -819,8 +830,8 @@ const aiP = aiBefore();
 fx = { sheet: !!st.sheet && !last.sheet, step: !!st.sheet && !!last.sheet && st.sheet !== last.sheet, full: (st.all && !last.all) || (st.noti && !last.noti) || (st.cmd && !last.cmd),
 view: last.tab !== undefined && (st.tab !== last.tab || last.loading !== st.loading), toast: !!st.toast && st.toast !== last.toast };
 last = { sheet: st.sheet, all: st.all, noti: st.noti, cmd: st.cmd, tab: st.tab, toast: st.toast, loading: st.loading };
-$('#app').innerHTML = rtNetBar()   + (mqWide.matches ? desktop() : mobile()) + aiLayer()   + onbLayer()   + (st.toast ? `<div class="toast${fx.toast ? ' in' : ''}${st.undo ? ' has-undo' : ''}">${esc(st.toast)  }${st.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''}</div>` : '');
-const hq = $('#hq'); if (hq && hqVal) { hq.value = hqVal; $('#hqres').innerHTML = hqResults(hqVal); }
+$('#app').innerHTML = safeTpl('net', rtNetBar)   + safeTpl('shell', () => mqWide.matches ? desktop() : mobile(), () => `<main id="main" tabindex="-1">${failTab()}</main>`) + safeTpl('ai', aiLayer)   + safeTpl('onb', onbLayer)   + (st.toast ? `<div class="toast${fx.toast ? ' in' : ''}${st.undo ? ' has-undo' : ''}">${esc(st.toast)  }${st.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''}</div>` : '');
+const hq = $('#hq'); if (hq && hqVal) { hq.value = hqVal; $('#hqres').innerHTML = safeTpl('search', () => hqResults(hqVal)); }
 document.body.style.overflow = (!mqWide.matches && (st.all || st.noti || st.cmd)) || st.sheet || (st.ai.open && st.aiOn)   ? 'hidden' : '';
 if (fo) { const el = document.getElementById(fo); if (el) { el.focus(); if (caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch (_) {   } } }
 if (fx.sheet || fx.step) { const d = $('.sheet, .modal'); if (d) d.scrollTop = 0; }
@@ -882,10 +893,10 @@ tobill: () => { st.sheet = 'bill'; st.all = false; },
 start: () => { st.sheet = null; st.all = false; toast('예시는 여기까지예요'); },
 qtoggle: v => { if (st.quick.includes(v)) { if (st.quick.length <= 4) return toast('퀵메뉴는 4개 이상 두어야 해요'); st.quick = st.quick.filter(q => q !== v); toast('자주 쓰는 서비스에서 뺐어요'); }
 else if (st.quick.length >= 8) toast('퀵메뉴는 8개까지예요. 하나를 먼저 빼 주세요'); else { st.quick.push(v); toast('자주 쓰는 서비스에 추가했어요'); } saveQ(); },
-qmv: v => { const [i, d] = v.split(':').map(Number), j = i + d; if (j < 0 || j >= st.quick.length) return; [st.quick[i], st.quick[j]] = [st.quick[j], st.quick[i]]; saveQ(); },
+qmv: v => { if (v == null) return;   const [i, d] = v.split(':').map(Number), j = i + d; if (j < 0 || j >= st.quick.length) return; [st.quick[i], st.quick[j]] = [st.quick[j], st.quick[i]]; saveQ(); },
 qreset: () => ask('퀵메뉴를 기본으로 되돌릴까요?', '추가·삭제한 서비스와 바꾼 순서가 모두 처음 상태로 돌아가요.', '되돌리기', () => { st.quick = QDEF.slice(); saveQ(); toast('기본 퀵메뉴로 되돌렸어요'); }),
-bck: v => st.bills[+v].ck = !st.bills[+v].ck,
-billd: v => { st.bi = +v; st.sheet = 'billd'; st.all = false; st.noti = false; },
+bck: v => { const b = st.bills[+v]; if (b) b.ck = !b.ck; },
+billd: v => { if (!st.bills[+v]) return;   st.bi = +v; st.sheet = 'billd'; st.all = false; st.noti = false; },
 billone: () => { st.bills.forEach((b, i) => b.ck = i === st.bi && !b.paid); st.sheet = 'paym'; },
 paynext: () => { if (payCalc().sel.length) st.sheet = 'paym'; },
 pm: v => st.pay.m = v,
@@ -901,12 +912,12 @@ st.nts.unshift({ k: '공과금', t: `${c.sel.length}건 ${won(c.net)} 납부가 
 st.pay.pt = false; st.pay.ok = false;
 if (st.sheet === 'paying') st.sheet = 'paydone';
 toast(`${c.sel.length}건 납부 완료${st.mis[1].got ? '' : ' · 미션 달성'}`); render(); }, noMotion.matches ? 300 : 1100); },
-mis: v => { const m = st.mis[+v]; if (m.ok && !m.got) { m.got = true; st.pts += m.p; logPt(`미션 · ${m.n}`, m.p); toast(`${m.p.toLocaleString()}P 받았어요`); } },
-cpd: (v, el) => { st.ci = v; st.cpBack = st.sheet === 'cpbox' ? 'cpbox' : null; st.sheet = 'cpd'; st.noti = false; st.all = false; },
+mis: v => { const m = st.mis[+v]; if (m && m.ok && !m.got) { m.got = true; st.pts += m.p; logPt(`미션 · ${m.n}`, m.p); toast(`${m.p.toLocaleString()}P 받았어요`); } },
+cpd: (v, el) => { if (!cpn(v)) return;   st.ci = v; st.cpBack = st.sheet === 'cpbox' ? 'cpbox' : null; st.sheet = 'cpd'; st.noti = false; st.all = false; },
 cpget: v => { const c = cpn(v); if (c && !c.own) { c.own = true; toast(`${c.n} 쿠폰을 받았어요`); } },
 cpall: () => { const n = newCps().length; st.cps.forEach(c => c.own = true); if (n) toast(`쿠폰 ${n}장을 모두 받았어요`); },
 cpbox: v => { st.cpt = v === 'new' ? 'new' : 'own'; st.sheet = 'cpbox'; st.all = false; },
-cpuse: v => ACT.svc(cpn(v).sv),
+cpuse: v => { const c = cpn(v); if (c) ACT.svc(c.sv); },
 phf: v => st.phf = v,
 totrk: () => { st.sheet = 'trk'; st.all = false; },
 trkdoor: () => { st.sheet = null; toast('기사님께 문 앞 배송을 요청했어요'); },
@@ -919,10 +930,10 @@ rq: (v, el) => { if (el.dataset.t === 'hq') { const h = $('#hq'); if (h) { h.val
 else { st.aq = v; st.allSec = '전체'; setTimeout(() => { const x = $('#aq'); if (x) x.focus(); }); } },
 rcdel: (v, el) => { st.recent = st.recent.filter(q => q !== v); if (el.dataset.t === 'hq') setTimeout(() => { const x = $('#hq'); if (x) x.focus(); }); },
 rcclr: () => ask('최근 검색어를 모두 지울까요?', '이 기기에 남은 검색 기록이 모두 삭제돼요.', '모두 삭제', () => { st.recent = []; toast('최근 검색어를 지웠어요'); }),
-cfok: () => { const c = st.cf; st.sheet = c.back || null; c.run(); },
+cfok: () => { const c = st.cf; if (!c) return;   st.sheet = c.back || null; c.run(); },
 toauto: v => { st.apBack = v || null; st.sheet = 'auto'; st.all = false; },
 tocal: v => { st.calBack = v || null; st.sheet = 'bcal'; st.all = false; },
-aptg: v => { const i = +v, b = st.bills[i];
+aptg: v => { const i = +v, b = st.bills[i]; if (!b) return;
 if (b.auto) return ask(`${b.n} 자동납부를 해지할까요?`, '다음 달부터는 납기일 전에 직접 납부해야 해요.', '해지하기', () => { b.auto = false; toast(`${b.n} 자동납부를 해지했어요`); }, 'auto');
 st.ap = { i, m: b.apm, day: b.apd, ok: false }; st.sheet = 'apreg'; },
 apm: v => st.ap.m = v,
@@ -946,8 +957,8 @@ no: 'M' + String(Date.now()).slice(-9), key: mvKey(), st: 'ok', fresh: true, bd:
 st.tix.unshift(t); st.ti = 0; st.xp += 500; v.seats = []; v.ok = false;
 st.nts.unshift({ k: '예매', t: `${m.n} ${t.day} ${t.t} 예매가 완료됐어요`, d: '방금', go: 'tab:my', read: false });
 if (st.sheet === 'mving') st.sheet = 'mvdone'; toast('예매 완료 · 모바일 티켓을 확인하세요'); render(); }, noMotion.matches ? 300 : 1000); },
-tixd: v => { st.ti = +v; st.tix[st.ti].fresh = false; st.sheet = 'mvdone'; },
-tixcx: v => { const t = st.tix[+v]; st.tix.forEach(x => x.fresh = false);
+tixd: v => { if (!st.tix[+v]) return;   st.ti = +v; st.tix[st.ti].fresh = false; st.sheet = 'mvdone'; },
+tixcx: v => { const t = st.tix[+v]; if (!t) return;   st.tix.forEach(x => x.fresh = false);
 ask('예매를 취소할까요?', `${mvOf(t.m).n} ${t.day} ${t.t} · ${t.seats.join(', ')}<br>${won(t.amt)}이 결제수단으로 환불돼요.`, '예매 취소', () => { t.st = 'cx'; t.cxd = `${today()} ${clockHM()}`; toast('예매를 취소했어요'); }, 'mvdone'); },
 givego: v => { if (st.camps.some(c => c.id === v)) st.gi = v; st.gdone = null; if (st.ga > st.pts) st.ga = 1000; st.sheet = 'give'; st.all = false; st.noti = false; },
 gvc: v => st.gi = v,
@@ -985,7 +996,7 @@ pk: v => { const p = st.pin; if (!p) return; if (v === 'del') { p.d = p.d.slice(
 pbio: () => { if (st.pin) { toast('생체 인증을 확인했어요'); pinOk(); } },
 pinchg: () => { st.pin = { for: 'chg', step: 0, d: '', err: '', n: 0, back: 'secu' }; st.sheet = 'pin'; },
 taxigo: () => { st.all = false; st.noti = false; if (st.ride) { st.sheet = st.ride.st === 'on' ? 'txon' : 'txing'; return; } st.tx.cp = !!taxiCp(); st.sheet = 'tx'; },
-txf: v => st.tx.f = +v,
+txf: v => { if (PLACES[+v]) st.tx.f = +v; },
 txt: v => st.tx.t = +v,
 txcl: v => st.tx.cl = v,
 txpm: v => st.tx.pm = v,
@@ -1016,13 +1027,13 @@ noop: () => toast('예시 화면이라 이동하지 않아요'),
 cmd: () => { st.cmd = !st.cmd; st.noti = false; if (st.cmd) setTimeout(() => { const x = $('#hq'); if (x) x.focus(); }); },
 hedit: () => { const on = !st.hedit; if (st.tab !== 'home') ACT.tab('home'); st.hedit = on; st.edit = false; st.cmd = false; st.noti = false; st.sheet = null;
 if (!on) { saveH(); toast('홈 구성을 저장했어요'); } },
-wmv: v => { const [id, d] = v.split(':'), H = st.home, vis = H.o.filter(x => !H.h.includes(x)), o = vis[vis.indexOf(id) + +d]; if (!o) return;
+wmv: v => { if (v == null) return;   const [id, d] = v.split(':'), H = st.home, vis = H.o.filter(x => !H.h.includes(x)), o = vis[vis.indexOf(id) + +d]; if (!o) return;
 const i = H.o.indexOf(id), j = H.o.indexOf(o); [H.o[i], H.o[j]] = [H.o[j], H.o[i]]; saveH(); },
-wsz: v => { const [id, z] = v.split(':'); if (wgOf(id) && (z === 's' || z === 'l')) { st.home.z[id] = z; saveH(); } },
-whide: v => { const H = st.home; if (H.o.length - H.h.length <= 1) return toast('위젯은 1개 이상 보여야 해요'); if (!H.h.includes(v)) H.h.push(v); saveH(); toast(`${wgOf(v).n} 위젯을 숨겼어요 · 위 목록에서 다시 보일 수 있어요`); },
-wshow: v => { st.home.h = st.home.h.filter(x => x !== v); saveH(); toast(`${wgOf(v).n} 위젯을 다시 보여요`); },
+wsz: v => { if (v == null) return;   const [id, z] = v.split(':'); if (wgOf(id) && (z === 's' || z === 'l')) { st.home.z[id] = z; saveH(); } },
+whide: v => { const H = st.home; if (!wgOf(v)) return;   if (H.o.length - H.h.length <= 1) return toast('위젯은 1개 이상 보여야 해요'); if (!H.h.includes(v)) H.h.push(v); saveH(); toast(`${wgOf(v).n} 위젯을 숨겼어요 · 위 목록에서 다시 보일 수 있어요`); },
+wshow: v => { if (!wgOf(v)) return;   st.home.h = st.home.h.filter(x => x !== v); saveH(); toast(`${wgOf(v).n} 위젯을 다시 보여요`); },
 wreset: () => ask('홈을 기본 구성으로 되돌릴까요?', '위젯 순서, 크기, 숨긴 위젯이 모두 처음 상태로 돌아가요.', '되돌리기', () => { st.home = homeDef(); saveH(); toast('홈을 기본 구성으로 되돌렸어요'); }),
-taxito: v => { const t = +v; st.tx.t = t; if (st.tx.f === t) st.tx.f = t ? 0 : 1; ACT.taxigo(); },
+taxito: v => { const t = +v; if (!PLACES[t]) return;   st.tx.t = t; if (st.tx.f === t) st.tx.f = t ? 0 : 1; ACT.taxigo(); },
 qedit: () => { ACT.tab('home'); st.edit = true; },
 usedclr: () => { st.used = []; toast('최근 사용 기록을 지웠어요'); },
 spnew: () => { st.sp = { s: 0, who: ['c1', 'c2'] }; st.sheet = 'spn'; },
@@ -1328,7 +1339,7 @@ const scan = A.scan ? `<div class="ai-scan" role="group" aria-label="스캔할 �
 const sug = A.msgs.length ? [] : ['오늘 브리핑 해줘', '전기요금 내고 서준이한테 2만원 보내줘', '내일 저녁 별빛 정거장 2명 예매해줘', '이번 달 얼마 썼어?'];
 return `<div class="scrim ai-scrim${wide ? ' ai-side' : ''}" data-a="aiscrim"><div class="sheet ai-pane${aiLast ? '' : ' ai-in'}" role="dialog" aria-modal="true" aria-labelledby="ai-t"><div class="grab"></div>
     <div class="ai-hd"><b id="ai-t">${ic('spark', 18, 2)}올인원 AI</b><button class="ib${A.scan ? ' on' : ''}" data-a="aiscan" aria-label="영수증·문서 스캔" aria-pressed="${A.scan}">${ic('scan', 19)}</button>${A.msgs.length ? `<button class="ib" data-a="aiclr" aria-label="대화 지우기">${ic('trash', 19)}</button>` : ''}<button class="ib" data-a="aiclose" aria-label="AI 닫기">${ic('x', 19)}</button></div>
-    <div class="ai-log" id="ai-log">${A.msgs.length ? A.msgs.map(aiMsgH).join('') : hello}</div>
+    <div class="ai-log" id="ai-log">${safeTpl('ai log', () => A.msgs.length ? A.msgs.map(aiMsgH).join('') : hello, () => failBox('이 대화를 그리지 못했어요'))  }</div>
     ${scan}${sug.length ? `<div class="secs ai-sug" aria-label="추천 질문">${sug.map(t => `<button data-a="aiask" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
     <div class="ai-inp"><input id="aiq" data-live="aiq" value="${esc(A.draft)}" placeholder="예: 서준이한테 2만원 보내줘" aria-label="AI에게 물어보기" autocomplete="off" enterkeyhint="send">
       ${busy ? `<button class="ai-go stop" data-a="aistop" aria-label="답변 중지">${ic('stop', 18, 2.4)}</button>` : `<button class="ai-go" data-a="aisend" aria-label="보내기">${ic('sendup', 18, 2.4)}</button>`}</div>
@@ -1958,7 +1969,7 @@ rk: v => { if (RCAT.some(c => c[0] === v)) st.rv.k = v; },
 rsvp: v => { const D = rvDays(); let d = 0; while (d < D.length - 1 && RTIMES.every(t => rvTaken(v, D[d], t))) d++; Object.assign(st.rv, { p: v, m: 0, d, t: null }); st.sheet = 'rsvp'; },
 rvm: v => st.rv.m = +v || 0,
 rvd: v => { st.rv.d = +v || 0; st.rv.t = null; },
-rvt: v => { const D = rvDays()[st.rv.d]; if (D && !rvTaken(st.rv.p, D, v)) st.rv.t = v; },
+rvt: v => { if (v == null) return;   const D = rvDays()[st.rv.d]; if (D && !rvTaken(st.rv.p, D, v)) st.rv.t = v; },
 rvc: () => { if (st.rv.t) st.sheet = 'rsvc'; },
 rvok: () => { const v = st.rv, p = rpl(v.p), D = rvDays()[v.d]; if (!v.t || !D) return;
 const r = { p: p.id, m: v.m, ds: D.ds, day: D.l, t: v.t, no: 'R' + String(Date.now()).slice(-8), st: 'ok' };
@@ -2200,17 +2211,17 @@ fsort: v => { if (FSORT.includes(v)) st.fd.sort = v; },
 foods: v => { if (!fst(v)) return; st.fd.s = v; st.sheet = 'foods'; },
 fpick: v => { const mn = fmenu(st.fd.s, v); if (!mn) return; st.fd.m = v; st.fd.q = 1; st.fd.o = {};
 if (mn[4]) { st.sheet = 'foodo'; return; } ACT.fadd(); },
-fopt: v => { const [g, i] = v.split(':'), G = FOPT[g], n = +i; if (!G) return;
+fopt: v => { if (v == null) return;   const [g, i] = v.split(':'), G = FOPT[g], n = +i; if (!G) return;
 if (G.t === 'r') st.fd.o[g] = n; else { const a = st.fd.o[g] || []; st.fd.o[g] = a.includes(n) ? a.filter(x => x !== n) : [...a, n].sort(); } },
 fq: v => { st.fd.q = Math.min(9, Math.max(1, st.fd.q + (+v || 0))); },
-fadd: () => { const f = st.fd, c = st.fcart, s = fst(f.s), mn = fmenu(f.s, f.m), put = () => {
+fadd: () => { const f = st.fd, c = st.fcart, s = fst(f.s), mn = fmenu(f.s, f.m); if (!mn) return;   const put = () => {
 const r = fOptCalc(f.s, f.m, f.o), same = c.l.find(x => x.m === f.m && x.t === r.t);
 if (same) same.q = Math.min(9, same.q + f.q); else c.l.push({ m: f.m, t: r.t, p: r.p, q: f.q });
 c.s = f.s; st.sheet = 'foods'; toast(`${mn[1]} ${f.q}개를 담았어요 · 장바구니 ${fCnt()}개`); };
 if (c.l.length && c.s !== f.s) { const old = fst(c.s).n;
 ask('장바구니를 비우고 담을까요?', `장바구니에는 ${old} 메뉴가 있어요.<br>한 번에 한 가게만 주문할 수 있어요.`, '비우고 담기', () => { c.l = []; c.req = []; put(); }, st.sheet === 'foodo' ? 'foodo' : 'foods'); return; }
 put(); },
-fcq: v => { const [i, d] = v.split(':').map(Number), c = st.fcart, x = c.l[i]; if (!x) return; x.q += d;
+fcq: v => { if (v == null) return;   const [i, d] = v.split(':').map(Number), c = st.fcart, x = c.l[i]; if (!x) return; x.q += d;
 if (x.q <= 0) { const n = fmenu(c.s, x.m)[1], rm = c.l.splice(i, 1)[0]; rm.q = 1; const s0 = c.s; undoToast(`${n}을 뺐어요`, () => { if (c.l.length && c.s !== s0) return toast('다른 가게 메뉴가 담겨 있어 되돌릴 수 없어요'); c.s = s0; c.l.splice(Math.min(i, c.l.length), 0, rm); toast('뺀 메뉴를 다시 담았어요'); }); } else x.q = Math.min(9, x.q); },
 freq: v => { const c = st.fcart; c.req = c.req.includes(v) ? c.req.filter(x => x !== v) : [...c.req, v]; },
 fpm: v => { if (PM.some(p => p[0] === v)) st.fcart.pm = v; },
@@ -3369,7 +3380,7 @@ P.log.unshift({ id, k: p.id, a: d.a, g, d: `${today()} ${clockHM()}`, t: Date.no
 Object.assign(ACT, {
 trngo: v => openSh('trn', () => { st.t24.f = TF.includes(v) ? v : TF[0]; st.t24.err = ''; }),
 trnf: v => { if (TF.includes(v)) { st.t24.f = v; st.t24.err = ''; } },
-trnal: v => { const T = st.trn24; if (T.al.includes(v)) { T.al = T.al.filter(x => x !== v); toast('도착 알림을 껐어요'); return; } const a = trSec(v); T.al = [...T.al, v];
+trnal: v => { if (v == null) return;   const T = st.trn24; if (T.al.includes(v)) { T.al = T.al.filter(x => x !== v); toast('도착 알림을 껐어요'); return; } const a = trSec(v); T.al = [...T.al, v];
 if (a <= 120) { trAlarm(v, a); return; } toast(`도착 2분 전에 알려 드릴게요 · 지금 ${trTx(a)}`); },
 trnrm: v => { const T = st.trn24, i = T.fav.indexOf(v), al = T.al.filter(x => x.startsWith(v + ':')); if (i < 0) return; T.fav = T.fav.filter(x => x !== v); T.al = T.al.filter(x => !al.includes(x));
 undoToast(`${tstop(v).n} 정류장을 뺐어요`, () => { if (!T.fav.includes(v)) T.fav.splice(i, 0, v); T.al = [...T.al, ...al]; toast('정류장을 되돌렸어요'); }); },
@@ -4016,7 +4027,7 @@ const from = C.s; C.s = Math.min(1000, C.s + g); C.h[C.h.length - 1] = C.s; C.su
 if (C.al) rtNoti('신용', `신용 점수가 ${C.s - from}점 올랐어요 · 지금 ${C.s}점`, 'do:crgo'); return C.last; }
 Object.assign(ACT, {
 lngo: v => { if (v === 'new') return openSh('lnnew', () => Object.assign(st.l26, { it: {}, slot: null, memo: null, err: '' })); if (lnOf(v)) return openSh('lnd', () => { st.l26.i = v; }); openSh('laundry'); },
-lnq: v => { const [k, d] = v.split(':'); if (!lni(k)) return; const it = st.l26.it, q = Math.max(0, Math.min(20, (it[k] || 0) + (+d)));
+lnq: v => { if (v == null) return;   const [k, d] = v.split(':'); if (!lni(k)) return; const it = st.l26.it, q = Math.max(0, Math.min(20, (it[k] || 0) + (+d)));
 if (q) it[k] = q; else delete it[k]; if (/옷/.test(st.l26.err) && lnCnt(it)) st.l26.err = ''; },
 lnsl: v => { const s = LNSL().find(x => x[0] === v); if (!s || s[1]) return; st.l26.slot = v; if (/시간/.test(st.l26.err)) st.l26.err = ''; },
 lnpm: v => { if (PM.some(p => p[0] === v)) st.l26.pm = v; },
@@ -4323,7 +4334,7 @@ function jbOut(a) { const J = st.jb27; if (a > J.bal) return false; J.bal -= a; 
 Object.assign(ACT, {
 mkgo: v => { if (v === 'cart') return openSh('mkcart', () => { st.m27.err = ''; }); if (v === 'fav') return openSh('mart', () => { st.m27.cat = 'fav'; }); if (mkOf(v)) return openSh('mkd', () => { st.m27.i = v; }); openSh('mart'); },
 mkcat: v => { if (v === 'all' || v === 'fav' || MKC.includes(v)) st.m27.cat = v; },
-mkq: v => { const [k, d] = v.split(':'), x = mkp(k); if (!x || x.so) return; const c = st.mk27.cart, q = Math.max(0, Math.min(10, (c[k] || 0) + (+d))); if (q) c[k] = q; else delete c[k]; if (/담아|최소/.test(st.m27.err)) st.m27.err = ''; },
+mkq: v => { if (v == null) return;   const [k, d] = v.split(':'), x = mkp(k); if (!x || x.so) return; const c = st.mk27.cart, q = Math.max(0, Math.min(10, (c[k] || 0) + (+d))); if (q) c[k] = q; else delete c[k]; if (/담아|최소/.test(st.m27.err)) st.m27.err = ''; },
 mkfav: v => { const M = st.mk27; if (!mkp(v)) return; const on = !M.fav.includes(v); M.fav = on ? [...M.fav, v] : M.fav.filter(x => x !== v); toast(on ? '자주 사는 상품에 넣었어요' : '자주 사는 상품에서 뺐어요'); },
 mkfavall: () => { const M = st.mk27, ok = M.fav.filter(id => mkp(id) && !mkp(id).so); if (!ok.length) return toast('담을 수 있는 상품이 없어요 · 모두 품절이에요'); ok.forEach(id => { M.cart[id] = Math.min(10, (M.cart[id] || 0) + 1); });
 const so = M.fav.length - ok.length; toast(`${ok.length}개를 담았어요${so ? ` · 품절 ${so}개는 빼고` : ''}`); },

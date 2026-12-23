@@ -220,7 +220,7 @@ if (PID === 'seo') { s.noti[1].t = '연속 학습 21일째예요'; s.L.en.done =
 return s;
 }
 function load() {
-try { const s = JSON.parse(localStorage.getItem(skey())); if (s && s.v === 1 && s.L && s.L.en && s.L.ja) { WIDGETS.forEach(w => { if (!s.wid.includes(w[0])) s.wid.push(w[0]); });   return s; } } catch (e) { __noteErr('상태 읽기', e); }
+try { const s = JSON.parse(localStorage.getItem(skey())); if (s && s.v === 1 && s.L && s.L.en && s.L.ja) { WIDGETS.forEach(w => { if (!s.wid.includes(w[0])) s.wid.push(w[0]); });   s.wid = s.wid.filter(id => WIDGETS.some(w => w[0] === id));   return s; } } catch (e) { __noteErr('상태 읽기', e); }
 return fresh();
 }
 let S = load();
@@ -259,7 +259,7 @@ nf: 'all', pal: { q: '', i: 0 }, onb: null, reveal: false
 try { if (!localStorage.getItem(ONBKEY)) U.onb = { step: 0 }; } catch (e) { __noteErr('온보딩 읽기', e); }
 const cur = () => U.stack[U.stack.length - 1];
 function go(s, p = {}) {
-if (!SCR[s]) return;
+if (!SCR[s] || (s === 'result' && p.score == null) || (s === 'lesson' && !p.wrong && ((C().units[p.u] || {}).ls || [])[p.l] == null)) return;
 const meta = SCR[s];
 if (!meta.sub && !meta.full && meta.tab === s) U.stack = [{ s, ...p }];
 else U.stack.push({ s, ...p });
@@ -306,7 +306,11 @@ return `<div class="ring" style="width:${size}px;height:${size}px" role="img" ar
 }
 const empty = (icon, t, d, action = '') => `<div class="empty">${ic(icon, 'empty-ic')}<p class="empty-t">${t}</p><p class="mut">${d}</p>${action}</div>`;
 const emptyCard = (...a) => `<div class="narrow"><div class="card">${empty(...a)}</div></div>`;
-const qzHist = hist => hist.length ? `<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : '';
+function safeTpl(where, fn, fb) { try { return fn(); } catch (e) { __noteErr('render ' + where, e); return typeof fb === 'function' ? fb() : fb || ''; } }
+const failScr = c => emptyCard('note', '이 화면을 그리지 못했어요', '잠시 뒤 다시 열어 주세요', c.s === 'home' ? '' : B('tab', 'home', '홈으로', 'p'));
+const failW = id => `<section class="card" aria-label="${esc((WIDGETS.find(w => w[0] === id) || [, id])[1])}">${empty('note', '이 위젯을 그리지 못했어요', '홈 편집에서 잠시 꺼 둘 수 있어요', B('ov', 'edit', '홈 편집', 'g sm'))}</section>`;
+const failOv = a => `<div class="layer" data-ov="fail"><div class="scrim"${a === 'closeov' ? ' data-a="closeov"' : ''}></div><div class="sheet center-sheet dlg" role="alertdialog" aria-modal="true" aria-labelledby="ovf-h"><h2 class="h2" id="ovf-h">이 창을 그리지 못했어요</h2><p class="mut">닫고 다시 열어 주세요</p><div class="row-btns end">${B(a, null, '닫기', 'p')}</div></div></div>`;
+const qzHist = hist => hist.length ?`<ul class="rlist t1-mt">${hist.map(h => `<li><div class="t2-grow"><p><b class="num">${h.ok}/${h.n}</b> 맞힘</p><p class="mut small">${h.at}</p></div></li>`).join('')}</ul>` : '';
 const chip = (a, v, label, on, ex = '') => `<button type="button" class="chip${on ? ' on' : ''}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}" ${ex}>${label}</button>`;
 const sw = (a, label, on, desc = '') => `<button type="button" class="setrow" role="switch" aria-checked="${on}" data-a="${a}"><span class="sr-txt"><b>${label}</b>${desc ? `<small>${desc}</small>` : ''}</span><span class="sw" aria-hidden="true"><i></i></span></button>`;
 const speakable = () => 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
@@ -490,8 +494,8 @@ return `<section class="card w-word" aria-labelledby="wd-h"><h2 id="wd-h" class=
 function scrHome() {
 const on = S.wid.filter(id => !S.off.includes(id));
 return `<div class="home-hd"><div><p class="eyebrow">${C().name} · ${LEVELS[S.lang][L().level]}</p><p class="greet">${P().nick}님, ${greet()}</p></div>${B('ov', 'edit', `${ic('grid')}<span>홈 편집</span>`, 'g sm')}</div>
-    ${t20Band()  }
-    ${on.length ? `<div class="wgrid">${on.map(id => W[id]()).join('')}</div>` : `<div class="card">${empty('grid', '켜 둔 위젯이 없어요', '홈 편집에서 보고 싶은 위젯을 켜 주세요', B('ov', 'edit', '홈 편집', 'p'))}</div>`}`;
+    ${safeTpl('새 기능 띠', t20Band)  }
+    ${on.length ? `<div class="wgrid">${on.map(id => safeTpl('위젯 ' + id, () => W[id](), () => failW(id))).join('')  }</div>` : `<div class="card">${empty('grid', '켜 둔 위젯이 없어요', '홈 편집에서 보고 싶은 위젯을 켜 주세요', B('ov', 'edit', '홈 편집', 'p'))}</div>`}`;
 }
 function scrLearn() {
 const us = C().units, total = us.length * 3, dn = courseDone();
@@ -786,7 +790,7 @@ function runCmd(c) {
 if (c.startsWith('pmore:')) return palMore(c.slice(6));
 const [k, v] = c.split(':');
 U.ov = null; U.ret = [];
-if (k === 'go') { if (v === 'lesson' || v === 'next') return act.next(); return SCR[v].tab === v && !SCR[v].sub ? tab(v) : go(v); }
+if (k === 'go') { if (v === 'lesson' || v === 'next') return act.next(); if (!SCR[v]) return render();   return SCR[v].tab === v && !SCR[v].sub ? tab(v) : go(v); }
 if (k === 'ov') { U.ov = v; U.ovAnim = true; render(); return; }
 if (k === 'word') { U.wf = 'all'; return go('words', { q: v }); }
 if (k === 'design') { render(); dswOpen = true; renderDsw(); const on = $('#dsw .on'); if (on) on.focus(); return; }
@@ -847,7 +851,7 @@ document.documentElement.classList.toggle('big-text', parseFloat(getComputedStyl
 document.documentElement.lang = 'ko';
 const tabOn = id => meta.tab === id && c.s !== 'fmap';
 const navItem = ([id, t, i]) => `<button type="button" class="nav-it${tabOn(id) ? ' on' : ''}" data-a="tab" data-v="${id}"${tabOn(id) ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${id === 'words' && dueWords().length ? `<em class="nbadge" aria-label="복습 ${dueWords().length}개">${dueWords().length}</em>` : ''}</button>`;
-const overlay = U.onb ? ovOnb() : U.dlg ? ovDlg() : U.ov === 'pal' ? ovPal() : U.ov === 'menu' ? ovMenu() : U.ov === 'noti' ? ovNoti() : U.ov === 'edit' ? ovEdit() : '';
+const overlay = safeTpl('겹침 ' + (U.onb ? 'onb' : U.dlg ? 'dlg' : U.ov), () => U.onb ? ovOnb() : U.dlg ? ovDlg() : U.ov === 'pal' ? ovPal() : U.ov === 'menu' ? ovMenu() : U.ov === 'noti' ? ovNoti() : U.ov === 'edit' ? ovEdit() : '', () => failOv(U.onb ? 'onbskip' : U.dlg ? 'dlgno' : 'closeov'));
 const topActions = `<button type="button" class="lang-btn" data-a="lang" aria-label="학습 언어 ${C().name}, ${S.lang === 'en' ? '일본어' : '영어'}${__jo(S.lang === 'en' ? '일본어' : '영어', '(으)로')} 바꾸기">${ic('globe')}<span>${C().name}</span></button>
     <button type="button" class="ib top-search" data-a="ov" data-v="pal" aria-label="검색 (⌘K)" aria-keyshortcuts="Meta+K Control+K">${ic('search')}</button>
     <button type="button" class="ib" data-a="ov" data-v="noti" aria-label="알림${un ? `, 안 읽음 ${un}개` : ''}">${ic('bell')}${un ? `<em class="dot" aria-hidden="true">${un}</em>` : ''}</button>
@@ -859,9 +863,9 @@ app.innerHTML = `<a class="skip" href="#main" data-a="skip">본문으로 건너�
       <div class="nav-list">${TABS.map(navItem).join('')}</div>
       <div class="nav-foot"><button type="button" class="nav-it sub" data-a="go" data-v="settings">${ic('gear')}<span>설정</span></button><button type="button" class="nav-it sub${c.s === 'fmap' ? ' on' : ''}" data-a="t20open"${c.s === 'fmap' ? ' aria-current="page"' : ''}>${ic('fmap')}<span>전체 기능</span></button>${''  }<button type="button" class="nav-it sub" data-a="ov" data-v="menu">${ic('menu')}<span>전체 메뉴</span></button></div></nav>
     <main id="main" tabindex="-1">
-      ${meta.full ? '' : `<header class="top"><div class="top-l">${U.stack.length > 1 || meta.sub ? IB('back', null, 'back', '뒤로', 'soft') : ''}<h1 class="h1" tabindex="-1">${title()}</h1></div><div class="top-r">${topActions}</div></header>`}
-      ${t1NetBar()  }
-      <div class="scr scr-${c.s}${U.anim ? ' a-' + U.anim : ''}">${SCREEN_FN[c.s]()}</div>
+      ${meta.full ? '' : `<header class="top"><div class="top-l">${U.stack.length > 1 || meta.sub ? IB('back', null, 'back', '뒤로', 'soft') : ''}<h1 class="h1" tabindex="-1">${safeTpl('제목 ' + c.s, title, () => meta.t)  }</h1></div><div class="top-r">${topActions}</div></header>`}
+      ${safeTpl('연결 배너', t1NetBar)  }
+      <div class="scr scr-${c.s}${U.anim ? ' a-' + U.anim : ''}">${safeTpl('화면 ' + c.s, () => SCREEN_FN[c.s](), () => failScr(c))  }</div>
     </main>
   </div>
   ${overlay}
@@ -890,13 +894,13 @@ back: () => back(), skip: () => { const m = $('#main h1') || $('#main'); m.focus
 next: () => { const n = nextLesson(); if (n) go('lesson', { u: n[0], l: n[1] }); else { toast('코스를 모두 마쳤어요. 레벨 테스트를 보거나 지난 레슨을 다시 해 보세요'); go('learn'); } },
 locked: () => toast('앞 레슨을 먼저 끝내면 열려요'),
 lang: () => setLang(S.lang === 'en' ? 'ja' : 'en'),
-setlang: v => { setLang(v, !!U.onb); },
+setlang: v => { if (COURSE[v]) setLang(v, !!U.onb); },
 goal: v => { S.goal = +v; save(); render(); if (!U.onb) toast(`하루 목표를 ${v}분으로 바꿨어요`); },
 reveal: () => { U.reveal = !U.reveal; render(); },
 say: (v, el) => say(v, el && el.dataset.slow),
 ov: v => openOv(v), closeov: () => closeOv(),
-menugo: v => { U.ov = null; U.ret = []; if (v === 'pal' || v === 'noti') { U.ov = v; U.ovAnim = true; if (v === 'pal') U.pal = { q: '', i: 0 }; render(); return; } if (v === 'lesson') return act.next(); SCR[v].tab === v && !SCR[v].sub ? tab(v) : go(v); },
-run: v => runCmd(v),
+menugo: v => { if (v !== 'pal' && v !== 'noti' && !SCR[v]) return;   U.ov = null; U.ret = []; if (v === 'pal' || v === 'noti') { U.ov = v; U.ovAnim = true; if (v === 'pal') U.pal = { q: '', i: 0 }; render(); return; } if (v === 'lesson') return act.next(); SCR[v].tab === v && !SCR[v].sub ? tab(v) : go(v); },
+run: v => { if (v != null) runCmd(v); },
 nf: v => { U.nf = v; render(); },
 readall: () => { S.noti.forEach(n => n.r = true); save(); render(); toast('알림을 모두 읽음으로 표시했어요'); },
 nopen: v => { const n = S.noti.find(x => x.id === v); if (!n) return; n.r = true; save(); U.ov = null; U.ret = []; if (SCR[n.to] && (SCR[n.to].sub || SCR[n.to].full)) go(n.to); else tab(n.to); },
@@ -904,31 +908,31 @@ wtoggle: v => { S.off = S.off.includes(v) ? S.off.filter(x => x !== v) : S.off.c
 wup: v => moveW(v, -1), wdown: v => moveW(v, 1),
 wreset: () => { S.wid = WIDGETS.map(w => w[0]); S.off = []; save(); render(); toast('홈 위젯을 기본값으로 되돌렸어요'); },
 quit: () => confirmDlg({ title: '레슨을 그만둘까요?', body: '지금까지 푼 문제는 저장되지 않아요.', ok: '그만두기', no: '계속 풀기', danger: true, run: () => { U.ls = null; back(); } }),
-rvquit: () => { const rv = U.rv; if (rv.i === 0) return back(); confirmDlg({ title: '복습을 그만둘까요?', body: `${rv.i}장까지 복습한 결과는 저장돼요. 남은 카드는 나중에 다시 나와요.`, ok: '그만두기', no: '계속하기', run: () => back() }); },
+rvquit: () => { const rv = U.rv; if (!rv || rv.i === 0) return back();   confirmDlg({ title: '복습을 그만둘까요?', body: `${rv.i}장까지 복습한 결과는 저장돼요. 남은 카드는 나중에 다시 나와요.`, ok: '그만두기', no: '계속하기', run: () => back() }); },
 lvquit: () => confirmDlg({ title: '테스트를 그만둘까요?', body: '푼 문제는 저장되지 않아요.', ok: '그만두기', no: '계속 풀기', danger: true, run: () => { U.lv = { st: 'intro' }; render(); } }),
-dlgok: () => { const d = U.dlg; U.dlg = null; U.ret.pop(); d.run(); if (!U.dlg) { if (!U.focus) { U.focus = 'h1'; } render(); } },
+dlgok: () => { const d = U.dlg; if (!d) return;   U.dlg = null; U.ret.pop(); d.run(); if (!U.dlg) { if (!U.focus) { U.focus = 'h1'; } render(); } },
 dlgno: () => closeDlg(),
-pick: v => { const ls = U.ls; if (ls.st !== 'ask') return; ls.pick = +v; ls.err = ''; render(); },
-tok: v => { const ls = U.ls; ls.built.push(+v); ls.err = ''; render(); const nx = $('.pool .tok:not([disabled])') || $('.built .tok:last-child'); if (nx) nx.focus(); },
-untok: v => { const ls = U.ls; ls.built.splice(+v, 1); render(); const nx = $(`.built .tok[data-v="${Math.max(0, v - 1)}"]`) || $('.pool .tok:not([disabled])'); if (nx) nx.focus(); },
+pick: v => { const ls = U.ls; if (!ls || ls.st !== 'ask') return;   ls.pick = +v; ls.err = ''; render(); },
+tok: v => { const ls = U.ls; if (!ls) return;   ls.built.push(+v); ls.err = ''; render(); const nx = $('.pool .tok:not([disabled])') || $('.built .tok:last-child'); if (nx) nx.focus(); },
+untok: v => { const ls = U.ls; if (!ls) return;   ls.built.splice(+v, 1); render(); const nx = $(`.built .tok[data-v="${Math.max(0, v - 1)}"]`) || $('.pool .tok:not([disabled])'); if (nx) nx.focus(); },
 peek: () => { U.peek = true; render(); },
-check: () => checkAnswer(), lsnext: () => { U.peek = false; nextQ(); },
-flip: () => { if (!U.rv.flip) { U.rv.flip = true; U.focus = '[data-a="grade"][data-v="good"]'; render(); } },
-grade: v => grade(v),
+check: () => { if (U.ls) checkAnswer(); }, lsnext: () => { if (!U.ls) return; U.peek = false; nextQ(); },
+flip: () => { if (U.rv && !U.rv.flip) {   U.rv.flip = true; U.focus = '[data-a="grade"][data-v="good"]'; render(); } },
+grade: v => { if (U.rv) grade(v); },
 wf: v => { U.wf = v; render(); }, wclear: () => { U.wq = ''; U.wf = 'all'; render(); },
 wedit: v => go('wordform', { id: v }),
 wdel: v => { const ws = L().words, i = ws.findIndex(w => w.id === v); if (i < 0) return; const [w] = ws.splice(i, 1); save(); toast(`‘${w.w}’${__jo(w.w, '을(를)')} 삭제했어요`, () => { ws.splice(i, 0, w); save(); }); U.focus = '#wq'; render(); },
 undo: () => { const t = U.toast; if (t && t.undo) { t.undo(); U.toast = null; clearTimeout(toast.t); toast('되돌렸어요'); render(); } },
-wsave: () => saveWord(),
+wsave: () => { if (U.wform) saveWord(); },
 spsel: v => { clearInterval(recT); U.sp = { id: v, st: 'idle', sc: null }; render(); const h = $('#sp-h'); if (h) { h.setAttribute('tabindex', '-1'); } },
 rec: () => { if (U.sp.st === 'rec') recStop(); else recStart(); },
 wrongF: v => { U.wrongF = v; render(); },
 wrongquiz: () => { if (!L().wrong.length) return toast('다시 풀 오답이 없어요'); go('lesson', { wrong: true }); },
 wrdone: v => { const ws = L().wrong, i = ws.findIndex(w => w.id === v); if (i < 0) return; const [w] = ws.splice(i, 1); save(); toast('오답 노트에서 뺐어요', () => { ws.splice(i, 0, w); save(); }); U.focus = '.chips .chip.on'; render(); },
-lvstart: () => lvStart(), lvpick: v => { U.lv.pick = +v; U.lv.err = ''; render(); }, lvnext: () => lvNext(), lvagain: () => lvStart(),
+lvstart: () => lvStart(), lvpick: v => { if (!U.lv) return;   U.lv.pick = +v; U.lv.err = ''; render(); }, lvnext: () => { if (U.lv) lvNext(); },   lvagain: () => lvStart(),
 'pref-remind': () => pref('remind'), 'pref-streak': () => pref('streak'), 'pref-news': () => pref('news'), 'pref-sound': () => pref('sound'), 'pref-rm': () => pref('rm'),
 onbagain: () => { U.onb = { step: 0 }; U.ovAnim = true; U.ret.push(selOf(document.activeElement)); render(); },
-onbskip: () => finishOnb(), onbprev: () => { U.onb.step--; U.ovAnim = false; render(); }, onbnext: () => { if (U.onb.step < 2) { U.onb.step++; render(); } else finishOnb(); },
+onbskip: () => finishOnb(), onbprev: () => { if (!U.onb) return;   U.onb.step--; U.ovAnim = false; render(); }, onbnext: () => { if (!U.onb) return;   if (U.onb.step < 2) { U.onb.step++; render(); } else finishOnb(); },
 reset: () => confirmDlg({ title: '앱을 초기화할까요?', body: '진도·단어장·오답 노트·설정이 모두 지워져요. 되돌릴 수 없어요.', ok: '초기화', danger: true, run: resetApp })
 };
 function setLang(l, quiet) {
@@ -950,7 +954,7 @@ t21Lang(); t24Lang();
 enter(cur().s, {}); render();
 if (!quiet) toast(`학습 언어를 ${COURSE[l].name}${__jo(COURSE[l].name, '(으)로')} 바꿨어요`);
 }
-function moveW(id, d) { const a = S.wid, i = a.indexOf(id), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; save(); U.focus = `[data-a="${d < 0 ? 'wup' : 'wdown'}"][data-v="${id}"]`; render(); if (!$(U.focus || '#x') && document.activeElement === document.body) { const e = $(`[data-a="wtoggle"][data-v="${id}"]`); if (e) e.focus(); } const n = WIDGETS.find(w => w[0] === id)[1]; announce(`${n}, ${j + 1}번째로 옮김`); }
+function moveW(id, d) { const a = S.wid, i = a.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= a.length) return;   [a[i], a[j]] = [a[j], a[i]]; save(); U.focus = `[data-a="${d < 0 ? 'wup' : 'wdown'}"][data-v="${id}"]`; render(); if (!$(U.focus || '#x') && document.activeElement === document.body) { const e = $(`[data-a="wtoggle"][data-v="${id}"]`); if (e) e.focus(); } const n = WIDGETS.find(w => w[0] === id)[1]; announce(`${n}, ${j + 1}번째로 옮김`); }
 function pref(k) { S.prefs[k] = !S.prefs[k]; save(); render(); }
 function finishOnb() { try { localStorage.setItem(ONBKEY, '1'); } catch (e) { __noteErr('온보딩 저장', e); } U.onb = null; render(); restore(); toast(`${P().nick}님, ${C().name} 학습을 시작해요. 하루 ${S.goal}분 목표!`); }
 function resetApp() {
@@ -1423,26 +1427,26 @@ persona: v => switchPersona(v),
 aiask: v => { if (cur().s !== 'tutor') go('tutor'); aiSend(v); },
 aisend: () => aiSend(),
 aiclear: () => confirmDlg({ title: 'AI 튜터 대화를 지울까요?', body: '주고받은 질문과 답이 모두 지워져요.', ok: '지우기', danger: true, run: () => { const d = aiData(), old = d.msgs.slice(); d.msgs = d.msgs.slice(0, 1); T1.save('ai'); U.focus = '#ai-in'; render(); t1Toast('대화를 지웠어요', () => { aiData().msgs = old; T1.save('ai'); }); } }),
-dcsay: v => t1Say(dictItems()[U.dc.i].t, v === 'slow'),
-dchint: () => { U.dc.hint = !U.dc.hint; render(); },
-dccheck: () => dictCheck(),
-dcagain: () => { U.dc.res = null; U.dc.typed = ''; U.focus = '#dc-in'; render(); },
-dcnext: () => { dictInit((U.dc.i + 1) % dictItems().length); U.focus = '#dc-in'; render(); },
+dcsay: v => U.dc && t1Say(  dictItems()[U.dc.i].t, v === 'slow'),
+dchint: () => { if (!U.dc) return;   U.dc.hint = !U.dc.hint; render(); },
+dccheck: () => { if (U.dc) dictCheck(); },
+dcagain: () => { if (!U.dc) return;   U.dc.res = null; U.dc.typed = ''; U.focus = '#dc-in'; render(); },
+dcnext: () => { if (!U.dc) return;   dictInit((U.dc.i + 1) % dictItems().length); U.focus = '#dc-in'; render(); },
 dcsel: v => { dictInit(+v); render(); },
-dcwrong: () => { const it = dictItems()[U.dc.i]; if (L().wrong.some(w => w.q.say === it.t)) return t1Toast('이미 오답 노트에 있어요'); L().wrong.unshift({ id: uid(), at: '오늘', unit: it.u, lesson: '받아쓰기', mine: U.dc.res.typed, q: { type: 'listen', prompt: '받아쓰기', say: it.t, tr: it.tr, ans: it.t } }); save(); t1Toast('오답 노트에 담았어요', () => { const i = L().wrong.findIndex(w => w.q.say === it.t); if (i >= 0) L().wrong.splice(i, 1); save(); }); render(); },
+dcwrong: () => { if (!U.dc || !U.dc.res) return;   const it = dictItems()[U.dc.i]; if (L().wrong.some(w => w.q.say === it.t)) return t1Toast('이미 오답 노트에 있어요'); L().wrong.unshift({ id: uid(), at: '오늘', unit: it.u, lesson: '받아쓰기', mine: U.dc.res.typed, q: { type: 'listen', prompt: '받아쓰기', say: it.t, tr: it.tr, ans: it.t } }); save(); t1Toast('오답 노트에 담았어요', () => { const i = L().wrong.findIndex(w => w.q.say === it.t); if (i >= 0) L().wrong.splice(i, 1); save(); }); render(); },
 dcclear: () => { const dd = dictData(), old = dd.hist.slice(); dd.hist = []; T1.save('dict'); U.focus = '#dc-in'; render(); t1Toast('받아쓰기 기록을 지웠어요', () => { dictData().hist = old; T1.save('dict'); }); },
 examadd: () => { U.exf = null; go('exam', { v: 'form' }); },
 examopen: v => go('exam', { v: 'detail', id: v }),
-exlang: v => { U.exf.lang = v; render(); },
-exsave: () => examSave(),
+exlang: v => { if (!U.exf) return;   U.exf.lang = v; render(); },
+exsave: () => { if (U.exf) examSave(); },
 exchk: v => { const e = examList().find(x => x.id === cur().id), x = e && e.plan.find(y => y.id === v); if (!x) return; x.done = !x.done; T1.save('exam'); render(); announce(`${x.t} ${x.done ? '완료' : '완료 취소'}`); if (x.done && e.plan.every(y => y.done)) t1Toast('계획을 모두 끝냈어요. 시험 잘 보세요!'); },
 exdel: v => { const es = examList(), i = es.findIndex(x => x.id === v); if (i < 0) return; const e = es[i]; confirmDlg({ title: `‘${e.name}’ 시험을 삭제할까요?`, body: '주차별 계획과 체크 기록이 함께 지워져요.', ok: '삭제', danger: true, run: () => { es.splice(i, 1); T1.save('exam'); if (cur().s === 'exam' && cur().v === 'detail') { U.stack[U.stack.length - 1] = { s: 'exam' }; U.anim = 'pop'; U.focus = 'h1'; render(); } else back(); t1Toast(`‘${e.name}’${__jo(e.name, '을(를)')} 삭제했어요`, () => { examList().splice(i, 0, e); T1.save('exam'); }); } }); },
 readopen: v => { U.rd = null; go('read', { id: v }); },
-rdword: v => { U.rd.w = U.rd.w === v ? null : v; render(); },
+rdword: v => { if (!U.rd) return;   U.rd.w = U.rd.w === v ? null : v; render(); },
 rdadd: v => { const p = readFind(cur().id); if (!p) return; if (L().words.some(x => x.w.toLowerCase() === v.toLowerCase())) { t1Toast('이미 단어장에 있어요'); return; } const ex = (p.body.split(/(?<=[.。])\s*/).find(s => s.includes('{' + v + '}')) || '').replace(/[{}]/g, ''); const w = { id: uid(), w: v, r: '', m: p.gl[v], ex: S.lang === 'ja' ? ex.replace(/ /g, '') : ex, due: today(), b: 0 }; L().words.unshift(w); const rd = readData(); rd.saved++; T1.save('read'); save(); U.focus = `[data-a="rdword"][data-v="${CSS.escape(v)}"]`; render(); t1Toast(`‘${v}’${__jo(v, '을(를)')} 단어장에 담았어요`, () => { const i = L().words.indexOf(L().words.find(x => x.id === w.id)); if (i >= 0) L().words.splice(i, 1); readData().saved = Math.max(0, readData().saved - 1); T1.save('read'); save(); }); },
-rdans: v => { const r = U.rd; if (r.res) return; const [k, o] = v.split(':').map(Number); r.ans[k] = o; r.err = ''; render(); },
-rdcheck: () => readCheck(),
-rdretry: () => { U.rd.ans = {}; U.rd.res = null; U.focus = '.t1-q button'; render(); }
+rdans: v => { const r = U.rd; if (!r || r.res || v == null) return;   const [k, o] = v.split(':').map(Number); r.ans[k] = o; r.err = ''; render(); },
+rdcheck: () => { if (U.rd) readCheck(); },
+rdretry: () => { if (!U.rd) return;   U.rd.ans = {}; U.rd.res = null; U.focus = '.t1-q button'; render(); }
 });
 Object.assign(SCREEN_FN, { tutor: scrTutor, dict: scrDict, exam: scrExam, read: scrRead });
 function t1Enter(s) { if (s === 'dict' && U.dc && U.dc.res) dictInit(U.dc.i); if (s === 'read') U.rd = null; }
@@ -1716,8 +1720,8 @@ const _t2back = act.back;
 Object.assign(act, {
 back: () => { const c = cur(); if (c.s === 'role' && c.id && U.rl && U.rl.turn > 0 && !U.rl.done) return act.rlquit(); _t2back(); },
 rlopen: v => { U.rl = null; go('role', { id: v }); },
-rlpick: v => rolePick(+v),
-rltr: () => { U.rl.tr = !U.rl.tr; render(); },
+rlpick: v => { if (U.rl) rolePick(+v); },
+rltr: () => { if (!U.rl) return;   U.rl.tr = !U.rl.tr; render(); },
 rlagain: () => { roleInit(cur().id); U.focus = '#rl-oh'; render(); },
 rllist: () => { U.rl = null; U.stack[U.stack.length - 1] = { s: 'role' }; U.anim = 'pop'; U.focus = 'h1'; render(); },
 rlquit: () => { if (!U.rl || !U.rl.turn || U.rl.done) return _t2back(); confirmDlg({ title: '회화를 그만둘까요?', body: `대화 ${U.rl.turn}번까지 한 내용은 기록되지 않아요.`, ok: '그만두기', danger: true, run: () => { U.rl = null; _t2back(); } }); },
@@ -1726,16 +1730,16 @@ gmf: v => { U.gf = v; render(); },
 gmf2: v => { U.gf = v; go('gram'); },
 gmopen: v => { U.gm = null; if (cur().s === 'gram' && cur().id) { U.stack[U.stack.length - 1] = { s: 'gram', id: v }; U.focus = 'h1'; render(); window.scrollTo(0, 0); } else go('gram', { id: v }); },
 gmmark: v => { const gd = gramData(), on = !gd.mark[v]; if (on) gd.mark[v] = 1; else delete gd.mark[v]; T2.save('gram'); render(); announce(on ? '헷갈림으로 표시했어요' : '헷갈림 표시를 뺐어요'); },
-gmans: v => { const m = U.gm; if (m.res) return; const [k, o] = v.split(':').map(Number); m.ans[k] = o; m.err = ''; render(); },
+gmans: v => { const m = U.gm; if (!m || m.res || v == null) return;   const [k, o] = v.split(':').map(Number); m.ans[k] = o; m.err = ''; render(); },
 gmcheck: () => gramCheck(),
-gmretry: () => { U.gm.ans = {}; U.gm.res = null; U.focus = '.t1-q button'; render(); },
+gmretry: () => { if (!U.gm) return;   U.gm.ans = {}; U.gm.res = null; U.focus = '.t1-q button'; render(); },
 gmnext: () => { const gs = GRAM[S.lang], i = gs.findIndex(x => x.id === cur().id); act.gmopen(gs[(i + 1) % gs.length].id); },
 gmwrong: () => { const g = gramFind(cur().id), m = U.gm; if (!g || !m.res) return; const add = g.qs.map(([q, opts], k) => ({ q, opts, k })).filter(x => m.ans[x.k] !== 0 && !L().wrong.some(w => w.q.prompt === x.q));
 if (!add.length) return t1Toast('이미 오답 노트에 있어요');
 const ids = add.map(x => { const id = uid(); L().wrong.unshift({ id, at: '오늘', unit: 0, lesson: '문법 노트', mine: x.opts[m.ans[x.k]], q: { type: 'choice', prompt: x.q, ans: x.opts[0], opts: x.opts.slice() } }); return id; }); save();
 t1Toast(`오답 노트에 ${add.length}문제를 담았어요`, () => { L().wrong = L().wrong.filter(w => !ids.includes(w.id)); save(); }); },
 gmmsave: () => gramMemoSave(),
-gmmdel: () => { U.gm.memo = ''; gramMemoSave(); },
+gmmdel: () => { if (!U.gm) return;   U.gm.memo = ''; gramMemoSave(); },
 fctask: v => { focusData().pref.task = v; T2.save('focus'); render(); },
 fcmin: v => { focusData().pref.min = +v; T2.save('focus'); if (U.fcf) { U.fcf.custom = ''; U.fcf.err = ''; } render(); },
 fcstart: () => focusStart(),
@@ -2059,8 +2063,8 @@ const sel = `[data-a="pchk"][data-v="${v}"]`, inW = document.activeElement && do
 const di = pDayItems(pTodayIdx()); if (on && x.d === pTodayIdx() && di.every(i => pd.done[pKey(i)])) t1Toast('오늘 계획을 모두 마쳤어요! 수고했어요'); else announce(on ? `${pAct(x.a)[1]} 마침` : `${pAct(x.a)[1]} 체크 뺌`); },
 pgo: v => { const s = pAct(v)[3]; if (s === 'learn') return act.next(); if (SCR[s].tab === s && !SCR[s].sub) tab(s); else go(s); },
 pedit: () => { U.pe = !U.pe; U.focus = '[data-a="pedit"]'; render(); },
-pfd: v => { U.pf.d = +v; render(); },
-pfa: v => { U.pf.a = v; U.pf.err = ''; render(); },
+pfd: v => { if (!U.pf) return;   U.pf.d = +v; render(); },
+pfa: v => { if (!U.pf) return;   U.pf.a = v; U.pf.err = ''; render(); },
 psave: () => planSave(),
 pfix: v => { const x = planData().items.find(i => i.id === v); if (!x) return; U.pf = { id: x.id, d: x.d, a: x.a, min: String(x.min), err: '' }; U.focus = '#pl-min'; render(); },
 pcancel: () => { U.pf = null; U.focus = '#pl-fh'; render(); },
@@ -2132,7 +2136,7 @@ return `<div class="narrow"><section class="card t5-done" aria-labelledby="cl-re
       ${w ? `<p class="note">${ic('wifi')}연결이 끊겨 있어요. 예약 요청은 모아 두었다가 연결되면 보내요.</p>` : `<p class="note ok">${ic('check')}수업 30분 전에 알림을 드려요. 화상 수업은 이 앱에서 열려요(목업).</p>`}
       <div class="row-btns">${B('cllist', null, '예약 목록', 'p')}${B('clcal', b.id, `${ic('cal')}<span>캘린더에 넣기</span>`, 'g')}</div></section></div>`;
 }
-if (c.tid) return classForm(cTut(c.tid));
+if (c.tid && cTut(c.tid)) return classForm(cTut(c.tid));
 const up = cUp(), past = cd.bk.filter(cPast).sort((p, q) => q.day - p.day), tuts = CTUT[S.lang];
 return `<div class="tiles"><div class="tile"><span class="mut small">남은 수업권</span><b class="num">${cd.tk}회</b></div><div class="tile"><span class="mut small">다가오는 수업</span><b class="num">${up.length}개</b></div><div class="tile"><span class="mut small">지난 수업</span><b class="num">${past.length}개</b></div></div>
   <div class="cols"><div class="col-main"><section class="card" aria-labelledby="cl-uh"><h2 class="h2" id="cl-uh">다가오는 수업</h2>
@@ -2370,8 +2374,8 @@ lpgo: () => { if (cur().s !== 'listen') go('listen'); if (lNow() && !U.lp) lpPla
 lpseek: v => { const e = lNow(), ld = listenData(); if (!e) return; ld.pos[e.id] = Math.max(0, Math.min(e.sec - 1, (ld.pos[e.id] || 0) + +v)); T5.save('listen'); U.focus = `[data-a="lpseek"][data-v="${v}"]`; render(); announce(`${mss(ld.pos[e.id])} 위치`); },
 lprate: v => { const ld = listenData(); ld.rate = v; T5.save('listen'); render(); },
 lpsub: () => { const ld = listenData(); ld.sub = !ld.sub; T5.save('listen'); U.focus = '[data-a="lpsub"]'; render(); },
-lpsel: v => { const ld = listenData(); if (ld.now[S.lang] === v) return; lpStop(true); ld.now[S.lang] = v; U.lerr = ''; T5.save('listen'); U.focus = `[data-a="lpsel"][data-v="${v}"]`; render(); announce(`${lEp(v).t} 선택`); },
-ladd: v => { const ld = listenData(); if (ld.q.includes(v)) return; ld.q.push(v); if (!lQ().includes(ld.now[S.lang])) ld.now[S.lang] = v; T5.save('listen'); U.focus = '#lq-h'; render(); t1Toast(`‘${lEp(v).t}’${__jo(lEp(v).t, '을(를)')} 담았어요`, () => { const d = listenData(); d.q = d.q.filter(x => x !== v); T5.save('listen'); }); },
+lpsel: v => { const ld = listenData(); if (ld.now[S.lang] === v || !lEp(v)) return;   lpStop(true); ld.now[S.lang] = v; U.lerr = ''; T5.save('listen'); U.focus = `[data-a="lpsel"][data-v="${v}"]`; render(); announce(`${lEp(v).t} 선택`); },
+ladd: v => { const ld = listenData(); if (ld.q.includes(v) || !lEp(v)) return;   ld.q.push(v); if (!lQ().includes(ld.now[S.lang])) ld.now[S.lang] = v; T5.save('listen'); U.focus = '#lq-h'; render(); t1Toast(`‘${lEp(v).t}’${__jo(lEp(v).t, '을(를)')} 담았어요`, () => { const d = listenData(); d.q = d.q.filter(x => x !== v); T5.save('listen'); }); },
 ldel: v => { const ld = listenData(), i = ld.q.indexOf(v); if (i < 0) return; if (ld.now[S.lang] === v) lpStop(true); ld.q.splice(i, 1); const wasNow = ld.now[S.lang] === v; if (wasNow) ld.now[S.lang] = lQ()[0] || null; T5.save('listen'); U.focus = '#lq-h'; render(); t1Toast(`‘${lEp(v).t}’${__jo(lEp(v).t, '을(를)')} 뺐어요`, () => { const d = listenData(); if (!d.q.includes(v)) { d.q.splice(i, 0, v); if (wasNow) d.now[S.lang] = v; T5.save('listen'); } }); },
 lup: v => lMove(v, -1), ldown: v => lMove(v, 1),
 ldl: v => { const ld = listenData(), x = lEp(v); if (!x) return;
@@ -5914,7 +5918,7 @@ n21lqquit: () => { const u = U.t21lq; if (!u || u.res || (u.i === 0 && !u.show))
 n21topen: v => { if (!skG(v)) return; const c = cur(); if (c.s === 'stress' && (c.id || c.v === 'quiz') && !(c.v === 'quiz' && U.t21tq && !U.t21tq.res && (U.t21tq.i > 0 || U.t21tq.qs[0].an != null))) { U.t21tq = null; return t16swap('stress', { id: v }); } t9push('stress', { id: v }); },
 n21tlist: () => { U.t21tq = null; U.t21tm = null; t9pop('stress', x => x.id || x.v); },
 n21tsay: v => { const [gid, k] = String(v).split(':'), g = skG(gid), it = g && g.its[+k]; if (it) t16say(it.s, .85); },
-n21tgot: v => { if (!skByKey(v)) return; const d = skData(); if (d.got[v]) delete d.got[v]; else d.got[v] = 1; T21.save('stress'); U.focus = `[data-a="n21tgot"][data-v="${v}"]`; render(); announce(d.got[v] ? '익힌 것으로 표시했어요' : '표시를 뺐어요'); },
+n21tgot: v => { if (v == null || !skByKey(v)) return;   const d = skData(); if (d.got[v]) delete d.got[v]; else d.got[v] = 1; T21.save('stress'); U.focus = `[data-a="n21tgot"][data-v="${v}"]`; render(); announce(d.got[v] ? '익힌 것으로 표시했어요' : '표시를 뺐어요'); },
 n21tquiz: () => { skMake(); const c = cur(); if (c.s === 'stress' && c.v === 'quiz') { U.focus = 'h1'; render(); return; } if (c.s === 'stress' && c.v) return t16swap('stress', { v: 'quiz' }); t9push('stress', { v: 'quiz' }); },
 n21tans: v => { const u = U.t21tq; if (!u || u.res) return; const q = u.qs[u.i], x = skByKey(q.key); if (!x || q.an != null || skOpts(x.g, x.it)[+v] == null) return; q.an = +v; const ok = q.an === x.it.a, d = skData();
 if (!ok) d.miss[q.key] = (d.miss[q.key] || 0) + 1; else if (d.miss[q.key]) { d.miss[q.key]--; if (!d.miss[q.key]) delete d.miss[q.key]; } T21.save('stress'); U.focus = '#u21tq-next'; render(); announce(ok ? '맞았어요' : `틀렸어요. 정답은 ${skOpts(x.g, x.it)[x.it.a]}`); },
@@ -6409,7 +6413,7 @@ t20pal: () => { U.ov = null; openOv('pal'); U.pal.q = U.t20q; render(); const q 
 t20bandx: () => { try { localStorage.setItem(T20SEEN, '1'); } catch (e) { __noteErr('새 기능 띠 저장', e); } render(); const h = $('#app main h1'); if (h) h.focus({ preventScroll: true }); announce('새 기능 안내를 닫았어요. 전체 메뉴의 전체 기능에서 언제든 볼 수 있어요'); },
 t20jump: v => { const h = $('#t20g-' + v); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start', behavior: S.prefs.rm || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } },
 t20go: v => { const f = FMAP[+v]; if (!f) return; U.t20last = +v; if (f.c.startsWith('ov:')) return openOv(f.c.slice(3));   runCmd(f.c); },
-t20sec: v => { go('settings'); const h = $('#' + v); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); } }
+t20sec: v => { go('settings'); const h = $('#' + CSS.escape(v));   if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); } }
 });
 function t20Input(v) { U.t20q = v; const b = $('#t20-body'); if (b) b.innerHTML = t20body(); clearTimeout(t20Input.t); t20Input.t = setTimeout(() => { if (cur().s === 'fmap' && U.t20q.trim()) { const n = FMAP.filter(f => t20match(f, U.t20q)).length; announce(n ? `찾은 기능 ${n}개` : `‘${U.t20q.trim()}’에 맞는 기능이 없어요`); } }, 700); }
 document.addEventListener('keydown', e => {

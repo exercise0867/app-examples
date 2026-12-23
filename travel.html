@@ -350,7 +350,7 @@ return `<a class="skip" href="#main" data-a="skip">본문 바로가기</a>
         <button type="button" class="ib" data-a="pal" aria-label="검색 및 바로가기 (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K">${ic('search')}</button>
         <button type="button" class="ib" data-a="go" data-v="alerts" aria-label="알림${n ? ', 안 읽은 알림 ' + n + '개' : ''}">${ic('bell')}${n ? `<span class="dot" aria-hidden="true">${n}</span>` : ''}</button>
       </header>
-      <main id="main" class="scr" tabindex="-1">${rtBan()  }${SCREENS[S.r]()}</main>
+      <main id="main" class="scr" tabindex="-1">${safeTpl('rtBan', rtBan)  }${safeTpl('screen:' + S.r, SCREENS[S.r], failCard)  }</main>
     </div>
   </div>
   <nav class="tb" aria-label="하단 탭">${TABS.map(x => `<button type="button" data-a="go" data-v="${x[0]}"${tab === x[0] ? ' aria-current="page"' : ''}>${ic(x[2])}<span>${x[1]}</span></button>`).join('')}</nav>`;
@@ -362,6 +362,9 @@ const EC = { move: ['교통', '#3AA7E0'], stay: ['숙소', '#8C6AE0'], food: ['�
 const PK = { docs: '서류·돈', wear: '옷', wash: '세면·약', kids: '아이 용품', tech: '전자기기' };
 const AC = { plan: ['일정', 'cal', ''], book: ['예약', 'ticket', 'c3'], money: ['경비', 'wallet', 'c4'], mate: ['동행', 'users', 'c1'], safe: ['안전', 'shield', 'c2'] };
 const empty = (icn, t, s, btn) => `<div class="empty"><div class="ico">${ic(icn, 'lg')}</div><b>${t}</b><p class="sm">${s}</p>${btn || ''}</div>`;
+function safeTpl(where, fn, fallback) { try { return fn(); } catch (e) { __noteErr('render ' + where, e); return typeof fallback === 'function' ? fallback() : fallback || ''; } }
+const failCard = () => `<section class="card">${empty('info', '이 화면을 그리지 못했어요', '잠시 뒤 다시 열어 보세요', S.r === 'home' ? '' : `<button type="button" class="btn sec" data-a="go" data-v="home">홈으로</button>`)}</section>`;
+const wFailCard = () => `<section class="card">${empty('info', '이 위젯을 그리지 못했어요', '홈 편집에서 끌 수 있어요', `<button type="button" class="btn sm sec" data-a="wEdit">홈 편집</button>`)}</section>`;
 const photo = (tone, i) => `<div class="ph${tone ? ' t' + tone : ''}" aria-hidden="true"><svg viewBox="0 0 120 90" preserveAspectRatio="none"><circle cx="${84 - i * 14}" cy="${24 + i * 4}" r="9" fill="rgba(255,255,255,.75)"/><path d="M0 70 L28 ${40 + i * 4} L48 58 L74 ${30 + i * 3} L120 64 V90 H0Z" fill="rgba(255,255,255,.5)"/><path d="M0 80 L36 62 L64 76 L92 58 L120 74 V90 H0Z" fill="rgba(0,0,0,.14)"/></svg></div>`;
 const hz = `<svg class="hz" viewBox="0 0 220 110" aria-hidden="true"><path d="M0 110 L50 50 L80 80 L130 20 L220 100 V110Z" fill="currentColor"/><circle cx="180" cy="28" r="14" fill="currentColor"/></svg>`;
 function ring(p, size) { const r = 30, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 76 76" aria-hidden="true" style="${size ? `width:${size}px;height:${size}px` : ''}"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--sf2)" stroke-width="9"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--ring, var(--ac))" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">${Math.round(p * 100)}%</text></svg>`; }
@@ -460,10 +463,10 @@ return `<h2 class="hello">홈 편집</h2><p class="hello-s">보고 싶은 위젯
 return `<div class="wedit"><b>${name}</b><button type="button" class="ibtn" data-a="wMove" data-v="${id}" data-p="-1" aria-label="${name} 위로" ${i === 0 ? 'disabled' : ''}>${ic('up', 'sm')}</button><button type="button" class="ibtn" data-a="wMove" data-v="${id}" data-p="1" aria-label="${name} 아래로" ${i === H.order.length - 1 ? 'disabled' : ''}>${ic('down', 'sm')}</button><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="${name} 보이기" data-a="wTog" data-v="${id}"></button></div>`; }).join('')}
       <div class="md-f"><button type="button" class="btn sec" data-a="wReset">기본값으로</button><button type="button" class="btn" data-a="wDone">완료</button></div></section>`;
 }
-const ws = H.order.filter(id => !H.off.includes(id)).map(id => W[id](t)).join('');
+const ws = H.order.filter(id => !H.off.includes(id)).map(id => safeTpl('widget:' + id, () => W[id](t), wFailCard)).join('');
 return `<h2 class="hello">${esc(first(me.name))}님, ${greet}</h2>
     <div class="row sp mb3"><p class="hello-s m0">${t ? `${esc(t.name)} · ${range(t)}` : '여행을 만들어 보세요'}</p><button type="button" class="btn sm sec" data-a="wEdit">${ic('slider', 'sm')}홈 편집</button></div>
-    ${fmBand()  }${ws ? `<div class="wgrid">${ws}</div>` : `<section class="card">${empty('slider', '켜 둔 위젯이 없어요', '홈 편집에서 보고 싶은 위젯을 켜세요', `<button type="button" class="btn" data-a="wEdit">홈 편집</button>`)}</section>`}`;
+    ${safeTpl('fmBand', fmBand)  }${ws ? `<div class="wgrid">${ws}</div>` : `<section class="card">${empty('slider', '켜 둔 위젯이 없어요', '홈 편집에서 보고 싶은 위젯을 켜세요', `<button type="button" class="btn" data-a="wEdit">홈 편집</button>`)}</section>`}`;
 };
 function tripCard(t) {
 const d = dday(t), on = t.id === D.active;
@@ -664,7 +667,7 @@ const fKey = el => { if (!el || el === document.body) return null; if (el.id) re
 if (a) return `[data-a="${a}"]${v != null ? `[data-v="${v}"]` : ''}${k ? `[data-k="${k}"]` : ''}${el.getAttribute('data-p') != null ? `[data-p="${el.getAttribute('data-p')}"]` : ''}`; if (i) return `[data-in="${i}"]${v != null ? `[data-v="${v}"]` : ''}`; return null; };
 function render() {
 const app = $('#app'), ae = document.activeElement, key = app.contains(ae) ? fKey(ae) : null, sel = ae && ae.selectionStart != null && app.contains(ae) ? [ae.selectionStart, ae.selectionEnd] : null;
-app.innerHTML = shell();
+app.innerHTML = safeTpl('shell', shell, () => `<div class="shell"><div class="col"><main id="main" class="scr" tabindex="-1">${failCard()}</main></div></div>`);
 const m = $('#main');
 if (S.r !== lastR) { if (lastR) m.classList.add(navKind === 'push' ? 'push' : 'in'); lastR = S.r; }
 if (wantFocusTitle) { wantFocusTitle = false; const h = $('#pgT'); if (h && !$('#ov').firstChild) h.focus({ preventScroll: true }); }
@@ -857,7 +860,7 @@ editTrip: el => tripForm(D.trips.find(t => t.id === el.dataset.v)),
 useTrip: el => { D.active = el.dataset.v; S.p = el.dataset.v; save(); render(); toast(`‘${T().name}’${__jo(T().name, '(으)로')} 바꿨어요`); },
 openIn: el => { if (el.dataset.p) D.active = el.dataset.p; save(); go(el.dataset.v, el.dataset.day != null ? el.dataset.day : ''); },
 delTrip: el => {
-const t = D.trips.find(x => x.id === el.dataset.v);
+const t = D.trips.find(x => x.id === el.dataset.v); if (!t) return;
 if (D.trips.length < 2) { toast('여행이 하나뿐이라 지울 수 없어요'); return; }
 confirmMd({ t: `‘${esc(t.name)}’${__jo(t.name, '을(를)')} 삭제할까요?`, d: '일정·예약·장소·경비·짐 목록이 함께 지워져요. 되돌릴 수 없어요.', ok: '삭제', danger: true }, () => {
 ['items', 'bookings', 'places', 'exps', 'settles', 'pack', 'journal'].forEach(k => D[k] = D[k].filter(x => x.trip !== t.id));
@@ -867,44 +870,44 @@ D.trips = D.trips.filter(x => x.id !== t.id); if (D.active === t.id) D.active = 
 pickDay: el => { const t = T(); S.day[t.id] = +el.dataset.v; S.p = ''; saveUi(); render(); },
 addItem: el => itemForm(null, el.dataset.v != null ? +el.dataset.v : (S.day[T().id] || 0)),
 editItem: el => itemForm(D.items.find(i => i.id === el.dataset.v)),
-delItem: el => { closeMd(true); const it = D.items.find(i => i.id === el.dataset.v); undoable('items', el.dataset.v, `‘${it.title}’ 일정을 지웠어요`); $('#pgT').focus(); },
-itDone: el => { const it = D.items.find(i => i.id === el.dataset.v); it.done = !it.done; save(); render(); },
+delItem: el => { closeMd(true); const it = D.items.find(i => i.id === el.dataset.v); if (!it) return; undoable('items', el.dataset.v, `‘${it.title}’ 일정을 지웠어요`); $('#pgT').focus(); },
+itDone: el => { const it = D.items.find(i => i.id === el.dataset.v); if (!it) return; it.done = !it.done; save(); render(); },
 itMove: el => {
-const it = D.items.find(i => i.id === el.dataset.v), list = sortItems(dayItems(T(), it.day)), k = list.indexOf(it), o = list[k + +el.dataset.p]; if (!o) return;
+const it = D.items.find(i => i.id === el.dataset.v); if (!it) return; const list = sortItems(dayItems(T(), it.day)), k = list.indexOf(it), o = list[k + +el.dataset.p]; if (!o) return;
 const tm = it.time; it.time = o.time; o.time = tm; if (it.time === o.time) {   const a = D.items.indexOf(it), b = D.items.indexOf(o); D.items[a] = o; D.items[b] = it; }
 save(); render(); toast(`‘${it.title}’ 순서를 바꿨어요`);
 const b = document.querySelector(`[data-a="itMove"][data-v="${it.id}"][data-p="${el.dataset.p}"]`); if (b && b.disabled) { const x = document.querySelector(`[data-a="itMove"][data-v="${it.id}"]:not([disabled])`); if (x) x.focus(); }
 },
-plToDay: el => { const p = D.places.find(x => x.id === el.dataset.v), d = +el.dataset.p; addPlaceItem(p, d); },
+plToDay: el => { const p = D.places.find(x => x.id === el.dataset.v), d = +el.dataset.p; if (!p) return; addPlaceItem(p, d); },
 addPlace: () => placeForm(),
 plSel: el => { S.plSel = S.plSel === el.dataset.v ? '' : el.dataset.v; render(); },
-plAdd: el => { const p = D.places.find(x => x.id === el.dataset.v); dayPick(`‘${esc(p.name)}’ 넣을 날`, d => addPlaceItem(p, d)); },
+plAdd: el => { const p = D.places.find(x => x.id === el.dataset.v); if (!p) return; dayPick(`‘${esc(p.name)}’ 넣을 날`, d => addPlaceItem(p, d)); },
 dayPicked: el => { const f = dayFn; dayFn = null; closeMd(); if (f) f(+el.dataset.v); },
-delPlace: el => { const p = D.places.find(x => x.id === el.dataset.v); S.plSel = ''; undoable('places', p.id, `‘${p.name}’ 장소를 지웠어요`); },
+delPlace: el => { const p = D.places.find(x => x.id === el.dataset.v); if (!p) return; S.plSel = ''; undoable('places', p.id, `‘${p.name}’ 장소를 지웠어요`); },
 addBook: () => bookForm(),
-copyCode: el => { const b = D.bookings.find(x => x.id === el.dataset.v); copy(b.code); toast(`예약번호 ${b.code} 복사했어요`); },
-bkConfirm: el => { const b = D.bookings.find(x => x.id === el.dataset.v); b.status = '확정'; save(); render(); toast('예약을 확정으로 바꿨어요'); },
-bkToPlan: el => { const b = D.bookings.find(x => x.id === el.dataset.v), t = D.trips.find(x => x.id === b.trip), d = Math.max(0, dDiff(pd(t.start), pd(b.date)));
+copyCode: el => { const b = D.bookings.find(x => x.id === el.dataset.v); if (!b) return; copy(b.code); toast(`예약번호 ${b.code} 복사했어요`); },
+bkConfirm: el => { const b = D.bookings.find(x => x.id === el.dataset.v); if (!b) return; b.status = '확정'; save(); render(); toast('예약을 확정으로 바꿨어요'); },
+bkToPlan: el => { const b = D.bookings.find(x => x.id === el.dataset.v), t = b && D.trips.find(x => x.id === b.trip); if (!t) return; const d = Math.max(0, dDiff(pd(t.start), pd(b.date)));
 D.items.push({ id: uid('i'), trip: b.trip, day: d, time: b.time, title: b.title, type: b.type === 'stay' ? 'stay' : b.type === 'tour' ? 'sight' : 'move', place: b.toN || '', memo: '예약번호 ' + b.code, done: false, bk: b.id }); save(); render(); toast(`${d + 1}일차 일정에 넣었어요`); },
-delBook: el => { const b = D.bookings.find(x => x.id === el.dataset.v);
+delBook: el => { const b = D.bookings.find(x => x.id === el.dataset.v); if (!b) return;
 confirmMd({ t: '예약을 목록에서 지울까요?', d: `‘${esc(b.title)}’ 바우처가 앱에서 사라져요. 실제 예약은 취소되지 않아요.`, ok: '지우기', danger: true }, () => { const r = remove('bookings', b.id); save(); go('book'); toast('예약을 지웠어요', () => { D.bookings.splice(r[1], 0, r[0]); save(); render(); }); }); },
 addExp: () => expForm(),
 editExp: el => expForm(D.exps.find(e => e.id === el.dataset.v)),
-delExp: el => { closeMd(true); const e = D.exps.find(x => x.id === el.dataset.v); undoable('exps', e.id, `‘${e.title}’ 경비를 지웠어요`); $('#pgT').focus(); },
+delExp: el => { closeMd(true); const e = D.exps.find(x => x.id === el.dataset.v); if (!e) return; undoable('exps', e.id, `‘${e.title}’ 경비를 지웠어요`); $('#pgT').focus(); },
 settleDo: el => { const t = T(), x = transfers(t)[+el.dataset.v]; if (!x) return; const s = { id: uid('s'), trip: t.id, from: x.from, to: x.to, amt: x.amt, at: '방금' }; D.settles.push(s); save(); render();
 toast(`${first(mate(x.from).name)} → ${first(mate(x.to).name)} ${won(x.amt)} 정산 완료`, () => { D.settles = D.settles.filter(y => y.id !== s.id); save(); render(); }); },
 pkReset: () => confirmMd({ t: '체크를 모두 해제할까요?', d: '챙긴 표시만 지워지고 목록은 그대로예요. 다음 여행 준비에 써요.', ok: '모두 해제' }, () => { const t = T(), was = of('pack', t).filter(k => k.done).map(k => k.id); of('pack', t).forEach(k => k.done = false); save(); render();
 toast(`${was.length}개 체크를 해제했어요`, () => { D.pack.forEach(k => { if (was.includes(k.id)) k.done = true; }); save(); render(); }); }),
-pkDel: el => { const k = D.pack.find(x => x.id === el.dataset.v); undoable('pack', k.id, `‘${k.name}’ 삭제했어요`); },
-pkWho: el => whoPick(D.pack.find(x => x.id === el.dataset.v)),
+pkDel: el => { const k = D.pack.find(x => x.id === el.dataset.v); if (!k) return; undoable('pack', k.id, `‘${k.name}’ 삭제했어요`); },
+pkWho: el => { const k = D.pack.find(x => x.id === el.dataset.v); if (k) whoPick(k); },
 whoPicked: el => { const k = whoK; whoK = null; closeMd(); if (!k) return; k.who = el.dataset.v; save(); render(); toast(k.who ? `${first(mate(k.who).name)}님이 맡아요` : '맡은 사람을 비웠어요'); },
 addJn: () => jnForm(), editJn: el => jnForm(D.journal.find(j => j.id === el.dataset.v)),
-delJn: el => { const j = D.journal.find(x => x.id === el.dataset.v); undoable('journal', j.id, `‘${j.title}’ 기록을 지웠어요`); },
+delJn: el => { const j = D.journal.find(x => x.id === el.dataset.v); if (!j) return; undoable('journal', j.id, `‘${j.title}’ 기록을 지웠어요`); },
 invite: () => go('mates'),
 copyLink: () => { copy('https://trip.example/i/' + T().id.toUpperCase() + 'K7'); toast('초대 링크를 복사했어요'); },
-ivCancel: el => { const v = D.invites.find(x => x.id === el.dataset.v); undoable('invites', v.id, `${v.name}님 초대를 취소했어요`); },
+ivCancel: el => { const v = D.invites.find(x => x.id === el.dataset.v); if (!v) return; undoable('invites', v.id, `${v.name}님 초대를 취소했어요`); },
 mSplit: el => { const m = mate(el.dataset.v); m.split = !m.split; save(); render(); },
-alOpen: el => { const a = D.alerts.find(x => x.id === el.dataset.v); a.read = true; save(); go(a.r, a.p || ''); },
+alOpen: el => { const a = D.alerts.find(x => x.id === el.dataset.v); if (!a) return; a.read = true; save(); go(a.r, a.p || ''); },
 alAll: () => { const was = D.alerts.filter(a => !a.read).map(a => a.id); D.alerts.forEach(a => a.read = true); save(); render(); toast('모두 읽음으로 표시했어요', () => { D.alerts.forEach(a => { if (was.includes(a.id)) a.read = false; }); save(); render(); }); },
 pref: el => { const k = el.dataset.v; D.prefs[k] = !D.prefs[k]; save(); render(); },
 onb: () => onboard(),
@@ -1010,12 +1013,12 @@ if (mdKind === 'onb') { const b = $('#ov [data-a="onbNext"]'); if (b) b.focus();
 A.onbNext = () => { if (onbStep < ONB.length - 1) { onbStep++; onbDraw(); } else closeMd(); };
 A.onbSkip = () => closeMd();
 document.addEventListener('click', e => {
-const pi = e.target.closest('[data-pi]'); if (pi) { palRun(+pi.dataset.pi); return; }
+const pi = e.target.closest('[data-pi]'); if (pi) { lsTry('act pal', () => palRun(+pi.dataset.pi)); return; }
 if (e.target.matches && e.target.matches('[data-scrim]') && mdKind !== 'onb') { closeMd(); return; }
 const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
-const f = A[el.dataset.a]; if (f) { if (el.tagName === 'A') e.preventDefault(); f(el, e); }
+const f = A[el.dataset.a]; if (f) { if (el.tagName === 'A') e.preventDefault(); lsTry('act ' + el.dataset.a, () => f(el, e)); }
 });
-document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const fn = SUBMIT[f.dataset.form]; if (fn && fn(f) === false) { const bad = f.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); } });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const fn = SUBMIT[f.dataset.form]; if (fn && lsTry('submit ' + f.dataset.form, () => fn(f)) === false) { const bad = f.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); } });
 document.addEventListener('input', e => {
 const el = e.target;
 if (el.id === 'palQ') { palIdx = 0; palRender(el.value); palSay(el.value); return; }
@@ -1024,7 +1027,7 @@ if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid'
 });
 document.addEventListener('change', e => {
 const el = e.target;
-if (el.dataset.in === 'pk') { const k = D.pack.find(x => x.id === el.dataset.v); k.done = el.checked; save(); render(); if (k.done && of('pack', T()).every(x => x.done)) toast('짐을 모두 챙겼어요!'); }
+if (el.dataset.in === 'pk') { const k = D.pack.find(x => x.id === el.dataset.v); if (!k) return; k.done = el.checked; save(); render(); if (k.done && of('pack', T()).every(x => x.done)) toast('짐을 모두 챙겼어요!'); }
 if (el.dataset.in === 'role') { const m = mate(el.dataset.v); m.role = el.value; save(); toast(`${first(m.name)}님 권한: ${ROLE[m.role]}`); }
 });
 document.addEventListener('keydown', e => {
@@ -1034,7 +1037,7 @@ if (!$('#ov').firstChild) return;
 if (e.key === 'Escape') { e.preventDefault(); closeMd(); return; }
 if (mdKind === 'pal' && e.target.id === 'palQ') {
 if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!palList.length) return; palIdx = (palIdx + (e.key === 'ArrowDown' ? 1 : -1) + palList.length) % palList.length; palRender(e.target.value); return; }
-if (e.key === 'Enter') { e.preventDefault(); palRun(palIdx); return; }
+if (e.key === 'Enter') { e.preventDefault(); lsTry('act pal', () => palRun(palIdx)); return; }
 }
 if (e.key === 'Tab') {
 const fs = Array.from($('#ov').querySelectorAll('button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')).filter(x => x.offsetParent !== null);
@@ -1398,12 +1401,12 @@ pl.opts.forEach(o => { o.v = o.v.filter(id => id !== D.me); }); if (was !== i) p
 const sent = rtSend('vote', pl.id, `‘${pl.q}’ 투표`); if (!sent) pl.pend = true; t1Save('vote'); render();
 toast(was === i ? '투표를 취소했어요' : sent ? `‘${pl.opts[i].n}’에 투표했어요` : '오프라인이에요 · 투표는 연결되면 보낼게요');
 },
-vtClose: el => { const pl = F.vote.polls.find(x => x.id === el.dataset.v), tot = pl.opts.reduce((s, o) => s + o.v.length, 0);
+vtClose: el => { const pl = F.vote.polls.find(x => x.id === el.dataset.v); if (!pl) return; const tot = pl.opts.reduce((s, o) => s + o.v.length, 0);
 if (!tot) { toast('아직 아무도 투표하지 않았어요'); return; }
 confirmMd({ t: '투표를 마감할까요?', d: `‘${esc(pl.q)}’ 표를 더 받지 않고 가장 많이 받은 후보를 1등으로 정해요.`, ok: '마감' }, () => {
 let w = 0; pl.opts.forEach((o, i) => { if (o.v.length > pl.opts[w].v.length) w = i; }); pl.closed = true; pl.win = w; t1Save('vote'); S.vtF = 'done'; render();
 toast(`‘${pl.opts[w].n}’${__jo(pl.opts[w].n, '이(가)')} 1등이에요`, () => { pl.closed = false; delete pl.win; S.vtF = 'open'; t1Save('vote'); render(); }); }); },
-vtToPlan: el => { const pl = F.vote.polls.find(x => x.id === el.dataset.v), t = T(), o = pl.opts[pl.win || 0], d = pl.day == null || pl.day === '' ? 0 : +pl.day;
+vtToPlan: el => { const pl = F.vote.polls.find(x => x.id === el.dataset.v); if (!pl) return; const t = T(), o = pl.opts[pl.win || 0], d = pl.day == null || pl.day === '' ? 0 : +pl.day;
 D.items.push({ id: uid('i'), trip: t.id, day: d, time: pl.time || '12:00', title: o.n, type: /저녁|점심|아침|먹/.test(pl.q) ? 'food' : 'sight', place: '', memo: '가족 투표로 정함', done: false }); pl.added = true; save(); t1Save('vote'); render();
 toast(`${d + 1}일차 일정에 ‘${o.n}’${__jo(o.n, '을(를)')} 넣었어요`); },
 vtDel: el => { const i = F.vote.polls.findIndex(x => x.id === el.dataset.v); if (i < 0) return; const [x] = F.vote.polls.splice(i, 1); t1Save('vote'); render(); $('#pgT').focus();
@@ -1658,7 +1661,7 @@ Object.assign(A, {
 dpB: el => { S.dpB = el.dataset.v; render(); },
 dpDone: el => { const b = dpCur(), k = el.dataset.v, d = F.dep.done[b.id] = (F.dep.done[b.id] || []).filter(x => x !== k); if (el.getAttribute('aria-pressed') !== 'true') d.push(k); t2Save('dep'); render(); },
 dpReset: () => { const b = dpCur(), was = (F.dep.done[b.id] || []).slice(); F.dep.done[b.id] = []; t2Save('dep'); render(); toast('체크를 해제했어요', () => { F.dep.done[b.id] = was; t2Save('dep'); render(); }); },
-dpMode: el => { const k = el.dataset.v, b = dpCur(), dflt = { bus: 90, car: 70, rail: 60, taxi: 65 }; dpSet({ mode: k, min: isOut(b) ? dflt[k] : Math.round(dflt[k] / 2) }); toast(`${DPM[k][0]}${__jo(DPM[k][0], '(으)로')} 다시 계산했어요`); },
+dpMode: el => { const k = el.dataset.v, b = dpCur(); if (!DPM[k] || !b) return; const dflt = { bus: 90, car: 70, rail: 60, taxi: 65 }; dpSet({ mode: k, min: isOut(b) ? dflt[k] : Math.round(dflt[k] / 2) }); toast(`${DPM[k][0]}${__jo(DPM[k][0], '(으)로')} 다시 계산했어요`); },
 dpKid: () => { const b = dpCur(); dpSet({ kid: !dpCfg(b).kid }); },
 dpDelay: () => { const b = dpCur(), was = F.dep.delay[b.id]; delete F.dep.delay[b.id]; t2Save('dep'); render(); toast('정체 반영을 지웠어요', () => { F.dep.delay[b.id] = was; t2Save('dep'); render(); }); },
 dpToPlan: () => {
@@ -1672,7 +1675,7 @@ const ok = rtSend('dep', s.id, '출발 시각 보내기'); if (!ok) s.pend = tru
 toast(ok ? `동행자 ${s.n}명에게 출발 시각을 보냈어요` : '오프라인이에요 · 연결되면 보낼게요'); },
 gfNew: () => { if (S.r !== 'gift') go('gift'); gfForm(); },
 gfEdit: el => gfForm(F.gift.list.find(g => g.id === el.dataset.v)),
-gfBuy: el => gfBuyForm(F.gift.list.find(g => g.id === el.dataset.v)),
+gfBuy: el => { const g = F.gift.list.find(x => x.id === el.dataset.v); if (g) gfBuyForm(g); },
 gfUnbuy: el => { const g = F.gift.list.find(x => x.id === el.dataset.v); if (!g) return;
 confirmMd({ t: '산 것을 취소할까요?', d: `${esc(g.to)} 선물을 다시 ‘살 것’으로 돌려요.${g.exp ? ' 함께 적은 경비 기록도 지워요.' : ''}`, ok: '취소하기' }, () => {
 const was = Object.assign({}, g), ex = g.exp && D.exps.find(e => e.id === g.exp);

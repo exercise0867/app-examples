@@ -266,14 +266,14 @@ return [h < 5 ? '늦은 밤이에요' : h < 11 ? '좋은 아침이에요' : h < 
 }
 function home() {
 const E = S.hedit, H = S.hw, vis = H.order.filter(id => !H.hid.includes(id) && WG[id] && (S.aiOn || id !== 'ai')  );
-const [greet, L] = todo();
+const [greet, L] = safeTpl('홈 할 일', todo, () => ['', []]);
 const top = E ? `<section class="card hbar" aria-label="홈 편집"><div class="row" style="flex-wrap:wrap"><div class="mw0"><h3 class="m0">홈 편집</h3><span class="lbl">위젯 순서·크기를 바꾸거나 숨겨요${mqWide.matches ? ' · 크게 = 2칸' : mqTab.matches ? ' · 크게 = 한 줄 전체' : ''}</span></div>
       <div class="hbtns"><button class="link" data-a="hreset">기본값으로</button><button class="fbtn hdone" data-a="hedit">완료</button></div></div>
       ${H.hid.filter(id => S.aiOn || id !== 'ai').length ? `<div class="lbl" style="margin:12px 0 6px">숨긴 위젯 · 눌러서 다시 보이기</div><div class="chips">${H.hid.filter(id => S.aiOn || id !== 'ai')  .map(id => `<button data-a="hshow" data-v="${id}">${ic('plus', 14)} ${wName(id)}</button>`).join('')}</div>` : ''}</section>`
-: `<div class="h16-top">${heroH()}${quickH()}</div>`   + fmBandH()   + `<section class="nowbar" aria-label="지금 할 일"><div class="row"><span class="lbl">${greet} · 지금 할 일 ${L.length}개</span><button class="link hedit-btn" data-a="hedit">${ic('grid', 14)} 홈 편집</button></div>
-      <div class="chips scr">${L.map(([i, t, a, v]) => `<button data-a="${a}"${v != null ? ` data-v="${v}"` : ''}>${ic(i, 14)} ${esc(t)}</button>`).join('')}</div></section>` + pzTopH()  ;
+: `<div class="h16-top">${safeTpl('홈 요약', heroH, () => tplErr('이 카드를 그리지 못했어요'))}${safeTpl('홈 자주 하는 일', quickH, () => tplErr('이 카드를 그리지 못했어요'))}</div>`   + safeTpl('홈 새 기능 띠', fmBandH, '')   + `<section class="nowbar" aria-label="지금 할 일"><div class="row"><span class="lbl">${greet} · 지금 할 일 ${L.length}개</span><button class="link hedit-btn" data-a="hedit">${ic('grid', 14)} 홈 편집</button></div>
+      <div class="chips scr">${L.map(([i, t, a, v]) => `<button data-a="${a}"${v != null ? ` data-v="${v}"` : ''}>${ic(i, 14)} ${esc(t)}</button>`).join('')}</div></section>` + safeTpl('홈 페르소나 띠', pzTopH, '')  ;
 const spn = hSpans(vis);
-const w = vis.map((id, k) => { const [cls, inner] = WG[id](), big = H.sz[id] === 'l', nm = wName(id);
+const w = vis.map((id, k) => { const [cls, inner] = safeTpl('위젯 ' + id, () => WG[id](), () => ['card', mlEmpty('이 위젯을 그리지 못했어요', '', `<button class="link" data-a="hhide" data-v="${id}">숨기기 ›</button>`)])  , big = H.sz[id] === 'l', nm = wName(id);
 const ctl = !E ? '' : `<div class="wctl" role="group" aria-label="${nm} 위젯 편집 · 끌어서 순서 바꾸기"><span class="wgrip" aria-hidden="true">${ic('grip', 18, 3)}</span><span class="wn">${nm}</span>
       <button class="ib" data-a="hup" data-v="${id}" aria-label="${nm} 위로" ${k ? '' : 'disabled'}>${ic('up', 16)}</button><button class="ib" data-a="hdown" data-v="${id}" aria-label="${nm} 아래로" ${k < vis.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>
       <button class="ib" data-a="hsize" data-v="${id}" aria-pressed="${big}" aria-label="${nm} 크게 보기">${ic('size', 16)}<span>${big ? '크게' : '작게'}</span></button><button class="ib" data-a="hhide" data-v="${id}" aria-label="${nm} 숨기기">${ic('eye', 16)}<span>숨기기</span></button></div>`;
@@ -446,6 +446,8 @@ return `<div class="txbar"><div class="chips" role="group" aria-label="리포트
 }
 const fhd = (t, back) => `<div class="fh">${back || (S.flow && S.flow.fmb)   ? `<button class="ib" data-a="fback" aria-label="뒤로">${ic('back')}</button>` : '<span style="width:36px"></span>'}<span class="t" role="heading" aria-level="2" id="flow-t">${t}</span><button class="ib" data-a="fclose" aria-label="닫기">${ic('x')}</button></div>`;
 const fbOk = (a, t) => `<div class="fbtns"><button class="fbtn sub" data-a="fback">취소</button><button class="fbtn" data-a="${a}">${t}</button></div>`;
+const safeTpl = (where, fn, fb) => { try { return fn(); } catch (e) { __noteErr('render ' + where, e); try { return typeof fb === 'function' ? fb() : fb; } catch (e2) { __noteErr('render ' + where + ' 안내', e2); return ''; } } };
+const tplErr = (t, btn) => `<section class="card">${mlEmpty(t, '잠시 뒤 다시 열어 보세요', btn)}</section>`;
 const kv = rows => rows.map(([k, v]) => `<div class="set"><span class="lbl">${k}</span><span class="kvv">${v}</span></div>`).join('');
 const fwrap = (h, label) => { const k = S.flow.k + (S.flow.step || 0);
 return `<div class="flowwrap ${flowKey ? '' : 'anim-in'}${S.flow.k === 'ai' ? ' ai-wrap' : ''  }" data-a="flowbg"><div class="flow ${k !== flowKey ? 'anim' : ''}" role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1">${h}</div></div>`; };
@@ -845,6 +847,8 @@ if (t === 'plan') S.pv = PV.some(x => x[0] === v) ? v : 'budget';
 if (t !== 'home') S.hedit = false;
 return true;
 }
+const flowErr = () => `<div class="flowwrap" data-a="flowbg"><div class="flow" role="dialog" aria-modal="true" aria-label="이 화면을 그리지 못했어요" tabindex="-1"><div class="fh"><span style="width:36px"></span><span class="t" role="heading" aria-level="2" id="flow-t">알림</span><button class="ib" data-a="fclose" aria-label="닫기">${ic('x')}</button></div>
+    <div class="fb">${mlEmpty('이 화면을 그리지 못했어요', '닫고 다시 열어 보세요')}</div><button class="fbtn" data-a="fclose">닫기</button></div></div>`;
 let opener = null;
 function render0() {
 pzAfter();
@@ -852,7 +856,7 @@ const ae = document.activeElement, fx = ae && ae.id, keepVal = fx ? ae.value : n
 const fa = ae && !fx && ae.dataset && ae.dataset.a ? [ae.dataset.a, ae.dataset.v || ''] : null, oldKey = flowKey;
 const mobileFlow = S.flow && !mqTab.matches && S.flow.k !== 'ai';
 const lg0 = $('#ai-log'), aiScr = lg0 ? { top: lg0.scrollTop, stick: lg0.scrollHeight - lg0.clientHeight - lg0.scrollTop < 48 } : null;
-const page = { home, tx: txPage, plan: planPage, card: cardPage, all: allPage }[S.tab]();
+const page = safeTpl('화면 ' + S.tab, () => ({ home, tx: txPage, plan: planPage, card: cardPage, all: allPage }[S.tab]()), () => tplErr('이 화면을 그리지 못했어요', S.tab === 'home' ? '' : '<button class="link" data-a="tab" data-v="home">홈으로 ›</button>'));
 const isW = concept === 'win98';
 const R = route();
 const ttl = S.tab === 'home' ?   `<b class="greet" role="heading" aria-level="1" id="ptitle" tabindex="-1"><small>${pzWho()} 님,</small> 안녕하세요</b>`
@@ -870,7 +874,7 @@ $('#app').innerHTML = `${mobileFlow ? '' : `<nav class="rail" aria-label="주요
       ${TABS.map(([k, l, i]) => `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" data-tip="${l}" aria-label="${l}" ${S.tab === k ? 'aria-current="page"' : ''}>${ic(i)}<span class="t">${l}</span></button>`).join('')}
       <span class="sep desk" aria-hidden="true"></span><button class="desk" data-a="send" data-tip="송금" aria-label="송금">${ic('send')}</button><button class="desk fmrail" data-a="fmap" data-v="rail" data-tip="전체 기능" aria-label="전체 기능">${ic('fmap20')}<span class="t">전체 기능</span></button>${''  }${isW ? `<span class="w98clock">${nowHM()}</span>` : ''}</nav>
     <main id="main" tabindex="-1" class="main ${S.anim ? 'enter' + (vtFb ? ' m13' + vtFb : '') : ''}" ${S.flow ? 'inert' : ''}>${content}</main>${fab16()  }`}
-    ${S.flow ? flowHtml() : ''}${S.toast ? `<div class="toast${toastDrawn === toastSeq ? ' m13seen' : ''}">${esc(S.toast)  }${S.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''  }</div>` : ''}`;
+    ${S.flow ? safeTpl('시트 ' + S.flow.k, flowHtml, flowErr)   : ''}${S.toast ? `<div class="toast${toastDrawn === toastSeq ? ' m13seen' : ''}">${esc(S.toast)  }${S.undo ? '<button class="toast-undo" data-a="aiundo">되돌리기</button>' : ''  }</div>` : ''}`;
 document.body.classList.toggle('flow-open', !!S.flow); toastDrawn = S.toast ? toastSeq : -1;
 if (S.flow && dswOpen) { dswOpen = false; renderDsw(); }
 if (fx) { const el = document.getElementById(fx); if (el) { el.focus(); if (keepVal != null && el.value === '') el.value = keepVal; try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {   } } }
@@ -910,8 +914,8 @@ render();
 });
 let flowKey = '';
 const ACT = {
-tab: v => { v = (R_ALIAS[v] || v).split('/')[0]; if (S.tab !== v) S.anim = true; S.tab = v; S.bEdit = null; S.prev = null; if (v !== 'home') S.hedit = false; window.scrollTo(0, 0); },
-go: v => { const cur = route(), t = (R_ALIAS[v] || v).split('/')[0]; if (!setRoute(v)) return; S.prev = t !== cur.split('/')[0] ? cur : null; S.anim = true; window.scrollTo(0, 0); },
+tab: v => { v = (R_ALIAS[v] || String(v == null ? '' : v)).split('/')[0]; if (!TABS.some(x => x[0] === v)) return;   if (S.tab !== v) S.anim = true; S.tab = v; S.bEdit = null; S.prev = null; if (v !== 'home') S.hedit = false; window.scrollTo(0, 0); },
+go: v => { if (v == null) return;   const cur = route(), t = (R_ALIAS[v] || v).split('/')[0]; if (!setRoute(v)) return; S.prev = t !== cur.split('/')[0] ? cur : null; S.anim = true; window.scrollTo(0, 0); },
 goback: () => { vtNav = 'pop';   const p = S.prev; S.prev = null; if (p) setRoute(p); S.anim = true; window.scrollTo(0, 0); },
 pv: v => S.pv = v,
 hedit: () => { S.hedit = !S.hedit; if (!S.hedit) toast('홈 구성을 저장했어요'); },
@@ -927,7 +931,7 @@ reg: v => { const r = REG[+v]; if (!r) return; S.flow = null; ACT[r[3]](r[4] == 
 cmd: () => { if (S.flow && S.flow.k === 'cmd') S.flow = null; else S.flow = { k: 'cmd', q: '' }; },
 cmdmore: v => { cmdEx.add(v); setTimeout(() => { const e = document.querySelector(`#cmdres [data-gi="${v}:5"]`); if (e) e.focus(); }, 0); },
 cmdfirst: () => { const b = $('#cmdres [data-a="cmdgo"]'); if (b) ACT.cmdgo(b.dataset.v); },
-cmdgo: v => { if (v.startsWith('ai:')) { const t = v.slice(3); S.flow = null; if (t) aiAsk(t); else aiOpen(); return; }   const [k, a, b] = v.split(':'); S.flow = null;
+cmdgo: v => { if (v == null) return;   if (v.startsWith('ai:')) { const t = v.slice(3); S.flow = null; if (t) aiAsk(t); else aiOpen(); return; }   const [k, a, b] = v.split(':'); S.flow = null;
 if (k === 'fm') { ACT.fmap(); return; }
 if (k === 'c') { const c = CONCEPTS.find(x => x[0] === a); if (!c) return; window.setConcept(a); toast(`디자인을 ${c[1]}${__jo(c[1], '(으)로')} 바꿨어요`); return; }
 if (k === 'r') ACT.reg(a); else if (k === 'a') ACT.accd(a); else if (k === 's') { ACT.go('plan/subs'); ACT.subd(a); } else if (k === 'b') ACT.go('plan'); else if (k === 't') ACT.txd(a + ':' + b); },
@@ -971,7 +975,7 @@ if (!was && b.u > b.b) { toast(`${b.c} 예산보다 이미 ${won(b.u - b.b)} 더
 cset: v => { if (v === 'lock' && S.cardSet.lock && S.cardSet.re && S.cardSet.re.lost) return toast('분실 신고한 카드는 새 카드를 등록하면 다시 쓸 수 있어요');
 if (v === 'lock' && !S.cardSet.lock) { S.flow = { k: 'lock' }; return; } S.cardSet[v] = !S.cardSet[v]; if (v === 'lock') toast('카드를 다시 쓸 수 있어요'); },
 lockok: () => { S.cardSet.lock = true; S.flow = null; toast('카드를 일시 정지했어요'); },
-txd: v => { const [m, i] = v.split(':').map(Number), x = TX[m][i]; if (x) S.flow = { k: 'tx', x, m, c: x.c, memo: x.m || '' }; },
+txd: v => { const [m, i] = String(v == null ? '' : v).split(':').map(Number), x = TX[m] && TX[m][i];   if (x) S.flow = { k: 'tx', x, m, c: x.c, memo: x.m || '' }; },
 txcat: v => S.flow.c = v,
 txsave: () => { const f = S.flow, x = f.x, a = -x.a, moved = f.c !== x.c;
 if (moved && f.m === 10 && x.a < 0) { const o = S.bud.find(b => b.c === x.c), n = S.bud.find(b => b.c === f.c); if (o) o.u = Math.max(0, o.u - a); if (n) n.u += a; }
@@ -979,7 +983,7 @@ x.c = f.c; x.m = (f.memo || '').trim() || undefined; delete x.sug;   S.flow = nu
 goal: () => { if (S.goal.v >= S.goal.t) return toast('이미 목표를 달성했어요'); S.flow = { k: 'goal', step: 0, amt: '' }; },
 gsave: () => { const f = S.flow, a = +f.amt; S.acc[0].v -= a; S.goal.v += a; TX[10].unshift({ d: 7, t: nowHM(), n: S.goal.n, c: '저축', a: -a }); f.added = a; f.step = 1; f.done = true; },
 subs: () => ACT.go('plan/subs'),
-subd: v => S.flow = { k: 'sub', i: +v, step: 0 },
+subd: v => { if (S.subs[+v]) S.flow = { k: 'sub', i: +v, step: 0 }; },
 subnoti: () => { const s = S.subs[S.flow.i]; s.noti = !s.noti; },
 subpause: () => { const s = S.subs[S.flow.i]; s.off = !s.off; toast(s.off ? `${s.n} 결제를 일시정지했어요` : `${s.n} 결제를 다시 시작해요`); },
 subcancel: () => S.flow.step = 1,
@@ -999,12 +1003,12 @@ dme: () => S.flow.me = !S.flow.me,
 dsend: () => { const f = S.flow, ns = f.sel.map(i => RCP[i][0]); f.step = 1; f.done = true;
 notify(`${ns[0]}${ns.length > 1 ? ` 외 ${ns.length - 1}명` : ''}에게 ${won(dutchPer(f))}씩 더치페이를 요청했어요`, `더치페이 · ${f.x.n}`, 'tx', 'inout'); },
 dcopy: () => copyText(dutchText(S.flow), '요청 문구를 복사했어요'),
-accd: v => S.flow = { k: 'accd', i: +v, step: 0 },
+accd: v => { if (S.acc[+v]) S.flow = { k: 'accd', i: +v, step: 0 }; },
 accopy: () => { const a = S.acc[S.flow.i]; copyText(`${a.n} ${a.no} (김하늘)`, '계좌번호를 복사했어요'); },
 unlink: () => S.flow.step = 1,
 unlinkok: () => { const a = S.acc.splice(S.flow.i, 1)[0]; S.sched = S.sched.filter(x => !(isOwn(x) && x.to[0] === a.n)); S.flow = null; toast(`${a.n} 연결을 해제했어요`); },
 link: () => S.flow = { k: 'link', step: 0, ag: { t1: false, t2: false, t3: true } },
-lbank: v => { S.flow.b = +v; S.flow.step = 1; },
+lbank: v => { if (!BANKS[+v]) return;   S.flow.b = +v; S.flow.step = 1; },
 lag: v => S.flow.ag[v] = !S.flow.ag[v],
 lagall: () => { const g = S.flow.ag, on = !(g.t1 && g.t2 && g.t3); g.t1 = g.t2 = g.t3 = on; },
 lfind: () => { const f = S.flow, [b, v, tail] = BANKS[f.b]; f.loading = true;
@@ -1046,7 +1050,7 @@ setTimeout(() => { f.busy = false; c.s += 9; c.d += 9; c.bonus = true; toast('�
 notify(`신용점수가 ${c.s}점으로 9점 올랐어요`, '신용점수 · 방금', 'home', c.noti ? undefined : 'none'); render(); }, 1000); },
 crnoti: () => { S.credit.noti = !S.credit.noti; toast(S.credit.noti ? '점수가 바뀌면 알려 드릴게요' : '점수 변동 알림을 껐어요'); },
 limit: v => S.flow = { k: 'limit', step: 0, ret: v === 'ret' && S.flow ? S.flow : null },
-limed: v => { const f = S.flow; f.which = v; f.v = S.lim[v]; f.step = 1; },
+limed: v => { if (!(v in S.lim)) return;   const f = S.flow; f.which = v; f.v = S.lim[v]; f.step = 1; },
 limv: v => S.flow.v = +v,
 limok: () => { const f = S.flow, w = f.which; if (f.v === S.lim[w] || f.verifying) return;
 const apply = () => { S.lim[w] = f.v; f.verifying = false; const msg = `${w === 'once' ? '1회' : '1일'} 이체 한도를 ${manW(f.v)}으로 바꿨어요`;
@@ -1062,7 +1066,7 @@ recv: () => { Object.assign(S.cardSet, { no: '7731', re: null, lock: false }); t
 resetok: () => { try { applyState(SEED); } catch (e) { __noteErr('데모 초기화', e); } hwNorm(); Object.assign(S, { flow: null, mon: 10, q: '', txf: '전체', txc: '전체', bEdit: null, rm: 9, rc: '전체', txv: 'list', cd: null, pv: 'budget', hedit: false, aq: '' }); ACT.tab('home'); toast('데모를 처음 상태로 되돌렸어요'); }
 };
 Object.assign(ACT, {
-chk: v => { const [id, j] = v.split(':'), st = S.chal[id], c = chDef(id); if (!st || !c || +j > WK_TODAY || st.paid) return;
+chk: v => { const [id, j] = String(v == null ? '' : v).split(':'),   st = S.chal[id], c = chDef(id); if (!st || !c || +j > WK_TODAY || st.paid) return;
 const was = chCnt(id) >= c[3]; st.d[+j] = st.d[+j] ? 0 : 1; if (!was && chCnt(id) >= c[3]) toast(`${c[1]} 성공! ${c[5].toLocaleString()}P를 받아 보세요`); },
 chpay: v => { const st = S.chal[v], c = chDef(v); if (!st || !c || st.paid || chCnt(v) < c[3]) return; st.paid = true; S.pts.v += c[5];
 const s = S.pts.src.find(x => x[0] === '챌린지 보상'); if (s) s[1] += c[5]; else S.pts.src.push(['챌린지 보상', c[5]]);
@@ -3324,7 +3328,7 @@ nwa: v => { S.flow.a = String(v).replace(/[^\d]/g, '').slice(0, 12); if (S.flow.
 const f24Err = (f, ef, msg, sel) => { f.ef = ef; f.err = msg; setTimeout(() => { const el = $(sel); if (el) el.focus(); }, 0); };
 Object.assign(ACT, {
 asv: v => { S.flow = { k: 'asv', step: 0 }; if (ASV_K.some(r => r[0] === v)) ACT.asvset(v); },
-asvset: v => { const A = M24.asv; Object.assign(S.flow, { step: 1, md: v, u: A.rnd.u, x: A.rnd.x, a: String(A.pay.a), p: A.left.p, err: '', ef: '' }); },
+asvset: v => { if (!ASV_K.some(r => r[0] === v)) return;   const A = M24.asv; Object.assign(S.flow, { step: 1, md: v, u: A.rnd.u, x: A.rnd.x, a: String(A.pay.a), p: A.left.p, err: '', ef: '' }); },
 asvu: v => { S.flow.u = +v === 10000 ? 10000 : 1000; a11ySay(`한 달 약 ${won(asvMon('rnd', { u: S.flow.u, x: S.flow.x }))}`); },
 asvx: v => { S.flow.x = Math.max(1, Math.min(3, +v || 1)); a11ySay(`한 달 약 ${won(asvMon('rnd', { u: S.flow.u, x: S.flow.x }))}`); },
 asvp: v => { S.flow.a = String(+v); S.flow.err = ''; },
