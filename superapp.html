@@ -893,7 +893,7 @@ tobill: () => { st.sheet = 'bill'; st.all = false; },
 start: () => { st.sheet = null; st.all = false; toast('예시는 여기까지예요'); },
 qtoggle: v => { if (st.quick.includes(v)) { if (st.quick.length <= 4) return toast('퀵메뉴는 4개 이상 두어야 해요'); st.quick = st.quick.filter(q => q !== v); toast('자주 쓰는 서비스에서 뺐어요'); }
 else if (st.quick.length >= 8) toast('퀵메뉴는 8개까지예요. 하나를 먼저 빼 주세요'); else { st.quick.push(v); toast('자주 쓰는 서비스에 추가했어요'); } saveQ(); },
-qmv: v => { if (v == null) return;   const [i, d] = v.split(':').map(Number), j = i + d; if (j < 0 || j >= st.quick.length) return; [st.quick[i], st.quick[j]] = [st.quick[j], st.quick[i]]; saveQ(); },
+qmv: v => { if (v == null) return;   const [i, d] = v.split(':').map(Number), j = i + d; if (!Number.isInteger(i) || !Number.isInteger(d) || i < 0 || i >= st.quick.length || j < 0 || j >= st.quick.length) return;   [st.quick[i], st.quick[j]] = [st.quick[j], st.quick[i]]; saveQ(); },
 qreset: () => ask('퀵메뉴를 기본으로 되돌릴까요?', '추가·삭제한 서비스와 바꾼 순서가 모두 처음 상태로 돌아가요.', '되돌리기', () => { st.quick = QDEF.slice(); saveQ(); toast('기본 퀵메뉴로 되돌렸어요'); }),
 bck: v => { const b = st.bills[+v]; if (b) b.ck = !b.ck; },
 billd: v => { if (!st.bills[+v]) return;   st.bi = +v; st.sheet = 'billd'; st.all = false; st.noti = false; },

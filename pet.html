@@ -1406,7 +1406,7 @@ psc: v => { S.f.psc = +v; render(); },
 pfl: v => { const a = S.f.pfl || []; S.f.pfl = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; render(); },
 pmlq: v => { S.f.pml = String(v); delete S.err.pml; render(); },
 ptdel: v => {   const x = T2.potty.log.find(y => y.id === v); if (!x) return; t2undo(`${x.t} ${PKIND[x.k][0]} 기록을 삭제했어요`, 'potty', () => { T2.potty.log = T2.potty.log.filter(y => y.id !== v); }); render(); },
-pquick: v => { const p = pet(), e = { id: 'pt' + uid(), pet: p.id, date: TODAY, t: nowHM(), k: v, by: 'me', fl: [] }; if (v === 'water') e.ml = 100; else e.sc = 3;
+pquick: v => { if (!PKIND[v]) return;   const p = pet(), e = { id: 'pt' + uid(), pet: p.id, date: TODAY, t: nowHM(), k: v, by: 'me', fl: [] }; if (v === 'water') e.ml = 100; else e.sc = 3;
 const sent = rtSend(`${p.name} ${v === 'water' ? '물 100ml' : '대변'} 기록`); t2undo(`${v === 'water' ? '물 100ml' : '대변(알맞음)'} 기록을 남겼어요${qMsg(sent)}`, 'potty', () => { T2.potty.log.push(e); }); render(); },
 psym: () => { const p = pet(), sig = pottySignals(p); go('hadd', { type: 'symptom' }); S.f.sym = sig.some(x => /변/.test(x[1])) ? ['설사'] : []; S.f.sev = sig.some(x => x[0] === 'bad') ? '심함' : '보통'; S.f.note = sig.map(x => x[1]).join(' / ').slice(0, 200); render(); focusH1(); },
 tpre: v => { S.f.tname = v; delete S.err.tname; render(); focusSel('#f-tcue'); },
